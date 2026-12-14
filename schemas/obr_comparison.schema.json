@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://policyengine.org/uk/economy/schemas/obr_comparison.schema.json",
+  "title": "obr_comparison",
+  "type": "object",
+  "properties": {
+    "vintage": {
+      "type": "string"
+    },
+    "publication": {
+      "type": "string"
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "measure": {
+            "type": "string"
+          },
+          "series": {
+            "type": "string"
+          },
+          "period": {
+            "type": "string",
+            "pattern": "^\\d{4}(-(0[1-9]|1[0-2])|-Q[1-4]|-\\d{2})?$"
+          },
+          "period_name": {
+            "type": "string"
+          },
+          "outturn": {
+            "type": "number"
+          },
+          "forecast": {
+            "type": "number"
+          },
+          "difference": {
+            "type": "number"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "forecast_source": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "measure",
+          "series",
+          "period",
+          "period_name",
+          "outturn",
+          "forecast",
+          "difference",
+          "unit",
+          "forecast_source"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "psnb": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "required": [
+            "fiscal_year",
+            "year_to_date_gbp_bn",
+            "obr_full_year_gbp_bn"
+          ]
+        }
+      ]
+    },
+    "content_hash": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "generated_at": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+    }
+  },
+  "required": [
+    "vintage",
+    "publication",
+    "rows",
+    "psnb",
+    "content_hash",
+    "generated_at"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,984 @@
+{
+ "id": "receipts_vat",
+ "country": "uk",
+ "label": "HMRC receipts: VAT, 12 months to date, change on a year earlier",
+ "short_label": "VAT receipts",
+ "unit": "gbp_m",
+ "decimals": 0,
+ "frequency": "M",
+ "period_convention": "point",
+ "tab": "public_finances",
+ "group": "Receipts",
+ "source": {
+  "publisher": "HMRC",
+  "dataset": "HMRC tax receipts and NICs for the UK (monthly bulletin)",
+  "series_id": "NS_Table Receipts_Monthly: 'Value Added Tax'",
+  "url": "https://www.gov.uk/government/statistics/hmrc-tax-and-nics-receipts-for-the-uk",
+  "licence": "OGL-UK-3.0",
+  "file": "https://assets.publishing.service.gov.uk/media/6af706889be17c68c69ca800/NS_Table.ods"
+ },
+ "release": {
+  "last_release": "2026-11-20",
+  "next_release": null
+ },
+ "typical_lag": "~3 weeks",
+ "transform": "rolling_12m_sum_pct_change_12m",
+ "transform_label": "Sum over the latest 12 months, percentage change on a year earlier",
+ "transformed_unit": "percent",
+ "observations": [
+  {
+   "period": "2017-04",
+   "value": 13240.0,
+   "label": "April 2017"
+  },
+  {
+   "period": "2017-05",
+   "value": 10528.0,
+   "label": "May 2017"
+  },
+  {
+   "period": "2017-06",
+   "value": 6485.0,
+   "label": "June 2017"
+  },
+  {
+   "period": "2017-07",
+   "value": 12729.0,
+   "label": "July 2017"
+  },
+  {
+   "period": "2017-08",
+   "value": 10604.0,
+   "label": "August 2017"
+  },
+  {
+   "period": "2017-09",
+   "value": 7812.0,
+   "label": "September 2017"
+  },
+  {
+   "period": "2017-10",
+   "value": 13181.0,
+   "label": "October 2017"
+  },
+  {
+   "period": "2017-11",
+   "value": 11539.0,
+   "label": "November 2017"
+  },
+  {
+   "period": "2017-12",
+   "value": 7098.0,
+   "label": "December 2017"
+  },
+  {
+   "period": "2018-01",
+   "value": 13904.0,
+   "label": "January 2018"
+  },
+  {
+   "period": "2018-02",
+   "value": 11701.0,
+   "label": "February 2018"
+  },
+  {
+   "period": "2018-03",
+   "value": 7602.0,
+   "label": "March 2018"
+  },
+  {
+   "period": "2018-04",
+   "value": 12554.0,
+   "label": "April 2018"
+  },
+  {
+   "period": "2018-05",
+   "value": 10896.0,
+   "label": "May 2018"
+  },
+  {
+   "period": "2018-06",
+   "value": 7312.0,
+   "label": "June 2018"
+  },
+  {
+   "period": "2018-07",
+   "value": 13834.0,
+   "label": "July 2018"
+  },
+  {
+   "period": "2018-08",
+   "value": 11430.0,
+   "label": "August 2018"
+  },
+  {
+   "period": "2018-09",
+   "value": 8273.0,
+   "label": "September 2018"
+  },
+  {
+   "period": "2018-10",
+   "value": 13160.0,
+   "label": "October 2018"
+  },
+  {
+   "period": "2018-11",
+   "value": 12033.0,
+   "label": "November 2018"
+  },
+  {
+   "period": "2018-12",
+   "value": 7674.0,
+   "label": "December 2018"
+  },
+  {
+   "period": "2019-01",
+   "value": 13701.0,
+   "label": "January 2019"
+  },
+  {
+   "period": "2019-02",
+   "value": 13373.0,
+   "label": "February 2019"
+  },
+  {
+   "period": "2019-03",
+   "value": 8297.0,
+   "label": "March 2019"
+  },
+  {
+   "period": "2019-04",
+   "value": 13041.0,
+   "label": "April 2019"
+  },
+  {
+   "period": "2019-05",
+   "value": 10994.0,
+   "label": "May 2019"
+  },
+  {
+   "period": "2019-06",
+   "value": 8118.0,
+   "label": "June 2019"
+  },
+  {
+   "period": "2019-07",
+   "value": 13640.0,
+   "label": "July 2019"
+  },
+  {
+   "period": "2019-08",
+   "value": 12446.0,
+   "label": "August 2019"
+  },
+  {
+   "period": "2019-09",
+   "value": 8254.0,
+   "label": "September 2019"
+  },
+  {
+   "period": "2019-10",
+   "value": 13569.0,
+   "label": "October 2019"
+  },
+  {
+   "period": "2019-11",
+   "value": 13031.0,
+   "label": "November 2019"
+  },
+  {
+   "period": "2019-12",
+   "value": 7622.0,
+   "label": "December 2019"
+  },
+  {
+   "period": "2020-01",
+   "value": 14476.0,
+   "label": "January 2020"
+  },
+  {
+   "period": "2020-02",
+   "value": 12586.0,
+   "label": "February 2020"
+  },
+  {
+   "period": "2020-03",
+   "value": 2107.0,
+   "label": "March 2020"
+  },
+  {
+   "period": "2020-04",
+   "value": -896.0,
+   "label": "April 2020"
+  },
+  {
+   "period": "2020-05",
+   "value": -583.0,
+   "label": "May 2020"
+  },
+  {
+   "period": "2020-06",
+   "value": 1078.0,
+   "label": "June 2020"
+  },
+  {
+   "period": "2020-07",
+   "value": 10576.0,
+   "label": "July 2020"
+  },
+  {
+   "period": "2020-08",
+   "value": 10069.0,
+   "label": "August 2020"
+  },
+  {
+   "period": "2020-09",
+   "value": 7797.0,
+   "label": "September 2020"
+  },
+  {
+   "period": "2020-10",
+   "value": 13443.0,
+   "label": "October 2020"
+  },
+  {
+   "period": "2020-11",
+   "value": 12219.0,
+   "label": "November 2020"
+  },
+  {
+   "period": "2020-12",
+   "value": 8537.0,
+   "label": "December 2020"
+  },
+  {
+   "period": "2021-01",
+   "value": 15368.0,
+   "label": "January 2021"
+  },
+  {
+   "period": "2021-02",
+   "value": 11179.0,
+   "label": "February 2021"
+  },
+  {
+   "period": "2021-03",
+   "value": 12862.0,
+   "label": "March 2021"
+  },
+  {
+   "period": "2021-04",
+   "value": 14660.0,
+   "label": "April 2021"
+  },
+  {
+   "period": "2021-05",
+   "value": 11838.0,
+   "label": "May 2021"
+  },
+  {
+   "period": "2021-06",
+   "value": 8655.0,
+   "label": "June 2021"
+  },
+  {
+   "period": "2021-07",
+   "value": 17113.0,
+   "label": "July 2021"
+  },
+  {
+   "period": "2021-08",
+   "value": 14714.0,
+   "label": "August 2021"
+  },
+  {
+   "period": "2021-09",
+   "value": 8326.0,
+   "label": "September 2021"
+  },
+  {
+   "period": "2021-10",
+   "value": 17122.0,
+   "label": "October 2021"
+  },
+  {
+   "period": "2021-11",
+   "value": 15083.0,
+   "label": "November 2021"
+  },
+  {
+   "period": "2021-12",
+   "value": 9162.0,
+   "label": "December 2021"
+  },
+  {
+   "period": "2022-01",
+   "value": 18567.0,
+   "label": "January 2022"
+  },
+  {
+   "period": "2022-02",
+   "value": 14794.0,
+   "label": "February 2022"
+  },
+  {
+   "period": "2022-03",
+   "value": 7513.0,
+   "label": "March 2022"
+  },
+  {
+   "period": "2022-04",
+   "value": 17213.0,
+   "label": "April 2022"
+  },
+  {
+   "period": "2022-05",
+   "value": 11309.0,
+   "label": "May 2022"
+  },
+  {
+   "period": "2022-06",
+   "value": 8588.0,
+   "label": "June 2022"
+  },
+  {
+   "period": "2022-07",
+   "value": 17243.0,
+   "label": "July 2022"
+  },
+  {
+   "period": "2022-08",
+   "value": 12850.0,
+   "label": "August 2022"
+  },
+  {
+   "period": "2022-09",
+   "value": 8628.0,
+   "label": "September 2022"
+  },
+  {
+   "period": "2022-10",
+   "value": 16719.0,
+   "label": "October 2022"
+  },
+  {
+   "period": "2022-11",
+   "value": 14375.0,
+   "label": "November 2022"
+  },
+  {
+   "period": "2022-12",
+   "value": 8988.0,
+   "label": "December 2022"
+  },
+  {
+   "period": "2023-01",
+   "value": 19662.0,
+   "label": "January 2023"
+  },
+  {
+   "period": "2023-02",
+   "value": 14014.0,
+   "label": "February 2023"
+  },
+  {
+   "period": "2023-03",
+   "value": 8459.0,
+   "label": "March 2023"
+  },
+  {
+   "period": "2023-04",
+   "value": 17944.0,
+   "label": "April 2023"
+  },
+  {
+   "period": "2023-05",
+   "value": 13712.0,
+   "label": "May 2023"
+  },
+  {
+   "period": "2023-06",
+   "value": 9322.0,
+   "label": "June 2023"
+  },
+  {
+   "period": "2023-07",
+   "value": 18553.0,
+   "label": "July 2023"
+  },
+  {
+   "period": "2023-08",
+   "value": 15429.0,
+   "label": "August 2023"
+  },
+  {
+   "period": "2023-09",
+   "value": 7514.0,
+   "label": "September 2023"
+  },
+  {
+   "period": "2023-10",
+   "value": 18332.0,
+   "label": "October 2023"
+  },
+  {
+   "period": "2023-11",
+   "value": 14479.0,
+   "label": "November 2023"
+  },
+  {
+   "period": "2023-12",
+   "value": 8987.0,
+   "label": "December 2023"
+  },
+  {
+   "period": "2024-01",
+   "value": 19719.0,
+   "label": "January 2024"
+  },
+  {
+   "period": "2024-02",
+   "value": 15230.0,
+   "label": "February 2024"
+  },
+  {
+   "period": "2024-03",
+   "value": 9169.0,
+   "label": "March 2024"
+  },
+  {
+   "period": "2024-04",
+   "value": 17588.0,
+   "label": "April 2024"
+  },
+  {
+   "period": "2024-05",
+   "value": 13472.0,
+   "label": "May 2024"
+  },
+  {
+   "period": "2024-06",
+   "value": 10363.0,
+   "label": "June 2024"
+  },
+  {
+   "period": "2024-07",
+   "value": 18540.0,
+   "label": "July 2024"
+  },
+  {
+   "period": "2024-08",
+   "value": 14145.0,
+   "label": "August 2024"
+  },
+  {
+   "period": "2024-09",
+   "value": 9146.0,
+   "label": "September 2024"
+  },
+  {
+   "period": "2024-10",
+   "value": 18654.0,
+   "label": "October 2024"
+  },
+  {
+   "period": "2024-11",
+   "value": 15406.0,
+   "label": "November 2024"
+  },
+  {
+   "period": "2024-12",
+   "value": 8613.0,
+   "label": "December 2024"
+  },
+  {
+   "period": "2025-01",
+   "value": 19317.0,
+   "label": "January 2025"
+  },
+  {
+   "period": "2025-02",
+   "value": 16165.0,
+   "label": "February 2025"
+  },
+  {
+   "period": "2025-03",
+   "value": 9586.0,
+   "label": "March 2025"
+  },
+  {
+   "period": "2025-04",
+   "value": 18890.0,
+   "label": "April 2025"
+  },
+  {
+   "period": "2025-05",
+   "value": 14848.0,
+   "label": "May 2025"
+  },
+  {
+   "period": "2025-06",
+   "value": 9944.0,
+   "label": "June 2025"
+  },
+  {
+   "period": "2025-07",
+   "value": 20116.0,
+   "label": "July 2025"
+  },
+  {
+   "period": "2025-08",
+   "value": 13021.0,
+   "label": "August 2025"
+  },
+  {
+   "period": "2025-09",
+   "value": 9870.0,
+   "label": "September 2025"
+  },
+  {
+   "period": "2025-10",
+   "value": 20282.0,
+   "label": "October 2025"
+  },
+  {
+   "period": "2025-11",
+   "value": 14915.0,
+   "label": "November 2025"
+  },
+  {
+   "period": "2025-12",
+   "value": 9923.0,
+   "label": "December 2025"
+  },
+  {
+   "period": "2026-01",
+   "value": 21753.0,
+   "label": "January 2026"
+  },
+  {
+   "period": "2026-02",
+   "value": 16225.0,
+   "label": "February 2026"
+  },
+  {
+   "period": "2026-03",
+   "value": 10073.0,
+   "label": "March 2026"
+  },
+  {
+   "period": "2026-04",
+   "value": 18310.0,
+   "label": "April 2026"
+  },
+  {
+   "period": "2026-05",
+   "value": 15950.0,
+   "label": "May 2026"
+  },
+  {
+   "period": "2026-06",
+   "value": 10276.0,
+   "label": "June 2026"
+  },
+  {
+   "period": "2026-07",
+   "value": 20233.0,
+   "label": "July 2026"
+  },
+  {
+   "period": "2026-08",
+   "value": 15874.0,
+   "label": "August 2026"
+  },
+  {
+   "period": "2026-09",
+   "value": 9853.0,
+   "label": "September 2026"
+  },
+  {
+   "period": "2026-10",
+   "value": 20172.0,
+   "label": "October 2026"
+  }
+ ],
+ "transformed": [
+  {
+   "period": "2019-03",
+   "value": 4.8361
+  },
+  {
+   "period": "2019-04",
+   "value": 5.7954
+  },
+  {
+   "period": "2019-05",
+   "value": 5.5644
+  },
+  {
+   "period": "2019-06",
+   "value": 5.5116
+  },
+  {
+   "period": "2019-07",
+   "value": 4.4495
+  },
+  {
+   "period": "2019-08",
+   "value": 4.5684
+  },
+  {
+   "period": "2019-09",
+   "value": 4.181
+  },
+  {
+   "period": "2019-10",
+   "value": 4.5142
+  },
+  {
+   "period": "2019-11",
+   "value": 4.8853
+  },
+  {
+   "period": "2019-12",
+   "value": 4.382
+  },
+  {
+   "period": "2020-01",
+   "value": 5.1402
+  },
+  {
+   "period": "2020-02",
+   "value": 3.2099
+  },
+  {
+   "period": "2020-03",
+   "value": -2.0017
+  },
+  {
+   "period": "2020-04",
+   "value": -12.8375
+  },
+  {
+   "period": "2020-05",
+   "value": -21.5982
+  },
+  {
+   "period": "2020-06",
+   "value": -27.3266
+  },
+  {
+   "period": "2020-07",
+   "value": -29.5123
+  },
+  {
+   "period": "2020-08",
+   "value": -31.8078
+  },
+  {
+   "period": "2020-09",
+   "value": -32.1374
+  },
+  {
+   "period": "2020-10",
+   "value": -32.436
+  },
+  {
+   "period": "2020-11",
+   "value": -33.5277
+  },
+  {
+   "period": "2020-12",
+   "value": -32.83
+  },
+  {
+   "period": "2021-01",
+   "value": -32.5586
+  },
+  {
+   "period": "2021-02",
+   "value": -33.2025
+  },
+  {
+   "period": "2021-03",
+   "value": -21.7386
+  },
+  {
+   "period": "2021-04",
+   "value": 1.085
+  },
+  {
+   "period": "2021-05",
+   "value": 24.1985
+  },
+  {
+   "period": "2021-06",
+   "value": 40.9668
+  },
+  {
+   "period": "2021-07",
+   "value": 52.4834
+  },
+  {
+   "period": "2021-08",
+   "value": 61.4829
+  },
+  {
+   "period": "2021-09",
+   "value": 62.8686
+  },
+  {
+   "period": "2021-10",
+   "value": 67.1226
+  },
+  {
+   "period": "2021-11",
+   "value": 71.7871
+  },
+  {
+   "period": "2021-12",
+   "value": 70.7512
+  },
+  {
+   "period": "2022-01",
+   "value": 72.5669
+  },
+  {
+   "period": "2022-02",
+   "value": 79.2153
+  },
+  {
+   "period": "2022-03",
+   "value": 54.9912
+  },
+  {
+   "period": "2022-04",
+   "value": 36.5983
+  },
+  {
+   "period": "2022-05",
+   "value": 23.1011
+  },
+  {
+   "period": "2022-06",
+   "value": 16.254
+  },
+  {
+   "period": "2022-07",
+   "value": 11.0575
+  },
+  {
+   "period": "2022-08",
+   "value": 6.3248
+  },
+  {
+   "period": "2022-09",
+   "value": 6.1499
+  },
+  {
+   "period": "2022-10",
+   "value": 3.3265
+  },
+  {
+   "period": "2022-11",
+   "value": 0.9675
+  },
+  {
+   "period": "2022-12",
+   "value": 0.4517
+  },
+  {
+   "period": "2023-01",
+   "value": -0.8783
+  },
+  {
+   "period": "2023-02",
+   "value": -3.5569
+  },
+  {
+   "period": "2023-03",
+   "value": 0.318
+  },
+  {
+   "period": "2023-04",
+   "value": -0.8251
+  },
+  {
+   "period": "2023-05",
+   "value": 1.0096
+  },
+  {
+   "period": "2023-06",
+   "value": 1.5122
+  },
+  {
+   "period": "2023-07",
+   "value": 2.2501
+  },
+  {
+   "period": "2023-08",
+   "value": 5.0929
+  },
+  {
+   "period": "2023-09",
+   "value": 4.1873
+  },
+  {
+   "period": "2023-10",
+   "value": 5.4767
+  },
+  {
+   "period": "2023-11",
+   "value": 6.0187
+  },
+  {
+   "period": "2023-12",
+   "value": 6.1357
+  },
+  {
+   "period": "2024-01",
+   "value": 5.4357
+  },
+  {
+   "period": "2024-02",
+   "value": 6.7332
+  },
+  {
+   "period": "2024-03",
+   "value": 6.5436
+  },
+  {
+   "period": "2024-04",
+   "value": 5.8289
+  },
+  {
+   "period": "2024-05",
+   "value": 4.1022
+  },
+  {
+   "period": "2024-06",
+   "value": 4.2732
+  },
+  {
+   "period": "2024-07",
+   "value": 3.4284
+  },
+  {
+   "period": "2024-08",
+   "value": 1.0452
+  },
+  {
+   "period": "2024-09",
+   "value": 2.7196
+  },
+  {
+   "period": "2024-10",
+   "value": 1.917
+  },
+  {
+   "period": "2024-11",
+   "value": 2.4103
+  },
+  {
+   "period": "2024-12",
+   "value": 2.1862
+  },
+  {
+   "period": "2025-01",
+   "value": 1.9097
+  },
+  {
+   "period": "2025-02",
+   "value": 1.7283
+  },
+  {
+   "period": "2025-03",
+   "value": 1.547
+  },
+  {
+   "period": "2025-04",
+   "value": 2.537
+  },
+  {
+   "period": "2025-05",
+   "value": 3.5037
+  },
+  {
+   "period": "2025-06",
+   "value": 2.6173
+  },
+  {
+   "period": "2025-07",
+   "value": 3.5588
+  },
+  {
+   "period": "2025-08",
+   "value": 3.6816
+  },
+  {
+   "period": "2025-09",
+   "value": 3.1093
+  },
+  {
+   "period": "2025-10",
+   "value": 3.8739
+  },
+  {
+   "period": "2025-11",
+   "value": 3.0208
+  },
+  {
+   "period": "2025-12",
+   "value": 4.0178
+  },
+  {
+   "period": "2026-01",
+   "value": 5.7002
+  },
+  {
+   "period": "2026-02",
+   "value": 5.156
+  },
+  {
+   "period": "2026-03",
+   "value": 5.1844
+  },
+  {
+   "period": "2026-04",
+   "value": 4.0529
+  },
+  {
+   "period": "2026-05",
+   "value": 3.863
+  },
+  {
+   "period": "2026-06",
+   "value": 4.3058
+  },
+  {
+   "period": "2026-07",
+   "value": 3.4325
+  },
+  {
+   "period": "2026-08",
+   "value": 5.7442
+  },
+  {
+   "period": "2026-09",
+   "value": 5.2955
+  },
+  {
+   "period": "2026-10",
+   "value": 4.2594
+  }
+ ],
+ "data_through": "2026-10",
+ "data_through_label": "October 2026",
+ "status": "ok",
+ "status_note": null,
+ "notes": [
+  "HMRC's monthly table starts in April 2017, so 12-month sums start in March 2018: too few months before 2020 for a 2016-19 baseline."
+ ],
+ "content_hash": "sha256:f27c2d977a039078f00c850243323a31751590d2c4b46c10ea4a238c3eddb390",
+ "fetched_at": "2026-12-14T12:31:46Z"
+}

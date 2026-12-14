@@ -1,0 +1,41 @@
+{
+  "note": "OBR files downloaded by hand (obr.uk returns a Cloudflare challenge to scripts). A test fails if a file's sha256 differs from this list. See README.md.",
+  "files": [
+    {
+      "name": "Historical_official_forecasts_database_Spring_2026.xlsx",
+      "role": "historical_forecasts_database",
+      "publication": "OBR historical official forecasts database (Spring 2026 update; vintages to March 2026)",
+      "url": "https://obr.uk/download/historical-official-forecasts-database/",
+      "vintage_through": "2026-03",
+      "sha256": "e00b17cb7ec8dfddc4bfd4d212c1e93362147fff81d74a10480e599b26e634db",
+      "provenance": "Copied on 14 Dec 2026 from the local copy at ~/uk-triple-lock/data/raw/ (committed there in 7835083); originally downloaded from obr.uk. A script fetch of the OBR page on 14 Dec 2026 returned HTTP 403."
+    },
+    {
+      "name": "efo-october-2026-detailed-forecast-tables-economy.xlsx",
+      "role": "efo_economy",
+      "publication": "OBR Economic and fiscal outlook, October 2026: detailed forecast tables, economy (28 Oct 2026)",
+      "url": "https://obr.uk/download/october-2026-economic-and-fiscal-outlook-detailed-forecast-tables-economy/",
+      "vintage": "2026-10",
+      "sha256": "96795d1747bb5a4978c7fb768689d5fd31f568e5223db8a94b1bd92ba7f6c118",
+      "provenance": "Copied from PolicyEngine/uk-autumn-budget-dashboard-2026 @ 02673b7, data_inputs/obr/efo-october-2026/detailed-forecast-tables/ (downloaded in a browser on 28 Oct 2026 from the OBR's detailed-forecast-tables zip; hash matches that repo's README)."
+    },
+    {
+      "name": "efo-october-2026-detailed-forecast-tables-aggregates.xlsx",
+      "role": "efo_aggregates",
+      "publication": "OBR Economic and fiscal outlook, October 2026: detailed forecast tables, aggregates (28 Oct 2026)",
+      "url": "https://obr.uk/download/october-2026-economic-and-fiscal-outlook-detailed-forecast-tables-aggregates/",
+      "vintage": "2026-10",
+      "sha256": "3ffa3f1e63667b2ae9fb9626dc1da881673227d43aeeb52f8c3db168a5c75d6b",
+      "provenance": "Copied from PolicyEngine/uk-autumn-budget-dashboard-2026 @ 02673b7 (same zip as the economy tables; hash matches that repo's README)."
+    },
+    {
+      "name": "efo-march-2026-detailed-forecast-tables-economy.xlsx",
+      "role": "efo_economy_check",
+      "publication": "OBR Economic and fiscal outlook, March 2026: detailed forecast tables, economy (3 Mar 2026)",
+      "url": "https://obr.uk/download/march-2026-economic-and-fiscal-outlook-detailed-forecast-tables-economy/",
+      "vintage": "2026-03",
+      "sha256": "fde1de4bc5424dcf16c7b5c42eb75a35198e347f54db47690e95ede7541db510",
+      "provenance": "Copied from PolicyEngine/uk-autumn-budget-dashboard-2026 @ 02673b7, data_inputs/living_standards/. Used only to check that the EFO reader reproduces the database's March 2026 row."
+    }
+  ]
+}

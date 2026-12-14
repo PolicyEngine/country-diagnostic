@@ -1,0 +1,462 @@
+/**
+ * The data contract: every public/data file the page reads, its name and
+ * how it is read. This is the only module that knows the files' field
+ * names (plan.yaml `schemas:`), so a change on the pipeline side is a
+ * change here. Each reader is lenient: a missing optional field gives a
+ * default, never a crash, so an incomplete file renders as an empty or
+ * partial state.
+ *
+ * Files with a schema in plan.yaml: series/<id>.json, heatmap/<tab>.json,
+ * dials.json, vintages/<variable>.json, manifest.json. Files whose shape
+ * plan.yaml does not give yet (calendar.json, households.json,
+ * fiscal_drag.json) follow the shapes documented on their readers below.
+ */
+import { byPeriod, periodOrdinal } from "./periods";
+import { DEFAULT_BASELINE } from "./deviation";
+
+export const FILES = {
+  manifest: "manifest.json",
+  dials: "dials.json",
+  calendar: "calendar.json",
+  households: "households.json",
+  fiscalDrag: "fiscal_drag.json",
+  obrComparison: "obr_comparison.json",
+  hciGroups: "hci_groups.json",
+  series: (id) => `series/${id}.json`,
+  heatmap: (tab) => `heatmap/${tab}.json`,
+  vintages: (variable) => `vintages/${variable}.json`,
+};
+
+const asArray = (value) => (Array.isArray(value) ? value : []);
+const num = (value) => (value == null || value === "" || !Number.isFinite(Number(value)) ? null : Number(value));
+
+/**
+ * A series file (plan.yaml schemas.series): id, label, short_label, unit,
+ * decimals, frequency, source {publisher, dataset, series_id, url,
+ * licence}, release {last_release, next_release}, transform,
+ * period_convention, observations [{period, value, first_published?,
+ * label?}], data_through, fetched_at. Observations come back sorted.
+ */
+export function readSeries(json) {
+  if (!json || typeof json !== "object") return null;
+  const fiscal = json.frequency === "FY" || json.period_convention === "fiscal_year";
+  const observations = asArray(json.observations)
+    .filter((o) => o && o.period != null)
+    .map((o) => ({ ...o, period: String(o.period), value: num(o.value) }))
+    .sort((a, b) => periodOrdinal(a.period, { fiscal }) - periodOrdinal(b.period, { fiscal }));
+  const withValue = observations.filter((o) => o.value != null);
+  return {
+    id: json.id,
+    label: json.label ?? json.id,
+    short_label: json.short_label ?? json.label ?? json.id,
+    unit: json.unit ?? "",
+    decimals: json.decimals ?? 1,
+    frequency: json.frequency ?? null,
+    transform: json.transform ?? null,
+    period_convention: json.period_convention ?? null,
+    flat_threshold: json.flat_threshold ?? null,
+    source: json.source ?? {},
+    release: json.release ?? {},
+    observations,
+    // The pipeline's values after its transform (`transform`), in
+    // `transformed_unit`; observations stay as published
+    transformed: asArray(json.transformed)
+      .filter((o) => o && o.period != null)
+      .map((o) => ({ ...o, period: String(o.period), value: num(o.value) }))
+      .sort((a, b) => periodOrdinal(a.period, { fiscal }) - periodOrdinal(b.period, { fiscal })),
+    transformed_unit: json.transformed_unit ?? null,
+    data_through: json.data_through ?? withValue.at(-1)?.period ?? null,
+    fetched_at: json.fetched_at ?? null,
+    fiscal,
+    // A series published by group (the Household Costs Indices by income
+    // decile and tenure): [{ id, label, observations }] (not in plan.yaml yet)
+    breakdown: asArray(json.breakdown).map((b) => ({
+      id: b.id ?? b.label,
+      label: b.label ?? b.id,
+      kind: b.kind ?? null,
+      observations: asArray(b.observations)
+        .map((o) => ({ ...o, period: String(o.period), value: num(o.value) }))
+        .sort((x, y) => periodOrdinal(x.period) - periodOrdinal(y.period)),
+    })),
+  };
+}
+
+/**
+ * A heat map file (plan.yaml schemas.heatmap): tab, baseline {start, end},
+ * columns ["2025-11", …], groups [{id, label, rows [{series, label, unit,
+ * transform, period_convention?, decimals?, latest {period, value, z,
+ * label?}, baseline {mean, sd, n, short, sd_floor, start?, end?}, cells
+ * [{period, value, z, column?, label?}], flags [], release?}]}].
+ *
+ * A cell's `column` (the month column it sits under) is optional: without
+ * it, the column comes from its period (periods.columnOf).
+ */
+export function readHeatmap(json) {
+  if (!json || typeof json !== "object") return null;
+  // The pipeline writes each cell's `period` as its month column and keeps
+  // the observation's own period in `source_period`
+  const cell = (c) => ({
+    ...c,
+    column: c.column ?? (c.source_period !== undefined ? String(c.period) : undefined),
+    period: c.source_period ?? c.period,
+    value: num(c.value),
+    z: num(c.z),
+  });
+  return {
+    tab: json.tab,
+    baseline: json.baseline ?? DEFAULT_BASELINE,
+    // Other baseline windows a reader can choose: { "2015-19": {start, end} }
+    baselineWindows: json.baseline_windows ?? null,
+    columns: asArray(json.columns).map(String),
+    groups: asArray(json.groups).map((g) => ({
+      id: g.id ?? g.label,
+      label: g.label ?? g.id,
+      rows: asArray(g.rows).map((r) => ({
+        ...r,
+        label: r.label ?? r.series,
+        latest: r.latest ? { ...r.latest, value: num(r.latest.value), z: num(r.latest.z) } : null,
+        baseline: r.baseline ?? null,
+        cells: asArray(r.cells).map(cell),
+        flags: asArray(r.flags),
+      })),
+    })),
+    // Row groups the plan lists that have no series yet: [{id, label, reason}]
+    omittedGroups: asArray(json.omitted_groups),
+    dataThrough: json.data_through ?? null,
+  };
+}
+
+/**
+ * dials.json (plan.yaml schemas.dial): an array of dials, or { dials: [] }.
+ * Each: id, series, value, period, label?, data_through, previous {value,
+ * period, label?}, change_text, scale {min, max}, references [{kind,
+ * value, low, high, label, source}], sparkline [{period, value}],
+ * how_it_works {definition, references, source}. Keyed by id and series.
+ */
+export function readDials(json) {
+  const list = Array.isArray(json) ? json : asArray(json?.dials);
+  const byKey = {};
+  for (const d of list) {
+    if (!d) continue;
+    const dial = {
+      ...d,
+      value: num(d.value),
+      previous: d.previous ? { ...d.previous, value: num(d.previous.value) } : null,
+      references: asArray(d.references),
+      sparkline: asArray(d.sparkline).filter((p) => p && p.period != null).sort(byPeriod),
+    };
+    for (const key of [d.id, d.series, String(d.id ?? "").replace(/^dial-/, "")]) if (key) byKey[key] = dial;
+  }
+  return byKey;
+}
+
+/**
+ * A vintages file (plan.yaml schemas.vintages): variable, unit,
+ * period_type (calendar_year | fiscal_year), outturn [{period, value,
+ * source, as_of}], vintages [{id: "2010-06", label: "June 2010",
+ * publisher: "OBR" | "HM Treasury", values [{period, value}]}],
+ * source_files [{name, sha256}]. Optionally outturn_note, the subtitle
+ * naming which outturn is used.
+ */
+export function readVintages(json) {
+  if (!json || typeof json !== "object") return null;
+  return {
+    variable: json.variable,
+    unit: json.unit ?? "",
+    period_type: json.period_type ?? "calendar_year",
+    outturn: asArray(json.outturn).map((o) => ({ ...o, period: String(o.period), value: num(o.value) })),
+    vintages: asArray(json.vintages).map((v) => ({
+      ...v,
+      id: String(v.id),
+      label: v.label ?? String(v.id),
+      values: asArray(v.values).map((p) => ({ ...p, period: String(p.period), value: num(p.value) })),
+    })),
+    outturn_note: json.outturn_note ?? null,
+    source_files: asArray(json.source_files),
+  };
+}
+
+/**
+ * manifest.json (plan.yaml schemas.manifest): updated, checked,
+ * data_through by tab (either { prices: "2026-11" } or { by_tab: {…} }),
+ * policyengine {version, policyengine_uk}, sources [{id, last_release,
+ * next_release, status: ok|stale|failed}], flags [].
+ */
+export function readManifest(json) {
+  if (!json || typeof json !== "object") return null;
+  const through = json.data_through?.by_tab ?? json.data_through ?? {};
+  return {
+    updated: json.updated ?? null,
+    checked: json.checked ?? null,
+    dataThroughByTab: typeof through === "object" ? through : {},
+    policyengine: json.policyengine ?? null,
+    sources: Object.fromEntries(asArray(json.sources).filter((s) => s?.id).map((s) => [s.id, s])),
+    flags: asArray(json.flags),
+    // Series the plan lists but this version leaves out: [{plan_id, reason}]
+    excluded: asArray(json.excluded),
+  };
+}
+
+/**
+ * calendar.json (plan.yaml schemas.calendar): { from, to, ons_status,
+ * releases [{date, label, title, publisher, tabs, provisional, source}],
+ * hand_entered [{publisher, label, source, checked, next_date,
+ * dates_in_window, note}] }, or a bare array of releases. Read as
+ * { releases (sorted by date), notes [{publisher, label, note, source}]
+ * for hand-entered sources with no date in the window, onsStatus }.
+ */
+export function readCalendar(json) {
+  const list = Array.isArray(json) ? json : asArray(json?.releases);
+  const releases = list
+    .filter((r) => r && r.date && r.label)
+    .map((r) => ({ ...r, id: r.id ?? `${r.label}-${r.date}` }))
+    .sort((a, b) => String(a.date).localeCompare(String(b.date)));
+  const notes = asArray(json?.hand_entered)
+    .filter((h) => h && !h.next_date && h.note)
+    // The note's first sentence only: the rest is for whoever keeps the file
+    .map((h) => ({ publisher: h.publisher ?? null, label: h.label ?? null, note: String(h.note).split(/(?<=\.)\s+/)[0], source: h.source ?? null }));
+  return { releases, notes, onsStatus: Array.isArray(json) ? null : json?.ons_status ?? null };
+}
+
+/**
+ * households.json (shape not in plan.yaml yet; this is what the page reads):
+ * {
+ *   benefit_uprating: { state, april: "2027-04", september_cpi {value, period},
+ *     uprating, announced?, next_input?, history [{year, september_cpi, uprating}],
+ *     not_cpi [{benefit, from, to, change}],
+ *     example_family { description, years: ["2026-27", "2027-28"],
+ *       rows [{item, values: [number, number], unit: "gbp_month"|"gbp_year"}] } },
+ *   triple_lock: { state, april, rise, earnings {value, period, label},
+ *     cpi {value, period}, floor, set_by: "earnings"|"cpi"|"floor",
+ *     weekly {from, to}, history [{year, earnings, cpi, floor, rise, set_by}],
+ *     next { april, state, earnings, cpi, projected, note } },
+ *   policyengine?: { version, policyengine_uk }
+ * }
+ */
+export function readHouseholds(json) {
+  if (!json || typeof json !== "object") return null;
+  return {
+    benefit_uprating: readUprating(json.benefit_uprating),
+    triple_lock: readTripleLock(json.triple_lock),
+    policyengine: json.policyengine ?? null,
+  };
+}
+
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+/** "2026-07" as the 3 months ending then: "May to July 2026". */
+function threeMonthsTo(period) {
+  const m = /^(\d{4})-(\d{2})$/.exec(period ?? "");
+  if (!m) return null;
+  const end = Number(m[2]) - 1;
+  const start = (end + 10) % 12;
+  return `${MONTHS[start]}${start > end ? ` ${Number(m[1]) - 1}` : ""} to ${MONTHS[end]} ${m[1]}`;
+}
+/** April "2027" as its financial year "2027-28". */
+const fiscalOf = (april) => (/^\d{4}$/.test(String(april ?? "")) ? `${april}-${String(Number(april) + 1).slice(2)}` : null);
+
+const FAMILY_ITEMS = {
+  uc_standard_allowance: "Universal Credit standard allowance",
+  uc_child_element: "Universal Credit child element",
+  uc_housing_costs_element: "Universal Credit housing element",
+  universal_credit: "Universal Credit",
+  child_benefit: "Child Benefit",
+  LHA_cap: "Local Housing Allowance cap",
+  hbai_household_net_income: "Household net income",
+};
+
+/**
+ * households.json benefit_uprating, as written by the pipeline: { april,
+ * state, rule, september_cpi [{april, september, value, first_published}],
+ * uprating_by_year [{april, year, september_cpi, uc_standard_allowance_rise,
+ * uc_child_element_rise, basic_state_pension_rise, new_state_pension_rise,
+ * rates_basis, citation {title, url}, note}],
+ * uc_act_2025 {uplift_percent {year: pct}, citation, url}, dwp_comparison
+ * {year, items [{label, dwp, policyengine, matches}]}, example_family
+ * {description, years {year: {item: £ a year}}, note}, dates }. Read into
+ * what the cards draw; a file already in that form passes through.
+ */
+function readUprating(u) {
+  if (!u || typeof u !== "object") return null;
+  if (!Array.isArray(u.september_cpi)) return u;
+  const rows = u.september_cpi.filter((r) => r && num(r.value) != null);
+  const now = rows.find((r) => String(r.april) === String(u.april)) ?? rows.at(-1);
+  const year = fiscalOf(u.april);
+  const uplift = num(u.uc_act_2025?.uplift_percent?.[year]);
+  const family = u.example_family;
+  const familyYears = family?.years && typeof family.years === "object" ? Object.keys(family.years) : [];
+  return {
+    april: u.april ?? null,
+    state: u.state ?? null,
+    rule: u.rule ?? null,
+    september_cpi: now ? { period: now.september, value: num(now.value), first_published: num(now.first_published) } : null,
+    uprating: now ? num(now.value) : null,
+    not_cpi:
+      uplift != null
+        ? [{ benefit: "Universal Credit standard allowance", text: `September CPI, then a further ${uplift}% uplift in ${year}`, citation: u.uc_act_2025?.citation, href: u.uc_act_2025?.url }]
+        : [],
+    history: Array.isArray(u.uprating_by_year) && u.uprating_by_year.length
+      ? u.uprating_by_year.map((r) => ({
+          year: String(r.april),
+          fiscal_year: r.year ?? fiscalOf(r.april),
+          september_cpi: num(r.september_cpi),
+          september_cpi_period: r.september_cpi_period ?? null,
+          uc_standard_allowance: num(r.uc_standard_allowance_rise),
+          uc_child_element: num(r.uc_child_element_rise),
+          basic_state_pension: num(r.basic_state_pension_rise),
+          new_state_pension: num(r.new_state_pension_rise),
+          proposed: /proposed/i.test(r.rates_basis ?? ""),
+          basis: r.rates_basis ?? null,
+          rates_source: r.rates_source ?? null,
+          note: r.note ?? null,
+          citation: r.citation?.title ? { title: r.citation.title, url: r.citation.url ?? null } : null,
+        }))
+      : rows.map((r) => ({ year: String(r.april), september_cpi: num(r.value) })),
+    dwp_comparison: u.dwp_comparison ?? null,
+    announced: u.dates?.announced ?? null,
+    source: u.dates?.source ?? u.dwp_comparison?.source ?? null,
+    example_family:
+      familyYears.length > 0
+        ? {
+            description: family.description ?? null,
+            note: family.note ?? null,
+            lha: readLha(family.lha),
+            years: familyYears,
+            rows: Object.entries(FAMILY_ITEMS)
+              .filter(([key]) => familyYears.some((y) => family.years[y]?.[key] != null))
+              .map(([key, item]) => ({ item, unit: "gbp_year", values: familyYears.map((y) => num(family.years[y]?.[key])) })),
+          }
+        : null,
+  };
+}
+
+/**
+ * The example family's Local Housing Allowance: { brma, category, year,
+ * cap_monthly, rent_monthly, uncovered_rent_monthly, freeze_caveat {text,
+ * title, url}, source }, all from the file.
+ */
+function readLha(lha) {
+  if (!lha || typeof lha !== "object") return null;
+  const caveat = lha.freeze_caveat;
+  return {
+    area: lha.brma ?? null,
+    category: lha.category ?? null,
+    year: lha.year ?? null,
+    cap: num(lha.cap_monthly ?? lha.uc_monthly_rate),
+    rent: num(lha.rent_monthly),
+    uncovered: num(lha.uncovered_rent_monthly),
+    caveat: caveat?.text ? { text: caveat.text, title: caveat.title ?? null, url: caveat.url ?? null } : null,
+    source: lha.source ?? null,
+  };
+}
+
+/**
+ * households.json triple_lock, as written by the pipeline: { rule, current
+ * {april, rise, binding, inputs {earnings, cpi, floor}, new_state_pension_
+ * before, new_state_pension_after_dwp, state}, history [{april,
+ * cpi_september, earnings_may_july, floor, rule, rule_rise, binding,
+ * actual_rise_basic, note}], projection {april, rise, binding, cpi_latest,
+ * earnings_latest} }. Read into what the cards draw.
+ */
+function readTripleLock(t) {
+  if (!t || typeof t !== "object") return null;
+  if (!t.current) return t;
+  const c = t.current;
+  const earnings = c.inputs?.earnings;
+  const cpi = c.inputs?.cpi;
+  const p = t.projection;
+  return {
+    rule: t.rule ?? null,
+    april: c.april ?? null,
+    rise: num(c.rise),
+    set_by: c.binding ?? null,
+    state: c.state ?? null,
+    source: c.source ?? null,
+    weekly:
+      num(c.new_state_pension_before) != null
+        ? { from: num(c.new_state_pension_before), to: num(c.new_state_pension_after_dwp ?? c.new_state_pension_after_computed) }
+        : null,
+    earnings: earnings ? { period: earnings.period, label: threeMonthsTo(earnings.period), value: num(earnings.value_used) } : null,
+    cpi: cpi ? { period: cpi.period, value: num(cpi.value_used) } : null,
+    floor: num(c.inputs?.floor) ?? 2.5,
+    next: p
+      ? { april: p.april, state: "inputs_pending", projected: num(p.rise), earnings: num(p.earnings_latest?.value), cpi: num(p.cpi_latest?.value), due: p.inputs_due ?? null }
+      : null,
+    history: asArray(t.history).map((h) => ({
+      year: String(h.april),
+      floor: num(h.floor),
+      cpi: num(h.cpi_september?.value_used),
+      earnings: num(h.earnings_may_july?.value_used),
+      rise: num(h.actual_rise_basic ?? h.rule_rise),
+      set_by: h.binding ?? null,
+      rule: h.rule ?? null,
+      note: h.note ?? null,
+      basis: h.cpi_september?.basis ?? null,
+    })),
+  };
+}
+
+/**
+ * fiscal_drag.json (shape not in plan.yaml yet): { status: "pending" } until
+ * the Modal job has run; then { status: "ready", tax_year, thresholds
+ * [{year, personal_allowance, higher_rate, earnings_index}], extra
+ * {taxpayers, higher_rate_taxpayers}, counterfactual, policyengine }.
+ */
+export function readFiscalDrag(json) {
+  if (!json || typeof json !== "object") return { pending: true };
+  return { ...json, pending: json.status !== "ready" };
+}
+
+/**
+ * obr_comparison.json: the latest outturns against the OBR's latest
+ * forecast for the same period. { vintage, publication, rows [{measure,
+ * series, period, period_name, outturn, forecast, difference, unit,
+ * forecast_source}], psnb {measure, fiscal_year, year_to_date_to,
+ * year_to_date_name, year_to_date_gbp_bn, obr_full_year_gbp_bn, note} }.
+ */
+export function readObrComparison(json) {
+  if (!json || typeof json !== "object") return null;
+  return {
+    vintage: json.vintage ?? null,
+    publication: json.publication ?? null,
+    rows: asArray(json.rows)
+      .filter((r) => r && r.measure)
+      .map((r) => ({ ...r, outturn: num(r.outturn), forecast: num(r.forecast), difference: num(r.difference) })),
+    psnb: json.psnb ?? null,
+  };
+}
+
+/**
+ * hci_groups.json: the Household Costs Indices' latest 12-month rate for
+ * each household group. { period, label ("Sep-2026 [p]"), unit, measure,
+ * source {publisher, dataset, file, licence}, groups [{group, value}] }.
+ */
+export function readHciGroups(json) {
+  if (!json || typeof json !== "object") return null;
+  const groups = asArray(json.groups)
+    .filter((g) => g && g.group && num(g.value) != null)
+    .map((g) => ({ group: String(g.group), value: num(g.value) }));
+  if (!groups.length) return null;
+  return {
+    period: json.period ?? null,
+    label: json.label ?? null,
+    unit: json.unit ?? "percent",
+    measure: json.measure ?? null,
+    source: json.source ?? null,
+    groups,
+  };
+}
+
+// Stable parse functions for useDataFile (one per reader)
+const json = (read) => (text) => read(JSON.parse(text));
+export const PARSE = {
+  series: json(readSeries),
+  heatmap: json(readHeatmap),
+  dials: json(readDials),
+  vintages: json(readVintages),
+  manifest: json(readManifest),
+  calendar: json(readCalendar),
+  households: json(readHouseholds),
+  fiscalDrag: json(readFiscalDrag),
+  obrComparison: json(readObrComparison),
+  hciGroups: json(readHciGroups),
+};

@@ -1,0 +1,30 @@
+# Hand-maintained release dates for publishers without a calendar API.
+# Add only dates read from the publisher's own page, with that page as the source.
+# The ONS dates come from the ONS release calendar API on each run.
+
+bank_of_england_mpc:
+  label: "Bank Rate decision"
+  publisher: "Bank of England"
+  source: "https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates"
+  checked: "2026-12-14"   # page last updated 21 September 2026
+  maintainer_note: "Dates from the Bank's page (last updated 21 September 2026). Add the 2028 dates when the Bank publishes them."
+  dates:
+    - { date: "2026-12-17" }
+    - { date: "2027-02-04", note: "with Monetary Policy Report" }
+    - { date: "2027-03-18" }
+    - { date: "2027-04-29", note: "with Monetary Policy Report" }
+    - { date: "2027-06-17" }
+    - { date: "2027-07-29", note: "with Monetary Policy Report" }
+    - { date: "2027-09-16" }
+    - { date: "2027-11-04", note: "with Monetary Policy Report" }
+    - { date: "2027-12-16" }
+
+obr_efo:
+  label: "OBR forecast"
+  publisher: "Office for Budget Responsibility"
+  source: "https://obr.uk/economic-and-fiscal-outlooks/"
+  checked: "2026-12-14"
+  # note: shown on the page; maintainer_note: for whoever keeps this file
+  note: "No date for the next OBR forecast had been announced when last checked on 14 December 2026."
+  maintainer_note: "Add the date here, from obr.uk, when the Chancellor commissions the forecast; then remove the note."
+  dates: []

@@ -1,0 +1,3354 @@
+{
+ "tab": "prices",
+ "label": "Prices",
+ "baseline": {
+  "start": "2016-01",
+  "end": "2019-12",
+  "window": "2016-19",
+  "sd_ddof": 1,
+  "min_observations": {
+   "M": 24,
+   "Q": 8
+  },
+  "clamp": 3.0
+ },
+ "baseline_windows": {
+  "2016-19": {
+   "start": "2016-01",
+   "end": "2019-12"
+  },
+  "2015-19": {
+   "start": "2015-01",
+   "end": "2019-12"
+  },
+  "2010-19": {
+   "start": "2010-01",
+   "end": "2019-12"
+  }
+ },
+ "columns": [
+  "2025-12",
+  "2026-01",
+  "2026-02",
+  "2026-03",
+  "2026-04",
+  "2026-05",
+  "2026-06",
+  "2026-07",
+  "2026-08",
+  "2026-09",
+  "2026-10",
+  "2026-11"
+ ],
+ "groups": [
+  {
+   "id": "headline",
+   "label": "Headline",
+   "rows": [
+    {
+     "series": "cpi",
+     "label": "CPI, 12-month rate",
+     "short_label": "CPI",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-10",
+      "label": "2026 OCT",
+      "name": "October 2026",
+      "column": "2026-10",
+      "value": 3.6,
+      "z": 1.98
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 1.9083,
+      "sd": 0.8565,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 1.9083,
+       "sd": 0.8565,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 1.535,
+       "sd": 1.0743,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 2.2325,
+       "sd": 1.2692,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-11-18",
+      "next_release": "2026-12-16"
+     },
+     "data_through": "2026-10",
+     "data_through_label": "October 2026",
+     "source": {
+      "publisher": "ONS",
+      "dataset": "MM23",
+      "series_id": "D7G7"
+     },
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": "2025 DEC",
+       "value": 3.4,
+       "z": 1.74
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": "2026 JAN",
+       "value": 3.0,
+       "z": 1.27
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": "2026 FEB",
+       "value": 3.0,
+       "z": 1.27
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": "2026 MAR",
+       "value": 3.3,
+       "z": 1.62
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": "2026 APR",
+       "value": 2.8,
+       "z": 1.04
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": "2026 MAY",
+       "value": 2.8,
+       "z": 1.04
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": "2026 JUN",
+       "value": 2.6,
+       "z": 0.81
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": "2026 JUL",
+       "value": 2.9,
+       "z": 1.16
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": "2026 AUG",
+       "value": 3.1,
+       "z": 1.39
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": "2026 SEP",
+       "value": 3.5,
+       "z": 1.86
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": "2026 OCT",
+       "value": 3.6,
+       "z": 1.98
+      },
+      {
+       "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    },
+    {
+     "series": "cpih",
+     "label": "CPIH, 12-month rate",
+     "short_label": "CPIH",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-10",
+      "label": "2026 OCT",
+      "name": "October 2026",
+      "column": "2026-10",
+      "value": 3.7,
+      "z": 2.72
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 1.9042,
+      "sd": 0.6601,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 1.9042,
+       "sd": 0.6601,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 1.5967,
+       "sd": 0.8567,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 2.0667,
+       "sd": 0.962,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-11-18",
+      "next_release": "2026-12-16"
+     },
+     "data_through": "2026-10",
+     "data_through_label": "October 2026",
+     "source": {
+      "publisher": "ONS",
+      "dataset": "MM23",
+      "series_id": "L55O"
+     },
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": "2025 DEC",
+       "value": 3.6,
+       "z": 2.57
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": "2026 JAN",
+       "value": 3.2,
+       "z": 1.96
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": "2026 FEB",
+       "value": 3.2,
+       "z": 1.96
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": "2026 MAR",
+       "value": 3.4,
+       "z": 2.27
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": "2026 APR",
+       "value": 3.0,
+       "z": 1.66
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": "2026 MAY",
+       "value": 3.0,
+       "z": 1.66
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": "2026 JUN",
+       "value": 2.8,
+       "z": 1.36
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": "2026 JUL",
+       "value": 3.1,
+       "z": 1.81
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": "2026 AUG",
+       "value": 3.3,
+       "z": 2.11
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": "2026 SEP",
+       "value": 3.6,
+       "z": 2.57
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": "2026 OCT",
+       "value": 3.7,
+       "z": 2.72
+      },
+      {
+       "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    },
+    {
+     "series": "rpi",
+     "label": "RPI, 12-month rate",
+     "short_label": "RPI",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-10",
+      "label": "2026 OCT",
+      "name": "October 2026",
+      "column": "2026-10",
+      "value": 4.2,
+      "z": 1.71
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 2.8062,
+      "sd": 0.813,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 2.8062,
+       "sd": 0.813,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 2.4417,
+       "sd": 1.0349,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 3.0675,
+       "sd": 1.2398,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-11-18",
+      "next_release": "2026-12-16"
+     },
+     "data_through": "2026-10",
+     "data_through_label": "October 2026",
+     "source": {
+      "publisher": "ONS",
+      "dataset": "MM23",
+      "series_id": "CZBH"
+     },
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": "2025 DEC",
+       "value": 4.2,
+       "z": 1.71
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": "2026 JAN",
+       "value": 3.8,
+       "z": 1.22
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": "2026 FEB",
+       "value": 3.6,
+       "z": 0.98
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": "2026 MAR",
+       "value": 4.1,
+       "z": 1.59
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": "2026 APR",
+       "value": 3.0,
+       "z": 0.24
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": "2026 MAY",
+       "value": 3.1,
+       "z": 0.36
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": "2026 JUN",
+       "value": 3.0,
+       "z": 0.24
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": "2026 JUL",
+       "value": 3.2,
+       "z": 0.48
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": "2026 AUG",
+       "value": 3.4,
+       "z": 0.73
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": "2026 SEP",
+       "value": 3.9,
+       "z": 1.35
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": "2026 OCT",
+       "value": 4.2,
+       "z": 1.71
+      },
+      {
+       "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "underlying",
+   "label": "Underlying",
+   "rows": [
+    {
+     "series": "core_cpi",
+     "label": "CPI excluding energy, food, alcohol and tobacco, 12-month rate",
+     "short_label": "Core CPI",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-10",
+      "label": "2026 OCT",
+      "name": "October 2026",
+      "column": "2026-10",
+      "value": 2.8,
+      "z": 1.98
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 1.8792,
+      "sd": 0.464,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 1.8792,
+       "sd": 0.464,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 1.72,
+       "sd": 0.5313,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 2.0733,
+       "sd": 0.6685,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-11-18",
+      "next_release": "2026-12-16"
+     },
+     "data_through": "2026-10",
+     "data_through_label": "October 2026",
+     "source": {
+      "publisher": "ONS",
+      "dataset": "MM23",
+      "series_id": "DKO8"
+     },
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": "2025 DEC",
+       "value": 3.2,
+       "z": 2.85
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": "2026 JAN",
+       "value": 3.1,
+       "z": 2.63
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": "2026 FEB",
+       "value": 3.2,
+       "z": 2.85
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": "2026 MAR",
+       "value": 3.1,
+       "z": 2.63
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": "2026 APR",
+       "value": 2.5,
+       "z": 1.34
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": "2026 MAY",
+       "value": 2.6,
+       "z": 1.55
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": "2026 JUN",
+       "value": 2.6,
+       "z": 1.55
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": "2026 JUL",
+       "value": 2.6,
+       "z": 1.55
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": "2026 AUG",
+       "value": 2.6,
+       "z": 1.55
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": "2026 SEP",
+       "value": 2.8,
+       "z": 1.98
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": "2026 OCT",
+       "value": 2.8,
+       "z": 1.98
+      },
+      {
+       "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    },
+    {
+     "series": "cpi_services",
+     "label": "CPI services, 12-month rate",
+     "short_label": "Services CPI",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-10",
+      "label": "2026 OCT",
+      "name": "October 2026",
+      "column": "2026-10",
+      "value": 3.7,
+      "z": 5.45
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 2.5271,
+      "sd": 0.2151,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 2.5271,
+       "sd": 0.2151,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 2.495,
+       "sd": 0.2228,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 2.9542,
+       "sd": 0.6889,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-11-18",
+      "next_release": "2026-12-16"
+     },
+     "data_through": "2026-10",
+     "data_through_label": "October 2026",
+     "source": {
+      "publisher": "ONS",
+      "dataset": "MM23",
+      "series_id": "D7NN"
+     },
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": "2025 DEC",
+       "value": 4.5,
+       "z": 9.17
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": "2026 JAN",
+       "value": 4.4,
+       "z": 8.71
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": "2026 FEB",
+       "value": 4.3,
+       "z": 8.24
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": "2026 MAR",
+       "value": 4.5,
+       "z": 9.17
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": "2026 APR",
+       "value": 3.2,
+       "z": 3.13
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": "2026 MAY",
+       "value": 3.7,
+       "z": 5.45
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": "2026 JUN",
+       "value": 3.6,
+       "z": 4.99
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": "2026 JUL",
+       "value": 3.4,
+       "z": 4.06
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": "2026 AUG",
+       "value": 3.4,
+       "z": 4.06
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": "2026 SEP",
+       "value": 3.7,
+       "z": 5.45
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": "2026 OCT",
+       "value": 3.7,
+       "z": 5.45
+      },
+      {
+       "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    },
+    {
+     "series": "cpi_goods",
+     "label": "CPI goods, 12-month rate",
+     "short_label": "Goods CPI",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-10",
+      "label": "2026 OCT",
+      "name": "October 2026",
+      "column": "2026-10",
+      "value": 3.5,
+      "z": 1.33
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 1.3396,
+      "sd": 1.6215,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 1.3396,
+       "sd": 1.6215,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 0.6767,
+       "sd": 1.9726,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 1.595,
+       "sd": 1.9509,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-11-18",
+      "next_release": "2026-12-16"
+     },
+     "data_through": "2026-10",
+     "data_through_label": "October 2026",
+     "source": {
+      "publisher": "ONS",
+      "dataset": "MM23",
+      "series_id": "D7NM"
+     },
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": "2025 DEC",
+       "value": 2.2,
+       "z": 0.53
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": "2026 JAN",
+       "value": 1.6,
+       "z": 0.16
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": "2026 FEB",
+       "value": 1.6,
+       "z": 0.16
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": "2026 MAR",
+       "value": 2.1,
+       "z": 0.47
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": "2026 APR",
+       "value": 2.4,
+       "z": 0.65
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": "2026 MAY",
+       "value": 2.0,
+       "z": 0.41
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": "2026 JUN",
+       "value": 1.7,
+       "z": 0.22
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": "2026 JUL",
+       "value": 2.2,
+       "z": 0.53
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": "2026 AUG",
+       "value": 2.7,
+       "z": 0.84
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": "2026 SEP",
+       "value": 3.2,
+       "z": 1.15
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": "2026 OCT",
+       "value": 3.5,
+       "z": 1.33
+      },
+      {
+       "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "essentials",
+   "label": "Essentials",
+   "rows": [
+    {
+     "series": "cpi_food",
+     "label": "CPI food and non-alcoholic beverages, 12-month rate",
+     "short_label": "Food CPI",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-10",
+      "label": "2026 OCT",
+      "name": "October 2026",
+      "column": "2026-10",
+      "value": 0.9,
+      "z": 0.04
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 0.8208,
+      "sd": 2.0985,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 0.8208,
+       "sd": 2.0985,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 0.14,
+       "sd": 2.3289,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 1.6392,
+       "sd": 2.7076,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-11-18",
+      "next_release": "2026-12-16"
+     },
+     "data_through": "2026-10",
+     "data_through_label": "October 2026",
+     "source": {
+      "publisher": "ONS",
+      "dataset": "MM23",
+      "series_id": "D7G8"
+     },
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": "2025 DEC",
+       "value": 4.5,
+       "z": 1.75
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": "2026 JAN",
+       "value": 3.6,
+       "z": 1.32
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": "2026 FEB",
+       "value": 3.3,
+       "z": 1.18
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": "2026 MAR",
+       "value": 3.7,
+       "z": 1.37
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": "2026 APR",
+       "value": 3.0,
+       "z": 1.04
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": "2026 MAY",
+       "value": 2.2,
+       "z": 0.66
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": "2026 JUN",
+       "value": 1.7,
+       "z": 0.42
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": "2026 JUL",
+       "value": 1.3,
+       "z": 0.23
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": "2026 AUG",
+       "value": 1.3,
+       "z": 0.23
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": "2026 SEP",
+       "value": 1.3,
+       "z": 0.23
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": "2026 OCT",
+       "value": 0.9,
+       "z": 0.04
+      },
+      {
+       "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    },
+    {
+     "series": "cpi_energy",
+     "label": "CPI electricity, gas and other fuels, 12-month rate",
+     "short_label": "Household energy CPI",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-10",
+      "label": "2026 OCT",
+      "name": "October 2026",
+      "column": "2026-10",
+      "value": 7.8,
+      "z": 1.1
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 2.8562,
+      "sd": 4.4855,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 2.8562,
+       "sd": 4.4855,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 1.6183,
+       "sd": 4.7286,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 3.515,
+       "sd": 5.7501,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-11-18",
+      "next_release": "2026-12-16"
+     },
+     "data_through": "2026-10",
+     "data_through_label": "October 2026",
+     "source": {
+      "publisher": "ONS",
+      "dataset": "MM23",
+      "series_id": "D7GT"
+     },
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": "2025 DEC",
+       "value": 2.5,
+       "z": -0.08
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": "2026 JAN",
+       "value": 2.1,
+       "z": -0.17
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": "2026 FEB",
+       "value": 2.1,
+       "z": -0.17
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": "2026 MAR",
+       "value": 5.0,
+       "z": 0.48
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": "2026 APR",
+       "value": -5.7,
+       "z": -1.91
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": "2026 MAY",
+       "value": -6.2,
+       "z": -2.02
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": "2026 JUN",
+       "value": -6.6,
+       "z": -2.11
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": "2026 JUL",
+       "value": 5.0,
+       "z": 0.48
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": "2026 AUG",
+       "value": 6.0,
+       "z": 0.7
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": "2026 SEP",
+       "value": 7.8,
+       "z": 1.1
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": "2026 OCT",
+       "value": 7.8,
+       "z": 1.1
+      },
+      {
+       "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    },
+    {
+     "series": "cpi_motor_fuel",
+     "label": "CPI fuels and lubricants, 12-month rate",
+     "short_label": "Motor fuel CPI",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-10",
+      "label": "2026 OCT",
+      "name": "October 2026",
+      "column": "2026-10",
+      "value": 33.2,
+      "z": 4.4
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 3.4271,
+      "sd": 6.7653,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 3.4271,
+       "sd": 6.7653,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 0.1117,
+       "sd": 9.0508,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 2.83,
+       "sd": 9.6306,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-11-18",
+      "next_release": "2026-12-16"
+     },
+     "data_through": "2026-10",
+     "data_through_label": "October 2026",
+     "source": {
+      "publisher": "ONS",
+      "dataset": "MM23",
+      "series_id": "D7IO"
+     },
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": "2025 DEC",
+       "value": 0.9,
+       "z": -0.37
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": "2026 JAN",
+       "value": -2.2,
+       "z": -0.83
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": "2026 FEB",
+       "value": -4.6,
+       "z": -1.19
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": "2026 MAR",
+       "value": 4.9,
+       "z": 0.22
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": "2026 APR",
+       "value": 23.0,
+       "z": 2.89
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": "2026 MAY",
+       "value": 24.6,
+       "z": 3.13
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": "2026 JUN",
+       "value": 21.3,
+       "z": 2.64
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": "2026 JUL",
+       "value": 15.5,
+       "z": 1.78
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": "2026 AUG",
+       "value": 23.0,
+       "z": 2.89
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": "2026 SEP",
+       "value": 29.8,
+       "z": 3.9
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": "2026 OCT",
+       "value": 33.2,
+       "z": 4.4
+      },
+      {
+       "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    },
+    {
+     "series": "cpi_rents",
+     "label": "CPI actual rents for housing, 12-month rate",
+     "short_label": "Rents CPI",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-10",
+      "label": "2026 OCT",
+      "name": "October 2026",
+      "column": "2026-10",
+      "value": 4.3,
+      "z": 5.32
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 0.975,
+      "sd": 0.6252,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 0.975,
+       "sd": 0.6252,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 1.3533,
+       "sd": 0.9466,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 1.88,
+       "sd": 0.994,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-11-18",
+      "next_release": "2026-12-16"
+     },
+     "data_through": "2026-10",
+     "data_through_label": "October 2026",
+     "source": {
+      "publisher": "ONS",
+      "dataset": "MM23",
+      "series_id": "D7GQ"
+     },
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": "2025 DEC",
+       "value": 3.6,
+       "z": 4.2
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": "2026 JAN",
+       "value": 3.1,
+       "z": 3.4
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": "2026 FEB",
+       "value": 3.2,
+       "z": 3.56
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": "2026 MAR",
+       "value": 3.1,
+       "z": 3.4
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": "2026 APR",
+       "value": 3.5,
+       "z": 4.04
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": "2026 MAY",
+       "value": 3.4,
+       "z": 3.88
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": "2026 JUN",
+       "value": 3.4,
+       "z": 3.88
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": "2026 JUL",
+       "value": 4.1,
+       "z": 5.0
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": "2026 AUG",
+       "value": 4.2,
+       "z": 5.16
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": "2026 SEP",
+       "value": 4.2,
+       "z": 5.16
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": "2026 OCT",
+       "value": 4.3,
+       "z": 5.32
+      },
+      {
+       "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pipeline",
+   "label": "Pipeline",
+   "rows": [
+    {
+     "series": "ppi_output",
+     "label": "Output prices, manufactured products, change on a year earlier",
+     "short_label": "PPI output",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "pct_change_12m",
+     "transform_label": "Percentage change on a year earlier",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-10",
+      "label": "2026 OCT",
+      "name": "October 2026",
+      "column": "2026-10",
+      "value": 5.1211,
+      "z": 1.23
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 2.5681,
+      "sd": 2.0683,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 2.5681,
+       "sd": 2.0683,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 1.5081,
+       "sd": 2.8277,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 2.1753,
+       "sd": 2.9734,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-11-18",
+      "next_release": "2026-12-16"
+     },
+     "data_through": "2026-10",
+     "data_through_label": "October 2026",
+     "source": {
+      "publisher": "ONS",
+      "dataset": "PPI",
+      "series_id": "GB7S"
+     },
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": "2025 DEC",
+       "value": 3.2166,
+       "z": 0.31
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": "2026 JAN",
+       "value": 2.5568,
+       "z": -0.01
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": "2026 FEB",
+       "value": 1.7705,
+       "z": -0.39
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": "2026 MAR",
+       "value": 3.1117,
+       "z": 0.26
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": "2026 APR",
+       "value": 4.0845,
+       "z": 0.73
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": "2026 MAY",
+       "value": 3.7789,
+       "z": 0.59
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": "2026 JUN",
+       "value": 3.4916,
+       "z": 0.45
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": "2026 JUL",
+       "value": 3.4028,
+       "z": 0.4
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": "2026 AUG",
+       "value": 3.9501,
+       "z": 0.67
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": "2026 SEP",
+       "value": 4.7091,
+       "z": 1.04
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": "2026 OCT",
+       "value": 5.1211,
+       "z": 1.23
+      },
+      {
+       "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    },
+    {
+     "series": "ppi_input",
+     "label": "Input prices, manufacturing, change on a year earlier",
+     "short_label": "PPI input",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "pct_change_12m",
+     "transform_label": "Percentage change on a year earlier",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-10",
+      "label": "2026 OCT",
+      "name": "October 2026",
+      "column": "2026-10",
+      "value": 10.7918,
+      "z": 1.52
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 4.3089,
+      "sd": 4.2571,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 4.3089,
+       "sd": 4.2571,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 2.3429,
+       "sd": 5.4945,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 2.6553,
+       "sd": 5.2631,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-11-18",
+      "next_release": "2026-12-16"
+     },
+     "data_through": "2026-10",
+     "data_through_label": "October 2026",
+     "source": {
+      "publisher": "ONS",
+      "dataset": "PPI",
+      "series_id": "GHIP"
+     },
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": "2025 DEC",
+       "value": 0.4499,
+       "z": -0.91
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": "2026 JAN",
+       "value": -0.1908,
+       "z": -1.06
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": "2026 FEB",
+       "value": 0.7006,
+       "z": -0.85
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": "2026 MAR",
+       "value": 5.4917,
+       "z": 0.28
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": "2026 APR",
+       "value": 8.0357,
+       "z": 0.88
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": "2026 MAY",
+       "value": 9.2308,
+       "z": 1.16
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": "2026 JUN",
+       "value": 7.2529,
+       "z": 0.69
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": "2026 JUL",
+       "value": 6.1902,
+       "z": 0.44
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": "2026 AUG",
+       "value": 6.6964,
+       "z": 0.56
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": "2026 SEP",
+       "value": 8.2908,
+       "z": 0.94
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": "2026 OCT",
+       "value": 10.7918,
+       "z": 1.52
+      },
+      {
+       "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    },
+    {
+     "series": "import_prices",
+     "label": "Import prices, total trade, change on a year earlier",
+     "short_label": "Import prices",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "pct_change_12m",
+     "transform_label": "Percentage change on a year earlier",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-10",
+      "label": "2026 OCT",
+      "name": "October 2026",
+      "column": "2026-10",
+      "value": 11.1582,
+      "z": 1.63
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 4.25,
+      "sd": 4.2274,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 4.25,
+       "sd": 4.2274,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 2.2914,
+       "sd": 5.4728,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 2.1891,
+       "sd": 4.9795,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-11-18",
+      "next_release": "2026-12-16"
+     },
+     "data_through": "2026-10",
+     "data_through_label": "October 2026",
+     "source": {
+      "publisher": "ONS",
+      "dataset": "PPI",
+      "series_id": "GD74"
+     },
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": "2025 DEC",
+       "value": 0.9233,
+       "z": -0.79
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": "2026 JAN",
+       "value": -0.7676,
+       "z": -1.19
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": "2026 FEB",
+       "value": 0.5618,
+       "z": -0.87
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": "2026 MAR",
+       "value": 5.2669,
+       "z": 0.24
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": "2026 APR",
+       "value": 9.47,
+       "z": 1.23
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": "2026 MAY",
+       "value": 11.0952,
+       "z": 1.62
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": "2026 JUN",
+       "value": 8.8445,
+       "z": 1.09
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": "2026 JUL",
+       "value": 5.5046,
+       "z": 0.3
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": "2026 AUG",
+       "value": 7.431,
+       "z": 0.75
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": "2026 SEP",
+       "value": 10.3399,
+       "z": 1.44
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": "2026 OCT",
+       "value": 11.1582,
+       "z": 1.63
+      },
+      {
+       "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expectations",
+   "label": "Expectations",
+   "rows": [
+    {
+     "series": "ias_expect",
+     "label": "Public's expected inflation over the next 12 months (median)",
+     "short_label": "Public inflation expectations",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "Q",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-11",
+      "label": "Nov 2026",
+      "name": "November 2026",
+      "column": "2026-11",
+      "value": 3.472,
+      "z": 1.53
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 2.8062,
+      "sd": 0.4343,
+      "n": 16,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 2.8062,
+       "sd": 0.4343,
+       "n": 16,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 2.65,
+       "sd": 0.5042,
+       "n": 20,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 3.0225,
+       "sd": 0.6339,
+       "n": 40,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": null,
+      "next_release": null
+     },
+     "data_through": "2026-11",
+     "data_through_label": "November 2026",
+     "source": {
+      "publisher": "Bank of England / Ipsos",
+      "dataset": "Inflation Attitudes Survey, long-run summary",
+      "series_id": "LONG-RUN: Q2a 'Median'"
+     },
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-01",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": "Feb 2026",
+       "value": 3.216,
+       "z": 0.94
+      },
+      {
+       "period": "2026-03",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-04",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": "May 2026",
+       "value": 3.963,
+       "z": 2.66
+      },
+      {
+       "period": "2026-06",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-07",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": "Aug 2026",
+       "value": 3.222,
+       "z": 0.96
+      },
+      {
+       "period": "2026-09",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-10",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-11",
+       "source_period": "2026-11",
+       "label": "Nov 2026",
+       "value": 3.472,
+       "z": 1.53
+      }
+     ]
+    },
+    {
+     "series": "dmp_price_expect",
+     "label": "Firms' expected own-price growth over the next year (3-month average)",
+     "short_label": "Firms price expectations",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "M",
+     "period_convention": "end_month_of_3m_average",
+     "coloured": true,
+     "latest": {
+      "period": "2026-11",
+      "label": "Nov-26",
+      "name": "September to November 2026",
+      "column": "2026-11",
+      "value": 3.758,
+      "z": 7.13
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 2.4431,
+      "sd": 0.1845,
+      "n": 36,
+      "short": true,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 2.4431,
+       "sd": 0.1845,
+       "n": 36,
+       "short": true,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": [
+        "Short baseline: 2017-19"
+       ]
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 2.4431,
+       "sd": 0.1845,
+       "n": 36,
+       "short": true,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": [
+        "Short baseline: 2017-19"
+       ]
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 2.4431,
+       "sd": 0.1845,
+       "n": 36,
+       "short": true,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": [
+        "Short baseline: 2017-19"
+       ]
+      }
+     },
+     "flags": [
+      "Short baseline: 2017-19"
+     ],
+     "status": "ok",
+     "release": {
+      "last_release": null,
+      "next_release": null
+     },
+     "data_through": "2026-11",
+     "data_through_label": "September to November 2026",
+     "source": {
+      "publisher": "Decision Maker Panel (Bank of England, Stanford, Nottingham)",
+      "dataset": "Monthly DMP data",
+      "series_id": "Price growth: expected, 3 month average"
+     },
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": "Dec-25",
+       "value": 3.61,
+       "z": 6.32
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": "Jan-26",
+       "value": 3.508,
+       "z": 5.77
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": "Feb-26",
+       "value": 3.427,
+       "z": 5.33
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": "Mar-26",
+       "value": 3.433,
+       "z": 5.37
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": "Apr-26",
+       "value": 3.761,
+       "z": 7.14
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": "May-26",
+       "value": 3.983,
+       "z": 8.35
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": "Jun-26",
+       "value": 4.16,
+       "z": 9.31
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": "Jul-26",
+       "value": 3.912,
+       "z": 7.96
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": "Aug-26",
+       "value": 3.806,
+       "z": 7.39
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": "Sep-26",
+       "value": 3.716,
+       "z": 6.9
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": "Oct-26",
+       "value": 3.825,
+       "z": 7.49
+      },
+      {
+       "period": "2026-11",
+       "source_period": "2026-11",
+       "label": "Nov-26",
+       "value": 3.758,
+       "z": 7.13
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "who_it_hits",
+   "label": "Who it hits",
+   "rows": [
+    {
+     "series": "hci_all",
+     "label": "Household Costs Indices, all households, 12-month rate",
+     "short_label": "HCI all households",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-09",
+      "label": "Sep-2026 [p]",
+      "name": "September 2026",
+      "column": "2026-09",
+      "value": 3.9,
+      "z": 2.38
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 1.9292,
+      "sd": 0.8264,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 1.9292,
+       "sd": 0.8264,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 1.525,
+       "sd": 1.1016,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 2.2758,
+       "sd": 1.367,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-11-27",
+      "next_release": "2027-02-25"
+     },
+     "data_through": "2026-09",
+     "data_through_label": "September 2026",
+     "source": {
+      "publisher": "ONS",
+      "dataset": "HCI for UK household groups (reference tables)",
+      "series_id": "Table 23: 'All Households', all items"
+     },
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": "Dec-2025",
+       "value": 3.6,
+       "z": 2.02
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": "Jan-2026 [p]",
+       "value": 3.3,
+       "z": 1.66
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": "Feb-2026 [p]",
+       "value": 3.2,
+       "z": 1.54
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": "Mar-2026 [p]",
+       "value": 3.6,
+       "z": 2.02
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": "Apr-2026 [p]",
+       "value": 3.0,
+       "z": 1.3
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": "May-2026 [p]",
+       "value": 3.0,
+       "z": 1.3
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": "Jun-2026 [p]",
+       "value": 2.8,
+       "z": 1.05
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": "Jul-2026 [p]",
+       "value": 3.2,
+       "z": 1.54
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": "Aug-2026 [p]",
+       "value": 3.4,
+       "z": 1.78
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": "Sep-2026 [p]",
+       "value": 3.9,
+       "z": 2.38
+      },
+      {
+       "period": "2026-10",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    },
+    {
+     "series": "hci_decile_1",
+     "label": "Household Costs Indices, lowest-income tenth, 12-month rate",
+     "short_label": "HCI lowest-income tenth",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-09",
+      "label": "Sep-2026 [p]",
+      "name": "September 2026",
+      "column": "2026-09",
+      "value": 4.1,
+      "z": 2.39
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 1.9417,
+      "sd": 0.9013,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 1.9417,
+       "sd": 0.9013,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 1.5583,
+       "sd": 1.1175,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 2.3933,
+       "sd": 1.4328,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-11-27",
+      "next_release": "2027-02-25"
+     },
+     "data_through": "2026-09",
+     "data_through_label": "September 2026",
+     "source": {
+      "publisher": "ONS",
+      "dataset": "HCI for UK household groups (reference tables)",
+      "series_id": "Table 3: 'Decile 1', all items"
+     },
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": "Dec-2025",
+       "value": 3.7,
+       "z": 1.95
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": "Jan-2026 [p]",
+       "value": 3.3,
+       "z": 1.51
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": "Feb-2026 [p]",
+       "value": 3.3,
+       "z": 1.51
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": "Mar-2026 [p]",
+       "value": 3.7,
+       "z": 1.95
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": "Apr-2026 [p]",
+       "value": 3.0,
+       "z": 1.17
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": "May-2026 [p]",
+       "value": 2.9,
+       "z": 1.06
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": "Jun-2026 [p]",
+       "value": 2.7,
+       "z": 0.84
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": "Jul-2026 [p]",
+       "value": 3.5,
+       "z": 1.73
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": "Aug-2026 [p]",
+       "value": 3.7,
+       "z": 1.95
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": "Sep-2026 [p]",
+       "value": 4.1,
+       "z": 2.39
+      },
+      {
+       "period": "2026-10",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    },
+    {
+     "series": "hci_decile_10",
+     "label": "Household Costs Indices, highest-income tenth, 12-month rate",
+     "short_label": "HCI highest-income tenth",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-09",
+      "label": "Sep-2026 [p]",
+      "name": "September 2026",
+      "column": "2026-09",
+      "value": 3.6,
+      "z": 2.09
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 2.0708,
+      "sd": 0.7325,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 2.0708,
+       "sd": 0.7325,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 1.6733,
+       "sd": 1.0371,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 2.29,
+       "sd": 1.2925,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-11-27",
+      "next_release": "2027-02-25"
+     },
+     "data_through": "2026-09",
+     "data_through_label": "September 2026",
+     "source": {
+      "publisher": "ONS",
+      "dataset": "HCI for UK household groups (reference tables)",
+      "series_id": "Table 3: 'Decile 10', all items"
+     },
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": "Dec-2025",
+       "value": 3.6,
+       "z": 2.09
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": "Jan-2026 [p]",
+       "value": 3.3,
+       "z": 1.68
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": "Feb-2026 [p]",
+       "value": 3.3,
+       "z": 1.68
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": "Mar-2026 [p]",
+       "value": 3.6,
+       "z": 2.09
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": "Apr-2026 [p]",
+       "value": 2.9,
+       "z": 1.13
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": "May-2026 [p]",
+       "value": 2.9,
+       "z": 1.13
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": "Jun-2026 [p]",
+       "value": 2.8,
+       "z": 1.0
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": "Jul-2026 [p]",
+       "value": 3.0,
+       "z": 1.27
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": "Aug-2026 [p]",
+       "value": 3.2,
+       "z": 1.54
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": "Sep-2026 [p]",
+       "value": 3.6,
+       "z": 2.09
+      },
+      {
+       "period": "2026-10",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    },
+    {
+     "series": "hci_retired",
+     "label": "Household Costs Indices, retired households, 12-month rate",
+     "short_label": "HCI retired",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-09",
+      "label": "Sep-2026 [p]",
+      "name": "September 2026",
+      "column": "2026-09",
+      "value": 3.7,
+      "z": 1.77
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 2.0312,
+      "sd": 0.9444,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 2.0312,
+       "sd": 0.9444,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 1.5917,
+       "sd": 1.2251,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 2.36,
+       "sd": 1.4367,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-11-27",
+      "next_release": "2027-02-25"
+     },
+     "data_through": "2026-09",
+     "data_through_label": "September 2026",
+     "source": {
+      "publisher": "ONS",
+      "dataset": "HCI for UK household groups (reference tables)",
+      "series_id": "Table 13: 'Retired', all items"
+     },
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": "Dec-2025",
+       "value": 3.5,
+       "z": 1.56
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": "Jan-2026 [p]",
+       "value": 3.2,
+       "z": 1.24
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": "Feb-2026 [p]",
+       "value": 3.2,
+       "z": 1.24
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": "Mar-2026 [p]",
+       "value": 3.6,
+       "z": 1.66
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": "Apr-2026 [p]",
+       "value": 2.8,
+       "z": 0.81
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": "May-2026 [p]",
+       "value": 2.7,
+       "z": 0.71
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": "Jun-2026 [p]",
+       "value": 2.5,
+       "z": 0.5
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": "Jul-2026 [p]",
+       "value": 3.1,
+       "z": 1.13
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": "Aug-2026 [p]",
+       "value": 3.3,
+       "z": 1.34
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": "Sep-2026 [p]",
+       "value": 3.7,
+       "z": 1.77
+      },
+      {
+       "period": "2026-10",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    },
+    {
+     "series": "hci_private_renter",
+     "label": "Household Costs Indices, private renters, 12-month rate",
+     "short_label": "HCI private renters",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-09",
+      "label": "Sep-2026 [p]",
+      "name": "September 2026",
+      "column": "2026-09",
+      "value": 3.9,
+      "z": 3.35
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 1.9417,
+      "sd": 0.5838,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 1.9417,
+       "sd": 0.5838,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 1.6217,
+       "sd": 0.832,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 2.1392,
+       "sd": 1.0501,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-11-27",
+      "next_release": "2027-02-25"
+     },
+     "data_through": "2026-09",
+     "data_through_label": "September 2026",
+     "source": {
+      "publisher": "ONS",
+      "dataset": "HCI for UK household groups (reference tables)",
+      "series_id": "Table 8: 'Private renter', all items"
+     },
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": "Dec-2025",
+       "value": 3.8,
+       "z": 3.18
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": "Jan-2026 [p]",
+       "value": 3.4,
+       "z": 2.5
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": "Feb-2026 [p]",
+       "value": 3.4,
+       "z": 2.5
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": "Mar-2026 [p]",
+       "value": 3.7,
+       "z": 3.01
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": "Apr-2026 [p]",
+       "value": 3.1,
+       "z": 1.98
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": "May-2026 [p]",
+       "value": 3.2,
+       "z": 2.16
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": "Jun-2026 [p]",
+       "value": 3.0,
+       "z": 1.81
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": "Jul-2026 [p]",
+       "value": 3.3,
+       "z": 2.33
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": "Aug-2026 [p]",
+       "value": 3.5,
+       "z": 2.67
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": "Sep-2026 [p]",
+       "value": 3.9,
+       "z": 3.35
+      },
+      {
+       "period": "2026-10",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "omitted_groups": [],
+ "data_through": "October 2026",
+ "data_through_period": "2026-10",
+ "content_hash": "sha256:dc0e1e952f91d7169a1bcdebfca933eb91be630570d2792c8744ccaf67f1436f",
+ "generated_at": "2026-12-14T11:25:28Z"
+}

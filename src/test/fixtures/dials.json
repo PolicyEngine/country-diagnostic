@@ -1,0 +1,225 @@
+[
+ {
+  "id": "dial-prices",
+  "series": "cpi",
+  "label": "CPI, 12-month rate",
+  "unit": "percent",
+  "decimals": 1,
+  "value": 3.6,
+  "period": "2026-10",
+  "data_through": "2026-10",
+  "previous": {
+   "value": 3.5,
+   "period": "2026-09"
+  },
+  "change_text": "unused",
+  "scale": {
+   "min": 0,
+   "max": 10
+  },
+  "references": [
+   {
+    "kind": "target",
+    "value": 2.0,
+    "label": "2% target"
+   },
+   {
+    "kind": "baseline_band",
+    "value": 1.91,
+    "low": 1.05,
+    "high": 2.77,
+    "label": "2016-19 average \u00b1 1 SD"
+   },
+   {
+    "kind": "obr_forecast",
+    "value": 3.4,
+    "label": "OBR October 2026 forecast for this quarter"
+   }
+  ],
+  "sparkline": [
+   {
+    "period": "2024-11",
+    "value": 3.9
+   },
+   {
+    "period": "2024-12",
+    "value": 3.9
+   },
+   {
+    "period": "2025-01",
+    "value": 3.8
+   },
+   {
+    "period": "2025-02",
+    "value": 3.8
+   },
+   {
+    "period": "2025-03",
+    "value": 3.7
+   },
+   {
+    "period": "2025-04",
+    "value": 3.7
+   },
+   {
+    "period": "2025-05",
+    "value": 3.6
+   },
+   {
+    "period": "2025-06",
+    "value": 3.6
+   },
+   {
+    "period": "2025-07",
+    "value": 3.5
+   },
+   {
+    "period": "2025-08",
+    "value": 3.5
+   },
+   {
+    "period": "2025-09",
+    "value": 3.4
+   },
+   {
+    "period": "2025-10",
+    "value": 3.3
+   },
+   {
+    "period": "2025-11",
+    "value": 3.3
+   },
+   {
+    "period": "2025-12",
+    "value": 3.2
+   },
+   {
+    "period": "2026-01",
+    "value": 3.1
+   },
+   {
+    "period": "2026-02",
+    "value": 3.1
+   },
+   {
+    "period": "2026-03",
+    "value": 3.0
+   },
+   {
+    "period": "2026-04",
+    "value": 2.9
+   },
+   {
+    "period": "2026-05",
+    "value": 2.9
+   },
+   {
+    "period": "2026-06",
+    "value": 2.9
+   },
+   {
+    "period": "2026-07",
+    "value": 2.8
+   },
+   {
+    "period": "2026-08",
+    "value": 2.8
+   },
+   {
+    "period": "2026-09",
+    "value": 3.5
+   },
+   {
+    "period": "2026-10",
+    "value": 3.6
+   }
+  ],
+  "how_it_works": {
+   "definition": "The change in consumer prices over 12 months.",
+   "source": "ONS, series D7G7"
+  }
+ },
+ {
+  "id": "dial-jobs",
+  "series": "unemp_rate",
+  "label": "Unemployment rate (16+)",
+  "unit": "percent",
+  "value": 4.8,
+  "period": "2026-09",
+  "period_label": "July to September 2026",
+  "data_through": "2026-09",
+  "previous": {
+   "value": 4.7,
+   "period": "2026-08",
+   "period_label": "June to August 2026"
+  },
+  "scale": {
+   "min": 2,
+   "max": 10
+  },
+  "references": [
+   {
+    "kind": "baseline_band",
+    "value": 4.4,
+    "low": 3.9,
+    "high": 4.9,
+    "label": "2016-19 average \u00b1 1 SD"
+   },
+   {
+    "kind": "obr_forecast",
+    "value": 4.9,
+    "label": "OBR forecast"
+   }
+  ],
+  "sparkline": []
+ },
+ {
+  "id": "dial-pay",
+  "series": "real_regular",
+  "label": "Real regular pay growth",
+  "unit": "percent",
+  "value": 0.9,
+  "period": "2026-09",
+  "previous": {
+   "value": 1.4,
+   "period": "2026-08"
+  },
+  "scale": {
+   "min": -4,
+   "max": 6
+  },
+  "references": [
+   {
+    "kind": "zero_line"
+   }
+  ],
+  "sparkline": []
+ },
+ {
+  "id": "dial-growth",
+  "series": "gdp_3m3m",
+  "label": "GDP, 3 months on the previous 3",
+  "unit": "percent",
+  "value": 2.1,
+  "period": "2026-09",
+  "previous": {
+   "value": 0.2,
+   "period": "2026-08"
+  },
+  "scale": {
+   "min": -1.5,
+   "max": 1.5
+  },
+  "references": [
+   {
+    "kind": "zero_line"
+   },
+   {
+    "kind": "obr_forecast",
+    "value": 0.3,
+    "label": "OBR forecast"
+   }
+  ],
+  "sparkline": []
+ }
+]

@@ -1,0 +1,59 @@
+/* PolicyEngine's white mark left of the title (TitleMark), and the
+   overview's side tab on the window's edge (EdgeAboutTab), in HomeButton.jsx */
+.title-head {
+  grid-area: title;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+/* The mark's link to PolicyEngine's home page: a soft white tint behind
+   it on hover, a white ring on keyboard focus */
+.title-mark-link {
+  display: flex;
+  flex: none;
+  padding: 4px;
+  margin: -4px;
+  border-radius: 8px;
+  transition: background-color var(--motion-fast) ease;
+}
+
+.title-mark-link:hover {
+  background: var(--band-ink-hover);
+}
+
+.title-mark-link:active {
+  background: var(--band-ink-active);
+}
+
+.title-mark-link:focus-visible {
+  outline: 2px solid var(--band-ink);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .title-mark-link {
+    transition: none;
+  }
+}
+
+/* The mark itself */
+.title-mark {
+  display: block;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+@media (max-width: 768px) {
+  .title-head {
+    gap: 10px;
+  }
+
+  .title-mark {
+    width: 24px;
+    height: 24px;
+  }
+}

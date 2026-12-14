@@ -1,0 +1,112 @@
+import HeatMap from "../heatmap/HeatMap";
+import SeriesCard from "../cards/SeriesCard";
+import GroupsCard from "../cards/GroupsCard";
+import HciGroupsCard from "../cards/HciGroupsCard";
+import ForecastVintagesChart from "../charts/ForecastVintagesChart";
+import { BorrowingAgainstForecast, BorrowingYearToDate, ForecastComparisonTable } from "../cards/PublicFinanceCards";
+import {
+  ExampleFamily,
+  FiscalDragCounts,
+  FiscalDragThresholds,
+  TripleLockHistory,
+  TripleLockNow,
+  UpratingHistory,
+  UpratingNow,
+} from "../cards/HouseholdCards";
+import MethodsContent from "../methods/MethodsContent";
+import Placeholder from "./Placeholder";
+
+// Card kinds that take the full width: many lines or years need the room
+// (vintages, uprating history), and a card of a few figures or a table
+// paired with a chart left a large empty area in the shorter one (paired
+// cards share row heights)
+export const FULL_WIDTH_KINDS = new Set([
+  "vintages",
+  "uprating_now",
+  "uprating_history",
+  "example_family",
+  "triple_lock_now",
+  "fytd_forecast",
+  "forecast_table",
+  "fiscal_drag_counts",
+]);
+
+/**
+ * The cards in their order as runs: consecutive full-width cards in one
+ * stack, consecutive paired cards in one grid.
+ */
+export function cardRuns(cards) {
+  const runs = [];
+  for (const card of cards) {
+    const wide = FULL_WIDTH_KINDS.has(card.kind);
+    const last = runs.at(-1);
+    if (last && last.wide === wide) last.cards.push(card);
+    else runs.push({ wide, cards: [card] });
+  }
+  return runs;
+}
+
+/** Each card kind's component (utils/views.js `kind`). */
+export const CARD_KINDS = {
+  series: SeriesCard,
+  groups: GroupsCard,
+  hci_groups: HciGroupsCard,
+  vintages: ForecastVintagesChart,
+  fytd: BorrowingYearToDate,
+  fytd_forecast: BorrowingAgainstForecast,
+  forecast_table: ForecastComparisonTable,
+  uprating_now: UpratingNow,
+  uprating_history: UpratingHistory,
+  example_family: ExampleFamily,
+  triple_lock_now: TripleLockNow,
+  triple_lock_history: TripleLockHistory,
+  fiscal_drag_thresholds: FiscalDragThresholds,
+  fiscal_drag_counts: FiscalDragCounts,
+};
+
+/** A card's element id from its tab and title ("prices-cpi-cpih-and-rpi"). */
+export const cardId = (section, card) =>
+  card.id ??
+  `${section.value}-${card.title}`
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
+/**
+ * A topic tab's (or sub-tab's) content, in the takeaway, evidence, detail
+ * order (PLAN.md section 4): the heat map across the page, then the chart
+ * cards two to a row, each drawn by its kind's component (CARD_KINDS).
+ * Each card is a direct child of the grid, so paired cards line up.
+ *
+ * @param {Object} props
+ * @param {import("../../utils/views").Section} props.section
+ */
+export default function TopicContent({ section }) {
+  if (section.value === "methods") return <MethodsContent />;
+  const cards = section.cards ?? [];
+  const render = (card) => {
+    const Card = CARD_KINDS[card.kind];
+    const spec = { ...card, id: cardId(section, card), icon: card.icon ?? section.icon };
+    return Card ? <Card key={spec.id} card={spec} /> : <Placeholder key={spec.id} title={card.title} icon={section.icon} line={card.line} />;
+  };
+  return (
+    <div className="results-container">
+      {section.heatMap?.length > 0 && (
+        <section className="report-section charts-stack" aria-label={`${section.label}: heat map`}>
+          <HeatMap tab={section.heatMapTab ?? section.value} label={section.label} />
+        </section>
+      )}
+      {cardRuns(cards).map((run, i) =>
+        run.wide ? (
+          <section key={i} className="report-section charts-stack" aria-label={`${section.label}: charts`}>
+            {run.cards.map(render)}
+          </section>
+        ) : (
+          <section key={i} className="report-section charts-grid" aria-label={`${section.label}: charts`}>
+            {run.cards.map(render)}
+          </section>
+        ),
+      )}
+    </div>
+  );
+}

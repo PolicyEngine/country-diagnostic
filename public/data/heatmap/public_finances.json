@@ -1,0 +1,1565 @@
+{
+ "tab": "public_finances",
+ "label": "Public finances",
+ "baseline": {
+  "start": "2016-01",
+  "end": "2019-12",
+  "window": "2016-19",
+  "sd_ddof": 1,
+  "min_observations": {
+   "M": 24,
+   "Q": 8
+  },
+  "clamp": 3.0
+ },
+ "baseline_windows": {
+  "2016-19": {
+   "start": "2016-01",
+   "end": "2019-12"
+  },
+  "2015-19": {
+   "start": "2015-01",
+   "end": "2019-12"
+  },
+  "2010-19": {
+   "start": "2010-01",
+   "end": "2019-12"
+  }
+ },
+ "columns": [
+  "2025-11",
+  "2025-12",
+  "2026-01",
+  "2026-02",
+  "2026-03",
+  "2026-04",
+  "2026-05",
+  "2026-06",
+  "2026-07",
+  "2026-08",
+  "2026-09",
+  "2026-10"
+ ],
+ "groups": [
+  {
+   "id": "borrowing",
+   "label": "Borrowing",
+   "rows": [
+    {
+     "series": "psnb",
+     "label": "Public sector net borrowing excluding public sector banks, 12 months to date, % of GDP",
+     "short_label": "Borrowing",
+     "unit": "percent_of_gdp",
+     "decimals": 1,
+     "transform": "rolling_12m_sum_pct_gdp",
+     "transform_label": "Sum over the latest 12 months, as a percentage of nominal GDP over the same months",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-10",
+      "label": "2026 OCT",
+      "name": "October 2026",
+      "column": "2026-10",
+      "value": 4.0397,
+      "z": 1.74
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 2.8516,
+      "sd": 0.6832,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 2.8516,
+       "sd": 0.6832,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 3.2649,
+       "sd": 1.0393,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 5.4082,
+       "sd": 2.5053,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [
+      "Nominal GDP (YBHA) is published to 2026-09; later months hold the latest quarter's GDP flat in the denominator."
+     ],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-11-20",
+      "next_release": "2026-12-22"
+     },
+     "data_through": "2026-10",
+     "data_through_label": "October 2026",
+     "source": {
+      "publisher": "ONS",
+      "dataset": "PUSF",
+      "series_id": "DZLS"
+     },
+     "cells": [
+      {
+       "period": "2025-11",
+       "source_period": "2025-11",
+       "label": "2025 NOV",
+       "value": 5.1749,
+       "z": 3.4
+      },
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": "2025 DEC",
+       "value": 4.9782,
+       "z": 3.11
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": "2026 JAN",
+       "value": 4.4054,
+       "z": 2.27
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": "2026 FEB",
+       "value": 4.4295,
+       "z": 2.31
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": "2026 MAR",
+       "value": 4.3689,
+       "z": 2.22
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": "2026 APR",
+       "value": 4.4508,
+       "z": 2.34
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": "2026 MAY",
+       "value": 4.4624,
+       "z": 2.36
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": "2026 JUN",
+       "value": 4.0863,
+       "z": 1.81
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": "2026 JUL",
+       "value": 4.0159,
+       "z": 1.7
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": "2026 AUG",
+       "value": 4.0358,
+       "z": 1.73
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": "2026 SEP",
+       "value": 4.025,
+       "z": 1.72
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": "2026 OCT",
+       "value": 4.0397,
+       "z": 1.74
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "debt",
+   "label": "Debt",
+   "rows": [
+    {
+     "series": "psnd_ex_boe",
+     "label": "Public sector net debt excluding public sector banks and the Bank of England, % of GDP",
+     "short_label": "Net debt ex BoE",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-10",
+      "label": "2026 OCT",
+      "name": "October 2026",
+      "column": "2026-10",
+      "value": 91.7,
+      "z": 6.54
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 74.4396,
+      "sd": 2.6374,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 74.4396,
+       "sd": 2.6374,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 75.2917,
+       "sd": 2.9236,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 73.9825,
+       "sd": 3.9445,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-11-20",
+      "next_release": "2026-12-22"
+     },
+     "data_through": "2026-10",
+     "data_through_label": "October 2026",
+     "source": {
+      "publisher": "ONS",
+      "dataset": "PUSF",
+      "series_id": "CPOA"
+     },
+     "cells": [
+      {
+       "period": "2025-11",
+       "source_period": "2025-11",
+       "label": "2025 NOV",
+       "value": 89.6,
+       "z": 5.75
+      },
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": "2025 DEC",
+       "value": 90.0,
+       "z": 5.9
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": "2026 JAN",
+       "value": 88.2,
+       "z": 5.22
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": "2026 FEB",
+       "value": 88.3,
+       "z": 5.26
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": "2026 MAR",
+       "value": 88.8,
+       "z": 5.44
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": "2026 APR",
+       "value": 89.1,
+       "z": 5.56
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": "2026 MAY",
+       "value": 89.8,
+       "z": 5.82
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": "2026 JUN",
+       "value": 90.4,
+       "z": 6.05
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": "2026 JUL",
+       "value": 90.3,
+       "z": 6.01
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": "2026 AUG",
+       "value": 90.4,
+       "z": 6.05
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": "2026 SEP",
+       "value": 91.1,
+       "z": 6.32
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": "2026 OCT",
+       "value": 91.7,
+       "z": 6.54
+      }
+     ]
+    },
+    {
+     "series": "psnd_ex",
+     "label": "Public sector net debt excluding public sector banks, % of GDP",
+     "short_label": "Net debt",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-10",
+      "label": "2026 OCT",
+      "name": "October 2026",
+      "column": "2026-10",
+      "value": 95.8,
+      "z": 12.03
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 81.1083,
+      "sd": 1.2212,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 81.1083,
+       "sd": 1.2212,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 81.125,
+       "sd": 1.1135,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 77.4608,
+       "sd": 5.1272,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-11-20",
+      "next_release": "2026-12-22"
+     },
+     "data_through": "2026-10",
+     "data_through_label": "October 2026",
+     "source": {
+      "publisher": "ONS",
+      "dataset": "PUSF",
+      "series_id": "HF6X"
+     },
+     "cells": [
+      {
+       "period": "2025-11",
+       "source_period": "2025-11",
+       "label": "2025 NOV",
+       "value": 94.5,
+       "z": 10.97
+      },
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": "2025 DEC",
+       "value": 94.2,
+       "z": 10.72
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": "2026 JAN",
+       "value": 92.1,
+       "z": 9.0
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": "2026 FEB",
+       "value": 92.3,
+       "z": 9.16
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": "2026 MAR",
+       "value": 93.0,
+       "z": 9.74
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": "2026 APR",
+       "value": 93.4,
+       "z": 10.07
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": "2026 MAY",
+       "value": 94.3,
+       "z": 10.8
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": "2026 JUN",
+       "value": 94.7,
+       "z": 11.13
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": "2026 JUL",
+       "value": 94.1,
+       "z": 10.64
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": "2026 AUG",
+       "value": 93.9,
+       "z": 10.47
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": "2026 SEP",
+       "value": 94.6,
+       "z": 11.05
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": "2026 OCT",
+       "value": 95.8,
+       "z": 12.03
+      }
+     ]
+    },
+    {
+     "series": "psnfl",
+     "label": "Public sector net financial liabilities, % of GDP",
+     "short_label": "Net financial liabilities",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-10",
+      "label": "2026 OCT",
+      "name": "October 2026",
+      "column": "2026-10",
+      "value": 84.5,
+      "z": 5.37
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 70.175,
+      "sd": 2.6671,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 70.175,
+       "sd": 2.6671,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 70.6,
+       "sd": 2.5571,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 67.4233,
+       "sd": 5.5298,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-11-20",
+      "next_release": "2026-12-22"
+     },
+     "data_through": "2026-10",
+     "data_through_label": "October 2026",
+     "source": {
+      "publisher": "ONS",
+      "dataset": "PUSF",
+      "series_id": "CPOE"
+     },
+     "cells": [
+      {
+       "period": "2025-11",
+       "source_period": "2025-11",
+       "label": "2025 NOV",
+       "value": 82.7,
+       "z": 4.7
+      },
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": "2025 DEC",
+       "value": 82.3,
+       "z": 4.55
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": "2026 JAN",
+       "value": 80.2,
+       "z": 3.76
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": "2026 FEB",
+       "value": 80.5,
+       "z": 3.87
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": "2026 MAR",
+       "value": 81.2,
+       "z": 4.13
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": "2026 APR",
+       "value": 81.7,
+       "z": 4.32
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": "2026 MAY",
+       "value": 82.7,
+       "z": 4.7
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": "2026 JUN",
+       "value": 83.1,
+       "z": 4.85
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": "2026 JUL",
+       "value": 82.5,
+       "z": 4.62
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": "2026 AUG",
+       "value": 82.4,
+       "z": 4.58
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": "2026 SEP",
+       "value": 83.2,
+       "z": 4.88
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": "2026 OCT",
+       "value": 84.5,
+       "z": 5.37
+      }
+     ]
+    },
+    {
+     "series": "debt_interest",
+     "label": "Central government net interest payable, 12 months to date, % of GDP",
+     "short_label": "Debt interest",
+     "unit": "percent_of_gdp",
+     "decimals": 1,
+     "transform": "rolling_12m_sum_pct_gdp",
+     "transform_label": "Sum over the latest 12 months, as a percentage of nominal GDP over the same months",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-10",
+      "label": "2026 OCT",
+      "name": "October 2026",
+      "column": "2026-10",
+      "value": 3.2357,
+      "z": 6.17
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 2.4476,
+      "sd": 0.1278,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 2.4476,
+       "sd": 0.1278,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 2.443,
+       "sd": 0.1198,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 2.6421,
+       "sd": 0.2914,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [
+      "Nominal GDP (YBHA) is published to 2026-09; later months hold the latest quarter's GDP flat in the denominator."
+     ],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-11-20",
+      "next_release": "2026-12-22"
+     },
+     "data_through": "2026-10",
+     "data_through_label": "October 2026",
+     "source": {
+      "publisher": "ONS",
+      "dataset": "PUSF",
+      "series_id": "NMFX"
+     },
+     "cells": [
+      {
+       "period": "2025-11",
+       "source_period": "2025-11",
+       "label": "2025 NOV",
+       "value": 3.2117,
+       "z": 5.98
+      },
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": "2025 DEC",
+       "value": 3.2071,
+       "z": 5.94
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": "2026 JAN",
+       "value": 3.0322,
+       "z": 4.57
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": "2026 FEB",
+       "value": 3.2021,
+       "z": 5.9
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": "2026 MAR",
+       "value": 3.1496,
+       "z": 5.49
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": "2026 APR",
+       "value": 3.1569,
+       "z": 5.55
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": "2026 MAY",
+       "value": 3.2809,
+       "z": 6.52
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": "2026 JUN",
+       "value": 3.1001,
+       "z": 5.11
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": "2026 JUL",
+       "value": 3.1119,
+       "z": 5.2
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": "2026 AUG",
+       "value": 3.1176,
+       "z": 5.24
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": "2026 SEP",
+       "value": 3.1564,
+       "z": 5.55
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": "2026 OCT",
+       "value": 3.2357,
+       "z": 6.17
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "receipts",
+   "label": "Receipts",
+   "rows": [
+    {
+     "series": "receipts_total",
+     "label": "Public sector current receipts, 12 months to date, % of GDP",
+     "short_label": "Current receipts",
+     "unit": "percent_of_gdp",
+     "decimals": 1,
+     "transform": "rolling_12m_sum_pct_gdp",
+     "transform_label": "Sum over the latest 12 months, as a percentage of nominal GDP over the same months",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-10",
+      "label": "2026 OCT",
+      "name": "October 2026",
+      "column": "2026-10",
+      "value": 40.515,
+      "z": 21.97
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 36.8973,
+      "sd": 0.1647,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 36.8973,
+       "sd": 0.1647,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 36.8271,
+       "sd": 0.2091,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 36.722,
+       "sd": 0.3307,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [
+      "Nominal GDP (YBHA) is published to 2026-09; later months hold the latest quarter's GDP flat in the denominator."
+     ],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-11-20",
+      "next_release": "2026-12-22"
+     },
+     "data_through": "2026-10",
+     "data_through_label": "October 2026",
+     "source": {
+      "publisher": "ONS",
+      "dataset": "PUSF",
+      "series_id": "JW2O"
+     },
+     "cells": [
+      {
+       "period": "2025-11",
+       "source_period": "2025-11",
+       "label": "2025 NOV",
+       "value": 39.2696,
+       "z": 14.4
+      },
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": "2025 DEC",
+       "value": 39.3714,
+       "z": 15.02
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": "2026 JAN",
+       "value": 39.7962,
+       "z": 17.6
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": "2026 FEB",
+       "value": 39.9724,
+       "z": 18.67
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": "2026 MAR",
+       "value": 40.0462,
+       "z": 19.12
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": "2026 APR",
+       "value": 40.0317,
+       "z": 19.03
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": "2026 MAY",
+       "value": 40.1282,
+       "z": 19.62
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": "2026 JUN",
+       "value": 40.2916,
+       "z": 20.61
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": "2026 JUL",
+       "value": 40.3575,
+       "z": 21.01
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": "2026 AUG",
+       "value": 40.3624,
+       "z": 21.04
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": "2026 SEP",
+       "value": 40.4076,
+       "z": 21.31
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": "2026 OCT",
+       "value": 40.515,
+       "z": 21.97
+      }
+     ]
+    },
+    {
+     "series": "receipts_income_tax",
+     "label": "HMRC receipts: income tax, 12 months to date, change on a year earlier",
+     "short_label": "Income tax receipts",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "rolling_12m_sum_pct_change_12m",
+     "transform_label": "Sum over the latest 12 months, percentage change on a year earlier",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": false,
+     "latest": {
+      "period": "2026-10",
+      "label": "October 2026",
+      "name": "October 2026",
+      "column": "2026-10",
+      "value": 7.4061,
+      "z": null
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 5.0727,
+      "sd": 1.2835,
+      "n": 10,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 5.0727,
+       "sd": 1.2835,
+       "n": 10,
+       "short": false,
+       "sd_floor": null,
+       "coloured": false,
+       "flags": [
+        "No pre-2020 baseline"
+       ]
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 5.0727,
+       "sd": 1.2835,
+       "n": 10,
+       "short": false,
+       "sd_floor": null,
+       "coloured": false,
+       "flags": [
+        "No pre-2020 baseline"
+       ]
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 5.0727,
+       "sd": 1.2835,
+       "n": 10,
+       "short": false,
+       "sd_floor": null,
+       "coloured": false,
+       "flags": [
+        "No pre-2020 baseline"
+       ]
+      }
+     },
+     "flags": [
+      "No pre-2020 baseline"
+     ],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-11-20",
+      "next_release": null
+     },
+     "data_through": "2026-10",
+     "data_through_label": "October 2026",
+     "source": {
+      "publisher": "HMRC",
+      "dataset": "HMRC tax receipts and NICs for the UK (monthly bulletin)",
+      "series_id": "NS_Table Receipts_Monthly: 'Income Tax'"
+     },
+     "cells": [
+      {
+       "period": "2025-11",
+       "source_period": "2025-11",
+       "label": "November 2025",
+       "value": 9.6957,
+       "z": null
+      },
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": "December 2025",
+       "value": 9.5849,
+       "z": null
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": "January 2026",
+       "value": 7.6637,
+       "z": null
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": "February 2026",
+       "value": 7.9431,
+       "z": null
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": "March 2026",
+       "value": 7.9704,
+       "z": null
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": "April 2026",
+       "value": 7.5666,
+       "z": null
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": "May 2026",
+       "value": 7.4808,
+       "z": null
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": "June 2026",
+       "value": 8.0229,
+       "z": null
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": "July 2026",
+       "value": 7.5435,
+       "z": null
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": "August 2026",
+       "value": 8.0752,
+       "z": null
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": "September 2026",
+       "value": 7.437,
+       "z": null
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": "October 2026",
+       "value": 7.4061,
+       "z": null
+      }
+     ]
+    },
+    {
+     "series": "receipts_nics",
+     "label": "HMRC receipts: National Insurance contributions, 12 months to date, change on a year earlier",
+     "short_label": "NICs receipts",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "rolling_12m_sum_pct_change_12m",
+     "transform_label": "Sum over the latest 12 months, percentage change on a year earlier",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": false,
+     "latest": {
+      "period": "2026-10",
+      "label": "October 2026",
+      "name": "October 2026",
+      "column": "2026-10",
+      "value": 10.5743,
+      "z": null
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 4.8788,
+      "sd": 0.2406,
+      "n": 10,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 4.8788,
+       "sd": 0.2406,
+       "n": 10,
+       "short": false,
+       "sd_floor": null,
+       "coloured": false,
+       "flags": [
+        "No pre-2020 baseline"
+       ]
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 4.8788,
+       "sd": 0.2406,
+       "n": 10,
+       "short": false,
+       "sd_floor": null,
+       "coloured": false,
+       "flags": [
+        "No pre-2020 baseline"
+       ]
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 4.8788,
+       "sd": 0.2406,
+       "n": 10,
+       "short": false,
+       "sd_floor": null,
+       "coloured": false,
+       "flags": [
+        "No pre-2020 baseline"
+       ]
+      }
+     },
+     "flags": [
+      "No pre-2020 baseline"
+     ],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-11-20",
+      "next_release": null
+     },
+     "data_through": "2026-10",
+     "data_through_label": "October 2026",
+     "source": {
+      "publisher": "HMRC",
+      "dataset": "HMRC tax receipts and NICs for the UK (monthly bulletin)",
+      "series_id": "NS_Table Receipts_Monthly: 'National Insurance Contributions'"
+     },
+     "cells": [
+      {
+       "period": "2025-11",
+       "source_period": "2025-11",
+       "label": "November 2025",
+       "value": 10.4147,
+       "z": null
+      },
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": "December 2025",
+       "value": 12.1158,
+       "z": null
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": "January 2026",
+       "value": 13.8005,
+       "z": null
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": "February 2026",
+       "value": 15.3016,
+       "z": null
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": "March 2026",
+       "value": 16.4105,
+       "z": null
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": "April 2026",
+       "value": 18.0853,
+       "z": null
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": "May 2026",
+       "value": 16.5749,
+       "z": null
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": "June 2026",
+       "value": 15.8501,
+       "z": null
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": "July 2026",
+       "value": 14.7091,
+       "z": null
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": "August 2026",
+       "value": 13.517,
+       "z": null
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": "September 2026",
+       "value": 11.6375,
+       "z": null
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": "October 2026",
+       "value": 10.5743,
+       "z": null
+      }
+     ]
+    },
+    {
+     "series": "receipts_vat",
+     "label": "HMRC receipts: VAT, 12 months to date, change on a year earlier",
+     "short_label": "VAT receipts",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "rolling_12m_sum_pct_change_12m",
+     "transform_label": "Sum over the latest 12 months, percentage change on a year earlier",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": false,
+     "latest": {
+      "period": "2026-10",
+      "label": "October 2026",
+      "name": "October 2026",
+      "column": "2026-10",
+      "value": 4.2594,
+      "z": null
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 4.8688,
+      "sd": 0.5636,
+      "n": 10,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 4.8688,
+       "sd": 0.5636,
+       "n": 10,
+       "short": false,
+       "sd_floor": null,
+       "coloured": false,
+       "flags": [
+        "No pre-2020 baseline"
+       ]
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 4.8688,
+       "sd": 0.5636,
+       "n": 10,
+       "short": false,
+       "sd_floor": null,
+       "coloured": false,
+       "flags": [
+        "No pre-2020 baseline"
+       ]
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 4.8688,
+       "sd": 0.5636,
+       "n": 10,
+       "short": false,
+       "sd_floor": null,
+       "coloured": false,
+       "flags": [
+        "No pre-2020 baseline"
+       ]
+      }
+     },
+     "flags": [
+      "No pre-2020 baseline"
+     ],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-11-20",
+      "next_release": null
+     },
+     "data_through": "2026-10",
+     "data_through_label": "October 2026",
+     "source": {
+      "publisher": "HMRC",
+      "dataset": "HMRC tax receipts and NICs for the UK (monthly bulletin)",
+      "series_id": "NS_Table Receipts_Monthly: 'Value Added Tax'"
+     },
+     "cells": [
+      {
+       "period": "2025-11",
+       "source_period": "2025-11",
+       "label": "November 2025",
+       "value": 3.0208,
+       "z": null
+      },
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": "December 2025",
+       "value": 4.0178,
+       "z": null
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": "January 2026",
+       "value": 5.7002,
+       "z": null
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": "February 2026",
+       "value": 5.156,
+       "z": null
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": "March 2026",
+       "value": 5.1844,
+       "z": null
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": "April 2026",
+       "value": 4.0529,
+       "z": null
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": "May 2026",
+       "value": 3.863,
+       "z": null
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": "June 2026",
+       "value": 4.3058,
+       "z": null
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": "July 2026",
+       "value": 3.4325,
+       "z": null
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": "August 2026",
+       "value": 5.7442,
+       "z": null
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": "September 2026",
+       "value": 5.2955,
+       "z": null
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": "October 2026",
+       "value": 4.2594,
+       "z": null
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "omitted_groups": [],
+ "data_through": "October 2026",
+ "data_through_period": "2026-10",
+ "content_hash": "sha256:253198b25586d21e661eec6a1c0dc9c48c43a28bddc947e0354e50913eed7184",
+ "generated_at": "2026-12-14T11:25:28Z"
+}

@@ -1,0 +1,7532 @@
+{
+ "id": "ppi_output",
+ "country": "uk",
+ "label": "Output prices, manufactured products, change on a year earlier",
+ "short_label": "PPI output",
+ "unit": "index",
+ "decimals": 1,
+ "frequency": "M",
+ "period_convention": "point",
+ "tab": "prices",
+ "group": "Pipeline",
+ "source": {
+  "publisher": "ONS",
+  "dataset": "PPI",
+  "series_id": "GB7S",
+  "url": "https://api.beta.ons.gov.uk/v1/data?uri=/economy/inflationandpriceindices/timeseries/gb7s/ppi",
+  "licence": "OGL-UK-3.0"
+ },
+ "release": {
+  "last_release": "2026-11-18",
+  "next_release": "2026-12-16"
+ },
+ "typical_lag": "~4-5 weeks",
+ "transform": "pct_change_12m",
+ "transform_label": "Percentage change on a year earlier",
+ "transformed_unit": "percent",
+ "observations": [
+  {
+   "period": "1957-01",
+   "value": 8.6,
+   "label": "1957 JAN"
+  },
+  {
+   "period": "1957-02",
+   "value": 8.6,
+   "label": "1957 FEB"
+  },
+  {
+   "period": "1957-03",
+   "value": 8.6,
+   "label": "1957 MAR"
+  },
+  {
+   "period": "1957-04",
+   "value": 8.6,
+   "label": "1957 APR"
+  },
+  {
+   "period": "1957-05",
+   "value": 8.6,
+   "label": "1957 MAY"
+  },
+  {
+   "period": "1957-06",
+   "value": 8.6,
+   "label": "1957 JUN"
+  },
+  {
+   "period": "1957-07",
+   "value": 8.6,
+   "label": "1957 JUL"
+  },
+  {
+   "period": "1957-08",
+   "value": 8.6,
+   "label": "1957 AUG"
+  },
+  {
+   "period": "1957-09",
+   "value": 8.6,
+   "label": "1957 SEP"
+  },
+  {
+   "period": "1957-10",
+   "value": 8.6,
+   "label": "1957 OCT"
+  },
+  {
+   "period": "1957-11",
+   "value": 8.6,
+   "label": "1957 NOV"
+  },
+  {
+   "period": "1957-12",
+   "value": 8.7,
+   "label": "1957 DEC"
+  },
+  {
+   "period": "1958-01",
+   "value": 8.6,
+   "label": "1958 JAN"
+  },
+  {
+   "period": "1958-02",
+   "value": 8.6,
+   "label": "1958 FEB"
+  },
+  {
+   "period": "1958-03",
+   "value": 8.7,
+   "label": "1958 MAR"
+  },
+  {
+   "period": "1958-04",
+   "value": 8.7,
+   "label": "1958 APR"
+  },
+  {
+   "period": "1958-05",
+   "value": 8.7,
+   "label": "1958 MAY"
+  },
+  {
+   "period": "1958-06",
+   "value": 8.7,
+   "label": "1958 JUN"
+  },
+  {
+   "period": "1958-07",
+   "value": 8.7,
+   "label": "1958 JUL"
+  },
+  {
+   "period": "1958-08",
+   "value": 8.7,
+   "label": "1958 AUG"
+  },
+  {
+   "period": "1958-09",
+   "value": 8.7,
+   "label": "1958 SEP"
+  },
+  {
+   "period": "1958-10",
+   "value": 8.7,
+   "label": "1958 OCT"
+  },
+  {
+   "period": "1958-11",
+   "value": 8.7,
+   "label": "1958 NOV"
+  },
+  {
+   "period": "1958-12",
+   "value": 8.7,
+   "label": "1958 DEC"
+  },
+  {
+   "period": "1959-01",
+   "value": 8.7,
+   "label": "1959 JAN"
+  },
+  {
+   "period": "1959-02",
+   "value": 8.7,
+   "label": "1959 FEB"
+  },
+  {
+   "period": "1959-03",
+   "value": 8.7,
+   "label": "1959 MAR"
+  },
+  {
+   "period": "1959-04",
+   "value": 8.7,
+   "label": "1959 APR"
+  },
+  {
+   "period": "1959-05",
+   "value": 8.7,
+   "label": "1959 MAY"
+  },
+  {
+   "period": "1959-06",
+   "value": 8.7,
+   "label": "1959 JUN"
+  },
+  {
+   "period": "1959-07",
+   "value": 8.7,
+   "label": "1959 JUL"
+  },
+  {
+   "period": "1959-08",
+   "value": 8.7,
+   "label": "1959 AUG"
+  },
+  {
+   "period": "1959-09",
+   "value": 8.7,
+   "label": "1959 SEP"
+  },
+  {
+   "period": "1959-10",
+   "value": 8.7,
+   "label": "1959 OCT"
+  },
+  {
+   "period": "1959-11",
+   "value": 8.7,
+   "label": "1959 NOV"
+  },
+  {
+   "period": "1959-12",
+   "value": 8.7,
+   "label": "1959 DEC"
+  },
+  {
+   "period": "1960-01",
+   "value": 8.7,
+   "label": "1960 JAN"
+  },
+  {
+   "period": "1960-02",
+   "value": 8.7,
+   "label": "1960 FEB"
+  },
+  {
+   "period": "1960-03",
+   "value": 8.7,
+   "label": "1960 MAR"
+  },
+  {
+   "period": "1960-04",
+   "value": 8.8,
+   "label": "1960 APR"
+  },
+  {
+   "period": "1960-05",
+   "value": 8.8,
+   "label": "1960 MAY"
+  },
+  {
+   "period": "1960-06",
+   "value": 8.8,
+   "label": "1960 JUN"
+  },
+  {
+   "period": "1960-07",
+   "value": 8.8,
+   "label": "1960 JUL"
+  },
+  {
+   "period": "1960-08",
+   "value": 8.8,
+   "label": "1960 AUG"
+  },
+  {
+   "period": "1960-09",
+   "value": 8.8,
+   "label": "1960 SEP"
+  },
+  {
+   "period": "1960-10",
+   "value": 8.9,
+   "label": "1960 OCT"
+  },
+  {
+   "period": "1960-11",
+   "value": 8.9,
+   "label": "1960 NOV"
+  },
+  {
+   "period": "1960-12",
+   "value": 8.9,
+   "label": "1960 DEC"
+  },
+  {
+   "period": "1961-01",
+   "value": 8.9,
+   "label": "1961 JAN"
+  },
+  {
+   "period": "1961-02",
+   "value": 8.9,
+   "label": "1961 FEB"
+  },
+  {
+   "period": "1961-03",
+   "value": 9.0,
+   "label": "1961 MAR"
+  },
+  {
+   "period": "1961-04",
+   "value": 9.0,
+   "label": "1961 APR"
+  },
+  {
+   "period": "1961-05",
+   "value": 9.0,
+   "label": "1961 MAY"
+  },
+  {
+   "period": "1961-06",
+   "value": 9.0,
+   "label": "1961 JUN"
+  },
+  {
+   "period": "1961-07",
+   "value": 9.1,
+   "label": "1961 JUL"
+  },
+  {
+   "period": "1961-08",
+   "value": 9.1,
+   "label": "1961 AUG"
+  },
+  {
+   "period": "1961-09",
+   "value": 9.1,
+   "label": "1961 SEP"
+  },
+  {
+   "period": "1961-10",
+   "value": 9.1,
+   "label": "1961 OCT"
+  },
+  {
+   "period": "1961-11",
+   "value": 9.1,
+   "label": "1961 NOV"
+  },
+  {
+   "period": "1961-12",
+   "value": 9.2,
+   "label": "1961 DEC"
+  },
+  {
+   "period": "1962-01",
+   "value": 9.2,
+   "label": "1962 JAN"
+  },
+  {
+   "period": "1962-02",
+   "value": 9.2,
+   "label": "1962 FEB"
+  },
+  {
+   "period": "1962-03",
+   "value": 9.2,
+   "label": "1962 MAR"
+  },
+  {
+   "period": "1962-04",
+   "value": 9.2,
+   "label": "1962 APR"
+  },
+  {
+   "period": "1962-05",
+   "value": 9.2,
+   "label": "1962 MAY"
+  },
+  {
+   "period": "1962-06",
+   "value": 9.2,
+   "label": "1962 JUN"
+  },
+  {
+   "period": "1962-07",
+   "value": 9.3,
+   "label": "1962 JUL"
+  },
+  {
+   "period": "1962-08",
+   "value": 9.3,
+   "label": "1962 AUG"
+  },
+  {
+   "period": "1962-09",
+   "value": 9.3,
+   "label": "1962 SEP"
+  },
+  {
+   "period": "1962-10",
+   "value": 9.3,
+   "label": "1962 OCT"
+  },
+  {
+   "period": "1962-11",
+   "value": 9.3,
+   "label": "1962 NOV"
+  },
+  {
+   "period": "1962-12",
+   "value": 9.3,
+   "label": "1962 DEC"
+  },
+  {
+   "period": "1963-01",
+   "value": 9.3,
+   "label": "1963 JAN"
+  },
+  {
+   "period": "1963-02",
+   "value": 9.3,
+   "label": "1963 FEB"
+  },
+  {
+   "period": "1963-03",
+   "value": 9.3,
+   "label": "1963 MAR"
+  },
+  {
+   "period": "1963-04",
+   "value": 9.3,
+   "label": "1963 APR"
+  },
+  {
+   "period": "1963-05",
+   "value": 9.4,
+   "label": "1963 MAY"
+  },
+  {
+   "period": "1963-06",
+   "value": 9.3,
+   "label": "1963 JUN"
+  },
+  {
+   "period": "1963-07",
+   "value": 9.3,
+   "label": "1963 JUL"
+  },
+  {
+   "period": "1963-08",
+   "value": 9.3,
+   "label": "1963 AUG"
+  },
+  {
+   "period": "1963-09",
+   "value": 9.4,
+   "label": "1963 SEP"
+  },
+  {
+   "period": "1963-10",
+   "value": 9.4,
+   "label": "1963 OCT"
+  },
+  {
+   "period": "1963-11",
+   "value": 9.4,
+   "label": "1963 NOV"
+  },
+  {
+   "period": "1963-12",
+   "value": 9.4,
+   "label": "1963 DEC"
+  },
+  {
+   "period": "1964-01",
+   "value": 9.4,
+   "label": "1964 JAN"
+  },
+  {
+   "period": "1964-02",
+   "value": 9.4,
+   "label": "1964 FEB"
+  },
+  {
+   "period": "1964-03",
+   "value": 9.4,
+   "label": "1964 MAR"
+  },
+  {
+   "period": "1964-04",
+   "value": 9.5,
+   "label": "1964 APR"
+  },
+  {
+   "period": "1964-05",
+   "value": 9.6,
+   "label": "1964 MAY"
+  },
+  {
+   "period": "1964-06",
+   "value": 9.6,
+   "label": "1964 JUN"
+  },
+  {
+   "period": "1964-07",
+   "value": 9.7,
+   "label": "1964 JUL"
+  },
+  {
+   "period": "1964-08",
+   "value": 9.7,
+   "label": "1964 AUG"
+  },
+  {
+   "period": "1964-09",
+   "value": 9.7,
+   "label": "1964 SEP"
+  },
+  {
+   "period": "1964-10",
+   "value": 9.7,
+   "label": "1964 OCT"
+  },
+  {
+   "period": "1964-11",
+   "value": 9.7,
+   "label": "1964 NOV"
+  },
+  {
+   "period": "1964-12",
+   "value": 9.7,
+   "label": "1964 DEC"
+  },
+  {
+   "period": "1965-01",
+   "value": 9.8,
+   "label": "1965 JAN"
+  },
+  {
+   "period": "1965-02",
+   "value": 9.8,
+   "label": "1965 FEB"
+  },
+  {
+   "period": "1965-03",
+   "value": 9.8,
+   "label": "1965 MAR"
+  },
+  {
+   "period": "1965-04",
+   "value": 9.9,
+   "label": "1965 APR"
+  },
+  {
+   "period": "1965-05",
+   "value": 10.0,
+   "label": "1965 MAY"
+  },
+  {
+   "period": "1965-06",
+   "value": 10.0,
+   "label": "1965 JUN"
+  },
+  {
+   "period": "1965-07",
+   "value": 10.0,
+   "label": "1965 JUL"
+  },
+  {
+   "period": "1965-08",
+   "value": 10.0,
+   "label": "1965 AUG"
+  },
+  {
+   "period": "1965-09",
+   "value": 10.0,
+   "label": "1965 SEP"
+  },
+  {
+   "period": "1965-10",
+   "value": 10.0,
+   "label": "1965 OCT"
+  },
+  {
+   "period": "1965-11",
+   "value": 10.0,
+   "label": "1965 NOV"
+  },
+  {
+   "period": "1965-12",
+   "value": 10.0,
+   "label": "1965 DEC"
+  },
+  {
+   "period": "1966-01",
+   "value": 10.1,
+   "label": "1966 JAN"
+  },
+  {
+   "period": "1966-02",
+   "value": 10.1,
+   "label": "1966 FEB"
+  },
+  {
+   "period": "1966-03",
+   "value": 10.2,
+   "label": "1966 MAR"
+  },
+  {
+   "period": "1966-04",
+   "value": 10.2,
+   "label": "1966 APR"
+  },
+  {
+   "period": "1966-05",
+   "value": 10.2,
+   "label": "1966 MAY"
+  },
+  {
+   "period": "1966-06",
+   "value": 10.2,
+   "label": "1966 JUN"
+  },
+  {
+   "period": "1966-07",
+   "value": 10.3,
+   "label": "1966 JUL"
+  },
+  {
+   "period": "1966-08",
+   "value": 10.3,
+   "label": "1966 AUG"
+  },
+  {
+   "period": "1966-09",
+   "value": 10.3,
+   "label": "1966 SEP"
+  },
+  {
+   "period": "1966-10",
+   "value": 10.3,
+   "label": "1966 OCT"
+  },
+  {
+   "period": "1966-11",
+   "value": 10.3,
+   "label": "1966 NOV"
+  },
+  {
+   "period": "1966-12",
+   "value": 10.3,
+   "label": "1966 DEC"
+  },
+  {
+   "period": "1967-01",
+   "value": 10.3,
+   "label": "1967 JAN"
+  },
+  {
+   "period": "1967-02",
+   "value": 10.3,
+   "label": "1967 FEB"
+  },
+  {
+   "period": "1967-03",
+   "value": 10.3,
+   "label": "1967 MAR"
+  },
+  {
+   "period": "1967-04",
+   "value": 10.3,
+   "label": "1967 APR"
+  },
+  {
+   "period": "1967-05",
+   "value": 10.3,
+   "label": "1967 MAY"
+  },
+  {
+   "period": "1967-06",
+   "value": 10.3,
+   "label": "1967 JUN"
+  },
+  {
+   "period": "1967-07",
+   "value": 10.3,
+   "label": "1967 JUL"
+  },
+  {
+   "period": "1967-08",
+   "value": 10.3,
+   "label": "1967 AUG"
+  },
+  {
+   "period": "1967-09",
+   "value": 10.3,
+   "label": "1967 SEP"
+  },
+  {
+   "period": "1967-10",
+   "value": 10.4,
+   "label": "1967 OCT"
+  },
+  {
+   "period": "1967-11",
+   "value": 10.4,
+   "label": "1967 NOV"
+  },
+  {
+   "period": "1967-12",
+   "value": 10.4,
+   "label": "1967 DEC"
+  },
+  {
+   "period": "1968-01",
+   "value": 10.5,
+   "label": "1968 JAN"
+  },
+  {
+   "period": "1968-02",
+   "value": 10.6,
+   "label": "1968 FEB"
+  },
+  {
+   "period": "1968-03",
+   "value": 10.7,
+   "label": "1968 MAR"
+  },
+  {
+   "period": "1968-04",
+   "value": 10.7,
+   "label": "1968 APR"
+  },
+  {
+   "period": "1968-05",
+   "value": 10.7,
+   "label": "1968 MAY"
+  },
+  {
+   "period": "1968-06",
+   "value": 10.7,
+   "label": "1968 JUN"
+  },
+  {
+   "period": "1968-07",
+   "value": 10.7,
+   "label": "1968 JUL"
+  },
+  {
+   "period": "1968-08",
+   "value": 10.8,
+   "label": "1968 AUG"
+  },
+  {
+   "period": "1968-09",
+   "value": 10.8,
+   "label": "1968 SEP"
+  },
+  {
+   "period": "1968-10",
+   "value": 10.8,
+   "label": "1968 OCT"
+  },
+  {
+   "period": "1968-11",
+   "value": 10.8,
+   "label": "1968 NOV"
+  },
+  {
+   "period": "1968-12",
+   "value": 11.0,
+   "label": "1968 DEC"
+  },
+  {
+   "period": "1969-01",
+   "value": 11.0,
+   "label": "1969 JAN"
+  },
+  {
+   "period": "1969-02",
+   "value": 11.0,
+   "label": "1969 FEB"
+  },
+  {
+   "period": "1969-03",
+   "value": 11.0,
+   "label": "1969 MAR"
+  },
+  {
+   "period": "1969-04",
+   "value": 11.1,
+   "label": "1969 APR"
+  },
+  {
+   "period": "1969-05",
+   "value": 11.1,
+   "label": "1969 MAY"
+  },
+  {
+   "period": "1969-06",
+   "value": 11.1,
+   "label": "1969 JUN"
+  },
+  {
+   "period": "1969-07",
+   "value": 11.2,
+   "label": "1969 JUL"
+  },
+  {
+   "period": "1969-08",
+   "value": 11.2,
+   "label": "1969 AUG"
+  },
+  {
+   "period": "1969-09",
+   "value": 11.3,
+   "label": "1969 SEP"
+  },
+  {
+   "period": "1969-10",
+   "value": 11.3,
+   "label": "1969 OCT"
+  },
+  {
+   "period": "1969-11",
+   "value": 11.3,
+   "label": "1969 NOV"
+  },
+  {
+   "period": "1969-12",
+   "value": 11.3,
+   "label": "1969 DEC"
+  },
+  {
+   "period": "1970-01",
+   "value": 11.5,
+   "label": "1970 JAN"
+  },
+  {
+   "period": "1970-02",
+   "value": 11.6,
+   "label": "1970 FEB"
+  },
+  {
+   "period": "1970-03",
+   "value": 11.6,
+   "label": "1970 MAR"
+  },
+  {
+   "period": "1970-04",
+   "value": 11.7,
+   "label": "1970 APR"
+  },
+  {
+   "period": "1970-05",
+   "value": 11.9,
+   "label": "1970 MAY"
+  },
+  {
+   "period": "1970-06",
+   "value": 11.9,
+   "label": "1970 JUN"
+  },
+  {
+   "period": "1970-07",
+   "value": 12.0,
+   "label": "1970 JUL"
+  },
+  {
+   "period": "1970-08",
+   "value": 12.0,
+   "label": "1970 AUG"
+  },
+  {
+   "period": "1970-09",
+   "value": 12.1,
+   "label": "1970 SEP"
+  },
+  {
+   "period": "1970-10",
+   "value": 12.2,
+   "label": "1970 OCT"
+  },
+  {
+   "period": "1970-11",
+   "value": 12.4,
+   "label": "1970 NOV"
+  },
+  {
+   "period": "1970-12",
+   "value": 12.5,
+   "label": "1970 DEC"
+  },
+  {
+   "period": "1971-01",
+   "value": 12.6,
+   "label": "1971 JAN"
+  },
+  {
+   "period": "1971-02",
+   "value": 12.7,
+   "label": "1971 FEB"
+  },
+  {
+   "period": "1971-03",
+   "value": 12.8,
+   "label": "1971 MAR"
+  },
+  {
+   "period": "1971-04",
+   "value": 12.9,
+   "label": "1971 APR"
+  },
+  {
+   "period": "1971-05",
+   "value": 13.0,
+   "label": "1971 MAY"
+  },
+  {
+   "period": "1971-06",
+   "value": 13.1,
+   "label": "1971 JUN"
+  },
+  {
+   "period": "1971-07",
+   "value": 13.1,
+   "label": "1971 JUL"
+  },
+  {
+   "period": "1971-08",
+   "value": 13.1,
+   "label": "1971 AUG"
+  },
+  {
+   "period": "1971-09",
+   "value": 13.2,
+   "label": "1971 SEP"
+  },
+  {
+   "period": "1971-10",
+   "value": 13.2,
+   "label": "1971 OCT"
+  },
+  {
+   "period": "1971-11",
+   "value": 13.2,
+   "label": "1971 NOV"
+  },
+  {
+   "period": "1971-12",
+   "value": 13.2,
+   "label": "1971 DEC"
+  },
+  {
+   "period": "1972-01",
+   "value": 13.3,
+   "label": "1972 JAN"
+  },
+  {
+   "period": "1972-02",
+   "value": 13.4,
+   "label": "1972 FEB"
+  },
+  {
+   "period": "1972-03",
+   "value": 13.4,
+   "label": "1972 MAR"
+  },
+  {
+   "period": "1972-04",
+   "value": 13.4,
+   "label": "1972 APR"
+  },
+  {
+   "period": "1972-05",
+   "value": 13.5,
+   "label": "1972 MAY"
+  },
+  {
+   "period": "1972-06",
+   "value": 13.6,
+   "label": "1972 JUN"
+  },
+  {
+   "period": "1972-07",
+   "value": 13.7,
+   "label": "1972 JUL"
+  },
+  {
+   "period": "1972-08",
+   "value": 13.8,
+   "label": "1972 AUG"
+  },
+  {
+   "period": "1972-09",
+   "value": 13.9,
+   "label": "1972 SEP"
+  },
+  {
+   "period": "1972-10",
+   "value": 14.0,
+   "label": "1972 OCT"
+  },
+  {
+   "period": "1972-11",
+   "value": 14.1,
+   "label": "1972 NOV"
+  },
+  {
+   "period": "1972-12",
+   "value": 14.1,
+   "label": "1972 DEC"
+  },
+  {
+   "period": "1973-01",
+   "value": 14.2,
+   "label": "1973 JAN"
+  },
+  {
+   "period": "1973-02",
+   "value": 14.3,
+   "label": "1973 FEB"
+  },
+  {
+   "period": "1973-03",
+   "value": 14.4,
+   "label": "1973 MAR"
+  },
+  {
+   "period": "1973-04",
+   "value": 14.2,
+   "label": "1973 APR"
+  },
+  {
+   "period": "1973-05",
+   "value": 14.4,
+   "label": "1973 MAY"
+  },
+  {
+   "period": "1973-06",
+   "value": 14.5,
+   "label": "1973 JUN"
+  },
+  {
+   "period": "1973-07",
+   "value": 14.7,
+   "label": "1973 JUL"
+  },
+  {
+   "period": "1973-08",
+   "value": 14.8,
+   "label": "1973 AUG"
+  },
+  {
+   "period": "1973-09",
+   "value": 15.0,
+   "label": "1973 SEP"
+  },
+  {
+   "period": "1973-10",
+   "value": 15.3,
+   "label": "1973 OCT"
+  },
+  {
+   "period": "1973-11",
+   "value": 15.4,
+   "label": "1973 NOV"
+  },
+  {
+   "period": "1973-12",
+   "value": 15.6,
+   "label": "1973 DEC"
+  },
+  {
+   "period": "1974-01",
+   "value": 16.0,
+   "label": "1974 JAN"
+  },
+  {
+   "period": "1974-02",
+   "value": 16.4,
+   "label": "1974 FEB"
+  },
+  {
+   "period": "1974-03",
+   "value": 16.8,
+   "label": "1974 MAR"
+  },
+  {
+   "period": "1974-04",
+   "value": 17.3,
+   "label": "1974 APR"
+  },
+  {
+   "period": "1974-05",
+   "value": 17.6,
+   "label": "1974 MAY"
+  },
+  {
+   "period": "1974-06",
+   "value": 17.8,
+   "label": "1974 JUN"
+  },
+  {
+   "period": "1974-07",
+   "value": 18.1,
+   "label": "1974 JUL"
+  },
+  {
+   "period": "1974-08",
+   "value": 18.3,
+   "label": "1974 AUG"
+  },
+  {
+   "period": "1974-09",
+   "value": 18.6,
+   "label": "1974 SEP"
+  },
+  {
+   "period": "1974-10",
+   "value": 18.9,
+   "label": "1974 OCT"
+  },
+  {
+   "period": "1974-11",
+   "value": 19.2,
+   "label": "1974 NOV"
+  },
+  {
+   "period": "1974-12",
+   "value": 19.4,
+   "label": "1974 DEC"
+  },
+  {
+   "period": "1975-01",
+   "value": 20.1,
+   "label": "1975 JAN"
+  },
+  {
+   "period": "1975-02",
+   "value": 20.4,
+   "label": "1975 FEB"
+  },
+  {
+   "period": "1975-03",
+   "value": 20.8,
+   "label": "1975 MAR"
+  },
+  {
+   "period": "1975-04",
+   "value": 21.2,
+   "label": "1975 APR"
+  },
+  {
+   "period": "1975-05",
+   "value": 21.6,
+   "label": "1975 MAY"
+  },
+  {
+   "period": "1975-06",
+   "value": 21.8,
+   "label": "1975 JUN"
+  },
+  {
+   "period": "1975-07",
+   "value": 22.0,
+   "label": "1975 JUL"
+  },
+  {
+   "period": "1975-08",
+   "value": 22.2,
+   "label": "1975 AUG"
+  },
+  {
+   "period": "1975-09",
+   "value": 22.4,
+   "label": "1975 SEP"
+  },
+  {
+   "period": "1975-10",
+   "value": 22.7,
+   "label": "1975 OCT"
+  },
+  {
+   "period": "1975-11",
+   "value": 23.0,
+   "label": "1975 NOV"
+  },
+  {
+   "period": "1975-12",
+   "value": 23.2,
+   "label": "1975 DEC"
+  },
+  {
+   "period": "1976-01",
+   "value": 23.5,
+   "label": "1976 JAN"
+  },
+  {
+   "period": "1976-02",
+   "value": 23.7,
+   "label": "1976 FEB"
+  },
+  {
+   "period": "1976-03",
+   "value": 24.0,
+   "label": "1976 MAR"
+  },
+  {
+   "period": "1976-04",
+   "value": 24.4,
+   "label": "1976 APR"
+  },
+  {
+   "period": "1976-05",
+   "value": 24.8,
+   "label": "1976 MAY"
+  },
+  {
+   "period": "1976-06",
+   "value": 25.1,
+   "label": "1976 JUN"
+  },
+  {
+   "period": "1976-07",
+   "value": 25.5,
+   "label": "1976 JUL"
+  },
+  {
+   "period": "1976-08",
+   "value": 25.9,
+   "label": "1976 AUG"
+  },
+  {
+   "period": "1976-09",
+   "value": 26.3,
+   "label": "1976 SEP"
+  },
+  {
+   "period": "1976-10",
+   "value": 26.9,
+   "label": "1976 OCT"
+  },
+  {
+   "period": "1976-11",
+   "value": 27.3,
+   "label": "1976 NOV"
+  },
+  {
+   "period": "1976-12",
+   "value": 27.6,
+   "label": "1976 DEC"
+  },
+  {
+   "period": "1977-01",
+   "value": 28.3,
+   "label": "1977 JAN"
+  },
+  {
+   "period": "1977-02",
+   "value": 28.6,
+   "label": "1977 FEB"
+  },
+  {
+   "period": "1977-03",
+   "value": 28.9,
+   "label": "1977 MAR"
+  },
+  {
+   "period": "1977-04",
+   "value": 29.4,
+   "label": "1977 APR"
+  },
+  {
+   "period": "1977-05",
+   "value": 29.7,
+   "label": "1977 MAY"
+  },
+  {
+   "period": "1977-06",
+   "value": 30.0,
+   "label": "1977 JUN"
+  },
+  {
+   "period": "1977-07",
+   "value": 30.3,
+   "label": "1977 JUL"
+  },
+  {
+   "period": "1977-08",
+   "value": 30.5,
+   "label": "1977 AUG"
+  },
+  {
+   "period": "1977-09",
+   "value": 30.7,
+   "label": "1977 SEP"
+  },
+  {
+   "period": "1977-10",
+   "value": 30.9,
+   "label": "1977 OCT"
+  },
+  {
+   "period": "1977-11",
+   "value": 31.0,
+   "label": "1977 NOV"
+  },
+  {
+   "period": "1977-12",
+   "value": 31.1,
+   "label": "1977 DEC"
+  },
+  {
+   "period": "1978-01",
+   "value": 31.5,
+   "label": "1978 JAN"
+  },
+  {
+   "period": "1978-02",
+   "value": 31.7,
+   "label": "1978 FEB"
+  },
+  {
+   "period": "1978-03",
+   "value": 31.9,
+   "label": "1978 MAR"
+  },
+  {
+   "period": "1978-04",
+   "value": 32.2,
+   "label": "1978 APR"
+  },
+  {
+   "period": "1978-05",
+   "value": 32.5,
+   "label": "1978 MAY"
+  },
+  {
+   "period": "1978-06",
+   "value": 32.6,
+   "label": "1978 JUN"
+  },
+  {
+   "period": "1978-07",
+   "value": 32.8,
+   "label": "1978 JUL"
+  },
+  {
+   "period": "1978-08",
+   "value": 33.1,
+   "label": "1978 AUG"
+  },
+  {
+   "period": "1978-09",
+   "value": 33.3,
+   "label": "1978 SEP"
+  },
+  {
+   "period": "1978-10",
+   "value": 33.5,
+   "label": "1978 OCT"
+  },
+  {
+   "period": "1978-11",
+   "value": 33.6,
+   "label": "1978 NOV"
+  },
+  {
+   "period": "1978-12",
+   "value": 33.8,
+   "label": "1978 DEC"
+  },
+  {
+   "period": "1979-01",
+   "value": 34.3,
+   "label": "1979 JAN"
+  },
+  {
+   "period": "1979-02",
+   "value": 34.6,
+   "label": "1979 FEB"
+  },
+  {
+   "period": "1979-03",
+   "value": 34.9,
+   "label": "1979 MAR"
+  },
+  {
+   "period": "1979-04",
+   "value": 35.6,
+   "label": "1979 APR"
+  },
+  {
+   "period": "1979-05",
+   "value": 35.9,
+   "label": "1979 MAY"
+  },
+  {
+   "period": "1979-06",
+   "value": 36.4,
+   "label": "1979 JUN"
+  },
+  {
+   "period": "1979-07",
+   "value": 36.8,
+   "label": "1979 JUL"
+  },
+  {
+   "period": "1979-08",
+   "value": 37.1,
+   "label": "1979 AUG"
+  },
+  {
+   "period": "1979-09",
+   "value": 37.5,
+   "label": "1979 SEP"
+  },
+  {
+   "period": "1979-10",
+   "value": 38.0,
+   "label": "1979 OCT"
+  },
+  {
+   "period": "1979-11",
+   "value": 38.2,
+   "label": "1979 NOV"
+  },
+  {
+   "period": "1979-12",
+   "value": 38.5,
+   "label": "1979 DEC"
+  },
+  {
+   "period": "1980-01",
+   "value": 39.2,
+   "label": "1980 JAN"
+  },
+  {
+   "period": "1980-02",
+   "value": 39.7,
+   "label": "1980 FEB"
+  },
+  {
+   "period": "1980-03",
+   "value": 40.2,
+   "label": "1980 MAR"
+  },
+  {
+   "period": "1980-04",
+   "value": 40.7,
+   "label": "1980 APR"
+  },
+  {
+   "period": "1980-05",
+   "value": 41.0,
+   "label": "1980 MAY"
+  },
+  {
+   "period": "1980-06",
+   "value": 41.2,
+   "label": "1980 JUN"
+  },
+  {
+   "period": "1980-07",
+   "value": 41.5,
+   "label": "1980 JUL"
+  },
+  {
+   "period": "1980-08",
+   "value": 41.6,
+   "label": "1980 AUG"
+  },
+  {
+   "period": "1980-09",
+   "value": 41.8,
+   "label": "1980 SEP"
+  },
+  {
+   "period": "1980-10",
+   "value": 41.9,
+   "label": "1980 OCT"
+  },
+  {
+   "period": "1980-11",
+   "value": 42.0,
+   "label": "1980 NOV"
+  },
+  {
+   "period": "1980-12",
+   "value": 42.2,
+   "label": "1980 DEC"
+  },
+  {
+   "period": "1981-01",
+   "value": 42.5,
+   "label": "1981 JAN"
+  },
+  {
+   "period": "1981-02",
+   "value": 42.7,
+   "label": "1981 FEB"
+  },
+  {
+   "period": "1981-03",
+   "value": 43.2,
+   "label": "1981 MAR"
+  },
+  {
+   "period": "1981-04",
+   "value": 43.7,
+   "label": "1981 APR"
+  },
+  {
+   "period": "1981-05",
+   "value": 43.9,
+   "label": "1981 MAY"
+  },
+  {
+   "period": "1981-06",
+   "value": 44.1,
+   "label": "1981 JUN"
+  },
+  {
+   "period": "1981-07",
+   "value": 44.3,
+   "label": "1981 JUL"
+  },
+  {
+   "period": "1981-08",
+   "value": 44.5,
+   "label": "1981 AUG"
+  },
+  {
+   "period": "1981-09",
+   "value": 44.7,
+   "label": "1981 SEP"
+  },
+  {
+   "period": "1981-10",
+   "value": 45.1,
+   "label": "1981 OCT"
+  },
+  {
+   "period": "1981-11",
+   "value": 45.3,
+   "label": "1981 NOV"
+  },
+  {
+   "period": "1981-12",
+   "value": 45.6,
+   "label": "1981 DEC"
+  },
+  {
+   "period": "1982-01",
+   "value": 46.0,
+   "label": "1982 JAN"
+  },
+  {
+   "period": "1982-02",
+   "value": 46.3,
+   "label": "1982 FEB"
+  },
+  {
+   "period": "1982-03",
+   "value": 46.6,
+   "label": "1982 MAR"
+  },
+  {
+   "period": "1982-04",
+   "value": 46.9,
+   "label": "1982 APR"
+  },
+  {
+   "period": "1982-05",
+   "value": 47.1,
+   "label": "1982 MAY"
+  },
+  {
+   "period": "1982-06",
+   "value": 47.1,
+   "label": "1982 JUN"
+  },
+  {
+   "period": "1982-07",
+   "value": 47.3,
+   "label": "1982 JUL"
+  },
+  {
+   "period": "1982-08",
+   "value": 47.4,
+   "label": "1982 AUG"
+  },
+  {
+   "period": "1982-09",
+   "value": 47.6,
+   "label": "1982 SEP"
+  },
+  {
+   "period": "1982-10",
+   "value": 47.7,
+   "label": "1982 OCT"
+  },
+  {
+   "period": "1982-11",
+   "value": 47.8,
+   "label": "1982 NOV"
+  },
+  {
+   "period": "1982-12",
+   "value": 48.0,
+   "label": "1982 DEC"
+  },
+  {
+   "period": "1983-01",
+   "value": 48.3,
+   "label": "1983 JAN"
+  },
+  {
+   "period": "1983-02",
+   "value": 48.5,
+   "label": "1983 FEB"
+  },
+  {
+   "period": "1983-03",
+   "value": 48.7,
+   "label": "1983 MAR"
+  },
+  {
+   "period": "1983-04",
+   "value": 49.1,
+   "label": "1983 APR"
+  },
+  {
+   "period": "1983-05",
+   "value": 49.3,
+   "label": "1983 MAY"
+  },
+  {
+   "period": "1983-06",
+   "value": 49.4,
+   "label": "1983 JUN"
+  },
+  {
+   "period": "1983-07",
+   "value": 49.6,
+   "label": "1983 JUL"
+  },
+  {
+   "period": "1983-08",
+   "value": 49.7,
+   "label": "1983 AUG"
+  },
+  {
+   "period": "1983-09",
+   "value": 49.9,
+   "label": "1983 SEP"
+  },
+  {
+   "period": "1983-10",
+   "value": 50.2,
+   "label": "1983 OCT"
+  },
+  {
+   "period": "1983-11",
+   "value": 50.3,
+   "label": "1983 NOV"
+  },
+  {
+   "period": "1983-12",
+   "value": 50.5,
+   "label": "1983 DEC"
+  },
+  {
+   "period": "1984-01",
+   "value": 51.0,
+   "label": "1984 JAN"
+  },
+  {
+   "period": "1984-02",
+   "value": 51.2,
+   "label": "1984 FEB"
+  },
+  {
+   "period": "1984-03",
+   "value": 51.6,
+   "label": "1984 MAR"
+  },
+  {
+   "period": "1984-04",
+   "value": 52.1,
+   "label": "1984 APR"
+  },
+  {
+   "period": "1984-05",
+   "value": 52.3,
+   "label": "1984 MAY"
+  },
+  {
+   "period": "1984-06",
+   "value": 52.4,
+   "label": "1984 JUN"
+  },
+  {
+   "period": "1984-07",
+   "value": 52.5,
+   "label": "1984 JUL"
+  },
+  {
+   "period": "1984-08",
+   "value": 52.5,
+   "label": "1984 AUG"
+  },
+  {
+   "period": "1984-09",
+   "value": 52.8,
+   "label": "1984 SEP"
+  },
+  {
+   "period": "1984-10",
+   "value": 53.0,
+   "label": "1984 OCT"
+  },
+  {
+   "period": "1984-11",
+   "value": 53.2,
+   "label": "1984 NOV"
+  },
+  {
+   "period": "1984-12",
+   "value": 53.4,
+   "label": "1984 DEC"
+  },
+  {
+   "period": "1985-01",
+   "value": 53.9,
+   "label": "1985 JAN"
+  },
+  {
+   "period": "1985-02",
+   "value": 54.2,
+   "label": "1985 FEB"
+  },
+  {
+   "period": "1985-03",
+   "value": 54.6,
+   "label": "1985 MAR"
+  },
+  {
+   "period": "1985-04",
+   "value": 55.0,
+   "label": "1985 APR"
+  },
+  {
+   "period": "1985-05",
+   "value": 55.1,
+   "label": "1985 MAY"
+  },
+  {
+   "period": "1985-06",
+   "value": 55.2,
+   "label": "1985 JUN"
+  },
+  {
+   "period": "1985-07",
+   "value": 55.2,
+   "label": "1985 JUL"
+  },
+  {
+   "period": "1985-08",
+   "value": 55.3,
+   "label": "1985 AUG"
+  },
+  {
+   "period": "1985-09",
+   "value": 55.4,
+   "label": "1985 SEP"
+  },
+  {
+   "period": "1985-10",
+   "value": 55.5,
+   "label": "1985 OCT"
+  },
+  {
+   "period": "1985-11",
+   "value": 55.6,
+   "label": "1985 NOV"
+  },
+  {
+   "period": "1985-12",
+   "value": 55.7,
+   "label": "1985 DEC"
+  },
+  {
+   "period": "1986-01",
+   "value": 56.1,
+   "label": "1986 JAN"
+  },
+  {
+   "period": "1986-02",
+   "value": 56.1,
+   "label": "1986 FEB"
+  },
+  {
+   "period": "1986-03",
+   "value": 55.9,
+   "label": "1986 MAR"
+  },
+  {
+   "period": "1986-04",
+   "value": 55.9,
+   "label": "1986 APR"
+  },
+  {
+   "period": "1986-05",
+   "value": 55.6,
+   "label": "1986 MAY"
+  },
+  {
+   "period": "1986-06",
+   "value": 55.6,
+   "label": "1986 JUN"
+  },
+  {
+   "period": "1986-07",
+   "value": 55.5,
+   "label": "1986 JUL"
+  },
+  {
+   "period": "1986-08",
+   "value": 55.5,
+   "label": "1986 AUG"
+  },
+  {
+   "period": "1986-09",
+   "value": 55.8,
+   "label": "1986 SEP"
+  },
+  {
+   "period": "1986-10",
+   "value": 56.1,
+   "label": "1986 OCT"
+  },
+  {
+   "period": "1986-11",
+   "value": 56.4,
+   "label": "1986 NOV"
+  },
+  {
+   "period": "1986-12",
+   "value": 56.6,
+   "label": "1986 DEC"
+  },
+  {
+   "period": "1987-01",
+   "value": 56.8,
+   "label": "1987 JAN"
+  },
+  {
+   "period": "1987-02",
+   "value": 57.0,
+   "label": "1987 FEB"
+  },
+  {
+   "period": "1987-03",
+   "value": 57.2,
+   "label": "1987 MAR"
+  },
+  {
+   "period": "1987-04",
+   "value": 57.5,
+   "label": "1987 APR"
+  },
+  {
+   "period": "1987-05",
+   "value": 57.7,
+   "label": "1987 MAY"
+  },
+  {
+   "period": "1987-06",
+   "value": 57.7,
+   "label": "1987 JUN"
+  },
+  {
+   "period": "1987-07",
+   "value": 57.9,
+   "label": "1987 JUL"
+  },
+  {
+   "period": "1987-08",
+   "value": 58.0,
+   "label": "1987 AUG"
+  },
+  {
+   "period": "1987-09",
+   "value": 58.2,
+   "label": "1987 SEP"
+  },
+  {
+   "period": "1987-10",
+   "value": 58.4,
+   "label": "1987 OCT"
+  },
+  {
+   "period": "1987-11",
+   "value": 58.5,
+   "label": "1987 NOV"
+  },
+  {
+   "period": "1987-12",
+   "value": 58.5,
+   "label": "1987 DEC"
+  },
+  {
+   "period": "1988-01",
+   "value": 58.9,
+   "label": "1988 JAN"
+  },
+  {
+   "period": "1988-02",
+   "value": 59.0,
+   "label": "1988 FEB"
+  },
+  {
+   "period": "1988-03",
+   "value": 59.2,
+   "label": "1988 MAR"
+  },
+  {
+   "period": "1988-04",
+   "value": 59.6,
+   "label": "1988 APR"
+  },
+  {
+   "period": "1988-05",
+   "value": 59.8,
+   "label": "1988 MAY"
+  },
+  {
+   "period": "1988-06",
+   "value": 59.7,
+   "label": "1988 JUN"
+  },
+  {
+   "period": "1988-07",
+   "value": 60.0,
+   "label": "1988 JUL"
+  },
+  {
+   "period": "1988-08",
+   "value": 60.2,
+   "label": "1988 AUG"
+  },
+  {
+   "period": "1988-09",
+   "value": 60.3,
+   "label": "1988 SEP"
+  },
+  {
+   "period": "1988-10",
+   "value": 60.5,
+   "label": "1988 OCT"
+  },
+  {
+   "period": "1988-11",
+   "value": 60.6,
+   "label": "1988 NOV"
+  },
+  {
+   "period": "1988-12",
+   "value": 60.8,
+   "label": "1988 DEC"
+  },
+  {
+   "period": "1989-01",
+   "value": 61.4,
+   "label": "1989 JAN"
+  },
+  {
+   "period": "1989-02",
+   "value": 61.7,
+   "label": "1989 FEB"
+  },
+  {
+   "period": "1989-03",
+   "value": 62.0,
+   "label": "1989 MAR"
+  },
+  {
+   "period": "1989-04",
+   "value": 62.4,
+   "label": "1989 APR"
+  },
+  {
+   "period": "1989-05",
+   "value": 62.7,
+   "label": "1989 MAY"
+  },
+  {
+   "period": "1989-06",
+   "value": 62.8,
+   "label": "1989 JUN"
+  },
+  {
+   "period": "1989-07",
+   "value": 62.8,
+   "label": "1989 JUL"
+  },
+  {
+   "period": "1989-08",
+   "value": 62.9,
+   "label": "1989 AUG"
+  },
+  {
+   "period": "1989-09",
+   "value": 63.2,
+   "label": "1989 SEP"
+  },
+  {
+   "period": "1989-10",
+   "value": 63.4,
+   "label": "1989 OCT"
+  },
+  {
+   "period": "1989-11",
+   "value": 63.6,
+   "label": "1989 NOV"
+  },
+  {
+   "period": "1989-12",
+   "value": 63.9,
+   "label": "1989 DEC"
+  },
+  {
+   "period": "1990-01",
+   "value": 64.6,
+   "label": "1990 JAN"
+  },
+  {
+   "period": "1990-02",
+   "value": 64.6,
+   "label": "1990 FEB"
+  },
+  {
+   "period": "1990-03",
+   "value": 64.9,
+   "label": "1990 MAR"
+  },
+  {
+   "period": "1990-04",
+   "value": 65.7,
+   "label": "1990 APR"
+  },
+  {
+   "period": "1990-05",
+   "value": 65.9,
+   "label": "1990 MAY"
+  },
+  {
+   "period": "1990-06",
+   "value": 65.9,
+   "label": "1990 JUN"
+  },
+  {
+   "period": "1990-07",
+   "value": 65.9,
+   "label": "1990 JUL"
+  },
+  {
+   "period": "1990-08",
+   "value": 66.6,
+   "label": "1990 AUG"
+  },
+  {
+   "period": "1990-09",
+   "value": 67.3,
+   "label": "1990 SEP"
+  },
+  {
+   "period": "1990-10",
+   "value": 67.9,
+   "label": "1990 OCT"
+  },
+  {
+   "period": "1990-11",
+   "value": 67.8,
+   "label": "1990 NOV"
+  },
+  {
+   "period": "1990-12",
+   "value": 67.6,
+   "label": "1990 DEC"
+  },
+  {
+   "period": "1991-01",
+   "value": 68.2,
+   "label": "1991 JAN"
+  },
+  {
+   "period": "1991-02",
+   "value": 68.2,
+   "label": "1991 FEB"
+  },
+  {
+   "period": "1991-03",
+   "value": 67.6,
+   "label": "1991 MAR"
+  },
+  {
+   "period": "1991-04",
+   "value": 67.4,
+   "label": "1991 APR"
+  },
+  {
+   "period": "1991-05",
+   "value": 67.9,
+   "label": "1991 MAY"
+  },
+  {
+   "period": "1991-06",
+   "value": 67.5,
+   "label": "1991 JUN"
+  },
+  {
+   "period": "1991-07",
+   "value": 67.6,
+   "label": "1991 JUL"
+  },
+  {
+   "period": "1991-08",
+   "value": 67.1,
+   "label": "1991 AUG"
+  },
+  {
+   "period": "1991-09",
+   "value": 67.1,
+   "label": "1991 SEP"
+  },
+  {
+   "period": "1991-10",
+   "value": 67.4,
+   "label": "1991 OCT"
+  },
+  {
+   "period": "1991-11",
+   "value": 67.5,
+   "label": "1991 NOV"
+  },
+  {
+   "period": "1991-12",
+   "value": 67.0,
+   "label": "1991 DEC"
+  },
+  {
+   "period": "1992-01",
+   "value": 66.8,
+   "label": "1992 JAN"
+  },
+  {
+   "period": "1992-02",
+   "value": 67.0,
+   "label": "1992 FEB"
+  },
+  {
+   "period": "1992-03",
+   "value": 67.1,
+   "label": "1992 MAR"
+  },
+  {
+   "period": "1992-04",
+   "value": 67.3,
+   "label": "1992 APR"
+  },
+  {
+   "period": "1992-05",
+   "value": 67.6,
+   "label": "1992 MAY"
+  },
+  {
+   "period": "1992-06",
+   "value": 67.7,
+   "label": "1992 JUN"
+  },
+  {
+   "period": "1992-07",
+   "value": 67.5,
+   "label": "1992 JUL"
+  },
+  {
+   "period": "1992-08",
+   "value": 67.3,
+   "label": "1992 AUG"
+  },
+  {
+   "period": "1992-09",
+   "value": 67.4,
+   "label": "1992 SEP"
+  },
+  {
+   "period": "1992-10",
+   "value": 67.7,
+   "label": "1992 OCT"
+  },
+  {
+   "period": "1992-11",
+   "value": 68.2,
+   "label": "1992 NOV"
+  },
+  {
+   "period": "1992-12",
+   "value": 68.1,
+   "label": "1992 DEC"
+  },
+  {
+   "period": "1993-01",
+   "value": 68.5,
+   "label": "1993 JAN"
+  },
+  {
+   "period": "1993-02",
+   "value": 69.0,
+   "label": "1993 FEB"
+  },
+  {
+   "period": "1993-03",
+   "value": 69.4,
+   "label": "1993 MAR"
+  },
+  {
+   "period": "1993-04",
+   "value": 69.4,
+   "label": "1993 APR"
+  },
+  {
+   "period": "1993-05",
+   "value": 69.4,
+   "label": "1993 MAY"
+  },
+  {
+   "period": "1993-06",
+   "value": 69.4,
+   "label": "1993 JUN"
+  },
+  {
+   "period": "1993-07",
+   "value": 69.4,
+   "label": "1993 JUL"
+  },
+  {
+   "period": "1993-08",
+   "value": 69.2,
+   "label": "1993 AUG"
+  },
+  {
+   "period": "1993-09",
+   "value": 69.3,
+   "label": "1993 SEP"
+  },
+  {
+   "period": "1993-10",
+   "value": 69.4,
+   "label": "1993 OCT"
+  },
+  {
+   "period": "1993-11",
+   "value": 69.3,
+   "label": "1993 NOV"
+  },
+  {
+   "period": "1993-12",
+   "value": 69.1,
+   "label": "1993 DEC"
+  },
+  {
+   "period": "1994-01",
+   "value": 69.1,
+   "label": "1994 JAN"
+  },
+  {
+   "period": "1994-02",
+   "value": 69.2,
+   "label": "1994 FEB"
+  },
+  {
+   "period": "1994-03",
+   "value": 69.3,
+   "label": "1994 MAR"
+  },
+  {
+   "period": "1994-04",
+   "value": 69.6,
+   "label": "1994 APR"
+  },
+  {
+   "period": "1994-05",
+   "value": 69.9,
+   "label": "1994 MAY"
+  },
+  {
+   "period": "1994-06",
+   "value": 69.9,
+   "label": "1994 JUN"
+  },
+  {
+   "period": "1994-07",
+   "value": 70.0,
+   "label": "1994 JUL"
+  },
+  {
+   "period": "1994-08",
+   "value": 70.4,
+   "label": "1994 AUG"
+  },
+  {
+   "period": "1994-09",
+   "value": 70.3,
+   "label": "1994 SEP"
+  },
+  {
+   "period": "1994-10",
+   "value": 70.3,
+   "label": "1994 OCT"
+  },
+  {
+   "period": "1994-11",
+   "value": 70.4,
+   "label": "1994 NOV"
+  },
+  {
+   "period": "1994-12",
+   "value": 70.5,
+   "label": "1994 DEC"
+  },
+  {
+   "period": "1995-01",
+   "value": 71.2,
+   "label": "1995 JAN"
+  },
+  {
+   "period": "1995-02",
+   "value": 71.5,
+   "label": "1995 FEB"
+  },
+  {
+   "period": "1995-03",
+   "value": 71.7,
+   "label": "1995 MAR"
+  },
+  {
+   "period": "1995-04",
+   "value": 72.1,
+   "label": "1995 APR"
+  },
+  {
+   "period": "1995-05",
+   "value": 72.4,
+   "label": "1995 MAY"
+  },
+  {
+   "period": "1995-06",
+   "value": 72.6,
+   "label": "1995 JUN"
+  },
+  {
+   "period": "1995-07",
+   "value": 72.7,
+   "label": "1995 JUL"
+  },
+  {
+   "period": "1995-08",
+   "value": 72.9,
+   "label": "1995 AUG"
+  },
+  {
+   "period": "1995-09",
+   "value": 73.0,
+   "label": "1995 SEP"
+  },
+  {
+   "period": "1995-10",
+   "value": 72.9,
+   "label": "1995 OCT"
+  },
+  {
+   "period": "1995-11",
+   "value": 72.8,
+   "label": "1995 NOV"
+  },
+  {
+   "period": "1995-12",
+   "value": 73.2,
+   "label": "1995 DEC"
+  },
+  {
+   "period": "1996-01",
+   "value": 74.0,
+   "label": "1996 JAN"
+  },
+  {
+   "period": "1996-02",
+   "value": 73.8,
+   "label": "1996 FEB"
+  },
+  {
+   "period": "1996-03",
+   "value": 74.1,
+   "label": "1996 MAR"
+  },
+  {
+   "period": "1996-04",
+   "value": 74.5,
+   "label": "1996 APR"
+  },
+  {
+   "period": "1996-05",
+   "value": 74.3,
+   "label": "1996 MAY"
+  },
+  {
+   "period": "1996-06",
+   "value": 73.9,
+   "label": "1996 JUN"
+  },
+  {
+   "period": "1996-07",
+   "value": 73.8,
+   "label": "1996 JUL"
+  },
+  {
+   "period": "1996-08",
+   "value": 74.1,
+   "label": "1996 AUG"
+  },
+  {
+   "period": "1996-09",
+   "value": 74.9,
+   "label": "1996 SEP"
+  },
+  {
+   "period": "1996-10",
+   "value": 75.2,
+   "label": "1996 OCT"
+  },
+  {
+   "period": "1996-11",
+   "value": 75.0,
+   "label": "1996 NOV"
+  },
+  {
+   "period": "1996-12",
+   "value": 74.7,
+   "label": "1996 DEC"
+  },
+  {
+   "period": "1997-01",
+   "value": 74.7,
+   "label": "1997 JAN"
+  },
+  {
+   "period": "1997-02",
+   "value": 74.3,
+   "label": "1997 FEB"
+  },
+  {
+   "period": "1997-03",
+   "value": 73.9,
+   "label": "1997 MAR"
+  },
+  {
+   "period": "1997-04",
+   "value": 73.8,
+   "label": "1997 APR"
+  },
+  {
+   "period": "1997-05",
+   "value": 73.8,
+   "label": "1997 MAY"
+  },
+  {
+   "period": "1997-06",
+   "value": 73.6,
+   "label": "1997 JUN"
+  },
+  {
+   "period": "1997-07",
+   "value": 73.2,
+   "label": "1997 JUL"
+  },
+  {
+   "period": "1997-08",
+   "value": 73.6,
+   "label": "1997 AUG"
+  },
+  {
+   "period": "1997-09",
+   "value": 73.9,
+   "label": "1997 SEP"
+  },
+  {
+   "period": "1997-10",
+   "value": 73.9,
+   "label": "1997 OCT"
+  },
+  {
+   "period": "1997-11",
+   "value": 73.8,
+   "label": "1997 NOV"
+  },
+  {
+   "period": "1997-12",
+   "value": 73.5,
+   "label": "1997 DEC"
+  },
+  {
+   "period": "1998-01",
+   "value": 73.2,
+   "label": "1998 JAN"
+  },
+  {
+   "period": "1998-02",
+   "value": 72.7,
+   "label": "1998 FEB"
+  },
+  {
+   "period": "1998-03",
+   "value": 72.5,
+   "label": "1998 MAR"
+  },
+  {
+   "period": "1998-04",
+   "value": 72.3,
+   "label": "1998 APR"
+  },
+  {
+   "period": "1998-05",
+   "value": 72.4,
+   "label": "1998 MAY"
+  },
+  {
+   "period": "1998-06",
+   "value": 72.2,
+   "label": "1998 JUN"
+  },
+  {
+   "period": "1998-07",
+   "value": 72.2,
+   "label": "1998 JUL"
+  },
+  {
+   "period": "1998-08",
+   "value": 72.0,
+   "label": "1998 AUG"
+  },
+  {
+   "period": "1998-09",
+   "value": 71.9,
+   "label": "1998 SEP"
+  },
+  {
+   "period": "1998-10",
+   "value": 71.8,
+   "label": "1998 OCT"
+  },
+  {
+   "period": "1998-11",
+   "value": 71.6,
+   "label": "1998 NOV"
+  },
+  {
+   "period": "1998-12",
+   "value": 71.3,
+   "label": "1998 DEC"
+  },
+  {
+   "period": "1999-01",
+   "value": 71.2,
+   "label": "1999 JAN"
+  },
+  {
+   "period": "1999-02",
+   "value": 71.3,
+   "label": "1999 FEB"
+  },
+  {
+   "period": "1999-03",
+   "value": 71.4,
+   "label": "1999 MAR"
+  },
+  {
+   "period": "1999-04",
+   "value": 71.7,
+   "label": "1999 APR"
+  },
+  {
+   "period": "1999-05",
+   "value": 71.7,
+   "label": "1999 MAY"
+  },
+  {
+   "period": "1999-06",
+   "value": 71.6,
+   "label": "1999 JUN"
+  },
+  {
+   "period": "1999-07",
+   "value": 71.7,
+   "label": "1999 JUL"
+  },
+  {
+   "period": "1999-08",
+   "value": 71.9,
+   "label": "1999 AUG"
+  },
+  {
+   "period": "1999-09",
+   "value": 72.2,
+   "label": "1999 SEP"
+  },
+  {
+   "period": "1999-10",
+   "value": 72.3,
+   "label": "1999 OCT"
+  },
+  {
+   "period": "1999-11",
+   "value": 72.4,
+   "label": "1999 NOV"
+  },
+  {
+   "period": "1999-12",
+   "value": 72.7,
+   "label": "1999 DEC"
+  },
+  {
+   "period": "2000-01",
+   "value": 72.8,
+   "label": "2000 JAN"
+  },
+  {
+   "period": "2000-02",
+   "value": 72.9,
+   "label": "2000 FEB"
+  },
+  {
+   "period": "2000-03",
+   "value": 73.1,
+   "label": "2000 MAR"
+  },
+  {
+   "period": "2000-04",
+   "value": 73.1,
+   "label": "2000 APR"
+  },
+  {
+   "period": "2000-05",
+   "value": 73.1,
+   "label": "2000 MAY"
+  },
+  {
+   "period": "2000-06",
+   "value": 73.6,
+   "label": "2000 JUN"
+  },
+  {
+   "period": "2000-07",
+   "value": 73.7,
+   "label": "2000 JUL"
+  },
+  {
+   "period": "2000-08",
+   "value": 73.4,
+   "label": "2000 AUG"
+  },
+  {
+   "period": "2000-09",
+   "value": 73.7,
+   "label": "2000 SEP"
+  },
+  {
+   "period": "2000-10",
+   "value": 73.9,
+   "label": "2000 OCT"
+  },
+  {
+   "period": "2000-11",
+   "value": 73.9,
+   "label": "2000 NOV"
+  },
+  {
+   "period": "2000-12",
+   "value": 73.6,
+   "label": "2000 DEC"
+  },
+  {
+   "period": "2001-01",
+   "value": 73.0,
+   "label": "2001 JAN"
+  },
+  {
+   "period": "2001-02",
+   "value": 72.7,
+   "label": "2001 FEB"
+  },
+  {
+   "period": "2001-03",
+   "value": 72.9,
+   "label": "2001 MAR"
+  },
+  {
+   "period": "2001-04",
+   "value": 73.2,
+   "label": "2001 APR"
+  },
+  {
+   "period": "2001-05",
+   "value": 73.5,
+   "label": "2001 MAY"
+  },
+  {
+   "period": "2001-06",
+   "value": 73.6,
+   "label": "2001 JUN"
+  },
+  {
+   "period": "2001-07",
+   "value": 73.4,
+   "label": "2001 JUL"
+  },
+  {
+   "period": "2001-08",
+   "value": 73.2,
+   "label": "2001 AUG"
+  },
+  {
+   "period": "2001-09",
+   "value": 73.1,
+   "label": "2001 SEP"
+  },
+  {
+   "period": "2001-10",
+   "value": 72.9,
+   "label": "2001 OCT"
+  },
+  {
+   "period": "2001-11",
+   "value": 72.2,
+   "label": "2001 NOV"
+  },
+  {
+   "period": "2001-12",
+   "value": 72.0,
+   "label": "2001 DEC"
+  },
+  {
+   "period": "2002-01",
+   "value": 72.1,
+   "label": "2002 JAN"
+  },
+  {
+   "period": "2002-02",
+   "value": 72.1,
+   "label": "2002 FEB"
+  },
+  {
+   "period": "2002-03",
+   "value": 72.3,
+   "label": "2002 MAR"
+  },
+  {
+   "period": "2002-04",
+   "value": 72.8,
+   "label": "2002 APR"
+  },
+  {
+   "period": "2002-05",
+   "value": 72.9,
+   "label": "2002 MAY"
+  },
+  {
+   "period": "2002-06",
+   "value": 72.8,
+   "label": "2002 JUN"
+  },
+  {
+   "period": "2002-07",
+   "value": 72.8,
+   "label": "2002 JUL"
+  },
+  {
+   "period": "2002-08",
+   "value": 72.8,
+   "label": "2002 AUG"
+  },
+  {
+   "period": "2002-09",
+   "value": 73.0,
+   "label": "2002 SEP"
+  },
+  {
+   "period": "2002-10",
+   "value": 73.1,
+   "label": "2002 OCT"
+  },
+  {
+   "period": "2002-11",
+   "value": 73.0,
+   "label": "2002 NOV"
+  },
+  {
+   "period": "2002-12",
+   "value": 73.1,
+   "label": "2002 DEC"
+  },
+  {
+   "period": "2003-01",
+   "value": 73.5,
+   "label": "2003 JAN"
+  },
+  {
+   "period": "2003-02",
+   "value": 73.9,
+   "label": "2003 FEB"
+  },
+  {
+   "period": "2003-03",
+   "value": 74.6,
+   "label": "2003 MAR"
+  },
+  {
+   "period": "2003-04",
+   "value": 74.2,
+   "label": "2003 APR"
+  },
+  {
+   "period": "2003-05",
+   "value": 73.8,
+   "label": "2003 MAY"
+  },
+  {
+   "period": "2003-06",
+   "value": 73.5,
+   "label": "2003 JUN"
+  },
+  {
+   "period": "2003-07",
+   "value": 73.7,
+   "label": "2003 JUL"
+  },
+  {
+   "period": "2003-08",
+   "value": 73.9,
+   "label": "2003 AUG"
+  },
+  {
+   "period": "2003-09",
+   "value": 74.0,
+   "label": "2003 SEP"
+  },
+  {
+   "period": "2003-10",
+   "value": 73.8,
+   "label": "2003 OCT"
+  },
+  {
+   "period": "2003-11",
+   "value": 74.0,
+   "label": "2003 NOV"
+  },
+  {
+   "period": "2003-12",
+   "value": 74.1,
+   "label": "2003 DEC"
+  },
+  {
+   "period": "2004-01",
+   "value": 74.3,
+   "label": "2004 JAN"
+  },
+  {
+   "period": "2004-02",
+   "value": 74.4,
+   "label": "2004 FEB"
+  },
+  {
+   "period": "2004-03",
+   "value": 74.7,
+   "label": "2004 MAR"
+  },
+  {
+   "period": "2004-04",
+   "value": 75.0,
+   "label": "2004 APR"
+  },
+  {
+   "period": "2004-05",
+   "value": 75.6,
+   "label": "2004 MAY"
+  },
+  {
+   "period": "2004-06",
+   "value": 75.6,
+   "label": "2004 JUN"
+  },
+  {
+   "period": "2004-07",
+   "value": 75.9,
+   "label": "2004 JUL"
+  },
+  {
+   "period": "2004-08",
+   "value": 76.4,
+   "label": "2004 AUG"
+  },
+  {
+   "period": "2004-09",
+   "value": 76.8,
+   "label": "2004 SEP"
+  },
+  {
+   "period": "2004-10",
+   "value": 77.6,
+   "label": "2004 OCT"
+  },
+  {
+   "period": "2004-11",
+   "value": 77.7,
+   "label": "2004 NOV"
+  },
+  {
+   "period": "2004-12",
+   "value": 77.1,
+   "label": "2004 DEC"
+  },
+  {
+   "period": "2005-01",
+   "value": 77.0,
+   "label": "2005 JAN"
+  },
+  {
+   "period": "2005-02",
+   "value": 77.2,
+   "label": "2005 FEB"
+  },
+  {
+   "period": "2005-03",
+   "value": 77.9,
+   "label": "2005 MAR"
+  },
+  {
+   "period": "2005-04",
+   "value": 78.7,
+   "label": "2005 APR"
+  },
+  {
+   "period": "2005-05",
+   "value": 78.4,
+   "label": "2005 MAY"
+  },
+  {
+   "period": "2005-06",
+   "value": 78.5,
+   "label": "2005 JUN"
+  },
+  {
+   "period": "2005-07",
+   "value": 79.3,
+   "label": "2005 JUL"
+  },
+  {
+   "period": "2005-08",
+   "value": 79.7,
+   "label": "2005 AUG"
+  },
+  {
+   "period": "2005-09",
+   "value": 80.5,
+   "label": "2005 SEP"
+  },
+  {
+   "period": "2005-10",
+   "value": 80.5,
+   "label": "2005 OCT"
+  },
+  {
+   "period": "2005-11",
+   "value": 80.0,
+   "label": "2005 NOV"
+  },
+  {
+   "period": "2005-12",
+   "value": 79.7,
+   "label": "2005 DEC"
+  },
+  {
+   "period": "2006-01",
+   "value": 80.1,
+   "label": "2006 JAN"
+  },
+  {
+   "period": "2006-02",
+   "value": 80.3,
+   "label": "2006 FEB"
+  },
+  {
+   "period": "2006-03",
+   "value": 80.7,
+   "label": "2006 MAR"
+  },
+  {
+   "period": "2006-04",
+   "value": 81.4,
+   "label": "2006 APR"
+  },
+  {
+   "period": "2006-05",
+   "value": 82.0,
+   "label": "2006 MAY"
+  },
+  {
+   "period": "2006-06",
+   "value": 82.2,
+   "label": "2006 JUN"
+  },
+  {
+   "period": "2006-07",
+   "value": 82.6,
+   "label": "2006 JUL"
+  },
+  {
+   "period": "2006-08",
+   "value": 82.6,
+   "label": "2006 AUG"
+  },
+  {
+   "period": "2006-09",
+   "value": 82.1,
+   "label": "2006 SEP"
+  },
+  {
+   "period": "2006-10",
+   "value": 81.5,
+   "label": "2006 OCT"
+  },
+  {
+   "period": "2006-11",
+   "value": 81.4,
+   "label": "2006 NOV"
+  },
+  {
+   "period": "2006-12",
+   "value": 81.4,
+   "label": "2006 DEC"
+  },
+  {
+   "period": "2007-01",
+   "value": 81.5,
+   "label": "2007 JAN"
+  },
+  {
+   "period": "2007-02",
+   "value": 81.8,
+   "label": "2007 FEB"
+  },
+  {
+   "period": "2007-03",
+   "value": 82.6,
+   "label": "2007 MAR"
+  },
+  {
+   "period": "2007-04",
+   "value": 83.1,
+   "label": "2007 APR"
+  },
+  {
+   "period": "2007-05",
+   "value": 83.7,
+   "label": "2007 MAY"
+  },
+  {
+   "period": "2007-06",
+   "value": 84.1,
+   "label": "2007 JUN"
+  },
+  {
+   "period": "2007-07",
+   "value": 84.4,
+   "label": "2007 JUL"
+  },
+  {
+   "period": "2007-08",
+   "value": 84.6,
+   "label": "2007 AUG"
+  },
+  {
+   "period": "2007-09",
+   "value": 85.0,
+   "label": "2007 SEP"
+  },
+  {
+   "period": "2007-10",
+   "value": 85.6,
+   "label": "2007 OCT"
+  },
+  {
+   "period": "2007-11",
+   "value": 86.7,
+   "label": "2007 NOV"
+  },
+  {
+   "period": "2007-12",
+   "value": 87.2,
+   "label": "2007 DEC"
+  },
+  {
+   "period": "2008-01",
+   "value": 88.2,
+   "label": "2008 JAN"
+  },
+  {
+   "period": "2008-02",
+   "value": 88.8,
+   "label": "2008 FEB"
+  },
+  {
+   "period": "2008-03",
+   "value": 90.1,
+   "label": "2008 MAR"
+  },
+  {
+   "period": "2008-04",
+   "value": 91.7,
+   "label": "2008 APR"
+  },
+  {
+   "period": "2008-05",
+   "value": 94.3,
+   "label": "2008 MAY"
+  },
+  {
+   "period": "2008-06",
+   "value": 95.8,
+   "label": "2008 JUN"
+  },
+  {
+   "period": "2008-07",
+   "value": 96.5,
+   "label": "2008 JUL"
+  },
+  {
+   "period": "2008-08",
+   "value": 95.4,
+   "label": "2008 AUG"
+  },
+  {
+   "period": "2008-09",
+   "value": 95.1,
+   "label": "2008 SEP"
+  },
+  {
+   "period": "2008-10",
+   "value": 93.1,
+   "label": "2008 OCT"
+  },
+  {
+   "period": "2008-11",
+   "value": 91.3,
+   "label": "2008 NOV"
+  },
+  {
+   "period": "2008-12",
+   "value": 89.5,
+   "label": "2008 DEC"
+  },
+  {
+   "period": "2009-01",
+   "value": 88.9,
+   "label": "2009 JAN"
+  },
+  {
+   "period": "2009-02",
+   "value": 88.8,
+   "label": "2009 FEB"
+  },
+  {
+   "period": "2009-03",
+   "value": 88.8,
+   "label": "2009 MAR"
+  },
+  {
+   "period": "2009-04",
+   "value": 89.0,
+   "label": "2009 APR"
+  },
+  {
+   "period": "2009-05",
+   "value": 89.1,
+   "label": "2009 MAY"
+  },
+  {
+   "period": "2009-06",
+   "value": 89.6,
+   "label": "2009 JUN"
+  },
+  {
+   "period": "2009-07",
+   "value": 89.4,
+   "label": "2009 JUL"
+  },
+  {
+   "period": "2009-08",
+   "value": 89.5,
+   "label": "2009 AUG"
+  },
+  {
+   "period": "2009-09",
+   "value": 89.7,
+   "label": "2009 SEP"
+  },
+  {
+   "period": "2009-10",
+   "value": 90.1,
+   "label": "2009 OCT"
+  },
+  {
+   "period": "2009-11",
+   "value": 90.7,
+   "label": "2009 NOV"
+  },
+  {
+   "period": "2009-12",
+   "value": 90.9,
+   "label": "2009 DEC"
+  },
+  {
+   "period": "2010-01",
+   "value": 91.0,
+   "label": "2010 JAN"
+  },
+  {
+   "period": "2010-02",
+   "value": 91.1,
+   "label": "2010 FEB"
+  },
+  {
+   "period": "2010-03",
+   "value": 92.2,
+   "label": "2010 MAR"
+  },
+  {
+   "period": "2010-04",
+   "value": 93.4,
+   "label": "2010 APR"
+  },
+  {
+   "period": "2010-05",
+   "value": 93.6,
+   "label": "2010 MAY"
+  },
+  {
+   "period": "2010-06",
+   "value": 93.4,
+   "label": "2010 JUN"
+  },
+  {
+   "period": "2010-07",
+   "value": 93.4,
+   "label": "2010 JUL"
+  },
+  {
+   "period": "2010-08",
+   "value": 93.3,
+   "label": "2010 AUG"
+  },
+  {
+   "period": "2010-09",
+   "value": 93.5,
+   "label": "2010 SEP"
+  },
+  {
+   "period": "2010-10",
+   "value": 94.2,
+   "label": "2010 OCT"
+  },
+  {
+   "period": "2010-11",
+   "value": 94.7,
+   "label": "2010 NOV"
+  },
+  {
+   "period": "2010-12",
+   "value": 95.8,
+   "label": "2010 DEC"
+  },
+  {
+   "period": "2011-01",
+   "value": 97.1,
+   "label": "2011 JAN"
+  },
+  {
+   "period": "2011-02",
+   "value": 97.9,
+   "label": "2011 FEB"
+  },
+  {
+   "period": "2011-03",
+   "value": 99.5,
+   "label": "2011 MAR"
+  },
+  {
+   "period": "2011-04",
+   "value": 100.6,
+   "label": "2011 APR"
+  },
+  {
+   "period": "2011-05",
+   "value": 100.5,
+   "label": "2011 MAY"
+  },
+  {
+   "period": "2011-06",
+   "value": 100.7,
+   "label": "2011 JUN"
+  },
+  {
+   "period": "2011-07",
+   "value": 101.1,
+   "label": "2011 JUL"
+  },
+  {
+   "period": "2011-08",
+   "value": 100.9,
+   "label": "2011 AUG"
+  },
+  {
+   "period": "2011-09",
+   "value": 101.3,
+   "label": "2011 SEP"
+  },
+  {
+   "period": "2011-10",
+   "value": 101.3,
+   "label": "2011 OCT"
+  },
+  {
+   "period": "2011-11",
+   "value": 101.7,
+   "label": "2011 NOV"
+  },
+  {
+   "period": "2011-12",
+   "value": 101.3,
+   "label": "2011 DEC"
+  },
+  {
+   "period": "2012-01",
+   "value": 101.6,
+   "label": "2012 JAN"
+  },
+  {
+   "period": "2012-02",
+   "value": 102.2,
+   "label": "2012 FEB"
+  },
+  {
+   "period": "2012-03",
+   "value": 103.0,
+   "label": "2012 MAR"
+  },
+  {
+   "period": "2012-04",
+   "value": 103.2,
+   "label": "2012 APR"
+  },
+  {
+   "period": "2012-05",
+   "value": 102.5,
+   "label": "2012 MAY"
+  },
+  {
+   "period": "2012-06",
+   "value": 101.4,
+   "label": "2012 JUN"
+  },
+  {
+   "period": "2012-07",
+   "value": 101.5,
+   "label": "2012 JUL"
+  },
+  {
+   "period": "2012-08",
+   "value": 102.5,
+   "label": "2012 AUG"
+  },
+  {
+   "period": "2012-09",
+   "value": 103.1,
+   "label": "2012 SEP"
+  },
+  {
+   "period": "2012-10",
+   "value": 103.1,
+   "label": "2012 OCT"
+  },
+  {
+   "period": "2012-11",
+   "value": 102.6,
+   "label": "2012 NOV"
+  },
+  {
+   "period": "2012-12",
+   "value": 102.2,
+   "label": "2012 DEC"
+  },
+  {
+   "period": "2013-01",
+   "value": 102.7,
+   "label": "2013 JAN"
+  },
+  {
+   "period": "2013-02",
+   "value": 104.0,
+   "label": "2013 FEB"
+  },
+  {
+   "period": "2013-03",
+   "value": 104.1,
+   "label": "2013 MAR"
+  },
+  {
+   "period": "2013-04",
+   "value": 103.4,
+   "label": "2013 APR"
+  },
+  {
+   "period": "2013-05",
+   "value": 103.1,
+   "label": "2013 MAY"
+  },
+  {
+   "period": "2013-06",
+   "value": 103.2,
+   "label": "2013 JUN"
+  },
+  {
+   "period": "2013-07",
+   "value": 103.9,
+   "label": "2013 JUL"
+  },
+  {
+   "period": "2013-08",
+   "value": 104.1,
+   "label": "2013 AUG"
+  },
+  {
+   "period": "2013-09",
+   "value": 104.1,
+   "label": "2013 SEP"
+  },
+  {
+   "period": "2013-10",
+   "value": 103.3,
+   "label": "2013 OCT"
+  },
+  {
+   "period": "2013-11",
+   "value": 103.0,
+   "label": "2013 NOV"
+  },
+  {
+   "period": "2013-12",
+   "value": 103.0,
+   "label": "2013 DEC"
+  },
+  {
+   "period": "2014-01",
+   "value": 103.3,
+   "label": "2014 JAN"
+  },
+  {
+   "period": "2014-02",
+   "value": 103.5,
+   "label": "2014 FEB"
+  },
+  {
+   "period": "2014-03",
+   "value": 103.5,
+   "label": "2014 MAR"
+  },
+  {
+   "period": "2014-04",
+   "value": 103.4,
+   "label": "2014 APR"
+  },
+  {
+   "period": "2014-05",
+   "value": 103.3,
+   "label": "2014 MAY"
+  },
+  {
+   "period": "2014-06",
+   "value": 103.2,
+   "label": "2014 JUN"
+  },
+  {
+   "period": "2014-07",
+   "value": 103.0,
+   "label": "2014 JUL"
+  },
+  {
+   "period": "2014-08",
+   "value": 102.9,
+   "label": "2014 AUG"
+  },
+  {
+   "period": "2014-09",
+   "value": 102.7,
+   "label": "2014 SEP"
+  },
+  {
+   "period": "2014-10",
+   "value": 102.1,
+   "label": "2014 OCT"
+  },
+  {
+   "period": "2014-11",
+   "value": 101.7,
+   "label": "2014 NOV"
+  },
+  {
+   "period": "2014-12",
+   "value": 101.0,
+   "label": "2014 DEC"
+  },
+  {
+   "period": "2015-01",
+   "value": 100.1,
+   "label": "2015 JAN"
+  },
+  {
+   "period": "2015-02",
+   "value": 100.4,
+   "label": "2015 FEB"
+  },
+  {
+   "period": "2015-03",
+   "value": 100.6,
+   "label": "2015 MAR"
+  },
+  {
+   "period": "2015-04",
+   "value": 100.8,
+   "label": "2015 APR"
+  },
+  {
+   "period": "2015-05",
+   "value": 101.0,
+   "label": "2015 MAY"
+  },
+  {
+   "period": "2015-06",
+   "value": 100.8,
+   "label": "2015 JUN"
+  },
+  {
+   "period": "2015-07",
+   "value": 100.4,
+   "label": "2015 JUL"
+  },
+  {
+   "period": "2015-08",
+   "value": 99.7,
+   "label": "2015 AUG"
+  },
+  {
+   "period": "2015-09",
+   "value": 99.5,
+   "label": "2015 SEP"
+  },
+  {
+   "period": "2015-10",
+   "value": 99.3,
+   "label": "2015 OCT"
+  },
+  {
+   "period": "2015-11",
+   "value": 98.9,
+   "label": "2015 NOV"
+  },
+  {
+   "period": "2015-12",
+   "value": 98.4,
+   "label": "2015 DEC"
+  },
+  {
+   "period": "2016-01",
+   "value": 98.3,
+   "label": "2016 JAN"
+  },
+  {
+   "period": "2016-02",
+   "value": 98.5,
+   "label": "2016 FEB"
+  },
+  {
+   "period": "2016-03",
+   "value": 99.0,
+   "label": "2016 MAR"
+  },
+  {
+   "period": "2016-04",
+   "value": 99.2,
+   "label": "2016 APR"
+  },
+  {
+   "period": "2016-05",
+   "value": 99.4,
+   "label": "2016 MAY"
+  },
+  {
+   "period": "2016-06",
+   "value": 100.0,
+   "label": "2016 JUN"
+  },
+  {
+   "period": "2016-07",
+   "value": 100.5,
+   "label": "2016 JUL"
+  },
+  {
+   "period": "2016-08",
+   "value": 100.7,
+   "label": "2016 AUG"
+  },
+  {
+   "period": "2016-09",
+   "value": 101.0,
+   "label": "2016 SEP"
+  },
+  {
+   "period": "2016-10",
+   "value": 102.2,
+   "label": "2016 OCT"
+  },
+  {
+   "period": "2016-11",
+   "value": 102.1,
+   "label": "2016 NOV"
+  },
+  {
+   "period": "2016-12",
+   "value": 102.5,
+   "label": "2016 DEC"
+  },
+  {
+   "period": "2017-01",
+   "value": 103.4,
+   "label": "2017 JAN"
+  },
+  {
+   "period": "2017-02",
+   "value": 103.8,
+   "label": "2017 FEB"
+  },
+  {
+   "period": "2017-03",
+   "value": 104.1,
+   "label": "2017 MAR"
+  },
+  {
+   "period": "2017-04",
+   "value": 104.3,
+   "label": "2017 APR"
+  },
+  {
+   "period": "2017-05",
+   "value": 104.3,
+   "label": "2017 MAY"
+  },
+  {
+   "period": "2017-06",
+   "value": 104.2,
+   "label": "2017 JUN"
+  },
+  {
+   "period": "2017-07",
+   "value": 104.4,
+   "label": "2017 JUL"
+  },
+  {
+   "period": "2017-08",
+   "value": 105.0,
+   "label": "2017 AUG"
+  },
+  {
+   "period": "2017-09",
+   "value": 105.5,
+   "label": "2017 SEP"
+  },
+  {
+   "period": "2017-10",
+   "value": 105.8,
+   "label": "2017 OCT"
+  },
+  {
+   "period": "2017-11",
+   "value": 106.4,
+   "label": "2017 NOV"
+  },
+  {
+   "period": "2017-12",
+   "value": 106.7,
+   "label": "2017 DEC"
+  },
+  {
+   "period": "2018-01",
+   "value": 107.0,
+   "label": "2018 JAN"
+  },
+  {
+   "period": "2018-02",
+   "value": 107.0,
+   "label": "2018 FEB"
+  },
+  {
+   "period": "2018-03",
+   "value": 107.2,
+   "label": "2018 MAR"
+  },
+  {
+   "period": "2018-04",
+   "value": 107.8,
+   "label": "2018 APR"
+  },
+  {
+   "period": "2018-05",
+   "value": 108.7,
+   "label": "2018 MAY"
+  },
+  {
+   "period": "2018-06",
+   "value": 109.0,
+   "label": "2018 JUN"
+  },
+  {
+   "period": "2018-07",
+   "value": 108.9,
+   "label": "2018 JUL"
+  },
+  {
+   "period": "2018-08",
+   "value": 109.3,
+   "label": "2018 AUG"
+  },
+  {
+   "period": "2018-09",
+   "value": 109.9,
+   "label": "2018 SEP"
+  },
+  {
+   "period": "2018-10",
+   "value": 110.3,
+   "label": "2018 OCT"
+  },
+  {
+   "period": "2018-11",
+   "value": 110.1,
+   "label": "2018 NOV"
+  },
+  {
+   "period": "2018-12",
+   "value": 109.5,
+   "label": "2018 DEC"
+  },
+  {
+   "period": "2019-01",
+   "value": 109.4,
+   "label": "2019 JAN"
+  },
+  {
+   "period": "2019-02",
+   "value": 109.6,
+   "label": "2019 FEB"
+  },
+  {
+   "period": "2019-03",
+   "value": 109.9,
+   "label": "2019 MAR"
+  },
+  {
+   "period": "2019-04",
+   "value": 110.4,
+   "label": "2019 APR"
+  },
+  {
+   "period": "2019-05",
+   "value": 110.9,
+   "label": "2019 MAY"
+  },
+  {
+   "period": "2019-06",
+   "value": 110.8,
+   "label": "2019 JUN"
+  },
+  {
+   "period": "2019-07",
+   "value": 111.4,
+   "label": "2019 JUL"
+  },
+  {
+   "period": "2019-08",
+   "value": 111.4,
+   "label": "2019 AUG"
+  },
+  {
+   "period": "2019-09",
+   "value": 111.2,
+   "label": "2019 SEP"
+  },
+  {
+   "period": "2019-10",
+   "value": 110.9,
+   "label": "2019 OCT"
+  },
+  {
+   "period": "2019-11",
+   "value": 110.5,
+   "label": "2019 NOV"
+  },
+  {
+   "period": "2019-12",
+   "value": 110.5,
+   "label": "2019 DEC"
+  },
+  {
+   "period": "2020-01",
+   "value": 110.8,
+   "label": "2020 JAN"
+  },
+  {
+   "period": "2020-02",
+   "value": 110.5,
+   "label": "2020 FEB"
+  },
+  {
+   "period": "2020-03",
+   "value": 109.9,
+   "label": "2020 MAR"
+  },
+  {
+   "period": "2020-04",
+   "value": 108.6,
+   "label": "2020 APR"
+  },
+  {
+   "period": "2020-05",
+   "value": 108.4,
+   "label": "2020 MAY"
+  },
+  {
+   "period": "2020-06",
+   "value": 109.0,
+   "label": "2020 JUN"
+  },
+  {
+   "period": "2020-07",
+   "value": 109.3,
+   "label": "2020 JUL"
+  },
+  {
+   "period": "2020-08",
+   "value": 109.3,
+   "label": "2020 AUG"
+  },
+  {
+   "period": "2020-09",
+   "value": 109.1,
+   "label": "2020 SEP"
+  },
+  {
+   "period": "2020-10",
+   "value": 109.1,
+   "label": "2020 OCT"
+  },
+  {
+   "period": "2020-11",
+   "value": 109.6,
+   "label": "2020 NOV"
+  },
+  {
+   "period": "2020-12",
+   "value": 110.1,
+   "label": "2020 DEC"
+  },
+  {
+   "period": "2021-01",
+   "value": 110.9,
+   "label": "2021 JAN"
+  },
+  {
+   "period": "2021-02",
+   "value": 111.7,
+   "label": "2021 FEB"
+  },
+  {
+   "period": "2021-03",
+   "value": 112.2,
+   "label": "2021 MAR"
+  },
+  {
+   "period": "2021-04",
+   "value": 112.6,
+   "label": "2021 APR"
+  },
+  {
+   "period": "2021-05",
+   "value": 113.5,
+   "label": "2021 MAY"
+  },
+  {
+   "period": "2021-06",
+   "value": 114.5,
+   "label": "2021 JUN"
+  },
+  {
+   "period": "2021-07",
+   "value": 115.7,
+   "label": "2021 JUL"
+  },
+  {
+   "period": "2021-08",
+   "value": 116.4,
+   "label": "2021 AUG"
+  },
+  {
+   "period": "2021-09",
+   "value": 117.3,
+   "label": "2021 SEP"
+  },
+  {
+   "period": "2021-10",
+   "value": 119.5,
+   "label": "2021 OCT"
+  },
+  {
+   "period": "2021-11",
+   "value": 120.6,
+   "label": "2021 NOV"
+  },
+  {
+   "period": "2021-12",
+   "value": 121.0,
+   "label": "2021 DEC"
+  },
+  {
+   "period": "2022-01",
+   "value": 122.8,
+   "label": "2022 JAN"
+  },
+  {
+   "period": "2022-02",
+   "value": 123.9,
+   "label": "2022 FEB"
+  },
+  {
+   "period": "2022-03",
+   "value": 126.8,
+   "label": "2022 MAR"
+  },
+  {
+   "period": "2022-04",
+   "value": 130.0,
+   "label": "2022 APR"
+  },
+  {
+   "period": "2022-05",
+   "value": 132.1,
+   "label": "2022 MAY"
+  },
+  {
+   "period": "2022-06",
+   "value": 134.6,
+   "label": "2022 JUN"
+  },
+  {
+   "period": "2022-07",
+   "value": 136.5,
+   "label": "2022 JUL"
+  },
+  {
+   "period": "2022-08",
+   "value": 136.7,
+   "label": "2022 AUG"
+  },
+  {
+   "period": "2022-09",
+   "value": 136.8,
+   "label": "2022 SEP"
+  },
+  {
+   "period": "2022-10",
+   "value": 138.4,
+   "label": "2022 OCT"
+  },
+  {
+   "period": "2022-11",
+   "value": 138.3,
+   "label": "2022 NOV"
+  },
+  {
+   "period": "2022-12",
+   "value": 137.6,
+   "label": "2022 DEC"
+  },
+  {
+   "period": "2023-01",
+   "value": 138.4,
+   "label": "2023 JAN"
+  },
+  {
+   "period": "2023-02",
+   "value": 138.2,
+   "label": "2023 FEB"
+  },
+  {
+   "period": "2023-03",
+   "value": 138.4,
+   "label": "2023 MAR"
+  },
+  {
+   "period": "2023-04",
+   "value": 138.3,
+   "label": "2023 APR"
+  },
+  {
+   "period": "2023-05",
+   "value": 137.5,
+   "label": "2023 MAY"
+  },
+  {
+   "period": "2023-06",
+   "value": 137.4,
+   "label": "2023 JUN"
+  },
+  {
+   "period": "2023-07",
+   "value": 137.9,
+   "label": "2023 JUL"
+  },
+  {
+   "period": "2023-08",
+   "value": 138.6,
+   "label": "2023 AUG"
+  },
+  {
+   "period": "2023-09",
+   "value": 139.5,
+   "label": "2023 SEP"
+  },
+  {
+   "period": "2023-10",
+   "value": 139.9,
+   "label": "2023 OCT"
+  },
+  {
+   "period": "2023-11",
+   "value": 139.7,
+   "label": "2023 NOV"
+  },
+  {
+   "period": "2023-12",
+   "value": 139.0,
+   "label": "2023 DEC"
+  },
+  {
+   "period": "2024-01",
+   "value": 139.3,
+   "label": "2024 JAN"
+  },
+  {
+   "period": "2024-02",
+   "value": 139.4,
+   "label": "2024 FEB"
+  },
+  {
+   "period": "2024-03",
+   "value": 139.7,
+   "label": "2024 MAR"
+  },
+  {
+   "period": "2024-04",
+   "value": 140.2,
+   "label": "2024 APR"
+  },
+  {
+   "period": "2024-05",
+   "value": 140.4,
+   "label": "2024 MAY"
+  },
+  {
+   "period": "2024-06",
+   "value": 140.0,
+   "label": "2024 JUN"
+  },
+  {
+   "period": "2024-07",
+   "value": 140.1,
+   "label": "2024 JUL"
+  },
+  {
+   "period": "2024-08",
+   "value": 139.9,
+   "label": "2024 AUG"
+  },
+  {
+   "period": "2024-09",
+   "value": 139.5,
+   "label": "2024 SEP"
+  },
+  {
+   "period": "2024-10",
+   "value": 139.4,
+   "label": "2024 OCT"
+  },
+  {
+   "period": "2024-11",
+   "value": 139.9,
+   "label": "2024 NOV"
+  },
+  {
+   "period": "2024-12",
+   "value": 139.9,
+   "label": "2024 DEC"
+  },
+  {
+   "period": "2025-01",
+   "value": 140.8,
+   "label": "2025 JAN"
+  },
+  {
+   "period": "2025-02",
+   "value": 141.2,
+   "label": "2025 FEB"
+  },
+  {
+   "period": "2025-03",
+   "value": 141.4,
+   "label": "2025 MAR"
+  },
+  {
+   "period": "2025-04",
+   "value": 142.0,
+   "label": "2025 APR"
+  },
+  {
+   "period": "2025-05",
+   "value": 142.9,
+   "label": "2025 MAY"
+  },
+  {
+   "period": "2025-06",
+   "value": 143.2,
+   "label": "2025 JUN"
+  },
+  {
+   "period": "2025-07",
+   "value": 144.0,
+   "label": "2025 JUL"
+  },
+  {
+   "period": "2025-08",
+   "value": 144.3,
+   "label": "2025 AUG"
+  },
+  {
+   "period": "2025-09",
+   "value": 144.4,
+   "label": "2025 SEP"
+  },
+  {
+   "period": "2025-10",
+   "value": 144.5,
+   "label": "2025 OCT"
+  },
+  {
+   "period": "2025-11",
+   "value": 144.7,
+   "label": "2025 NOV"
+  },
+  {
+   "period": "2025-12",
+   "value": 144.4,
+   "label": "2025 DEC"
+  },
+  {
+   "period": "2026-01",
+   "value": 144.4,
+   "label": "2026 JAN"
+  },
+  {
+   "period": "2026-02",
+   "value": 143.7,
+   "label": "2026 FEB"
+  },
+  {
+   "period": "2026-03",
+   "value": 145.8,
+   "label": "2026 MAR"
+  },
+  {
+   "period": "2026-04",
+   "value": 147.8,
+   "label": "2026 APR"
+  },
+  {
+   "period": "2026-05",
+   "value": 148.3,
+   "label": "2026 MAY"
+  },
+  {
+   "period": "2026-06",
+   "value": 148.2,
+   "label": "2026 JUN"
+  },
+  {
+   "period": "2026-07",
+   "value": 148.9,
+   "label": "2026 JUL"
+  },
+  {
+   "period": "2026-08",
+   "value": 150.0,
+   "label": "2026 AUG"
+  },
+  {
+   "period": "2026-09",
+   "value": 151.2,
+   "label": "2026 SEP"
+  },
+  {
+   "period": "2026-10",
+   "value": 151.9,
+   "label": "2026 OCT"
+  }
+ ],
+ "transformed": [
+  {
+   "period": "1958-01",
+   "value": 0.0
+  },
+  {
+   "period": "1958-02",
+   "value": 0.0
+  },
+  {
+   "period": "1958-03",
+   "value": 1.1628
+  },
+  {
+   "period": "1958-04",
+   "value": 1.1628
+  },
+  {
+   "period": "1958-05",
+   "value": 1.1628
+  },
+  {
+   "period": "1958-06",
+   "value": 1.1628
+  },
+  {
+   "period": "1958-07",
+   "value": 1.1628
+  },
+  {
+   "period": "1958-08",
+   "value": 1.1628
+  },
+  {
+   "period": "1958-09",
+   "value": 1.1628
+  },
+  {
+   "period": "1958-10",
+   "value": 1.1628
+  },
+  {
+   "period": "1958-11",
+   "value": 1.1628
+  },
+  {
+   "period": "1958-12",
+   "value": 0.0
+  },
+  {
+   "period": "1959-01",
+   "value": 1.1628
+  },
+  {
+   "period": "1959-02",
+   "value": 1.1628
+  },
+  {
+   "period": "1959-03",
+   "value": 0.0
+  },
+  {
+   "period": "1959-04",
+   "value": 0.0
+  },
+  {
+   "period": "1959-05",
+   "value": 0.0
+  },
+  {
+   "period": "1959-06",
+   "value": 0.0
+  },
+  {
+   "period": "1959-07",
+   "value": 0.0
+  },
+  {
+   "period": "1959-08",
+   "value": 0.0
+  },
+  {
+   "period": "1959-09",
+   "value": 0.0
+  },
+  {
+   "period": "1959-10",
+   "value": 0.0
+  },
+  {
+   "period": "1959-11",
+   "value": 0.0
+  },
+  {
+   "period": "1959-12",
+   "value": 0.0
+  },
+  {
+   "period": "1960-01",
+   "value": 0.0
+  },
+  {
+   "period": "1960-02",
+   "value": 0.0
+  },
+  {
+   "period": "1960-03",
+   "value": 0.0
+  },
+  {
+   "period": "1960-04",
+   "value": 1.1494
+  },
+  {
+   "period": "1960-05",
+   "value": 1.1494
+  },
+  {
+   "period": "1960-06",
+   "value": 1.1494
+  },
+  {
+   "period": "1960-07",
+   "value": 1.1494
+  },
+  {
+   "period": "1960-08",
+   "value": 1.1494
+  },
+  {
+   "period": "1960-09",
+   "value": 1.1494
+  },
+  {
+   "period": "1960-10",
+   "value": 2.2989
+  },
+  {
+   "period": "1960-11",
+   "value": 2.2989
+  },
+  {
+   "period": "1960-12",
+   "value": 2.2989
+  },
+  {
+   "period": "1961-01",
+   "value": 2.2989
+  },
+  {
+   "period": "1961-02",
+   "value": 2.2989
+  },
+  {
+   "period": "1961-03",
+   "value": 3.4483
+  },
+  {
+   "period": "1961-04",
+   "value": 2.2727
+  },
+  {
+   "period": "1961-05",
+   "value": 2.2727
+  },
+  {
+   "period": "1961-06",
+   "value": 2.2727
+  },
+  {
+   "period": "1961-07",
+   "value": 3.4091
+  },
+  {
+   "period": "1961-08",
+   "value": 3.4091
+  },
+  {
+   "period": "1961-09",
+   "value": 3.4091
+  },
+  {
+   "period": "1961-10",
+   "value": 2.2472
+  },
+  {
+   "period": "1961-11",
+   "value": 2.2472
+  },
+  {
+   "period": "1961-12",
+   "value": 3.3708
+  },
+  {
+   "period": "1962-01",
+   "value": 3.3708
+  },
+  {
+   "period": "1962-02",
+   "value": 3.3708
+  },
+  {
+   "period": "1962-03",
+   "value": 2.2222
+  },
+  {
+   "period": "1962-04",
+   "value": 2.2222
+  },
+  {
+   "period": "1962-05",
+   "value": 2.2222
+  },
+  {
+   "period": "1962-06",
+   "value": 2.2222
+  },
+  {
+   "period": "1962-07",
+   "value": 2.1978
+  },
+  {
+   "period": "1962-08",
+   "value": 2.1978
+  },
+  {
+   "period": "1962-09",
+   "value": 2.1978
+  },
+  {
+   "period": "1962-10",
+   "value": 2.1978
+  },
+  {
+   "period": "1962-11",
+   "value": 2.1978
+  },
+  {
+   "period": "1962-12",
+   "value": 1.087
+  },
+  {
+   "period": "1963-01",
+   "value": 1.087
+  },
+  {
+   "period": "1963-02",
+   "value": 1.087
+  },
+  {
+   "period": "1963-03",
+   "value": 1.087
+  },
+  {
+   "period": "1963-04",
+   "value": 1.087
+  },
+  {
+   "period": "1963-05",
+   "value": 2.1739
+  },
+  {
+   "period": "1963-06",
+   "value": 1.087
+  },
+  {
+   "period": "1963-07",
+   "value": 0.0
+  },
+  {
+   "period": "1963-08",
+   "value": 0.0
+  },
+  {
+   "period": "1963-09",
+   "value": 1.0753
+  },
+  {
+   "period": "1963-10",
+   "value": 1.0753
+  },
+  {
+   "period": "1963-11",
+   "value": 1.0753
+  },
+  {
+   "period": "1963-12",
+   "value": 1.0753
+  },
+  {
+   "period": "1964-01",
+   "value": 1.0753
+  },
+  {
+   "period": "1964-02",
+   "value": 1.0753
+  },
+  {
+   "period": "1964-03",
+   "value": 1.0753
+  },
+  {
+   "period": "1964-04",
+   "value": 2.1505
+  },
+  {
+   "period": "1964-05",
+   "value": 2.1277
+  },
+  {
+   "period": "1964-06",
+   "value": 3.2258
+  },
+  {
+   "period": "1964-07",
+   "value": 4.3011
+  },
+  {
+   "period": "1964-08",
+   "value": 4.3011
+  },
+  {
+   "period": "1964-09",
+   "value": 3.1915
+  },
+  {
+   "period": "1964-10",
+   "value": 3.1915
+  },
+  {
+   "period": "1964-11",
+   "value": 3.1915
+  },
+  {
+   "period": "1964-12",
+   "value": 3.1915
+  },
+  {
+   "period": "1965-01",
+   "value": 4.2553
+  },
+  {
+   "period": "1965-02",
+   "value": 4.2553
+  },
+  {
+   "period": "1965-03",
+   "value": 4.2553
+  },
+  {
+   "period": "1965-04",
+   "value": 4.2105
+  },
+  {
+   "period": "1965-05",
+   "value": 4.1667
+  },
+  {
+   "period": "1965-06",
+   "value": 4.1667
+  },
+  {
+   "period": "1965-07",
+   "value": 3.0928
+  },
+  {
+   "period": "1965-08",
+   "value": 3.0928
+  },
+  {
+   "period": "1965-09",
+   "value": 3.0928
+  },
+  {
+   "period": "1965-10",
+   "value": 3.0928
+  },
+  {
+   "period": "1965-11",
+   "value": 3.0928
+  },
+  {
+   "period": "1965-12",
+   "value": 3.0928
+  },
+  {
+   "period": "1966-01",
+   "value": 3.0612
+  },
+  {
+   "period": "1966-02",
+   "value": 3.0612
+  },
+  {
+   "period": "1966-03",
+   "value": 4.0816
+  },
+  {
+   "period": "1966-04",
+   "value": 3.0303
+  },
+  {
+   "period": "1966-05",
+   "value": 2.0
+  },
+  {
+   "period": "1966-06",
+   "value": 2.0
+  },
+  {
+   "period": "1966-07",
+   "value": 3.0
+  },
+  {
+   "period": "1966-08",
+   "value": 3.0
+  },
+  {
+   "period": "1966-09",
+   "value": 3.0
+  },
+  {
+   "period": "1966-10",
+   "value": 3.0
+  },
+  {
+   "period": "1966-11",
+   "value": 3.0
+  },
+  {
+   "period": "1966-12",
+   "value": 3.0
+  },
+  {
+   "period": "1967-01",
+   "value": 1.9802
+  },
+  {
+   "period": "1967-02",
+   "value": 1.9802
+  },
+  {
+   "period": "1967-03",
+   "value": 0.9804
+  },
+  {
+   "period": "1967-04",
+   "value": 0.9804
+  },
+  {
+   "period": "1967-05",
+   "value": 0.9804
+  },
+  {
+   "period": "1967-06",
+   "value": 0.9804
+  },
+  {
+   "period": "1967-07",
+   "value": 0.0
+  },
+  {
+   "period": "1967-08",
+   "value": 0.0
+  },
+  {
+   "period": "1967-09",
+   "value": 0.0
+  },
+  {
+   "period": "1967-10",
+   "value": 0.9709
+  },
+  {
+   "period": "1967-11",
+   "value": 0.9709
+  },
+  {
+   "period": "1967-12",
+   "value": 0.9709
+  },
+  {
+   "period": "1968-01",
+   "value": 1.9417
+  },
+  {
+   "period": "1968-02",
+   "value": 2.9126
+  },
+  {
+   "period": "1968-03",
+   "value": 3.8835
+  },
+  {
+   "period": "1968-04",
+   "value": 3.8835
+  },
+  {
+   "period": "1968-05",
+   "value": 3.8835
+  },
+  {
+   "period": "1968-06",
+   "value": 3.8835
+  },
+  {
+   "period": "1968-07",
+   "value": 3.8835
+  },
+  {
+   "period": "1968-08",
+   "value": 4.8544
+  },
+  {
+   "period": "1968-09",
+   "value": 4.8544
+  },
+  {
+   "period": "1968-10",
+   "value": 3.8462
+  },
+  {
+   "period": "1968-11",
+   "value": 3.8462
+  },
+  {
+   "period": "1968-12",
+   "value": 5.7692
+  },
+  {
+   "period": "1969-01",
+   "value": 4.7619
+  },
+  {
+   "period": "1969-02",
+   "value": 3.7736
+  },
+  {
+   "period": "1969-03",
+   "value": 2.8037
+  },
+  {
+   "period": "1969-04",
+   "value": 3.7383
+  },
+  {
+   "period": "1969-05",
+   "value": 3.7383
+  },
+  {
+   "period": "1969-06",
+   "value": 3.7383
+  },
+  {
+   "period": "1969-07",
+   "value": 4.6729
+  },
+  {
+   "period": "1969-08",
+   "value": 3.7037
+  },
+  {
+   "period": "1969-09",
+   "value": 4.6296
+  },
+  {
+   "period": "1969-10",
+   "value": 4.6296
+  },
+  {
+   "period": "1969-11",
+   "value": 4.6296
+  },
+  {
+   "period": "1969-12",
+   "value": 2.7273
+  },
+  {
+   "period": "1970-01",
+   "value": 4.5455
+  },
+  {
+   "period": "1970-02",
+   "value": 5.4545
+  },
+  {
+   "period": "1970-03",
+   "value": 5.4545
+  },
+  {
+   "period": "1970-04",
+   "value": 5.4054
+  },
+  {
+   "period": "1970-05",
+   "value": 7.2072
+  },
+  {
+   "period": "1970-06",
+   "value": 7.2072
+  },
+  {
+   "period": "1970-07",
+   "value": 7.1429
+  },
+  {
+   "period": "1970-08",
+   "value": 7.1429
+  },
+  {
+   "period": "1970-09",
+   "value": 7.0796
+  },
+  {
+   "period": "1970-10",
+   "value": 7.9646
+  },
+  {
+   "period": "1970-11",
+   "value": 9.7345
+  },
+  {
+   "period": "1970-12",
+   "value": 10.6195
+  },
+  {
+   "period": "1971-01",
+   "value": 9.5652
+  },
+  {
+   "period": "1971-02",
+   "value": 9.4828
+  },
+  {
+   "period": "1971-03",
+   "value": 10.3448
+  },
+  {
+   "period": "1971-04",
+   "value": 10.2564
+  },
+  {
+   "period": "1971-05",
+   "value": 9.2437
+  },
+  {
+   "period": "1971-06",
+   "value": 10.084
+  },
+  {
+   "period": "1971-07",
+   "value": 9.1667
+  },
+  {
+   "period": "1971-08",
+   "value": 9.1667
+  },
+  {
+   "period": "1971-09",
+   "value": 9.0909
+  },
+  {
+   "period": "1971-10",
+   "value": 8.1967
+  },
+  {
+   "period": "1971-11",
+   "value": 6.4516
+  },
+  {
+   "period": "1971-12",
+   "value": 5.6
+  },
+  {
+   "period": "1972-01",
+   "value": 5.5556
+  },
+  {
+   "period": "1972-02",
+   "value": 5.5118
+  },
+  {
+   "period": "1972-03",
+   "value": 4.6875
+  },
+  {
+   "period": "1972-04",
+   "value": 3.876
+  },
+  {
+   "period": "1972-05",
+   "value": 3.8462
+  },
+  {
+   "period": "1972-06",
+   "value": 3.8168
+  },
+  {
+   "period": "1972-07",
+   "value": 4.5802
+  },
+  {
+   "period": "1972-08",
+   "value": 5.3435
+  },
+  {
+   "period": "1972-09",
+   "value": 5.303
+  },
+  {
+   "period": "1972-10",
+   "value": 6.0606
+  },
+  {
+   "period": "1972-11",
+   "value": 6.8182
+  },
+  {
+   "period": "1972-12",
+   "value": 6.8182
+  },
+  {
+   "period": "1973-01",
+   "value": 6.7669
+  },
+  {
+   "period": "1973-02",
+   "value": 6.7164
+  },
+  {
+   "period": "1973-03",
+   "value": 7.4627
+  },
+  {
+   "period": "1973-04",
+   "value": 5.9701
+  },
+  {
+   "period": "1973-05",
+   "value": 6.6667
+  },
+  {
+   "period": "1973-06",
+   "value": 6.6176
+  },
+  {
+   "period": "1973-07",
+   "value": 7.2993
+  },
+  {
+   "period": "1973-08",
+   "value": 7.2464
+  },
+  {
+   "period": "1973-09",
+   "value": 7.9137
+  },
+  {
+   "period": "1973-10",
+   "value": 9.2857
+  },
+  {
+   "period": "1973-11",
+   "value": 9.2199
+  },
+  {
+   "period": "1973-12",
+   "value": 10.6383
+  },
+  {
+   "period": "1974-01",
+   "value": 12.6761
+  },
+  {
+   "period": "1974-02",
+   "value": 14.6853
+  },
+  {
+   "period": "1974-03",
+   "value": 16.6667
+  },
+  {
+   "period": "1974-04",
+   "value": 21.831
+  },
+  {
+   "period": "1974-05",
+   "value": 22.2222
+  },
+  {
+   "period": "1974-06",
+   "value": 22.7586
+  },
+  {
+   "period": "1974-07",
+   "value": 23.1293
+  },
+  {
+   "period": "1974-08",
+   "value": 23.6486
+  },
+  {
+   "period": "1974-09",
+   "value": 24.0
+  },
+  {
+   "period": "1974-10",
+   "value": 23.5294
+  },
+  {
+   "period": "1974-11",
+   "value": 24.6753
+  },
+  {
+   "period": "1974-12",
+   "value": 24.359
+  },
+  {
+   "period": "1975-01",
+   "value": 25.625
+  },
+  {
+   "period": "1975-02",
+   "value": 24.3902
+  },
+  {
+   "period": "1975-03",
+   "value": 23.8095
+  },
+  {
+   "period": "1975-04",
+   "value": 22.5434
+  },
+  {
+   "period": "1975-05",
+   "value": 22.7273
+  },
+  {
+   "period": "1975-06",
+   "value": 22.4719
+  },
+  {
+   "period": "1975-07",
+   "value": 21.547
+  },
+  {
+   "period": "1975-08",
+   "value": 21.3115
+  },
+  {
+   "period": "1975-09",
+   "value": 20.4301
+  },
+  {
+   "period": "1975-10",
+   "value": 20.1058
+  },
+  {
+   "period": "1975-11",
+   "value": 19.7917
+  },
+  {
+   "period": "1975-12",
+   "value": 19.5876
+  },
+  {
+   "period": "1976-01",
+   "value": 16.9154
+  },
+  {
+   "period": "1976-02",
+   "value": 16.1765
+  },
+  {
+   "period": "1976-03",
+   "value": 15.3846
+  },
+  {
+   "period": "1976-04",
+   "value": 15.0943
+  },
+  {
+   "period": "1976-05",
+   "value": 14.8148
+  },
+  {
+   "period": "1976-06",
+   "value": 15.1376
+  },
+  {
+   "period": "1976-07",
+   "value": 15.9091
+  },
+  {
+   "period": "1976-08",
+   "value": 16.6667
+  },
+  {
+   "period": "1976-09",
+   "value": 17.4107
+  },
+  {
+   "period": "1976-10",
+   "value": 18.5022
+  },
+  {
+   "period": "1976-11",
+   "value": 18.6957
+  },
+  {
+   "period": "1976-12",
+   "value": 18.9655
+  },
+  {
+   "period": "1977-01",
+   "value": 20.4255
+  },
+  {
+   "period": "1977-02",
+   "value": 20.6751
+  },
+  {
+   "period": "1977-03",
+   "value": 20.4167
+  },
+  {
+   "period": "1977-04",
+   "value": 20.4918
+  },
+  {
+   "period": "1977-05",
+   "value": 19.7581
+  },
+  {
+   "period": "1977-06",
+   "value": 19.5219
+  },
+  {
+   "period": "1977-07",
+   "value": 18.8235
+  },
+  {
+   "period": "1977-08",
+   "value": 17.7606
+  },
+  {
+   "period": "1977-09",
+   "value": 16.73
+  },
+  {
+   "period": "1977-10",
+   "value": 14.8699
+  },
+  {
+   "period": "1977-11",
+   "value": 13.5531
+  },
+  {
+   "period": "1977-12",
+   "value": 12.6812
+  },
+  {
+   "period": "1978-01",
+   "value": 11.3074
+  },
+  {
+   "period": "1978-02",
+   "value": 10.8392
+  },
+  {
+   "period": "1978-03",
+   "value": 10.3806
+  },
+  {
+   "period": "1978-04",
+   "value": 9.5238
+  },
+  {
+   "period": "1978-05",
+   "value": 9.4276
+  },
+  {
+   "period": "1978-06",
+   "value": 8.6667
+  },
+  {
+   "period": "1978-07",
+   "value": 8.2508
+  },
+  {
+   "period": "1978-08",
+   "value": 8.5246
+  },
+  {
+   "period": "1978-09",
+   "value": 8.4691
+  },
+  {
+   "period": "1978-10",
+   "value": 8.4142
+  },
+  {
+   "period": "1978-11",
+   "value": 8.3871
+  },
+  {
+   "period": "1978-12",
+   "value": 8.6817
+  },
+  {
+   "period": "1979-01",
+   "value": 8.8889
+  },
+  {
+   "period": "1979-02",
+   "value": 9.1483
+  },
+  {
+   "period": "1979-03",
+   "value": 9.4044
+  },
+  {
+   "period": "1979-04",
+   "value": 10.559
+  },
+  {
+   "period": "1979-05",
+   "value": 10.4615
+  },
+  {
+   "period": "1979-06",
+   "value": 11.6564
+  },
+  {
+   "period": "1979-07",
+   "value": 12.1951
+  },
+  {
+   "period": "1979-08",
+   "value": 12.0846
+  },
+  {
+   "period": "1979-09",
+   "value": 12.6126
+  },
+  {
+   "period": "1979-10",
+   "value": 13.4328
+  },
+  {
+   "period": "1979-11",
+   "value": 13.6905
+  },
+  {
+   "period": "1979-12",
+   "value": 13.9053
+  },
+  {
+   "period": "1980-01",
+   "value": 14.2857
+  },
+  {
+   "period": "1980-02",
+   "value": 14.7399
+  },
+  {
+   "period": "1980-03",
+   "value": 15.1862
+  },
+  {
+   "period": "1980-04",
+   "value": 14.3258
+  },
+  {
+   "period": "1980-05",
+   "value": 14.2061
+  },
+  {
+   "period": "1980-06",
+   "value": 13.1868
+  },
+  {
+   "period": "1980-07",
+   "value": 12.7717
+  },
+  {
+   "period": "1980-08",
+   "value": 12.1294
+  },
+  {
+   "period": "1980-09",
+   "value": 11.4667
+  },
+  {
+   "period": "1980-10",
+   "value": 10.2632
+  },
+  {
+   "period": "1980-11",
+   "value": 9.9476
+  },
+  {
+   "period": "1980-12",
+   "value": 9.6104
+  },
+  {
+   "period": "1981-01",
+   "value": 8.4184
+  },
+  {
+   "period": "1981-02",
+   "value": 7.5567
+  },
+  {
+   "period": "1981-03",
+   "value": 7.4627
+  },
+  {
+   "period": "1981-04",
+   "value": 7.371
+  },
+  {
+   "period": "1981-05",
+   "value": 7.0732
+  },
+  {
+   "period": "1981-06",
+   "value": 7.0388
+  },
+  {
+   "period": "1981-07",
+   "value": 6.747
+  },
+  {
+   "period": "1981-08",
+   "value": 6.9712
+  },
+  {
+   "period": "1981-09",
+   "value": 6.9378
+  },
+  {
+   "period": "1981-10",
+   "value": 7.6372
+  },
+  {
+   "period": "1981-11",
+   "value": 7.8571
+  },
+  {
+   "period": "1981-12",
+   "value": 8.0569
+  },
+  {
+   "period": "1982-01",
+   "value": 8.2353
+  },
+  {
+   "period": "1982-02",
+   "value": 8.4309
+  },
+  {
+   "period": "1982-03",
+   "value": 7.8704
+  },
+  {
+   "period": "1982-04",
+   "value": 7.3227
+  },
+  {
+   "period": "1982-05",
+   "value": 7.2893
+  },
+  {
+   "period": "1982-06",
+   "value": 6.8027
+  },
+  {
+   "period": "1982-07",
+   "value": 6.772
+  },
+  {
+   "period": "1982-08",
+   "value": 6.5169
+  },
+  {
+   "period": "1982-09",
+   "value": 6.4877
+  },
+  {
+   "period": "1982-10",
+   "value": 5.765
+  },
+  {
+   "period": "1982-11",
+   "value": 5.5188
+  },
+  {
+   "period": "1982-12",
+   "value": 5.2632
+  },
+  {
+   "period": "1983-01",
+   "value": 5.0
+  },
+  {
+   "period": "1983-02",
+   "value": 4.7516
+  },
+  {
+   "period": "1983-03",
+   "value": 4.5064
+  },
+  {
+   "period": "1983-04",
+   "value": 4.6908
+  },
+  {
+   "period": "1983-05",
+   "value": 4.6709
+  },
+  {
+   "period": "1983-06",
+   "value": 4.8832
+  },
+  {
+   "period": "1983-07",
+   "value": 4.8626
+  },
+  {
+   "period": "1983-08",
+   "value": 4.8523
+  },
+  {
+   "period": "1983-09",
+   "value": 4.8319
+  },
+  {
+   "period": "1983-10",
+   "value": 5.2411
+  },
+  {
+   "period": "1983-11",
+   "value": 5.2301
+  },
+  {
+   "period": "1983-12",
+   "value": 5.2083
+  },
+  {
+   "period": "1984-01",
+   "value": 5.5901
+  },
+  {
+   "period": "1984-02",
+   "value": 5.567
+  },
+  {
+   "period": "1984-03",
+   "value": 5.9548
+  },
+  {
+   "period": "1984-04",
+   "value": 6.11
+  },
+  {
+   "period": "1984-05",
+   "value": 6.0852
+  },
+  {
+   "period": "1984-06",
+   "value": 6.0729
+  },
+  {
+   "period": "1984-07",
+   "value": 5.8468
+  },
+  {
+   "period": "1984-08",
+   "value": 5.6338
+  },
+  {
+   "period": "1984-09",
+   "value": 5.8116
+  },
+  {
+   "period": "1984-10",
+   "value": 5.5777
+  },
+  {
+   "period": "1984-11",
+   "value": 5.7654
+  },
+  {
+   "period": "1984-12",
+   "value": 5.7426
+  },
+  {
+   "period": "1985-01",
+   "value": 5.6863
+  },
+  {
+   "period": "1985-02",
+   "value": 5.8594
+  },
+  {
+   "period": "1985-03",
+   "value": 5.814
+  },
+  {
+   "period": "1985-04",
+   "value": 5.5662
+  },
+  {
+   "period": "1985-05",
+   "value": 5.3537
+  },
+  {
+   "period": "1985-06",
+   "value": 5.3435
+  },
+  {
+   "period": "1985-07",
+   "value": 5.1429
+  },
+  {
+   "period": "1985-08",
+   "value": 5.3333
+  },
+  {
+   "period": "1985-09",
+   "value": 4.9242
+  },
+  {
+   "period": "1985-10",
+   "value": 4.717
+  },
+  {
+   "period": "1985-11",
+   "value": 4.5113
+  },
+  {
+   "period": "1985-12",
+   "value": 4.3071
+  },
+  {
+   "period": "1986-01",
+   "value": 4.0816
+  },
+  {
+   "period": "1986-02",
+   "value": 3.5055
+  },
+  {
+   "period": "1986-03",
+   "value": 2.381
+  },
+  {
+   "period": "1986-04",
+   "value": 1.6364
+  },
+  {
+   "period": "1986-05",
+   "value": 0.9074
+  },
+  {
+   "period": "1986-06",
+   "value": 0.7246
+  },
+  {
+   "period": "1986-07",
+   "value": 0.5435
+  },
+  {
+   "period": "1986-08",
+   "value": 0.3617
+  },
+  {
+   "period": "1986-09",
+   "value": 0.722
+  },
+  {
+   "period": "1986-10",
+   "value": 1.0811
+  },
+  {
+   "period": "1986-11",
+   "value": 1.4388
+  },
+  {
+   "period": "1986-12",
+   "value": 1.6158
+  },
+  {
+   "period": "1987-01",
+   "value": 1.2478
+  },
+  {
+   "period": "1987-02",
+   "value": 1.6043
+  },
+  {
+   "period": "1987-03",
+   "value": 2.3256
+  },
+  {
+   "period": "1987-04",
+   "value": 2.8623
+  },
+  {
+   "period": "1987-05",
+   "value": 3.777
+  },
+  {
+   "period": "1987-06",
+   "value": 3.777
+  },
+  {
+   "period": "1987-07",
+   "value": 4.3243
+  },
+  {
+   "period": "1987-08",
+   "value": 4.5045
+  },
+  {
+   "period": "1987-09",
+   "value": 4.3011
+  },
+  {
+   "period": "1987-10",
+   "value": 4.0998
+  },
+  {
+   "period": "1987-11",
+   "value": 3.7234
+  },
+  {
+   "period": "1987-12",
+   "value": 3.3569
+  },
+  {
+   "period": "1988-01",
+   "value": 3.6972
+  },
+  {
+   "period": "1988-02",
+   "value": 3.5088
+  },
+  {
+   "period": "1988-03",
+   "value": 3.4965
+  },
+  {
+   "period": "1988-04",
+   "value": 3.6522
+  },
+  {
+   "period": "1988-05",
+   "value": 3.6395
+  },
+  {
+   "period": "1988-06",
+   "value": 3.4662
+  },
+  {
+   "period": "1988-07",
+   "value": 3.6269
+  },
+  {
+   "period": "1988-08",
+   "value": 3.7931
+  },
+  {
+   "period": "1988-09",
+   "value": 3.6082
+  },
+  {
+   "period": "1988-10",
+   "value": 3.5959
+  },
+  {
+   "period": "1988-11",
+   "value": 3.5897
+  },
+  {
+   "period": "1988-12",
+   "value": 3.9316
+  },
+  {
+   "period": "1989-01",
+   "value": 4.2445
+  },
+  {
+   "period": "1989-02",
+   "value": 4.5763
+  },
+  {
+   "period": "1989-03",
+   "value": 4.7297
+  },
+  {
+   "period": "1989-04",
+   "value": 4.698
+  },
+  {
+   "period": "1989-05",
+   "value": 4.8495
+  },
+  {
+   "period": "1989-06",
+   "value": 5.1926
+  },
+  {
+   "period": "1989-07",
+   "value": 4.6667
+  },
+  {
+   "period": "1989-08",
+   "value": 4.485
+  },
+  {
+   "period": "1989-09",
+   "value": 4.8093
+  },
+  {
+   "period": "1989-10",
+   "value": 4.7934
+  },
+  {
+   "period": "1989-11",
+   "value": 4.9505
+  },
+  {
+   "period": "1989-12",
+   "value": 5.0987
+  },
+  {
+   "period": "1990-01",
+   "value": 5.2117
+  },
+  {
+   "period": "1990-02",
+   "value": 4.7002
+  },
+  {
+   "period": "1990-03",
+   "value": 4.6774
+  },
+  {
+   "period": "1990-04",
+   "value": 5.2885
+  },
+  {
+   "period": "1990-05",
+   "value": 5.1037
+  },
+  {
+   "period": "1990-06",
+   "value": 4.9363
+  },
+  {
+   "period": "1990-07",
+   "value": 4.9363
+  },
+  {
+   "period": "1990-08",
+   "value": 5.8824
+  },
+  {
+   "period": "1990-09",
+   "value": 6.4873
+  },
+  {
+   "period": "1990-10",
+   "value": 7.0978
+  },
+  {
+   "period": "1990-11",
+   "value": 6.6038
+  },
+  {
+   "period": "1990-12",
+   "value": 5.7903
+  },
+  {
+   "period": "1991-01",
+   "value": 5.5728
+  },
+  {
+   "period": "1991-02",
+   "value": 5.5728
+  },
+  {
+   "period": "1991-03",
+   "value": 4.1602
+  },
+  {
+   "period": "1991-04",
+   "value": 2.5875
+  },
+  {
+   "period": "1991-05",
+   "value": 3.0349
+  },
+  {
+   "period": "1991-06",
+   "value": 2.4279
+  },
+  {
+   "period": "1991-07",
+   "value": 2.5797
+  },
+  {
+   "period": "1991-08",
+   "value": 0.7508
+  },
+  {
+   "period": "1991-09",
+   "value": -0.2972
+  },
+  {
+   "period": "1991-10",
+   "value": -0.7364
+  },
+  {
+   "period": "1991-11",
+   "value": -0.4425
+  },
+  {
+   "period": "1991-12",
+   "value": -0.8876
+  },
+  {
+   "period": "1992-01",
+   "value": -2.0528
+  },
+  {
+   "period": "1992-02",
+   "value": -1.7595
+  },
+  {
+   "period": "1992-03",
+   "value": -0.7396
+  },
+  {
+   "period": "1992-04",
+   "value": -0.1484
+  },
+  {
+   "period": "1992-05",
+   "value": -0.4418
+  },
+  {
+   "period": "1992-06",
+   "value": 0.2963
+  },
+  {
+   "period": "1992-07",
+   "value": -0.1479
+  },
+  {
+   "period": "1992-08",
+   "value": 0.2981
+  },
+  {
+   "period": "1992-09",
+   "value": 0.4471
+  },
+  {
+   "period": "1992-10",
+   "value": 0.4451
+  },
+  {
+   "period": "1992-11",
+   "value": 1.037
+  },
+  {
+   "period": "1992-12",
+   "value": 1.6418
+  },
+  {
+   "period": "1993-01",
+   "value": 2.5449
+  },
+  {
+   "period": "1993-02",
+   "value": 2.9851
+  },
+  {
+   "period": "1993-03",
+   "value": 3.4277
+  },
+  {
+   "period": "1993-04",
+   "value": 3.1204
+  },
+  {
+   "period": "1993-05",
+   "value": 2.6627
+  },
+  {
+   "period": "1993-06",
+   "value": 2.5111
+  },
+  {
+   "period": "1993-07",
+   "value": 2.8148
+  },
+  {
+   "period": "1993-08",
+   "value": 2.8232
+  },
+  {
+   "period": "1993-09",
+   "value": 2.819
+  },
+  {
+   "period": "1993-10",
+   "value": 2.5111
+  },
+  {
+   "period": "1993-11",
+   "value": 1.6129
+  },
+  {
+   "period": "1993-12",
+   "value": 1.4684
+  },
+  {
+   "period": "1994-01",
+   "value": 0.8759
+  },
+  {
+   "period": "1994-02",
+   "value": 0.2899
+  },
+  {
+   "period": "1994-03",
+   "value": -0.1441
+  },
+  {
+   "period": "1994-04",
+   "value": 0.2882
+  },
+  {
+   "period": "1994-05",
+   "value": 0.7205
+  },
+  {
+   "period": "1994-06",
+   "value": 0.7205
+  },
+  {
+   "period": "1994-07",
+   "value": 0.8646
+  },
+  {
+   "period": "1994-08",
+   "value": 1.7341
+  },
+  {
+   "period": "1994-09",
+   "value": 1.443
+  },
+  {
+   "period": "1994-10",
+   "value": 1.2968
+  },
+  {
+   "period": "1994-11",
+   "value": 1.5873
+  },
+  {
+   "period": "1994-12",
+   "value": 2.026
+  },
+  {
+   "period": "1995-01",
+   "value": 3.0391
+  },
+  {
+   "period": "1995-02",
+   "value": 3.3237
+  },
+  {
+   "period": "1995-03",
+   "value": 3.4632
+  },
+  {
+   "period": "1995-04",
+   "value": 3.592
+  },
+  {
+   "period": "1995-05",
+   "value": 3.5765
+  },
+  {
+   "period": "1995-06",
+   "value": 3.8627
+  },
+  {
+   "period": "1995-07",
+   "value": 3.8571
+  },
+  {
+   "period": "1995-08",
+   "value": 3.5511
+  },
+  {
+   "period": "1995-09",
+   "value": 3.8407
+  },
+  {
+   "period": "1995-10",
+   "value": 3.6984
+  },
+  {
+   "period": "1995-11",
+   "value": 3.4091
+  },
+  {
+   "period": "1995-12",
+   "value": 3.8298
+  },
+  {
+   "period": "1996-01",
+   "value": 3.9326
+  },
+  {
+   "period": "1996-02",
+   "value": 3.2168
+  },
+  {
+   "period": "1996-03",
+   "value": 3.3473
+  },
+  {
+   "period": "1996-04",
+   "value": 3.3287
+  },
+  {
+   "period": "1996-05",
+   "value": 2.6243
+  },
+  {
+   "period": "1996-06",
+   "value": 1.7906
+  },
+  {
+   "period": "1996-07",
+   "value": 1.5131
+  },
+  {
+   "period": "1996-08",
+   "value": 1.6461
+  },
+  {
+   "period": "1996-09",
+   "value": 2.6027
+  },
+  {
+   "period": "1996-10",
+   "value": 3.155
+  },
+  {
+   "period": "1996-11",
+   "value": 3.022
+  },
+  {
+   "period": "1996-12",
+   "value": 2.0492
+  },
+  {
+   "period": "1997-01",
+   "value": 0.9459
+  },
+  {
+   "period": "1997-02",
+   "value": 0.6775
+  },
+  {
+   "period": "1997-03",
+   "value": -0.2699
+  },
+  {
+   "period": "1997-04",
+   "value": -0.9396
+  },
+  {
+   "period": "1997-05",
+   "value": -0.6729
+  },
+  {
+   "period": "1997-06",
+   "value": -0.406
+  },
+  {
+   "period": "1997-07",
+   "value": -0.813
+  },
+  {
+   "period": "1997-08",
+   "value": -0.6748
+  },
+  {
+   "period": "1997-09",
+   "value": -1.3351
+  },
+  {
+   "period": "1997-10",
+   "value": -1.7287
+  },
+  {
+   "period": "1997-11",
+   "value": -1.6
+  },
+  {
+   "period": "1997-12",
+   "value": -1.6064
+  },
+  {
+   "period": "1998-01",
+   "value": -2.008
+  },
+  {
+   "period": "1998-02",
+   "value": -2.1534
+  },
+  {
+   "period": "1998-03",
+   "value": -1.8945
+  },
+  {
+   "period": "1998-04",
+   "value": -2.0325
+  },
+  {
+   "period": "1998-05",
+   "value": -1.897
+  },
+  {
+   "period": "1998-06",
+   "value": -1.9022
+  },
+  {
+   "period": "1998-07",
+   "value": -1.3661
+  },
+  {
+   "period": "1998-08",
+   "value": -2.1739
+  },
+  {
+   "period": "1998-09",
+   "value": -2.7064
+  },
+  {
+   "period": "1998-10",
+   "value": -2.8417
+  },
+  {
+   "period": "1998-11",
+   "value": -2.981
+  },
+  {
+   "period": "1998-12",
+   "value": -2.9932
+  },
+  {
+   "period": "1999-01",
+   "value": -2.7322
+  },
+  {
+   "period": "1999-02",
+   "value": -1.9257
+  },
+  {
+   "period": "1999-03",
+   "value": -1.5172
+  },
+  {
+   "period": "1999-04",
+   "value": -0.8299
+  },
+  {
+   "period": "1999-05",
+   "value": -0.9669
+  },
+  {
+   "period": "1999-06",
+   "value": -0.831
+  },
+  {
+   "period": "1999-07",
+   "value": -0.6925
+  },
+  {
+   "period": "1999-08",
+   "value": -0.1389
+  },
+  {
+   "period": "1999-09",
+   "value": 0.4172
+  },
+  {
+   "period": "1999-10",
+   "value": 0.6964
+  },
+  {
+   "period": "1999-11",
+   "value": 1.1173
+  },
+  {
+   "period": "1999-12",
+   "value": 1.9635
+  },
+  {
+   "period": "2000-01",
+   "value": 2.2472
+  },
+  {
+   "period": "2000-02",
+   "value": 2.244
+  },
+  {
+   "period": "2000-03",
+   "value": 2.381
+  },
+  {
+   "period": "2000-04",
+   "value": 1.9526
+  },
+  {
+   "period": "2000-05",
+   "value": 1.9526
+  },
+  {
+   "period": "2000-06",
+   "value": 2.7933
+  },
+  {
+   "period": "2000-07",
+   "value": 2.7894
+  },
+  {
+   "period": "2000-08",
+   "value": 2.0862
+  },
+  {
+   "period": "2000-09",
+   "value": 2.0776
+  },
+  {
+   "period": "2000-10",
+   "value": 2.213
+  },
+  {
+   "period": "2000-11",
+   "value": 2.0718
+  },
+  {
+   "period": "2000-12",
+   "value": 1.238
+  },
+  {
+   "period": "2001-01",
+   "value": 0.2747
+  },
+  {
+   "period": "2001-02",
+   "value": -0.2743
+  },
+  {
+   "period": "2001-03",
+   "value": -0.2736
+  },
+  {
+   "period": "2001-04",
+   "value": 0.1368
+  },
+  {
+   "period": "2001-05",
+   "value": 0.5472
+  },
+  {
+   "period": "2001-06",
+   "value": 0.0
+  },
+  {
+   "period": "2001-07",
+   "value": -0.4071
+  },
+  {
+   "period": "2001-08",
+   "value": -0.2725
+  },
+  {
+   "period": "2001-09",
+   "value": -0.8141
+  },
+  {
+   "period": "2001-10",
+   "value": -1.3532
+  },
+  {
+   "period": "2001-11",
+   "value": -2.3004
+  },
+  {
+   "period": "2001-12",
+   "value": -2.1739
+  },
+  {
+   "period": "2002-01",
+   "value": -1.2329
+  },
+  {
+   "period": "2002-02",
+   "value": -0.8253
+  },
+  {
+   "period": "2002-03",
+   "value": -0.823
+  },
+  {
+   "period": "2002-04",
+   "value": -0.5464
+  },
+  {
+   "period": "2002-05",
+   "value": -0.8163
+  },
+  {
+   "period": "2002-06",
+   "value": -1.087
+  },
+  {
+   "period": "2002-07",
+   "value": -0.8174
+  },
+  {
+   "period": "2002-08",
+   "value": -0.5464
+  },
+  {
+   "period": "2002-09",
+   "value": -0.1368
+  },
+  {
+   "period": "2002-10",
+   "value": 0.2743
+  },
+  {
+   "period": "2002-11",
+   "value": 1.108
+  },
+  {
+   "period": "2002-12",
+   "value": 1.5278
+  },
+  {
+   "period": "2003-01",
+   "value": 1.9417
+  },
+  {
+   "period": "2003-02",
+   "value": 2.4965
+  },
+  {
+   "period": "2003-03",
+   "value": 3.1812
+  },
+  {
+   "period": "2003-04",
+   "value": 1.9231
+  },
+  {
+   "period": "2003-05",
+   "value": 1.2346
+  },
+  {
+   "period": "2003-06",
+   "value": 0.9615
+  },
+  {
+   "period": "2003-07",
+   "value": 1.2363
+  },
+  {
+   "period": "2003-08",
+   "value": 1.511
+  },
+  {
+   "period": "2003-09",
+   "value": 1.3699
+  },
+  {
+   "period": "2003-10",
+   "value": 0.9576
+  },
+  {
+   "period": "2003-11",
+   "value": 1.3699
+  },
+  {
+   "period": "2003-12",
+   "value": 1.368
+  },
+  {
+   "period": "2004-01",
+   "value": 1.0884
+  },
+  {
+   "period": "2004-02",
+   "value": 0.6766
+  },
+  {
+   "period": "2004-03",
+   "value": 0.134
+  },
+  {
+   "period": "2004-04",
+   "value": 1.0782
+  },
+  {
+   "period": "2004-05",
+   "value": 2.439
+  },
+  {
+   "period": "2004-06",
+   "value": 2.8571
+  },
+  {
+   "period": "2004-07",
+   "value": 2.9851
+  },
+  {
+   "period": "2004-08",
+   "value": 3.3829
+  },
+  {
+   "period": "2004-09",
+   "value": 3.7838
+  },
+  {
+   "period": "2004-10",
+   "value": 5.1491
+  },
+  {
+   "period": "2004-11",
+   "value": 5.0
+  },
+  {
+   "period": "2004-12",
+   "value": 4.0486
+  },
+  {
+   "period": "2005-01",
+   "value": 3.6339
+  },
+  {
+   "period": "2005-02",
+   "value": 3.7634
+  },
+  {
+   "period": "2005-03",
+   "value": 4.2838
+  },
+  {
+   "period": "2005-04",
+   "value": 4.9333
+  },
+  {
+   "period": "2005-05",
+   "value": 3.7037
+  },
+  {
+   "period": "2005-06",
+   "value": 3.836
+  },
+  {
+   "period": "2005-07",
+   "value": 4.4796
+  },
+  {
+   "period": "2005-08",
+   "value": 4.3194
+  },
+  {
+   "period": "2005-09",
+   "value": 4.8177
+  },
+  {
+   "period": "2005-10",
+   "value": 3.7371
+  },
+  {
+   "period": "2005-11",
+   "value": 2.9601
+  },
+  {
+   "period": "2005-12",
+   "value": 3.3722
+  },
+  {
+   "period": "2006-01",
+   "value": 4.026
+  },
+  {
+   "period": "2006-02",
+   "value": 4.0155
+  },
+  {
+   "period": "2006-03",
+   "value": 3.5944
+  },
+  {
+   "period": "2006-04",
+   "value": 3.4307
+  },
+  {
+   "period": "2006-05",
+   "value": 4.5918
+  },
+  {
+   "period": "2006-06",
+   "value": 4.7134
+  },
+  {
+   "period": "2006-07",
+   "value": 4.1614
+  },
+  {
+   "period": "2006-08",
+   "value": 3.6386
+  },
+  {
+   "period": "2006-09",
+   "value": 1.9876
+  },
+  {
+   "period": "2006-10",
+   "value": 1.2422
+  },
+  {
+   "period": "2006-11",
+   "value": 1.75
+  },
+  {
+   "period": "2006-12",
+   "value": 2.133
+  },
+  {
+   "period": "2007-01",
+   "value": 1.7478
+  },
+  {
+   "period": "2007-02",
+   "value": 1.868
+  },
+  {
+   "period": "2007-03",
+   "value": 2.3544
+  },
+  {
+   "period": "2007-04",
+   "value": 2.0885
+  },
+  {
+   "period": "2007-05",
+   "value": 2.0732
+  },
+  {
+   "period": "2007-06",
+   "value": 2.3114
+  },
+  {
+   "period": "2007-07",
+   "value": 2.1792
+  },
+  {
+   "period": "2007-08",
+   "value": 2.4213
+  },
+  {
+   "period": "2007-09",
+   "value": 3.5323
+  },
+  {
+   "period": "2007-10",
+   "value": 5.0307
+  },
+  {
+   "period": "2007-11",
+   "value": 6.5111
+  },
+  {
+   "period": "2007-12",
+   "value": 7.1253
+  },
+  {
+   "period": "2008-01",
+   "value": 8.2209
+  },
+  {
+   "period": "2008-02",
+   "value": 8.5575
+  },
+  {
+   "period": "2008-03",
+   "value": 9.0799
+  },
+  {
+   "period": "2008-04",
+   "value": 10.349
+  },
+  {
+   "period": "2008-05",
+   "value": 12.6643
+  },
+  {
+   "period": "2008-06",
+   "value": 13.912
+  },
+  {
+   "period": "2008-07",
+   "value": 14.3365
+  },
+  {
+   "period": "2008-08",
+   "value": 12.766
+  },
+  {
+   "period": "2008-09",
+   "value": 11.8824
+  },
+  {
+   "period": "2008-10",
+   "value": 8.7617
+  },
+  {
+   "period": "2008-11",
+   "value": 5.3057
+  },
+  {
+   "period": "2008-12",
+   "value": 2.6376
+  },
+  {
+   "period": "2009-01",
+   "value": 0.7937
+  },
+  {
+   "period": "2009-02",
+   "value": 0.0
+  },
+  {
+   "period": "2009-03",
+   "value": -1.4428
+  },
+  {
+   "period": "2009-04",
+   "value": -2.9444
+  },
+  {
+   "period": "2009-05",
+   "value": -5.5143
+  },
+  {
+   "period": "2009-06",
+   "value": -6.4718
+  },
+  {
+   "period": "2009-07",
+   "value": -7.3575
+  },
+  {
+   "period": "2009-08",
+   "value": -6.1845
+  },
+  {
+   "period": "2009-09",
+   "value": -5.6782
+  },
+  {
+   "period": "2009-10",
+   "value": -3.2223
+  },
+  {
+   "period": "2009-11",
+   "value": -0.6572
+  },
+  {
+   "period": "2009-12",
+   "value": 1.5642
+  },
+  {
+   "period": "2010-01",
+   "value": 2.3622
+  },
+  {
+   "period": "2010-02",
+   "value": 2.5901
+  },
+  {
+   "period": "2010-03",
+   "value": 3.8288
+  },
+  {
+   "period": "2010-04",
+   "value": 4.9438
+  },
+  {
+   "period": "2010-05",
+   "value": 5.0505
+  },
+  {
+   "period": "2010-06",
+   "value": 4.2411
+  },
+  {
+   "period": "2010-07",
+   "value": 4.4743
+  },
+  {
+   "period": "2010-08",
+   "value": 4.2458
+  },
+  {
+   "period": "2010-09",
+   "value": 4.2363
+  },
+  {
+   "period": "2010-10",
+   "value": 4.5505
+  },
+  {
+   "period": "2010-11",
+   "value": 4.4101
+  },
+  {
+   "period": "2010-12",
+   "value": 5.3905
+  },
+  {
+   "period": "2011-01",
+   "value": 6.7033
+  },
+  {
+   "period": "2011-02",
+   "value": 7.4643
+  },
+  {
+   "period": "2011-03",
+   "value": 7.9176
+  },
+  {
+   "period": "2011-04",
+   "value": 7.7088
+  },
+  {
+   "period": "2011-05",
+   "value": 7.3718
+  },
+  {
+   "period": "2011-06",
+   "value": 7.8158
+  },
+  {
+   "period": "2011-07",
+   "value": 8.2441
+  },
+  {
+   "period": "2011-08",
+   "value": 8.1458
+  },
+  {
+   "period": "2011-09",
+   "value": 8.3422
+  },
+  {
+   "period": "2011-10",
+   "value": 7.5372
+  },
+  {
+   "period": "2011-11",
+   "value": 7.3918
+  },
+  {
+   "period": "2011-12",
+   "value": 5.7411
+  },
+  {
+   "period": "2012-01",
+   "value": 4.6344
+  },
+  {
+   "period": "2012-02",
+   "value": 4.3922
+  },
+  {
+   "period": "2012-03",
+   "value": 3.5176
+  },
+  {
+   "period": "2012-04",
+   "value": 2.5845
+  },
+  {
+   "period": "2012-05",
+   "value": 1.99
+  },
+  {
+   "period": "2012-06",
+   "value": 0.6951
+  },
+  {
+   "period": "2012-07",
+   "value": 0.3956
+  },
+  {
+   "period": "2012-08",
+   "value": 1.5857
+  },
+  {
+   "period": "2012-09",
+   "value": 1.7769
+  },
+  {
+   "period": "2012-10",
+   "value": 1.7769
+  },
+  {
+   "period": "2012-11",
+   "value": 0.885
+  },
+  {
+   "period": "2012-12",
+   "value": 0.8885
+  },
+  {
+   "period": "2013-01",
+   "value": 1.0827
+  },
+  {
+   "period": "2013-02",
+   "value": 1.7613
+  },
+  {
+   "period": "2013-03",
+   "value": 1.068
+  },
+  {
+   "period": "2013-04",
+   "value": 0.1938
+  },
+  {
+   "period": "2013-05",
+   "value": 0.5854
+  },
+  {
+   "period": "2013-06",
+   "value": 1.7751
+  },
+  {
+   "period": "2013-07",
+   "value": 2.3645
+  },
+  {
+   "period": "2013-08",
+   "value": 1.561
+  },
+  {
+   "period": "2013-09",
+   "value": 0.9699
+  },
+  {
+   "period": "2013-10",
+   "value": 0.194
+  },
+  {
+   "period": "2013-11",
+   "value": 0.3899
+  },
+  {
+   "period": "2013-12",
+   "value": 0.7828
+  },
+  {
+   "period": "2014-01",
+   "value": 0.5842
+  },
+  {
+   "period": "2014-02",
+   "value": -0.4808
+  },
+  {
+   "period": "2014-03",
+   "value": -0.5764
+  },
+  {
+   "period": "2014-04",
+   "value": 0.0
+  },
+  {
+   "period": "2014-05",
+   "value": 0.194
+  },
+  {
+   "period": "2014-06",
+   "value": 0.0
+  },
+  {
+   "period": "2014-07",
+   "value": -0.8662
+  },
+  {
+   "period": "2014-08",
+   "value": -1.1527
+  },
+  {
+   "period": "2014-09",
+   "value": -1.3449
+  },
+  {
+   "period": "2014-10",
+   "value": -1.1617
+  },
+  {
+   "period": "2014-11",
+   "value": -1.2621
+  },
+  {
+   "period": "2014-12",
+   "value": -1.9417
+  },
+  {
+   "period": "2015-01",
+   "value": -3.0978
+  },
+  {
+   "period": "2015-02",
+   "value": -2.9952
+  },
+  {
+   "period": "2015-03",
+   "value": -2.8019
+  },
+  {
+   "period": "2015-04",
+   "value": -2.5145
+  },
+  {
+   "period": "2015-05",
+   "value": -2.2265
+  },
+  {
+   "period": "2015-06",
+   "value": -2.3256
+  },
+  {
+   "period": "2015-07",
+   "value": -2.5243
+  },
+  {
+   "period": "2015-08",
+   "value": -3.1098
+  },
+  {
+   "period": "2015-09",
+   "value": -3.1159
+  },
+  {
+   "period": "2015-10",
+   "value": -2.7424
+  },
+  {
+   "period": "2015-11",
+   "value": -2.7532
+  },
+  {
+   "period": "2015-12",
+   "value": -2.5743
+  },
+  {
+   "period": "2016-01",
+   "value": -1.7982
+  },
+  {
+   "period": "2016-02",
+   "value": -1.8924
+  },
+  {
+   "period": "2016-03",
+   "value": -1.5905
+  },
+  {
+   "period": "2016-04",
+   "value": -1.5873
+  },
+  {
+   "period": "2016-05",
+   "value": -1.5842
+  },
+  {
+   "period": "2016-06",
+   "value": -0.7937
+  },
+  {
+   "period": "2016-07",
+   "value": 0.0996
+  },
+  {
+   "period": "2016-08",
+   "value": 1.003
+  },
+  {
+   "period": "2016-09",
+   "value": 1.5075
+  },
+  {
+   "period": "2016-10",
+   "value": 2.9204
+  },
+  {
+   "period": "2016-11",
+   "value": 3.2356
+  },
+  {
+   "period": "2016-12",
+   "value": 4.1667
+  },
+  {
+   "period": "2017-01",
+   "value": 5.1882
+  },
+  {
+   "period": "2017-02",
+   "value": 5.3807
+  },
+  {
+   "period": "2017-03",
+   "value": 5.1515
+  },
+  {
+   "period": "2017-04",
+   "value": 5.1411
+  },
+  {
+   "period": "2017-05",
+   "value": 4.9296
+  },
+  {
+   "period": "2017-06",
+   "value": 4.2
+  },
+  {
+   "period": "2017-07",
+   "value": 3.8806
+  },
+  {
+   "period": "2017-08",
+   "value": 4.2701
+  },
+  {
+   "period": "2017-09",
+   "value": 4.4554
+  },
+  {
+   "period": "2017-10",
+   "value": 3.5225
+  },
+  {
+   "period": "2017-11",
+   "value": 4.2116
+  },
+  {
+   "period": "2017-12",
+   "value": 4.0976
+  },
+  {
+   "period": "2018-01",
+   "value": 3.4816
+  },
+  {
+   "period": "2018-02",
+   "value": 3.0829
+  },
+  {
+   "period": "2018-03",
+   "value": 2.9779
+  },
+  {
+   "period": "2018-04",
+   "value": 3.3557
+  },
+  {
+   "period": "2018-05",
+   "value": 4.2186
+  },
+  {
+   "period": "2018-06",
+   "value": 4.6065
+  },
+  {
+   "period": "2018-07",
+   "value": 4.3103
+  },
+  {
+   "period": "2018-08",
+   "value": 4.0952
+  },
+  {
+   "period": "2018-09",
+   "value": 4.1706
+  },
+  {
+   "period": "2018-10",
+   "value": 4.2533
+  },
+  {
+   "period": "2018-11",
+   "value": 3.4774
+  },
+  {
+   "period": "2018-12",
+   "value": 2.6242
+  },
+  {
+   "period": "2019-01",
+   "value": 2.243
+  },
+  {
+   "period": "2019-02",
+   "value": 2.4299
+  },
+  {
+   "period": "2019-03",
+   "value": 2.5187
+  },
+  {
+   "period": "2019-04",
+   "value": 2.4119
+  },
+  {
+   "period": "2019-05",
+   "value": 2.0239
+  },
+  {
+   "period": "2019-06",
+   "value": 1.6514
+  },
+  {
+   "period": "2019-07",
+   "value": 2.2957
+  },
+  {
+   "period": "2019-08",
+   "value": 1.9213
+  },
+  {
+   "period": "2019-09",
+   "value": 1.1829
+  },
+  {
+   "period": "2019-10",
+   "value": 0.544
+  },
+  {
+   "period": "2019-11",
+   "value": 0.3633
+  },
+  {
+   "period": "2019-12",
+   "value": 0.9132
+  },
+  {
+   "period": "2020-01",
+   "value": 1.2797
+  },
+  {
+   "period": "2020-02",
+   "value": 0.8212
+  },
+  {
+   "period": "2020-03",
+   "value": 0.0
+  },
+  {
+   "period": "2020-04",
+   "value": -1.6304
+  },
+  {
+   "period": "2020-05",
+   "value": -2.2543
+  },
+  {
+   "period": "2020-06",
+   "value": -1.6245
+  },
+  {
+   "period": "2020-07",
+   "value": -1.8851
+  },
+  {
+   "period": "2020-08",
+   "value": -1.8851
+  },
+  {
+   "period": "2020-09",
+   "value": -1.8885
+  },
+  {
+   "period": "2020-10",
+   "value": -1.6231
+  },
+  {
+   "period": "2020-11",
+   "value": -0.8145
+  },
+  {
+   "period": "2020-12",
+   "value": -0.362
+  },
+  {
+   "period": "2021-01",
+   "value": 0.0903
+  },
+  {
+   "period": "2021-02",
+   "value": 1.086
+  },
+  {
+   "period": "2021-03",
+   "value": 2.0928
+  },
+  {
+   "period": "2021-04",
+   "value": 3.6832
+  },
+  {
+   "period": "2021-05",
+   "value": 4.7048
+  },
+  {
+   "period": "2021-06",
+   "value": 5.0459
+  },
+  {
+   "period": "2021-07",
+   "value": 5.8554
+  },
+  {
+   "period": "2021-08",
+   "value": 6.4959
+  },
+  {
+   "period": "2021-09",
+   "value": 7.516
+  },
+  {
+   "period": "2021-10",
+   "value": 9.5325
+  },
+  {
+   "period": "2021-11",
+   "value": 10.0365
+  },
+  {
+   "period": "2021-12",
+   "value": 9.9001
+  },
+  {
+   "period": "2022-01",
+   "value": 10.7304
+  },
+  {
+   "period": "2022-02",
+   "value": 10.9221
+  },
+  {
+   "period": "2022-03",
+   "value": 13.0125
+  },
+  {
+   "period": "2022-04",
+   "value": 15.4529
+  },
+  {
+   "period": "2022-05",
+   "value": 16.3877
+  },
+  {
+   "period": "2022-06",
+   "value": 17.5546
+  },
+  {
+   "period": "2022-07",
+   "value": 17.9775
+  },
+  {
+   "period": "2022-08",
+   "value": 17.4399
+  },
+  {
+   "period": "2022-09",
+   "value": 16.624
+  },
+  {
+   "period": "2022-10",
+   "value": 15.8159
+  },
+  {
+   "period": "2022-11",
+   "value": 14.6766
+  },
+  {
+   "period": "2022-12",
+   "value": 13.719
+  },
+  {
+   "period": "2023-01",
+   "value": 12.7036
+  },
+  {
+   "period": "2023-02",
+   "value": 11.5416
+  },
+  {
+   "period": "2023-03",
+   "value": 9.1483
+  },
+  {
+   "period": "2023-04",
+   "value": 6.3846
+  },
+  {
+   "period": "2023-05",
+   "value": 4.0878
+  },
+  {
+   "period": "2023-06",
+   "value": 2.0802
+  },
+  {
+   "period": "2023-07",
+   "value": 1.0256
+  },
+  {
+   "period": "2023-08",
+   "value": 1.3899
+  },
+  {
+   "period": "2023-09",
+   "value": 1.9737
+  },
+  {
+   "period": "2023-10",
+   "value": 1.0838
+  },
+  {
+   "period": "2023-11",
+   "value": 1.0123
+  },
+  {
+   "period": "2023-12",
+   "value": 1.0174
+  },
+  {
+   "period": "2024-01",
+   "value": 0.6503
+  },
+  {
+   "period": "2024-02",
+   "value": 0.8683
+  },
+  {
+   "period": "2024-03",
+   "value": 0.9393
+  },
+  {
+   "period": "2024-04",
+   "value": 1.3738
+  },
+  {
+   "period": "2024-05",
+   "value": 2.1091
+  },
+  {
+   "period": "2024-06",
+   "value": 1.8923
+  },
+  {
+   "period": "2024-07",
+   "value": 1.5954
+  },
+  {
+   "period": "2024-08",
+   "value": 0.938
+  },
+  {
+   "period": "2024-09",
+   "value": 0.0
+  },
+  {
+   "period": "2024-10",
+   "value": -0.3574
+  },
+  {
+   "period": "2024-11",
+   "value": 0.1432
+  },
+  {
+   "period": "2024-12",
+   "value": 0.6475
+  },
+  {
+   "period": "2025-01",
+   "value": 1.0768
+  },
+  {
+   "period": "2025-02",
+   "value": 1.2912
+  },
+  {
+   "period": "2025-03",
+   "value": 1.2169
+  },
+  {
+   "period": "2025-04",
+   "value": 1.2839
+  },
+  {
+   "period": "2025-05",
+   "value": 1.7806
+  },
+  {
+   "period": "2025-06",
+   "value": 2.2857
+  },
+  {
+   "period": "2025-07",
+   "value": 2.7837
+  },
+  {
+   "period": "2025-08",
+   "value": 3.1451
+  },
+  {
+   "period": "2025-09",
+   "value": 3.5125
+  },
+  {
+   "period": "2025-10",
+   "value": 3.6585
+  },
+  {
+   "period": "2025-11",
+   "value": 3.431
+  },
+  {
+   "period": "2025-12",
+   "value": 3.2166
+  },
+  {
+   "period": "2026-01",
+   "value": 2.5568
+  },
+  {
+   "period": "2026-02",
+   "value": 1.7705
+  },
+  {
+   "period": "2026-03",
+   "value": 3.1117
+  },
+  {
+   "period": "2026-04",
+   "value": 4.0845
+  },
+  {
+   "period": "2026-05",
+   "value": 3.7789
+  },
+  {
+   "period": "2026-06",
+   "value": 3.4916
+  },
+  {
+   "period": "2026-07",
+   "value": 3.4028
+  },
+  {
+   "period": "2026-08",
+   "value": 3.9501
+  },
+  {
+   "period": "2026-09",
+   "value": 4.7091
+  },
+  {
+   "period": "2026-10",
+   "value": 5.1211
+  }
+ ],
+ "data_through": "2026-10",
+ "data_through_label": "October 2026",
+ "status": "ok",
+ "status_note": null,
+ "notes": [],
+ "content_hash": "sha256:afb3c8fa099d9a2de7f117d35bbd6ffd663ede3acd6101569efff2733ab23347",
+ "fetched_at": "2026-12-14T12:31:46Z"
+}

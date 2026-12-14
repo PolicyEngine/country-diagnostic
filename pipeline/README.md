@@ -1,0 +1,71 @@
+# UK economy tracker: data pipeline
+
+Python package `country_diagnostic_data` (source in `pipeline/`). It fetches
+public statistics, builds `public/data/`, and runs the checks CI requires on a
+data-refresh pull request. The page reads only the committed files in
+`public/data/`; nothing is fetched in the browser.
+
+```sh
+uv sync --locked --extra households   # households extra: policyengine[uk]
+make data          # fetch + build public/data, then households.json
+make data-check    # schema, sanity-bounds, stale-data
+make test-python   # ruff + pytest (fixtures only, no network)
+```
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `country-diagnostic-data fetch` | Download every source into `pipeline/.cache/` (not committed) and print a status table |
+| `country-diagnostic-data build` | Fetch (a cache younger than 3 hours is reused) and write `public/data/` |
+| `country-diagnostic-data households` | Benefit uprating and triple lock (`policyengine[uk]`) -> `households.json` |
+| `country-diagnostic-data validate` | `--check schema`, `sanity-bounds`, `stale-data`, `data-only` |
+| `country-diagnostic-data pr-body --summary s.json` | Markdown summary for the data-refresh PR |
+
+`--offline` uses the cache only; `--only cpi,unemp_rate` limits a run;
+`--today YYYY-MM-DD` freezes the clock.
+
+## Where things are
+
+- `pipeline/config/series.yaml`: the series registry, one entry per series,
+  with the plan id it serves. Every one of plan.yaml's 81 sources is either a
+  series here or listed under `excluded:` with the reason.
+- `pipeline/config/release_dates.yaml`: Bank of England MPC dates (and OBR
+  dates once announced), each with its source page. ONS dates come from the
+  ONS release calendar API on each run.
+- `pipeline/config/households.yaml`: DWP 2027-28 rates, the Universal Credit
+  Act 2025 uplifts, the April 2022 triple-lock exception and the example family.
+- `pipeline/config/acknowledged_flags.yaml`: review flags a person has checked.
+- `data_inputs/obr/`: OBR workbooks, downloaded by hand (see its README).
+- `schemas/`: JSON Schema (2020-12) for every file in `public/data/`.
+
+## Rules worth knowing
+
+- **ONS series are pinned to a dataset.** The fetcher refuses a series whose
+  `description.datasetId` differs from the registry (stale twins exist, such as
+  BCJD in LMS).
+- **Periods** keep the publisher's own label. Labour Force Survey values are
+  dated by ONS by the middle month of their 3 months (`2026-08` labelled
+  `2026 JUL-SEP`); in the heat map they sit under the window's last month.
+- **Baseline**: 2016-01 to 2019-12 by default; 2015-19 and 2010-19 are written
+  too (`baselines` on each heat-map row). Sample SD (ddof 1), at least 24
+  monthly or 8 quarterly transformed observations, else the row is printed but
+  not coloured ("No pre-2020 baseline"). A series starting inside the window
+  is flagged "Short baseline: YYYY-19".
+- **First-published values** of September CPI (D7G7) and May-July earnings
+  growth (KAC3, dated July) are looked up in ONS's `previous/vN` snapshots and
+  stored in the series files, so later runs do not look them up again. ONS
+  keeps snapshots from December 2015; earlier periods use the current value.
+- **Files change only when the data change**: each JSON file carries a
+  `content_hash` that leaves out run timestamps; the Excel and CSV downloads
+  are byte-for-byte reproducible. `manifest.updated` moves only when data moved.
+- **Review flags** (in `manifest.flags`) block auto-merge until acknowledged:
+  a latest |z| above 6 when none of the previous 12 observations was, a jump
+  above 5 baseline SDs of monthly changes, a revision above 0.3 pp (rates) or
+  1% (levels) to an observation more than 3 months old, and the D7G7/D7BT and
+  KAC3/KAB9 consistency checks. Hard bounds apply to values from 2010 on.
+
+## Fiscal drag (not run)
+
+`modal_fiscal_drag.py` is the Modal job for the fiscal-drag card. It is not
+deployed or run; `fiscal_drag.json` says `"status": "pending"` until it is.

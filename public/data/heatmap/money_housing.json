@@ -1,0 +1,2525 @@
+{
+ "tab": "money_housing",
+ "label": "Money and housing",
+ "baseline": {
+  "start": "2016-01",
+  "end": "2019-12",
+  "window": "2016-19",
+  "sd_ddof": 1,
+  "min_observations": {
+   "M": 24,
+   "Q": 8
+  },
+  "clamp": 3.0
+ },
+ "baseline_windows": {
+  "2016-19": {
+   "start": "2016-01",
+   "end": "2019-12"
+  },
+  "2015-19": {
+   "start": "2015-01",
+   "end": "2019-12"
+  },
+  "2010-19": {
+   "start": "2010-01",
+   "end": "2019-12"
+  }
+ },
+ "columns": [
+  "2025-12",
+  "2026-01",
+  "2026-02",
+  "2026-03",
+  "2026-04",
+  "2026-05",
+  "2026-06",
+  "2026-07",
+  "2026-08",
+  "2026-09",
+  "2026-10",
+  "2026-11"
+ ],
+ "groups": [
+  {
+   "id": "rates",
+   "label": "Rates",
+   "rows": [
+    {
+     "series": "bank_rate",
+     "label": "Bank Rate, change on a year earlier (percentage points)",
+     "short_label": "Bank Rate",
+     "unit": "percent",
+     "decimals": 2,
+     "transform": "change_12m",
+     "transform_label": "Change on a year earlier",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-11",
+      "label": "30 Nov 2026",
+      "name": "November 2026",
+      "column": "2026-11",
+      "value": 0.0,
+      "z": -0.25
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 0.0625,
+      "sd": 0.2277,
+      "n": 48,
+      "short": false,
+      "sd_floor": 0.25
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 0.0625,
+       "sd": 0.2277,
+       "n": 48,
+       "short": false,
+       "sd_floor": 0.25,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 0.05,
+       "sd": 0.2048,
+       "n": 60,
+       "short": false,
+       "sd_floor": 0.25,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 0.0125,
+       "sd": 0.18,
+       "n": 120,
+       "short": false,
+       "sd_floor": 0.25,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": null,
+      "next_release": null
+     },
+     "data_through": "2026-11",
+     "data_through_label": "November 2026",
+     "source": {
+      "publisher": "Bank of England",
+      "dataset": "IADB",
+      "series_id": "IUDBEDR"
+     },
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": "31 Dec 2025",
+       "value": -1.0,
+       "z": -4.25
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": "30 Jan 2026",
+       "value": -1.0,
+       "z": -4.25
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": "27 Feb 2026",
+       "value": -0.75,
+       "z": -3.25
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": "31 Mar 2026",
+       "value": -0.75,
+       "z": -3.25
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": "30 Apr 2026",
+       "value": -0.75,
+       "z": -3.25
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": "29 May 2026",
+       "value": -0.5,
+       "z": -2.25
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": "30 Jun 2026",
+       "value": -0.5,
+       "z": -2.25
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": "31 Jul 2026",
+       "value": -0.5,
+       "z": -2.25
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": "28 Aug 2026",
+       "value": -0.25,
+       "z": -1.25
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": "30 Sep 2026",
+       "value": -0.25,
+       "z": -1.25
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": "30 Oct 2026",
+       "value": -0.25,
+       "z": -1.25
+      },
+      {
+       "period": "2026-11",
+       "source_period": "2026-11",
+       "label": "30 Nov 2026",
+       "value": 0.0,
+       "z": -0.25
+      }
+     ]
+    },
+    {
+     "series": "gilt_2y",
+     "label": "2-year gilt yield (nominal spot, month end)",
+     "short_label": "2-year gilt",
+     "unit": "percent",
+     "decimals": 2,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-11",
+      "label": "30 Nov 2026",
+      "name": "November 2026",
+      "column": "2026-11",
+      "value": 4.6773,
+      "z": 16.41
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 0.4329,
+      "sd": 0.2586,
+      "n": 48,
+      "short": false,
+      "sd_floor": 0.25
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 0.4329,
+       "sd": 0.2586,
+       "n": 48,
+       "short": false,
+       "sd_floor": 0.25,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 0.4622,
+       "sd": 0.241,
+       "n": 60,
+       "short": false,
+       "sd_floor": 0.25,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 0.5681,
+       "sd": 0.3232,
+       "n": 120,
+       "short": false,
+       "sd_floor": 0.25,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": null,
+      "next_release": null
+     },
+     "data_through": "2026-11",
+     "data_through_label": "November 2026",
+     "source": {
+      "publisher": "Bank of England",
+      "dataset": "Yield curves, GLC nominal month end",
+      "series_id": "4. spot curve, 2 years"
+     },
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": "31 Dec 2025",
+       "value": 3.6325,
+       "z": 12.37
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": "30 Jan 2026",
+       "value": 3.6282,
+       "z": 12.36
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": "27 Feb 2026",
+       "value": 3.4237,
+       "z": 11.57
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": "31 Mar 2026",
+       "value": 4.283,
+       "z": 14.89
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": "30 Apr 2026",
+       "value": 4.3178,
+       "z": 15.02
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": "29 May 2026",
+       "value": 4.0905,
+       "z": 14.14
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": "30 Jun 2026",
+       "value": 4.0485,
+       "z": 13.98
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": "31 Jul 2026",
+       "value": 4.2991,
+       "z": 14.95
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": "28 Aug 2026",
+       "value": 4.3191,
+       "z": 15.03
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": "30 Sep 2026",
+       "value": 4.6625,
+       "z": 16.36
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": "30 Oct 2026",
+       "value": 4.6775,
+       "z": 16.41
+      },
+      {
+       "period": "2026-11",
+       "source_period": "2026-11",
+       "label": "30 Nov 2026",
+       "value": 4.6773,
+       "z": 16.41
+      }
+     ]
+    },
+    {
+     "series": "gilt_10y",
+     "label": "10-year gilt yield (nominal par, month end)",
+     "short_label": "10-year gilt",
+     "unit": "percent",
+     "decimals": 2,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-11",
+      "label": "2026 NOV",
+      "name": "November 2026",
+      "column": "2026-11",
+      "value": 5.1491,
+      "z": 13.28
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 1.2134,
+      "sd": 0.2963,
+      "n": 48,
+      "short": false,
+      "sd_floor": 0.25
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 1.2134,
+       "sd": 0.2963,
+       "n": 48,
+       "short": false,
+       "sd_floor": 0.25,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 1.348,
+       "sd": 0.3879,
+       "n": 60,
+       "short": false,
+       "sd_floor": 0.25,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 2.0181,
+       "sd": 0.8851,
+       "n": 120,
+       "short": false,
+       "sd_floor": 0.25,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": null,
+      "next_release": null
+     },
+     "data_through": "2026-11",
+     "data_through_label": "November 2026",
+     "source": {
+      "publisher": "Bank of England",
+      "dataset": "IADB",
+      "series_id": "IUMMNPY"
+     },
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": "2025 DEC",
+       "value": 4.4664,
+       "z": 10.98
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": "2026 JAN",
+       "value": 4.518,
+       "z": 11.15
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": "2026 FEB",
+       "value": 4.2935,
+       "z": 10.4
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": "2026 MAR",
+       "value": 4.8615,
+       "z": 12.31
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": "2026 APR",
+       "value": 4.9609,
+       "z": 12.65
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": "2026 MAY",
+       "value": 4.776,
+       "z": 12.02
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": "2026 JUN",
+       "value": 4.742,
+       "z": 11.91
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": "2026 JUL",
+       "value": 5.0257,
+       "z": 12.87
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": "2026 AUG",
+       "value": 5.0631,
+       "z": 12.99
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": "2026 SEP",
+       "value": 5.3714,
+       "z": 14.03
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": "2026 OCT",
+       "value": 5.2497,
+       "z": 13.62
+      },
+      {
+       "period": "2026-11",
+       "source_period": "2026-11",
+       "label": "2026 NOV",
+       "value": 5.1491,
+       "z": 13.28
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mortgages",
+   "label": "Mortgages",
+   "rows": [
+    {
+     "series": "mort_2y",
+     "label": "Quoted 2-year fixed mortgage rate, 75% loan to value",
+     "short_label": "2-year fix",
+     "unit": "percent",
+     "decimals": 2,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-11",
+      "label": "2026 NOV",
+      "name": "November 2026",
+      "column": "2026-11",
+      "value": 5.3,
+      "z": 14.74
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 1.6162,
+      "sd": 0.1606,
+      "n": 48,
+      "short": false,
+      "sd_floor": 0.25
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 1.6162,
+       "sd": 0.1606,
+       "n": 48,
+       "short": false,
+       "sd_floor": 0.25,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 1.6773,
+       "sd": 0.1903,
+       "n": 60,
+       "short": false,
+       "sd_floor": 0.25,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 2.4103,
+       "sd": 0.8449,
+       "n": 120,
+       "short": false,
+       "sd_floor": 0.25,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": null,
+      "next_release": null
+     },
+     "data_through": "2026-11",
+     "data_through_label": "November 2026",
+     "source": {
+      "publisher": "Bank of England",
+      "dataset": "IADB",
+      "series_id": "IUMBV34"
+     },
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": "2025 DEC",
+       "value": 3.97,
+       "z": 9.42
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": "2026 JAN",
+       "value": 3.93,
+       "z": 9.26
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": "2026 FEB",
+       "value": 3.97,
+       "z": 9.42
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": "2026 MAR",
+       "value": 4.45,
+       "z": 11.34
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": "2026 APR",
+       "value": 5.14,
+       "z": 14.1
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": "2026 MAY",
+       "value": 4.91,
+       "z": 13.18
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": "2026 JUN",
+       "value": 4.8,
+       "z": 12.74
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": "2026 JUL",
+       "value": 4.79,
+       "z": 12.7
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": "2026 AUG",
+       "value": 4.92,
+       "z": 13.22
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": "2026 SEP",
+       "value": 5.13,
+       "z": 14.06
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": "2026 OCT",
+       "value": 5.39,
+       "z": 15.1
+      },
+      {
+       "period": "2026-11",
+       "source_period": "2026-11",
+       "label": "2026 NOV",
+       "value": 5.3,
+       "z": 14.74
+      }
+     ]
+    },
+    {
+     "series": "mort_5y",
+     "label": "Quoted 5-year fixed mortgage rate, 75% loan to value",
+     "short_label": "5-year fix",
+     "unit": "percent",
+     "decimals": 2,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-11",
+      "label": "2026 NOV",
+      "name": "November 2026",
+      "column": "2026-11",
+      "value": 5.17,
+      "z": 11.57
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 2.1185,
+      "sd": 0.2638,
+      "n": 48,
+      "short": false,
+      "sd_floor": 0.25
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 2.1185,
+       "sd": 0.2638,
+       "n": 48,
+       "short": false,
+       "sd_floor": 0.25,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 2.2717,
+       "sd": 0.3912,
+       "n": 60,
+       "short": false,
+       "sd_floor": 0.25,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 3.2317,
+       "sd": 1.1252,
+       "n": 120,
+       "short": false,
+       "sd_floor": 0.25,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": null,
+      "next_release": null
+     },
+     "data_through": "2026-11",
+     "data_through_label": "November 2026",
+     "source": {
+      "publisher": "Bank of England",
+      "dataset": "IADB",
+      "series_id": "IUMBV42"
+     },
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": "2025 DEC",
+       "value": 3.99,
+       "z": 7.09
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": "2026 JAN",
+       "value": 3.94,
+       "z": 6.9
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": "2026 FEB",
+       "value": 4.0,
+       "z": 7.13
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": "2026 MAR",
+       "value": 4.42,
+       "z": 8.72
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": "2026 APR",
+       "value": 4.96,
+       "z": 10.77
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": "2026 MAY",
+       "value": 4.77,
+       "z": 10.05
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": "2026 JUN",
+       "value": 4.62,
+       "z": 9.48
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": "2026 JUL",
+       "value": 4.6,
+       "z": 9.41
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": "2026 AUG",
+       "value": 4.8,
+       "z": 10.16
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": "2026 SEP",
+       "value": 5.0,
+       "z": 10.92
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": "2026 OCT",
+       "value": 5.2,
+       "z": 11.68
+      },
+      {
+       "period": "2026-11",
+       "source_period": "2026-11",
+       "label": "2026 NOV",
+       "value": 5.17,
+       "z": 11.57
+      }
+     ]
+    },
+    {
+     "series": "mort_eff",
+     "label": "Average interest rate on loans secured on dwellings to households (weighted average)",
+     "short_label": "Mortgage interest rate",
+     "unit": "percent",
+     "decimals": 2,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-10",
+      "label": "2026 OCT",
+      "name": "October 2026",
+      "column": "2026-10",
+      "value": 4.05,
+      "z": 5.87
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 2.5813,
+      "sd": 0.1705,
+      "n": 48,
+      "short": false,
+      "sd_floor": 0.25
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 2.5813,
+       "sd": 0.1705,
+       "n": 48,
+       "short": false,
+       "sd_floor": 0.25,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 2.6813,
+       "sd": 0.254,
+       "n": 60,
+       "short": false,
+       "sd_floor": 0.25,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 3.0363,
+       "sd": 0.4099,
+       "n": 120,
+       "short": false,
+       "sd_floor": 0.25,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": null,
+      "next_release": null
+     },
+     "data_through": "2026-10",
+     "data_through_label": "October 2026",
+     "source": {
+      "publisher": "Bank of England",
+      "dataset": "IADB",
+      "series_id": "CFMHSDE"
+     },
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": "2025 DEC",
+       "value": 3.92,
+       "z": 5.35
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": "2026 JAN",
+       "value": 3.91,
+       "z": 5.31
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": "2026 FEB",
+       "value": 3.95,
+       "z": 5.47
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": "2026 MAR",
+       "value": 3.93,
+       "z": 5.39
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": "2026 APR",
+       "value": 3.93,
+       "z": 5.39
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": "2026 MAY",
+       "value": 3.92,
+       "z": 5.35
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": "2026 JUN",
+       "value": 3.97,
+       "z": 5.55
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": "2026 JUL",
+       "value": 3.97,
+       "z": 5.55
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": "2026 AUG",
+       "value": 4.0,
+       "z": 5.67
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": "2026 SEP",
+       "value": 4.04,
+       "z": 5.83
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": "2026 OCT",
+       "value": 4.05,
+       "z": 5.87
+      },
+      {
+       "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    },
+    {
+     "series": "mort_approvals",
+     "label": "Mortgage approvals for house purchase",
+     "short_label": "Mortgage approvals",
+     "unit": "count",
+     "decimals": 0,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-10",
+      "label": "2026 OCT",
+      "name": "October 2026",
+      "column": "2026-10",
+      "value": 54419.0,
+      "z": -5.08
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 66225.6458,
+      "sd": 2325.1737,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 66225.6458,
+       "sd": 2325.1737,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 66508.65,
+       "sd": 2881.6663,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 60680.6083,
+       "sd": 8453.9273,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": null,
+      "next_release": null
+     },
+     "data_through": "2026-10",
+     "data_through_label": "October 2026",
+     "source": {
+      "publisher": "Bank of England",
+      "dataset": "IADB",
+      "series_id": "LPMVTVX"
+     },
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": "2025 DEC",
+       "value": 61373.0,
+       "z": -2.09
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": "2026 JAN",
+       "value": 60203.0,
+       "z": -2.59
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": "2026 FEB",
+       "value": 62385.0,
+       "z": -1.65
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": "2026 MAR",
+       "value": 63001.0,
+       "z": -1.39
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": "2026 APR",
+       "value": 65061.0,
+       "z": -0.5
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": "2026 MAY",
+       "value": 56353.0,
+       "z": -4.25
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": "2026 JUN",
+       "value": 58114.0,
+       "z": -3.49
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": "2026 JUL",
+       "value": 55998.0,
+       "z": -4.4
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": "2026 AUG",
+       "value": 54972.0,
+       "z": -4.84
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": "2026 SEP",
+       "value": 53668.0,
+       "z": -5.4
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": "2026 OCT",
+       "value": 54419.0,
+       "z": -5.08
+      },
+      {
+       "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    },
+    {
+     "series": "mort_arrears",
+     "label": "Mortgage balances in arrears, share of all loan balances",
+     "short_label": "Mortgage arrears",
+     "unit": "percent",
+     "decimals": 2,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "Q",
+     "period_convention": "quarter",
+     "coloured": true,
+     "latest": {
+      "period": "2026-Q3",
+      "label": "2026 Q3",
+      "name": "July to September 2026",
+      "column": "2026-09",
+      "value": 1.097,
+      "z": -0.01
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 1.0991,
+      "sd": 0.1411,
+      "n": 16,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 1.0991,
+       "sd": 0.1411,
+       "n": 16,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 1.1725,
+       "sd": 0.1988,
+       "n": 20,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 1.8205,
+       "sd": 0.7421,
+       "n": 40,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": null,
+      "next_release": null
+     },
+     "data_through": "2026-Q3",
+     "data_through_label": "July to September 2026",
+     "source": {
+      "publisher": "Bank of England / FCA",
+      "dataset": "MLAR long-run summary",
+      "series_id": "Summary 3, D: 'Balances as per cent total loan balances'"
+     },
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-Q4",
+       "label": "2025 Q4",
+       "value": 1.176,
+       "z": 0.55
+      },
+      {
+       "period": "2026-01",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-02",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-Q1",
+       "label": "2026 Q1",
+       "value": 1.147,
+       "z": 0.34
+      },
+      {
+       "period": "2026-04",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-05",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-Q2",
+       "label": "2026 Q2",
+       "value": 1.117,
+       "z": 0.13
+      },
+      {
+       "period": "2026-07",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-08",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-Q3",
+       "label": "2026 Q3",
+       "value": 1.097,
+       "z": -0.01
+      },
+      {
+       "period": "2026-10",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "credit_and_saving",
+   "label": "Credit and saving",
+   "rows": [
+    {
+     "series": "cons_credit",
+     "label": "Consumer credit outstanding, change on a year earlier",
+     "short_label": "Consumer credit",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "pct_change_12m",
+     "transform_label": "Percentage change on a year earlier",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-10",
+      "label": "2026 OCT",
+      "name": "October 2026",
+      "column": "2026-10",
+      "value": 7.3734,
+      "z": 0.65
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 6.2091,
+      "sd": 1.8039,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 6.2091,
+       "sd": 1.8039,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 6.4403,
+       "sd": 1.7434,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 2.029,
+       "sd": 5.4096,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": null,
+      "next_release": null
+     },
+     "data_through": "2026-10",
+     "data_through_label": "October 2026",
+     "source": {
+      "publisher": "Bank of England",
+      "dataset": "IADB",
+      "series_id": "LPMBI2O"
+     },
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": "2025 DEC",
+       "value": 6.0986,
+       "z": -0.06
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": "2026 JAN",
+       "value": 6.1965,
+       "z": -0.01
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": "2026 FEB",
+       "value": 6.254,
+       "z": 0.02
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": "2026 MAR",
+       "value": 6.7944,
+       "z": 0.32
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": "2026 APR",
+       "value": 6.7351,
+       "z": 0.29
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": "2026 MAY",
+       "value": 7.078,
+       "z": 0.48
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": "2026 JUN",
+       "value": 7.1311,
+       "z": 0.51
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": "2026 JUL",
+       "value": 7.0739,
+       "z": 0.48
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": "2026 AUG",
+       "value": 7.3503,
+       "z": 0.63
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": "2026 SEP",
+       "value": 7.4167,
+       "z": 0.67
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": "2026 OCT",
+       "value": 7.3734,
+       "z": 0.65
+      },
+      {
+       "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    },
+    {
+     "series": "saving_rate_instant",
+     "label": "Quoted instant-access savings rate",
+     "short_label": "Instant-access rate",
+     "unit": "percent",
+     "decimals": 2,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-11",
+      "label": "2026 NOV",
+      "name": "November 2026",
+      "column": "2026-11",
+      "value": 2.08,
+      "z": 7.17
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 0.2869,
+      "sd": 0.1228,
+      "n": 48,
+      "short": false,
+      "sd_floor": 0.25
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 0.2869,
+       "sd": 0.1228,
+       "n": 48,
+       "short": false,
+       "sd_floor": 0.25,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 0.3378,
+       "sd": 0.1505,
+       "n": 60,
+       "short": false,
+       "sd_floor": 0.25,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 0.6777,
+       "sd": 0.4672,
+       "n": 108,
+       "short": true,
+       "sd_floor": 0.25,
+       "coloured": true,
+       "flags": [
+        "Short baseline: 2011-19"
+       ]
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": null,
+      "next_release": null
+     },
+     "data_through": "2026-11",
+     "data_through_label": "November 2026",
+     "source": {
+      "publisher": "Bank of England",
+      "dataset": "IADB",
+      "series_id": "IUMB6VJ"
+     },
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": "2025 DEC",
+       "value": 2.2,
+       "z": 7.65
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": "2026 JAN",
+       "value": 2.15,
+       "z": 7.45
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": "2026 FEB",
+       "value": 2.12,
+       "z": 7.33
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": "2026 MAR",
+       "value": 2.13,
+       "z": 7.37
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": "2026 APR",
+       "value": 2.12,
+       "z": 7.33
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": "2026 MAY",
+       "value": 2.13,
+       "z": 7.37
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": "2026 JUN",
+       "value": 2.14,
+       "z": 7.41
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": "2026 JUL",
+       "value": 2.09,
+       "z": 7.21
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": "2026 AUG",
+       "value": 2.07,
+       "z": 7.13
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": "2026 SEP",
+       "value": 2.07,
+       "z": 7.13
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": "2026 OCT",
+       "value": 2.07,
+       "z": 7.13
+      },
+      {
+       "period": "2026-11",
+       "source_period": "2026-11",
+       "label": "2026 NOV",
+       "value": 2.08,
+       "z": 7.17
+      }
+     ]
+    },
+    {
+     "series": "saving_rate_1y",
+     "label": "Quoted 1-year fixed-rate bond rate",
+     "short_label": "1-year fixed bond",
+     "unit": "percent",
+     "decimals": 2,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-11",
+      "label": "2026 NOV",
+      "name": "November 2026",
+      "column": "2026-11",
+      "value": 4.47,
+      "z": 14.42
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 0.8656,
+      "sd": 0.1445,
+      "n": 48,
+      "short": false,
+      "sd_floor": 0.25
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 0.8656,
+       "sd": 0.1445,
+       "n": 48,
+       "short": false,
+       "sd_floor": 0.25,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 0.9453,
+       "sd": 0.2076,
+       "n": 60,
+       "short": false,
+       "sd_floor": 0.25,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 1.532,
+       "sd": 0.7237,
+       "n": 120,
+       "short": false,
+       "sd_floor": 0.25,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": null,
+      "next_release": null
+     },
+     "data_through": "2026-11",
+     "data_through_label": "November 2026",
+     "source": {
+      "publisher": "Bank of England",
+      "dataset": "IADB",
+      "series_id": "IUMWTFA"
+     },
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": "2025 DEC",
+       "value": 3.71,
+       "z": 11.38
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": "2026 JAN",
+       "value": 3.67,
+       "z": 11.22
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": "2026 FEB",
+       "value": 3.61,
+       "z": 10.98
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": "2026 MAR",
+       "value": 3.51,
+       "z": 10.58
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": "2026 APR",
+       "value": 3.78,
+       "z": 11.66
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": "2026 MAY",
+       "value": 4.0,
+       "z": 12.54
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": "2026 JUN",
+       "value": 4.12,
+       "z": 13.02
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": "2026 JUL",
+       "value": 3.98,
+       "z": 12.46
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": "2026 AUG",
+       "value": 4.09,
+       "z": 12.9
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": "2026 SEP",
+       "value": 4.38,
+       "z": 14.06
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": "2026 OCT",
+       "value": 4.41,
+       "z": 14.18
+      },
+      {
+       "period": "2026-11",
+       "source_period": "2026-11",
+       "label": "2026 NOV",
+       "value": 4.47,
+       "z": 14.42
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "housing",
+   "label": "Housing",
+   "rows": [
+    {
+     "series": "hpi",
+     "label": "UK House Price Index, average price, change on a year earlier",
+     "short_label": "House prices",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "pct_change_12m",
+     "transform_label": "Percentage change on a year earlier",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-09",
+      "label": "2026 SEP",
+      "name": "September 2026",
+      "column": "2026-09",
+      "value": 1.1741,
+      "z": -1.19
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 3.933,
+      "sd": 2.327,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 3.933,
+       "sd": 2.327,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 4.3388,
+       "sd": 2.2567,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 3.7016,
+       "sd": 3.1801,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": null,
+      "next_release": null
+     },
+     "data_through": "2026-09",
+     "data_through_label": "September 2026",
+     "source": {
+      "publisher": "HM Land Registry / ONS",
+      "dataset": "UK HPI",
+      "series_id": "region united-kingdom: averagePrice"
+     },
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": "2025 DEC",
+       "value": 1.4368,
+       "z": -1.07
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": "2026 JAN",
+       "value": 1.1025,
+       "z": -1.22
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": "2026 FEB",
+       "value": 1.5058,
+       "z": -1.04
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": "2026 MAR",
+       "value": 0.2481,
+       "z": -1.58
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": "2026 APR",
+       "value": 4.0137,
+       "z": 0.03
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": "2026 MAY",
+       "value": 2.8938,
+       "z": -0.45
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": "2026 JUN",
+       "value": 1.5746,
+       "z": -1.01
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": "2026 JUL",
+       "value": 1.4942,
+       "z": -1.05
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": "2026 AUG",
+       "value": 1.2385,
+       "z": -1.16
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": "2026 SEP",
+       "value": 1.1741,
+       "z": -1.19
+      },
+      {
+       "period": "2026-10",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    },
+    {
+     "series": "afford",
+     "label": "Average house price relative to annual average earnings",
+     "short_label": "House price to earnings",
+     "unit": "ratio",
+     "decimals": 2,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-09",
+      "label": "2026 SEP",
+      "name": "September 2026",
+      "column": "2026-09",
+      "value": 6.8898,
+      "z": -7.0
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 7.6859,
+      "sd": 0.1138,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 7.6859,
+       "sd": 0.1138,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 7.6032,
+       "sd": 0.2072,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 7.1438,
+       "sd": 0.5105,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": null,
+      "next_release": null
+     },
+     "data_through": "2026-09",
+     "data_through_label": "September 2026",
+     "source": {
+      "publisher": "PolicyEngine from HM Land Registry and ONS",
+      "dataset": "UK HPI; AWE KAB9",
+      "series_id": "HPI / (KAB9 x 52)"
+     },
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": "2025 DEC",
+       "value": 6.9779,
+       "z": -6.22
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": "2026 JAN",
+       "value": 6.9328,
+       "z": -6.62
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": "2026 FEB",
+       "value": 6.9282,
+       "z": -6.66
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": "2026 MAR",
+       "value": 6.8347,
+       "z": -7.48
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": "2026 APR",
+       "value": 6.9109,
+       "z": -6.81
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": "2026 MAY",
+       "value": 6.9579,
+       "z": -6.4
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": "2026 JUN",
+       "value": 6.8935,
+       "z": -6.96
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": "2026 JUL",
+       "value": 6.9317,
+       "z": -6.63
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": "2026 AUG",
+       "value": 6.9496,
+       "z": -6.47
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": "2026 SEP",
+       "value": 6.8898,
+       "z": -7.0
+      },
+      {
+       "period": "2026-10",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    },
+    {
+     "series": "pipr",
+     "label": "Private rents (PIPR), UK, change on a year earlier",
+     "short_label": "Private rents",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-10",
+      "label": "2026 OCT",
+      "name": "October 2026",
+      "column": "2026-10",
+      "value": 3.807,
+      "z": 1.75
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 2.1462,
+      "sd": 0.9493,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 2.1462,
+       "sd": 0.9493,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 2.1462,
+       "sd": 0.9493,
+       "n": 48,
+       "short": true,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": [
+        "Short baseline: 2016-19"
+       ]
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 2.1462,
+       "sd": 0.9493,
+       "n": 48,
+       "short": true,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": [
+        "Short baseline: 2016-19"
+       ]
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-11-18",
+      "next_release": "2026-12-16"
+     },
+     "data_through": "2026-10",
+     "data_through_label": "October 2026",
+     "source": {
+      "publisher": "ONS",
+      "dataset": "Price Index of Private Rents, monthly price statistics",
+      "series_id": "Table 1, K02000001, 'Annual change'"
+     },
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": "2025 DEC",
+       "value": 3.95,
+       "z": 1.9
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": "2026 JAN",
+       "value": 3.492,
+       "z": 1.42
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": "2026 FEB",
+       "value": 3.552,
+       "z": 1.48
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": "2026 MAR",
+       "value": 3.413,
+       "z": 1.33
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": "2026 APR",
+       "value": 3.47,
+       "z": 1.39
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": "2026 MAY",
+       "value": 3.296,
+       "z": 1.21
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": "2026 JUN",
+       "value": 3.268,
+       "z": 1.18
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": "2026 JUL",
+       "value": 3.677,
+       "z": 1.61
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": "2026 AUG",
+       "value": 3.826,
+       "z": 1.77
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": "2026 SEP",
+       "value": 3.793,
+       "z": 1.73
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": "2026 OCT",
+       "value": 3.807,
+       "z": 1.75
+      },
+      {
+       "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    },
+    {
+     "series": "starts",
+     "label": "Housing starts, England, change on a year earlier",
+     "short_label": "Housing starts",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "pct_change_4q",
+     "transform_label": "Percentage change on the same quarter a year earlier",
+     "frequency": "Q",
+     "period_convention": "quarter",
+     "coloured": true,
+     "latest": {
+      "period": "2026-Q2",
+      "label": "2026 Q2",
+      "name": "April to June 2026",
+      "column": "2026-06",
+      "value": 19.8998,
+      "z": 1.96
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 1.1693,
+      "sd": 9.5449,
+      "n": 16,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 1.1693,
+       "sd": 9.5449,
+       "n": 16,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 2.1994,
+       "sd": 9.521,
+       "n": 20,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 7.3415,
+       "sd": 18.0124,
+       "n": 40,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-09-24",
+      "next_release": null
+     },
+     "data_through": "2026-Q2",
+     "data_through_label": "April to June 2026",
+     "source": {
+      "publisher": "MHCLG",
+      "dataset": "Live Table 222 (quarterly, seasonally adjusted)",
+      "series_id": "LT_222a 'All Starts'"
+     },
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-Q4",
+       "label": "2025 Q4",
+       "value": 21.03,
+       "z": 2.08
+      },
+      {
+       "period": "2026-01",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-02",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-Q1",
+       "label": "2026 Q1",
+       "value": 17.1025,
+       "z": 1.67
+      },
+      {
+       "period": "2026-04",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-05",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-Q2",
+       "label": "2026 Q2",
+       "value": 19.8998,
+       "z": 1.96
+      },
+      {
+       "period": "2026-07",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-08",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-09",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-10",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "omitted_groups": [],
+ "data_through": "November 2026",
+ "data_through_period": "2026-11",
+ "content_hash": "sha256:ad2fa91e4c736598c643e78f10eaf615b09d8cdb96dccdbe255d531ecff79cf9",
+ "generated_at": "2026-12-14T11:25:28Z"
+}

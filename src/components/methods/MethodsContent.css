@@ -1,0 +1,91 @@
+.method-body {
+  font-size: var(--fs-small);
+  line-height: 1.6;
+  color: var(--pe-gray-700);
+}
+
+.method-body p {
+  margin: 0 0 10px;
+}
+
+.method-registry {
+  overflow-x: auto;
+}
+
+.method-registry table {
+  font-size: var(--fs-caption);
+}
+
+.methods-grid > #method-series {
+  grid-column: 1 / -1;
+}
+
+.method-calendar {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.method-calendar-date {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.method-glossary {
+  margin: 0;
+}
+
+.method-glossary dt {
+  font-weight: 600;
+  color: var(--c-ink);
+}
+
+.method-glossary dd {
+  margin: 0 0 8px;
+}
+
+/* Its own grid: method cards are plain text cards, without the chart
+   cards' shared title / description / plot rows */
+.methods-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+  margin: 0;
+}
+
+.methods-grid > .method-card {
+  min-width: 0;
+}
+
+.method-card .chart-header {
+  display: block;
+  margin-bottom: 8px;
+}
+
+@media (max-width: 1024px) {
+  .methods-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* An endpoint as visible text: wraps anywhere so the table stays inside the card */
+.method-endpoint code {
+  font-size: var(--fs-caption);
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+
+.method-registry td.method-endpoint {
+  min-width: 260px;
+  text-align: left;
+}
+
+.method-body ul {
+  margin: 0 0 10px;
+  padding-left: 18px;
+  list-style: disc;
+}
+
+.method-body li + li {
+  margin-top: 6px;
+}

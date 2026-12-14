@@ -1,0 +1,71 @@
+/* The forecast vintages chart's slider (PLAN.md section 8) */
+
+.vintage-slider {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: var(--fs-small);
+  color: var(--pe-gray-700);
+}
+
+.vintage-slider input[type="range"] {
+  width: min(240px, 100%);
+  accent-color: var(--pe-teal-700);
+}
+
+.vintage-slider-value {
+  min-width: 8ch;
+  font-weight: 600;
+  color: var(--c-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.vintages-table tr.is-selected th,
+.vintages-table tr.is-selected td {
+  font-weight: 600;
+}
+
+.vintages-table tr.is-outturn th,
+.vintages-table tr.is-outturn td {
+  border-bottom: 2px solid var(--pe-gray-300);
+}
+
+/* On a phone the slider takes its own line above the Options button */
+.control-bar:has(> .vintage-slider) {
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+
+.control-bar > .vintage-slider {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+/* "Show 2020-21 in full": a pill that stays pressed while the pandemic
+   years set the scale */
+.vintages-full-toggle {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 12px;
+  font: inherit;
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--pe-gray-700);
+  background: var(--pe-surface);
+  border: 1px solid var(--pe-gray-300);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.vintages-full-toggle:hover {
+  border-color: var(--c-brand);
+  color: var(--c-brand-text);
+}
+
+.vintages-full-toggle[aria-pressed="true"] {
+  color: var(--c-brand-text);
+  background: var(--pe-teal-50);
+  border-color: var(--c-brand);
+}

@@ -1,0 +1,98 @@
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import path from 'node:path';
+import App from '@/App';
+import { formatDate, formatPeriod } from '@/utils/periods';
+
+// Prerendered once per build
+export const dynamic = 'force-static';
+
+// The data job's manifest (plan.yaml schemas.manifest): only the fields the
+// band reads. data_through is { by_tab: { prices: "2026-10", ... } } (an
+// unwrapped map is read too).
+type Manifest = {
+  updated?: string;
+  checked?: string;
+  data_through?: { by_tab?: Record<string, string> } & Record<string, unknown>;
+};
+
+// One series file's metadata, for the Sources and methods tab's table
+type RegistryEntry = {
+  id: string;
+  label: string | null;
+  short_label: string | null;
+  unit: string | null;
+  frequency: string | null;
+  transform: string | null;
+  transform_label: string | null;
+  period_convention: string | null;
+  data_through: string | null;
+  typical_lag: string | null;
+  source: Record<string, unknown> | null;
+  release: Record<string, unknown> | null;
+};
+
+const DATA = path.join(process.cwd(), 'public', 'data');
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH || '';
+// The all-data downloads (plan.yaml precomputed.output_files)
+const FILES = { excel: 'all-data.xlsx', csv: 'all-data.csv.zip' } as const;
+
+function readJson<T>(file: string, fallback: T): T {
+  if (!existsSync(file)) return fallback;
+  try {
+    return JSON.parse(readFileSync(file, 'utf8')) as T;
+  } catch {
+    return fallback;
+  }
+}
+
+// "Data through" per tab, as words ("October 2026")
+function dataThroughByTab(manifest: Manifest): Record<string, string> {
+  const raw = manifest.data_through;
+  const byTab = (raw?.by_tab ?? raw ?? {}) as Record<string, unknown>;
+  return Object.fromEntries(
+    Object.entries(byTab)
+      .filter(([, period]) => typeof period === 'string')
+      .map(([tab, period]) => [tab, formatPeriod(period as string)]),
+  );
+}
+
+// Every series file's metadata (not its observations), sorted by id
+function readRegistry(): RegistryEntry[] {
+  const dir = path.join(DATA, 'series');
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir)
+    .filter((name) => name.endsWith('.json'))
+    .map((name) => readJson<Record<string, unknown> | null>(path.join(dir, name), null))
+    .filter((json): json is Record<string, unknown> => Boolean(json && json.id))
+    .map((json) => ({
+      id: String(json.id),
+      label: (json.label as string) ?? null,
+      short_label: (json.short_label as string) ?? null,
+      unit: (json.unit as string) ?? null,
+      frequency: (json.frequency as string) ?? null,
+      transform: (json.transform as string) ?? null,
+      transform_label: (json.transform_label as string) ?? null,
+      period_convention: (json.period_convention as string) ?? null,
+      data_through: (json.data_through as string) ?? null,
+      typical_lag: (json.typical_lag as string) ?? null,
+      source: (json.source as Record<string, unknown>) ?? null,
+      release: (json.release as Record<string, unknown>) ?? null,
+    }))
+    .sort((a, b) => a.id.localeCompare(b.id));
+}
+
+export default function HomePage() {
+  const manifest = readJson<Manifest>(path.join(DATA, 'manifest.json'), {});
+  const files = Object.fromEntries(
+    Object.entries(FILES).map(([format, name]) => [format, existsSync(path.join(DATA, name)) ? `${BASE}/data/${name}` : null]),
+  );
+  return (
+    <App
+      updated={manifest.updated ? formatDate(manifest.updated) : null}
+      checked={manifest.checked ? formatDate(manifest.checked) : null}
+      dataThroughByTab={dataThroughByTab(manifest)}
+      registry={readRegistry()}
+      files={files}
+    />
+  );
+}

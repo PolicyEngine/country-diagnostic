@@ -1,0 +1,625 @@
+{
+ "dials": [
+  {
+   "id": "prices",
+   "title": "Prices",
+   "series": "cpi",
+   "label": "CPI, 12-month rate",
+   "subtitle": "Consumer prices index, change on a year earlier",
+   "unit": "percent",
+   "decimals": 1,
+   "value": 3.6,
+   "period": "2026-10",
+   "period_label": "2026 OCT",
+   "period_name": "October 2026",
+   "data_through": "2026-10",
+   "data_through_label": "October 2026",
+   "previous": {
+    "value": 3.5,
+    "period": "2026-09",
+    "period_name": "September 2026"
+   },
+   "change": {
+    "direction": "little_changed",
+    "amount": 0.1,
+    "flat_threshold": 0.15
+   },
+   "change_text": "Little changed from 3.5% in September 2026",
+   "scale": {
+    "min": 0,
+    "max": 10
+   },
+   "out_of_scale": null,
+   "references": [
+    {
+     "kind": "target",
+     "value": 2.0,
+     "label": "2% target",
+     "source": "Bank of England inflation target set by the Chancellor"
+    },
+    {
+     "kind": "baseline_band",
+     "value": 1.9083,
+     "low": 1.0518,
+     "high": 2.7648,
+     "label": "2016-19 average ± 1 standard deviation",
+     "source": "PolicyEngine from ONS D7G7"
+    },
+    {
+     "kind": "obr_forecast",
+     "value": 3.52,
+     "period": "2026-Q4",
+     "label": "OBR October 2026 forecast for 2026 Q4 (quarterly average)",
+     "source": "OBR Economic and fiscal outlook, October 2026: detailed forecast tables, economy (28 Oct 2026), Table 1.7 sheet 1.7, column 'CPI'"
+    }
+   ],
+   "sparkline": [
+    {
+     "period": "2024-11",
+     "value": 2.6
+    },
+    {
+     "period": "2024-12",
+     "value": 2.5
+    },
+    {
+     "period": "2025-01",
+     "value": 3.0
+    },
+    {
+     "period": "2025-02",
+     "value": 2.8
+    },
+    {
+     "period": "2025-03",
+     "value": 2.6
+    },
+    {
+     "period": "2025-04",
+     "value": 3.5
+    },
+    {
+     "period": "2025-05",
+     "value": 3.4
+    },
+    {
+     "period": "2025-06",
+     "value": 3.6
+    },
+    {
+     "period": "2025-07",
+     "value": 3.8
+    },
+    {
+     "period": "2025-08",
+     "value": 3.8
+    },
+    {
+     "period": "2025-09",
+     "value": 3.8
+    },
+    {
+     "period": "2025-10",
+     "value": 3.6
+    },
+    {
+     "period": "2025-11",
+     "value": 3.2
+    },
+    {
+     "period": "2025-12",
+     "value": 3.4
+    },
+    {
+     "period": "2026-01",
+     "value": 3.0
+    },
+    {
+     "period": "2026-02",
+     "value": 3.0
+    },
+    {
+     "period": "2026-03",
+     "value": 3.3
+    },
+    {
+     "period": "2026-04",
+     "value": 2.8
+    },
+    {
+     "period": "2026-05",
+     "value": 2.8
+    },
+    {
+     "period": "2026-06",
+     "value": 2.6
+    },
+    {
+     "period": "2026-07",
+     "value": 2.9
+    },
+    {
+     "period": "2026-08",
+     "value": 3.1
+    },
+    {
+     "period": "2026-09",
+     "value": 3.5
+    },
+    {
+     "period": "2026-10",
+     "value": 3.6
+    }
+   ],
+   "status": "ok",
+   "how_it_works": {
+    "definition": "CPI, 12-month rate. ONS, series D7G7 (MM23).",
+    "references": "2% target. 2016-19 average ± 1 standard deviation. OBR October 2026 forecast for 2026 Q4 (quarterly average).",
+    "source": "https://api.beta.ons.gov.uk/v1/data?uri=/economy/inflationandpriceindices/timeseries/d7g7/mm23"
+   }
+  },
+  {
+   "id": "jobs",
+   "title": "Jobs",
+   "series": "unemp_rate",
+   "label": "Unemployment rate, 16 and over",
+   "subtitle": "Unemployment rate, Labour Force Survey; no official target",
+   "unit": "percent",
+   "decimals": 1,
+   "value": 4.6,
+   "period": "2026-08",
+   "period_label": "2026 JUL-SEP",
+   "period_name": "July to September 2026",
+   "data_through": "2026-08",
+   "data_through_label": "July to September 2026",
+   "previous": {
+    "value": 4.7,
+    "period": "2026-07",
+    "period_name": "June to August 2026"
+   },
+   "change": {
+    "direction": "little_changed",
+    "amount": -0.1,
+    "flat_threshold": 0.15
+   },
+   "change_text": "Little changed from 4.7% in June to August 2026",
+   "scale": {
+    "min": 2,
+    "max": 10
+   },
+   "out_of_scale": null,
+   "references": [
+    {
+     "kind": "baseline_band",
+     "value": 4.325,
+     "low": 3.9035,
+     "high": 4.7465,
+     "label": "2016-19 average ± 1 standard deviation",
+     "source": "PolicyEngine from ONS MGSX"
+    },
+    {
+     "kind": "obr_forecast",
+     "value": 4.99,
+     "period": "2026-Q3",
+     "label": "OBR October 2026 forecast for 2026 Q3 (quarterly average)",
+     "source": "OBR Economic and fiscal outlook, October 2026: detailed forecast tables, economy (28 Oct 2026), Table 1.6 sheet 1.6, column 'ILO unemployment rate (16+, per cent)'"
+    }
+   ],
+   "sparkline": [
+    {
+     "period": "2024-09",
+     "value": 4.2
+    },
+    {
+     "period": "2024-10",
+     "value": 4.4
+    },
+    {
+     "period": "2024-11",
+     "value": 4.4
+    },
+    {
+     "period": "2024-12",
+     "value": 4.4
+    },
+    {
+     "period": "2025-01",
+     "value": 4.5
+    },
+    {
+     "period": "2025-02",
+     "value": 4.6
+    },
+    {
+     "period": "2025-03",
+     "value": 4.6
+    },
+    {
+     "period": "2025-04",
+     "value": 4.7
+    },
+    {
+     "period": "2025-05",
+     "value": 4.7
+    },
+    {
+     "period": "2025-06",
+     "value": 4.7
+    },
+    {
+     "period": "2025-07",
+     "value": 4.8
+    },
+    {
+     "period": "2025-08",
+     "value": 5.0
+    },
+    {
+     "period": "2025-09",
+     "value": 5.1
+    },
+    {
+     "period": "2025-10",
+     "value": 5.1
+    },
+    {
+     "period": "2025-11",
+     "value": 5.2
+    },
+    {
+     "period": "2025-12",
+     "value": 5.2
+    },
+    {
+     "period": "2026-01",
+     "value": 4.9
+    },
+    {
+     "period": "2026-02",
+     "value": 5.0
+    },
+    {
+     "period": "2026-03",
+     "value": 4.9
+    },
+    {
+     "period": "2026-04",
+     "value": 4.9
+    },
+    {
+     "period": "2026-05",
+     "value": 4.9
+    },
+    {
+     "period": "2026-06",
+     "value": 4.9
+    },
+    {
+     "period": "2026-07",
+     "value": 4.7
+    },
+    {
+     "period": "2026-08",
+     "value": 4.6
+    }
+   ],
+   "status": "ok",
+   "how_it_works": {
+    "definition": "Unemployment rate, 16 and over. ONS, series MGSX (LMS).",
+    "references": "2016-19 average ± 1 standard deviation. OBR October 2026 forecast for 2026 Q3 (quarterly average).",
+    "source": "https://api.beta.ons.gov.uk/v1/data?uri=/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms"
+   }
+  },
+  {
+   "id": "pay",
+   "title": "Pay",
+   "series": "real_regular",
+   "label": "Real regular pay growth (deflated by CPIH)",
+   "subtitle": "Average weekly earnings, regular pay, deflated by CPIH (ONS's headline measure)",
+   "unit": "percent",
+   "decimals": 1,
+   "value": 0.2,
+   "period": "2026-09",
+   "period_label": "2026 SEP",
+   "period_name": "July to September 2026",
+   "data_through": "2026-09",
+   "data_through_label": "July to September 2026",
+   "previous": {
+    "value": 0.6,
+    "period": "2026-08",
+    "period_name": "June to August 2026"
+   },
+   "change": {
+    "direction": "down",
+    "amount": -0.4,
+    "flat_threshold": 0.15
+   },
+   "change_text": "Down from 0.6% in June to August 2026",
+   "scale": {
+    "min": -4,
+    "max": 6
+   },
+   "out_of_scale": null,
+   "references": [
+    {
+     "kind": "baseline_band",
+     "value": 0.85,
+     "low": 0.0093,
+     "high": 1.6907,
+     "label": "2016-19 average ± 1 standard deviation",
+     "source": "PolicyEngine from ONS A2FA"
+    },
+    {
+     "kind": "zero_line",
+     "value": 0.0,
+     "label": "Zero",
+     "source": null
+    }
+   ],
+   "sparkline": [
+    {
+     "period": "2024-10",
+     "value": 2.4
+    },
+    {
+     "period": "2024-11",
+     "value": 2.4
+    },
+    {
+     "period": "2024-12",
+     "value": 2.4
+    },
+    {
+     "period": "2025-01",
+     "value": 2.1
+    },
+    {
+     "period": "2025-02",
+     "value": 2.1
+    },
+    {
+     "period": "2025-03",
+     "value": 1.8
+    },
+    {
+     "period": "2025-04",
+     "value": 1.5
+    },
+    {
+     "period": "2025-05",
+     "value": 1.1
+    },
+    {
+     "period": "2025-06",
+     "value": 0.9
+    },
+    {
+     "period": "2025-07",
+     "value": 0.7
+    },
+    {
+     "period": "2025-08",
+     "value": 0.6
+    },
+    {
+     "period": "2025-09",
+     "value": 0.5
+    },
+    {
+     "period": "2025-10",
+     "value": 0.6
+    },
+    {
+     "period": "2025-11",
+     "value": 0.6
+    },
+    {
+     "period": "2025-12",
+     "value": 0.5
+    },
+    {
+     "period": "2026-01",
+     "value": 0.4
+    },
+    {
+     "period": "2026-02",
+     "value": 0.2
+    },
+    {
+     "period": "2026-03",
+     "value": 0.1
+    },
+    {
+     "period": "2026-04",
+     "value": 0.1
+    },
+    {
+     "period": "2026-05",
+     "value": 0.3
+    },
+    {
+     "period": "2026-06",
+     "value": 0.6
+    },
+    {
+     "period": "2026-07",
+     "value": 0.6
+    },
+    {
+     "period": "2026-08",
+     "value": 0.6
+    },
+    {
+     "period": "2026-09",
+     "value": 0.2
+    }
+   ],
+   "status": "ok",
+   "how_it_works": {
+    "definition": "Real regular pay growth (deflated by CPIH). ONS, series A2FA (LMS).",
+    "references": "2016-19 average ± 1 standard deviation.",
+    "source": "https://api.beta.ons.gov.uk/v1/data?uri=/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/a2fa/lms"
+   }
+  },
+  {
+   "id": "growth",
+   "title": "Growth",
+   "series": "gdp_3m3m",
+   "label": "Monthly GDP, 3 months on the previous 3 months",
+   "subtitle": "Gross value added, 3 months on the previous 3 months",
+   "unit": "percent",
+   "decimals": 1,
+   "value": 0.6,
+   "period": "2026-10",
+   "period_label": "2026 OCT",
+   "period_name": "August to October 2026",
+   "data_through": "2026-10",
+   "data_through_label": "August to October 2026",
+   "previous": {
+    "value": 0.7,
+    "period": "2026-09",
+    "period_name": "July to September 2026"
+   },
+   "change": {
+    "direction": "little_changed",
+    "amount": -0.1,
+    "flat_threshold": 0.15
+   },
+   "change_text": "Little changed from 0.7% in July to September 2026",
+   "scale": {
+    "min": -1.5,
+    "max": 1.5
+   },
+   "out_of_scale": null,
+   "references": [
+    {
+     "kind": "baseline_band",
+     "value": 0.5479,
+     "low": 0.229,
+     "high": 0.8668,
+     "label": "2016-19 average ± 1 standard deviation",
+     "source": "PolicyEngine from ONS ED3H"
+    },
+    {
+     "kind": "zero_line",
+     "value": 0.0,
+     "label": "Zero",
+     "source": null
+    },
+    {
+     "kind": "obr_forecast",
+     "value": 0.19,
+     "period": "2026-Q4",
+     "label": "OBR October 2026 forecast for 2026 Q4 (quarter on quarter)",
+     "source": "OBR Economic and fiscal outlook, October 2026: detailed forecast tables, economy (28 Oct 2026), Table 1.1 sheet 1.1, column 'Real GDP', growth in the level"
+    }
+   ],
+   "sparkline": [
+    {
+     "period": "2024-11",
+     "value": 0.3
+    },
+    {
+     "period": "2024-12",
+     "value": 0.3
+    },
+    {
+     "period": "2025-01",
+     "value": 0.3
+    },
+    {
+     "period": "2025-02",
+     "value": 0.5
+    },
+    {
+     "period": "2025-03",
+     "value": 0.6
+    },
+    {
+     "period": "2025-04",
+     "value": 0.5
+    },
+    {
+     "period": "2025-05",
+     "value": 0.2
+    },
+    {
+     "period": "2025-06",
+     "value": 0.0
+    },
+    {
+     "period": "2025-07",
+     "value": 0.0
+    },
+    {
+     "period": "2025-08",
+     "value": 0.2
+    },
+    {
+     "period": "2025-09",
+     "value": 0.2
+    },
+    {
+     "period": "2025-10",
+     "value": 0.0
+    },
+    {
+     "period": "2025-11",
+     "value": -0.1
+    },
+    {
+     "period": "2025-12",
+     "value": 0.0
+    },
+    {
+     "period": "2026-01",
+     "value": 0.2
+    },
+    {
+     "period": "2026-02",
+     "value": 0.4
+    },
+    {
+     "period": "2026-03",
+     "value": 0.6
+    },
+    {
+     "period": "2026-04",
+     "value": 0.8
+    },
+    {
+     "period": "2026-05",
+     "value": 0.7
+    },
+    {
+     "period": "2026-06",
+     "value": 0.5
+    },
+    {
+     "period": "2026-07",
+     "value": 0.5
+    },
+    {
+     "period": "2026-08",
+     "value": 0.6
+    },
+    {
+     "period": "2026-09",
+     "value": 0.7
+    },
+    {
+     "period": "2026-10",
+     "value": 0.6
+    }
+   ],
+   "status": "ok",
+   "how_it_works": {
+    "definition": "Monthly GDP, 3 months on the previous 3 months. ONS, series ED3H (MGDP).",
+    "references": "2016-19 average ± 1 standard deviation. OBR October 2026 forecast for 2026 Q4 (quarter on quarter).",
+    "source": "https://api.beta.ons.gov.uk/v1/data?uri=/economy/grossdomesticproductgdp/timeseries/ed3h/mgdp"
+   }
+  }
+ ],
+ "content_hash": "sha256:64c18b517989cf0805aabfa1f34ac9cd32a14f9ad8d882b03b3170d9137cda7c",
+ "generated_at": "2026-12-14T11:22:47Z"
+}

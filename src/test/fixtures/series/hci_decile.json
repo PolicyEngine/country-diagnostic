@@ -1,0 +1,62 @@
+{
+ "id": "hci_decile",
+ "label": "Household Costs Indices, 12-month rate",
+ "unit": "percent",
+ "decimals": 1,
+ "frequency": "Q",
+ "source": {
+  "publisher": "ONS",
+  "dataset": "HCI",
+  "licence": "OGL-UK-3.0"
+ },
+ "observations": [
+  {
+   "period": "2026-Q3",
+   "value": 3.9
+  }
+ ],
+ "breakdown": [
+  {
+   "id": "d1",
+   "label": "Lowest income decile",
+   "observations": [
+    {
+     "period": "2026-Q2",
+     "value": 4.0
+    },
+    {
+     "period": "2026-Q3",
+     "value": 4.3
+    }
+   ]
+  },
+  {
+   "id": "d10",
+   "label": "Highest income decile",
+   "observations": [
+    {
+     "period": "2026-Q2",
+     "value": 3.1
+    },
+    {
+     "period": "2026-Q3",
+     "value": 3.2
+    }
+   ]
+  },
+  {
+   "id": "retired",
+   "label": "Retired households",
+   "observations": [
+    {
+     "period": "2026-Q2",
+     "value": 3.7
+    },
+    {
+     "period": "2026-Q3",
+     "value": 3.8
+    }
+   ]
+  }
+ ]
+}

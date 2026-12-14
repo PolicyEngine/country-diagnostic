@@ -1,0 +1,310 @@
+/* The heat map (PLAN.md section 5 and design.deviation_palette) */
+
+.heatmap-plot {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.heatmap-legend-steps {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.heatmap-legend-steps li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.heatmap-legend-swatch {
+  display: block;
+  height: 14px;
+  border-radius: 2px;
+  border: 1px solid var(--pe-gray-200);
+}
+
+.heatmap-legend-label {
+  font-size: var(--fs-micro);
+  line-height: 1.3;
+  color: var(--pe-gray-600);
+}
+
+.heatmap-legend-ends {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 4px;
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  color: var(--pe-gray-700);
+}
+
+.heatmap-legend-sentence {
+  margin: 6px 0 0;
+  font-size: var(--fs-caption);
+  color: var(--pe-gray-600);
+}
+
+.heatmap-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--pe-gray-200);
+  border-radius: var(--pe-radius-md);
+}
+
+.heatmap-grid {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--fs-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.heatmap-grid th,
+.heatmap-grid td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--pe-gray-200);
+  text-align: right;
+  white-space: nowrap;
+  background: var(--pe-surface);
+  color: var(--c-dev-text);
+  cursor: pointer;
+}
+
+.heatmap-grid thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  color: var(--pe-gray-600);
+  cursor: default;
+}
+
+.heatmap-grid .heatmap-measure {
+  text-align: left;
+  white-space: normal;
+  min-width: 180px;
+  max-width: 260px;
+  font-weight: 500;
+}
+
+.heatmap-grid .heatmap-latest {
+  border-right: 1px solid var(--pe-gray-200);
+}
+
+.heatmap-grid .heatmap-average {
+  color: var(--pe-gray-600);
+  border-right: 1px solid var(--pe-gray-300);
+}
+
+/* The measure and latest columns stay put while the months scroll */
+.heatmap-grid .heatmap-measure {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+}
+
+.heatmap-grid thead .heatmap-measure {
+  z-index: 3;
+}
+
+.heatmap-grid td.heatmap-month {
+  min-width: 52px;
+}
+
+.heatmap-grid td:focus-visible,
+.heatmap-grid th:focus-visible {
+  /* Dark teal outside, white inside: one of the two clears 3:1 on every step */
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+  box-shadow: inset 0 0 0 4px var(--focus-ring-inner);
+}
+
+.heatmap-grid td:hover {
+  box-shadow: inset 0 0 0 2px var(--c-ink);
+}
+
+.heatmap-group th {
+  text-align: left;
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--pe-gray-700);
+  background: var(--pe-gray-50);
+  cursor: default;
+  position: static;
+}
+
+/* The group's name stays in view while the months scroll sideways */
+.heatmap-group-label {
+  position: sticky;
+  left: 8px;
+}
+
+.heatmap-measure-label {
+  display: block;
+}
+
+.heatmap-measure-group,
+.heatmap-flag {
+  display: block;
+  font-size: var(--fs-micro);
+  font-weight: 400;
+  color: var(--pe-gray-600);
+}
+
+.heatmap-value {
+  display: block;
+}
+
+/* In the cell's own text colour: grey would fail contrast on the darker steps */
+.heatmap-period {
+  display: block;
+  font-size: var(--fs-micro);
+  color: inherit;
+}
+
+.heatmap-detail {
+  margin: 0;
+  min-height: 1.5em;
+  font-size: var(--fs-caption);
+  color: var(--pe-gray-700);
+}
+
+/* Off a phone the grid fits the page column (1068px inside the card at
+   1280): a narrower measure column and compact month cells */
+@media (min-width: 641px) {
+  .heatmap-grid th,
+  .heatmap-grid td {
+    padding: 6px 6px;
+  }
+
+  .heatmap-grid .heatmap-measure {
+    width: 170px;
+    min-width: 170px;
+    max-width: 170px;
+    padding-left: 8px;
+  }
+
+  .heatmap-grid td.heatmap-month,
+  .heatmap-grid th.heatmap-month {
+    min-width: 0;
+    padding-inline: 4px;
+    font-size: var(--fs-caption);
+  }
+
+  /* "Sep 2026 (provisional)" wraps under the value, not across the grid.
+     It stays put beside the measure when a wide tab (large numbers) still
+     scrolls its months */
+  .heatmap-grid .heatmap-latest {
+    position: sticky;
+    left: 170px;
+    z-index: 1;
+    white-space: normal;
+    width: 92px;
+    min-width: 92px;
+    max-width: 92px;
+  }
+
+  .heatmap-grid thead .heatmap-latest {
+    z-index: 3;
+  }
+
+  /* "2016-19 average" on two lines */
+  .heatmap-grid th.heatmap-average {
+    white-space: normal;
+    width: 76px;
+    min-width: 76px;
+    max-width: 76px;
+  }
+}
+
+@media (max-width: 640px) {
+  .heatmap-legend-steps {
+    grid-template-columns: repeat(7, minmax(36px, 1fr));
+  }
+
+  .heatmap-legend-label {
+    font-size: 12px;
+  }
+
+  /* The measure and latest columns both stay put; the months scroll */
+  .heatmap-grid .heatmap-measure {
+    width: 128px;
+    min-width: 128px;
+    max-width: 128px;
+  }
+
+  .heatmap-grid .heatmap-latest {
+    position: sticky;
+    left: 128px;
+    z-index: 1;
+    /* Narrow, its period wrapping, so the months keep most of the box */
+    white-space: normal;
+    width: 80px;
+    min-width: 80px;
+    max-width: 80px;
+  }
+
+  .heatmap-grid thead .heatmap-latest {
+    z-index: 3;
+  }
+
+  /* "2016-19 average" on two lines */
+  .heatmap-grid th.heatmap-average {
+    white-space: normal;
+    width: 76px;
+    min-width: 76px;
+    max-width: 76px;
+  }
+}
+
+.heatmap-notes {
+  margin: 0;
+  padding-left: 18px;
+  font-size: var(--fs-caption);
+  color: var(--pe-gray-600);
+}
+
+.heatmap-omitted {
+  margin: 0;
+  font-size: var(--fs-caption);
+  color: var(--pe-gray-600);
+}
+
+/* Advanced options: the other baseline windows and Reset to baseline */
+.heatmap-advanced {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.heatmap-advanced > .control-bar-group {
+  margin: 0;
+}
+
+.heatmap-advanced-reset {
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fs-small);
+  color: var(--pe-teal-700);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.heatmap-advanced-reset:disabled {
+  color: var(--pe-gray-500);
+  text-decoration: none;
+  cursor: default;
+}

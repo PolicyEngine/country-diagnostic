@@ -1,0 +1,88 @@
+/* Placeholder cards (Placeholder.jsx): a card in the page's card style,
+   a muted "Coming soon" chip, the name and one line. Each is replaced by
+   its heat map, dial or chart as the data lands. */
+/* The card's padding comes from its container (.charts-stack > div,
+   .charts-grid > div, .placeholder-dials > div) */
+.placeholder-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 132px;
+}
+
+.placeholder-chip {
+  align-self: flex-start;
+  padding: 2px 10px;
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  color: var(--pe-teal-700);
+  background: var(--pe-teal-50);
+  border-radius: 999px;
+}
+
+.placeholder-card h3 {
+  margin: 0;
+  font-size: var(--fs-card-title);
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--pe-gray-900);
+}
+
+.placeholder-card p {
+  margin: 0;
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  color: var(--pe-gray-600);
+}
+
+/* A heat map's row groups: muted chips under the line */
+.placeholder-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.placeholder-items li {
+  padding: 2px 10px;
+  font-size: var(--fs-small);
+  color: var(--pe-gray-700);
+  background: var(--pe-gray-50);
+  border: 1px solid var(--card-border);
+  border-radius: 999px;
+}
+
+/* The dial strip (dials/DialStrip.jsx): four dials in a row, two by two,
+   then one column */
+.placeholder-dials {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.placeholder-dials > div {
+  min-width: 0;
+  padding: var(--card-padding);
+  background: var(--pe-surface);
+  border: 1px solid var(--card-border);
+  border-radius: var(--card-radius);
+}
+
+.placeholder-dial {
+  min-height: 112px;
+}
+
+@media (max-width: 899px) {
+  .placeholder-dials {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .placeholder-dials {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

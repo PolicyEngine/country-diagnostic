@@ -1,0 +1,255 @@
+/* The four dials (PLAN.md section 6): neutral ink, nothing coloured by value */
+
+.dial-strip {
+  margin: 20px 0 12px;
+}
+
+.dial-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.dial-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: var(--card-padding);
+  background: var(--pe-surface);
+  border: 1px solid var(--card-border);
+  border-radius: var(--card-radius);
+}
+
+.dial-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: var(--fs-card-title);
+  font-weight: 600;
+  color: var(--c-ink);
+}
+
+.dial-subtitle {
+  margin: 0;
+  min-height: 2.6em;
+  font-size: var(--fs-caption);
+  color: var(--pe-gray-600);
+}
+
+.dial-gauge {
+  display: block;
+  width: 100%;
+  max-width: 220px;
+  margin: 4px auto 0;
+  overflow: visible;
+}
+
+.dial-track {
+  fill: none;
+  stroke: var(--pe-gray-200);
+}
+
+/* The 2016-19 band: --pe-gray-500 clears 3:1 on the track, and the ink
+   needle clears 3:1 on the band */
+.dial-band {
+  fill: none;
+  stroke: var(--pe-gray-500);
+}
+
+.dial-tick {
+  stroke: var(--c-ink);
+  stroke-width: 2;
+}
+
+.dial-tick.is-obr_forecast {
+  stroke: var(--c-obr);
+  stroke-dasharray: 2 2;
+}
+
+.dial-tick.is-zero_line {
+  stroke: var(--pe-gray-500);
+  stroke-width: 1.5;
+}
+
+.dial-needle {
+  stroke: var(--c-ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.dial-hub,
+.dial-pin {
+  fill: var(--c-ink);
+}
+
+.dial-scale {
+  font-size: 12px;
+  fill: var(--pe-gray-600);
+}
+
+.dial-value {
+  margin: 0;
+  text-align: center;
+  font-size: var(--fs-stat);
+  font-weight: 600;
+  color: var(--c-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.dial-off-scale {
+  font-size: var(--fs-caption);
+  font-weight: 400;
+  color: var(--pe-gray-600);
+}
+
+.dial-period,
+.dial-through {
+  margin: 0;
+  text-align: center;
+  font-size: var(--fs-caption);
+  color: var(--pe-gray-600);
+}
+
+.dial-change {
+  margin: 4px 0 0;
+  font-size: var(--fs-small);
+  color: var(--pe-gray-700);
+}
+
+.dial-refs {
+  margin: 0;
+  padding-left: 16px;
+  font-size: var(--fs-caption);
+  color: var(--pe-gray-600);
+}
+
+.dial-empty {
+  margin: 12px 0;
+  font-size: var(--fs-small);
+  color: var(--pe-gray-600);
+}
+
+.dial-links {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.dial-history {
+  padding: 4px 12px;
+  border: 1px solid var(--pe-gray-300);
+  border-radius: 999px;
+  background: var(--pe-surface);
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  color: var(--pe-teal-700);
+  cursor: pointer;
+}
+
+.dial-history:hover {
+  background: var(--pe-gray-50);
+}
+
+.dial-history:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.dial-how p {
+  margin: 0 0 6px;
+  font-size: var(--fs-caption);
+  color: var(--pe-gray-700);
+}
+
+@media (max-width: 900px) {
+  .dial-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* The details under the gauge: in the card's column on a wide screen,
+   inside How it works on a phone (Dial.jsx renders both; one shows) */
+.dial-extra {
+  display: contents;
+}
+
+.dial-extra-phone {
+  display: none;
+}
+
+/* A phone: the four dials two by two, each compact (gauge, value, period,
+   change, History and How it works) */
+@media (max-width: 640px) {
+  .dial-strip {
+    margin: 12px 0 8px;
+  }
+
+  .dial-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    /* Opening one dial's How it works leaves its neighbour as it was */
+    align-items: start;
+  }
+
+  .dial-card {
+    padding: 10px 10px 4px;
+    gap: 2px;
+  }
+
+  .dial-title {
+    gap: 6px;
+    font-size: var(--fs-small);
+  }
+
+  /* Three lines held, so the gauges in a row line up */
+  .dial-subtitle {
+    min-height: 3.9em;
+    font-size: 0.75rem;
+    line-height: 1.3;
+  }
+
+  .dial-gauge {
+    max-width: 128px;
+    margin-top: 2px;
+  }
+
+  .dial-scale {
+    font-size: 15px;
+  }
+
+  .dial-value {
+    font-size: 1.5rem;
+    line-height: 1.2;
+  }
+
+  .dial-period {
+    font-size: 0.75rem;
+  }
+
+  .dial-change {
+    margin-top: 2px;
+    font-size: 0.75rem;
+    line-height: 1.35;
+  }
+
+  .dial-extra {
+    display: none;
+  }
+
+  .dial-extra-phone {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .dial-extra-phone .dial-through {
+    text-align: left;
+  }
+
+  .dial-links {
+    margin-top: 6px;
+  }
+}

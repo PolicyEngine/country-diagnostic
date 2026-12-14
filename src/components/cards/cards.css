@@ -1,0 +1,190 @@
+/* Card states, "Data through" lines and figure cards (tokens only) */
+
+.card-through {
+  margin: 0;
+  font-size: var(--fs-caption);
+  color: var(--pe-gray-600);
+}
+
+/* A stale source: grey, never amber (PLAN.md validation.staleness) */
+.card-stale {
+  margin: 4px 0 0;
+  font-size: var(--fs-caption);
+  color: var(--pe-gray-600);
+  font-style: italic;
+}
+
+.ls-card-through {
+  margin-bottom: 8px;
+}
+
+.figure-card-plot {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.state-badge {
+  align-self: flex-start;
+  margin: 0;
+  padding: 2px 10px;
+  border: 1px solid var(--pe-gray-300);
+  border-radius: 999px;
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  color: var(--pe-gray-700);
+  background: var(--pe-gray-50);
+}
+
+.figure-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--figure-count, 2), minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+}
+
+.figure-item {
+  min-width: 0;
+}
+
+.figure-item dt {
+  font-size: var(--fs-small);
+  color: var(--pe-gray-600);
+}
+
+.figure-item dd {
+  margin: 0;
+}
+
+.figure-value {
+  font-size: var(--fs-stat);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--c-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.figure-sub {
+  font-size: var(--fs-caption);
+  color: var(--pe-gray-600);
+}
+
+.figure-notes {
+  margin: 0;
+  padding-left: 18px;
+  font-size: var(--fs-small);
+  color: var(--pe-gray-700);
+}
+
+.figure-notes .is-deciding {
+  font-weight: 600;
+  color: var(--c-ink);
+}
+
+.figure-next {
+  margin: 0;
+  font-size: var(--fs-small);
+  color: var(--pe-gray-700);
+}
+
+.forecast-table td,
+.vintages-table td {
+  font-variant-numeric: tabular-nums;
+}
+
+.series-history-dialog {
+  width: min(960px, calc(100vw - 2rem));
+  max-width: min(960px, calc(100vw - 2rem)) !important;
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+}
+
+.series-history-body > div {
+  padding: 0;
+}
+
+@media (max-width: 640px) {
+  .figure-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Outturn against the OBR forecast: one small card per measure, no
+     sideways scroll (PublicFinanceCards.jsx) */
+  .ls-table-wrapper:has(> .forecast-table) {
+    overflow-x: visible;
+  }
+
+  .forecast-table,
+  .forecast-table tbody,
+  .forecast-table tr,
+  .forecast-table th,
+  .forecast-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .forecast-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .forecast-table tbody tr {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--pe-gray-200);
+  }
+
+  .forecast-table tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .forecast-table tbody th {
+    padding: 0 0 4px;
+    border: 0;
+    text-align: left;
+    white-space: normal;
+  }
+
+  .forecast-table tbody td {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 2px 0;
+    border: 0;
+    text-align: right;
+    white-space: normal;
+  }
+
+  .forecast-table tbody td::before {
+    content: attr(data-label);
+    text-align: left;
+    color: var(--pe-gray-600);
+  }
+}
+
+/* The example family: its table, then the Local Housing Allowance lines
+   and the freeze caveat, one block (a paired card never splits them) */
+.family-plot {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.family-lha {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* A year's note in the uprating chart's tooltip */
+.chart-tooltip-note {
+  max-width: 260px;
+  margin: 6px 0 0;
+  font-size: var(--fs-caption);
+  white-space: normal;
+  color: var(--pe-gray-700);
+}

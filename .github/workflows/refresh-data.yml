@@ -1,0 +1,153 @@
+# Scheduled data refresh (PLAN.md section 9, plan.yaml precomputed.schedule).
+#
+# Fetches every source, rebuilds public/data and, if any committed file
+# changed, force-pushes the single branch data/refresh and opens (or updates)
+# one PR labelled data-refresh. Auto-merge (squash) is enabled only when the
+# local checks pass with no review flags; GitHub then merges once the
+# required checks (schema, sanity-bounds, stale-data, build, tests,
+# data-only) pass on the PR.
+#
+# Needs, before it can run (repo settings: separate step, Vahid's go-ahead):
+#   - a GitHub App with contents + pull-requests write, installed on the repo:
+#     repo variable DATA_REFRESH_APP_ID, secret DATA_REFRESH_APP_PRIVATE_KEY.
+#     (PRs and pushes made with GITHUB_TOKEN do not trigger the required checks.)
+#   - "Allow auto-merge" turned on, and a ruleset on main requiring the checks.
+#   - a "data-refresh" label.
+name: Refresh data
+
+on:
+  schedule:
+    # Weekdays 07:20 and 09:50 UK time: ONS publishes at 07:00, BoE and gov.uk
+    # at 09:30. Cron is UTC, so two entries per run time cover GMT and BST.
+    - cron: "20 6 * * 1-5"
+    - cron: "20 7 * * 1-5"
+    - cron: "50 8 * * 1-5"
+    - cron: "50 9 * * 1-5"
+  workflow_dispatch:
+
+concurrency:
+  group: data-refresh
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  refresh:
+    # Skipped until the GitHub App is set up (repo settings, needs go-ahead)
+    if: vars.DATA_REFRESH_APP_ID != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      issues: write   # the "Stale data sources" issue
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+    steps:
+      - name: App token
+        id: app
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ vars.DATA_REFRESH_APP_ID }}
+          private-key: ${{ secrets.DATA_REFRESH_APP_PRIVATE_KEY }}
+
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          token: ${{ steps.app.outputs.token }}
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+
+      - name: Install
+        run: uv sync --locked --extra households
+
+      - name: Fetch and build
+        id: build
+        run: uv run country-diagnostic-data build --summary "$RUNNER_TEMP/summary.json"
+
+      - name: Households (benefit uprating, triple lock)
+        run: uv run country-diagnostic-data households
+
+      - name: Checks
+        id: checks
+        continue-on-error: true
+        run: uv run country-diagnostic-data validate --check schema --check sanity-bounds --check stale-data --base-ref origin/main
+
+      - name: Commit to data/refresh
+        id: commit
+        run: |
+          if [ -z "$(git status --porcelain -- public/data)" ]; then
+            echo "No data changed."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [ -n "$(git status --porcelain | grep -v ' public/data/')" ]; then
+            echo "::error::the pipeline changed files outside public/data"
+            git status --porcelain
+            exit 1
+          fi
+          git config user.name "policyengine-data-refresh[bot]"
+          git config user.email "policyengine-data-refresh[bot]@users.noreply.github.com"
+          git checkout -B data/refresh
+          git add public/data
+          git commit -m "Data refresh $(date -u +%Y-%m-%d)"
+          git push --force-with-lease origin data/refresh
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Open or update the PR
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+        run: |
+          uv run country-diagnostic-data pr-body --summary "$RUNNER_TEMP/summary.json" > "$RUNNER_TEMP/body.md"
+          pr=$(gh pr list --head data/refresh --base main --state open --json number --jq '.[0].number')
+          if [ -z "$pr" ]; then
+            gh pr create --base main --head data/refresh --label data-refresh \
+              --title "Data refresh" --body-file "$RUNNER_TEMP/body.md"
+          else
+            gh pr edit "$pr" --body-file "$RUNNER_TEMP/body.md"
+          fi
+
+      - name: Enable auto-merge
+        if: steps.commit.outputs.changed == 'true' && steps.checks.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+        run: gh pr merge data/refresh --auto --squash
+
+      - name: Stale sources issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          stale=$(jq -r '.stale_sources | to_entries | map("- `\(.key)`: \(.value)") | join("\n")' "$RUNNER_TEMP/summary.json")
+          if [ -z "$stale" ]; then exit 0; fi
+          body=$(printf 'Sources not updated when expected (run %s):\n\n%s\n' "$GITHUB_RUN_ID" "$stale")
+          issue=$(gh issue list --state open --search 'in:title "Stale data sources"' --json number --jq '.[0].number')
+          if [ -z "$issue" ]; then gh issue create --title "Stale data sources" --body "$body"; else gh issue comment "$issue" --body "$body"; fi
+
+      - name: Fail if checks failed
+        if: steps.checks.outcome != 'success'
+        run: exit 1
+
+  notify:
+    needs: refresh
+    if: failure()
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Open or update "Data refresh blocked"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          body="The scheduled data refresh failed: $RUN_URL"
+          issue=$(gh issue list --state open --search 'in:title "Data refresh blocked"' --json number --jq '.[0].number')
+          if [ -z "$issue" ]; then
+            gh issue create --title "Data refresh blocked" --assignee vahid-ahmadi --body "$body"
+          else
+            gh issue comment "$issue" --body "$body"
+          fi

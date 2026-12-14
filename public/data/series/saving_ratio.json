@@ -1,0 +1,2324 @@
+{
+ "id": "saving_ratio",
+ "country": "uk",
+ "label": "Household saving ratio",
+ "short_label": "Saving ratio",
+ "unit": "percent",
+ "decimals": 1,
+ "frequency": "Q",
+ "period_convention": "quarter",
+ "tab": "pay",
+ "group": "Household income",
+ "source": {
+  "publisher": "ONS",
+  "dataset": "UKEA",
+  "series_id": "DGD8",
+  "url": "https://api.beta.ons.gov.uk/v1/data?uri=/economy/grossdomesticproductgdp/timeseries/dgd8/ukea",
+  "licence": "OGL-UK-3.0"
+ },
+ "release": {
+  "last_release": "2026-09-29",
+  "next_release": "2026-12-22"
+ },
+ "typical_lag": "~13 weeks",
+ "transform": "level",
+ "transform_label": "As published",
+ "transformed_unit": "percent",
+ "observations": [
+  {
+   "period": "1963-Q1",
+   "value": 4.7,
+   "label": "1963 Q1"
+  },
+  {
+   "period": "1963-Q2",
+   "value": 3.1,
+   "label": "1963 Q2"
+  },
+  {
+   "period": "1963-Q3",
+   "value": 5.3,
+   "label": "1963 Q3"
+  },
+  {
+   "period": "1963-Q4",
+   "value": 6.0,
+   "label": "1963 Q4"
+  },
+  {
+   "period": "1964-Q1",
+   "value": 5.6,
+   "label": "1964 Q1"
+  },
+  {
+   "period": "1964-Q2",
+   "value": 5.6,
+   "label": "1964 Q2"
+  },
+  {
+   "period": "1964-Q3",
+   "value": 6.2,
+   "label": "1964 Q3"
+  },
+  {
+   "period": "1964-Q4",
+   "value": 5.7,
+   "label": "1964 Q4"
+  },
+  {
+   "period": "1965-Q1",
+   "value": 5.6,
+   "label": "1965 Q1"
+  },
+  {
+   "period": "1965-Q2",
+   "value": 5.7,
+   "label": "1965 Q2"
+  },
+  {
+   "period": "1965-Q3",
+   "value": 6.3,
+   "label": "1965 Q3"
+  },
+  {
+   "period": "1965-Q4",
+   "value": 6.9,
+   "label": "1965 Q4"
+  },
+  {
+   "period": "1966-Q1",
+   "value": 8.8,
+   "label": "1966 Q1"
+  },
+  {
+   "period": "1966-Q2",
+   "value": 4.6,
+   "label": "1966 Q2"
+  },
+  {
+   "period": "1966-Q3",
+   "value": 5.6,
+   "label": "1966 Q3"
+  },
+  {
+   "period": "1966-Q4",
+   "value": 6.4,
+   "label": "1966 Q4"
+  },
+  {
+   "period": "1967-Q1",
+   "value": 5.3,
+   "label": "1967 Q1"
+  },
+  {
+   "period": "1967-Q2",
+   "value": 6.2,
+   "label": "1967 Q2"
+  },
+  {
+   "period": "1967-Q3",
+   "value": 6.5,
+   "label": "1967 Q3"
+  },
+  {
+   "period": "1967-Q4",
+   "value": 5.1,
+   "label": "1967 Q4"
+  },
+  {
+   "period": "1968-Q1",
+   "value": 4.0,
+   "label": "1968 Q1"
+  },
+  {
+   "period": "1968-Q2",
+   "value": 7.4,
+   "label": "1968 Q2"
+  },
+  {
+   "period": "1968-Q3",
+   "value": 4.4,
+   "label": "1968 Q3"
+  },
+  {
+   "period": "1968-Q4",
+   "value": 4.5,
+   "label": "1968 Q4"
+  },
+  {
+   "period": "1969-Q1",
+   "value": 5.5,
+   "label": "1969 Q1"
+  },
+  {
+   "period": "1969-Q2",
+   "value": 5.6,
+   "label": "1969 Q2"
+  },
+  {
+   "period": "1969-Q3",
+   "value": 5.0,
+   "label": "1969 Q3"
+  },
+  {
+   "period": "1969-Q4",
+   "value": 4.6,
+   "label": "1969 Q4"
+  },
+  {
+   "period": "1970-Q1",
+   "value": 4.7,
+   "label": "1970 Q1"
+  },
+  {
+   "period": "1970-Q2",
+   "value": 7.0,
+   "label": "1970 Q2"
+  },
+  {
+   "period": "1970-Q3",
+   "value": 6.0,
+   "label": "1970 Q3"
+  },
+  {
+   "period": "1970-Q4",
+   "value": 6.5,
+   "label": "1970 Q4"
+  },
+  {
+   "period": "1971-Q1",
+   "value": 4.1,
+   "label": "1971 Q1"
+  },
+  {
+   "period": "1971-Q2",
+   "value": 5.3,
+   "label": "1971 Q2"
+  },
+  {
+   "period": "1971-Q3",
+   "value": 4.6,
+   "label": "1971 Q3"
+  },
+  {
+   "period": "1971-Q4",
+   "value": 5.0,
+   "label": "1971 Q4"
+  },
+  {
+   "period": "1972-Q1",
+   "value": 5.4,
+   "label": "1972 Q1"
+  },
+  {
+   "period": "1972-Q2",
+   "value": 9.0,
+   "label": "1972 Q2"
+  },
+  {
+   "period": "1972-Q3",
+   "value": 6.5,
+   "label": "1972 Q3"
+  },
+  {
+   "period": "1972-Q4",
+   "value": 7.2,
+   "label": "1972 Q4"
+  },
+  {
+   "period": "1973-Q1",
+   "value": 5.7,
+   "label": "1973 Q1"
+  },
+  {
+   "period": "1973-Q2",
+   "value": 8.2,
+   "label": "1973 Q2"
+  },
+  {
+   "period": "1973-Q3",
+   "value": 8.0,
+   "label": "1973 Q3"
+  },
+  {
+   "period": "1973-Q4",
+   "value": 9.6,
+   "label": "1973 Q4"
+  },
+  {
+   "period": "1974-Q1",
+   "value": 8.6,
+   "label": "1974 Q1"
+  },
+  {
+   "period": "1974-Q2",
+   "value": 6.8,
+   "label": "1974 Q2"
+  },
+  {
+   "period": "1974-Q3",
+   "value": 8.4,
+   "label": "1974 Q3"
+  },
+  {
+   "period": "1974-Q4",
+   "value": 9.3,
+   "label": "1974 Q4"
+  },
+  {
+   "period": "1975-Q1",
+   "value": 10.1,
+   "label": "1975 Q1"
+  },
+  {
+   "period": "1975-Q2",
+   "value": 7.5,
+   "label": "1975 Q2"
+  },
+  {
+   "period": "1975-Q3",
+   "value": 9.4,
+   "label": "1975 Q3"
+  },
+  {
+   "period": "1975-Q4",
+   "value": 9.0,
+   "label": "1975 Q4"
+  },
+  {
+   "period": "1976-Q1",
+   "value": 9.5,
+   "label": "1976 Q1"
+  },
+  {
+   "period": "1976-Q2",
+   "value": 8.0,
+   "label": "1976 Q2"
+  },
+  {
+   "period": "1976-Q3",
+   "value": 10.1,
+   "label": "1976 Q3"
+  },
+  {
+   "period": "1976-Q4",
+   "value": 7.8,
+   "label": "1976 Q4"
+  },
+  {
+   "period": "1977-Q1",
+   "value": 7.3,
+   "label": "1977 Q1"
+  },
+  {
+   "period": "1977-Q2",
+   "value": 6.8,
+   "label": "1977 Q2"
+  },
+  {
+   "period": "1977-Q3",
+   "value": 7.6,
+   "label": "1977 Q3"
+  },
+  {
+   "period": "1977-Q4",
+   "value": 9.9,
+   "label": "1977 Q4"
+  },
+  {
+   "period": "1978-Q1",
+   "value": 7.3,
+   "label": "1978 Q1"
+  },
+  {
+   "period": "1978-Q2",
+   "value": 9.9,
+   "label": "1978 Q2"
+  },
+  {
+   "period": "1978-Q3",
+   "value": 9.8,
+   "label": "1978 Q3"
+  },
+  {
+   "period": "1978-Q4",
+   "value": 11.2,
+   "label": "1978 Q4"
+  },
+  {
+   "period": "1979-Q1",
+   "value": 11.1,
+   "label": "1979 Q1"
+  },
+  {
+   "period": "1979-Q2",
+   "value": 7.7,
+   "label": "1979 Q2"
+  },
+  {
+   "period": "1979-Q3",
+   "value": 11.1,
+   "label": "1979 Q3"
+  },
+  {
+   "period": "1979-Q4",
+   "value": 14.3,
+   "label": "1979 Q4"
+  },
+  {
+   "period": "1980-Q1",
+   "value": 10.2,
+   "label": "1980 Q1"
+  },
+  {
+   "period": "1980-Q2",
+   "value": 12.7,
+   "label": "1980 Q2"
+  },
+  {
+   "period": "1980-Q3",
+   "value": 13.3,
+   "label": "1980 Q3"
+  },
+  {
+   "period": "1980-Q4",
+   "value": 14.1,
+   "label": "1980 Q4"
+  },
+  {
+   "period": "1981-Q1",
+   "value": 13.6,
+   "label": "1981 Q1"
+  },
+  {
+   "period": "1981-Q2",
+   "value": 12.6,
+   "label": "1981 Q2"
+  },
+  {
+   "period": "1981-Q3",
+   "value": 12.1,
+   "label": "1981 Q3"
+  },
+  {
+   "period": "1981-Q4",
+   "value": 12.9,
+   "label": "1981 Q4"
+  },
+  {
+   "period": "1982-Q1",
+   "value": 12.6,
+   "label": "1982 Q1"
+  },
+  {
+   "period": "1982-Q2",
+   "value": 13.2,
+   "label": "1982 Q2"
+  },
+  {
+   "period": "1982-Q3",
+   "value": 11.6,
+   "label": "1982 Q3"
+  },
+  {
+   "period": "1982-Q4",
+   "value": 10.9,
+   "label": "1982 Q4"
+  },
+  {
+   "period": "1983-Q1",
+   "value": 9.9,
+   "label": "1983 Q1"
+  },
+  {
+   "period": "1983-Q2",
+   "value": 12.0,
+   "label": "1983 Q2"
+  },
+  {
+   "period": "1983-Q3",
+   "value": 9.8,
+   "label": "1983 Q3"
+  },
+  {
+   "period": "1983-Q4",
+   "value": 10.9,
+   "label": "1983 Q4"
+  },
+  {
+   "period": "1984-Q1",
+   "value": 11.6,
+   "label": "1984 Q1"
+  },
+  {
+   "period": "1984-Q2",
+   "value": 10.1,
+   "label": "1984 Q2"
+  },
+  {
+   "period": "1984-Q3",
+   "value": 12.7,
+   "label": "1984 Q3"
+  },
+  {
+   "period": "1984-Q4",
+   "value": 13.7,
+   "label": "1984 Q4"
+  },
+  {
+   "period": "1985-Q1",
+   "value": 12.1,
+   "label": "1985 Q1"
+  },
+  {
+   "period": "1985-Q2",
+   "value": 12.3,
+   "label": "1985 Q2"
+  },
+  {
+   "period": "1985-Q3",
+   "value": 10.9,
+   "label": "1985 Q3"
+  },
+  {
+   "period": "1985-Q4",
+   "value": 10.8,
+   "label": "1985 Q4"
+  },
+  {
+   "period": "1986-Q1",
+   "value": 9.9,
+   "label": "1986 Q1"
+  },
+  {
+   "period": "1986-Q2",
+   "value": 12.1,
+   "label": "1986 Q2"
+  },
+  {
+   "period": "1986-Q3",
+   "value": 10.1,
+   "label": "1986 Q3"
+  },
+  {
+   "period": "1986-Q4",
+   "value": 10.3,
+   "label": "1986 Q4"
+  },
+  {
+   "period": "1987-Q1",
+   "value": 8.7,
+   "label": "1987 Q1"
+  },
+  {
+   "period": "1987-Q2",
+   "value": 9.1,
+   "label": "1987 Q2"
+  },
+  {
+   "period": "1987-Q3",
+   "value": 8.2,
+   "label": "1987 Q3"
+  },
+  {
+   "period": "1987-Q4",
+   "value": 6.6,
+   "label": "1987 Q4"
+  },
+  {
+   "period": "1988-Q1",
+   "value": 7.1,
+   "label": "1988 Q1"
+  },
+  {
+   "period": "1988-Q2",
+   "value": 7.3,
+   "label": "1988 Q2"
+  },
+  {
+   "period": "1988-Q3",
+   "value": 6.1,
+   "label": "1988 Q3"
+  },
+  {
+   "period": "1988-Q4",
+   "value": 5.9,
+   "label": "1988 Q4"
+  },
+  {
+   "period": "1989-Q1",
+   "value": 6.8,
+   "label": "1989 Q1"
+  },
+  {
+   "period": "1989-Q2",
+   "value": 7.3,
+   "label": "1989 Q2"
+  },
+  {
+   "period": "1989-Q3",
+   "value": 9.6,
+   "label": "1989 Q3"
+  },
+  {
+   "period": "1989-Q4",
+   "value": 8.2,
+   "label": "1989 Q4"
+  },
+  {
+   "period": "1990-Q1",
+   "value": 9.9,
+   "label": "1990 Q1"
+  },
+  {
+   "period": "1990-Q2",
+   "value": 8.5,
+   "label": "1990 Q2"
+  },
+  {
+   "period": "1990-Q3",
+   "value": 9.8,
+   "label": "1990 Q3"
+  },
+  {
+   "period": "1990-Q4",
+   "value": 11.1,
+   "label": "1990 Q4"
+  },
+  {
+   "period": "1991-Q1",
+   "value": 11.8,
+   "label": "1991 Q1"
+  },
+  {
+   "period": "1991-Q2",
+   "value": 10.9,
+   "label": "1991 Q2"
+  },
+  {
+   "period": "1991-Q3",
+   "value": 13.2,
+   "label": "1991 Q3"
+  },
+  {
+   "period": "1991-Q4",
+   "value": 13.0,
+   "label": "1991 Q4"
+  },
+  {
+   "period": "1992-Q1",
+   "value": 13.9,
+   "label": "1992 Q1"
+  },
+  {
+   "period": "1992-Q2",
+   "value": 13.5,
+   "label": "1992 Q2"
+  },
+  {
+   "period": "1992-Q3",
+   "value": 13.7,
+   "label": "1992 Q3"
+  },
+  {
+   "period": "1992-Q4",
+   "value": 13.6,
+   "label": "1992 Q4"
+  },
+  {
+   "period": "1993-Q1",
+   "value": 12.7,
+   "label": "1993 Q1"
+  },
+  {
+   "period": "1993-Q2",
+   "value": 14.0,
+   "label": "1993 Q2"
+  },
+  {
+   "period": "1993-Q3",
+   "value": 13.1,
+   "label": "1993 Q3"
+  },
+  {
+   "period": "1993-Q4",
+   "value": 12.8,
+   "label": "1993 Q4"
+  },
+  {
+   "period": "1994-Q1",
+   "value": 11.1,
+   "label": "1994 Q1"
+  },
+  {
+   "period": "1994-Q2",
+   "value": 10.8,
+   "label": "1994 Q2"
+  },
+  {
+   "period": "1994-Q3",
+   "value": 11.7,
+   "label": "1994 Q3"
+  },
+  {
+   "period": "1994-Q4",
+   "value": 10.5,
+   "label": "1994 Q4"
+  },
+  {
+   "period": "1995-Q1",
+   "value": 12.9,
+   "label": "1995 Q1"
+  },
+  {
+   "period": "1995-Q2",
+   "value": 12.3,
+   "label": "1995 Q2"
+  },
+  {
+   "period": "1995-Q3",
+   "value": 12.2,
+   "label": "1995 Q3"
+  },
+  {
+   "period": "1995-Q4",
+   "value": 11.7,
+   "label": "1995 Q4"
+  },
+  {
+   "period": "1996-Q1",
+   "value": 12.8,
+   "label": "1996 Q1"
+  },
+  {
+   "period": "1996-Q2",
+   "value": 11.5,
+   "label": "1996 Q2"
+  },
+  {
+   "period": "1996-Q3",
+   "value": 11.7,
+   "label": "1996 Q3"
+  },
+  {
+   "period": "1996-Q4",
+   "value": 9.1,
+   "label": "1996 Q4"
+  },
+  {
+   "period": "1997-Q1",
+   "value": 9.4,
+   "label": "1997 Q1"
+  },
+  {
+   "period": "1997-Q2",
+   "value": 10.1,
+   "label": "1997 Q2"
+  },
+  {
+   "period": "1997-Q3",
+   "value": 10.0,
+   "label": "1997 Q3"
+  },
+  {
+   "period": "1997-Q4",
+   "value": 8.6,
+   "label": "1997 Q4"
+  },
+  {
+   "period": "1998-Q1",
+   "value": 7.8,
+   "label": "1998 Q1"
+  },
+  {
+   "period": "1998-Q2",
+   "value": 7.4,
+   "label": "1998 Q2"
+  },
+  {
+   "period": "1998-Q3",
+   "value": 5.5,
+   "label": "1998 Q3"
+  },
+  {
+   "period": "1998-Q4",
+   "value": 5.6,
+   "label": "1998 Q4"
+  },
+  {
+   "period": "1999-Q1",
+   "value": 3.1,
+   "label": "1999 Q1"
+  },
+  {
+   "period": "1999-Q2",
+   "value": 5.5,
+   "label": "1999 Q2"
+  },
+  {
+   "period": "1999-Q3",
+   "value": 5.2,
+   "label": "1999 Q3"
+  },
+  {
+   "period": "1999-Q4",
+   "value": 6.9,
+   "label": "1999 Q4"
+  },
+  {
+   "period": "2000-Q1",
+   "value": 6.5,
+   "label": "2000 Q1"
+  },
+  {
+   "period": "2000-Q2",
+   "value": 6.5,
+   "label": "2000 Q2"
+  },
+  {
+   "period": "2000-Q3",
+   "value": 7.1,
+   "label": "2000 Q3"
+  },
+  {
+   "period": "2000-Q4",
+   "value": 8.7,
+   "label": "2000 Q4"
+  },
+  {
+   "period": "2001-Q1",
+   "value": 7.9,
+   "label": "2001 Q1"
+  },
+  {
+   "period": "2001-Q2",
+   "value": 7.2,
+   "label": "2001 Q2"
+  },
+  {
+   "period": "2001-Q3",
+   "value": 6.5,
+   "label": "2001 Q3"
+  },
+  {
+   "period": "2001-Q4",
+   "value": 6.6,
+   "label": "2001 Q4"
+  },
+  {
+   "period": "2002-Q1",
+   "value": 6.6,
+   "label": "2002 Q1"
+  },
+  {
+   "period": "2002-Q2",
+   "value": 7.9,
+   "label": "2002 Q2"
+  },
+  {
+   "period": "2002-Q3",
+   "value": 6.7,
+   "label": "2002 Q3"
+  },
+  {
+   "period": "2002-Q4",
+   "value": 5.3,
+   "label": "2002 Q4"
+  },
+  {
+   "period": "2003-Q1",
+   "value": 6.0,
+   "label": "2003 Q1"
+  },
+  {
+   "period": "2003-Q2",
+   "value": 4.9,
+   "label": "2003 Q2"
+  },
+  {
+   "period": "2003-Q3",
+   "value": 5.2,
+   "label": "2003 Q3"
+  },
+  {
+   "period": "2003-Q4",
+   "value": 5.7,
+   "label": "2003 Q4"
+  },
+  {
+   "period": "2004-Q1",
+   "value": 6.0,
+   "label": "2004 Q1"
+  },
+  {
+   "period": "2004-Q2",
+   "value": 5.3,
+   "label": "2004 Q2"
+  },
+  {
+   "period": "2004-Q3",
+   "value": 6.1,
+   "label": "2004 Q3"
+  },
+  {
+   "period": "2004-Q4",
+   "value": 5.8,
+   "label": "2004 Q4"
+  },
+  {
+   "period": "2005-Q1",
+   "value": 5.4,
+   "label": "2005 Q1"
+  },
+  {
+   "period": "2005-Q2",
+   "value": 6.4,
+   "label": "2005 Q2"
+  },
+  {
+   "period": "2005-Q3",
+   "value": 5.8,
+   "label": "2005 Q3"
+  },
+  {
+   "period": "2005-Q4",
+   "value": 5.7,
+   "label": "2005 Q4"
+  },
+  {
+   "period": "2006-Q1",
+   "value": 6.7,
+   "label": "2006 Q1"
+  },
+  {
+   "period": "2006-Q2",
+   "value": 5.6,
+   "label": "2006 Q2"
+  },
+  {
+   "period": "2006-Q3",
+   "value": 6.1,
+   "label": "2006 Q3"
+  },
+  {
+   "period": "2006-Q4",
+   "value": 7.1,
+   "label": "2006 Q4"
+  },
+  {
+   "period": "2007-Q1",
+   "value": 8.8,
+   "label": "2007 Q1"
+  },
+  {
+   "period": "2007-Q2",
+   "value": 8.0,
+   "label": "2007 Q2"
+  },
+  {
+   "period": "2007-Q3",
+   "value": 7.7,
+   "label": "2007 Q3"
+  },
+  {
+   "period": "2007-Q4",
+   "value": 6.5,
+   "label": "2007 Q4"
+  },
+  {
+   "period": "2008-Q1",
+   "value": 5.4,
+   "label": "2008 Q1"
+  },
+  {
+   "period": "2008-Q2",
+   "value": 7.7,
+   "label": "2008 Q2"
+  },
+  {
+   "period": "2008-Q3",
+   "value": 6.9,
+   "label": "2008 Q3"
+  },
+  {
+   "period": "2008-Q4",
+   "value": 10.1,
+   "label": "2008 Q4"
+  },
+  {
+   "period": "2009-Q1",
+   "value": 9.3,
+   "label": "2009 Q1"
+  },
+  {
+   "period": "2009-Q2",
+   "value": 11.1,
+   "label": "2009 Q2"
+  },
+  {
+   "period": "2009-Q3",
+   "value": 11.1,
+   "label": "2009 Q3"
+  },
+  {
+   "period": "2009-Q4",
+   "value": 11.5,
+   "label": "2009 Q4"
+  },
+  {
+   "period": "2010-Q1",
+   "value": 12.6,
+   "label": "2010 Q1"
+  },
+  {
+   "period": "2010-Q2",
+   "value": 11.3,
+   "label": "2010 Q2"
+  },
+  {
+   "period": "2010-Q3",
+   "value": 10.5,
+   "label": "2010 Q3"
+  },
+  {
+   "period": "2010-Q4",
+   "value": 10.6,
+   "label": "2010 Q4"
+  },
+  {
+   "period": "2011-Q1",
+   "value": 8.8,
+   "label": "2011 Q1"
+  },
+  {
+   "period": "2011-Q2",
+   "value": 10.3,
+   "label": "2011 Q2"
+  },
+  {
+   "period": "2011-Q3",
+   "value": 9.5,
+   "label": "2011 Q3"
+  },
+  {
+   "period": "2011-Q4",
+   "value": 8.8,
+   "label": "2011 Q4"
+  },
+  {
+   "period": "2012-Q1",
+   "value": 10.2,
+   "label": "2012 Q1"
+  },
+  {
+   "period": "2012-Q2",
+   "value": 9.3,
+   "label": "2012 Q2"
+  },
+  {
+   "period": "2012-Q3",
+   "value": 8.4,
+   "label": "2012 Q3"
+  },
+  {
+   "period": "2012-Q4",
+   "value": 7.0,
+   "label": "2012 Q4"
+  },
+  {
+   "period": "2013-Q1",
+   "value": 6.9,
+   "label": "2013 Q1"
+  },
+  {
+   "period": "2013-Q2",
+   "value": 8.5,
+   "label": "2013 Q2"
+  },
+  {
+   "period": "2013-Q3",
+   "value": 8.6,
+   "label": "2013 Q3"
+  },
+  {
+   "period": "2013-Q4",
+   "value": 9.5,
+   "label": "2013 Q4"
+  },
+  {
+   "period": "2014-Q1",
+   "value": 9.2,
+   "label": "2014 Q1"
+  },
+  {
+   "period": "2014-Q2",
+   "value": 8.1,
+   "label": "2014 Q2"
+  },
+  {
+   "period": "2014-Q3",
+   "value": 6.3,
+   "label": "2014 Q3"
+  },
+  {
+   "period": "2014-Q4",
+   "value": 7.0,
+   "label": "2014 Q4"
+  },
+  {
+   "period": "2015-Q1",
+   "value": 8.1,
+   "label": "2015 Q1"
+  },
+  {
+   "period": "2015-Q2",
+   "value": 10.5,
+   "label": "2015 Q2"
+  },
+  {
+   "period": "2015-Q3",
+   "value": 10.2,
+   "label": "2015 Q3"
+  },
+  {
+   "period": "2015-Q4",
+   "value": 11.1,
+   "label": "2015 Q4"
+  },
+  {
+   "period": "2016-Q1",
+   "value": 8.1,
+   "label": "2016 Q1"
+  },
+  {
+   "period": "2016-Q2",
+   "value": 7.3,
+   "label": "2016 Q2"
+  },
+  {
+   "period": "2016-Q3",
+   "value": 5.4,
+   "label": "2016 Q3"
+  },
+  {
+   "period": "2016-Q4",
+   "value": 5.7,
+   "label": "2016 Q4"
+  },
+  {
+   "period": "2017-Q1",
+   "value": 3.8,
+   "label": "2017 Q1"
+  },
+  {
+   "period": "2017-Q2",
+   "value": 6.0,
+   "label": "2017 Q2"
+  },
+  {
+   "period": "2017-Q3",
+   "value": 5.9,
+   "label": "2017 Q3"
+  },
+  {
+   "period": "2017-Q4",
+   "value": 5.1,
+   "label": "2017 Q4"
+  },
+  {
+   "period": "2018-Q1",
+   "value": 5.9,
+   "label": "2018 Q1"
+  },
+  {
+   "period": "2018-Q2",
+   "value": 5.7,
+   "label": "2018 Q2"
+  },
+  {
+   "period": "2018-Q3",
+   "value": 5.7,
+   "label": "2018 Q3"
+  },
+  {
+   "period": "2018-Q4",
+   "value": 5.2,
+   "label": "2018 Q4"
+  },
+  {
+   "period": "2019-Q1",
+   "value": 5.3,
+   "label": "2019 Q1"
+  },
+  {
+   "period": "2019-Q2",
+   "value": 6.1,
+   "label": "2019 Q2"
+  },
+  {
+   "period": "2019-Q3",
+   "value": 5.5,
+   "label": "2019 Q3"
+  },
+  {
+   "period": "2019-Q4",
+   "value": 5.8,
+   "label": "2019 Q4"
+  },
+  {
+   "period": "2020-Q1",
+   "value": 7.0,
+   "label": "2020 Q1"
+  },
+  {
+   "period": "2020-Q2",
+   "value": 27.1,
+   "label": "2020 Q2"
+  },
+  {
+   "period": "2020-Q3",
+   "value": 15.0,
+   "label": "2020 Q3"
+  },
+  {
+   "period": "2020-Q4",
+   "value": 16.9,
+   "label": "2020 Q4"
+  },
+  {
+   "period": "2021-Q1",
+   "value": 21.8,
+   "label": "2021 Q1"
+  },
+  {
+   "period": "2021-Q2",
+   "value": 12.6,
+   "label": "2021 Q2"
+  },
+  {
+   "period": "2021-Q3",
+   "value": 9.6,
+   "label": "2021 Q3"
+  },
+  {
+   "period": "2021-Q4",
+   "value": 6.5,
+   "label": "2021 Q4"
+  },
+  {
+   "period": "2022-Q1",
+   "value": 6.7,
+   "label": "2022 Q1"
+  },
+  {
+   "period": "2022-Q2",
+   "value": 3.5,
+   "label": "2022 Q2"
+  },
+  {
+   "period": "2022-Q3",
+   "value": 4.9,
+   "label": "2022 Q3"
+  },
+  {
+   "period": "2022-Q4",
+   "value": 5.2,
+   "label": "2022 Q4"
+  },
+  {
+   "period": "2023-Q1",
+   "value": 4.7,
+   "label": "2023 Q1"
+  },
+  {
+   "period": "2023-Q2",
+   "value": 6.7,
+   "label": "2023 Q2"
+  },
+  {
+   "period": "2023-Q3",
+   "value": 7.7,
+   "label": "2023 Q3"
+  },
+  {
+   "period": "2023-Q4",
+   "value": 6.6,
+   "label": "2023 Q4"
+  },
+  {
+   "period": "2024-Q1",
+   "value": 8.3,
+   "label": "2024 Q1"
+  },
+  {
+   "period": "2024-Q2",
+   "value": 9.3,
+   "label": "2024 Q2"
+  },
+  {
+   "period": "2024-Q3",
+   "value": 9.7,
+   "label": "2024 Q3"
+  },
+  {
+   "period": "2024-Q4",
+   "value": 10.6,
+   "label": "2024 Q4"
+  },
+  {
+   "period": "2025-Q1",
+   "value": 10.2,
+   "label": "2025 Q1"
+  },
+  {
+   "period": "2025-Q2",
+   "value": 9.7,
+   "label": "2025 Q2"
+  },
+  {
+   "period": "2025-Q3",
+   "value": 9.0,
+   "label": "2025 Q3"
+  },
+  {
+   "period": "2025-Q4",
+   "value": 9.4,
+   "label": "2025 Q4"
+  },
+  {
+   "period": "2026-Q1",
+   "value": 8.6,
+   "label": "2026 Q1"
+  },
+  {
+   "period": "2026-Q2",
+   "value": 8.8,
+   "label": "2026 Q2"
+  }
+ ],
+ "transformed": [
+  {
+   "period": "1963-Q1",
+   "value": 4.7
+  },
+  {
+   "period": "1963-Q2",
+   "value": 3.1
+  },
+  {
+   "period": "1963-Q3",
+   "value": 5.3
+  },
+  {
+   "period": "1963-Q4",
+   "value": 6.0
+  },
+  {
+   "period": "1964-Q1",
+   "value": 5.6
+  },
+  {
+   "period": "1964-Q2",
+   "value": 5.6
+  },
+  {
+   "period": "1964-Q3",
+   "value": 6.2
+  },
+  {
+   "period": "1964-Q4",
+   "value": 5.7
+  },
+  {
+   "period": "1965-Q1",
+   "value": 5.6
+  },
+  {
+   "period": "1965-Q2",
+   "value": 5.7
+  },
+  {
+   "period": "1965-Q3",
+   "value": 6.3
+  },
+  {
+   "period": "1965-Q4",
+   "value": 6.9
+  },
+  {
+   "period": "1966-Q1",
+   "value": 8.8
+  },
+  {
+   "period": "1966-Q2",
+   "value": 4.6
+  },
+  {
+   "period": "1966-Q3",
+   "value": 5.6
+  },
+  {
+   "period": "1966-Q4",
+   "value": 6.4
+  },
+  {
+   "period": "1967-Q1",
+   "value": 5.3
+  },
+  {
+   "period": "1967-Q2",
+   "value": 6.2
+  },
+  {
+   "period": "1967-Q3",
+   "value": 6.5
+  },
+  {
+   "period": "1967-Q4",
+   "value": 5.1
+  },
+  {
+   "period": "1968-Q1",
+   "value": 4.0
+  },
+  {
+   "period": "1968-Q2",
+   "value": 7.4
+  },
+  {
+   "period": "1968-Q3",
+   "value": 4.4
+  },
+  {
+   "period": "1968-Q4",
+   "value": 4.5
+  },
+  {
+   "period": "1969-Q1",
+   "value": 5.5
+  },
+  {
+   "period": "1969-Q2",
+   "value": 5.6
+  },
+  {
+   "period": "1969-Q3",
+   "value": 5.0
+  },
+  {
+   "period": "1969-Q4",
+   "value": 4.6
+  },
+  {
+   "period": "1970-Q1",
+   "value": 4.7
+  },
+  {
+   "period": "1970-Q2",
+   "value": 7.0
+  },
+  {
+   "period": "1970-Q3",
+   "value": 6.0
+  },
+  {
+   "period": "1970-Q4",
+   "value": 6.5
+  },
+  {
+   "period": "1971-Q1",
+   "value": 4.1
+  },
+  {
+   "period": "1971-Q2",
+   "value": 5.3
+  },
+  {
+   "period": "1971-Q3",
+   "value": 4.6
+  },
+  {
+   "period": "1971-Q4",
+   "value": 5.0
+  },
+  {
+   "period": "1972-Q1",
+   "value": 5.4
+  },
+  {
+   "period": "1972-Q2",
+   "value": 9.0
+  },
+  {
+   "period": "1972-Q3",
+   "value": 6.5
+  },
+  {
+   "period": "1972-Q4",
+   "value": 7.2
+  },
+  {
+   "period": "1973-Q1",
+   "value": 5.7
+  },
+  {
+   "period": "1973-Q2",
+   "value": 8.2
+  },
+  {
+   "period": "1973-Q3",
+   "value": 8.0
+  },
+  {
+   "period": "1973-Q4",
+   "value": 9.6
+  },
+  {
+   "period": "1974-Q1",
+   "value": 8.6
+  },
+  {
+   "period": "1974-Q2",
+   "value": 6.8
+  },
+  {
+   "period": "1974-Q3",
+   "value": 8.4
+  },
+  {
+   "period": "1974-Q4",
+   "value": 9.3
+  },
+  {
+   "period": "1975-Q1",
+   "value": 10.1
+  },
+  {
+   "period": "1975-Q2",
+   "value": 7.5
+  },
+  {
+   "period": "1975-Q3",
+   "value": 9.4
+  },
+  {
+   "period": "1975-Q4",
+   "value": 9.0
+  },
+  {
+   "period": "1976-Q1",
+   "value": 9.5
+  },
+  {
+   "period": "1976-Q2",
+   "value": 8.0
+  },
+  {
+   "period": "1976-Q3",
+   "value": 10.1
+  },
+  {
+   "period": "1976-Q4",
+   "value": 7.8
+  },
+  {
+   "period": "1977-Q1",
+   "value": 7.3
+  },
+  {
+   "period": "1977-Q2",
+   "value": 6.8
+  },
+  {
+   "period": "1977-Q3",
+   "value": 7.6
+  },
+  {
+   "period": "1977-Q4",
+   "value": 9.9
+  },
+  {
+   "period": "1978-Q1",
+   "value": 7.3
+  },
+  {
+   "period": "1978-Q2",
+   "value": 9.9
+  },
+  {
+   "period": "1978-Q3",
+   "value": 9.8
+  },
+  {
+   "period": "1978-Q4",
+   "value": 11.2
+  },
+  {
+   "period": "1979-Q1",
+   "value": 11.1
+  },
+  {
+   "period": "1979-Q2",
+   "value": 7.7
+  },
+  {
+   "period": "1979-Q3",
+   "value": 11.1
+  },
+  {
+   "period": "1979-Q4",
+   "value": 14.3
+  },
+  {
+   "period": "1980-Q1",
+   "value": 10.2
+  },
+  {
+   "period": "1980-Q2",
+   "value": 12.7
+  },
+  {
+   "period": "1980-Q3",
+   "value": 13.3
+  },
+  {
+   "period": "1980-Q4",
+   "value": 14.1
+  },
+  {
+   "period": "1981-Q1",
+   "value": 13.6
+  },
+  {
+   "period": "1981-Q2",
+   "value": 12.6
+  },
+  {
+   "period": "1981-Q3",
+   "value": 12.1
+  },
+  {
+   "period": "1981-Q4",
+   "value": 12.9
+  },
+  {
+   "period": "1982-Q1",
+   "value": 12.6
+  },
+  {
+   "period": "1982-Q2",
+   "value": 13.2
+  },
+  {
+   "period": "1982-Q3",
+   "value": 11.6
+  },
+  {
+   "period": "1982-Q4",
+   "value": 10.9
+  },
+  {
+   "period": "1983-Q1",
+   "value": 9.9
+  },
+  {
+   "period": "1983-Q2",
+   "value": 12.0
+  },
+  {
+   "period": "1983-Q3",
+   "value": 9.8
+  },
+  {
+   "period": "1983-Q4",
+   "value": 10.9
+  },
+  {
+   "period": "1984-Q1",
+   "value": 11.6
+  },
+  {
+   "period": "1984-Q2",
+   "value": 10.1
+  },
+  {
+   "period": "1984-Q3",
+   "value": 12.7
+  },
+  {
+   "period": "1984-Q4",
+   "value": 13.7
+  },
+  {
+   "period": "1985-Q1",
+   "value": 12.1
+  },
+  {
+   "period": "1985-Q2",
+   "value": 12.3
+  },
+  {
+   "period": "1985-Q3",
+   "value": 10.9
+  },
+  {
+   "period": "1985-Q4",
+   "value": 10.8
+  },
+  {
+   "period": "1986-Q1",
+   "value": 9.9
+  },
+  {
+   "period": "1986-Q2",
+   "value": 12.1
+  },
+  {
+   "period": "1986-Q3",
+   "value": 10.1
+  },
+  {
+   "period": "1986-Q4",
+   "value": 10.3
+  },
+  {
+   "period": "1987-Q1",
+   "value": 8.7
+  },
+  {
+   "period": "1987-Q2",
+   "value": 9.1
+  },
+  {
+   "period": "1987-Q3",
+   "value": 8.2
+  },
+  {
+   "period": "1987-Q4",
+   "value": 6.6
+  },
+  {
+   "period": "1988-Q1",
+   "value": 7.1
+  },
+  {
+   "period": "1988-Q2",
+   "value": 7.3
+  },
+  {
+   "period": "1988-Q3",
+   "value": 6.1
+  },
+  {
+   "period": "1988-Q4",
+   "value": 5.9
+  },
+  {
+   "period": "1989-Q1",
+   "value": 6.8
+  },
+  {
+   "period": "1989-Q2",
+   "value": 7.3
+  },
+  {
+   "period": "1989-Q3",
+   "value": 9.6
+  },
+  {
+   "period": "1989-Q4",
+   "value": 8.2
+  },
+  {
+   "period": "1990-Q1",
+   "value": 9.9
+  },
+  {
+   "period": "1990-Q2",
+   "value": 8.5
+  },
+  {
+   "period": "1990-Q3",
+   "value": 9.8
+  },
+  {
+   "period": "1990-Q4",
+   "value": 11.1
+  },
+  {
+   "period": "1991-Q1",
+   "value": 11.8
+  },
+  {
+   "period": "1991-Q2",
+   "value": 10.9
+  },
+  {
+   "period": "1991-Q3",
+   "value": 13.2
+  },
+  {
+   "period": "1991-Q4",
+   "value": 13.0
+  },
+  {
+   "period": "1992-Q1",
+   "value": 13.9
+  },
+  {
+   "period": "1992-Q2",
+   "value": 13.5
+  },
+  {
+   "period": "1992-Q3",
+   "value": 13.7
+  },
+  {
+   "period": "1992-Q4",
+   "value": 13.6
+  },
+  {
+   "period": "1993-Q1",
+   "value": 12.7
+  },
+  {
+   "period": "1993-Q2",
+   "value": 14.0
+  },
+  {
+   "period": "1993-Q3",
+   "value": 13.1
+  },
+  {
+   "period": "1993-Q4",
+   "value": 12.8
+  },
+  {
+   "period": "1994-Q1",
+   "value": 11.1
+  },
+  {
+   "period": "1994-Q2",
+   "value": 10.8
+  },
+  {
+   "period": "1994-Q3",
+   "value": 11.7
+  },
+  {
+   "period": "1994-Q4",
+   "value": 10.5
+  },
+  {
+   "period": "1995-Q1",
+   "value": 12.9
+  },
+  {
+   "period": "1995-Q2",
+   "value": 12.3
+  },
+  {
+   "period": "1995-Q3",
+   "value": 12.2
+  },
+  {
+   "period": "1995-Q4",
+   "value": 11.7
+  },
+  {
+   "period": "1996-Q1",
+   "value": 12.8
+  },
+  {
+   "period": "1996-Q2",
+   "value": 11.5
+  },
+  {
+   "period": "1996-Q3",
+   "value": 11.7
+  },
+  {
+   "period": "1996-Q4",
+   "value": 9.1
+  },
+  {
+   "period": "1997-Q1",
+   "value": 9.4
+  },
+  {
+   "period": "1997-Q2",
+   "value": 10.1
+  },
+  {
+   "period": "1997-Q3",
+   "value": 10.0
+  },
+  {
+   "period": "1997-Q4",
+   "value": 8.6
+  },
+  {
+   "period": "1998-Q1",
+   "value": 7.8
+  },
+  {
+   "period": "1998-Q2",
+   "value": 7.4
+  },
+  {
+   "period": "1998-Q3",
+   "value": 5.5
+  },
+  {
+   "period": "1998-Q4",
+   "value": 5.6
+  },
+  {
+   "period": "1999-Q1",
+   "value": 3.1
+  },
+  {
+   "period": "1999-Q2",
+   "value": 5.5
+  },
+  {
+   "period": "1999-Q3",
+   "value": 5.2
+  },
+  {
+   "period": "1999-Q4",
+   "value": 6.9
+  },
+  {
+   "period": "2000-Q1",
+   "value": 6.5
+  },
+  {
+   "period": "2000-Q2",
+   "value": 6.5
+  },
+  {
+   "period": "2000-Q3",
+   "value": 7.1
+  },
+  {
+   "period": "2000-Q4",
+   "value": 8.7
+  },
+  {
+   "period": "2001-Q1",
+   "value": 7.9
+  },
+  {
+   "period": "2001-Q2",
+   "value": 7.2
+  },
+  {
+   "period": "2001-Q3",
+   "value": 6.5
+  },
+  {
+   "period": "2001-Q4",
+   "value": 6.6
+  },
+  {
+   "period": "2002-Q1",
+   "value": 6.6
+  },
+  {
+   "period": "2002-Q2",
+   "value": 7.9
+  },
+  {
+   "period": "2002-Q3",
+   "value": 6.7
+  },
+  {
+   "period": "2002-Q4",
+   "value": 5.3
+  },
+  {
+   "period": "2003-Q1",
+   "value": 6.0
+  },
+  {
+   "period": "2003-Q2",
+   "value": 4.9
+  },
+  {
+   "period": "2003-Q3",
+   "value": 5.2
+  },
+  {
+   "period": "2003-Q4",
+   "value": 5.7
+  },
+  {
+   "period": "2004-Q1",
+   "value": 6.0
+  },
+  {
+   "period": "2004-Q2",
+   "value": 5.3
+  },
+  {
+   "period": "2004-Q3",
+   "value": 6.1
+  },
+  {
+   "period": "2004-Q4",
+   "value": 5.8
+  },
+  {
+   "period": "2005-Q1",
+   "value": 5.4
+  },
+  {
+   "period": "2005-Q2",
+   "value": 6.4
+  },
+  {
+   "period": "2005-Q3",
+   "value": 5.8
+  },
+  {
+   "period": "2005-Q4",
+   "value": 5.7
+  },
+  {
+   "period": "2006-Q1",
+   "value": 6.7
+  },
+  {
+   "period": "2006-Q2",
+   "value": 5.6
+  },
+  {
+   "period": "2006-Q3",
+   "value": 6.1
+  },
+  {
+   "period": "2006-Q4",
+   "value": 7.1
+  },
+  {
+   "period": "2007-Q1",
+   "value": 8.8
+  },
+  {
+   "period": "2007-Q2",
+   "value": 8.0
+  },
+  {
+   "period": "2007-Q3",
+   "value": 7.7
+  },
+  {
+   "period": "2007-Q4",
+   "value": 6.5
+  },
+  {
+   "period": "2008-Q1",
+   "value": 5.4
+  },
+  {
+   "period": "2008-Q2",
+   "value": 7.7
+  },
+  {
+   "period": "2008-Q3",
+   "value": 6.9
+  },
+  {
+   "period": "2008-Q4",
+   "value": 10.1
+  },
+  {
+   "period": "2009-Q1",
+   "value": 9.3
+  },
+  {
+   "period": "2009-Q2",
+   "value": 11.1
+  },
+  {
+   "period": "2009-Q3",
+   "value": 11.1
+  },
+  {
+   "period": "2009-Q4",
+   "value": 11.5
+  },
+  {
+   "period": "2010-Q1",
+   "value": 12.6
+  },
+  {
+   "period": "2010-Q2",
+   "value": 11.3
+  },
+  {
+   "period": "2010-Q3",
+   "value": 10.5
+  },
+  {
+   "period": "2010-Q4",
+   "value": 10.6
+  },
+  {
+   "period": "2011-Q1",
+   "value": 8.8
+  },
+  {
+   "period": "2011-Q2",
+   "value": 10.3
+  },
+  {
+   "period": "2011-Q3",
+   "value": 9.5
+  },
+  {
+   "period": "2011-Q4",
+   "value": 8.8
+  },
+  {
+   "period": "2012-Q1",
+   "value": 10.2
+  },
+  {
+   "period": "2012-Q2",
+   "value": 9.3
+  },
+  {
+   "period": "2012-Q3",
+   "value": 8.4
+  },
+  {
+   "period": "2012-Q4",
+   "value": 7.0
+  },
+  {
+   "period": "2013-Q1",
+   "value": 6.9
+  },
+  {
+   "period": "2013-Q2",
+   "value": 8.5
+  },
+  {
+   "period": "2013-Q3",
+   "value": 8.6
+  },
+  {
+   "period": "2013-Q4",
+   "value": 9.5
+  },
+  {
+   "period": "2014-Q1",
+   "value": 9.2
+  },
+  {
+   "period": "2014-Q2",
+   "value": 8.1
+  },
+  {
+   "period": "2014-Q3",
+   "value": 6.3
+  },
+  {
+   "period": "2014-Q4",
+   "value": 7.0
+  },
+  {
+   "period": "2015-Q1",
+   "value": 8.1
+  },
+  {
+   "period": "2015-Q2",
+   "value": 10.5
+  },
+  {
+   "period": "2015-Q3",
+   "value": 10.2
+  },
+  {
+   "period": "2015-Q4",
+   "value": 11.1
+  },
+  {
+   "period": "2016-Q1",
+   "value": 8.1
+  },
+  {
+   "period": "2016-Q2",
+   "value": 7.3
+  },
+  {
+   "period": "2016-Q3",
+   "value": 5.4
+  },
+  {
+   "period": "2016-Q4",
+   "value": 5.7
+  },
+  {
+   "period": "2017-Q1",
+   "value": 3.8
+  },
+  {
+   "period": "2017-Q2",
+   "value": 6.0
+  },
+  {
+   "period": "2017-Q3",
+   "value": 5.9
+  },
+  {
+   "period": "2017-Q4",
+   "value": 5.1
+  },
+  {
+   "period": "2018-Q1",
+   "value": 5.9
+  },
+  {
+   "period": "2018-Q2",
+   "value": 5.7
+  },
+  {
+   "period": "2018-Q3",
+   "value": 5.7
+  },
+  {
+   "period": "2018-Q4",
+   "value": 5.2
+  },
+  {
+   "period": "2019-Q1",
+   "value": 5.3
+  },
+  {
+   "period": "2019-Q2",
+   "value": 6.1
+  },
+  {
+   "period": "2019-Q3",
+   "value": 5.5
+  },
+  {
+   "period": "2019-Q4",
+   "value": 5.8
+  },
+  {
+   "period": "2020-Q1",
+   "value": 7.0
+  },
+  {
+   "period": "2020-Q2",
+   "value": 27.1
+  },
+  {
+   "period": "2020-Q3",
+   "value": 15.0
+  },
+  {
+   "period": "2020-Q4",
+   "value": 16.9
+  },
+  {
+   "period": "2021-Q1",
+   "value": 21.8
+  },
+  {
+   "period": "2021-Q2",
+   "value": 12.6
+  },
+  {
+   "period": "2021-Q3",
+   "value": 9.6
+  },
+  {
+   "period": "2021-Q4",
+   "value": 6.5
+  },
+  {
+   "period": "2022-Q1",
+   "value": 6.7
+  },
+  {
+   "period": "2022-Q2",
+   "value": 3.5
+  },
+  {
+   "period": "2022-Q3",
+   "value": 4.9
+  },
+  {
+   "period": "2022-Q4",
+   "value": 5.2
+  },
+  {
+   "period": "2023-Q1",
+   "value": 4.7
+  },
+  {
+   "period": "2023-Q2",
+   "value": 6.7
+  },
+  {
+   "period": "2023-Q3",
+   "value": 7.7
+  },
+  {
+   "period": "2023-Q4",
+   "value": 6.6
+  },
+  {
+   "period": "2024-Q1",
+   "value": 8.3
+  },
+  {
+   "period": "2024-Q2",
+   "value": 9.3
+  },
+  {
+   "period": "2024-Q3",
+   "value": 9.7
+  },
+  {
+   "period": "2024-Q4",
+   "value": 10.6
+  },
+  {
+   "period": "2025-Q1",
+   "value": 10.2
+  },
+  {
+   "period": "2025-Q2",
+   "value": 9.7
+  },
+  {
+   "period": "2025-Q3",
+   "value": 9.0
+  },
+  {
+   "period": "2025-Q4",
+   "value": 9.4
+  },
+  {
+   "period": "2026-Q1",
+   "value": 8.6
+  },
+  {
+   "period": "2026-Q2",
+   "value": 8.8
+  }
+ ],
+ "data_through": "2026-Q2",
+ "data_through_label": "April to June 2026",
+ "status": "ok",
+ "status_note": null,
+ "notes": [],
+ "content_hash": "sha256:a3a0bb9621819f0b9df4e0d0336d349814e6912b8246fd0eb05276ff7869edc2",
+ "fetched_at": "2026-12-14T12:31:46Z"
+}

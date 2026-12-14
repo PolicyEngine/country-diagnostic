@@ -1,0 +1,2106 @@
+# Series registry for the UK economy tracker.
+# Kept in step with plan.yaml data_sources: pipeline/tests/test_registry.py checks that every
+# plan id is either the plan_id of a series here or listed under `excluded` with a reason, and
+# that every ONS series here has the plan's CDID, dataset and endpoint.
+#
+# transform: level | pct_change_12m | pct_change_3m_on_3m | pct_change_4q | change_12m |
+#            rolling_12m_sum_pct_gdp | pct_change_12m_3m_sum | rolling_12m_sum_pct_change_12m
+# period_convention: point | end_month_of_3m_average | middle_month_of_rolling_quarter |
+#                    quarter | calendar_year | fiscal_year
+# hard_bounds apply to the raw (untransformed) value; a breach fails the run.
+# sd_floor: minimum SD (in the transformed unit) used for z-scores.
+version: 1
+baseline:
+  default: 2016-19
+  windows:
+    2016-19:
+    - 2016-01
+    - 2019-12
+    2015-19:
+    - 2015-01
+    - 2019-12
+    2010-19:
+    - 2010-01
+    - 2019-12
+  min_observations:
+    M: 24
+    Q: 8
+  sd_ddof: 1
+series:
+- id: cpi
+  plan_id: cpi
+  typical_lag: "~4-5 weeks"
+  tab: prices
+  group: Headline
+  label: CPI, 12-month rate
+  short_label: CPI
+  unit: percent
+  decimals: 1
+  frequency: M
+  period_convention: point
+  transform: level
+  heatmap: true
+  source:
+    kind: ons
+    publisher: ONS
+    dataset: MM23
+    series_id: D7G7
+    uri: /economy/inflationandpriceindices/timeseries/d7g7/mm23
+    url: https://api.beta.ons.gov.uk/v1/data?uri=/economy/inflationandpriceindices/timeseries/d7g7/mm23
+    licence: OGL-UK-3.0
+  hard_bounds:
+  - -5
+  - 30
+  first_published: true
+  dial: prices
+- id: cpi_index
+  plan_id: cpi_index
+  typical_lag: "~4-5 weeks"
+  tab: prices
+  group: null
+  label: CPI index (2015=100)
+  short_label: CPI index
+  unit: index
+  decimals: 1
+  frequency: M
+  period_convention: point
+  transform: level
+  heatmap: false
+  source:
+    kind: ons
+    publisher: ONS
+    dataset: MM23
+    series_id: D7BT
+    uri: /economy/inflationandpriceindices/timeseries/d7bt/mm23
+    url: https://api.beta.ons.gov.uk/v1/data?uri=/economy/inflationandpriceindices/timeseries/d7bt/mm23
+    licence: OGL-UK-3.0
+  hard_bounds:
+  - 50
+  - 400
+- id: cpih
+  plan_id: cpih
+  typical_lag: "~4-5 weeks"
+  tab: prices
+  group: Headline
+  label: CPIH, 12-month rate
+  short_label: CPIH
+  unit: percent
+  decimals: 1
+  frequency: M
+  period_convention: point
+  transform: level
+  heatmap: true
+  source:
+    kind: ons
+    publisher: ONS
+    dataset: MM23
+    series_id: L55O
+    uri: /economy/inflationandpriceindices/timeseries/l55o/mm23
+    url: https://api.beta.ons.gov.uk/v1/data?uri=/economy/inflationandpriceindices/timeseries/l55o/mm23
+    licence: OGL-UK-3.0
+  hard_bounds:
+  - -5
+  - 30
+- id: rpi
+  plan_id: rpi
+  typical_lag: "~4-5 weeks"
+  tab: prices
+  group: Headline
+  label: RPI, 12-month rate
+  short_label: RPI
+  unit: percent
+  decimals: 1
+  frequency: M
+  period_convention: point
+  transform: level
+  heatmap: true
+  source:
+    kind: ons
+    publisher: ONS
+    dataset: MM23
+    series_id: CZBH
+    uri: /economy/inflationandpriceindices/timeseries/czbh/mm23
+    url: https://api.beta.ons.gov.uk/v1/data?uri=/economy/inflationandpriceindices/timeseries/czbh/mm23
+    licence: OGL-UK-3.0
+  hard_bounds:
+  - -5
+  - 35
+- id: core_cpi
+  plan_id: core_cpi
+  typical_lag: "~4-5 weeks"
+  tab: prices
+  group: Underlying
+  label: CPI excluding energy, food, alcohol and tobacco, 12-month rate
+  short_label: Core CPI
+  unit: percent
+  decimals: 1
+  frequency: M
+  period_convention: point
+  transform: level
+  heatmap: true
+  source:
+    kind: ons
+    publisher: ONS
+    dataset: MM23
+    series_id: DKO8
+    uri: /economy/inflationandpriceindices/timeseries/dko8/mm23
+    url: https://api.beta.ons.gov.uk/v1/data?uri=/economy/inflationandpriceindices/timeseries/dko8/mm23
+    licence: OGL-UK-3.0
+  hard_bounds:
+  - -5
+  - 30
+- id: cpi_services
+  plan_id: cpi_services
+  typical_lag: "~4-5 weeks"
+  tab: prices
+  group: Underlying
+  label: CPI services, 12-month rate
+  short_label: Services CPI
+  unit: percent
+  decimals: 1
+  frequency: M
+  period_convention: point
+  transform: level
+  heatmap: true
+  source:
+    kind: ons
+    publisher: ONS
+    dataset: MM23
+    series_id: D7NN
+    uri: /economy/inflationandpriceindices/timeseries/d7nn/mm23
+    url: https://api.beta.ons.gov.uk/v1/data?uri=/economy/inflationandpriceindices/timeseries/d7nn/mm23
+    licence: OGL-UK-3.0
+  hard_bounds:
+  - -5
+  - 30
+- id: cpi_goods
+  plan_id: cpi_goods
+  typical_lag: "~4-5 weeks"
+  tab: prices
+  group: Underlying
+  label: CPI goods, 12-month rate
+  short_label: Goods CPI
+  unit: percent
+  decimals: 1
+  frequency: M
+  period_convention: point
+  transform: level
+  heatmap: true
+  source:
+    kind: ons
+    publisher: ONS
+    dataset: MM23
+    series_id: D7NM
+    uri: /economy/inflationandpriceindices/timeseries/d7nm/mm23
+    url: https://api.beta.ons.gov.uk/v1/data?uri=/economy/inflationandpriceindices/timeseries/d7nm/mm23
+    licence: OGL-UK-3.0
+  hard_bounds:
+  - -10
+  - 40
+- id: cpi_food
+  plan_id: cpi_food
+  typical_lag: "~4-5 weeks"
+  tab: prices
+  group: Essentials
+  label: CPI food and non-alcoholic beverages, 12-month rate
+  short_label: Food CPI
+  unit: percent
+  decimals: 1
+  frequency: M
+  period_convention: point
+  transform: level
+  heatmap: true
+  source:
+    kind: ons
+    publisher: ONS
+    dataset: MM23
+    series_id: D7G8
+    uri: /economy/inflationandpriceindices/timeseries/d7g8/mm23
+    url: https://api.beta.ons.gov.uk/v1/data?uri=/economy/inflationandpriceindices/timeseries/d7g8/mm23
+    licence: OGL-UK-3.0
+  hard_bounds:
+  - -15
+  - 40
+- id: cpi_energy
+  plan_id: cpi_energy
+  typical_lag: "~4-5 weeks"
+  tab: prices
+  group: Essentials
+  label: CPI electricity, gas and other fuels, 12-month rate
+  short_label: Household energy CPI
+  unit: percent
+  decimals: 1
+  frequency: M
+  period_convention: point
+  transform: level
+  heatmap: true
+  source:
+    kind: ons
+    publisher: ONS
+    dataset: MM23
+    series_id: D7GT
+    uri: /economy/inflationandpriceindices/timeseries/d7gt/mm23
+    url: https://api.beta.ons.gov.uk/v1/data?uri=/economy/inflationandpriceindices/timeseries/d7gt/mm23
+    licence: OGL-UK-3.0
+  hard_bounds:
+  - -60
+  - 250
+- id: cpi_motor_fuel
+  plan_id: cpi_motor_fuel
+  typical_lag: "~4-5 weeks"
+  tab: prices
+  group: Essentials
+  label: CPI fuels and lubricants, 12-month rate
+  short_label: Motor fuel CPI
+  unit: percent
+  decimals: 1
+  frequency: M
+  period_convention: point
+  transform: level
+  heatmap: true
+  source:
+    kind: ons
+    publisher: ONS
+    dataset: MM23
+    series_id: D7IO
+    uri: /economy/inflationandpriceindices/timeseries/d7io/mm23
+    url: https://api.beta.ons.gov.uk/v1/data?uri=/economy/inflationandpriceindices/timeseries/d7io/mm23
+    licence: OGL-UK-3.0
+  hard_bounds:
+  - -60
+  - 150
+- id: cpi_rents
+  plan_id: cpi_rents
+  typical_lag: "~4-5 weeks"
+  tab: prices
+  group: Essentials
+  label: CPI actual rents for housing, 12-month rate
+  short_label: Rents CPI
+  unit: percent
+  decimals: 1
+  frequency: M
+  period_convention: point
+  transform: level
+  heatmap: true
+  source:
+    kind: ons
+    publisher: ONS
+    dataset: MM23
+    series_id: D7GQ
+    uri: /economy/inflationandpriceindices/timeseries/d7gq/mm23
+    url: https://api.beta.ons.gov.uk/v1/data?uri=/economy/inflationandpriceindices/timeseries/d7gq/mm23
+    licence: OGL-UK-3.0
+  hard_bounds:
+  - -10
+  - 30
+- id: ppi_output
+  plan_id: ppi_output
+  typical_lag: "~4-5 weeks"
+  tab: prices
+  group: Pipeline
+  label: Output prices, manufactured products, change on a year earlier
+  short_label: PPI output
+  unit: index
+  decimals: 1
+  frequency: M
+  period_convention: point
+  transform: pct_change_12m
+  heatmap: true
+  source:
+    kind: ons
+    publisher: ONS
+    dataset: PPI
+    series_id: GB7S
+    uri: /economy/inflationandpriceindices/timeseries/gb7s/ppi
+    url: https://api.beta.ons.gov.uk/v1/data?uri=/economy/inflationandpriceindices/timeseries/gb7s/ppi
+    licence: OGL-UK-3.0
+  hard_bounds:
+  - 50
+  - 400
+- id: ppi_input
+  plan_id: ppi_input
+  typical_lag: "~4-5 weeks"
+  tab: prices
+  group: Pipeline
+  label: Input prices, manufacturing, change on a year earlier
+  short_label: PPI input
+  unit: index
+  decimals: 1
+  frequency: M
+  period_convention: point
+  transform: pct_change_12m
+  heatmap: true
+  source:
+    kind: ons
+    publisher: ONS
+    dataset: PPI
+    series_id: GHIP
+    uri: /economy/inflationandpriceindices/timeseries/ghip/ppi
+    url: https://api.beta.ons.gov.uk/v1/data?uri=/economy/inflationandpriceindices/timeseries/ghip/ppi
+    licence: OGL-UK-3.0
+  hard_bounds:
+  - 50
+  - 400
+- id: import_prices
+  plan_id: import_prices
+  typical_lag: "~4-5 weeks"
+  tab: prices
+  group: Pipeline
+  label: Import prices, total trade, change on a year earlier
+  short_label: Import prices
+  unit: index
+  decimals: 1
+  frequency: M
+  period_convention: point
+  transform: pct_change_12m
+  heatmap: true
+  source:
+    kind: ons
+    publisher: ONS
+    dataset: PPI
+    series_id: GD74
+    uri: /economy/inflationandpriceindices/timeseries/gd74/ppi
+    url: https://api.beta.ons.gov.uk/v1/data?uri=/economy/inflationandpriceindices/timeseries/gd74/ppi
+    licence: OGL-UK-3.0
+  hard_bounds:
+  - 50
+  - 400
+- id: ias_expect
+  plan_id: ias_expect
+  typical_lag: "~3-5 weeks"
+  tab: prices
+  group: Expectations
+  label: Public's expected inflation over the next 12 months (median)
+  short_label: Public inflation expectations
+  unit: percent
+  decimals: 1
+  frequency: Q
+  period_convention: point
+  transform: level
+  heatmap: true
+  source:
+    kind: boe_ias
+    publisher: Bank of England / Ipsos
+    dataset: Inflation Attitudes Survey, long-run summary
+    series_id: 'LONG-RUN: Q2a ''Median'''
+    url: https://www.bankofengland.co.uk/-/media/boe/files/inflation-attitudes-survey/long-run.xlsx
+    licence: OGL-UK-3.0
+  hard_bounds:
+  - -5
+  - 30
+- id: dmp_price_expect
+  plan_id: dmp_price_expect
+  typical_lag: "~1 week"
+  tab: prices
+  group: Expectations
+  label: Firms' expected own-price growth over the next year (3-month average)
+  short_label: Firms price expectations
+  unit: percent
+  decimals: 1
+  frequency: M
+  period_convention: end_month_of_3m_average
+  transform: level
+  heatmap: true
+  source:
+    kind: dmp
+    publisher: Decision Maker Panel (Bank of England, Stanford, Nottingham)
+    dataset: Monthly DMP data
+    series_id: 'Price growth: expected, 3 month average'
+    url: https://www.decisionmakerpanel.co.uk/data/
+    licence: 'DMP: freely available if cited; not OGL'
+  hard_bounds:
+  - -10
+  - 30
+- id: hci_all
+  plan_id: hci_decile
+  typical_lag: "~8 weeks"
+  tab: prices
+  group: Who it hits
+  label: Household Costs Indices, all households, 12-month rate
+  short_label: HCI all households
+  unit: percent
+  decimals: 1
+  frequency: M
+  period_convention: point
+  transform: level
+  heatmap: true
+  source:
+    kind: ons_hci
+    publisher: ONS
+    dataset: HCI for UK household groups (reference tables)
+    series_id: 'Table 23: ''All Households'', all items'
+    table: Table 23
+    group_header: All Households
+    url: https://www.ons.gov.uk/economy/inflationandpriceindices/datasets/householdcostsindicesforukhouseholdgroupsreferencetables
+    licence: OGL-UK-3.0
+  release_frequency: Q
+  hard_bounds:
+  - -10
+  - 40
+- id: hci_decile_1
+  plan_id: hci_decile
+  typical_lag: "~8 weeks"
+  tab: prices
+  group: Who it hits
+  label: Household Costs Indices, lowest-income tenth, 12-month rate
+  short_label: HCI lowest-income tenth
+  unit: percent
+  decimals: 1
+  frequency: M
+  period_convention: point
+  transform: level
+  heatmap: true
+  source:
+    kind: ons_hci
+    publisher: ONS
+    dataset: HCI for UK household groups (reference tables)
+    series_id: 'Table 3: ''Decile 1'', all items'
+    table: Table 3
+    group_header: Decile 1
+    url: https://www.ons.gov.uk/economy/inflationandpriceindices/datasets/householdcostsindicesforukhouseholdgroupsreferencetables
+    licence: OGL-UK-3.0
+  release_frequency: Q
+  hard_bounds:
+  - -10
+  - 40
+- id: hci_decile_10
+  plan_id: hci_decile
+  typical_lag: "~8 weeks"
+  tab: prices
+  group: Who it hits
+  label: Household Costs Indices, highest-income tenth, 12-month rate
+  short_label: HCI highest-income tenth
+  unit: percent
+  decimals: 1
+  frequency: M
+  period_convention: point
+  transform: level
+  heatmap: true
+  source:
+    kind: ons_hci
+    publisher: ONS
+    dataset: HCI for UK household groups (reference tables)
+    series_id: 'Table 3: ''Decile 10'', all items'
+    table: Table 3
+    group_header: Decile 10
+    url: https://www.ons.gov.uk/economy/inflationandpriceindices/datasets/householdcostsindicesforukhouseholdgroupsreferencetables
+    licence: OGL-UK-3.0
+  release_frequency: Q
+  hard_bounds:
+  - -10
+  - 40
+- id: hci_retired
+  plan_id: hci_decile
+  typical_lag: "~8 weeks"
+  tab: prices
+  group: Who it hits
+  label: Household Costs Indices, retired households, 12-month rate
+  short_label: HCI retired
+  unit: percent
+  decimals: 1
+  frequency: M
+  period_convention: point
+  transform: level
+  heatmap: true
+  source:
+    kind: ons_hci
+    publisher: ONS
+    dataset: HCI for UK household groups (reference tables)
+    series_id: 'Table 13: ''Retired'', all items'
+    table: Table 13
+    group_header: Retired
+    url: https://www.ons.gov.uk/economy/inflationandpriceindices/datasets/householdcostsindicesforukhouseholdgroupsreferencetables
+    licence: OGL-UK-3.0
+  release_frequency: Q
+  hard_bounds:
+  - -10
+  - 40
+- id: hci_private_renter
+  plan_id: hci_decile
+  typical_lag: "~8 weeks"
+  tab: prices
+  group: Who it hits
+  label: Household Costs Indices, private renters, 12-month rate
+  short_label: HCI private renters
+  unit: percent
+  decimals: 1
+  frequency: M
+  period_convention: point
+  transform: level
+  heatmap: true
+  source:
+    kind: ons_hci
+    publisher: ONS
+    dataset: HCI for UK household groups (reference tables)
+    series_id: 'Table 8: ''Private renter'', all items'
+    table: Table 8
+    group_header: Private renter
+    url: https://www.ons.gov.uk/economy/inflationandpriceindices/datasets/householdcostsindicesforukhouseholdgroupsreferencetables
+    licence: OGL-UK-3.0
+  release_frequency: Q
+  hard_bounds:
+  - -10
+  - 40
+- id: emp_rate
+  plan_id: emp_rate
+  typical_lag: "~7 weeks"
+  tab: jobs
+  group: Employment
+  label: Employment rate, 16-64
+  short_label: Employment rate
+  unit: percent
+  decimals: 1
+  frequency: M
+  period_convention: middle_month_of_rolling_quarter
+  transform: level
+  heatmap: true
+  source:
+    kind: ons
+    publisher: ONS
+    dataset: LMS
+    series_id: LF24
+    uri: /employmentandlabourmarket/peopleinwork/employmentandemployeetypes/timeseries/lf24/lms
+    url: https://api.beta.ons.gov.uk/v1/data?uri=/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/timeseries/lf24/lms
+    licence: OGL-UK-3.0
+  hard_bounds:
+  - 60
+  - 85
+- id: payrolled
+  plan_id: payrolled
+  typical_lag: "~2-3 weeks (flash)"
+  tab: jobs
+  group: Employment
+  label: Payrolled employees, change on a year earlier
+  short_label: Payrolled employees
+  unit: persons
+  decimals: 0
+  frequency: M
+  period_convention: point
+  transform: pct_change_12m
+  heatmap: true
+  source:
+    kind: ons_rti
+    publisher: ONS / HMRC
+    dataset: RTI seasonally adjusted (rtisa)
+    series_id: 1. Payrolled employees (UK)
+    sheet: 1. Payrolled employees (UK)
+    column: Payrolled employees
+    url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/realtimeinformationstatisticsreferencetableseasonallyadjusted
+    licence: OGL-UK-3.0
+  hard_bounds:
+  - 20000000.0
+  - 40000000.0
+- id: unemp_rate
+  plan_id: unemp_rate
+  typical_lag: "~7 weeks"
+  tab: jobs
+  group: Unemployment
+  label: Unemployment rate, 16 and over
+  short_label: Unemployment rate
+  unit: percent
+  decimals: 1
+  frequency: M
+  period_convention: middle_month_of_rolling_quarter
+  transform: level
+  heatmap: true
+  source:
+    kind: ons
+    publisher: ONS
+    dataset: LMS
+    series_id: MGSX
+    uri: /employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms
+    url: https://api.beta.ons.gov.uk/v1/data?uri=/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms
+    licence: OGL-UK-3.0
+  hard_bounds:
+  - 1
+  - 20
+  dial: jobs
+- id: unemp_level
+  plan_id: unemp_level
+  typical_lag: "~7 weeks"
+  tab: jobs
+  group: null
+  label: Unemployed, 16 and over (thousands)
+  short_label: Unemployed
+  unit: thousands
+  decimals: 0
+  frequency: M
+  period_convention: middle_month_of_rolling_quarter
+  transform: level
+  heatmap: false
+  source:
+    kind: ons
+    publisher: ONS
+    dataset: LMS
+    series_id: MGSC
+    uri: /employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsc/lms
+    url: https://api.beta.ons.gov.uk/v1/data?uri=/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsc/lms
+    licence: OGL-UK-3.0
+  hard_bounds:
+  - 500
+  - 5000
+- id: claimant
+  plan_id: claimant
+  typical_lag: "~2-3 weeks"
+  tab: jobs
+  group: Unemployment
+  label: Claimant count, change on a year earlier
+  short_label: Claimant count
+  unit: thousands
+  decimals: 1
+  frequency: M
+  period_convention: point
+  transform: pct_change_12m
+  heatmap: true
+  source:
+    kind: ons
+    publisher: ONS / DWP
+    dataset: UNEM
+    series_id: BCJD
+    uri: /employmentandlabourmarket/peoplenotinwork/outofworkbenefits/timeseries/bcjd/unem
+    url: https://api.beta.ons.gov.uk/v1/data?uri=/employmentandlabourmarket/peoplenotinwork/outofworkbenefits/timeseries/bcjd/unem
+    licence: OGL-UK-3.0
+  hard_bounds:
+  - 300
+  - 5000
+- id: youth_unemp
+  plan_id: youth_unemp
+  typical_lag: "~7 weeks"
+  tab: jobs
+  group: Unemployment
+  label: Unemployment rate, 16-24
+  short_label: Youth unemployment
+  unit: percent
+  decimals: 1
+  frequency: M
+  period_convention: middle_month_of_rolling_quarter
+  transform: level
+  heatmap: true
+  source:
+    kind: ons
+    publisher: ONS
+    dataset: LMS
+    series_id: MGWY
+    uri: /employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgwy/lms
+    url: https://api.beta.ons.gov.uk/v1/data?uri=/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgwy/lms
+    licence: OGL-UK-3.0
+  hard_bounds:
+  - 3
+  - 40
+- id: inact_rate
+  plan_id: inact_rate
+  typical_lag: "~7 weeks"
+  tab: jobs
+  group: Inactivity
+  label: Economic inactivity rate, 16-64
+  short_label: Inactivity rate
+  unit: percent
+  decimals: 1
+  frequency: M
+  period_convention: middle_month_of_rolling_quarter
+  transform: level
+  heatmap: true
+  source:
+    kind: ons
+    publisher: ONS
+    dataset: LMS
+    series_id: LF2S
+    uri: /employmentandlabourmarket/peoplenotinwork/economicinactivity/timeseries/lf2s/lms
+    url: https://api.beta.ons.gov.uk/v1/data?uri=/employmentandlabourmarket/peoplenotinwork/economicinactivity/timeseries/lf2s/lms
+    licence: OGL-UK-3.0
+  hard_bounds:
+  - 10
+  - 35
+- id: lt_sick
+  plan_id: lt_sick
+  typical_lag: "~7 weeks"
+  tab: jobs
+  group: Inactivity
+  label: Inactive because long-term sick, 16-64, change on a year earlier (thousands)
+  short_label: Long-term sick
+  unit: thousands
+  decimals: 0
+  frequency: M
+  period_convention: middle_month_of_rolling_quarter
+  transform: change_12m
+  heatmap: true
+  source:
+    kind: ons
+    publisher: ONS
+    dataset: LMS
+    series_id: LF69
+    uri: /employmentandlabourmarket/peoplenotinwork/economicinactivity/timeseries/lf69/lms
+    url: https://api.beta.ons.gov.uk/v1/data?uri=/employmentandlabourmarket/peoplenotinwork/economicinactivity/timeseries/lf69/lms
+    licence: OGL-UK-3.0
+  hard_bounds:
+  - 500
+  - 6000
+- id: vacancies
+  plan_id: vacancies
+  typical_lag: "~2-3 weeks"
+  tab: jobs
+  group: Tightness
+  label: Vacancies (thousands)
+  short_label: Vacancies
+  unit: thousands
+  decimals: 0
+  frequency: M
+  period_convention: middle_month_of_rolling_quarter
+  transform: level
+  heatmap: true
+  source:
+    kind: ons
+    publisher: ONS
+    dataset: LMS
+    series_id: AP2Y
+    uri: /employmentandlabourmarket/peopleinwork/employmentandemployeetypes/timeseries/ap2y/lms
+    url: https://api.beta.ons.gov.uk/v1/data?uri=/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/timeseries/ap2y/lms
+    licence: OGL-UK-3.0
+  hard_bounds:
+  - 100
+  - 2000
+- id: v_u
+  plan_id: v_u
+  typical_lag: "~7 weeks"
+  tab: jobs
+  group: Tightness
+  label: Vacancies per unemployed person
+  short_label: Vacancies per unemployed
+  unit: ratio
+  decimals: 2
+  frequency: M
+  period_convention: middle_month_of_rolling_quarter
+  transform: level
+  heatmap: true
+  source:
+    kind: derived
+    publisher: PolicyEngine from ONS
+    dataset: LMS
+    series_id: AP2Y / MGSC
+    inputs:
+    - vacancies
+    - unemp_level
+    method: vacancies (AP2Y) over unemployed (MGSC) for the same 3-month window, matched on the ONS period label
+    url: null
+    licence: OGL-UK-3.0
+  hard_bounds:
+  - 0.05
+  - 3
+- id: redund
+  plan_id: redund
+  typical_lag: "~7 weeks"
+  tab: jobs
+  group: Tightness
+  label: Redundancy rate (per 1,000 employees)
+  short_label: Redundancy rate
+  unit: per_1000
+  decimals: 1
+  frequency: M
+  period_convention: middle_month_of_rolling_quarter
+  transform: level
+  heatmap: true
+  source:
+    kind: ons
+    publisher: ONS
+    dataset: LMS
+    series_id: BEIR
+    uri: /employmentandlabourmarket/peoplenotinwork/redundancies/timeseries/beir/lms
+    url: https://api.beta.ons.gov.uk/v1/data?uri=/employmentandlabourmarket/peoplenotinwork/redundancies/timeseries/beir/lms
+    licence: OGL-UK-3.0
+  hard_bounds:
+  - 0
+  - 30
+- id: awe_total
+  plan_id: awe_total
+  typical_lag: "~7 weeks"
+  tab: pay
+  group: Earnings
+  label: Average weekly earnings, total pay, 3-month average on a year earlier
+  short_label: Total pay growth
+  unit: percent
+  decimals: 1
+  frequency: M
+  period_convention: end_month_of_3m_average
+  transform: level
+  heatmap: true
+  source:
+    kind: ons
+    publisher: ONS
+    dataset: LMS
+    series_id: KAC3
+    uri: /employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kac3/lms
+    url: https://api.beta.ons.gov.uk/v1/data?uri=/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kac3/lms
+    licence: OGL-UK-3.0
+  hard_bounds:
+  - -15
+  - 30
+  first_published: true
+- id: awe_regular
+  plan_id: awe_regular
+  typical_lag: "~7 weeks"
+  tab: pay
+  group: Earnings
+  label: Average weekly earnings, regular pay, 3-month average on a year earlier
+  short_label: Regular pay growth
+  unit: percent
+  decimals: 1
+  frequency: M
+  period_convention: end_month_of_3m_average
+  transform: level
+  heatmap: true
+  source:
+    kind: ons
+    publisher: ONS
+    dataset: LMS
+    series_id: KAI9
+    uri: /employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms
+    url: https://api.beta.ons.gov.uk/v1/data?uri=/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms
+    licence: OGL-UK-3.0
+  hard_bounds:
+  - -15
+  - 30
+- id: awe_private
+  plan_id: awe_private
+  typical_lag: "~7 weeks"
+  tab: pay
+  group: Earnings
+  label: Regular pay growth, private sector
+  short_label: Private sector pay
+  unit: percent
+  decimals: 1
+  frequency: M
+  period_convention: end_month_of_3m_average
+  transform: level
+  heatmap: true
+  source:
+    kind: ons
+    publisher: ONS
+    dataset: LMS
+    series_id: KAJ4
+    uri: /employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kaj4/lms
+    url: https://api.beta.ons.gov.uk/v1/data?uri=/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kaj4/lms
+    licence: OGL-UK-3.0
+  hard_bounds:
+  - -15
+  - 30
+- id: awe_public
+  plan_id: awe_public
+  typical_lag: "~7 weeks"
+  tab: pay
+  group: Earnings
+  label: Regular pay growth, public sector
+  short_label: Public sector pay
+  unit: percent
+  decimals: 1
+  frequency: M
+  period_convention: end_month_of_3m_average
+  transform: level
+  heatmap: true
+  source:
+    kind: ons
+    publisher: ONS
+    dataset: LMS
+    series_id: KAJ7
+    uri: /employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kaj7/lms
+    url: https://api.beta.ons.gov.uk/v1/data?uri=/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kaj7/lms
+    licence: OGL-UK-3.0
+  hard_bounds:
+  - -15
+  - 30
+- id: awe_total_level
+  plan_id: afford
+  typical_lag: "~9 weeks"
+  tab: null
+  group: null
+  label: Average weekly earnings, total pay (£ a week)
+  short_label: Average weekly earnings
+  unit: gbp
+  decimals: 0
+  frequency: M
+  period_convention: point
+  transform: level
+  heatmap: false
+  source:
+    kind: ons
+    publisher: PolicyEngine from HMLR and ONS
+    dataset: LMS
+    series_id: KAB9
+    uri: /employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kab9/lms
+    url: https://api.beta.ons.gov.uk/v1/data?uri=/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kab9/lms
+    licence: OGL-UK-3.0
+  hard_bounds:
+  - 300
+  - 1500
+- id: rti_median_pay
+  plan_id: rti_median_pay
+  typical_lag: "~2-3 weeks (flash)"
+  tab: pay
+  group: Earnings
+  label: Median monthly pay, payrolled employees, change on a year earlier
+  short_label: Median pay (RTI)
+  unit: gbp
+  decimals: 0
+  frequency: M
+  period_convention: point
+  transform: pct_change_12m
+  heatmap: true
+  source:
+    kind: ons_rti
+    publisher: ONS / HMRC
+    dataset: RTI seasonally adjusted (rtisa)
+    series_id: 2. Median pay (UK)
+    sheet: 2. Median pay (UK)
+    column: Median pay
+    url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/realtimeinformationstatisticsreferencetableseasonallyadjusted
+    licence: OGL-UK-3.0
+  hard_bounds:
+  - 1000
+  - 6000
+- id: real_regular
+  plan_id: real_regular
+  typical_lag: "~7 weeks"
+  tab: pay
+  group: Real pay
+  label: Real regular pay growth (deflated by CPIH)
+  short_label: Real regular pay
+  unit: percent
+  decimals: 1
+  frequency: M
+  period_convention: end_month_of_3m_average
+  transform: level
+  heatmap: true
+  source:
+    kind: ons
+    publisher: ONS
+    dataset: LMS
+    series_id: A2FA
+    uri: /employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/a2fa/lms
+    url: https://api.beta.ons.gov.uk/v1/data?uri=/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/a2fa/lms
+    licence: OGL-UK-3.0
+  hard_bounds:
+  - -15
+  - 20
+  dial: pay
+- id: real_total
+  plan_id: real_total
+  typical_lag: "~7 weeks"
+  tab: pay
+  group: Real pay
+  label: Real total pay growth (deflated by CPIH)
+  short_label: Real total pay
+  unit: percent
+  decimals: 1
+  frequency: M
+  period_convention: end_month_of_3m_average
+  transform: level
+  heatmap: true
+  source:
+    kind: ons
+    publisher: ONS
+    dataset: LMS
+    series_id: A3WW
+    uri: /employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/a3ww/lms
+    url: https://api.beta.ons.gov.uk/v1/data?uri=/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/a3ww/lms
+    licence: OGL-UK-3.0
+  hard_bounds:
+  - -15
+  - 20
+- id: rhdi_ph
+  plan_id: rhdi_ph
+  typical_lag: "~13 weeks"
+  tab: pay
+  group: Household income
+  label: Real household disposable income per head, change on a year earlier
+  short_label: RHDI per head
+  unit: gbp
+  decimals: 0
+  frequency: Q
+  period_convention: quarter
+  transform: pct_change_4q
+  heatmap: true
+  source:
+    kind: ons
+    publisher: ONS
+    dataset: UKEA
+    series_id: CRXX
+    uri: /economy/grossdomesticproductgdp/timeseries/crxx/ukea
+    url: https://api.beta.ons.gov.uk/v1/data?uri=/economy/grossdomesticproductgdp/timeseries/crxx/ukea
+    licence: OGL-UK-3.0
+  hard_bounds:
+  - 3000
+  - 12000
+- id: saving_ratio
+  plan_id: saving_ratio
+  typical_lag: "~13 weeks"
+  tab: pay
+  group: Household income
+  label: Household saving ratio
+  short_label: Saving ratio
+  unit: percent
+  decimals: 1
+  frequency: Q
+  period_convention: quarter
+  transform: level
+  heatmap: true
+  source:
+    kind: ons
+    publisher: ONS
+    dataset: UKEA
+    series_id: DGD8
+    uri: /economy/grossdomesticproductgdp/timeseries/dgd8/ukea
+    url: https://api.beta.ons.gov.uk/v1/data?uri=/economy/grossdomesticproductgdp/timeseries/dgd8/ukea
+    licence: OGL-UK-3.0
+  hard_bounds:
+  - -5
+  - 35
+- id: gdp_3m3m
+  plan_id: gdp_3m3m
+  typical_lag: "~6 weeks"
+  tab: growth
+  group: Output
+  label: Monthly GDP, 3 months on the previous 3 months
+  short_label: GDP 3m on 3m
+  unit: percent
+  decimals: 1
+  frequency: M
+  period_convention: end_month_of_3m_average
+  transform: level
+  heatmap: true
+  source:
+    kind: ons
+    publisher: ONS
+    dataset: MGDP
+    series_id: ED3H
+    uri: /economy/grossdomesticproductgdp/timeseries/ed3h/mgdp
+    url: https://api.beta.ons.gov.uk/v1/data?uri=/economy/grossdomesticproductgdp/timeseries/ed3h/mgdp
+    licence: OGL-UK-3.0
+  hard_bounds:
+  - -30
+  - 30
+  dial: growth
+- id: gdp_index
+  plan_id: gdp_index
+  typical_lag: "~6 weeks"
+  tab: growth
+  group: Output
+  label: Monthly GDP, change on a year earlier
+  short_label: Monthly GDP
+  unit: index
+  decimals: 1
+  frequency: M
+  period_convention: point
+  transform: pct_change_12m
+  heatmap: true
+  source:
+    kind: ons
+    publisher: ONS
+    dataset: MGDP
+    series_id: ECY2
+    uri: /economy/grossdomesticproductgdp/timeseries/ecy2/mgdp
+    url: https://api.beta.ons.gov.uk/v1/data?uri=/economy/grossdomesticproductgdp/timeseries/ecy2/mgdp
+    licence: OGL-UK-3.0
+  hard_bounds:
+  - 50
+  - 200
+- id: services
+  plan_id: services
+  typical_lag: "~6 weeks"
+  tab: growth
+  group: Output
+  label: Services output, 3 months on the previous 3 months
+  short_label: Services
+  unit: index
+  decimals: 1
+  frequency: M
+  period_convention: point
+  transform: pct_change_3m_on_3m
+  heatmap: true
+  source:
+    kind: ons
+    publisher: ONS
+    dataset: MGDP
+    series_id: ECYC
+    uri: /economy/grossdomesticproductgdp/timeseries/ecyc/mgdp
+    url: https://api.beta.ons.gov.uk/v1/data?uri=/economy/grossdomesticproductgdp/timeseries/ecyc/mgdp
+    licence: OGL-UK-3.0
+  hard_bounds:
+  - 50
+  - 200
+- id: production
+  plan_id: production
+  typical_lag: "~6 weeks"
+  tab: growth
+  group: Output
+  label: Production output, 3 months on the previous 3 months
+  short_label: Production
+  unit: index
+  decimals: 1
+  frequency: M
+  period_convention: point
+  transform: pct_change_3m_on_3m
+  heatmap: true
+  source:
+    kind: ons
+    publisher: ONS
+    dataset: MGDP
+    series_id: ECY4
+    uri: /economy/grossdomesticproductgdp/timeseries/ecy4/mgdp
+    url: https://api.beta.ons.gov.uk/v1/data?uri=/economy/grossdomesticproductgdp/timeseries/ecy4/mgdp
+    licence: OGL-UK-3.0
+  hard_bounds:
+  - 50
+  - 200
+- id: construction
+  plan_id: construction
+  typical_lag: "~6 weeks"
+  tab: growth
+  group: Output
+  label: Construction output, 3 months on the previous 3 months
+  short_label: Construction
+  unit: index
+  decimals: 1
+  frequency: M
+  period_convention: point
+  transform: pct_change_3m_on_3m
+  heatmap: true
+  source:
+    kind: ons
+    publisher: ONS
+    dataset: MGDP
+    series_id: ECY9
+    uri: /economy/grossdomesticproductgdp/timeseries/ecy9/mgdp
+    url: https://api.beta.ons.gov.uk/v1/data?uri=/economy/grossdomesticproductgdp/timeseries/ecy9/mgdp
+    licence: OGL-UK-3.0
+  hard_bounds:
+  - 30
+  - 200
+- id: gdp_qoq
+  plan_id: gdp_qoq
+  typical_lag: "~6 weeks (first estimate)"
+  tab: growth
+  group: Output
+  label: Real GDP, quarter on quarter
+  short_label: GDP q/q
+  unit: percent
+  decimals: 1
+  frequency: Q
+  period_convention: quarter
+  transform: level
+  heatmap: true
+  source:
+    kind: ons
+    publisher: ONS
+    dataset: PN2
+    series_id: IHYQ
+    uri: /economy/grossdomesticproductgdp/timeseries/ihyq/pn2
+    url: https://api.beta.ons.gov.uk/v1/data?uri=/economy/grossdomesticproductgdp/timeseries/ihyq/pn2
+    licence: OGL-UK-3.0
+  hard_bounds:
+  - -30
+  - 30
+- id: gdp_level
+  plan_id: gdp_level
+  typical_lag: "~6 weeks"
+  tab: growth
+  group: null
+  label: Real GDP, chained volume measure (£ million)
+  short_label: Real GDP
+  unit: gbp_m
+  decimals: 0
+  frequency: Q
+  period_convention: quarter
+  transform: level
+  heatmap: false
+  source:
+    kind: ons
+    publisher: ONS
+    dataset: PN2
+    series_id: ABMI
+    uri: /economy/grossdomesticproductgdp/timeseries/abmi/pn2
+    url: https://api.beta.ons.gov.uk/v1/data?uri=/economy/grossdomesticproductgdp/timeseries/abmi/pn2
+    licence: OGL-UK-3.0
+  hard_bounds:
+  - 300000
+  - 1200000
+- id: gdp_annual
+  plan_id: gdp_annual
+  typical_lag: "~6 weeks after Q4"
+  tab: growth
+  group: null
+  label: Real GDP, calendar-year growth
+  short_label: GDP annual growth
+  unit: percent
+  decimals: 1
+  frequency: A
+  period_convention: calendar_year
+  transform: level
+  heatmap: false
+  source:
+    kind: ons
+    publisher: ONS
+    dataset: PN2
+    series_id: IHYP
+    uri: /economy/grossdomesticproductgdp/timeseries/ihyp/pn2
+    url: https://api.beta.ons.gov.uk/v1/data?uri=/economy/grossdomesticproductgdp/timeseries/ihyp/pn2
+    licence: OGL-UK-3.0
+  hard_bounds:
+  - -20
+  - 20
+- id: gdp_ph
+  plan_id: gdp_ph
+  typical_lag: "~6 weeks"
+  tab: growth
+  group: Output
+  label: Real GDP per head, quarter on quarter
+  short_label: GDP per head q/q
+  unit: percent
+  decimals: 1
+  frequency: Q
+  period_convention: quarter
+  transform: level
+  heatmap: true
+  source:
+    kind: ons
+    publisher: ONS
+    dataset: PN2
+    series_id: N3Y7
+    uri: /economy/grossdomesticproductgdp/timeseries/n3y7/pn2
+    url: https://api.beta.ons.gov.uk/v1/data?uri=/economy/grossdomesticproductgdp/timeseries/n3y7/pn2
+    licence: OGL-UK-3.0
+  hard_bounds:
+  - -30
+  - 30
+- id: retail
+  plan_id: retail
+  typical_lag: "~3 weeks"
+  tab: growth
+  group: Spending
+  label: Retail sales volume, 3 months on the previous 3 months (Great Britain)
+  short_label: Retail sales
+  unit: index
+  decimals: 1
+  frequency: M
+  period_convention: point
+  transform: pct_change_3m_on_3m
+  heatmap: true
+  source:
+    kind: ons
+    publisher: ONS
+    dataset: DRSI
+    series_id: J5EK
+    uri: /businessindustryandtrade/retailindustry/timeseries/j5ek/drsi
+    url: https://api.beta.ons.gov.uk/v1/data?uri=/businessindustryandtrade/retailindustry/timeseries/j5ek/drsi
+    licence: OGL-UK-3.0
+  hard_bounds:
+  - 40
+  - 200
+- id: hh_consumption
+  plan_id: hh_consumption
+  typical_lag: "~6 weeks"
+  tab: growth
+  group: Spending
+  label: Household consumption, chained volume, change on a year earlier
+  short_label: Household consumption
+  unit: gbp_m
+  decimals: 0
+  frequency: Q
+  period_convention: quarter
+  transform: pct_change_4q
+  heatmap: true
+  source:
+    kind: ons
+    publisher: ONS
+    dataset: PN2
+    series_id: ABJR
+    uri: /economy/nationalaccounts/satelliteaccounts/timeseries/abjr/pn2
+    url: https://api.beta.ons.gov.uk/v1/data?uri=/economy/nationalaccounts/satelliteaccounts/timeseries/abjr/pn2
+    licence: OGL-UK-3.0
+  hard_bounds:
+  - 200000
+  - 700000
+- id: business_inv
+  plan_id: business_inv
+  typical_lag: "~6 weeks"
+  tab: growth
+  group: Business
+  label: Business investment, chained volume, change on a year earlier
+  short_label: Business investment
+  unit: gbp_m
+  decimals: 0
+  frequency: Q
+  period_convention: quarter
+  transform: pct_change_4q
+  heatmap: true
+  source:
+    kind: ons
+    publisher: ONS
+    dataset: PN2
+    series_id: NPEL
+    uri: /economy/grossdomesticproductgdp/timeseries/npel/pn2
+    url: https://api.beta.ons.gov.uk/v1/data?uri=/economy/grossdomesticproductgdp/timeseries/npel/pn2
+    licence: OGL-UK-3.0
+  hard_bounds:
+  - 30000
+  - 150000
+- id: insolvencies
+  plan_id: insolvencies
+  typical_lag: "~2-3 weeks"
+  tab: growth
+  group: Business
+  label: Company insolvencies, England and Wales, 3 months to date on a year earlier
+  short_label: Company insolvencies
+  unit: count
+  decimals: 0
+  frequency: M
+  period_convention: point
+  transform: pct_change_12m_3m_sum
+  heatmap: true
+  source:
+    kind: insolvency
+    publisher: Insolvency Service
+    dataset: Company insolvencies, monthly (long-run series CSV)
+    series_id: total_ew_sa
+    url: https://www.gov.uk/government/collections/insolvency-service-official-statistics
+    licence: OGL-UK-3.0
+  hard_bounds:
+  - 300
+  - 6000
+- id: bank_rate
+  plan_id: bank_rate
+  typical_lag: "same day"
+  tab: money_housing
+  group: Rates
+  label: Bank Rate, change on a year earlier (percentage points)
+  short_label: Bank Rate
+  unit: percent
+  decimals: 2
+  frequency: M
+  period_convention: point
+  transform: change_12m
+  heatmap: true
+  source:
+    kind: boe_iadb
+    publisher: Bank of England
+    dataset: IADB
+    series_id: IUDBEDR
+    codes:
+    - IUDBEDR
+    aggregate: month_last
+    url: https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp?csv.x=yes&Datefrom=01/Jan/2000&Dateto=now&SeriesCodes=IUDBEDR&CSVF=TN&UsingCodes=Y&VPD=Y&VFD=N
+    licence: OGL-UK-3.0
+  sd_floor: 0.25
+  hard_bounds:
+  - 0
+  - 20
+- id: gilt_2y
+  plan_id: gilt_2y
+  typical_lag: "~1 week"
+  tab: money_housing
+  group: Rates
+  label: 2-year gilt yield (nominal spot, month end)
+  short_label: 2-year gilt
+  unit: percent
+  decimals: 2
+  frequency: M
+  period_convention: point
+  transform: level
+  heatmap: true
+  source:
+    kind: boe_glc
+    publisher: Bank of England
+    dataset: Yield curves, GLC nominal month end
+    series_id: 4. spot curve, 2 years
+    url: https://www.bankofengland.co.uk/-/media/boe/files/statistics/yield-curves/glcnominalmonthedata.zip
+    licence: OGL-UK-3.0
+  sd_floor: 0.25
+  hard_bounds:
+  - -2
+  - 20
+- id: gilt_10y
+  plan_id: gilt_10y
+  typical_lag: "~1 day"
+  tab: money_housing
+  group: Rates
+  label: 10-year gilt yield (nominal par, month end)
+  short_label: 10-year gilt
+  unit: percent
+  decimals: 2
+  frequency: M
+  period_convention: point
+  transform: level
+  heatmap: true
+  source:
+    kind: boe_iadb
+    publisher: Bank of England
+    dataset: IADB
+    series_id: IUMMNPY
+    codes:
+    - IUMMNPY
+    aggregate: none
+    url: https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp?csv.x=yes&Datefrom=01/Jan/2000&Dateto=now&SeriesCodes=IUMMNPY&CSVF=TN&UsingCodes=Y&VPD=Y&VFD=N
+    licence: OGL-UK-3.0
+  sd_floor: 0.25
+  hard_bounds:
+  - -2
+  - 20
+- id: mort_2y
+  plan_id: mort_2y
+  typical_lag: "~1-2 weeks"
+  tab: money_housing
+  group: Mortgages
+  label: Quoted 2-year fixed mortgage rate, 75% loan to value
+  short_label: 2-year fix
+  unit: percent
+  decimals: 2
+  frequency: M
+  period_convention: point
+  transform: level
+  heatmap: true
+  source:
+    kind: boe_iadb
+    publisher: Bank of England
+    dataset: IADB
+    series_id: IUMBV34
+    codes:
+    - IUMBV34
+    aggregate: none
+    url: https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp?csv.x=yes&Datefrom=01/Jan/2000&Dateto=now&SeriesCodes=IUMBV34&CSVF=TN&UsingCodes=Y&VPD=Y&VFD=N
+    licence: OGL-UK-3.0
+  sd_floor: 0.25
+  hard_bounds:
+  - 0
+  - 20
+- id: mort_5y
+  plan_id: mort_5y
+  typical_lag: "~1-2 weeks"
+  tab: money_housing
+  group: Mortgages
+  label: Quoted 5-year fixed mortgage rate, 75% loan to value
+  short_label: 5-year fix
+  unit: percent
+  decimals: 2
+  frequency: M
+  period_convention: point
+  transform: level
+  heatmap: true
+  source:
+    kind: boe_iadb
+    publisher: Bank of England
+    dataset: IADB
+    series_id: IUMBV42
+    codes:
+    - IUMBV42
+    aggregate: none
+    url: https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp?csv.x=yes&Datefrom=01/Jan/2000&Dateto=now&SeriesCodes=IUMBV42&CSVF=TN&UsingCodes=Y&VPD=Y&VFD=N
+    licence: OGL-UK-3.0
+  sd_floor: 0.25
+  hard_bounds:
+  - 0
+  - 20
+- id: mort_eff
+  plan_id: mort_eff
+  typical_lag: "~4 weeks"
+  tab: money_housing
+  group: Mortgages
+  label: Average interest rate on loans secured on dwellings to households (weighted average)
+  short_label: Mortgage interest rate
+  unit: percent
+  decimals: 2
+  frequency: M
+  period_convention: point
+  transform: level
+  heatmap: true
+  source:
+    kind: boe_iadb
+    publisher: Bank of England
+    dataset: IADB
+    series_id: CFMHSDE
+    codes:
+    - CFMHSDE
+    aggregate: none
+    url: https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp?csv.x=yes&Datefrom=01/Jan/2000&Dateto=now&SeriesCodes=CFMHSDE&CSVF=TN&UsingCodes=Y&VPD=Y&VFD=N
+    licence: OGL-UK-3.0
+  sd_floor: 0.25
+  hard_bounds:
+  - 0
+  - 20
+- id: mort_approvals
+  plan_id: mort_approvals
+  typical_lag: "~4 weeks"
+  tab: money_housing
+  group: Mortgages
+  label: Mortgage approvals for house purchase
+  short_label: Mortgage approvals
+  unit: count
+  decimals: 0
+  frequency: M
+  period_convention: point
+  transform: level
+  heatmap: true
+  source:
+    kind: boe_iadb
+    publisher: Bank of England
+    dataset: IADB
+    series_id: LPMVTVX
+    codes:
+    - LPMVTVX
+    aggregate: none
+    url: https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp?csv.x=yes&Datefrom=01/Jan/2000&Dateto=now&SeriesCodes=LPMVTVX&CSVF=TN&UsingCodes=Y&VPD=Y&VFD=N
+    licence: OGL-UK-3.0
+  sd_floor: null
+  hard_bounds:
+  - 5000
+  - 200000
+- id: mort_arrears
+  plan_id: mort_arrears
+  typical_lag: "~10 weeks"
+  tab: money_housing
+  group: Mortgages
+  label: Mortgage balances in arrears, share of all loan balances
+  short_label: Mortgage arrears
+  unit: percent
+  decimals: 2
+  frequency: Q
+  period_convention: quarter
+  transform: level
+  heatmap: true
+  source:
+    kind: boe_mlar
+    publisher: Bank of England / FCA
+    dataset: MLAR long-run summary
+    series_id: 'Summary 3, D: ''Balances as per cent total loan balances'''
+    url: https://www.bankofengland.co.uk/-/media/boe/files/statistics/mortgage-lenders-and-administrators/mlar-longrun-summary.xlsx
+    licence: OGL-UK-3.0
+  hard_bounds:
+  - 0
+  - 10
+- id: cons_credit
+  plan_id: cons_credit
+  typical_lag: "~4 weeks"
+  tab: money_housing
+  group: Credit and saving
+  label: Consumer credit outstanding, change on a year earlier
+  short_label: Consumer credit
+  unit: gbp_m
+  decimals: 0
+  frequency: M
+  period_convention: point
+  transform: pct_change_12m
+  heatmap: true
+  source:
+    kind: boe_iadb
+    publisher: Bank of England
+    dataset: IADB
+    series_id: LPMBI2O
+    codes:
+    - LPMBI2O
+    aggregate: none
+    url: https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp?csv.x=yes&Datefrom=01/Jan/2000&Dateto=now&SeriesCodes=LPMBI2O&CSVF=TN&UsingCodes=Y&VPD=Y&VFD=N
+    licence: OGL-UK-3.0
+  sd_floor: null
+  hard_bounds:
+  - 100000
+  - 600000
+- id: cons_credit_flow
+  plan_id: cons_credit
+  typical_lag: "~4 weeks"
+  tab: money_housing
+  group: null
+  label: Net consumer credit lending (£ million, seasonally adjusted)
+  short_label: Net consumer credit
+  unit: gbp_m
+  decimals: 0
+  frequency: M
+  period_convention: point
+  transform: level
+  heatmap: false
+  source:
+    kind: boe_iadb
+    publisher: Bank of England
+    dataset: IADB
+    series_id: LPMB3PS
+    codes:
+    - LPMB3PS
+    aggregate: none
+    url: https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp?csv.x=yes&Datefrom=01/Jan/2000&Dateto=now&SeriesCodes=LPMB3PS&CSVF=TN&UsingCodes=Y&VPD=Y&VFD=N
+    licence: OGL-UK-3.0
+  sd_floor: null
+  hard_bounds:
+  - -10000
+  - 10000
+- id: saving_rate_instant
+  plan_id: saving_rates
+  typical_lag: "~1-2 weeks"
+  tab: money_housing
+  group: Credit and saving
+  label: Quoted instant-access savings rate
+  short_label: Instant-access rate
+  unit: percent
+  decimals: 2
+  frequency: M
+  period_convention: point
+  transform: level
+  heatmap: true
+  source:
+    kind: boe_iadb
+    publisher: Bank of England
+    dataset: IADB
+    series_id: IUMB6VJ
+    codes:
+    - IUMB6VJ
+    aggregate: none
+    url: https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp?csv.x=yes&Datefrom=01/Jan/2000&Dateto=now&SeriesCodes=IUMB6VJ&CSVF=TN&UsingCodes=Y&VPD=Y&VFD=N
+    licence: OGL-UK-3.0
+  sd_floor: 0.25
+  hard_bounds:
+  - 0
+  - 15
+- id: saving_rate_1y
+  plan_id: saving_rates
+  typical_lag: "~1-2 weeks"
+  tab: money_housing
+  group: Credit and saving
+  label: Quoted 1-year fixed-rate bond rate
+  short_label: 1-year fixed bond
+  unit: percent
+  decimals: 2
+  frequency: M
+  period_convention: point
+  transform: level
+  heatmap: true
+  source:
+    kind: boe_iadb
+    publisher: Bank of England
+    dataset: IADB
+    series_id: IUMWTFA
+    codes:
+    - IUMWTFA
+    aggregate: none
+    url: https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp?csv.x=yes&Datefrom=01/Jan/2000&Dateto=now&SeriesCodes=IUMWTFA&CSVF=TN&UsingCodes=Y&VPD=Y&VFD=N
+    licence: OGL-UK-3.0
+  sd_floor: 0.25
+  hard_bounds:
+  - 0
+  - 15
+- id: hpi
+  plan_id: hpi
+  typical_lag: "~7-9 weeks"
+  tab: money_housing
+  group: Housing
+  label: UK House Price Index, average price, change on a year earlier
+  short_label: House prices
+  unit: gbp
+  decimals: 0
+  frequency: M
+  period_convention: point
+  transform: pct_change_12m
+  heatmap: true
+  source:
+    kind: hmlr
+    publisher: HM Land Registry / ONS
+    dataset: UK HPI
+    series_id: 'region united-kingdom: averagePrice'
+    url: https://landregistry.data.gov.uk/app/ukhpi
+    licence: OGL-UK-3.0
+  hard_bounds:
+  - 100000
+  - 600000
+- id: afford
+  plan_id: afford
+  typical_lag: "~9 weeks"
+  tab: money_housing
+  group: Housing
+  label: Average house price relative to annual average earnings
+  short_label: House price to earnings
+  unit: ratio
+  decimals: 2
+  frequency: M
+  period_convention: point
+  transform: level
+  heatmap: true
+  source:
+    kind: derived
+    publisher: PolicyEngine from HM Land Registry and ONS
+    dataset: UK HPI; AWE KAB9
+    series_id: HPI / (KAB9 x 52)
+    inputs:
+    - hpi
+    - awe_total_level
+    method: UK HPI average price divided by 52 times average weekly earnings (total pay, KAB9) for the same month. Not the ONS housing affordability statistic (annual, workplace-based).
+    url: null
+    licence: OGL-UK-3.0
+  hard_bounds:
+  - 2
+  - 20
+- id: pipr
+  plan_id: pipr
+  typical_lag: "~2-6 weeks"
+  tab: money_housing
+  group: Housing
+  label: Private rents (PIPR), UK, change on a year earlier
+  short_label: Private rents
+  unit: percent
+  decimals: 1
+  frequency: M
+  period_convention: point
+  transform: level
+  heatmap: true
+  source:
+    kind: ons_pipr
+    publisher: ONS
+    dataset: Price Index of Private Rents, monthly price statistics
+    series_id: Table 1, K02000001, 'Annual change'
+    url: https://www.ons.gov.uk/economy/inflationandpriceindices/datasets/priceindexofprivaterentsukmonthlypricestatistics
+    licence: OGL-UK-3.0
+  hard_bounds:
+  - -10
+  - 30
+- id: starts
+  plan_id: starts
+  typical_lag: "~12 weeks"
+  tab: money_housing
+  group: Housing
+  label: Housing starts, England, change on a year earlier
+  short_label: Housing starts
+  unit: count
+  decimals: 0
+  frequency: Q
+  period_convention: quarter
+  transform: pct_change_4q
+  heatmap: true
+  source:
+    kind: mhclg
+    publisher: MHCLG
+    dataset: Live Table 222 (quarterly, seasonally adjusted)
+    series_id: LT_222a 'All Starts'
+    url: https://www.gov.uk/government/statistical-data-sets/live-tables-on-house-building
+    licence: OGL-UK-3.0
+  hard_bounds:
+  - 5000
+  - 80000
+- id: ngdp
+  plan_id: ngdp
+  typical_lag: "~6 weeks"
+  tab: public_finances
+  group: null
+  label: Nominal GDP, current prices, seasonally adjusted (£ million)
+  short_label: Nominal GDP
+  unit: gbp_m
+  decimals: 0
+  frequency: Q
+  period_convention: quarter
+  transform: level
+  heatmap: false
+  source:
+    kind: ons
+    publisher: ONS
+    dataset: PN2
+    series_id: YBHA
+    uri: /economy/grossdomesticproductgdp/timeseries/ybha/pn2
+    url: https://api.beta.ons.gov.uk/v1/data?uri=/economy/grossdomesticproductgdp/timeseries/ybha/pn2
+    licence: OGL-UK-3.0
+  hard_bounds:
+  - 300000
+  - 2000000
+- id: psnb
+  plan_id: psnb
+  typical_lag: "~3 weeks"
+  tab: public_finances
+  group: Borrowing
+  label: Public sector net borrowing excluding public sector banks, 12 months to date, % of GDP
+  short_label: Borrowing
+  unit: gbp_m
+  decimals: 0
+  frequency: M
+  period_convention: point
+  transform: rolling_12m_sum_pct_gdp
+  heatmap: true
+  source:
+    kind: ons
+    publisher: ONS
+    dataset: PUSF
+    series_id: DZLS
+    uri: /economy/governmentpublicsectorandtaxes/publicsectorfinance/timeseries/dzls/pusf
+    url: https://api.beta.ons.gov.uk/v1/data?uri=/economy/governmentpublicsectorandtaxes/publicsectorfinance/timeseries/dzls/pusf
+    licence: OGL-UK-3.0
+  hard_bounds:
+  - -50000
+  - 100000
+- id: psnb_j5ii
+  plan_id: psnb
+  typical_lag: "~3 weeks"
+  tab: null
+  group: null
+  label: Public sector net borrowing excluding public sector banks, J5II sign (£ million)
+  short_label: PSNB (J5II)
+  unit: gbp_m
+  decimals: 0
+  frequency: M
+  period_convention: point
+  transform: level
+  heatmap: false
+  source:
+    kind: ons
+    publisher: ONS
+    dataset: PUSF
+    series_id: J5II
+    uri: /economy/governmentpublicsectorandtaxes/publicsectorfinance/timeseries/j5ii/pusf
+    url: https://api.beta.ons.gov.uk/v1/data?uri=/economy/governmentpublicsectorandtaxes/publicsectorfinance/timeseries/j5ii/pusf
+    licence: OGL-UK-3.0
+- id: psnb_fytd
+  plan_id: psnb
+  typical_lag: "~3 weeks"
+  tab: public_finances
+  group: null
+  label: Public sector net borrowing, financial year to date (£ million)
+  short_label: Borrowing so far this year
+  unit: gbp_m
+  decimals: 0
+  frequency: M
+  period_convention: point
+  transform: level
+  heatmap: false
+  source:
+    kind: derived
+    publisher: PolicyEngine from ONS
+    dataset: PUSF
+    series_id: DZLS summed April to date
+    inputs:
+    - psnb
+    method: Sum of the monthly values from April of each financial year to the month shown
+    url: null
+    licence: OGL-UK-3.0
+- id: debt_interest_fytd
+  plan_id: debt_interest
+  typical_lag: "~3 weeks"
+  tab: public_finances
+  group: null
+  label: Central government net interest payable, financial year to date (£ million)
+  short_label: Debt interest so far this year
+  unit: gbp_m
+  decimals: 0
+  frequency: M
+  period_convention: point
+  transform: level
+  heatmap: false
+  source:
+    kind: derived
+    publisher: PolicyEngine from ONS
+    dataset: PUSF
+    series_id: NMFX summed April to date
+    inputs:
+    - debt_interest
+    method: Sum of the monthly values from April of each financial year to the month shown
+    url: null
+    licence: OGL-UK-3.0
+- id: psnd_ex_boe
+  plan_id: psnd_ex_boe
+  typical_lag: "~3 weeks"
+  tab: public_finances
+  group: Debt
+  label: Public sector net debt excluding public sector banks and the Bank of England, % of GDP
+  short_label: Net debt ex BoE
+  unit: percent
+  decimals: 1
+  frequency: M
+  period_convention: point
+  transform: level
+  heatmap: true
+  source:
+    kind: ons
+    publisher: ONS
+    dataset: PUSF
+    series_id: CPOA
+    uri: /economy/governmentpublicsectorandtaxes/publicsectorfinance/timeseries/cpoa/pusf
+    url: https://api.beta.ons.gov.uk/v1/data?uri=/economy/governmentpublicsectorandtaxes/publicsectorfinance/timeseries/cpoa/pusf
+    licence: OGL-UK-3.0
+  hard_bounds:
+  - 20
+  - 200
+- id: psnd_ex
+  plan_id: psnd_ex
+  typical_lag: "~3 weeks"
+  tab: public_finances
+  group: Debt
+  label: Public sector net debt excluding public sector banks, % of GDP
+  short_label: Net debt
+  unit: percent
+  decimals: 1
+  frequency: M
+  period_convention: point
+  transform: level
+  heatmap: true
+  source:
+    kind: ons
+    publisher: ONS
+    dataset: PUSF
+    series_id: HF6X
+    uri: /economy/governmentpublicsectorandtaxes/publicsectorfinance/timeseries/hf6x/pusf
+    url: https://api.beta.ons.gov.uk/v1/data?uri=/economy/governmentpublicsectorandtaxes/publicsectorfinance/timeseries/hf6x/pusf
+    licence: OGL-UK-3.0
+  hard_bounds:
+  - 20
+  - 200
+- id: psnfl
+  plan_id: psnfl
+  typical_lag: "~3 weeks"
+  tab: public_finances
+  group: Debt
+  label: Public sector net financial liabilities, % of GDP
+  short_label: Net financial liabilities
+  unit: percent
+  decimals: 1
+  frequency: M
+  period_convention: point
+  transform: level
+  heatmap: true
+  source:
+    kind: ons
+    publisher: ONS
+    dataset: PUSF
+    series_id: CPOE
+    uri: /economy/governmentpublicsectorandtaxes/publicsectorfinance/timeseries/cpoe/pusf
+    url: https://api.beta.ons.gov.uk/v1/data?uri=/economy/governmentpublicsectorandtaxes/publicsectorfinance/timeseries/cpoe/pusf
+    licence: OGL-UK-3.0
+  hard_bounds:
+  - 20
+  - 200
+- id: debt_interest
+  plan_id: debt_interest
+  typical_lag: "~3 weeks"
+  tab: public_finances
+  group: Debt
+  label: Central government net interest payable, 12 months to date, % of GDP
+  short_label: Debt interest
+  unit: gbp_m
+  decimals: 0
+  frequency: M
+  period_convention: point
+  transform: rolling_12m_sum_pct_gdp
+  heatmap: true
+  source:
+    kind: ons
+    publisher: ONS
+    dataset: PUSF
+    series_id: NMFX
+    uri: /economy/governmentpublicsectorandtaxes/publicsectorfinance/timeseries/nmfx/pusf
+    url: https://api.beta.ons.gov.uk/v1/data?uri=/economy/governmentpublicsectorandtaxes/publicsectorfinance/timeseries/nmfx/pusf
+    licence: OGL-UK-3.0
+  hard_bounds:
+  - -5000
+  - 40000
+- id: receipts_total
+  plan_id: receipts_total
+  typical_lag: "~3 weeks"
+  tab: public_finances
+  group: Receipts
+  label: Public sector current receipts, 12 months to date, % of GDP
+  short_label: Current receipts
+  unit: gbp_m
+  decimals: 0
+  frequency: M
+  period_convention: point
+  transform: rolling_12m_sum_pct_gdp
+  heatmap: true
+  source:
+    kind: ons
+    publisher: ONS
+    dataset: PUSF
+    series_id: JW2O
+    uri: /economy/governmentpublicsectorandtaxes/publicsectorfinance/timeseries/jw2o/pusf
+    url: https://api.beta.ons.gov.uk/v1/data?uri=/economy/governmentpublicsectorandtaxes/publicsectorfinance/timeseries/jw2o/pusf
+    licence: OGL-UK-3.0
+  hard_bounds:
+  - 20000
+  - 300000
+- id: receipts_income_tax
+  plan_id: receipts
+  typical_lag: "~3 weeks"
+  tab: public_finances
+  group: Receipts
+  label: 'HMRC receipts: income tax, 12 months to date, change on a year earlier'
+  short_label: Income tax receipts
+  unit: gbp_m
+  decimals: 0
+  frequency: M
+  period_convention: point
+  transform: rolling_12m_sum_pct_change_12m
+  heatmap: true
+  source:
+    kind: hmrc
+    publisher: HMRC
+    dataset: HMRC tax receipts and NICs for the UK (monthly bulletin)
+    series_id: 'NS_Table Receipts_Monthly: ''Income Tax'''
+    column: Income Tax
+    url: https://www.gov.uk/government/statistics/hmrc-tax-and-nics-receipts-for-the-uk
+    licence: OGL-UK-3.0
+  hard_bounds:
+  - -10000
+  - 100000
+- id: receipts_nics
+  plan_id: receipts
+  typical_lag: "~3 weeks"
+  tab: public_finances
+  group: Receipts
+  label: 'HMRC receipts: National Insurance contributions, 12 months to date, change on a year earlier'
+  short_label: NICs receipts
+  unit: gbp_m
+  decimals: 0
+  frequency: M
+  period_convention: point
+  transform: rolling_12m_sum_pct_change_12m
+  heatmap: true
+  source:
+    kind: hmrc
+    publisher: HMRC
+    dataset: HMRC tax receipts and NICs for the UK (monthly bulletin)
+    series_id: 'NS_Table Receipts_Monthly: ''National Insurance Contributions'''
+    column: National Insurance Contributions
+    url: https://www.gov.uk/government/statistics/hmrc-tax-and-nics-receipts-for-the-uk
+    licence: OGL-UK-3.0
+  hard_bounds:
+  - -10000
+  - 100000
+- id: receipts_vat
+  plan_id: receipts
+  typical_lag: "~3 weeks"
+  tab: public_finances
+  group: Receipts
+  label: 'HMRC receipts: VAT, 12 months to date, change on a year earlier'
+  short_label: VAT receipts
+  unit: gbp_m
+  decimals: 0
+  frequency: M
+  period_convention: point
+  transform: rolling_12m_sum_pct_change_12m
+  heatmap: true
+  source:
+    kind: hmrc
+    publisher: HMRC
+    dataset: HMRC tax receipts and NICs for the UK (monthly bulletin)
+    series_id: 'NS_Table Receipts_Monthly: ''Value Added Tax'''
+    column: Value Added Tax
+    url: https://www.gov.uk/government/statistics/hmrc-tax-and-nics-receipts-for-the-uk
+    licence: OGL-UK-3.0
+  hard_bounds:
+  - -10000
+  - 100000
+excluded:
+- plan_id: ofgem_cap
+  reason: 'UNVERIFIED in the plan: no machine-readable source; v1.1'
+- plan_id: nlw_bite
+  reason: 'UNVERIFIED in the plan: no machine-readable source; v1.1'
+- plan_id: incorporations
+  reason: Each quarterly Companies House file (CSV and xlsx) holds only the latest 6 months, so there is no history for a change on a year earlier or a 2016-19 baseline. Left out of v1
+- plan_id: obr_monthly_profile
+  reason: 'UNVERIFIED in the plan: no source found'
+- plan_id: obr_efo_economy
+  reason: 'Not a series file: read from data_inputs/obr/ for dial references, the OBR comparison table and the latest forecast vintage'
+- plan_id: obr_efo_aggregates
+  reason: 'Not a series file: read from data_inputs/obr/ for the latest PSNB forecast vintage (Table 6.5)'
+- plan_id: obr_hfd
+  reason: 'Not a series file: read from data_inputs/obr/ into public/data/vintages/*.json'
+- plan_id: dwp_rates
+  reason: 'Not a series file: DWP 2027-28 rates are checked against policyengine-uk in households.json and the tests'
+- plan_id: release_calendar
+  reason: 'Not a series file: public/data/calendar.json'

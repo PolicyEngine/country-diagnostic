@@ -1,0 +1,77 @@
+# Hand-entered facts for the Households tab. Each entry carries its source.
+# Checked 14 December 2026.
+
+uprating_years:
+  # April of the uprating year -> dates the state machine needs
+  "2027":
+    announced: "2026-10-28"        # written ministerial statement (PLAN.md households_tab.benefit_uprating.current)
+    rates_published: "2026-11-11"
+    source: "https://www.gov.uk/government/publications/benefit-and-pension-rates-2027-to-2028/proposed-benefit-and-pension-rates-2027-to-2028"
+
+# DWP proposed rates for 2027-28 (weekly for pensions; monthly for UC), read from
+# the DWP page above on 14 Dec 2026.
+dwp_rates_2027_28:
+  source: "https://www.gov.uk/government/publications/benefit-and-pension-rates-2027-to-2028/proposed-benefit-and-pension-rates-2027-to-2028"
+  items:
+    - { id: uc_sa_single_young, label: "UC standard allowance, single under 25 (monthly)", value: 353.87, parameter: "gov.dwp.universal_credit.standard_allowance.amount.SINGLE_YOUNG" }
+    - { id: uc_sa_single_old, label: "UC standard allowance, single 25 or over (monthly)", value: 443.21, parameter: "gov.dwp.universal_credit.standard_allowance.amount.SINGLE_OLD" }
+    - { id: uc_sa_couple_young, label: "UC standard allowance, joint, both under 25 (monthly)", value: 551.11, parameter: "gov.dwp.universal_credit.standard_allowance.amount.COUPLE_YOUNG" }
+    - { id: uc_sa_couple_old, label: "UC standard allowance, joint, one or both 25 or over (monthly)", value: 695.71, parameter: "gov.dwp.universal_credit.standard_allowance.amount.COUPLE_OLD" }
+    - { id: uc_child_first, label: "UC child element, first child born before 6 April 2017 (monthly)", value: 364.20, parameter: "gov.dwp.universal_credit.elements.child.first.higher_amount" }
+    - { id: uc_child, label: "UC child element, other children (monthly)", value: 314.58, parameter: "gov.dwp.universal_credit.elements.child.amount" }
+    - { id: new_state_pension, label: "Full new State Pension (weekly)", value: 250.70, parameter: "gov.dwp.state_pension.new_state_pension.amount" }
+    - { id: basic_state_pension, label: "Full basic State Pension (weekly)", value: 192.10, parameter: "gov.dwp.state_pension.basic_state_pension.amount" }
+    - { id: pc_smg_single, label: "Pension Credit standard minimum guarantee, single (weekly)", value: 247.30, parameter: "gov.dwp.pension_credit.guarantee_credit.minimum_guarantee.SINGLE" }
+    - { id: pc_smg_couple, label: "Pension Credit standard minimum guarantee, couple (weekly)", value: 377.40, parameter: "gov.dwp.pension_credit.guarantee_credit.minimum_guarantee.COUPLE" }
+
+# Universal Credit Act 2025 (c. 22), section 1: the standard allowance for
+# 2026-27 to 2029-30 is the previous amount (on the CPI-only path) raised by
+# September CPI and then by these percentages. s.1(5) disapplies the usual
+# Social Security Administration Act 1992 s.150 review for these amounts.
+uc_act_2025:
+  citation: "Universal Credit Act 2025 (c. 22), section 1"
+  url: "https://www.legislation.gov.uk/ukpga/2025/22/section/1"
+  base_year: "2025-26"
+  uplift_percent: { "2026-27": 2.3, "2027-28": 3.1, "2028-29": 4.0, "2029-30": 4.8 }
+
+triple_lock_exceptions:
+  "2022":
+    note: "The earnings link was suspended for April 2022: pensions rose by September 2021 CPI (3.1%) and 2.5%, not earnings."
+    citation: "Social Security (Up-rating of Benefits) Act 2021 (c. 32)"
+    url: "https://www.legislation.gov.uk/ukpga/2021/32/contents"
+    rule: "cpi_or_floor"
+
+example_family:
+  description: "Couple, two children aged 8 and 5, one adult earning £20,000 a year, renting privately for £950 a month in Leeds"
+  open_question: "Composition awaits Vahid's confirmation (PLAN.md open questions)"
+  people:
+    - { age: 35, employment_income: 20000 }
+    - { age: 33 }
+    - { age: 8 }
+    - { age: 5 }
+  household: { region: YORKSHIRE, rent: 11400, tenure_type: RENT_PRIVATELY, brma: LEEDS }
+  # The caveat shown with the example family's housing cap (data, so the page
+  # does not hard-code it). UC LHA rates: held at the April 2024 determination
+  # by the Modification Orders 2025 (SI 2025/5) and 2026 (SI 2026/5).
+  lha_freeze:
+    text: "Universal Credit Local Housing Allowance rates have been held at their April 2024 level since April 2025, by the Rent Officers (Housing Benefit and Universal Credit Functions) (Modification) Orders 2025 and 2026. No order has been made yet for 2027-28; PolicyEngine assumes the rates stay frozen."
+    title: "The Rent Officers (Housing Benefit and Universal Credit Functions) (Modification) Order 2026 (SI 2026/5)"
+    url: "https://www.legislation.gov.uk/uksi/2026/5/made"
+    rates_url: "https://www.gov.uk/government/publications/universal-credit-local-housing-allowance-rates"
+
+# Actual April uprating by year (benefit_uprating.uprating_by_year). Rates come
+# from policyengine-uk parameters (DWP benefit and pension rates, each year's
+# publication) and, for the April being announced, from dwp_rates_2027_28.
+uprating_history:
+  uc_standard_allowance_from: 2016        # first April with a previous-year rate in policyengine-uk (2015-16 £317.82)
+  uc_child_element_from: 2020             # policyengine-uk holds the child element from 2018-19 (£231.67)
+  new_state_pension_from: 2017            # the new State Pension started in April 2016
+  # The £20 a week temporary uplift to the UC standard allowance (6 April 2020
+  # to 5 October 2021) is taken out, so each rise is the uprating itself.
+  covid_uplift_monthly: 86.67
+  covid_uplift_url: "https://www.legislation.gov.uk/uksi/2020/371/regulation/3/made"
+  freeze:
+    years: [2016, 2017, 2018, 2019]
+    title: "Welfare Reform and Work Act 2016, s.11 (four-year freeze of working-age benefits, including the UC standard allowance)"
+    url: "https://www.legislation.gov.uk/ukpga/2016/7/section/11"
+  benefit_rates_url: "https://www.gov.uk/government/collections/benefit-and-pension-rates"

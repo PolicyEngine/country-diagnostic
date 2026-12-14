@@ -1,0 +1,1317 @@
+{
+ "status": "ok",
+ "policyengine": {
+  "version": "6.28.0",
+  "policyengine_uk": "3.0.1"
+ },
+ "benefit_uprating": {
+  "april": "2027",
+  "state": "announced",
+  "states": [
+   "inputs_pending",
+   "input_known",
+   "announced",
+   "in_force"
+  ],
+  "rule": "Most working-age and disability benefits rise each April by the 12-month CPI rate for the previous September (Social Security Administration Act 1992 s.150 review).",
+  "september_cpi": [
+   {
+    "april": "2012",
+    "september": "2011-09",
+    "value": 5.2,
+    "first_published": null
+   },
+   {
+    "april": "2013",
+    "september": "2012-09",
+    "value": 2.2,
+    "first_published": null
+   },
+   {
+    "april": "2014",
+    "september": "2013-09",
+    "value": 2.7,
+    "first_published": null
+   },
+   {
+    "april": "2015",
+    "september": "2014-09",
+    "value": 1.2,
+    "first_published": null
+   },
+   {
+    "april": "2016",
+    "september": "2015-09",
+    "value": -0.1,
+    "first_published": null
+   },
+   {
+    "april": "2017",
+    "september": "2016-09",
+    "value": 1.0,
+    "first_published": 1.0
+   },
+   {
+    "april": "2018",
+    "september": "2017-09",
+    "value": 3.0,
+    "first_published": 3.0
+   },
+   {
+    "april": "2019",
+    "september": "2018-09",
+    "value": 2.4,
+    "first_published": 2.4
+   },
+   {
+    "april": "2020",
+    "september": "2019-09",
+    "value": 1.7,
+    "first_published": 1.7
+   },
+   {
+    "april": "2021",
+    "september": "2020-09",
+    "value": 0.5,
+    "first_published": 0.5
+   },
+   {
+    "april": "2022",
+    "september": "2021-09",
+    "value": 3.1,
+    "first_published": 3.1
+   },
+   {
+    "april": "2023",
+    "september": "2022-09",
+    "value": 10.1,
+    "first_published": 10.1
+   },
+   {
+    "april": "2024",
+    "september": "2023-09",
+    "value": 6.7,
+    "first_published": 6.7
+   },
+   {
+    "april": "2025",
+    "september": "2024-09",
+    "value": 1.7,
+    "first_published": 1.7
+   },
+   {
+    "april": "2026",
+    "september": "2025-09",
+    "value": 3.8,
+    "first_published": 3.8
+   },
+   {
+    "april": "2027",
+    "september": "2026-09",
+    "value": 3.5,
+    "first_published": 3.5
+   }
+  ],
+  "uprating_by_year": [
+   {
+    "april": "2012",
+    "year": "2012-13",
+    "september_cpi": 5.2,
+    "september_cpi_period": "2011-09",
+    "september_cpi_source": "ONS D7G7, current estimate (ONS keeps earlier releases only from December 2015)",
+    "uc_standard_allowance_rise": null,
+    "uc_standard_allowance_monthly": null,
+    "uc_child_element_rise": null,
+    "basic_state_pension_rise": 5.19,
+    "new_state_pension_rise": null,
+    "new_state_pension_weekly": null,
+    "rates_source": "https://www.gov.uk/government/collections/benefit-and-pension-rates",
+    "rates_basis": "in force (policyengine-uk parameters)",
+    "citation": null,
+    "note": null
+   },
+   {
+    "april": "2013",
+    "year": "2013-14",
+    "september_cpi": 2.2,
+    "september_cpi_period": "2012-09",
+    "september_cpi_source": "ONS D7G7, current estimate (ONS keeps earlier releases only from December 2015)",
+    "uc_standard_allowance_rise": null,
+    "uc_standard_allowance_monthly": null,
+    "uc_child_element_rise": null,
+    "basic_state_pension_rise": 2.51,
+    "new_state_pension_rise": null,
+    "new_state_pension_weekly": null,
+    "rates_source": "https://www.gov.uk/government/collections/benefit-and-pension-rates",
+    "rates_basis": "in force (policyengine-uk parameters)",
+    "citation": null,
+    "note": null
+   },
+   {
+    "april": "2014",
+    "year": "2014-15",
+    "september_cpi": 2.7,
+    "september_cpi_period": "2013-09",
+    "september_cpi_source": "ONS D7G7, current estimate (ONS keeps earlier releases only from December 2015)",
+    "uc_standard_allowance_rise": null,
+    "uc_standard_allowance_monthly": null,
+    "uc_child_element_rise": null,
+    "basic_state_pension_rise": 2.68,
+    "new_state_pension_rise": null,
+    "new_state_pension_weekly": null,
+    "rates_source": "https://www.gov.uk/government/collections/benefit-and-pension-rates",
+    "rates_basis": "in force (policyengine-uk parameters)",
+    "citation": null,
+    "note": null
+   },
+   {
+    "april": "2015",
+    "year": "2015-16",
+    "september_cpi": 1.2,
+    "september_cpi_period": "2014-09",
+    "september_cpi_source": "ONS D7G7, current estimate (ONS keeps earlier releases only from December 2015)",
+    "uc_standard_allowance_rise": null,
+    "uc_standard_allowance_monthly": null,
+    "uc_child_element_rise": null,
+    "basic_state_pension_rise": 2.52,
+    "new_state_pension_rise": null,
+    "new_state_pension_weekly": null,
+    "rates_source": "https://www.gov.uk/government/collections/benefit-and-pension-rates",
+    "rates_basis": "in force (policyengine-uk parameters)",
+    "citation": null,
+    "note": null
+   },
+   {
+    "april": "2016",
+    "year": "2016-17",
+    "september_cpi": -0.1,
+    "september_cpi_period": "2015-09",
+    "september_cpi_source": "ONS D7G7, current estimate (ONS keeps earlier releases only from December 2015)",
+    "uc_standard_allowance_rise": 0.0,
+    "uc_standard_allowance_monthly": 317.82,
+    "uc_child_element_rise": null,
+    "basic_state_pension_rise": 2.89,
+    "new_state_pension_rise": null,
+    "new_state_pension_weekly": 155.65,
+    "rates_source": "https://www.gov.uk/government/collections/benefit-and-pension-rates",
+    "rates_basis": "in force (policyengine-uk parameters)",
+    "citation": {
+     "title": "Welfare Reform and Work Act 2016, s.11 (four-year freeze of working-age benefits, including the UC standard allowance)",
+     "url": "https://www.legislation.gov.uk/ukpga/2016/7/section/11"
+    },
+    "note": "Working-age benefits, including the UC standard allowance, were frozen."
+   },
+   {
+    "april": "2017",
+    "year": "2017-18",
+    "september_cpi": 1.0,
+    "september_cpi_period": "2016-09",
+    "september_cpi_source": "ONS D7G7, first published",
+    "uc_standard_allowance_rise": 0.0,
+    "uc_standard_allowance_monthly": 317.82,
+    "uc_child_element_rise": null,
+    "basic_state_pension_rise": 2.51,
+    "new_state_pension_rise": 2.51,
+    "new_state_pension_weekly": 159.55,
+    "rates_source": "https://www.gov.uk/government/collections/benefit-and-pension-rates",
+    "rates_basis": "in force (policyengine-uk parameters)",
+    "citation": {
+     "title": "Welfare Reform and Work Act 2016, s.11 (four-year freeze of working-age benefits, including the UC standard allowance)",
+     "url": "https://www.legislation.gov.uk/ukpga/2016/7/section/11"
+    },
+    "note": "Working-age benefits, including the UC standard allowance, were frozen."
+   },
+   {
+    "april": "2018",
+    "year": "2018-19",
+    "september_cpi": 3.0,
+    "september_cpi_period": "2017-09",
+    "september_cpi_source": "ONS D7G7, first published",
+    "uc_standard_allowance_rise": 0.0,
+    "uc_standard_allowance_monthly": 317.82,
+    "uc_child_element_rise": null,
+    "basic_state_pension_rise": 2.98,
+    "new_state_pension_rise": 3.01,
+    "new_state_pension_weekly": 164.35,
+    "rates_source": "https://www.gov.uk/government/collections/benefit-and-pension-rates",
+    "rates_basis": "in force (policyengine-uk parameters)",
+    "citation": {
+     "title": "Welfare Reform and Work Act 2016, s.11 (four-year freeze of working-age benefits, including the UC standard allowance)",
+     "url": "https://www.legislation.gov.uk/ukpga/2016/7/section/11"
+    },
+    "note": "Working-age benefits, including the UC standard allowance, were frozen."
+   },
+   {
+    "april": "2019",
+    "year": "2019-20",
+    "september_cpi": 2.4,
+    "september_cpi_period": "2018-09",
+    "september_cpi_source": "ONS D7G7, first published",
+    "uc_standard_allowance_rise": 0.0,
+    "uc_standard_allowance_monthly": 317.82,
+    "uc_child_element_rise": null,
+    "basic_state_pension_rise": 2.58,
+    "new_state_pension_rise": 2.59,
+    "new_state_pension_weekly": 168.6,
+    "rates_source": "https://www.gov.uk/government/collections/benefit-and-pension-rates",
+    "rates_basis": "in force (policyengine-uk parameters)",
+    "citation": {
+     "title": "Welfare Reform and Work Act 2016, s.11 (four-year freeze of working-age benefits, including the UC standard allowance)",
+     "url": "https://www.legislation.gov.uk/ukpga/2016/7/section/11"
+    },
+    "note": "Working-age benefits, including the UC standard allowance, were frozen."
+   },
+   {
+    "april": "2020",
+    "year": "2020-21",
+    "september_cpi": 1.7,
+    "september_cpi_period": "2019-09",
+    "september_cpi_source": "ONS D7G7, first published",
+    "uc_standard_allowance_rise": 1.7,
+    "uc_standard_allowance_monthly": 323.22,
+    "uc_child_element_rise": 1.8,
+    "basic_state_pension_rise": 3.91,
+    "new_state_pension_rise": 3.91,
+    "new_state_pension_weekly": 175.2,
+    "rates_source": "https://www.gov.uk/government/collections/benefit-and-pension-rates",
+    "rates_basis": "in force (policyengine-uk parameters)",
+    "citation": {
+     "title": "The Social Security (Coronavirus) (Further Measures) Regulations 2020, reg. 3",
+     "url": "https://www.legislation.gov.uk/uksi/2020/371/regulation/3/made"
+    },
+    "note": "UC standard allowance shown without the temporary £20 a week uplift (April 2020 to October 2021)."
+   },
+   {
+    "april": "2021",
+    "year": "2021-22",
+    "september_cpi": 0.5,
+    "september_cpi_period": "2020-09",
+    "september_cpi_source": "ONS D7G7, first published",
+    "uc_standard_allowance_rise": 0.5,
+    "uc_standard_allowance_monthly": 324.84,
+    "uc_child_element_rise": 0.53,
+    "basic_state_pension_rise": 2.5,
+    "new_state_pension_rise": 2.51,
+    "new_state_pension_weekly": 179.6,
+    "rates_source": "https://www.gov.uk/government/collections/benefit-and-pension-rates",
+    "rates_basis": "in force (policyengine-uk parameters)",
+    "citation": {
+     "title": "The Social Security (Coronavirus) (Further Measures) Regulations 2020, reg. 3",
+     "url": "https://www.legislation.gov.uk/uksi/2020/371/regulation/3/made"
+    },
+    "note": "UC standard allowance shown without the temporary £20 a week uplift (April 2020 to October 2021)."
+   },
+   {
+    "april": "2022",
+    "year": "2022-23",
+    "september_cpi": 3.1,
+    "september_cpi_period": "2021-09",
+    "september_cpi_source": "ONS D7G7, first published",
+    "uc_standard_allowance_rise": 3.1,
+    "uc_standard_allowance_monthly": 334.91,
+    "uc_child_element_rise": 3.16,
+    "basic_state_pension_rise": 3.09,
+    "new_state_pension_rise": 3.09,
+    "new_state_pension_weekly": 185.15,
+    "rates_source": "https://www.gov.uk/government/collections/benefit-and-pension-rates",
+    "rates_basis": "in force (policyengine-uk parameters)",
+    "citation": {
+     "title": "Social Security (Up-rating of Benefits) Act 2021 (c. 32)",
+     "url": "https://www.legislation.gov.uk/ukpga/2021/32/contents"
+    },
+    "note": "The earnings link was suspended for April 2022: pensions rose by September 2021 CPI (3.1%) and 2.5%, not earnings."
+   },
+   {
+    "april": "2023",
+    "year": "2023-24",
+    "september_cpi": 10.1,
+    "september_cpi_period": "2022-09",
+    "september_cpi_source": "ONS D7G7, first published",
+    "uc_standard_allowance_rise": 10.1,
+    "uc_standard_allowance_monthly": 368.74,
+    "uc_child_element_rise": 10.22,
+    "basic_state_pension_rise": 10.12,
+    "new_state_pension_rise": 10.1,
+    "new_state_pension_weekly": 203.85,
+    "rates_source": "https://www.gov.uk/government/collections/benefit-and-pension-rates",
+    "rates_basis": "in force (policyengine-uk parameters)",
+    "citation": null,
+    "note": null
+   },
+   {
+    "april": "2024",
+    "year": "2024-25",
+    "september_cpi": 6.7,
+    "september_cpi_period": "2023-09",
+    "september_cpi_source": "ONS D7G7, first published",
+    "uc_standard_allowance_rise": 6.7,
+    "uc_standard_allowance_monthly": 393.45,
+    "uc_child_element_rise": 6.8,
+    "basic_state_pension_rise": 8.51,
+    "new_state_pension_rise": 8.51,
+    "new_state_pension_weekly": 221.2,
+    "rates_source": "https://www.gov.uk/government/collections/benefit-and-pension-rates",
+    "rates_basis": "in force (policyengine-uk parameters)",
+    "citation": null,
+    "note": null
+   },
+   {
+    "april": "2025",
+    "year": "2025-26",
+    "september_cpi": 1.7,
+    "september_cpi_period": "2024-09",
+    "september_cpi_source": "ONS D7G7, first published",
+    "uc_standard_allowance_rise": 1.7,
+    "uc_standard_allowance_monthly": 400.14,
+    "uc_child_element_rise": 1.7,
+    "basic_state_pension_rise": 4.1,
+    "new_state_pension_rise": 4.09,
+    "new_state_pension_weekly": 230.25,
+    "rates_source": "https://www.gov.uk/government/collections/benefit-and-pension-rates",
+    "rates_basis": "in force (policyengine-uk parameters)",
+    "citation": null,
+    "note": null
+   },
+   {
+    "april": "2026",
+    "year": "2026-27",
+    "september_cpi": 3.8,
+    "september_cpi_period": "2025-09",
+    "september_cpi_source": "ONS D7G7, first published",
+    "uc_standard_allowance_rise": 6.19,
+    "uc_standard_allowance_monthly": 424.9,
+    "uc_child_element_rise": 3.8,
+    "basic_state_pension_rise": 4.79,
+    "new_state_pension_rise": 4.8,
+    "new_state_pension_weekly": 241.3,
+    "rates_source": "https://www.gov.uk/government/collections/benefit-and-pension-rates",
+    "rates_basis": "in force (policyengine-uk parameters)",
+    "citation": null,
+    "note": "UC standard allowance (Universal Credit Act 2025 s.1): the CPI-only amount, raised by September CPI and then by 2.3%. The uplifts do not compound: each year starts from the CPI-only amount."
+   },
+   {
+    "april": "2027",
+    "year": "2027-28",
+    "september_cpi": 3.5,
+    "september_cpi_period": "2026-09",
+    "september_cpi_source": "ONS D7G7, first published",
+    "uc_standard_allowance_rise": 4.31,
+    "uc_standard_allowance_monthly": 443.21,
+    "uc_child_element_rise": 3.5,
+    "basic_state_pension_rise": 3.89,
+    "new_state_pension_rise": 3.9,
+    "new_state_pension_weekly": 250.7,
+    "rates_source": "https://www.gov.uk/government/publications/benefit-and-pension-rates-2027-to-2028/proposed-benefit-and-pension-rates-2027-to-2028",
+    "rates_basis": "DWP proposed rates",
+    "citation": null,
+    "note": "UC standard allowance (Universal Credit Act 2025 s.1): the CPI-only amount, raised by September CPI and then by 3.1%. The uplifts do not compound: each year starts from the CPI-only amount."
+   }
+  ],
+  "uc_act_2025": {
+   "citation": "Universal Credit Act 2025 (c. 22), section 1",
+   "url": "https://www.legislation.gov.uk/ukpga/2025/22/section/1",
+   "uplift_percent": {
+    "2026-27": 2.3,
+    "2027-28": 3.1,
+    "2028-29": 4.0,
+    "2029-30": 4.8
+   },
+   "rule": "Previous year's CPI-only amount, raised by September CPI, then by the year's uplift; the s.150 review does not apply (s.1(5)).",
+   "standard_allowance": {
+    "SINGLE_YOUNG": {
+     "base_2025_26": 316.98,
+     "path": [
+      {
+       "year": "2026-27",
+       "cpi": 3.8,
+       "uplift": 2.3,
+       "cpi_only": 329.0252,
+       "amount": 336.5928,
+       "amount_rounded": 336.59,
+       "policyengine": 338.58
+      },
+      {
+       "year": "2027-28",
+       "cpi": 3.5,
+       "uplift": 3.1,
+       "cpi_only": 340.5411,
+       "amount": 351.0979,
+       "amount_rounded": 351.1,
+       "policyengine": 353.1701
+      }
+     ]
+    },
+    "SINGLE_OLD": {
+     "base_2025_26": 400.14,
+     "path": [
+      {
+       "year": "2026-27",
+       "cpi": 3.8,
+       "uplift": 2.3,
+       "cpi_only": 415.3453,
+       "amount": 424.8983,
+       "amount_rounded": 424.9,
+       "policyengine": 424.9
+      },
+      {
+       "year": "2027-28",
+       "cpi": 3.5,
+       "uplift": 3.1,
+       "cpi_only": 429.8824,
+       "amount": 443.2088,
+       "amount_rounded": 443.21,
+       "policyengine": 443.2099
+      }
+     ]
+    },
+    "COUPLE_YOUNG": {
+     "base_2025_26": 497.55,
+     "path": [
+      {
+       "year": "2026-27",
+       "cpi": 3.8,
+       "uplift": 2.3,
+       "cpi_only": 516.4569,
+       "amount": 528.3354,
+       "amount_rounded": 528.34,
+       "policyengine": 528.34
+      },
+      {
+       "year": "2027-28",
+       "cpi": 3.5,
+       "uplift": 3.1,
+       "cpi_only": 534.5329,
+       "amount": 551.1034,
+       "amount_rounded": 551.1,
+       "policyengine": 551.1073
+      }
+     ]
+    },
+    "COUPLE_OLD": {
+     "base_2025_26": 628.1,
+     "path": [
+      {
+       "year": "2026-27",
+       "cpi": 3.8,
+       "uplift": 2.3,
+       "cpi_only": 651.9678,
+       "amount": 666.9631,
+       "amount_rounded": 666.96,
+       "policyengine": 666.97
+      },
+      {
+       "year": "2027-28",
+       "cpi": 3.5,
+       "uplift": 3.1,
+       "cpi_only": 674.7867,
+       "amount": 695.7051,
+       "amount_rounded": 695.71,
+       "policyengine": 695.7112
+      }
+     ]
+    }
+   }
+  },
+  "dwp_comparison": {
+   "year": "2027-28",
+   "source": "https://www.gov.uk/government/publications/benefit-and-pension-rates-2027-to-2028/proposed-benefit-and-pension-rates-2027-to-2028",
+   "items": [
+    {
+     "id": "uc_sa_single_young",
+     "label": "UC standard allowance, single under 25 (monthly)",
+     "dwp": 353.87,
+     "policyengine": 353.1701,
+     "difference": -0.6999,
+     "matches": false,
+     "parameter": "gov.dwp.universal_credit.standard_allowance.amount.SINGLE_YOUNG"
+    },
+    {
+     "id": "uc_sa_single_old",
+     "label": "UC standard allowance, single 25 or over (monthly)",
+     "dwp": 443.21,
+     "policyengine": 443.2099,
+     "difference": -0.0001,
+     "matches": true,
+     "parameter": "gov.dwp.universal_credit.standard_allowance.amount.SINGLE_OLD"
+    },
+    {
+     "id": "uc_sa_couple_young",
+     "label": "UC standard allowance, joint, both under 25 (monthly)",
+     "dwp": 551.11,
+     "policyengine": 551.1073,
+     "difference": -0.0027,
+     "matches": true,
+     "parameter": "gov.dwp.universal_credit.standard_allowance.amount.COUPLE_YOUNG"
+    },
+    {
+     "id": "uc_sa_couple_old",
+     "label": "UC standard allowance, joint, one or both 25 or over (monthly)",
+     "dwp": 695.71,
+     "policyengine": 695.7112,
+     "difference": 0.0012,
+     "matches": true,
+     "parameter": "gov.dwp.universal_credit.standard_allowance.amount.COUPLE_OLD"
+    },
+    {
+     "id": "uc_child_first",
+     "label": "UC child element, first child born before 6 April 2017 (monthly)",
+     "dwp": 364.2,
+     "policyengine": 364.1952,
+     "difference": -0.0048,
+     "matches": true,
+     "parameter": "gov.dwp.universal_credit.elements.child.first.higher_amount"
+    },
+    {
+     "id": "uc_child",
+     "label": "UC child element, other children (monthly)",
+     "dwp": 314.58,
+     "policyengine": 314.5774,
+     "difference": -0.0026,
+     "matches": true,
+     "parameter": "gov.dwp.universal_credit.elements.child.amount"
+    },
+    {
+     "id": "new_state_pension",
+     "label": "Full new State Pension (weekly)",
+     "dwp": 250.7,
+     "policyengine": 250.7,
+     "difference": 0.0,
+     "matches": true,
+     "parameter": "gov.dwp.state_pension.new_state_pension.amount"
+    },
+    {
+     "id": "basic_state_pension",
+     "label": "Full basic State Pension (weekly)",
+     "dwp": 192.1,
+     "policyengine": 192.1,
+     "difference": 0.0,
+     "matches": true,
+     "parameter": "gov.dwp.state_pension.basic_state_pension.amount"
+    },
+    {
+     "id": "pc_smg_single",
+     "label": "Pension Credit standard minimum guarantee, single (weekly)",
+     "dwp": 247.3,
+     "policyengine": 247.282,
+     "difference": -0.018,
+     "matches": true,
+     "parameter": "gov.dwp.pension_credit.guarantee_credit.minimum_guarantee.SINGLE"
+    },
+    {
+     "id": "pc_smg_couple",
+     "label": "Pension Credit standard minimum guarantee, couple (weekly)",
+     "dwp": 377.4,
+     "policyengine": 377.4167,
+     "difference": 0.0168,
+     "matches": true,
+     "parameter": "gov.dwp.pension_credit.guarantee_credit.minimum_guarantee.COUPLE"
+    }
+   ]
+  },
+  "example_family": {
+   "description": "Couple, two children aged 8 and 5, one adult earning £20,000 a year, renting privately for £950 a month in Leeds",
+   "open_question": "Composition awaits Vahid's confirmation (PLAN.md open questions)",
+   "years": {
+    "2026-27": {
+     "uc_standard_allowance": 8003.64,
+     "uc_child_element": 7294.56,
+     "uc_housing_costs_element": 9300.0,
+     "universal_credit": 17422.02,
+     "child_benefit": 2337.4,
+     "LHA_cap": 9300.0,
+     "hbai_household_net_income": 38181.02,
+     "unit": "£ a year"
+    },
+    "2027-28": {
+     "uc_standard_allowance": 8348.53,
+     "uc_child_element": 7549.86,
+     "uc_housing_costs_element": 9300.0,
+     "universal_credit": 18120.84,
+     "child_benefit": 2419.21,
+     "LHA_cap": 9300.0,
+     "hbai_household_net_income": 38861.64,
+     "unit": "£ a year"
+    }
+   },
+   "note": "Rent is capped at Universal Credit's Local Housing Allowance for Leeds, 2 bedrooms (a couple with two children under 10 who share): £775.00 a month, held at the April 2024 determination by the 2025 and 2026 Modification Orders. PolicyEngine assumes it stays frozen in 2027-28 (announced, no order made yet). The rent above the cap (£175.00 a month) is not covered.",
+   "lha": {
+    "brma": "Leeds",
+    "category": "2 bedrooms",
+    "uc_monthly_rate": 775.0,
+    "source": "https://www.gov.uk/government/publications/universal-credit-local-housing-allowance-rates",
+    "year": "2027-28",
+    "cap_monthly": 775.0,
+    "rent_monthly": 950.0,
+    "uncovered_rent_monthly": 175.0,
+    "freeze_caveat": {
+     "text": "Universal Credit Local Housing Allowance rates have been held at their April 2024 level since April 2025, by the Rent Officers (Housing Benefit and Universal Credit Functions) (Modification) Orders 2025 and 2026. No order has been made yet for 2027-28; PolicyEngine assumes the rates stay frozen.",
+     "title": "The Rent Officers (Housing Benefit and Universal Credit Functions) (Modification) Order 2026 (SI 2026/5)",
+     "url": "https://www.legislation.gov.uk/uksi/2026/5/made"
+    }
+   }
+  },
+  "dates": {
+   "announced": "2026-10-28",
+   "rates_published": "2026-11-11",
+   "source": "https://www.gov.uk/government/publications/benefit-and-pension-rates-2027-to-2028/proposed-benefit-and-pension-rates-2027-to-2028"
+  }
+ },
+ "triple_lock": {
+  "rule": "The new and basic State Pension rise each April by the highest of September CPI (D7G7), May-July average earnings growth (KAC3, total pay, 3-month average on a year earlier) and 2.5%.",
+  "current": {
+   "april": "2027",
+   "rise": 3.9,
+   "binding": "earnings",
+   "inputs": {
+    "earnings": {
+     "period": "2026-07",
+     "value_used": 3.9,
+     "first_published": 3.9,
+     "second_published": 3.9,
+     "current": 3.9,
+     "revised": false,
+     "basis": "as published in the October release (with September CPI)",
+     "recoverable": true,
+     "source": "ONS KAC3"
+    },
+    "cpi": {
+     "period": "2026-09",
+     "value_used": 3.5,
+     "first_published": 3.5,
+     "second_published": 3.5,
+     "current": 3.5,
+     "revised": false,
+     "basis": "first published",
+     "recoverable": true,
+     "source": "ONS D7G7"
+    },
+    "floor": 2.5
+   },
+   "new_state_pension_before": 241.3,
+   "new_state_pension_after_unrounded": 250.7107,
+   "new_state_pension_after_computed": 250.7,
+   "new_state_pension_after_dwp": 250.7,
+   "rounding": "DWP's amounts match the computed amount rounded to the nearest 5p",
+   "state": "announced",
+   "source": "https://www.gov.uk/government/publications/benefit-and-pension-rates-2027-to-2028/proposed-benefit-and-pension-rates-2027-to-2028"
+  },
+  "history": [
+   {
+    "april": "2012",
+    "cpi_september": {
+     "period": "2011-09",
+     "value_used": 5.2,
+     "first_published": null,
+     "second_published": null,
+     "current": 5.2,
+     "revised": false,
+     "basis": "current estimate (ONS keeps earlier releases only from December 2015)",
+     "recoverable": false,
+     "source": "ONS D7G7"
+    },
+    "earnings_may_july": {
+     "period": "2011-07",
+     "value_used": 2.8,
+     "first_published": null,
+     "second_published": null,
+     "current": 2.8,
+     "revised": false,
+     "basis": "current estimate (ONS keeps earlier releases only from December 2015)",
+     "recoverable": false,
+     "source": "ONS KAC3"
+    },
+    "floor": 2.5,
+    "rule": "triple",
+    "rule_rise": 5.2,
+    "binding": "cpi",
+    "basic_state_pension": 107.45,
+    "new_state_pension": null,
+    "actual_rise_basic": 5.19,
+    "actual_source": "policyengine-uk parameter gov.dwp.state_pension.basic_state_pension.amount (House of Commons Library SN05649)",
+    "matches_rule": null,
+    "in_force": true,
+    "note": null,
+    "citation": null
+   },
+   {
+    "april": "2013",
+    "cpi_september": {
+     "period": "2012-09",
+     "value_used": 2.2,
+     "first_published": null,
+     "second_published": null,
+     "current": 2.2,
+     "revised": false,
+     "basis": "current estimate (ONS keeps earlier releases only from December 2015)",
+     "recoverable": false,
+     "source": "ONS D7G7"
+    },
+    "earnings_may_july": {
+     "period": "2012-07",
+     "value_used": 1.5,
+     "first_published": null,
+     "second_published": null,
+     "current": 1.5,
+     "revised": false,
+     "basis": "current estimate (ONS keeps earlier releases only from December 2015)",
+     "recoverable": false,
+     "source": "ONS KAC3"
+    },
+    "floor": 2.5,
+    "rule": "triple",
+    "rule_rise": 2.5,
+    "binding": "floor",
+    "basic_state_pension": 110.15,
+    "new_state_pension": null,
+    "actual_rise_basic": 2.51,
+    "actual_source": "policyengine-uk parameter gov.dwp.state_pension.basic_state_pension.amount (House of Commons Library SN05649)",
+    "matches_rule": null,
+    "in_force": true,
+    "note": null,
+    "citation": null
+   },
+   {
+    "april": "2014",
+    "cpi_september": {
+     "period": "2013-09",
+     "value_used": 2.7,
+     "first_published": null,
+     "second_published": null,
+     "current": 2.7,
+     "revised": false,
+     "basis": "current estimate (ONS keeps earlier releases only from December 2015)",
+     "recoverable": false,
+     "source": "ONS D7G7"
+    },
+    "earnings_may_july": {
+     "period": "2013-07",
+     "value_used": 1.2,
+     "first_published": null,
+     "second_published": null,
+     "current": 1.2,
+     "revised": false,
+     "basis": "current estimate (ONS keeps earlier releases only from December 2015)",
+     "recoverable": false,
+     "source": "ONS KAC3"
+    },
+    "floor": 2.5,
+    "rule": "triple",
+    "rule_rise": 2.7,
+    "binding": "cpi",
+    "basic_state_pension": 113.1,
+    "new_state_pension": null,
+    "actual_rise_basic": 2.68,
+    "actual_source": "policyengine-uk parameter gov.dwp.state_pension.basic_state_pension.amount (House of Commons Library SN05649)",
+    "matches_rule": null,
+    "in_force": true,
+    "note": null,
+    "citation": null
+   },
+   {
+    "april": "2015",
+    "cpi_september": {
+     "period": "2014-09",
+     "value_used": 1.2,
+     "first_published": null,
+     "second_published": null,
+     "current": 1.2,
+     "revised": false,
+     "basis": "current estimate (ONS keeps earlier releases only from December 2015)",
+     "recoverable": false,
+     "source": "ONS D7G7"
+    },
+    "earnings_may_july": {
+     "period": "2014-07",
+     "value_used": 0.5,
+     "first_published": null,
+     "second_published": null,
+     "current": 0.5,
+     "revised": false,
+     "basis": "current estimate (ONS keeps earlier releases only from December 2015)",
+     "recoverable": false,
+     "source": "ONS KAC3"
+    },
+    "floor": 2.5,
+    "rule": "triple",
+    "rule_rise": 2.5,
+    "binding": "floor",
+    "basic_state_pension": 115.95,
+    "new_state_pension": null,
+    "actual_rise_basic": 2.52,
+    "actual_source": "policyengine-uk parameter gov.dwp.state_pension.basic_state_pension.amount (House of Commons Library SN05649)",
+    "matches_rule": null,
+    "in_force": true,
+    "note": null,
+    "citation": null
+   },
+   {
+    "april": "2016",
+    "cpi_september": {
+     "period": "2015-09",
+     "value_used": -0.1,
+     "first_published": null,
+     "second_published": null,
+     "current": -0.1,
+     "revised": false,
+     "basis": "current estimate (ONS keeps earlier releases only from December 2015)",
+     "recoverable": false,
+     "source": "ONS D7G7"
+    },
+    "earnings_may_july": {
+     "period": "2015-07",
+     "value_used": 2.8,
+     "first_published": null,
+     "second_published": null,
+     "current": 2.8,
+     "revised": false,
+     "basis": "current estimate (ONS keeps earlier releases only from December 2015)",
+     "recoverable": false,
+     "source": "ONS KAC3"
+    },
+    "floor": 2.5,
+    "rule": "triple",
+    "rule_rise": 2.8,
+    "binding": "earnings",
+    "basic_state_pension": 119.3,
+    "new_state_pension": 155.65,
+    "actual_rise_basic": 2.89,
+    "actual_source": "policyengine-uk parameter gov.dwp.state_pension.basic_state_pension.amount (House of Commons Library SN05649)",
+    "matches_rule": null,
+    "in_force": true,
+    "note": null,
+    "citation": null
+   },
+   {
+    "april": "2017",
+    "cpi_september": {
+     "period": "2016-09",
+     "value_used": 1.0,
+     "first_published": 1.0,
+     "second_published": 1.0,
+     "current": 1.0,
+     "revised": false,
+     "basis": "first published",
+     "recoverable": true,
+     "source": "ONS D7G7"
+    },
+    "earnings_may_july": {
+     "period": "2016-07",
+     "value_used": 2.4,
+     "first_published": 2.3,
+     "second_published": 2.4,
+     "current": 2.5,
+     "revised": true,
+     "basis": "as published in the October release (with September CPI)",
+     "recoverable": true,
+     "source": "ONS KAC3"
+    },
+    "floor": 2.5,
+    "rule": "triple",
+    "rule_rise": 2.5,
+    "binding": "floor",
+    "basic_state_pension": 122.3,
+    "new_state_pension": 159.55,
+    "actual_rise_basic": 2.51,
+    "actual_source": "policyengine-uk parameter gov.dwp.state_pension.basic_state_pension.amount (House of Commons Library SN05649)",
+    "matches_rule": true,
+    "in_force": true,
+    "note": null,
+    "citation": null
+   },
+   {
+    "april": "2018",
+    "cpi_september": {
+     "period": "2017-09",
+     "value_used": 3.0,
+     "first_published": 3.0,
+     "second_published": 3.0,
+     "current": 3.0,
+     "revised": false,
+     "basis": "first published",
+     "recoverable": true,
+     "source": "ONS D7G7"
+    },
+    "earnings_may_july": {
+     "period": "2017-07",
+     "value_used": 2.2,
+     "first_published": 2.1,
+     "second_published": 2.2,
+     "current": 2.2,
+     "revised": false,
+     "basis": "as published in the October release (with September CPI)",
+     "recoverable": true,
+     "source": "ONS KAC3"
+    },
+    "floor": 2.5,
+    "rule": "triple",
+    "rule_rise": 3.0,
+    "binding": "cpi",
+    "basic_state_pension": 125.95,
+    "new_state_pension": 164.35,
+    "actual_rise_basic": 2.98,
+    "actual_source": "policyengine-uk parameter gov.dwp.state_pension.basic_state_pension.amount (House of Commons Library SN05649)",
+    "matches_rule": true,
+    "in_force": true,
+    "note": null,
+    "citation": null
+   },
+   {
+    "april": "2019",
+    "cpi_september": {
+     "period": "2018-09",
+     "value_used": 2.4,
+     "first_published": 2.4,
+     "second_published": 2.4,
+     "current": 2.4,
+     "revised": false,
+     "basis": "first published",
+     "recoverable": true,
+     "source": "ONS D7G7"
+    },
+    "earnings_may_july": {
+     "period": "2018-07",
+     "value_used": 2.6,
+     "first_published": 2.6,
+     "second_published": 2.6,
+     "current": 2.7,
+     "revised": true,
+     "basis": "as published in the October release (with September CPI)",
+     "recoverable": true,
+     "source": "ONS KAC3"
+    },
+    "floor": 2.5,
+    "rule": "triple",
+    "rule_rise": 2.6,
+    "binding": "earnings",
+    "basic_state_pension": 129.2,
+    "new_state_pension": 168.6,
+    "actual_rise_basic": 2.58,
+    "actual_source": "policyengine-uk parameter gov.dwp.state_pension.basic_state_pension.amount (House of Commons Library SN05649)",
+    "matches_rule": true,
+    "in_force": true,
+    "note": null,
+    "citation": null
+   },
+   {
+    "april": "2020",
+    "cpi_september": {
+     "period": "2019-09",
+     "value_used": 1.7,
+     "first_published": 1.7,
+     "second_published": 1.7,
+     "current": 1.7,
+     "revised": false,
+     "basis": "first published",
+     "recoverable": true,
+     "source": "ONS D7G7"
+    },
+    "earnings_may_july": {
+     "period": "2019-07",
+     "value_used": 3.9,
+     "first_published": 4.0,
+     "second_published": 3.9,
+     "current": 4.0,
+     "revised": true,
+     "basis": "as published in the October release (with September CPI)",
+     "recoverable": true,
+     "source": "ONS KAC3"
+    },
+    "floor": 2.5,
+    "rule": "triple",
+    "rule_rise": 3.9,
+    "binding": "earnings",
+    "basic_state_pension": 134.25,
+    "new_state_pension": 175.2,
+    "actual_rise_basic": 3.91,
+    "actual_source": "policyengine-uk parameter gov.dwp.state_pension.basic_state_pension.amount (House of Commons Library SN05649)",
+    "matches_rule": true,
+    "in_force": true,
+    "note": null,
+    "citation": null
+   },
+   {
+    "april": "2021",
+    "cpi_september": {
+     "period": "2020-09",
+     "value_used": 0.5,
+     "first_published": 0.5,
+     "second_published": 0.5,
+     "current": 0.5,
+     "revised": false,
+     "basis": "first published",
+     "recoverable": true,
+     "source": "ONS D7G7"
+    },
+    "earnings_may_july": {
+     "period": "2020-07",
+     "value_used": -1.0,
+     "first_published": -1.0,
+     "second_published": -1.0,
+     "current": -0.9,
+     "revised": true,
+     "basis": "as published in the October release (with September CPI)",
+     "recoverable": true,
+     "source": "ONS KAC3"
+    },
+    "floor": 2.5,
+    "rule": "triple",
+    "rule_rise": 2.5,
+    "binding": "floor",
+    "basic_state_pension": 137.6,
+    "new_state_pension": 179.6,
+    "actual_rise_basic": 2.5,
+    "actual_source": "policyengine-uk parameter gov.dwp.state_pension.basic_state_pension.amount (House of Commons Library SN05649)",
+    "matches_rule": true,
+    "in_force": true,
+    "note": null,
+    "citation": null
+   },
+   {
+    "april": "2022",
+    "cpi_september": {
+     "period": "2021-09",
+     "value_used": 3.1,
+     "first_published": 3.1,
+     "second_published": 3.1,
+     "current": 3.1,
+     "revised": false,
+     "basis": "first published",
+     "recoverable": true,
+     "source": "ONS D7G7"
+    },
+    "earnings_may_july": {
+     "period": "2021-07",
+     "value_used": 8.3,
+     "first_published": 8.3,
+     "second_published": 8.3,
+     "current": 8.4,
+     "revised": true,
+     "basis": "as published in the October release (with September CPI)",
+     "recoverable": true,
+     "source": "ONS KAC3"
+    },
+    "floor": 2.5,
+    "rule": "cpi_or_floor",
+    "rule_rise": 3.1,
+    "binding": "cpi",
+    "basic_state_pension": 141.85,
+    "new_state_pension": 185.15,
+    "actual_rise_basic": 3.09,
+    "actual_source": "policyengine-uk parameter gov.dwp.state_pension.basic_state_pension.amount (House of Commons Library SN05649)",
+    "matches_rule": true,
+    "in_force": true,
+    "note": "The earnings link was suspended for April 2022: pensions rose by September 2021 CPI (3.1%) and 2.5%, not earnings.",
+    "citation": {
+     "title": "Social Security (Up-rating of Benefits) Act 2021 (c. 32)",
+     "url": "https://www.legislation.gov.uk/ukpga/2021/32/contents"
+    }
+   },
+   {
+    "april": "2023",
+    "cpi_september": {
+     "period": "2022-09",
+     "value_used": 10.1,
+     "first_published": 10.1,
+     "second_published": 10.1,
+     "current": 10.1,
+     "revised": false,
+     "basis": "first published",
+     "recoverable": true,
+     "source": "ONS D7G7"
+    },
+    "earnings_may_july": {
+     "period": "2022-07",
+     "value_used": 5.5,
+     "first_published": 5.5,
+     "second_published": 5.5,
+     "current": 5.5,
+     "revised": false,
+     "basis": "as published in the October release (with September CPI)",
+     "recoverable": true,
+     "source": "ONS KAC3"
+    },
+    "floor": 2.5,
+    "rule": "triple",
+    "rule_rise": 10.1,
+    "binding": "cpi",
+    "basic_state_pension": 156.2,
+    "new_state_pension": 203.85,
+    "actual_rise_basic": 10.12,
+    "actual_source": "policyengine-uk parameter gov.dwp.state_pension.basic_state_pension.amount (House of Commons Library SN05649)",
+    "matches_rule": true,
+    "in_force": true,
+    "note": null,
+    "citation": null
+   },
+   {
+    "april": "2024",
+    "cpi_september": {
+     "period": "2023-09",
+     "value_used": 6.7,
+     "first_published": 6.7,
+     "second_published": 6.7,
+     "current": 6.7,
+     "revised": false,
+     "basis": "first published",
+     "recoverable": true,
+     "source": "ONS D7G7"
+    },
+    "earnings_may_july": {
+     "period": "2023-07",
+     "value_used": 8.5,
+     "first_published": 8.5,
+     "second_published": 8.5,
+     "current": 8.5,
+     "revised": false,
+     "basis": "as published in the October release (with September CPI)",
+     "recoverable": true,
+     "source": "ONS KAC3"
+    },
+    "floor": 2.5,
+    "rule": "triple",
+    "rule_rise": 8.5,
+    "binding": "earnings",
+    "basic_state_pension": 169.5,
+    "new_state_pension": 221.2,
+    "actual_rise_basic": 8.51,
+    "actual_source": "policyengine-uk parameter gov.dwp.state_pension.basic_state_pension.amount (House of Commons Library SN05649)",
+    "matches_rule": true,
+    "in_force": true,
+    "note": null,
+    "citation": null
+   },
+   {
+    "april": "2025",
+    "cpi_september": {
+     "period": "2024-09",
+     "value_used": 1.7,
+     "first_published": 1.7,
+     "second_published": 1.7,
+     "current": 1.7,
+     "revised": false,
+     "basis": "first published",
+     "recoverable": true,
+     "source": "ONS D7G7"
+    },
+    "earnings_may_july": {
+     "period": "2024-07",
+     "value_used": 4.1,
+     "first_published": 4.0,
+     "second_published": 4.1,
+     "current": 4.4,
+     "revised": true,
+     "basis": "as published in the October release (with September CPI)",
+     "recoverable": true,
+     "source": "ONS KAC3"
+    },
+    "floor": 2.5,
+    "rule": "triple",
+    "rule_rise": 4.1,
+    "binding": "earnings",
+    "basic_state_pension": 176.45,
+    "new_state_pension": 230.25,
+    "actual_rise_basic": 4.1,
+    "actual_source": "policyengine-uk parameter gov.dwp.state_pension.basic_state_pension.amount (House of Commons Library SN05649)",
+    "matches_rule": true,
+    "in_force": true,
+    "note": null,
+    "citation": null
+   },
+   {
+    "april": "2026",
+    "cpi_september": {
+     "period": "2025-09",
+     "value_used": 3.8,
+     "first_published": 3.8,
+     "second_published": 3.8,
+     "current": 3.8,
+     "revised": false,
+     "basis": "first published",
+     "recoverable": true,
+     "source": "ONS D7G7"
+    },
+    "earnings_may_july": {
+     "period": "2025-07",
+     "value_used": 4.8,
+     "first_published": 4.7,
+     "second_published": 4.8,
+     "current": 4.8,
+     "revised": false,
+     "basis": "as published in the October release (with September CPI)",
+     "recoverable": true,
+     "source": "ONS KAC3"
+    },
+    "floor": 2.5,
+    "rule": "triple",
+    "rule_rise": 4.8,
+    "binding": "earnings",
+    "basic_state_pension": 184.9,
+    "new_state_pension": 241.3,
+    "actual_rise_basic": 4.79,
+    "actual_source": "policyengine-uk parameter gov.dwp.state_pension.basic_state_pension.amount (House of Commons Library SN05649)",
+    "matches_rule": true,
+    "in_force": true,
+    "note": null,
+    "citation": null
+   },
+   {
+    "april": "2027",
+    "cpi_september": {
+     "period": "2026-09",
+     "value_used": 3.5,
+     "first_published": 3.5,
+     "second_published": 3.5,
+     "current": 3.5,
+     "revised": false,
+     "basis": "first published",
+     "recoverable": true,
+     "source": "ONS D7G7"
+    },
+    "earnings_may_july": {
+     "period": "2026-07",
+     "value_used": 3.9,
+     "first_published": 3.9,
+     "second_published": 3.9,
+     "current": 3.9,
+     "revised": false,
+     "basis": "as published in the October release (with September CPI)",
+     "recoverable": true,
+     "source": "ONS KAC3"
+    },
+    "floor": 2.5,
+    "rule": "triple",
+    "rule_rise": 3.9,
+    "binding": "earnings",
+    "basic_state_pension": 192.1,
+    "new_state_pension": 250.7,
+    "actual_rise_basic": 3.89,
+    "actual_source": "policyengine-uk parameter gov.dwp.state_pension.basic_state_pension.amount (House of Commons Library SN05649)",
+    "matches_rule": true,
+    "in_force": false,
+    "note": null,
+    "citation": null
+   }
+  ],
+  "projection": {
+   "april": "2028",
+   "label": "latest readings, not the inputs",
+   "cpi_latest": {
+    "period": "2026-10",
+    "value": 3.6
+   },
+   "earnings_latest": {
+    "period": "2026-09",
+    "value": 3.6
+   },
+   "rise": 3.6,
+   "binding": "earnings",
+   "new_state_pension_projected": 259.75,
+   "inputs_due": {
+    "earnings": "September 2027 (May to July 2027)",
+    "cpi": "October 2027 (September 2027)"
+   }
+  }
+ },
+ "content_hash": "sha256:b243f80505586a07c6ba1a685624ed0ed5d7bc278707fe9e68cefe8ad8f0a414",
+ "generated_at": "2026-12-14T12:07:42Z"
+}

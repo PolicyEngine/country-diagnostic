@@ -1,0 +1,53 @@
+[project]
+name = "country_diagnostic_data"
+version = "0.1.0"
+description = "Data pipeline for PolicyEngine's UK economy tracker: fetches public statistics and writes public/data"
+readme = "pipeline/README.md"
+requires-python = ">=3.13"
+license = { text = "MIT" }
+authors = [{ name = "PolicyEngine", email = "hello@policyengine.org" }]
+dependencies = [
+    "httpx==0.29.0",
+    "jsonschema==4.26.0",
+    "openpyxl==3.1.5",
+    "python-calamine==0.10.0",
+    "pyyaml==6.0.4",
+]
+
+[project.scripts]
+country-diagnostic-data = "country_diagnostic_data.cli:main"
+
+[project.optional-dependencies]
+households = [
+    "policyengine[uk]==6.28.0",
+]
+fiscal-drag = [
+    "modal==1.7.0",
+]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["pipeline"]
+include = ["country_diagnostic_data*"]
+
+[tool.pytest.ini_options]
+testpaths = ["pipeline/tests"]
+addopts = "-q --tb=short"
+markers = ["policyengine: needs the households extra (policyengine[uk])"]
+
+[tool.ruff]
+target-version = "py313"
+extend-exclude = ["node_modules", ".next"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "B"]
+ignore = ["E501"]  # the formatter sets line length; long strings stay whole
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "ruff==0.17.7",
+]

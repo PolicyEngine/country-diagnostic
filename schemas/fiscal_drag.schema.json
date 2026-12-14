@@ -1,0 +1,242 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://policyengine.org/uk/economy/schemas/fiscal_drag.schema.json",
+  "title": "fiscal_drag",
+  "type": "object",
+  "required": [
+    "status",
+    "tax_year",
+    "thresholds",
+    "extra",
+    "counterfactual",
+    "policyengine"
+  ],
+  "properties": {
+    "status": {
+      "enum": [
+        "pending",
+        "ready"
+      ]
+    },
+    "tax_year": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "thresholds": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "year": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$"
+          },
+          "personal_allowance": {
+            "type": "number"
+          },
+          "higher_rate": {
+            "type": "number"
+          },
+          "earnings_index": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "personal_allowance_gbp": {
+            "type": "number"
+          },
+          "higher_rate_gbp": {
+            "type": "number"
+          },
+          "earnings_gbp_week": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "earnings_months": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "year",
+          "personal_allowance",
+          "higher_rate",
+          "earnings_index",
+          "personal_allowance_gbp",
+          "higher_rate_gbp",
+          "earnings_gbp_week",
+          "earnings_months"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "extra": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "taxpayers": {
+              "type": "number"
+            },
+            "higher_rate_taxpayers": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "taxpayers",
+            "higher_rate_taxpayers"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "counts": {
+      "type": "object",
+      "properties": {
+        "frozen": {
+          "type": "object",
+          "properties": {
+            "taxpayers": {
+              "type": "number"
+            },
+            "higher_rate_taxpayers": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "taxpayers",
+            "higher_rate_taxpayers"
+          ],
+          "additionalProperties": false
+        },
+        "cpi_uprated": {
+          "type": "object",
+          "properties": {
+            "taxpayers": {
+              "type": "number"
+            },
+            "higher_rate_taxpayers": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "taxpayers",
+            "higher_rate_taxpayers"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "frozen",
+        "cpi_uprated"
+      ],
+      "additionalProperties": false
+    },
+    "counterfactual_thresholds": {
+      "type": "object"
+    },
+    "counterfactual": {
+      "type": "string"
+    },
+    "caveat": {
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    },
+    "dataset": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "policyengine": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "version": {
+              "type": "string"
+            },
+            "policyengine_uk": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "version",
+            "policyengine_uk"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "generated_at": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "if": {
+    "properties": {
+      "status": {
+        "const": "ready"
+      }
+    }
+  },
+  "then": {
+    "required": [
+      "counts",
+      "dataset",
+      "generated_at"
+    ],
+    "properties": {
+      "thresholds": {
+        "minItems": 1
+      },
+      "extra": {
+        "type": "object",
+        "properties": {
+          "taxpayers": {
+            "type": "number"
+          },
+          "higher_rate_taxpayers": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "taxpayers",
+          "higher_rate_taxpayers"
+        ],
+        "additionalProperties": false
+      },
+      "tax_year": {
+        "type": "string"
+      },
+      "policyengine": {
+        "type": "object"
+      }
+    }
+  }
+}

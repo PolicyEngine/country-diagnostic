@@ -1,0 +1,947 @@
+{
+ "product": "UK economy tracker",
+ "country": "uk",
+ "data_through": {
+  "prices": "October 2026",
+  "jobs": "July to September 2026",
+  "pay": "July to September 2026",
+  "growth": "October 2026",
+  "money_housing": "November 2026",
+  "public_finances": "October 2026"
+ },
+ "data_through_period": {
+  "prices": "2026-10",
+  "jobs": "2026-08",
+  "pay": "2026-09",
+  "growth": "2026-10",
+  "money_housing": "2026-11",
+  "public_finances": "2026-10"
+ },
+ "baseline": {
+  "default": "2016-19",
+  "windows": {
+   "2016-19": {
+    "start": "2016-01",
+    "end": "2019-12"
+   },
+   "2015-19": {
+    "start": "2015-01",
+    "end": "2019-12"
+   },
+   "2010-19": {
+    "start": "2010-01",
+    "end": "2019-12"
+   }
+  },
+  "sd_ddof": 1,
+  "min_observations": {
+   "M": 24,
+   "Q": 8
+  },
+  "clamp": 3.0
+ },
+ "policyengine": {
+  "version": "6.28.0",
+  "policyengine_uk": "3.0.1"
+ },
+ "sources": [
+  {
+   "id": "cpi",
+   "label": "CPI, 12-month rate",
+   "publisher": "ONS",
+   "last_release": "2026-11-18",
+   "next_release": "2026-12-16",
+   "data_through": "2026-10",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "cpi_index",
+   "label": "CPI index (2015=100)",
+   "publisher": "ONS",
+   "last_release": "2026-11-18",
+   "next_release": "2026-12-16",
+   "data_through": "2026-10",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "cpih",
+   "label": "CPIH, 12-month rate",
+   "publisher": "ONS",
+   "last_release": "2026-11-18",
+   "next_release": "2026-12-16",
+   "data_through": "2026-10",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "rpi",
+   "label": "RPI, 12-month rate",
+   "publisher": "ONS",
+   "last_release": "2026-11-18",
+   "next_release": "2026-12-16",
+   "data_through": "2026-10",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "core_cpi",
+   "label": "CPI excluding energy, food, alcohol and tobacco, 12-month rate",
+   "publisher": "ONS",
+   "last_release": "2026-11-18",
+   "next_release": "2026-12-16",
+   "data_through": "2026-10",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "cpi_services",
+   "label": "CPI services, 12-month rate",
+   "publisher": "ONS",
+   "last_release": "2026-11-18",
+   "next_release": "2026-12-16",
+   "data_through": "2026-10",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "cpi_goods",
+   "label": "CPI goods, 12-month rate",
+   "publisher": "ONS",
+   "last_release": "2026-11-18",
+   "next_release": "2026-12-16",
+   "data_through": "2026-10",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "cpi_food",
+   "label": "CPI food and non-alcoholic beverages, 12-month rate",
+   "publisher": "ONS",
+   "last_release": "2026-11-18",
+   "next_release": "2026-12-16",
+   "data_through": "2026-10",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "cpi_energy",
+   "label": "CPI electricity, gas and other fuels, 12-month rate",
+   "publisher": "ONS",
+   "last_release": "2026-11-18",
+   "next_release": "2026-12-16",
+   "data_through": "2026-10",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "cpi_motor_fuel",
+   "label": "CPI fuels and lubricants, 12-month rate",
+   "publisher": "ONS",
+   "last_release": "2026-11-18",
+   "next_release": "2026-12-16",
+   "data_through": "2026-10",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "cpi_rents",
+   "label": "CPI actual rents for housing, 12-month rate",
+   "publisher": "ONS",
+   "last_release": "2026-11-18",
+   "next_release": "2026-12-16",
+   "data_through": "2026-10",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "ppi_output",
+   "label": "Output prices, manufactured products, change on a year earlier",
+   "publisher": "ONS",
+   "last_release": "2026-11-18",
+   "next_release": "2026-12-16",
+   "data_through": "2026-10",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "ppi_input",
+   "label": "Input prices, manufacturing, change on a year earlier",
+   "publisher": "ONS",
+   "last_release": "2026-11-18",
+   "next_release": "2026-12-16",
+   "data_through": "2026-10",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "import_prices",
+   "label": "Import prices, total trade, change on a year earlier",
+   "publisher": "ONS",
+   "last_release": "2026-11-18",
+   "next_release": "2026-12-16",
+   "data_through": "2026-10",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "ias_expect",
+   "label": "Public's expected inflation over the next 12 months (median)",
+   "publisher": "Bank of England / Ipsos",
+   "last_release": null,
+   "next_release": null,
+   "data_through": "2026-11",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "dmp_price_expect",
+   "label": "Firms' expected own-price growth over the next year (3-month average)",
+   "publisher": "Decision Maker Panel (Bank of England, Stanford, Nottingham)",
+   "last_release": null,
+   "next_release": null,
+   "data_through": "2026-11",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "hci_all",
+   "label": "Household Costs Indices, all households, 12-month rate",
+   "publisher": "ONS",
+   "last_release": "2026-11-27",
+   "next_release": "2027-02-25",
+   "data_through": "2026-09",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "hci_decile_1",
+   "label": "Household Costs Indices, lowest-income tenth, 12-month rate",
+   "publisher": "ONS",
+   "last_release": "2026-11-27",
+   "next_release": "2027-02-25",
+   "data_through": "2026-09",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "hci_decile_10",
+   "label": "Household Costs Indices, highest-income tenth, 12-month rate",
+   "publisher": "ONS",
+   "last_release": "2026-11-27",
+   "next_release": "2027-02-25",
+   "data_through": "2026-09",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "hci_retired",
+   "label": "Household Costs Indices, retired households, 12-month rate",
+   "publisher": "ONS",
+   "last_release": "2026-11-27",
+   "next_release": "2027-02-25",
+   "data_through": "2026-09",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "hci_private_renter",
+   "label": "Household Costs Indices, private renters, 12-month rate",
+   "publisher": "ONS",
+   "last_release": "2026-11-27",
+   "next_release": "2027-02-25",
+   "data_through": "2026-09",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "emp_rate",
+   "label": "Employment rate, 16-64",
+   "publisher": "ONS",
+   "last_release": "2026-11-17",
+   "next_release": "2026-12-15",
+   "data_through": "2026-08",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "payrolled",
+   "label": "Payrolled employees, change on a year earlier",
+   "publisher": "ONS / HMRC",
+   "last_release": "2026-11-17",
+   "next_release": "2026-12-15",
+   "data_through": "2026-10",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "unemp_rate",
+   "label": "Unemployment rate, 16 and over",
+   "publisher": "ONS",
+   "last_release": "2026-11-17",
+   "next_release": "2026-12-15",
+   "data_through": "2026-08",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "unemp_level",
+   "label": "Unemployed, 16 and over (thousands)",
+   "publisher": "ONS",
+   "last_release": "2026-11-17",
+   "next_release": "2026-12-15",
+   "data_through": "2026-08",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "claimant",
+   "label": "Claimant count, change on a year earlier",
+   "publisher": "ONS / DWP",
+   "last_release": "2026-11-17",
+   "next_release": "2026-12-15",
+   "data_through": "2026-10",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "youth_unemp",
+   "label": "Unemployment rate, 16-24",
+   "publisher": "ONS",
+   "last_release": "2026-11-17",
+   "next_release": "2026-12-15",
+   "data_through": "2026-08",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "inact_rate",
+   "label": "Economic inactivity rate, 16-64",
+   "publisher": "ONS",
+   "last_release": "2026-11-17",
+   "next_release": "2026-12-15",
+   "data_through": "2026-08",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "lt_sick",
+   "label": "Inactive because long-term sick, 16-64, change on a year earlier (thousands)",
+   "publisher": "ONS",
+   "last_release": "2026-11-17",
+   "next_release": "2026-12-15",
+   "data_through": "2026-08",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "vacancies",
+   "label": "Vacancies (thousands)",
+   "publisher": "ONS",
+   "last_release": "2026-11-17",
+   "next_release": "2026-12-15",
+   "data_through": "2026-09",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "v_u",
+   "label": "Vacancies per unemployed person",
+   "publisher": "PolicyEngine from ONS",
+   "last_release": "2026-11-17",
+   "next_release": "2026-12-15",
+   "data_through": "2026-08",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "redund",
+   "label": "Redundancy rate (per 1,000 employees)",
+   "publisher": "ONS",
+   "last_release": "2026-11-17",
+   "next_release": "2026-12-15",
+   "data_through": "2026-08",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "awe_total",
+   "label": "Average weekly earnings, total pay, 3-month average on a year earlier",
+   "publisher": "ONS",
+   "last_release": "2026-11-17",
+   "next_release": "2026-12-15",
+   "data_through": "2026-09",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "awe_regular",
+   "label": "Average weekly earnings, regular pay, 3-month average on a year earlier",
+   "publisher": "ONS",
+   "last_release": "2026-11-17",
+   "next_release": "2026-12-15",
+   "data_through": "2026-09",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "awe_private",
+   "label": "Regular pay growth, private sector",
+   "publisher": "ONS",
+   "last_release": "2026-11-17",
+   "next_release": "2026-12-15",
+   "data_through": "2026-09",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "awe_public",
+   "label": "Regular pay growth, public sector",
+   "publisher": "ONS",
+   "last_release": "2026-11-17",
+   "next_release": "2026-12-15",
+   "data_through": "2026-09",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "awe_total_level",
+   "label": "Average weekly earnings, total pay (£ a week)",
+   "publisher": "PolicyEngine from HMLR and ONS",
+   "last_release": "2026-11-17",
+   "next_release": "2026-12-15",
+   "data_through": "2026-09",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "rti_median_pay",
+   "label": "Median monthly pay, payrolled employees, change on a year earlier",
+   "publisher": "ONS / HMRC",
+   "last_release": "2026-11-17",
+   "next_release": "2026-12-15",
+   "data_through": "2026-10",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "real_regular",
+   "label": "Real regular pay growth (deflated by CPIH)",
+   "publisher": "ONS",
+   "last_release": "2026-11-17",
+   "next_release": "2026-12-15",
+   "data_through": "2026-09",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "real_total",
+   "label": "Real total pay growth (deflated by CPIH)",
+   "publisher": "ONS",
+   "last_release": "2026-11-17",
+   "next_release": "2026-12-15",
+   "data_through": "2026-09",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "rhdi_ph",
+   "label": "Real household disposable income per head, change on a year earlier",
+   "publisher": "ONS",
+   "last_release": "2026-09-29",
+   "next_release": "2026-12-22",
+   "data_through": "2026-Q2",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "saving_ratio",
+   "label": "Household saving ratio",
+   "publisher": "ONS",
+   "last_release": "2026-09-29",
+   "next_release": "2026-12-22",
+   "data_through": "2026-Q2",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "gdp_3m3m",
+   "label": "Monthly GDP, 3 months on the previous 3 months",
+   "publisher": "ONS",
+   "last_release": "2026-12-11",
+   "next_release": "2027-01-15",
+   "data_through": "2026-10",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "gdp_index",
+   "label": "Monthly GDP, change on a year earlier",
+   "publisher": "ONS",
+   "last_release": "2026-12-11",
+   "next_release": "2027-01-15",
+   "data_through": "2026-10",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "services",
+   "label": "Services output, 3 months on the previous 3 months",
+   "publisher": "ONS",
+   "last_release": "2026-12-11",
+   "next_release": "2027-01-15",
+   "data_through": "2026-10",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "production",
+   "label": "Production output, 3 months on the previous 3 months",
+   "publisher": "ONS",
+   "last_release": "2026-12-11",
+   "next_release": "2027-01-15",
+   "data_through": "2026-10",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "construction",
+   "label": "Construction output, 3 months on the previous 3 months",
+   "publisher": "ONS",
+   "last_release": "2026-12-11",
+   "next_release": "2027-01-15",
+   "data_through": "2026-10",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "gdp_qoq",
+   "label": "Real GDP, quarter on quarter",
+   "publisher": "ONS",
+   "last_release": "2026-11-12",
+   "next_release": "2026-12-22",
+   "data_through": "2026-Q3",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "gdp_level",
+   "label": "Real GDP, chained volume measure (£ million)",
+   "publisher": "ONS",
+   "last_release": "2026-11-12",
+   "next_release": "2026-12-22",
+   "data_through": "2026-Q3",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "gdp_annual",
+   "label": "Real GDP, calendar-year growth",
+   "publisher": "ONS",
+   "last_release": "2026-11-12",
+   "next_release": "2026-12-22",
+   "data_through": "2025",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "gdp_ph",
+   "label": "Real GDP per head, quarter on quarter",
+   "publisher": "ONS",
+   "last_release": "2026-11-12",
+   "next_release": "2026-12-22",
+   "data_through": "2026-Q3",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "retail",
+   "label": "Retail sales volume, 3 months on the previous 3 months (Great Britain)",
+   "publisher": "ONS",
+   "last_release": "2026-11-20",
+   "next_release": "2026-12-18",
+   "data_through": "2026-10",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "hh_consumption",
+   "label": "Household consumption, chained volume, change on a year earlier",
+   "publisher": "ONS",
+   "last_release": "2026-11-12",
+   "next_release": "2026-12-22",
+   "data_through": "2026-Q3",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "business_inv",
+   "label": "Business investment, chained volume, change on a year earlier",
+   "publisher": "ONS",
+   "last_release": "2026-11-12",
+   "next_release": "2026-12-22",
+   "data_through": "2026-Q3",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "insolvencies",
+   "label": "Company insolvencies, England and Wales, 3 months to date on a year earlier",
+   "publisher": "Insolvency Service",
+   "last_release": "2026-11-17",
+   "next_release": null,
+   "data_through": "2026-10",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "bank_rate",
+   "label": "Bank Rate, change on a year earlier (percentage points)",
+   "publisher": "Bank of England",
+   "last_release": null,
+   "next_release": null,
+   "data_through": "2026-11",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "gilt_2y",
+   "label": "2-year gilt yield (nominal spot, month end)",
+   "publisher": "Bank of England",
+   "last_release": null,
+   "next_release": null,
+   "data_through": "2026-11",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "gilt_10y",
+   "label": "10-year gilt yield (nominal par, month end)",
+   "publisher": "Bank of England",
+   "last_release": null,
+   "next_release": null,
+   "data_through": "2026-11",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "mort_2y",
+   "label": "Quoted 2-year fixed mortgage rate, 75% loan to value",
+   "publisher": "Bank of England",
+   "last_release": null,
+   "next_release": null,
+   "data_through": "2026-11",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "mort_5y",
+   "label": "Quoted 5-year fixed mortgage rate, 75% loan to value",
+   "publisher": "Bank of England",
+   "last_release": null,
+   "next_release": null,
+   "data_through": "2026-11",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "mort_eff",
+   "label": "Average interest rate on loans secured on dwellings to households (weighted average)",
+   "publisher": "Bank of England",
+   "last_release": null,
+   "next_release": null,
+   "data_through": "2026-10",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "mort_approvals",
+   "label": "Mortgage approvals for house purchase",
+   "publisher": "Bank of England",
+   "last_release": null,
+   "next_release": null,
+   "data_through": "2026-10",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "mort_arrears",
+   "label": "Mortgage balances in arrears, share of all loan balances",
+   "publisher": "Bank of England / FCA",
+   "last_release": null,
+   "next_release": null,
+   "data_through": "2026-Q3",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "cons_credit",
+   "label": "Consumer credit outstanding, change on a year earlier",
+   "publisher": "Bank of England",
+   "last_release": null,
+   "next_release": null,
+   "data_through": "2026-10",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "cons_credit_flow",
+   "label": "Net consumer credit lending (£ million, seasonally adjusted)",
+   "publisher": "Bank of England",
+   "last_release": null,
+   "next_release": null,
+   "data_through": "2026-10",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "saving_rate_instant",
+   "label": "Quoted instant-access savings rate",
+   "publisher": "Bank of England",
+   "last_release": null,
+   "next_release": null,
+   "data_through": "2026-11",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "saving_rate_1y",
+   "label": "Quoted 1-year fixed-rate bond rate",
+   "publisher": "Bank of England",
+   "last_release": null,
+   "next_release": null,
+   "data_through": "2026-11",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "hpi",
+   "label": "UK House Price Index, average price, change on a year earlier",
+   "publisher": "HM Land Registry / ONS",
+   "last_release": null,
+   "next_release": null,
+   "data_through": "2026-09",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "afford",
+   "label": "Average house price relative to annual average earnings",
+   "publisher": "PolicyEngine from HM Land Registry and ONS",
+   "last_release": null,
+   "next_release": null,
+   "data_through": "2026-09",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "pipr",
+   "label": "Private rents (PIPR), UK, change on a year earlier",
+   "publisher": "ONS",
+   "last_release": "2026-11-18",
+   "next_release": "2026-12-16",
+   "data_through": "2026-10",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "starts",
+   "label": "Housing starts, England, change on a year earlier",
+   "publisher": "MHCLG",
+   "last_release": "2026-09-24",
+   "next_release": null,
+   "data_through": "2026-Q2",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "ngdp",
+   "label": "Nominal GDP, current prices, seasonally adjusted (£ million)",
+   "publisher": "ONS",
+   "last_release": "2026-11-12",
+   "next_release": "2026-12-22",
+   "data_through": "2026-Q3",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "psnb",
+   "label": "Public sector net borrowing excluding public sector banks, 12 months to date, % of GDP",
+   "publisher": "ONS",
+   "last_release": "2026-11-20",
+   "next_release": "2026-12-22",
+   "data_through": "2026-10",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "psnb_j5ii",
+   "label": "Public sector net borrowing excluding public sector banks, J5II sign (£ million)",
+   "publisher": "ONS",
+   "last_release": "2026-11-20",
+   "next_release": "2026-12-22",
+   "data_through": "2026-10",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "psnb_fytd",
+   "label": "Public sector net borrowing, financial year to date (£ million)",
+   "publisher": "PolicyEngine from ONS",
+   "last_release": "2026-11-20",
+   "next_release": "2026-12-22",
+   "data_through": "2026-10",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "debt_interest_fytd",
+   "label": "Central government net interest payable, financial year to date (£ million)",
+   "publisher": "PolicyEngine from ONS",
+   "last_release": "2026-11-20",
+   "next_release": "2026-12-22",
+   "data_through": "2026-10",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "psnd_ex_boe",
+   "label": "Public sector net debt excluding public sector banks and the Bank of England, % of GDP",
+   "publisher": "ONS",
+   "last_release": "2026-11-20",
+   "next_release": "2026-12-22",
+   "data_through": "2026-10",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "psnd_ex",
+   "label": "Public sector net debt excluding public sector banks, % of GDP",
+   "publisher": "ONS",
+   "last_release": "2026-11-20",
+   "next_release": "2026-12-22",
+   "data_through": "2026-10",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "psnfl",
+   "label": "Public sector net financial liabilities, % of GDP",
+   "publisher": "ONS",
+   "last_release": "2026-11-20",
+   "next_release": "2026-12-22",
+   "data_through": "2026-10",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "debt_interest",
+   "label": "Central government net interest payable, 12 months to date, % of GDP",
+   "publisher": "ONS",
+   "last_release": "2026-11-20",
+   "next_release": "2026-12-22",
+   "data_through": "2026-10",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "receipts_total",
+   "label": "Public sector current receipts, 12 months to date, % of GDP",
+   "publisher": "ONS",
+   "last_release": "2026-11-20",
+   "next_release": "2026-12-22",
+   "data_through": "2026-10",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "receipts_income_tax",
+   "label": "HMRC receipts: income tax, 12 months to date, change on a year earlier",
+   "publisher": "HMRC",
+   "last_release": "2026-11-20",
+   "next_release": null,
+   "data_through": "2026-10",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "receipts_nics",
+   "label": "HMRC receipts: National Insurance contributions, 12 months to date, change on a year earlier",
+   "publisher": "HMRC",
+   "last_release": "2026-11-20",
+   "next_release": null,
+   "data_through": "2026-10",
+   "status": "ok",
+   "error": null
+  },
+  {
+   "id": "receipts_vat",
+   "label": "HMRC receipts: VAT, 12 months to date, change on a year earlier",
+   "publisher": "HMRC",
+   "last_release": "2026-11-20",
+   "next_release": null,
+   "data_through": "2026-10",
+   "status": "ok",
+   "error": null
+  }
+ ],
+ "flags": [],
+ "vintages": {
+  "gdp": "2026-10",
+  "cpi": "2026-10",
+  "unemployment": "2026-10",
+  "psnb": "2026-10"
+ },
+ "households": {
+  "status": "ok"
+ },
+ "fiscal_drag": {
+  "status": "pending"
+ },
+ "files": {
+  "excel": "all-data.xlsx",
+  "csv": "all-data.csv.zip"
+ },
+ "excluded": [
+  {
+   "plan_id": "ofgem_cap",
+   "reason": "UNVERIFIED in the plan: no machine-readable source; v1.1"
+  },
+  {
+   "plan_id": "nlw_bite",
+   "reason": "UNVERIFIED in the plan: no machine-readable source; v1.1"
+  },
+  {
+   "plan_id": "incorporations",
+   "reason": "Each quarterly Companies House file (CSV and xlsx) holds only the latest 6 months, so there is no history for a change on a year earlier or a 2016-19 baseline. Left out of v1"
+  },
+  {
+   "plan_id": "obr_monthly_profile",
+   "reason": "UNVERIFIED in the plan: no source found"
+  },
+  {
+   "plan_id": "obr_efo_economy",
+   "reason": "Not a series file: read from data_inputs/obr/ for dial references, the OBR comparison table and the latest forecast vintage"
+  },
+  {
+   "plan_id": "obr_efo_aggregates",
+   "reason": "Not a series file: read from data_inputs/obr/ for the latest PSNB forecast vintage (Table 6.5)"
+  },
+  {
+   "plan_id": "obr_hfd",
+   "reason": "Not a series file: read from data_inputs/obr/ into public/data/vintages/*.json"
+  },
+  {
+   "plan_id": "dwp_rates",
+   "reason": "Not a series file: DWP 2027-28 rates are checked against policyengine-uk in households.json and the tests"
+  },
+  {
+   "plan_id": "release_calendar",
+   "reason": "Not a series file: public/data/calendar.json"
+  }
+ ],
+ "content_hash": "sha256:fa96dad6c720183eb1f067e61c8635b23c1f5b00332c3353d6eff8b8ace09b60",
+ "updated": "2026-12-14T12:31:46Z",
+ "checked": "2026-12-14T12:31:46Z"
+}
