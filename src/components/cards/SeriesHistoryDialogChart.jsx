@@ -1,0 +1,227 @@
+import { CartesianGrid, Line, LineChart, ReferenceArea, ReferenceDot, ReferenceLine, Tooltip, XAxis, YAxis } from "recharts";
+import ChartTooltip, { TOOLTIP_PROPS } from "../ChartTooltip";
+import MonthYearTick from "../charts/MonthYearTick";
+import useElementWidth from "../../hooks/useElementWidth";
+import { AXIS_LINE, CHART_COLOURS, GRID_PROPS, REFERENCE_DASH, TICK_STYLE, axisWidth, useViewportMatch } from "../../utils/chartTheme";
+import { tileTone } from "../../utils/deviation";
+import { formatPeriod, monthFromOrdinal, periodOrdinal } from "../../utils/periods";
+import { formatValue } from "../../utils/values";
+
+// Round steps for the y axis: 1, 2 and 5 times a power of ten
+const niceStep = (raw) => {
+  const power = 10 ** Math.floor(Math.log10(raw));
+  const m = raw / power;
+  // The nearest round step, so the axis keeps about five ticks
+  const step = m < 1.5 ? 1 : m < 3 ? 2 : m < 7 ? 5 : 10;
+  return step * power;
+};
+
+/** The fewest decimals (up to 3) that print every tick exactly: "2%", "0.5%", never 2.5 as "3%". */
+export function exactDecimals(ticks) {
+  for (let d = 0; d < 3; d += 1) {
+    if (ticks.every((t) => Math.abs(Number(t.toFixed(d)) - t) < 1e-9)) return d;
+  }
+  return 3;
+}
+const clean = (v) => Math.round(v * 1e9) / 1e9 || 0;
+
+/**
+ * A y axis fitted to the values (not from zero): round ticks, about five,
+ * with the ends on the nearest half step. Returns { domain, ticks }.
+ *
+ * @param {number[]} values
+ */
+export function historyAxis(values) {
+  const vals = values.filter((v) => v != null && Number.isFinite(v));
+  if (!vals.length) return { domain: [0, 1], ticks: [0, 1] };
+  let lo = Math.min(...vals);
+  let hi = Math.max(...vals);
+  if (hi - lo < 1e-9) {
+    lo -= Math.abs(lo) * 0.1 || 1;
+    hi += Math.abs(hi) * 0.1 || 1;
+  }
+  const step = niceStep((hi - lo) / 5);
+  // The ends on half steps, so a value just past a tick adds half a step, not a whole one
+  const grain = step / 2;
+  const domain = [clean(Math.floor(lo / grain + 1e-9) * grain), clean(Math.ceil(hi / grain - 1e-9) * grain)];
+  const ticks = [];
+  for (let k = Math.ceil(domain[0] / step - 1e-9); k <= Math.floor(domain[1] / step + 1e-9); k += 1) ticks.push(clean(k * step));
+  return { domain, ticks };
+}
+
+// Month steps the x axis may take, and the least px between two labels
+const MONTH_STEPS = [1, 2, 3, 6, 12, 24, 36, 60, 120];
+const MIN_TICK_GAP = 56;
+
+/**
+ * The x axis's ticks, as month ordinals (year × 12 + month − 1), from
+ * `first` to `last`: every 1, 2, 3 or 6 months (a month on each, the year
+ * where it changes), or each January of every 1, 2, 3, 5 or 10 years, as
+ * many as fit `plotWidth`. `years` says the ticks are whole years.
+ */
+export function historyTicks(first, last, plotWidth) {
+  const most = Math.max(2, Math.floor((plotWidth || 640) / MIN_TICK_GAP));
+  const span = Math.max(1, last - first);
+  const step = MONTH_STEPS.find((s) => span / s <= most) ?? 120;
+  const ticks = [];
+  for (let o = first; o <= last; o += 1) {
+    if (step < 12 ? o % step === 0 : o % 12 === 0 && Math.floor(o / 12) % (step / 12) === 0) ticks.push(o);
+  }
+  return { ticks, years: step >= 12 };
+}
+
+/** A year-only tick, for a long range (each January). */
+function YearTick({ x, y, payload }) {
+  return (
+    <g transform={`translate(${x},${y})`}>
+      <text textAnchor="middle" dy={14} fontSize={12} fill={CHART_COLOURS.tick}>
+        {Math.floor(payload.value / 12)}
+      </text>
+    </g>
+  );
+}
+
+/** The latest value's label, left of its dot: "3.6% Oct 2026". */
+function LatestLabel({ viewBox, text }) {
+  if (!viewBox) return null;
+  const cx = viewBox.x + viewBox.width / 2;
+  const cy = viewBox.y + viewBox.height / 2;
+  return (
+    <text
+      x={cx - 10}
+      y={cy - 10}
+      textAnchor="end"
+      fontSize={12}
+      fontWeight={600}
+      fill={CHART_COLOURS.ink}
+      stroke={CHART_COLOURS.surface}
+      strokeWidth={4}
+      paintOrder="stroke"
+      className="history-latest-label"
+    >
+      {text}
+    </text>
+  );
+}
+
+/**
+ * The history dialog's chart: the series as straight segments in brand
+ * teal, the 2016-19 years shaded and labelled "2016-19 baseline", the
+ * 2016-19 average as a dashed line inside a faint ±1 SD band, the target
+ * line where one exists, and a dot on the latest value in its tile colour
+ * with "3.6% Oct 2026" beside it. The y unit is in the ticks; the x axis
+ * has two-level month and year ticks (years alone on a long range).
+ *
+ * @param {Object} props
+ * @param {Array<{x: number, period: string, value: number}>} props.rows
+ * @param {string} props.unit
+ * @param {number} props.decimals
+ * @param {{mean: number, sd: number, low: number, high: number}|null} props.base
+ * @param {{value: number, label: string}|null} props.target
+ * @param {number|null} props.latestZ
+ * @param {string} [props.latestPeriod] - The latest period, short ("Oct 2026", "Aug-Oct 2026")
+ * @param {string} props.name - The line's name, for the tooltip
+ * @param {string} props.label - The plot's text equivalent
+ * @param {{start: string, end: string}} props.baseline
+ * @param {string} props.baselineText - "2016-19"
+ * @param {boolean} [props.animate]
+ */
+export default function SeriesHistoryDialogChart({ rows, unit, decimals, base, target, latestZ, latestPeriod, name, label, baseline, baselineText, animate = true }) {
+  const [ref, measured] = useElementWidth();
+  const phone = useViewportMatch("(max-width: 600px)");
+  // jsdom measures nothing: lay out at a usual dialog width
+  const width = measured || 720;
+  const height = phone ? 260 : 340;
+  const fmt = (v) => formatValue(v, unit, { decimals });
+  const values = [...rows.map((r) => r.value), ...(base ? [base.low, base.high, base.mean] : []), ...(target ? [target.value] : [])];
+  const y = historyAxis(values);
+  const tickDp = exactDecimals(y.ticks);
+  const yFormat = (v) => formatValue(v, unit, { decimals: tickDp });
+  const yWidth = axisWidth(y.ticks, yFormat, { title: false }) + 12;
+  const first = rows[0]?.x ?? 0;
+  const last = rows.at(-1)?.x ?? 1;
+  const margin = { top: 22, right: 20, left: 0, bottom: 0 };
+  const plotWidth = Math.max(0, width - yWidth - margin.right);
+  const x = historyTicks(first, last, plotWidth);
+  const tickPeriods = x.ticks.map(monthFromOrdinal);
+  const bandFrom = Math.max(first, periodOrdinal(baseline.start));
+  const bandTo = Math.min(last, periodOrdinal(baseline.end));
+  const latest = rows.at(-1);
+  const tone = tileTone(latestZ);
+
+  return (
+    <div ref={ref} className="history-chart" role="img" aria-label={label}>
+      <LineChart width={width} height={height} data={rows} margin={margin} accessibilityLayer={false}>
+        <CartesianGrid {...GRID_PROPS} />
+        {/* The 2016-19 years, shaded and labelled */}
+        {bandFrom < bandTo && (
+          <ReferenceArea
+            x1={bandFrom}
+            x2={bandTo}
+            fill={CHART_COLOURS.highlightBand}
+            fillOpacity={1}
+            stroke="none"
+            ifOverflow="hidden"
+            className="history-baseline-years"
+            label={{ value: `${baselineText} baseline`, position: "insideTop", fontSize: 11, fill: CHART_COLOURS.axisTitle, offset: 6 }}
+          />
+        )}
+        {/* The 2016-19 average ± 1 SD: a faint band, the average dashed */}
+        {base && <ReferenceArea y1={base.low} y2={base.high} fill={CHART_COLOURS.reference} fillOpacity={0.1} stroke="none" ifOverflow="hidden" className="history-sd-band" />}
+        {base && <ReferenceLine y={base.mean} stroke={CHART_COLOURS.reference} strokeWidth={1.5} strokeDasharray={REFERENCE_DASH} className="history-average" />}
+        {target && <ReferenceLine y={target.value} stroke={CHART_COLOURS.ink} strokeWidth={1.25} className="history-target" />}
+        <XAxis
+          type="number"
+          dataKey="x"
+          domain={[first, last]}
+          ticks={x.ticks}
+          interval={0}
+          height={x.years ? 26 : 36}
+          tickLine={false}
+          axisLine={AXIS_LINE}
+          tick={x.years ? <YearTick /> : (props) => <MonthYearTick {...props} payload={{ ...props.payload, value: monthFromOrdinal(props.payload.value) }} ticks={tickPeriods} />}
+          allowDataOverflow
+        />
+        <YAxis
+          type="number"
+          domain={y.domain}
+          ticks={y.ticks}
+          width={yWidth}
+          tick={TICK_STYLE}
+          tickFormatter={yFormat}
+          tickLine={false}
+          axisLine={false}
+          allowDataOverflow
+        />
+        <Tooltip
+          content={<ChartTooltip format={(v) => fmt(v)} labelFormat={(v) => formatPeriod(monthFromOrdinal(v))} />}
+          {...TOOLTIP_PROPS}
+        />
+        <Line
+          type="linear"
+          dataKey="value"
+          name={name}
+          stroke={CHART_COLOURS.brand}
+          strokeWidth={2}
+          dot={false}
+          activeDot={{ r: 4, fill: CHART_COLOURS.brand, stroke: CHART_COLOURS.surface, strokeWidth: 2 }}
+          isAnimationActive={animate}
+          className="history-line"
+        />
+        {latest && (
+          <ReferenceDot
+            x={latest.x}
+            y={latest.value}
+            r={5.5}
+            fill={tone?.background ?? CHART_COLOURS.brand}
+            stroke={CHART_COLOURS.ink}
+            strokeWidth={1.5}
+            ifOverflow="visible"
+            className="history-latest"
+            label={<LatestLabel text={`${fmt(latest.value)} ${latestPeriod ?? formatPeriod(latest.period, { short: true })}`} />}
+          />
+        )}
+      </LineChart>
+    </div>
+  );
+}

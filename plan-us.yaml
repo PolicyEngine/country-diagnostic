@@ -1,0 +1,691 @@
+# US economy tracker: machine-readable plan (companion to PLAN-US.md)
+# PLAN ONLY, written 17 December 2026 and updated the same day with Vahid's decisions
+# (decided_17_dec_2026). Nothing was scaffolded, committed or pushed, and no existing file was changed. Same shape as plan.yaml (the UK plan) so the same frontend and
+# pipeline can render both countries.
+#
+# Status key for data_sources (same meaning as plan.yaml, plus needs_key):
+#   verified          fetched on 17 Dec 2026 from this Mac; saw the series and its latest value
+#   endpoint_verified the file or API answered; the exact column, line or code is mapped at build
+#   derived           PolicyEngine computes it from verified series; not an official statistic
+#   needs_key         documented endpoint that refuses keyless calls (free key); not fetched
+#   UNVERIFIED        no machine-readable endpoint confirmed from a script
+# Nothing was checked from a GitHub Actions runner. Build step 2.2 is a smoke-fetch workflow.
+
+dashboard:
+  name: "country-diagnostic"
+  title: "US economy tracker"
+  description: >
+    The US edition of the UK economy tracker, on the same frame: four dials (prices, jobs,
+    pay, growth) above seven topic tabs, each opening with a heat map of how far each measure
+    sits from its 2016-19 average in standard deviations, then history charts. A Households
+    tab turns the latest CPI readings into the Social Security cost-of-living adjustment,
+    SNAP and poverty-guideline updates and IRS inflation adjustments, and counts the effect
+    of tax thresholds that are never indexed. A forecast vintages chart compares CBO's past
+    projections with outturn.
+  country: us
+  audience: public
+  zone_path: "/us/economy"
+  deployment: "the existing country-diagnostic Vercel project, which also serves /uk/economy (routing)"
+  kind: recurring-data-dashboard
+  uk_unchanged: "The UK page, its data URLs and bytes, its page URLs and its refresh schedule keep working as now. The shared refactor (build phase 1) leaves UK data byte-identical and the UK page identical except its script and style URLs, which move under /_zones/country-diagnostic (routing.uk_unchanged_tests). The only intended visible UK change is the UK | US switch and hreflang at the US launch."
+
+# ---------------------------------------------------------------------------
+# 1. Routing and the UK/US switch
+# ---------------------------------------------------------------------------
+routing:
+  decided: "17 Dec 2026 (Vahid): ONE Vercel deployment (the existing country-diagnostic project) serves both /uk/economy and /us/economy. No second project."
+  pattern: "Root-served multizone app: no basePath, assetPrefix '/_zones/country-diagnostic'. The same shape as household-api-docs (one deployment serving /us/api, /uk/api, /us/python and /uk/python with assetPrefix '/_zones/household-api-docs') and property-tax-relief (assetPrefix '/_zones/property-tax-relief') in policyengine-app-v2."
+  host_state_17_dec_2026: "Read upstream policyengine-app-v2 main (last commit 17 Dec 2026) with gh: website/src/data/appZoneRoutes.ts and website/next.config.ts contain no economy or country-diagnostic entry. www.policyengine.org/uk/economy returns 404; https://country-diagnostic.vercel.app/uk/economy returns 200. So the UK page is live only on its vercel.app address, and the host PR (PLAN.md decision list, needs Vahid's go-ahead) has not been opened."
+  zone:
+    next_config:
+      remove: ["basePath (today: NEXT_PUBLIC_BASE_PATH, default '/uk/economy')", "env.NEXT_PUBLIC_BASE_PATH"]
+      add:
+        - "assetPrefix: '/_zones/country-diagnostic' (only /_next/static/* moves under it; pages, public files and metadata files do not)"
+        - "rewrites.beforeFiles: { source: '/:country(uk|us)/economy/data/:path*', destination: '/data/:country/:path*' }"
+        - "rewrites.beforeFiles: { source: '/:country(uk|us)/economy/assets/:path*', destination: '/assets/:path*' } (the chart logo)"
+    app_routes:
+      - "src/app/[country]/layout.tsx: the root layout (there is no src/app/layout.tsx any more). Reads params.country, picks src/countries/<country>/config, sets <html lang> (en-GB / en-US), PolicyEngineShell country, site nav, footer, GA, and wraps children in <CountryProvider>. generateMetadata gives title, description, canonical and (phase 3) hreflang alternates."
+      - "src/app/[country]/economy/page.tsx: today's page.tsx, reading public/data/<country>/ from disk at build. generateStaticParams() returns the enabled countries from src/countries/index.ts ([uk] until the US launches); dynamicParams = false, so /fr/economy and /us/economy (before launch) are 404."
+      - "src/app/[country]/economy/icon.svg: moved from src/app/icon.svg so the icon stays at /uk/economy/icon.svg (a root icon would be served at /icon.svg, which the host does not proxy). Expected Next behaviour for a metadata file in a segment; confirm on the preview (the URL inventory lists it)."
+    country_from_route: "One build serves both countries, so the country is no longer a build-time constant. Every module-level BASE becomes '/<country>/economy' from the route: useDataFile.js and MethodsContent.jsx read useCountry().base; page.tsx (a server component) takes the country from params; chartLogo.jsx (a module constant used by chart export code) becomes a function of the base, passed in by the export caller. useDataFile's pending cache is keyed by the full URL, not the file name. VIEWS and DIALS come from useCountry() (9 importers of src/utils/views.js); currency and number formats from the country config (about 24 files format GBP or en-GB)."
+    data_on_disk:
+      layout: "public/data/uk/ and public/data/us/ (the UK files move from public/data/ with git mv; bytes unchanged)"
+      urls: "/uk/economy/data/<file> (unchanged) and /us/economy/data/<file>, through the zone rewrite above"
+      why_not_public_uk_economy_data: "public/<country>/economy/data/ would need no rewrite, but it would change every public/data reference in the refresh workflow (git add public/data, the '^public/data/' data-only test, the gate's sparse checkout) and the pipeline. public/data/<country>/ keeps those lines valid for both countries."
+      side_effect: "The zone also answers /data/uk/<file> at its own root (country-diagnostic.vercel.app/data/uk/manifest.json). Harmless: the same public files; the host does not proxy /data."
+    vercel_json: "Keep the two /uk/economy/data header rules (manifest max-age=0, the rest max-age=300); add the same two for /us/economy/data. Vercel matches headers on the request path, before the Next rewrite; the URL-inventory test checks the Cache-Control of each data URL. If a rule does not apply, the same headers move to next.config.ts headers()."
+    root_url: "country-diagnostic.vercel.app/ stays a 404, as now."
+  host:
+    file: "policyengine-app-v2 website/src/data/appZoneRoutes.ts (the host builds beforeFiles rewrites from it)"
+    entries:
+      - "appZoneRoutes: { source: '/uk/economy', destination: 'https://country-diagnostic.vercel.app/uk/economy' } (withDeepRoute adds /uk/economy/:path*)"
+      - "appZoneRoutes: { source: '/us/economy', destination: 'https://country-diagnostic.vercel.app/us/economy' } (phase 3, at the US launch)"
+      - "appZoneAssetRoutes: { source: '/_zones/country-diagnostic/:path*', destination: 'https://country-diagnostic.vercel.app/_zones/country-diagnostic/:path*' }"
+    apps_json: "UK entry as PLAN.md section 13 (slug economy); US entry with countryId us at the US launch"
+    approval: "Every host PR and apps.json change needs Vahid's go-ahead."
+  uk_changes_exactly:
+    unchanged:
+      - "Page URL /uk/economy and every ?tab= / ?sub= / #anchor URL"
+      - "Every data URL /uk/economy/data/<file> and its bytes; the all-data download links"
+      - "The chart logo URL /uk/economy/assets/logos/policyengine-teal.png and the icon URL /uk/economy/icon.svg"
+      - "Title, description, canonical https://policyengine.org/uk/economy, lang en-GB, PolicyEngineShell country uk, GA tag"
+      - "Cache-Control on data files; the refresh workflow's UK schedule, checks, issues and commit rule"
+    changes:
+      - "Script and style URLs: /uk/economy/_next/static/... becomes /_zones/country-diagnostic/_next/static/... (served by the zone at that path, so country-diagnostic.vercel.app/uk/economy keeps working alone; policyengine.org needs the _zones host rewrite)"
+      - "Source layout: src/app/page.tsx and layout.tsx move under src/app/[country]/; icon.svg moves; public/data/* moves to public/data/uk/*; pipeline/config/* moves to pipeline/config/uk/*"
+      - "NEXT_PUBLIC_BASE_PATH is gone; a root-served preview ('' base path) is no longer a separate mode: bun run dev serves http://localhost:3000/uk/economy (and /us/economy once enabled)"
+      - "Phase 3 only (intended, visible): the UK | US switch in the UK hero and hreflang links in the UK head"
+  migration_zero_downtime:
+    note: "On 17 Dec 2026 the host has no /uk/economy rewrite, so the only live address is the vercel.app one and step 1 below is the whole host change. If the basePath-style UK host PR lands first, step 1 adds only the _zones line, and step 3 must wait for it to deploy."
+    steps:
+      - "1. Host PR (Vahid's go-ahead): add the /_zones/country-diagnostic/:path* asset route (harmless before the zone uses it) and, if not there yet, /uk/economy. Merge and let policyengine.org deploy."
+      - "2. Zone PR (phase 1a-1b) on a branch. Its Vercel preview serves <preview>.vercel.app/uk/economy. Run uk_unchanged_tests against the preview, with a preview of main at the same data commit as the reference (or production with the refresh paused), so a refresh commit in between cannot cause false differences. Previews behind Vercel Authentication are reached with the vercel:access-protected-vercel-deployment route (vercel curl)."
+      - "3. Optional proof through the host: a host branch whose /uk/economy and /_zones/country-diagnostic routes point at the zone preview; its preview must pass the same tests. Not merged."
+      - "4. Pause the scheduled refresh (disable the workflow for the hour) so a data commit cannot cross the move to public/data/uk."
+      - "5. Merge the zone PR. Vercel builds and switches production atomically: requests before the switch get the old basePath build, requests after get the new one. Rerun the tests against https://country-diagnostic.vercel.app and, if its route exists, https://policyengine.org. Re-enable the refresh."
+      - "6. Rollback: Vercel Instant Rollback to the previous production deployment. Safe because the host's /uk/economy route is the same for both builds and the old build never uses /_zones. Keep it available for a week; no host change is needed to roll back."
+      - "7. Open tabs across the switch: a page loaded from the old build that lazy-loads a chunk afterwards asks for /uk/economy/_next/..., which the new build does not have, and needs a reload. Turn on Vercel Skew Protection if the team plan has it; otherwise accept a reload (the page has no form state to lose)."
+  uk_unchanged_tests:
+    - "Data bytes: 'git diff -M100% --name-status main... -- public/data' shows only renames (R100) from public/data/ to public/data/uk/, and a fixture build (pipeline tests) writes byte-identical files to the new folder."
+    - "URL inventory: a script (scripts/uk-url-inventory.mjs) lists every UK URL (the page, the page with each of the 8 ?tab= values and every ?sub=, every file in manifest.json and the all-data files, the logo and icon). Against two base URLs (the reference and the preview) it compares status codes, Content-Type, Cache-Control and, for data and assets, the sha256 of the body. Any difference fails."
+    - "Rendered page: Playwright loads each tab on both base URLs and compares the visible text, every <head> tag except script and style URLs (title, description, canonical, lang, icon, GA), and a screenshot per tab (pixel diff within a small tolerance). Script URLs are compared only after replacing /uk/economy/_next and /_zones/country-diagnostic/_next with one token; raw HTML bytes are not compared (build ids and chunk hashes change)."
+    - "Assets load: no 404 in the browser's network log on either base URL; a /_zones/country-diagnostic/_next/static/ chunk answers 200 on the vercel.app domain and, after step 1, on policyengine.org."
+    - "Existing suites: vitest (tabsSmoke, SubTabs, analytics), pipeline pytest, the validate checks, bun run build."
+    - "Multizone audit: the audit-multizone skill on the zone (assetPrefix, vercel.json, host routes, cross-zone links)."
+    - "After promotion: curl -I https://country-diagnostic.vercel.app/uk/economy and /uk/economy/data/manifest.json (200, max-age=0), and the same through policyengine.org once its route exists."
+  switch:
+    placement: "Hero (teal title band), right of the title: a two-option control 'UK | US' (ui-kit SegmentedControl look), shown only when both countries are enabled."
+    links: "Plain <a href> links, not next/link: each country has its own root layout values (lang, shell country), and a full load keeps GA page views and the data hooks simple. Same deployment, so the switch also works on country-diagnostic.vercel.app, previews and localhost."
+    href: "/us/economy?tab=<current tab>[&sub=<mapped sub>] and the reverse"
+    tab_rule: "Both countries use the same eight tab values (prices, jobs, pay, growth, money_housing, public_finances, households, methods), so ?tab= carries over unchanged."
+    sub_rule: "?sub= carries over only if the target country has it; otherwise it maps through SUB_MAP or is dropped, and the target opens its first sub-tab. An unknown ?tab= already falls back to DEFAULT_VIEW (prices)."
+    sub_map:
+      public_finances: { overview: overview, against_forecast: against_forecast }
+      households_uk_to_us: { benefit_uprating: benefit_indexing, triple_lock: social_security, fiscal_drag: frozen_thresholds }
+      households_us_to_uk: { benefit_indexing: benefit_uprating, social_security: triple_lock, frozen_thresholds: fiscal_drag }
+    seo: "Each page carries <link rel='alternate' hreflang='en-GB'> and hreflang='en-US' to the other, plus its own canonical (policyengine.org/uk/economy, policyengine.org/us/economy)."
+    analytics: "One GA event 'country_switch' with from/to (production only, as now)."
+    local_preview: "One dev server: bun run dev serves http://localhost:3000/uk/economy and http://localhost:3000/us/economy."
+# ---------------------------------------------------------------------------
+# Shared contract: what has to become country-aware (owned by the UK agents' files; do after they land)
+# ---------------------------------------------------------------------------
+contract_changes:
+  schemas:
+    - "series, manifest: country is const 'uk' -> enum [uk, us]"
+    - "vintages: unit enum [percent, gbp_bn] -> add usd_bn; variable enum -> add deficit, pce, core_pce; $id URLs per country or country-neutral"
+    - "series, heatmap, vintages: period pattern adds FY2027 (US fiscal year, October to September, named by the year it ends; CBO's own label). UK keeps 2026-27."
+    - "households: the UK file is UK-shaped (benefit_uprating, triple_lock). Add schemas/us/households.schema.json and schemas/us/frozen_thresholds.schema.json rather than widening the UK schema."
+    - "series: the frequency enum gains W (Freddie Mac, claims), D (Debt to the Penny, EFFR) and irregular (GDPNow). The pipeline stores weekly and daily sources as completed-month averages or month-end values (so they change the data once a month, not daily) and keeps the raw frequency in the source metadata. Exception: the FOMC target range is stored as a dated step series and changes on decision days. No card promises a same-day weekly figure (mortgage rate, claims)."
+    - "dials: an optional 'secondary' object per dial { series, label, value, period, source } for a second marker (the US Prices dial's CPI-U). Absent in the UK file, so the UK file and schema stay valid unchanged."
+    - "calendar: a file-level 'timezone' (Europe/London for the UK, America/New_York for the US); release 'time' is in that zone. Absent means Europe/London, so the UK file is unchanged."
+    - "manifest: per-source status gains 'skipped_no_key' (a source whose key secret is not set; see access.keys)"
+    - "obr_comparison -> forecast_comparison (US file: public/data/us/forecast_comparison.json, forecaster: CBO); keep the UK file name to leave the UK untouched"
+  pipeline:
+    - "paths.py: CONFIG_DIR = pipeline/config/<country>, PUBLIC_DATA = public/data/<country>; cli.py takes --country (default uk), so every existing UK command and test keeps working"
+    - "registry.py: TABS, TAB_LABELS and GROUPS move into each country's series.yaml (header block)"
+    - "build.py: the two hard-coded 'country': 'uk'; policyengine_versions() reads policyengine-us for the US; manifest product name"
+    - "build.py: dials references (OBR forecast) and vintages builders become forecaster plug-ins (obr.py for UK, cbo.py and spf.py for US)"
+    - "transforms.py: add rolling_12m_sum_pct_gdp_saar (US quarterly GDP is at annual rates: the 12-month GDP is the mean of the last four quarterly SAAR values, not their sum) change_1m (payroll change in thousands, for the chart card) and debt_pct_gdp_saar (a month-end stock over the same 12-month GDP)"
+    - "periods.py: fiscal-year start month per country (UK April, US October)"
+    - "due.py (the refresh gate): country-aware; see release_calendar.cron"
+    - "fetch.py: one HTTP helper sets the User-Agent from CONTACT_EMAIL and strips key= parameters from every URL it logs or writes into source metadata"
+  frontend:
+    - "Country comes from the route, not the build (one deployment): src/app/[country]/layout.tsx provides <CountryProvider>; useCountry() returns { country, base, views, dials, format, config }"
+    - "VIEWS and DIALS (src/utils/views.js) -> src/countries/<c>/views.js; the 9 modules that import views.js read them from useCountry() (or receive them as props from the page)"
+    - "src/app/[country]/economy/page.tsx reads manifest.json and series/*.json from public/data/<country> on disk at build, and builds the all-data links as /<country>/economy/data/<file>"
+    - "useDataFile, chartLogo, MethodsContent: module-level BASE from NEXT_PUBLIC_BASE_PATH -> useCountry().base; useDataFile caches by full URL"
+    - "layout: TITLE, DESCRIPTION, CANONICAL, lang, PolicyEngineShell country, siteNav from src/countries/<c>/config"
+    - "SiteFooter, HomeButton, HouseholdCards source links: policyengine.org/uk -> per country"
+    - "format.js / values.js / ChartUnitLabel: GBP and en-GB -> Intl formatter from country config (USD, en-US; sign before symbol: -$31)"
+    - "periods.js: fiscal year labels; PublicFinanceCards (PSNB) generalise to 'deficit'; ForecastVintagesChart source text from data, not hard-coded OBR; a forecaster toggle when the vintages file has more than one forecaster (US: CBO | Professional forecasters)"
+    - "Dial: draw dials.json 'secondary' as a hollow marker with its own label line (US Prices only)"
+    - "methodology glossary per country; colour tokens and deviation ramp shared (no change)"
+  uk_regression_test: "See routing.uk_unchanged_tests: data bytes (renames only), the UK URL inventory (status, headers, sha256) against production, rendered text, head tags and screenshots per tab, and the existing test suites. Phase 1 must pass all of them before merge."
+# ---------------------------------------------------------------------------
+# Baseline (same rule as the UK)
+# ---------------------------------------------------------------------------
+baseline:
+  default: "2016-01 to 2019-12"
+  alternatives_in_advanced_options: ["2015-01 to 2019-12", "2010-01 to 2019-12"]
+  why: "Same window as the UK page and as EconHeatmap, the US original. Four full years before the pandemic and the 2021-23 inflation; 48 monthly or 16 quarterly observations."
+  examples_computed_17_dec_2026:
+    - "CPI-U 12-month rate: 2016-19 mean 1.91, SD 0.54. November 2026 = 3.7%, 3.3 SD above."
+    - "PCE price index 12-month rate: mean 1.56, SD 0.44. October 2026 = 3.8%, 5.2 SD above."
+    - "Core PCE: mean 1.69, SD 0.17. October 2026 = 3.3%. Without a floor that is 9.1 SD; with the proposed 0.25-point SD floor it is 6.3 SD (colour clamps at 3)."
+    - "Unemployment rate: mean 4.20, SD 0.49. November 2026 = 4.0%, 0.4 SD below (near)."
+    - "Real GDP growth, quarter on quarter annualised: mean 2.67, SD 1.07. 2026 Q3 = 4.3%, 1.5 SD above."
+    - "Real average hourly earnings, 12-month change: mean 0.93, SD 0.57. November 2026 = -0.7%."
+  sd_floors: { inflation_rates_12m: 0.25, policy_and_market_rates_change_12m: 0.25, payroll_growth_12m: 0.2 }
+  short_history_rule: "Same as UK: 24 monthly or 8 quarterly observations inside the window after the transform. SOFR (from April 2018: 21 months) falls short and is left out. The heat map uses H.15's monthly fed funds rate (from 1954); the NY Fed EFFR API reaches back to January 2015 and supplies the target range."
+  october_2025_gap:
+    what: "The federal shutdown in October-November 2025 means BLS never collected October 2025 data for CPI or the household survey (CPS). Checked 17 Dec 2026 in the BLS API: CPI-U, core CPI, every CPI component and region, CPI-W and the CPI-based real earnings series return October 2025 as '-' with footnote X, 'Data unavailable due to the 2025 lapse in appropriations'; chained CPI-U, import prices (EIUIR) and every LNS series have no October 2025 row. PPI (WPSFD4, WPUFD49116) has its October 2025 value. The v1 API returned no annual averages (M13), so whether BLS published 2025 annual averages is unchecked (v2 with annualaverage=true returns them if they exist)."
+    heat_map: "The 12-month change for October 2026 cannot be computed from the index; that cell shows a dash and 'No October 2025 figure (federal shutdown)' unless BLS publishes the 12-month change itself, in which case the pipeline uses BLS's figure and says so. 3-month averages spanning October 2025 use the two months available and are flagged. Baselines are unaffected (outside 2016-19)."
+    households:
+      cola: "Unaffected: the inputs are July to September."
+      snap: "Unaffected: the input is June."
+      poverty_guidelines: "HHS has already set the 2026 guidelines. The 2027 projection divides the 2026 calendar-year average CPI-U by the 2025 average; the 2025 base uses BLS's published 2025 annual average if one exists, otherwise the mean of the 11 published months, labelled as such."
+      irs_indexing: "The 2027 adjustments use chained CPI-U for September 2025 to August 2026, which includes the missing October 2025. The card shows the IRS's published 2027 values (as held in policyengine-us); the tracker's own recomputation uses the 11 published months and is labelled approximate. The 2028 window (September 2026 to August 2027) has no gap."
+    future_shutdowns: "A future lapse in appropriations would stop BLS, BEA and Census releases again: the staleness check reads a hand-set 'not published (shutdown)' flag rather than opening a stale-data issue for every source."
+
+# ---------------------------------------------------------------------------
+# 2. Tabs (same eight values as the UK so ?tab= carries over)
+# ---------------------------------------------------------------------------
+tabs:
+  - id: prices
+    label: "Prices"
+    heat_map_groups: ["Headline", "Underlying", "Essentials", "Pipeline", "Expectations", "Who it hits"]
+    cards:
+      - "CPI and PCE inflation, with the Fed's 2% target (the target is on PCE)"
+      - "CPI by component: food at home, energy, shelter, core goods, services less energy (each component's own 12-month rate)"
+      - "Who it hits: CPI-U, CPI-W, chained CPI-U and the four regions (latest month, bars)"
+      - "Inflation expectations: University of Michigan and New York Fed SCE, 1 year and 5 years ahead"
+      - "Forecast vintages: CPI-U inflation (CBO)"
+  - id: jobs
+    label: "Jobs"
+    heat_map_groups: ["Employment", "Unemployment", "Participation", "Tightness"]
+    cards:
+      - "Unemployment rate and U-6"
+      - "Payroll employment: monthly change and 3-month average (bars and line)"
+      - "Job openings per unemployed person, quits rate"
+      - "Prime-age (25-54) employment and participation"
+      - "Forecast vintages: unemployment rate (CBO)"
+  - id: pay
+    label: "Pay and incomes"
+    heat_map_groups: ["Earnings", "Real pay", "Productivity", "Household income"]
+    cards:
+      - "Nominal and real average hourly earnings"
+      - "Employment Cost Index, wages and salaries, private industry"
+      - "Real disposable income per person and the saving rate"
+      - "The federal minimum wage ($7.25 since July 2009) after inflation"
+  - id: growth
+    label: "Growth and spending"
+    heat_map_groups: ["Output", "Spending", "Business"]
+    cards:
+      - "Real GDP and GDI, quarter on quarter at an annual rate"
+      - "Real consumer spending (monthly) and retail sales"
+      - "Business applications and investment"
+      - "Forecast vintages: real GDP (level by default, growth as an option, as on the UK page)"
+  - id: money_housing
+    label: "Money and housing"
+    heat_map_groups: ["Rates", "Mortgages", "Credit", "Housing"]
+    cards:
+      - "Federal funds rate (target range and effective) with 2-year and 10-year Treasury yields"
+      - "30-year and 15-year mortgage rates"
+      - "House prices (FHFA) and rents (CPI rent of primary residence), change on a year earlier"
+      - "Consumer credit and bank lending growth"
+  - id: public_finances
+    label: "Public finances"
+    sub_tabs:
+      - id: overview
+        heat_map_groups: ["Deficit", "Debt", "Interest", "Receipts"]
+        cards:
+          - "Deficit so far this fiscal year against the same months last year (fiscal year starts 1 October)"
+          - "Debt held by the public, share of GDP"
+          - "Interest costs: 12-month total as a share of GDP, and the average rate on marketable debt"
+          - "Receipts by source, including customs duties"
+      - id: against_forecast
+        cards:
+          - "Deficit so far this year against CBO's full-year projection"
+          - "Forecast vintages: federal deficit (CBO baselines since February 1982)"
+          - "Outturn against CBO's latest projection: CPI-U, unemployment, real GDP growth, deficit"
+  - id: households
+    label: "Households"
+    sub_tabs:
+      - { id: social_security, label: "Social Security COLA" }
+      - { id: benefit_indexing, label: "Benefits and tax indexing" }
+      - { id: frozen_thresholds, label: "Frozen thresholds" }
+  - id: methods
+    label: "Sources and methods"
+
+# ---------------------------------------------------------------------------
+# 3. Dials
+# ---------------------------------------------------------------------------
+dials:
+  - key: prices
+    decided: "17 Dec 2026 (Vahid): show both PCE and CPI-U"
+    series: pce_price
+    secondary: cpi
+    design:
+      needle: "PCE price index, 12-month change: the needle and the large number. The FOMC's 2% longer-run goal is defined on PCE inflation, so the needle mirrors the UK dial, which shows the measure the Bank of England targets."
+      second_marker: "CPI-U, 12-month change: a hollow triangle on the outside of the arc in the same ink, no needle. Under the large number, a second line in smaller type: 'CPI-U 3.7% (Nov 2026)'. The large number is labelled with its own month: 'PCE 3.8% (Oct 2026)'. The two months usually differ (PCE comes about two weeks after CPI)."
+      target: "The 2% mark is labelled '2% goal (PCE)'. CPI-U gets no target mark."
+      no_toggle: "No toggle in v1: the four dials keep one fixed reading each, and the second marker already shows CPI-U. A toggle can come later if readers ask."
+      how_it_works: "Says why both are shown: PCE is the Fed's target measure; CPI-U is better known, comes first, is not revised, and drives Social Security, tax brackets and TIPS. In 2016-19 CPI-U inflation averaged 1.91% and PCE 1.56%, so CPI-U tends to run a little above PCE (about 0.35 points in that window)."
+      accessibility: "The dial's text alternative reads both: 'PCE inflation 3.8% in October 2026, 2% goal; CPI-U inflation 3.7% in November 2026.'"
+      heat_map: "Both are rows in the Prices heat map's Headline group: CPI-U first (it comes first), then PCE, each labelled with its measure."
+      october_2025_gap: "PCE has an October 2025 value (BEA) but CPI-U does not, so for October 2026 the CPI-U marker shows the last month with a 12-month change and its own date."
+    scale: { min: 0, max: 10, unit: "%" }
+    references: ["2% FOMC goal (PCE)", "2016-19 average +/- 1 SD (PCE)", "FOMC SEP median for this year (PCE, Q4 on Q4: labelled so)", "CBO projection for this year (cbo-data economic_projections)"]
+    subtitle: "Personal consumption expenditures price index (needle) and CPI-U (marker), change on a year earlier"
+  - key: jobs
+    series: unemp_rate
+    scale: { min: 2, max: 10, unit: "%" }
+    references: ["2016-19 band", "CBO noncyclical rate of unemployment (cbo-data: noncyclical_rate_of_unemployment)", "FOMC SEP median, Q4 this year"]
+    subtitle: "Current Population Survey, seasonally adjusted; no official target"
+  - key: pay
+    series: real_ahe
+    recommendation: "Real average hourly earnings, all private employees, 12-month change (BLS Real Earnings, deflated by CPI-U). Official, monthly, keyless, the closest match to the UK's real AWE. The Atlanta Fed Wage Growth Tracker is a better gauge of a typical worker's pay (it follows the same people and avoids composition effects) but it is nominal and its file could not be fetched by script: show it as a card line in v1.1."
+    scale: { min: -4, max: 6, unit: "%" }
+    references: ["Zero line", "2016-19 band"]
+    subtitle: "Average hourly earnings, all private employees, deflated by CPI-U"
+  - key: growth
+    series: gdp_saar
+    recommendation: "Real GDP, quarter on quarter at an annual rate, the US headline figure (the UK dial uses ONS's 3-months-on-3-months headline). Not GDPNow: a model nowcast, not an official statistic; it can be a marked tick in v1.1."
+    alternative: "Real GDP, 4-quarter change (smoother; matches the UK's non-annualised scale better)"
+    scale: { min: -4, max: 8, unit: "%" }
+    references: ["Zero line", "2016-19 band", "CBO projection for this year", "CBO real potential GDP growth", "FOMC SEP median, Q4 on Q4"]
+    subtitle: "Gross domestic product, quarter on previous quarter at an annual rate"
+dial_reference_sources:
+  fomc_sep: "federalreserve.gov/monetarypolicy/fomcprojtabl{YYYYMMDD}.htm (HTML table, four meetings a year). Not fetched; the FOMC calendar page on the same site answered a script (200). Fallback: hand-entered in pipeline/config/us/release_dates.yaml after each SEP meeting."
+
+# ---------------------------------------------------------------------------
+# Data sources (series registry seed; same fields as plan.yaml data_sources)
+# ---------------------------------------------------------------------------
+access:
+  keys:
+    decided: "17 Dec 2026 (Vahid): yes to keys and a contact User-Agent"
+    CENSUS_API_KEY:
+      kind: "repo secret"
+      who: "Vahid registers the free key himself (api.census.gov/data/key_signup.html) and adds the secret; no agent registers it."
+      used_by: ["retail_sales", "housing_starts", "new_home_sales"]
+      when_absent: "The pipeline skips the three Census API series cleanly: no request, no failure, no 'Data refresh blocked' issue. Their manifest status is 'skipped_no_key'; their committed history (if any) stays; the stale-data check and the 24-hour 'Data not updated after release' alert both ignore them; their Census calendar releases are marked 'not tracked (no key)', so the release gate does not wait for them; the page shows each row as 'Not yet available' with no colour. Adding the secret later needs no code change: the next run fetches the full history."
+      hygiene: "Passed to the fetch step only (env), never echoed; the fetcher strips key= from every URL it logs or writes into the source metadata or the all-data downloads."
+    CONTACT_EMAIL:
+      kind: "repo variable (vars.CONTACT_EMAIL), not a secret: it is a public PolicyEngine contact address, set in the repo settings by Vahid"
+      rule: "Never hard-code an address in code, config or docs. The pipeline reads it from the environment only."
+      user_agent: "'PolicyEngine country-diagnostic (+https://policyengine.org; <CONTACT_EMAIL>)' on every request to every source, UK and US"
+      when_absent: "User-Agent 'PolicyEngine country-diagnostic (+https://policyengine.org)', and the sources that require a contact (www.bls.gov release schedule) fall back to the hand-entered dates in pipeline/config/us/release_dates.yaml."
+      unlocks: "BLS asks automated clients to identify themselves: www.bls.gov (bls.ics release schedule, research series such as R-CPI-E) returned 403 to an anonymous script; whether it answers with a contact is checked in build step 2.2. DOL's oui.doleta.gov (claims) is Akamai-blocked and may still refuse."
+    BLS_API_KEY:
+      kind: "optional repo secret (BLS v2 registration needs an email; Vahid registers it if wanted)"
+      with_key: "v2: one POST a run for all 47 series, 20 years, plus catalog metadata"
+      without_key: "v1 fallback: fetch only the last 2 years (two POSTs of at most 25 series) and append to the committed history; the full-history backfill from 2015 (4 queries) runs once, by hand"
+      selection: "Automatic: the fetcher uses v2 when BLS_API_KEY is set, else v1 with the 2-year window. A v2 error for a bad key falls back to v1 and opens no issue, but writes a warning to the run summary."
+  bls:
+    api: "https://api.bls.gov/publicAPI/v2/timeseries/data/ (POST JSON: seriesid[], startyear, endyear, registrationkey); v1 at /publicAPI/v1/ without a key"
+    v1_keyless: "Worked from this Mac (4 POSTs and 1 GET, 17 Dec 2026). BLS's published v1 limits: 25 queries a day, 25 series and 10 years per query. Not re-read this session (bls.gov returns 403 to scripts)."
+    v2_free_key: "Published limits: 500 queries a day, 50 series and 20 years per query, plus catalog metadata."
+    arithmetic: "The registry has 47 BLS series. Firings with no due release stop in the gate before any fetch. On a normal day the US runs two to four times; the worst case is seven (each of the three release slots fires in both UTC hours because a due release is still missing, plus the daily check), plus manual runs. v2: 1 query a run, at most 7 a day. v1 with the 2-year window: 2 a run, at most 14 a day (under 25). v1 with full history from 2015: 4 a run, up to 28 a day (over 25), so full history is a one-off backfill only."
+  bea:
+    flat_files: "https://apps.bea.gov/national/Release/TXT/NipaDataM.txt, NipaDataQ.txt, NipaDataA.txt, SeriesRegister.txt: keyless, verified 17 Dec 2026 (36.9 MB and 35.6 MB). Columns SeriesCode, Period (2026M10, 2026Q3), Value."
+    api: "BEA API needs a free UserID (36-character key). Not needed in v1: the flat files carry every NIPA series by code. Not probed (no key)."
+  census:
+    api: "api.census.gov/data/timeseries/eits/{marts,resconst,ressales} now answers 'Missing Key' without a key (verified 17 Dec 2026). Secret CENSUS_API_KEY (see keys)."
+    keyless: "Business Formation Statistics CSV (https://www.census.gov/econ/bfs/csv/bfs_monthly.csv) and the economic indicator calendar page answered without a key."
+  fed_board: "Data Download Program. A whole release downloads as a zip of XML: Output.aspx?rel=G19&filetype=zip (607 KB, 118 series) and rel=H8 (8.5 MB) verified and parsed. One H.15 package CSV verified (RIFLGFCY10_N.B, 10-year Treasury, 15 Dec 2026 = 4.84). Series are addressed by mnemonic inside the zip; never by package hash."
+  ny_fed: "markets.newyorkfed.org/api/rates/... JSON, keyless (EFFR and SOFR verified). SCE workbook verified."
+  treasury: "api.fiscaldata.treasury.gov, keyless JSON (MTS tables 1 and 4, Debt to the Penny, interest expense, average interest rates verified)."
+  fred: "Not used as a primary source. fred.stlouisfed.org timed out twice from this Mac (fredgraph.csv, no key), many FRED series carry third-party copyright, and every series planned here has a primary source."
+  blocked_to_scripts: ["www.bls.gov and download.bls.gov (403 to an anonymous script; retry with CONTACT_EMAIL)", "www.cbo.gov (403)", "www.ssa.gov (403)", "oui.doleta.gov (403, Akamai)", "atlantafed.org data files (404 at two documented paths; site moved)"]
+data_sources:
+  # ---------------- Prices ----------------
+  - id: cpi
+    tab: prices
+    group: "Headline"
+    label: "CPI-U, all items, 12-month change"
+    publisher: "BLS"
+    dataset: "CPI"
+    series_id: "CUUR0000SA0"
+    frequency: "M"
+    unit: "index (1982-84=100)"
+    transform: "pct_change_12m (not seasonally adjusted, as BLS headlines it)"
+    typical_lag: "~2 weeks"
+    baseline_2016_19: "yes (mean 1.91, SD 0.54, n 48)"
+    endpoint: "BLS API v2, series CUUR0000SA0"
+    status: verified
+    latest_seen_2026_12_17: "Nov 2026 = 336.040 (3.7% on a year earlier)"
+    licence: "US government work, public domain"
+    note: "No October 2025 value (shutdown)"
+  - id: cpi_sa
+    tab: prices
+    group: null
+    label: "CPI-U, all items, seasonally adjusted index"
+    publisher: "BLS"
+    dataset: "CPI"
+    series_id: "CUSR0000SA0"
+    frequency: "M"
+    unit: "index"
+    transform: "level; 3-month annualised change in the chart card"
+    typical_lag: "~2 weeks"
+    baseline_2016_19: "support series"
+    endpoint: "BLS API v2"
+    status: verified
+    latest_seen_2026_12_17: "Nov 2026 = 337.196"
+    licence: "public domain"
+  - id: pce_price
+    tab: prices
+    group: "Headline"
+    label: "PCE price index, 12-month change"
+    publisher: "BEA"
+    dataset: "NIPA Table 2.8.4, line 1"
+    series_id: "DPCERG"
+    frequency: "M"
+    unit: "index (2017=100)"
+    transform: "pct_change_12m"
+    typical_lag: "~4 weeks"
+    baseline_2016_19: "yes (mean 1.56, SD 0.44)"
+    endpoint: "https://apps.bea.gov/national/Release/TXT/NipaDataM.txt (SeriesCode DPCERG)"
+    status: verified
+    latest_seen_2026_12_17: "Oct 2026 = 132.703 (3.8%)"
+    licence: "public domain"
+    dial: prices
+  - id: core_pce
+    tab: prices
+    group: "Underlying"
+    label: "PCE excluding food and energy, 12-month change"
+    publisher: "BEA"
+    dataset: "NIPA Table 2.8.4, line 25"
+    series_id: "DPCCRG"
+    frequency: "M"
+    unit: "index (2017=100)"
+    transform: "pct_change_12m; SD floor 0.25"
+    typical_lag: "~4 weeks"
+    baseline_2016_19: "yes (mean 1.69, SD 0.17: floor applies)"
+    endpoint: "NipaDataM.txt (DPCCRG)"
+    status: verified
+    latest_seen_2026_12_17: "Oct 2026 = 131.312 (3.3%)"
+    licence: "public domain"
+  - { id: core_cpi, tab: prices, group: "Underlying", label: "CPI-U excluding food and energy", publisher: "BLS", dataset: "CPI", series_id: "CUUR0000SA0L1E", frequency: "M", unit: "index", transform: "pct_change_12m", typical_lag: "~2 weeks", baseline_2016_19: "yes", endpoint: "BLS API v2", status: verified, latest_seen_2026_12_17: "Nov 2026 = 339.968 (2.9%)", licence: "public domain" }
+  - { id: cpi_services_less_energy, tab: prices, group: "Underlying", label: "CPI-U services less energy services", publisher: "BLS", dataset: "CPI", series_id: "CUUR0000SASLE", frequency: "M", unit: "index", transform: "pct_change_12m", typical_lag: "~2 weeks", baseline_2016_19: "yes", endpoint: "BLS API v2", status: verified, latest_seen_2026_12_17: "Nov 2026 = 450.945", licence: "public domain" }
+  - { id: cpi_core_goods, tab: prices, group: "Underlying", label: "CPI-U commodities less food and energy", publisher: "BLS", dataset: "CPI", series_id: "CUUR0000SACL1E", frequency: "M", unit: "index", transform: "pct_change_12m", typical_lag: "~2 weeks", baseline_2016_19: "yes", endpoint: "BLS API v2", status: verified, latest_seen_2026_12_17: "Nov 2026 = 167.851", licence: "public domain" }
+  - { id: cpi_shelter, tab: prices, group: "Underlying", label: "CPI-U shelter", publisher: "BLS", dataset: "CPI", series_id: "CUUR0000SAH1", frequency: "M", unit: "index", transform: "pct_change_12m", typical_lag: "~2 weeks", baseline_2016_19: "yes", endpoint: "BLS API v2", status: verified, latest_seen_2026_12_17: "Nov 2026 = 433.960", licence: "public domain" }
+  - { id: cpi_food_home, tab: prices, group: "Essentials", label: "CPI-U food at home", publisher: "BLS", dataset: "CPI", series_id: "CUUR0000SAF11", frequency: "M", unit: "index", transform: "pct_change_12m", typical_lag: "~2 weeks", baseline_2016_19: "yes", endpoint: "BLS API v2", status: verified, latest_seen_2026_12_17: "Nov 2026 = 323.570 (3.1%)", licence: "public domain" }
+  - { id: cpi_food_away, tab: prices, group: "Essentials", label: "CPI-U food away from home", publisher: "BLS", dataset: "CPI", series_id: "CUUR0000SEFV", frequency: "M", unit: "index", transform: "pct_change_12m", typical_lag: "~2 weeks", baseline_2016_19: "yes", endpoint: "BLS API v2", status: verified, latest_seen_2026_12_17: "Nov 2026 = 402.163", licence: "public domain" }
+  - { id: cpi_energy, tab: prices, group: "Essentials", label: "CPI-U energy", publisher: "BLS", dataset: "CPI", series_id: "CUUR0000SA0E", frequency: "M", unit: "index", transform: "pct_change_12m", typical_lag: "~2 weeks", baseline_2016_19: "yes", endpoint: "BLS API v2", status: verified, latest_seen_2026_12_17: "Nov 2026 = 318.512 (13.9%)", licence: "public domain" }
+  - { id: cpi_gasoline, tab: prices, group: "Essentials", label: "CPI-U gasoline (all types)", publisher: "BLS", dataset: "CPI", series_id: "CUUR0000SETB01", frequency: "M", unit: "index", transform: "pct_change_12m", typical_lag: "~2 weeks", baseline_2016_19: "yes", endpoint: "BLS API v2", status: verified, latest_seen_2026_12_17: "Nov 2026 = 337.531", licence: "public domain" }
+  - { id: cpi_electricity, tab: prices, group: "Essentials", label: "CPI-U electricity", publisher: "BLS", dataset: "CPI", series_id: "CUUR0000SEHF01", frequency: "M", unit: "index", transform: "pct_change_12m", typical_lag: "~2 weeks", baseline_2016_19: "yes", endpoint: "BLS API v2", status: verified, latest_seen_2026_12_17: "Nov 2026 = 305.957", licence: "public domain" }
+  - { id: cpi_rent, tab: prices, group: "Essentials", label: "CPI-U rent of primary residence", publisher: "BLS", dataset: "CPI", series_id: "CUUR0000SEHA", frequency: "M", unit: "index", transform: "pct_change_12m", typical_lag: "~2 weeks", baseline_2016_19: "yes", endpoint: "BLS API v2", status: verified, latest_seen_2026_12_17: "Nov 2026 = 452.596 (3.0%)", licence: "public domain", note: "Also plotted on Money and housing" }
+  - { id: cpi_medical, tab: prices, group: "Essentials", label: "CPI-U medical care", publisher: "BLS", dataset: "CPI", series_id: "CUUR0000SAM", frequency: "M", unit: "index", transform: "pct_change_12m", typical_lag: "~2 weeks", baseline_2016_19: "yes", endpoint: "BLS API v2", status: verified, latest_seen_2026_12_17: "Nov 2026 = 594.674", licence: "public domain" }
+  - { id: cpi_used_cars, tab: prices, group: "Essentials", label: "CPI-U used cars and trucks", publisher: "BLS", dataset: "CPI", series_id: "CUUR0000SETA02", frequency: "M", unit: "index", transform: "pct_change_12m", typical_lag: "~2 weeks", baseline_2016_19: "yes", endpoint: "BLS API v2", status: verified, latest_seen_2026_12_17: "Nov 2026 = 177.193", licence: "public domain" }
+  - { id: ppi_final_demand, tab: prices, group: "Pipeline", label: "PPI final demand (seasonally adjusted)", publisher: "BLS", dataset: "PPI", series_id: "WPSFD4", frequency: "M", unit: "index (Nov 2009=100)", transform: "pct_change_12m", typical_lag: "~2 weeks", baseline_2016_19: "yes", endpoint: "BLS API v2", status: verified, latest_seen_2026_12_17: "Nov 2026 = 159.731", licence: "public domain" }
+  - { id: ppi_core, tab: prices, group: "Pipeline", label: "PPI final demand less foods, energy and trade services", publisher: "BLS", dataset: "PPI", series_id: "WPUFD49116", frequency: "M", unit: "index", transform: "pct_change_12m", typical_lag: "~2 weeks", baseline_2016_19: "yes", endpoint: "BLS API v2", status: verified, latest_seen_2026_12_17: "Nov 2026 = 145.073 (4.9%)", licence: "public domain" }
+  - { id: import_prices, tab: prices, group: "Pipeline", label: "Import price index, all commodities", publisher: "BLS", dataset: "MXP", series_id: "EIUIR", frequency: "M", unit: "index (2000=100)", transform: "pct_change_12m", typical_lag: "~2 weeks", baseline_2016_19: "yes", endpoint: "BLS API v2", status: verified, latest_seen_2026_12_17: "Nov 2026 = 154.9", licence: "public domain" }
+  - { id: umich_1y, tab: prices, group: "Expectations", label: "Expected inflation, next 12 months (median, University of Michigan)", publisher: "University of Michigan Surveys of Consumers", dataset: "Table 32", series_id: "PX_MD", frequency: "M", unit: "percent", transform: "level", typical_lag: "same month (preliminary mid-month, final end of month)", baseline_2016_19: "yes (from 1978)", endpoint: "https://www.sca.isr.umich.edu/files/tbmpx1px5.csv", status: verified, latest_seen_2026_12_17: "Nov 2026 = 3.7", licence: "University of Michigan copyright; terms not read. Show on the page; leave out of the all-data downloads until confirmed (as for the UK's DMP)" }
+  - { id: umich_5y, tab: prices, group: "Expectations", label: "Expected inflation, 5 to 10 years (median, University of Michigan)", publisher: "University of Michigan Surveys of Consumers", dataset: "Table 32", series_id: "PX5_MD", frequency: "M", unit: "percent", transform: "level", typical_lag: "same month", baseline_2016_19: "yes", endpoint: "https://www.sca.isr.umich.edu/files/tbmpx1px5.csv", status: verified, latest_seen_2026_12_17: "Nov 2026 = 3.3", licence: "as umich_1y" }
+  - { id: sce_1y, tab: prices, group: "Expectations", label: "Expected inflation, 1 year ahead (median, New York Fed SCE)", publisher: "Federal Reserve Bank of New York", dataset: "Survey of Consumer Expectations", series_id: "sheet 'Inflation expectations', median 1-year ahead", frequency: "M", unit: "percent", transform: "level", typical_lag: "~2 weeks", baseline_2016_19: "yes (from June 2013)", endpoint: "https://www.newyorkfed.org/medialibrary/interactives/sce/sce/downloads/data/frbny-sce-data.xlsx", status: endpoint_verified, latest_seen_2026_12_17: "workbook opened (1.3 MB); columns mapped at build", licence: "FRBNY SCE licence (sheet 'License'): royalty-free reuse and redistribution; attribution and disclaimer required; no FRBNY logo; no implied endorsement" }
+  - { id: sce_3y, tab: prices, group: "Expectations", label: "Expected inflation, 3 years ahead (median, New York Fed SCE)", publisher: "Federal Reserve Bank of New York", dataset: "Survey of Consumer Expectations", series_id: "sheet 'Inflation expectations', median 3-year ahead", frequency: "M", unit: "percent", transform: "level", typical_lag: "~2 weeks", baseline_2016_19: "yes", endpoint: "same workbook", status: endpoint_verified, latest_seen_2026_12_17: "as sce_1y", licence: "as sce_1y" }
+  - { id: breakeven_5y, tab: prices, group: "Expectations", label: "5-year breakeven inflation (Treasury minus TIPS yield)", publisher: "PolicyEngine from Federal Reserve H.15", dataset: "H.15", series_id: "RIFLGFCY05_N.M minus RIFLGFCY05_XII_N.M (mnemonics to confirm in the zip)", frequency: "M", unit: "percentage points", transform: "level", typical_lag: "~1 day", baseline_2016_19: "yes", endpoint: "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H15&filetype=zip", status: derived, latest_seen_2026_12_17: "H.15 10-year CSV read; 5-year and TIPS columns not read", licence: "public domain (Federal Reserve Board)" }
+  - { id: cpi_w, tab: prices, group: "Who it hits", label: "CPI-W (urban wage earners), 12-month change", publisher: "BLS", dataset: "CPI", series_id: "CWUR0000SA0", frequency: "M", unit: "index", transform: "pct_change_12m", typical_lag: "~2 weeks", baseline_2016_19: "yes", endpoint: "BLS API v2", status: verified, latest_seen_2026_12_17: "Nov 2026 = 328.896 (3.6%)", licence: "public domain", note: "Social Security COLA input (Q3 average)" }
+  - { id: c_cpi_u, tab: prices, group: "Who it hits", label: "Chained CPI-U, 12-month change", publisher: "BLS", dataset: "C-CPI-U", series_id: "SUUR0000SA0", frequency: "M", unit: "index (Dec 1999=100)", transform: "pct_change_12m", typical_lag: "~2 weeks (preliminary; final 10-12 months later)", baseline_2016_19: "yes", endpoint: "BLS API v2", status: verified, latest_seen_2026_12_17: "Nov 2026 = 186.308 (3.5%)", licence: "public domain", note: "IRS indexing input" }
+  - { id: cpi_northeast, tab: prices, group: "Who it hits", label: "CPI-U Northeast", publisher: "BLS", dataset: "CPI", series_id: "CUUR0100SA0", frequency: "M", unit: "index", transform: "pct_change_12m", typical_lag: "~2 weeks", baseline_2016_19: "yes", endpoint: "BLS API v2", status: verified, latest_seen_2026_12_17: "Nov 2026 = 352.733", licence: "public domain" }
+  - { id: cpi_midwest, tab: prices, group: "Who it hits", label: "CPI-U Midwest", publisher: "BLS", dataset: "CPI", series_id: "CUUR0200SA0", frequency: "M", unit: "index", transform: "pct_change_12m", typical_lag: "~2 weeks", baseline_2016_19: "yes", endpoint: "BLS API v2", status: verified, latest_seen_2026_12_17: "Nov 2026 = 313.276", licence: "public domain" }
+  - { id: cpi_south, tab: prices, group: "Who it hits", label: "CPI-U South", publisher: "BLS", dataset: "CPI", series_id: "CUUR0300SA0", frequency: "M", unit: "index", transform: "pct_change_12m", typical_lag: "~2 weeks", baseline_2016_19: "yes", endpoint: "BLS API v2", status: verified, latest_seen_2026_12_17: "Nov 2026 = 323.672", licence: "public domain" }
+  - { id: cpi_west, tab: prices, group: "Who it hits", label: "CPI-U West", publisher: "BLS", dataset: "CPI", series_id: "CUUR0400SA0", frequency: "M", unit: "index", transform: "pct_change_12m", typical_lag: "~2 weeks", baseline_2016_19: "yes", endpoint: "BLS API v2", status: verified, latest_seen_2026_12_17: "Nov 2026 = 355.670", licence: "public domain" }
+  - { id: r_cpi_e, tab: prices, group: "Who it hits", label: "R-CPI-E, research index for Americans 62 and older", publisher: "BLS", dataset: "CPI research series", series_id: "-", frequency: "M", unit: "index", transform: "pct_change_12m", typical_lag: "~2 weeks", baseline_2016_19: "yes", endpoint: "www.bls.gov research file (403 to scripts)", status: UNVERIFIED, latest_seen_2026_12_17: "not read", licence: "public domain", note: "v1.1; answers the common 'CPI-W understates older people's inflation' question on the COLA card" }
+  # ---------------- Jobs ----------------
+  - { id: payrolls, tab: jobs, group: "Employment", label: "Nonfarm payroll employment", publisher: "BLS", dataset: "CES", series_id: "CES0000000001", frequency: "M", unit: "thousands", transform: "pct_change_12m (heat map); change_1m and its 3-month average (card)", typical_lag: "~1 week (first Friday)", baseline_2016_19: "yes", endpoint: "BLS API v2", status: verified, latest_seen_2026_12_17: "Nov 2026 = 159,209k (-6k on the month; 3-month average +47k)", licence: "public domain", note: "Annual benchmark revision each February" }
+  - { id: epop_prime, tab: jobs, group: "Employment", label: "Employment-population ratio, 25-54", publisher: "BLS", dataset: "CPS", series_id: "LNS12300060", frequency: "M", unit: "percent", transform: "level", typical_lag: "~1 week", baseline_2016_19: "yes", endpoint: "BLS API v2", status: verified, latest_seen_2026_12_17: "Nov 2026 = 80.7", licence: "public domain" }
+  - { id: unemp_rate, tab: jobs, group: "Unemployment", label: "Unemployment rate, 16+", publisher: "BLS", dataset: "CPS", series_id: "LNS14000000", frequency: "M", unit: "percent", transform: "level", typical_lag: "~1 week", baseline_2016_19: "yes (mean 4.20, SD 0.49)", endpoint: "BLS API v2", status: verified, latest_seen_2026_12_17: "Nov 2026 = 4.0", licence: "public domain", dial: jobs }
+  - { id: u6, tab: jobs, group: "Unemployment", label: "U-6: unemployed, marginally attached and part-time for economic reasons", publisher: "BLS", dataset: "CPS", series_id: "LNS13327709", frequency: "M", unit: "percent", transform: "level", typical_lag: "~1 week", baseline_2016_19: "yes", endpoint: "BLS API v2", status: verified, latest_seen_2026_12_17: "Nov 2026 = 7.5", licence: "public domain" }
+  - { id: unemp_youth, tab: jobs, group: "Unemployment", label: "Unemployment rate, 16-24", publisher: "BLS", dataset: "CPS", series_id: "LNS14024887", frequency: "M", unit: "percent", transform: "level", typical_lag: "~1 week", baseline_2016_19: "yes", endpoint: "BLS API v2", status: verified, latest_seen_2026_12_17: "Nov 2026 = 9.3", licence: "public domain" }
+  - { id: unemp_black, tab: jobs, group: "Unemployment", label: "Unemployment rate, Black or African American", publisher: "BLS", dataset: "CPS", series_id: "LNS14000006", frequency: "M", unit: "percent", transform: "level", typical_lag: "~1 week", baseline_2016_19: "yes", endpoint: "BLS API v2", status: verified, latest_seen_2026_12_17: "Nov 2026 = 6.4", licence: "public domain" }
+  - { id: lt_unemp_share, tab: jobs, group: "Unemployment", label: "Unemployed 27 weeks or more, share of unemployed", publisher: "BLS", dataset: "CPS", series_id: "LNS13025703", frequency: "M", unit: "percent", transform: "level", typical_lag: "~1 week", baseline_2016_19: "yes", endpoint: "BLS API v2", status: verified, latest_seen_2026_12_17: "Nov 2026 = 28.0", licence: "public domain" }
+  - { id: unemp_level, tab: jobs, group: null, label: "Unemployed, 16+ (thousands)", publisher: "BLS", dataset: "CPS", series_id: "LNS13000000", frequency: "M", unit: "thousands", transform: "level; denominator of openings per unemployed person", typical_lag: "~1 week", baseline_2016_19: "support series", endpoint: "BLS API v2", status: verified, latest_seen_2026_12_17: "Nov 2026 = 6,868k", licence: "public domain" }
+  - { id: claims_initial, tab: jobs, group: "Unemployment", label: "Initial unemployment insurance claims (4-week average)", publisher: "Department of Labor, ETA", dataset: "Weekly claims (ar539)", series_id: "-", frequency: "W", unit: "thousands", transform: "pct_change_12m of 4-week average", typical_lag: "5 days (Thursday)", baseline_2016_19: "yes", endpoint: "https://oui.doleta.gov/unemploy/csv/ar539.csv (403 Access Denied to this script)", status: UNVERIFIED, latest_seen_2026_12_17: "not read", licence: "public domain", note: "Retry from a GitHub runner with an identifying User-Agent; otherwise leave out in v1" }
+  - { id: lfpr, tab: jobs, group: "Participation", label: "Labor force participation rate, 16+", publisher: "BLS", dataset: "CPS", series_id: "LNS11300000", frequency: "M", unit: "percent", transform: "level", typical_lag: "~1 week", baseline_2016_19: "yes", endpoint: "BLS API v2", status: verified, latest_seen_2026_12_17: "Nov 2026 = 61.8", licence: "public domain" }
+  - { id: lfpr_prime, tab: jobs, group: "Participation", label: "Labor force participation rate, 25-54", publisher: "BLS", dataset: "CPS", series_id: "LNS11300060", frequency: "M", unit: "percent", transform: "level", typical_lag: "~1 week", baseline_2016_19: "yes", endpoint: "BLS API v2", status: verified, latest_seen_2026_12_17: "Nov 2026 = 83.5", licence: "public domain" }
+  - { id: pter, tab: jobs, group: "Participation", label: "Part-time for economic reasons (thousands)", publisher: "BLS", dataset: "CPS", series_id: "LNS12032194", frequency: "M", unit: "thousands", transform: "pct_change_12m", typical_lag: "~1 week", baseline_2016_19: "yes", endpoint: "BLS API v2", status: verified, latest_seen_2026_12_17: "Nov 2026 = 4,456k", licence: "public domain" }
+  - { id: openings, tab: jobs, group: "Tightness", label: "Job openings (thousands)", publisher: "BLS", dataset: "JOLTS", series_id: "JTS000000000000000JOL", frequency: "M", unit: "thousands", transform: "pct_change_12m", typical_lag: "~5 weeks", baseline_2016_19: "yes", endpoint: "BLS API v2", status: verified, latest_seen_2026_12_17: "Oct 2026 = 7,739k", licence: "public domain" }
+  - { id: openings_rate, tab: jobs, group: "Tightness", label: "Job openings rate", publisher: "BLS", dataset: "JOLTS", series_id: "JTS000000000000000JOR", frequency: "M", unit: "percent", transform: "level", typical_lag: "~5 weeks", baseline_2016_19: "yes", endpoint: "BLS API v2", status: verified, latest_seen_2026_12_17: "Oct 2026 = 4.6", licence: "public domain" }
+  - { id: quits_rate, tab: jobs, group: "Tightness", label: "Quits rate", publisher: "BLS", dataset: "JOLTS", series_id: "JTS000000000000000QUR", frequency: "M", unit: "percent", transform: "level", typical_lag: "~5 weeks", baseline_2016_19: "yes", endpoint: "BLS API v2", status: verified, latest_seen_2026_12_17: "Oct 2026 = 2.1", licence: "public domain" }
+  - { id: layoffs_rate, tab: jobs, group: "Tightness", label: "Layoffs and discharges rate", publisher: "BLS", dataset: "JOLTS", series_id: "JTS000000000000000LDR", frequency: "M", unit: "percent", transform: "level", typical_lag: "~5 weeks", baseline_2016_19: "yes", endpoint: "BLS API v2", status: verified, latest_seen_2026_12_17: "Oct 2026 = 1.0", licence: "public domain" }
+  - { id: v_u, tab: jobs, group: "Tightness", label: "Job openings per unemployed person", publisher: "PolicyEngine from BLS", dataset: "JOLTS and CPS", series_id: "JTS000000000000000JOL / LNS13000000", frequency: "M", unit: "ratio", transform: "ratio, same month", typical_lag: "~5 weeks", baseline_2016_19: "yes", endpoint: "derived", status: derived, latest_seen_2026_12_17: "Oct 2026 = 1.09", licence: "public domain" }
+  # ---------------- Pay and incomes ----------------
+  - { id: ahe, tab: pay, group: "Earnings", label: "Average hourly earnings, all private employees", publisher: "BLS", dataset: "CES", series_id: "CES0500000003", frequency: "M", unit: "dollars", transform: "pct_change_12m", typical_lag: "~1 week", baseline_2016_19: "yes", endpoint: "BLS API v2", status: verified, latest_seen_2026_12_17: "Nov 2026 = $38.10 (3.0%)", licence: "public domain" }
+  - { id: ahe_pns, tab: pay, group: "Earnings", label: "Average hourly earnings, production and nonsupervisory employees", publisher: "BLS", dataset: "CES", series_id: "CES0500000008", frequency: "M", unit: "dollars", transform: "pct_change_12m", typical_lag: "~1 week", baseline_2016_19: "yes", endpoint: "BLS API v2", status: verified, latest_seen_2026_12_17: "Nov 2026 = $32.86", licence: "public domain" }
+  - { id: eci_wages, tab: pay, group: "Earnings", label: "Employment Cost Index, wages and salaries, private industry", publisher: "BLS", dataset: "ECI", series_id: "CIU2020000000000I", frequency: "Q", unit: "index (Dec 2005=100)", transform: "pct_change_4q", typical_lag: "~4 weeks", baseline_2016_19: "yes", endpoint: "BLS API v2", status: verified, latest_seen_2026_12_17: "2026 Q3 = 180.575 (3.1%)", licence: "public domain" }
+  - { id: eci_comp, tab: pay, group: "Earnings", label: "Employment Cost Index, total compensation, civilian workers", publisher: "BLS", dataset: "ECI", series_id: "CIU1010000000000I", frequency: "Q", unit: "index", transform: "pct_change_4q", typical_lag: "~4 weeks", baseline_2016_19: "yes", endpoint: "BLS API v2", status: verified, latest_seen_2026_12_17: "2026 Q3 = 178.738", licence: "public domain" }
+  - { id: atl_wgt, tab: pay, group: "Earnings", label: "Atlanta Fed Wage Growth Tracker (3-month moving average of median wage growth)", publisher: "Federal Reserve Bank of Atlanta", dataset: "Wage Growth Tracker", series_id: "-", frequency: "M", unit: "percent", transform: "level", typical_lag: "~2 weeks after CPS", baseline_2016_19: "yes", endpoint: "atlantafed.org/research-and-data/data/wage-growth-tracker (xlsx link to resolve; two documented file paths returned 404)", status: UNVERIFIED, latest_seen_2026_12_17: "not read", licence: "Atlanta Fed terms not read", note: "v1.1" }
+  - { id: median_weekly, tab: pay, group: "Earnings", label: "Median usual weekly earnings, full-time wage and salary workers", publisher: "BLS", dataset: "CPS", series_id: "LEU0252881500", frequency: "Q", unit: "dollars", transform: "pct_change_4q", typical_lag: "~3 weeks", baseline_2016_19: "yes", endpoint: "BLS API v2", status: verified, latest_seen_2026_12_17: "2026 Q3 = $1,232", licence: "public domain" }
+  - { id: real_ahe, tab: pay, group: "Real pay", label: "Real average hourly earnings, all private employees (1982-84 dollars)", publisher: "BLS", dataset: "CES Real Earnings", series_id: "CES0500000013", frequency: "M", unit: "1982-84 dollars", transform: "pct_change_12m", typical_lag: "~2 weeks (with CPI)", baseline_2016_19: "yes (mean 0.93, SD 0.57)", endpoint: "BLS API v2", status: verified, latest_seen_2026_12_17: "Nov 2026 = $11.30 (-0.7%)", licence: "public domain", dial: pay, note: "No October 2025 value" }
+  - { id: real_median_weekly, tab: pay, group: "Real pay", label: "Median usual weekly earnings, 1982-84 dollars", publisher: "BLS", dataset: "CPS", series_id: "LEU0252881600", frequency: "Q", unit: "1982-84 dollars", transform: "pct_change_4q", typical_lag: "~3 weeks", baseline_2016_19: "yes", endpoint: "BLS API v2", status: verified, latest_seen_2026_12_17: "2026 Q3 = $367", licence: "public domain" }
+  - { id: productivity, tab: pay, group: "Productivity", label: "Nonfarm business labor productivity, quarter on quarter at an annual rate", publisher: "BLS", dataset: "Productivity and Costs", series_id: "PRS85006092", frequency: "Q", unit: "percent", transform: "level", typical_lag: "~5 weeks", baseline_2016_19: "yes", endpoint: "BLS API v2", status: verified, latest_seen_2026_12_17: "2026 Q3 = 4.9", licence: "public domain" }
+  - { id: ulc, tab: pay, group: "Productivity", label: "Nonfarm business unit labor costs, quarter on quarter at an annual rate", publisher: "BLS", dataset: "Productivity and Costs", series_id: "PRS85006112", frequency: "Q", unit: "percent", transform: "level", typical_lag: "~5 weeks", baseline_2016_19: "yes", endpoint: "BLS API v2", status: verified, latest_seen_2026_12_17: "2026 Q3 = -2.0", licence: "public domain" }
+  - { id: rdpi_pc, tab: pay, group: "Household income", label: "Real disposable personal income per person (chained 2017 dollars)", publisher: "BEA", dataset: "NIPA Table 2.6, line 39", series_id: "A229RX", frequency: "M", unit: "chained 2017 dollars", transform: "pct_change_12m", typical_lag: "~4 weeks", baseline_2016_19: "yes", endpoint: "NipaDataM.txt (A229RX)", status: verified, latest_seen_2026_12_17: "Oct 2026 = $53,790 (1.4%)", licence: "public domain" }
+  - { id: saving_rate, tab: pay, group: "Household income", label: "Personal saving rate", publisher: "BEA", dataset: "NIPA Table 2.6, line 35", series_id: "A072RC", frequency: "M", unit: "percent", transform: "level", typical_lag: "~4 weeks", baseline_2016_19: "yes", endpoint: "NipaDataM.txt (A072RC)", status: verified, latest_seen_2026_12_17: "Oct 2026 = 4.1", licence: "public domain" }
+  - { id: min_wage_real, tab: pay, group: null, label: "Federal minimum wage in today's dollars", publisher: "PolicyEngine from policyengine-us and BLS", dataset: "federal minimum wage parameter; CPI-U", series_id: "7.25 / CUUR0000SA0", frequency: "M", unit: "dollars", transform: "real value; chart card only (no heat-map row: a frozen nominal level falls by construction)", typical_lag: "~2 weeks", baseline_2016_19: "n/a", endpoint: "derived", status: derived, latest_seen_2026_12_17: "$7.25 since 24 July 2009 (parameter path to confirm in policyengine-us)", licence: "public domain" }
+  # ---------------- Growth and spending ----------------
+  - { id: gdp_saar, tab: growth, group: "Output", label: "Real GDP, quarter on quarter at an annual rate", publisher: "BEA", dataset: "NIPA Table 1.1.1, line 1", series_id: "A191RL", frequency: "Q", unit: "percent", transform: "level", typical_lag: "~4 weeks (advance), revised at 8 and 12 weeks", baseline_2016_19: "yes (mean 2.67, SD 1.07)", endpoint: "NipaDataQ.txt (A191RL)", status: verified, latest_seen_2026_12_17: "2026 Q3 = 4.3", licence: "public domain", dial: growth }
+  - { id: gdp_level, tab: growth, group: "Output", label: "Real GDP, chained 2017 dollars", publisher: "BEA", dataset: "NIPA Table 1.1.6, line 1", series_id: "A191RX", frequency: "Q", unit: "millions of chained 2017 dollars, annual rate", transform: "pct_change_4q (heat map); level for the vintages chart", typical_lag: "~4 weeks", baseline_2016_19: "yes", endpoint: "NipaDataQ.txt (A191RX)", status: verified, latest_seen_2026_12_17: "2026 Q3 = $24,665.2bn (2.3% on a year earlier)", licence: "public domain" }
+  - { id: gdi_real, tab: growth, group: "Output", label: "Real gross domestic income", publisher: "BEA", dataset: "NIPA Table 1.7.6, line 11", series_id: "A261RX", frequency: "Q", unit: "millions of chained 2017 dollars", transform: "pct_change_4q", typical_lag: "~8 weeks", baseline_2016_19: "yes", endpoint: "NipaDataQ.txt (A261RX)", status: verified, latest_seen_2026_12_17: "2026 Q3 = $24,793.7bn", licence: "public domain" }
+  - { id: gdp_pc, tab: growth, group: "Output", label: "Real GDP per person", publisher: "BEA", dataset: "NIPA Table 7.1, line 10", series_id: "A939RX", frequency: "Q", unit: "chained 2017 dollars", transform: "pct_change_4q", typical_lag: "~4 weeks", baseline_2016_19: "yes", endpoint: "NipaDataQ.txt (A939RX)", status: verified, latest_seen_2026_12_17: "2026 Q3 = $71,909", licence: "public domain" }
+  - { id: ngdp, tab: public_finances, group: null, label: "Nominal GDP (seasonally adjusted at annual rates)", publisher: "BEA", dataset: "NIPA Table 1.1.5, line 1", series_id: "A191RC", frequency: "Q", unit: "millions of dollars, annual rate", transform: "denominator: 12-month GDP = mean of the last four quarterly SAAR values", typical_lag: "~4 weeks", baseline_2016_19: "support series", endpoint: "NipaDataQ.txt (A191RC)", status: endpoint_verified, latest_seen_2026_12_17: "code in SeriesRegister; value not read", licence: "public domain" }
+  - { id: industrial_production, tab: growth, group: "Output", label: "Industrial production, total index", publisher: "Federal Reserve Board", dataset: "G.17", series_id: "IP.B50001.S (mnemonic to confirm)", frequency: "M", unit: "index (2017=100)", transform: "pct_change_3m_on_3m", typical_lag: "~2 weeks", baseline_2016_19: "yes", endpoint: "https://www.federalreserve.gov/datadownload/Output.aspx?rel=G17&filetype=zip", status: UNVERIFIED, latest_seen_2026_12_17: "G.17 zip not fetched (G.19 and H.8 zips were)", licence: "public domain (Federal Reserve Board)" }
+  - { id: real_pce, tab: growth, group: "Spending", label: "Real personal consumption expenditures (monthly)", publisher: "BEA", dataset: "NIPA Table 2.8.6, line 1", series_id: "DPCERX", frequency: "M", unit: "millions of chained 2017 dollars", transform: "pct_change_3m_on_3m", typical_lag: "~4 weeks", baseline_2016_19: "yes", endpoint: "NipaDataM.txt (DPCERX)", status: verified, latest_seen_2026_12_17: "Oct 2026 = $17,003.0bn", licence: "public domain" }
+  - { id: retail_sales, tab: growth, group: "Spending", label: "Retail and food services sales (advance, seasonally adjusted)", publisher: "Census Bureau", dataset: "MARTS", series_id: "category 44X72, data type SM", frequency: "M", unit: "millions of dollars", transform: "pct_change_3m_on_3m (nominal; the card also shows it deflated by CPI-U goods)", typical_lag: "~2 weeks", baseline_2016_19: "yes", endpoint: "https://api.census.gov/data/timeseries/eits/marts?get=cell_value,data_type_code,category_code,seasonally_adj,time_slot_id&time=from+2015&key=$CENSUS_API_KEY", status: needs_key, latest_seen_2026_12_17: "API answered 'Missing Key'", licence: "public domain" }
+  - { id: nonres_inv, tab: growth, group: "Business", label: "Real nonresidential fixed investment, quarter on quarter at an annual rate", publisher: "BEA", dataset: "NIPA Table 1.1.1, line 9", series_id: "A008RL", frequency: "Q", unit: "percent", transform: "level", typical_lag: "~4 weeks", baseline_2016_19: "yes", endpoint: "NipaDataQ.txt (A008RL)", status: endpoint_verified, latest_seen_2026_12_17: "code in SeriesRegister; value not read", licence: "public domain" }
+  - { id: res_inv, tab: growth, group: "Business", label: "Real residential investment, quarter on quarter at an annual rate", publisher: "BEA", dataset: "NIPA Table 1.1.1, line 13", series_id: "A011RL", frequency: "Q", unit: "percent", transform: "level", typical_lag: "~4 weeks", baseline_2016_19: "yes", endpoint: "NipaDataQ.txt (A011RL)", status: endpoint_verified, latest_seen_2026_12_17: "code in SeriesRegister; value not read", licence: "public domain" }
+  - { id: business_apps, tab: growth, group: "Business", label: "Business applications (seasonally adjusted)", publisher: "Census Bureau", dataset: "Business Formation Statistics", series_id: "sa=A, naics_sector=TOTAL, series=BA_BA", frequency: "M", unit: "applications", transform: "pct_change_12m", typical_lag: "~2 weeks", baseline_2016_19: "yes (from 2004)", endpoint: "https://www.census.gov/econ/bfs/csv/bfs_monthly.csv", status: verified, latest_seen_2026_12_17: "Nov 2026 = 513,508", licence: "public domain" }
+  - { id: business_apps_hp, tab: growth, group: "Business", label: "High-propensity business applications (seasonally adjusted)", publisher: "Census Bureau", dataset: "Business Formation Statistics", series_id: "sa=A, naics_sector=TOTAL, series=BA_HBA", frequency: "M", unit: "applications", transform: "pct_change_12m", typical_lag: "~2 weeks", baseline_2016_19: "yes", endpoint: "same file", status: verified, latest_seen_2026_12_17: "Nov 2026 = 143,993", licence: "public domain" }
+  - { id: gdpnow, tab: growth, group: null, label: "Atlanta Fed GDPNow, current quarter", publisher: "Federal Reserve Bank of Atlanta", dataset: "GDPNow", series_id: "-", frequency: "irregular (6-7 updates a month)", unit: "percent, annual rate", transform: "level; a marked tick on the Growth dial in v1.1, no heat-map row (a model nowcast, not an outturn)", typical_lag: "-", baseline_2016_19: "n/a", endpoint: "atlantafed.org GDPNow workbook (path to resolve; the site moved)", status: UNVERIFIED, latest_seen_2026_12_17: "not read", licence: "Atlanta Fed terms not read" }
+  # ---------------- Money and housing ----------------
+  - { id: fed_funds, tab: money_housing, group: "Rates", label: "Effective federal funds rate (monthly average)", publisher: "Federal Reserve Board", dataset: "H.15", series_id: "RIFSPFF_N.M (mnemonic to confirm)", frequency: "M", unit: "percent", transform: "level; heat map uses change_12m with SD floor 0.25", typical_lag: "~1 day", baseline_2016_19: "yes (from 1954)", endpoint: "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H15&filetype=zip", status: endpoint_verified, latest_seen_2026_12_17: "H.15 package CSV answered (10-year column)", licence: "public domain" }
+  - { id: fed_funds_target, tab: money_housing, group: null, label: "FOMC target range and daily EFFR", publisher: "Federal Reserve Bank of New York", dataset: "Reference rates API", series_id: "EFFR (targetRateFrom, targetRateTo)", frequency: "D", unit: "percent", transform: "level; target range on the card and dial; daily EFFR as a cross-check on H.15", typical_lag: "next business day", baseline_2016_19: "yes (search.json returned 503 daily rows for 2015-16, first 2 Jan 2015, with the target range)", endpoint: "https://markets.newyorkfed.org/api/rates/unsecured/effr/search.json?startDate=2015-01-01&endDate={today}", status: verified, latest_seen_2026_12_17: "16 Dec 2026: EFFR 4.14%, target range 4.00-4.25%", licence: "NY Fed terms of use (not read)" }
+  - { id: tsy_2y, tab: money_housing, group: "Rates", label: "2-year Treasury yield (constant maturity, monthly average)", publisher: "Federal Reserve Board", dataset: "H.15", series_id: "RIFLGFCY02_N.M (mnemonic to confirm)", frequency: "M", unit: "percent", transform: "level; change_12m in the heat map, SD floor 0.25", typical_lag: "~1 day", baseline_2016_19: "yes", endpoint: "H.15 zip", status: endpoint_verified, latest_seen_2026_12_17: "package reachable", licence: "public domain" }
+  - { id: tsy_10y, tab: money_housing, group: "Rates", label: "10-year Treasury yield (constant maturity)", publisher: "Federal Reserve Board", dataset: "H.15", series_id: "RIFLGFCY10_N.B (daily); RIFLGFCY10_N.M (monthly)", frequency: "M", unit: "percent", transform: "level; change_12m in the heat map", typical_lag: "~1 day", baseline_2016_19: "yes", endpoint: "H.15 zip", status: verified, latest_seen_2026_12_17: "15 Dec 2026 = 4.84", licence: "public domain" }
+  - { id: mort_30y, tab: money_housing, group: "Mortgages", label: "30-year fixed mortgage rate (weekly survey, monthly average)", publisher: "Freddie Mac", dataset: "Primary Mortgage Market Survey", series_id: "column 30-yr FRM", frequency: "W", unit: "percent", transform: "level; change_12m in the heat map", typical_lag: "same week (Thursday noon ET)", baseline_2016_19: "yes", endpoint: "https://www.freddiemac.com/pmms/docs/historicalweeklydata.xlsx", status: endpoint_verified, latest_seen_2026_12_17: "workbook downloaded (219 KB); not parsed", licence: "Freddie Mac terms not read: confirm redistribution before including in downloads" }
+  - { id: mort_15y, tab: money_housing, group: "Mortgages", label: "15-year fixed mortgage rate", publisher: "Freddie Mac", dataset: "Primary Mortgage Market Survey", series_id: "column 15-yr FRM", frequency: "W", unit: "percent", transform: "level", typical_lag: "same week", baseline_2016_19: "yes", endpoint: "same workbook", status: endpoint_verified, latest_seen_2026_12_17: "as mort_30y", licence: "as mort_30y" }
+  - { id: mort_delinq, tab: money_housing, group: "Mortgages", label: "Delinquency rate, residential real estate loans, all banks", publisher: "Federal Reserve Board", dataset: "Charge-off and delinquency rates (CHGDEL)", series_id: "to map", frequency: "Q", unit: "percent", transform: "level", typical_lag: "~8 weeks", baseline_2016_19: "yes", endpoint: "Output.aspx?rel=CHGDEL&filetype=zip", status: UNVERIFIED, latest_seen_2026_12_17: "not fetched", licence: "public domain" }
+  - { id: consumer_credit, tab: money_housing, group: "Credit", label: "Consumer credit outstanding (seasonally adjusted)", publisher: "Federal Reserve Board", dataset: "G.19", series_id: "DTCTL.M (total, SA)", frequency: "M", unit: "millions of dollars", transform: "pct_change_12m", typical_lag: "~5 weeks", baseline_2016_19: "yes", endpoint: "https://www.federalreserve.gov/datadownload/Output.aspx?rel=G19&filetype=zip (G19_data.xml)", status: verified, latest_seen_2026_12_17: "Oct 2026 = $5,224.4bn", licence: "public domain" }
+  - { id: cc_rate, tab: money_housing, group: "Credit", label: "Interest rate on credit card plans, accounts assessed interest", publisher: "Federal Reserve Board", dataset: "G.19 terms of credit", series_id: "RIFSPBCICCI_N.M", frequency: "Q", unit: "percent", transform: "level", typical_lag: "~5 weeks (published in the second month of each quarter)", baseline_2016_19: "yes", endpoint: "G.19 zip", status: verified, latest_seen_2026_12_17: "Aug 2026 = 22.36%", licence: "public domain" }
+  - { id: bank_loans, tab: money_housing, group: "Credit", label: "Loans and leases in bank credit, all commercial banks", publisher: "Federal Reserve Board", dataset: "H.8", series_id: "B1020NCBAM (SA, monthly)", frequency: "M", unit: "millions of dollars", transform: "pct_change_12m", typical_lag: "~1 week", baseline_2016_19: "yes", endpoint: "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H8&filetype=zip (H8_data.xml)", status: verified, latest_seen_2026_12_17: "Nov 2026 = $14,276.9bn", licence: "public domain" }
+  - { id: hpi, tab: money_housing, group: "Housing", label: "FHFA house price index, purchase-only, United States (seasonally adjusted)", publisher: "FHFA", dataset: "HPI master file", series_id: "traditional, purchase-only, monthly, USA", frequency: "M", unit: "index (Jan 1991=100)", transform: "pct_change_12m", typical_lag: "~8 weeks", baseline_2016_19: "yes", endpoint: "https://www.fhfa.gov/hpi/download/monthly/hpi_master.csv", status: verified, latest_seen_2026_12_17: "Sep 2026 = 444.44 (SA)", licence: "public domain (FHFA)" }
+  - { id: housing_starts, tab: money_housing, group: "Housing", label: "Housing starts, total (seasonally adjusted annual rate)", publisher: "Census Bureau", dataset: "New Residential Construction (eits/resconst)", series_id: "to map", frequency: "M", unit: "thousands, annual rate", transform: "pct_change_12m of 3-month average", typical_lag: "~2.5 weeks", baseline_2016_19: "yes", endpoint: "api.census.gov/data/timeseries/eits/resconst (key)", status: needs_key, latest_seen_2026_12_17: "not fetched", licence: "public domain" }
+  - { id: new_home_sales, tab: money_housing, group: "Housing", label: "New single-family home sales (seasonally adjusted annual rate)", publisher: "Census Bureau", dataset: "New Residential Sales (eits/ressales)", series_id: "to map", frequency: "M", unit: "thousands, annual rate", transform: "pct_change_12m of 3-month average", typical_lag: "~4 weeks", baseline_2016_19: "yes", endpoint: "api.census.gov/data/timeseries/eits/ressales (key)", status: needs_key, latest_seen_2026_12_17: "not fetched", licence: "public domain" }
+  # ---------------- Public finances (fiscal year 1 Oct - 30 Sep) ----------------
+  - { id: deficit, tab: public_finances, group: "Deficit", label: "Federal deficit, monthly (Monthly Treasury Statement)", publisher: "Treasury, Bureau of the Fiscal Service", dataset: "MTS Table 1", series_id: "current_month_dfct_sur_amt", frequency: "M", unit: "dollars", transform: "fytd_sum (card); heat map rolling_12m_sum_pct_gdp_saar", typical_lag: "8th business day of the next month, 2 pm ET", baseline_2016_19: "yes", endpoint: "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/mts/mts_table_1", status: endpoint_verified, latest_seen_2026_12_17: "table dated 30 Nov 2026 answered. Rows mix fiscal years, so months are mapped by record_fiscal_year and parent_id at build, and the sign convention is checked then. The API's first record is 31 Mar 2015 (FY2015 months from October 2014), enough for the 2016-19 baseline; earlier outturn comes from CBO actuals", licence: "public domain" }
+  - { id: receipts, tab: public_finances, group: "Receipts", label: "Federal receipts, monthly", publisher: "Treasury", dataset: "MTS Table 1", series_id: "current_month_gross_rcpt_amt", frequency: "M", unit: "dollars", transform: "rolling_12m_sum_pct_gdp_saar", typical_lag: "8th business day", baseline_2016_19: "yes", endpoint: "mts_table_1", status: endpoint_verified, latest_seen_2026_12_17: "as deficit", licence: "public domain" }
+  - { id: outlays, tab: public_finances, group: "Deficit", label: "Federal outlays, monthly", publisher: "Treasury", dataset: "MTS Table 1", series_id: "current_month_gross_outly_amt", frequency: "M", unit: "dollars", transform: "rolling_12m_sum_pct_gdp_saar", typical_lag: "8th business day", baseline_2016_19: "yes", endpoint: "mts_table_1", status: endpoint_verified, latest_seen_2026_12_17: "as deficit", licence: "public domain" }
+  - { id: deficit_fytd, tab: public_finances, group: "Deficit", label: "Deficit so far this fiscal year", publisher: "PolicyEngine from Treasury", dataset: "MTS Table 1", series_id: "sum from October", frequency: "M", unit: "dollars", transform: "fytd_sum against the same months last year", typical_lag: "8th business day", baseline_2016_19: "n/a (card only)", endpoint: "derived", status: derived, latest_seen_2026_12_17: "derived", licence: "public domain" }
+  - { id: rcpt_individual, tab: public_finances, group: "Receipts", label: "Individual income tax receipts", publisher: "Treasury", dataset: "MTS Table 4", series_id: "line to map", frequency: "M", unit: "dollars", transform: "rolling_12m_sum_pct_gdp_saar", typical_lag: "8th business day", baseline_2016_19: "yes", endpoint: "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/mts/mts_table_4", status: endpoint_verified, latest_seen_2026_12_17: "table answered (record 30 Nov 2026)", licence: "public domain" }
+  - { id: rcpt_corporate, tab: public_finances, group: "Receipts", label: "Corporation income tax receipts", publisher: "Treasury", dataset: "MTS Table 4", series_id: "line to map", frequency: "M", unit: "dollars", transform: "rolling_12m_sum_pct_gdp_saar", typical_lag: "8th business day", baseline_2016_19: "yes", endpoint: "mts_table_4", status: endpoint_verified, latest_seen_2026_12_17: "as rcpt_individual", licence: "public domain" }
+  - { id: rcpt_customs, tab: public_finances, group: "Receipts", label: "Customs duties", publisher: "Treasury", dataset: "MTS Table 4", series_id: "line to map", frequency: "M", unit: "dollars", transform: "rolling_12m_sum_pct_gdp_saar", typical_lag: "8th business day", baseline_2016_19: "yes", endpoint: "mts_table_4", status: endpoint_verified, latest_seen_2026_12_17: "as rcpt_individual", licence: "public domain" }
+  - { id: debt_public, tab: public_finances, group: "Debt", label: "Debt held by the public, share of GDP", publisher: "Treasury", dataset: "Debt to the Penny", series_id: "debt_held_public_amt (month-end)", frequency: "D", unit: "dollars", transform: "debt_pct_gdp_saar: month-end stock / 12-month nominal GDP (mean of four SAAR quarters)", typical_lag: "next business day", baseline_2016_19: "yes (from 1 Apr 1993, verified)", endpoint: "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/debt_to_penny", status: verified, latest_seen_2026_12_17: "15 Dec 2026 = $33,092.3bn (total public debt $40,888.8bn)", licence: "public domain" }
+  - { id: interest_expense, tab: public_finances, group: "Interest", label: "Interest expense on Treasury securities held by the public", publisher: "Treasury", dataset: "Interest expense", series_id: "month_expense_amt, public issues", frequency: "M", unit: "dollars", transform: "rolling_12m_sum_pct_gdp_saar", typical_lag: "~2 weeks", baseline_2016_19: "yes", endpoint: "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/interest_expense", status: verified, latest_seen_2026_12_17: "Nov 2026 rows read (accrued interest on notes $45.0bn in the month)", licence: "public domain", note: "Gross interest on public issues, not CBO's net interest; the card says so" }
+  - { id: net_interest_outlays, tab: public_finances, group: "Interest", label: "Net interest outlays (budget function 900)", publisher: "Treasury", dataset: "MTS Table 9", series_id: "line to map", frequency: "M", unit: "dollars", transform: "rolling_12m_sum_pct_gdp_saar", typical_lag: "8th business day", baseline_2016_19: "yes", endpoint: "mts_table_9", status: UNVERIFIED, latest_seen_2026_12_17: "table 9 not fetched", licence: "public domain", note: "Matches CBO's net interest definition; preferred if the line maps" }
+  - { id: avg_rate_marketable, tab: public_finances, group: "Interest", label: "Average interest rate on marketable Treasury debt", publisher: "Treasury", dataset: "Average interest rates", series_id: "security_type_desc = Marketable, Total Marketable", frequency: "M", unit: "percent", transform: "level; change_12m in the heat map", typical_lag: "~1 week", baseline_2016_19: "yes", endpoint: "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/avg_interest_rates", status: verified, latest_seen_2026_12_17: "Nov 2026: total marketable 3.625% (bills 4.101%)", licence: "public domain" }
+  # ---------------- Forecasts and households inputs ----------------
+  - { id: cbo_budget_vintages, tab: public_finances, group: "Against the forecast", label: "CBO baseline projections of deficit, debt, revenues and outlays, every baseline since 1982", publisher: "CBO", dataset: "US-CBO/eval-projections input_data/baselines.csv, actuals.csv, actual_GDP.csv", series_id: "component=deficit, category=Total", frequency: "2-3 a year", unit: "billions of dollars, fiscal years", transform: "vintage x fiscal-year matrix", typical_lag: "-", baseline_2016_19: "n/a", endpoint: "https://raw.githubusercontent.com/US-CBO/eval-projections/main/input_data/baselines.csv", status: verified, latest_seen_2026_12_17: "117 baseline dates, Feb 1982 to Feb 2026; Feb 2026 deficit FY2026 $1,859.2bn, FY2027 $1,883.3bn; last commit 14 Dec 2026", licence: "US government work (CBO); repo licence file to read at build" }
+  - { id: cbo_econ_vintages, tab: growth, group: "Against the forecast", label: "CBO economic projections (calendar, fiscal and quarterly)", publisher: "CBO", dataset: "US-CBO/cbo-data data/economic/economic_projections", series_id: "real_gdp, cpiu_pct_change, unemployment_rate, pce_price_index_pct_change, noncyclical_rate_of_unemployment, potential GDP", frequency: "2-3 a year", unit: "various", transform: "vintage x year matrix", typical_lag: "-", baseline_2016_19: "n/a", endpoint: "https://raw.githubusercontent.com/US-CBO/cbo-data/main/data/economic/economic_projections/calendar_2026-02.csv", status: verified, latest_seen_2026_12_17: "vintages 2024-02, 2024-06, 2025-01, 2025-09, 2026-02. February 2026, calendar years 2026 and 2027: real GDP growth 2.4%, 1.9%; CPI-U 2.9%, 2.5%; PCE prices 2.7%, 2.4%; unemployment 4.6%, 4.5%; noncyclical unemployment 4.4%", licence: "public domain (17 USC 105), stated in the repo's LICENSE.md" }
+  - { id: cbo_econ_history, tab: growth, group: "Against the forecast", label: "CBO economic forecasts before 2024 (Economic Forecasting Record supplemental data)", publisher: "CBO", dataset: "CBO's Economic Forecasting Record, latest update", series_id: "-", frequency: "-", unit: "-", transform: "vintage x year matrix", typical_lag: "-", baseline_2016_19: "n/a", endpoint: "cbo.gov (403 to scripts): download by hand into data_inputs/cbo/ with a sha256, as for the OBR files", status: UNVERIFIED, latest_seen_2026_12_17: "not read. Neither US-CBO/cbo-data (full tree listed: economic_projections from 2024-02; historical_economic holds actuals; potential_gdp has 2019 vintages only) nor US-CBO/cbo-data-baseline-detail (program baselines) holds earlier economic vintages. The file's coverage and update pattern are unknown until it is opened", licence: "public domain" }
+  - { id: spf, tab: growth, group: "Against the forecast", label: "Survey of Professional Forecasters, median forecasts", publisher: "Federal Reserve Bank of Philadelphia", dataset: "medianLevel.xlsx", series_id: "sheets RGDP (level), CPI, CORECPI, PCE, COREPCE, UNEMP", frequency: "Q", unit: "various", transform: "vintage x quarter matrix", typical_lag: "-", baseline_2016_19: "n/a", endpoint: "https://www.philadelphiafed.org/-/media/frbp/assets/surveys-and-data/survey-of-professional-forecasters/historical-data/medianlevel.xlsx", status: verified, latest_seen_2026_12_17: "234 survey rows, 1968 Q4 to 2026 Q4 (RGDP, UNEMP from 1968; CPI from 1981; PCE from 2007)", licence: "Philadelphia Fed terms not read" }
+  - { id: ssa_cpiw_q3, tab: households, group: "Social Security", label: "CPI-W third-quarter averages behind each COLA", publisher: "PolicyEngine from BLS; checked against policyengine-us", dataset: "CWUR0000SA0; policyengine-us gov.ssa.uprating", series_id: "Q3 mean", frequency: "A", unit: "index", transform: "COLA = Q3 mean / previous COLA year's Q3 mean - 1, rounded to 0.1%", typical_lag: "with September CPI (mid-October)", baseline_2016_19: "n/a", endpoint: "derived", status: derived, latest_seen_2026_12_17: "Q3 2025 = 317.265; Q3 2026 = 328.746 (BLS API and policyengine-us agree): 2027 COLA = 3.6%", licence: "public domain" }
+  - { id: fpg, tab: households, group: "Benefits and tax indexing", label: "HHS poverty guidelines", publisher: "HHS ASPE", dataset: "Poverty guidelines API", series_id: "/{year}/us/{household size}", frequency: "A", unit: "dollars", transform: "level", typical_lag: "January", baseline_2016_19: "n/a", endpoint: "https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines/api/2026/us/4", status: verified, latest_seen_2026_12_17: "2026, 4 people, 48 states and DC = $33,000 (policyengine-us first person $15,960)", licence: "public domain" }
+  - { id: release_cal_census, tab: null, group: "Calendar", label: "Census economic indicator calendar", publisher: "Census Bureau", dataset: "calendar list view (HTML)", series_id: "ids like A202701150830 (date and ET time)", frequency: "D", unit: "-", transform: "list", typical_lag: "-", baseline_2016_19: "n/a", endpoint: "https://www.census.gov/economic-indicators/calendar-listview.html", status: verified, latest_seen_2026_12_17: "Retail sales (December) 15 Jan 2027 8:30 AM; housing starts 20 Jan 2027 8:30 AM", licence: "public domain" }
+  - { id: release_cal_fomc, tab: null, group: "Calendar", label: "FOMC meeting calendar", publisher: "Federal Reserve Board", dataset: "fomccalendars.htm", series_id: "-", frequency: "A", unit: "-", transform: "list", typical_lag: "-", baseline_2016_19: "n/a", endpoint: "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm", status: verified, latest_seen_2026_12_17: "2027 meetings listed (first: 26-27 January); asterisked meetings carry a Summary of Economic Projections", licence: "public domain" }
+  - { id: release_cal_bea, tab: null, group: "Calendar", label: "BEA release schedule", publisher: "BEA", dataset: "news/schedule (HTML)", series_id: "-", frequency: "A", unit: "-", transform: "list", typical_lag: "-", baseline_2016_19: "n/a", endpoint: "https://www.bea.gov/news/schedule/full", status: endpoint_verified, latest_seen_2026_12_17: "schedule page answered (200); rows not parsed", licence: "public domain" }
+  - { id: release_cal_bls, tab: null, group: "Calendar", label: "BLS release schedule", publisher: "BLS", dataset: "news release calendar (ICS)", series_id: "-", frequency: "A", unit: "-", transform: "list", typical_lag: "-", baseline_2016_19: "n/a", endpoint: "https://www.bls.gov/schedule/news_release/bls.ics (403 without a contact User-Agent)", status: UNVERIFIED, latest_seen_2026_12_17: "not read", licence: "public domain", note: "Fallback: hand-entered 2027 dates in pipeline/config/us/release_dates.yaml" }
+
+# ---------------------------------------------------------------------------
+# 4. Forecast vintages
+# ---------------------------------------------------------------------------
+forecast_vintages_chart:
+  decided: "17 Dec 2026 (Vahid): CBO by default, Survey of Professional Forecasters as a toggle"
+  default_source: "CBO, the analogue of the OBR (Congress's official, nonpartisan forecaster)"
+  variables:
+    - { variable: gdp_level, default: true, label: "Real GDP (level, index 2019 = 100)", source: "cbo-data economic_projections real_gdp (2024-02 onward) + hand-vendored history", outturn: "BEA A191RX, calendar-year mean" }
+    - { variable: gdp, label: "Real GDP growth, calendar year", source: "as gdp_level", outturn: "BEA annual A191RL (NipaDataA.txt)" }
+    - { variable: cpi, label: "CPI-U inflation, calendar year", source: "cbo-data cpiu_pct_change", outturn: "annual-average CPI-U (CUUR0000SA0), not revised" }
+    - { variable: unemployment, label: "Unemployment rate, calendar-year average", source: "cbo-data unemployment_rate", outturn: "mean of LNS14000000 over the year" }
+    - { variable: deficit, label: "Federal deficit, $bn and % of GDP, fiscal years", source: "US-CBO/eval-projections baselines.csv (component deficit, category Total)", outturn: "eval-projections actuals.csv and MTS", coverage: "117 baselines, February 1982 to February 2026; automated (GitHub raw, keyless)" }
+  coverage_note: >
+    Deficit vintages reach back to 1982 automatically. CBO's economic vintages are machine-readable
+    only from February 2024 (five vintages in US-CBO/cbo-data); earlier ones sit in the
+    supplemental data of 'CBO's Economic Forecasting Record' on cbo.gov, which returns 403 to
+    scripts (UNVERIFIED: its coverage and whether it is updated are unknown until opened).
+    Someone downloads it by hand into data_inputs/cbo/ with a sha256; new vintages from 2024
+    on arrive through GitHub. Both CBO data repos were listed in full: neither holds
+    pre-2024 economic vintages.
+  toggle: "Survey of Professional Forecasters (Philadelphia Fed medianLevel.xlsx): verified, keyless, quarterly vintages since 1968 Q4 for real GDP (level) and unemployment, since 1981 for CPI, since 2007 for PCE. A toggle in v1: 'CBO | Professional forecasters' above the chart, CBO selected by default; the toggle and ?forecaster=spf are kept in the URL. It covers real GDP, CPI-U and unemployment (and PCE from 2007); the deficit line is CBO-only, so the toggle is hidden there. If the pre-2024 CBO economic history cannot be obtained, CBO's economic lines start in 2024 and the SPF toggle carries the longer history."
+  fomc_sep: "Not a vintages line (published as HTML tables per meeting; not fetched). Used as dial reference marks."
+  design: "As the UK chart: outturn solid dark, each vintage a thin dashed muted line from its publication year, latest vintage solid teal, vintage slider, ranges Since 2010 / Last 10 / All."
+  headline_rule: "Computed and factual, as on the UK page: 'Across the N CBO baselines since 2010, the projected deficit for the following fiscal year differed from the outturn by $X billion on average, excluding 2020 and 2021.' Never 'got it wrong'."
+  placement: ["Growth and spending: real GDP", "Prices: CPI-U", "Jobs: unemployment", "Public finances / Against the forecast: deficit"]
+
+# ---------------------------------------------------------------------------
+# 5. Households tab
+# ---------------------------------------------------------------------------
+households_tab:
+  social_security:
+    rule: "Each December, Social Security and SSI benefits rise by the cost-of-living adjustment (COLA): the percentage increase in the average CPI-W for July-September over the average for the third quarter of the last year a COLA took effect, rounded to the nearest 0.1% (Social Security Act s215(i), 42 USC 415(i)). Paid from January. Like the triple lock, it is a rule on published inputs, so the card shows each input as it arrives."
+    states: [inputs_pending, input_known, announced, in_force]
+    current: "COLA for December 2026 (paid January 2027): CPI-W Q3 2025 average 317.265, Q3 2026 average 328.746 -> 3.6%. Both from the BLS API and identical in policyengine-us gov.ssa.uprating. State 'announced' once SSA's October 2026 announcement is checked against it (ssa.gov returns 403 to scripts: check by hand)."
+    next: "COLA for December 2027: inputs July, August and September 2027 CPI-W (published August to October 2027). Until then the card shows the latest 3-month average against Q3 2026, labelled 'latest readings, not the inputs', and the projected COLA."
+    cards: ["KPI: this year's COLA, inputs, average retired-worker benefit and SSI federal rate before and after (amounts from policyengine-us parameters)", "History: Q3 CPI-W change and COLA each year 2012-2027 (from policyengine-us gov.ssa.cola_history and BLS)", "Caveat line: Medicare Part B premium changes can absorb part of the COLA for some beneficiaries (CMS sets the premium separately; hold-harmless rule)"]
+    computed_with: "rule from BLS data; amounts from policyengine-us parameters (gov.ssa.uprating, gov.ssa.ssi.amount)"
+  benefit_indexing:
+    items:
+      - name: "SNAP maximum allotments"
+        rule: "Set each 1 October from the cost of the Thrifty Food Plan in June (USDA). The One Big Beautiful Bill Act (2025) changed how the plan may be re-evaluated; check the annual adjustment wording against 7 USC 2012(u) before build."
+        values_seen: "policyengine-us gov.usda.snap.max_allotment, 48 states and DC, 4 people: $994 (FY2026) -> $1,023 (FY2027), +2.9%"
+        computed_with: "policyengine-us parameter (table); the card compares the change with June CPI-U food at home"
+      - name: "HHS poverty guidelines"
+        rule: "Updated each January by the change in the calendar-year average CPI-U. Used for eligibility in Medicaid, ACA subsidies, SNAP gross-income test and others."
+        values_seen: "2026: $15,960 first person; $33,000 for 4 people (ASPE API and policyengine-us agree)"
+        computed_with: "ASPE API (table) and policyengine-us; 2027 projection computed from CPI-U once December 2026 CPI is out (13 January 2027)"
+      - name: "IRS inflation adjustments (brackets, standard deduction, EITC, CTC)"
+        rule: "Each year's amounts rise with the chained CPI-U: the average for the 12 months to 31 August of the previous year over the base year's average (26 USC 1(f), since the 2017 tax law). The IRS publishes them in a Revenue Procedure in October or November."
+        values_seen: "policyengine-us: CTC $2,200 (2025-26) -> $2,300 (2027), indexed from 2025 and rounded down to $100 (26 USC 24(h)(2), 24(i)(2)). Standard deduction 2026 $16,100 single, $32,200 joint. Check the 2027 values against the IRS Revenue Procedure before quoting."
+        computed_with: "policyengine-us parameters (gov.irs.*); the rule recomputed from SUUR0000SA0 as a check"
+        chart: "The chained CPI-U against CPI-U since 2017: how much slower thresholds rise under the chained index (derived from BLS)"
+    example_family:
+      decided: "17 Dec 2026 (Vahid): the Columbus family as proposed"
+      family: "Married couple, children aged 5 and 8, one earner on $30,000 a year (about $14.40 an hour full time), renting for $1,200 a month in Columbus, Ohio. Mirrors the UK family (one low earner, two school-age children, private renter)."
+      amounts: "2026 and 2027 from pe.us.calculate_household: federal income tax, EITC, CTC, payroll tax, state income tax, SNAP, net income. No figures in this plan: they come from a real run at build."
+      runs_on: "GitHub Actions (household calculations need no microdata)"
+      open_question: "Vahid to confirm the family, earnings, rent and state"
+  frozen_thresholds:
+    what: "The US analogue of fiscal drag. Most federal tax amounts are indexed, but some thresholds are fixed in dollars and so catch more people every year."
+    items:
+      - "Taxation of Social Security benefits: $25,000 single / $32,000 joint (since 1984) and $34,000 / $44,000 (since 1994) of combined income; never indexed (26 USC 86; policyengine-us gov.irs.social_security.taxability.threshold)"
+      - "Net investment income tax: $200,000 single / $250,000 joint since 2013; never indexed (26 USC 1411(b); policyengine-us threshold.yaml shows one value from 2013)"
+      - "Additional Medicare tax: same $200,000 / $250,000 since 2013 (policyengine-us gov.irs.payroll.medicare.additional.exclusion)"
+      - "Capital loss deduction against ordinary income: $3,000 (to verify in policyengine-us)"
+      - "Federal minimum wage $7.25 (not a tax threshold; shown on Pay and incomes)"
+    cards:
+      - "Thresholds against prices and earnings: each frozen threshold's real value since it was set (CPI-U, AHE)"
+      - "Extra taxpayers: tax units paying tax on Social Security benefits, and paying the NIIT, under frozen thresholds minus the number if each threshold had risen with CPI-U since it was set (counterfactual decided 17 Dec 2026 by Vahid: each threshold raised with CPI-U from the year it was set)"
+    compute: "pe.us.managed_microsimulation() with the certified US bundle (populace_us_2024, sparse ~57k households, public). Small enough that it may run on a GitHub runner (16 GB); confirm memory in build step 2.7, else Modal as for the UK fiscal drag job. Runs on a policyengine bundle bump or a new tax year, not daily."
+    caveat_subtitle: "PolicyEngine estimates from survey data calibrated to official totals; IRS and SSA counts differ."
+
+# ---------------------------------------------------------------------------
+# 6. Public finances against CBO
+# ---------------------------------------------------------------------------
+cbo_comparison:
+  file: "public/data/us/forecast_comparison.json (same shape as the UK obr_comparison.json, forecaster: CBO)"
+  rows: ["CPI-U inflation (latest calendar-year-to-date vs CBO's projection for the year)", "Unemployment rate", "Real GDP growth", "Deficit so far this fiscal year vs CBO's full-year projection (ten_year_budget annual_fy_2026-02.csv)"]
+  caveat: "CBO does not publish a monthly deficit profile in machine-readable form (its Monthly Budget Review is a PDF on cbo.gov, which blocks scripts). The card compares the year to date with the full-year projection and with the same months last year, as the UK card does."
+
+# ---------------------------------------------------------------------------
+# 7. Release calendar and refresh schedule
+# ---------------------------------------------------------------------------
+release_calendar:
+  sources:
+    - { publisher: "BLS", releases: "CPI, Employment Situation, JOLTS, PPI, Real Earnings, ECI, Productivity, import prices", time_et: "8:30 (JOLTS 10:00)", machine_readable: "bls.ics (403 to scripts without a contact User-Agent); fallback hand-entered year", status: UNVERIFIED }
+    - { publisher: "BEA", releases: "GDP, Personal Income and Outlays (PCE)", time_et: "8:30", machine_readable: "bea.gov/news/schedule/full (HTML, answered 200)", status: endpoint_verified }
+    - { publisher: "Census", releases: "Retail sales, housing starts, new home sales, Business Formation Statistics", time_et: "8:30 or 10:00", machine_readable: "calendar-listview.html, ids encode date and time (A202701150830)", status: verified }
+    - { publisher: "Federal Reserve Board", releases: "FOMC statement (2:00 pm), SEP (asterisked meetings), H.15 daily (~4:15 pm), H.8 weekly (Friday 4:15 pm), G.19 (fifth business day, 3:00 pm), G.17 (mid-month 9:15 am)", time_et: "various", machine_readable: "fomccalendars.htm (verified); the others follow fixed rules", status: verified }
+    - { publisher: "Treasury", releases: "Monthly Treasury Statement (8th business day, 2:00 pm); Debt to the Penny (daily)", time_et: "14:00", machine_readable: "rule-based (Fiscal Data's release calendar API path returned 404)", status: derived }
+    - { publisher: "Others", releases: "U Michigan (preliminary 2nd Friday, final last Friday, 10:00); NY Fed SCE (~2nd week, 11:00); FHFA HPI (last Tuesday, 9:00); Freddie Mac PMMS (Thursday, 12:00); DOL claims (Thursday 8:30)", time_et: "various", machine_readable: "hand-entered rules", status: derived }
+    - { publisher: "Hand-entered", releases: "SSA COLA announcement (with September CPI, October); IRS Revenue Procedure (Oct-Nov); USDA SNAP COLA (August notice, 1 October); HHS poverty guidelines (January); CBO Budget and Economic Outlook (January-February)", time_et: "-", machine_readable: "pipeline/config/us/release_dates.yaml, with 'no date announced' notes as for the OBR", status: derived }
+  per_part_rows: "As on the UK page (decided 'Only in each part'): each tab shows the next release dates for its own series, not one strip for everything."
+  cron:
+    decided: "17 Dec 2026 (Vahid): the US refreshes the way the UK does now, in the same workflow and concurrency group"
+    uk_mechanism_today: "refresh-data.yml (PLAN.md decision 7, 17 Dec 2026): a cheap gate job (pipeline/country_diagnostic_data/due.py, standard library only) decides whether a firing should run; the refresh job fetches, builds, runs every check in the job (data-only, schema, sanity-bounds, stale-data with --strict and --report) and, if all pass, commits straight to main with GITHUB_TOKEN. No pull request, no auto-merge, no GitHub App. A failed check pushes nothing and opens or updates the 'Data refresh blocked' issue; a release still missing 24 hours after it came out opens 'Data not updated after release'. A run whose only change is manifest.checked commits only if it is the first of the day. Concurrency group data-refresh, cancel-in-progress false."
+    principle: "GitHub cron is UTC. Each local run time has one cron entry listing both UTC hours (as the UK does: '5 6,7 * * 1-5' for 07:05 UK in GMT and BST); the gate drops the firing that is out of season or not needed. US Eastern time is UTC-5 (EST, early November to mid-March) and UTC-4 (EDT). Minutes avoid :00, when GitHub delays schedules most."
+    uk_runs_unchanged:
+      - { local: "07:20 every day (daily check)", cron: "20 6,7 * * *" }
+      - { local: "07:05 weekdays", cron: "5 6,7 * * 1-5" }
+      - { local: "07:30 weekdays", cron: "30 6,7 * * 1-5" }
+      - { local: "09:00 weekdays", cron: "0 8,9 * * 1-5" }
+      - { local: "09:35 weekdays", cron: "35 8,9 * * 1-5" }
+      - { local: "10:00 weekdays", cron: "0 9,10 * * 1-5" }
+      - { local: "12:00 weekdays", cron: "0 11,12 * * 1-5" }
+      - { local: "13:00 weekdays", cron: "0 12,13 * * 1-5" }
+    us_runs:
+      - { local_et: "06:40 every day (daily check)", cron: "40 10,11 * * *", covers: "A full US fetch once a day even when nothing is due: late or unscheduled releases, revisions, the daily and weekly sources (H.15, H.8, Debt to the Penny, Freddie Mac, claims), which enter as completed-month values and are not tracked releases (the FOMC target range is the exception: a dated step, updated by the 14:20 run on a decision day). Runs at the first firing at or after 06:30 ET." }
+      - { local_et: "08:45 weekdays", cron: "45 12,13 * * 1-5", covers: "BLS, BEA and Census 8:30 releases" }
+      - { local_et: "10:20 weekdays", cron: "20 14,15 * * 1-5", covers: "JOLTS and Census 10:00, Michigan 10:00, FHFA 9:00, G.17 9:15" }
+      - { local_et: "14:20 weekdays", cron: "20 18,19 * * 1-5", covers: "Monthly Treasury Statement and FOMC statement (2:00 pm), SCE (11:00). G.19 (3:00 pm) is caught by the out-of-season 15:20 firing in summer and by the next daily check in winter (within the 24-hour alert)." }
+    no_clash: "No US cron string equals a UK one, so github.event.schedule identifies the country without ambiguity."
+    gate_changes:
+      - "due.py gains a slot table: cron string -> (country, timezone, kind). UK strings -> (uk, Europe/London); US strings -> (us, America/New_York); kind is daily or release. The existing UK logic is the uk row of that table, so UK decisions are unchanged (its tests keep passing)."
+      - "Release slots read public/data/<country>/calendar.json, whose times are in the file's timezone (contract_changes.schemas.calendar)."
+      - "first_of_day reads public/data/<country>/manifest.json and compares dates in that country's timezone."
+      - "workflow_dispatch gains an input country (uk | us | both; default uk) so a manual run stays a UK run unless asked."
+      - "The gate outputs country; the sparse checkout lists public/data/*/calendar.json and public/data/*/manifest.json."
+    refresh_job_changes:
+      - "Each step passes --country ${{ needs.gate.outputs.country }}: build, households (UK benefit uprating and triple lock; US COLA and indexing), validate."
+      - "Secrets and variables reach the fetch step only: CENSUS_API_KEY, BLS_API_KEY (secrets), CONTACT_EMAIL (vars)."
+      - "Unchanged lines: 'git add public/data' and the data-only test (fail if anything outside public/data/ changed) already cover public/data/us/."
+      - "Commit message names the country ('Data update (US): ...'); the UK message is unchanged."
+      - "Issues: the UK keeps 'Data refresh blocked' and 'Data not updated after release'; the US opens 'US data refresh blocked' and 'US data not updated after release', so one country's failure never hides the other's."
+    isolation: "A US run that fails a check pushes nothing and touches no UK file; the next UK run is unaffected. One deployment builds both pages, so a commit of either country redeploys both; if a Vercel build fails, the previous production deployment stays live (the checks already ran before the push)."
+    concurrency: "Both countries share group data-refresh (cancel-in-progress false), so two runs never push at once; the push step's rebase-and-retry handles a commit that lands in between. GitHub keeps at most one pending run per group and cancels an older pending one when a newer one queues; the UK and US slots are spaced so that three runs rarely meet, and a cancelled release run is retried by the next slot or flagged by the 24-hour alert."
+    budget: "At most seven US runs on a scheduled day (three release slots firing in both UTC hours on a late-release day, plus the daily check), usually two to four, plus manual runs: BLS at most 7 queries a day with a key, 14 without (access.bls.arithmetic). BEA flat files are about 72 MB a run, fetched with If-Modified-Since and skipped when unchanged."
+
+# ---------------------------------------------------------------------------
+# 8. Effort, build order, risks, decisions
+# ---------------------------------------------------------------------------
+build_sequence:
+  starts_after: "The UK pass now in progress (the agents editing src/, pipeline/, .github/, public/data/, schemas/, PLAN.md and plan.yaml) has landed on main. Nothing below touches those files before then."
+  phases:
+    - phase: 1
+      name: "Shared refactor, UK byte-identical"
+      rule: "No visible UK change. Data bytes identical (renames only); page identical except script and style URLs (routing.uk_unchanged_tests)."
+      steps:
+        - { step: "1a", what: "Pipeline: --country (default uk); pipeline/config/* -> pipeline/config/uk/ and public/data/* -> public/data/uk/ (git mv); registry constants into series.yaml; schema enums and optional fields (dials.secondary, calendar.timezone, skipped_no_key); forecaster plug-in interface; fetch.py User-Agent from CONTACT_EMAIL; due.py slot table with only the UK rows; workflow passes --country uk and the new sparse-checkout paths. Tests: pipeline pytest, due.py tests, data renames only.", days: 2 }
+        - { step: "1b", what: "Frontend: drop basePath, add assetPrefix and the two zone rewrites; src/app/[country]/layout.tsx and economy/page.tsx with generateStaticParams [uk]; icon move; CountryProvider and useCountry(); BASE, VIEWS, DIALS and formatters from the context; src/countries/uk/. vercel.json unchanged for the UK.", days: 3 }
+        - { step: "1c", what: "UK-unchanged harness: scripts/uk-url-inventory.mjs and the Playwright comparison; run against production and the preview.", days: 1 }
+        - { step: "1d", what: "Ship: host PR with the /_zones/country-diagnostic route (and /uk/economy if not yet there; Vahid's go-ahead), then merge 1a-1b with the refresh paused, verify, keep Instant Rollback ready (routing.migration_zero_downtime).", days: 0.5 }
+    - phase: 2
+      name: "US backend (data only; the US page is not served yet)"
+      steps:
+        - { step: "2.1", what: "pipeline/config/us/series.yaml from plan-us.yaml; US schemas (households, frozen_thresholds).", days: 1 }
+        - { step: "2.2", what: "Manual smoke-fetch workflow from GitHub's runners with CONTACT_EMAIL set: every endpoint, plus www.bls.gov and DOL with the contact User-Agent; re-plan whatever the runners cannot reach.", days: 0.5 }
+        - { step: "2.3", what: "Fetchers: BLS (v2 with BLS_API_KEY, else v1 with the 2-year window), BEA flat files, Fed DDP zips, NY Fed API, Treasury Fiscal Data, FHFA CSV, Census BFS CSV, Census API behind CENSUS_API_KEY with clean skip, UMich CSV, SCE and PMMS workbooks.", days: 4 }
+        - { step: "2.4", what: "US series JSON, heat maps and dials (including the Prices dial's CPI-U secondary); October 2025 gap; SD floors; the SAAR transforms.", days: 2 }
+        - { step: "2.5", what: "Forecast vintages: cbo.py (eval-projections and cbo-data) as the default; spf.py (medianLevel.xlsx) for the toggle; the hand-downloaded CBO history if obtained.", days: 2.5 }
+        - { step: "2.6", what: "Households: COLA tracker, benefits and tax indexing cards, the Columbus example family (pe.us.calculate_household in Actions).", days: 3 }
+        - { step: "2.7", what: "Frozen thresholds microsimulation against the CPI-U-since-set counterfactual (Actions or Modal).", days: 2 }
+        - { step: "2.8", what: "US release calendar (Census, BEA, FOMC parsers; BLS ICS if CONTACT_EMAIL unlocks it, else the hand list; rule-based dates; timezone America/New_York); due.py US rows; the four US cron entries in refresh-data.yml; US issue titles. From here US data commits to main daily, in public/data/us/.", days: 2 }
+    - phase: 3
+      name: "Frontend switch and US launch"
+      steps:
+        - { step: "3.1", what: "src/countries/us/ (views, dials, glossary, nav, formats); chart cards for tabs 1-6 (new: payroll bars, minimum-wage card, receipts by source); the dial's secondary marker; the vintages forecaster toggle; US Households cards.", days: 4 }
+        - { step: "3.2", what: "Add us to generateStaticParams and the two /us/economy/data header rules in vercel.json; the UK | US switch in both heroes; hreflang; GA country_switch. Preview only: the UK URL inventory must still pass (the switch and hreflang are the expected UK differences).", days: 1.5 }
+        - { step: "3.3", what: "Sources and methods (generated), copy review with the neutrality-reviewer agent, design, architecture and multizone validators.", days: 2 }
+        - { step: "3.4", what: "Launch (each needs Vahid's go-ahead): merge 3.2, host route /us/economy, apps.json US entry.", days: 0.5 }
+effort_total: "about 31.5 working days for one person (phase 1 6.5, phase 2 17, phase 3 8); phase 1 is serial; in phase 2, fetchers (2.3-2.4), vintages (2.5) and households (2.6-2.7) can run as three parallel agents, giving about 13-15 calendar days in all"
+
+risks:
+  - "October 2025 gap in CPI and CPS (shutdown): 12-month changes for October 2026 missing; any future shutdown stops releases"
+  - "Access: www.bls.gov, cbo.gov, ssa.gov and DOL block anonymous scripts from this Mac; FRED timed out. GitHub runners and the contact User-Agent may fare better or worse: step 2.2 decides."
+  - "Keys: until Vahid adds CENSUS_API_KEY, retail sales, housing starts and new home sales show 'Not yet available' (skipped cleanly, no issue)"
+  - "Shared deployment: a commit for either country redeploys both pages, and a failed build blocks both until fixed (the previous deployment stays live). The checks run before every push, so bad data should not reach a build."
+  - "Early exposure: from step 2.8 each US data commit redeploys the live UK page (one deployment), and /us/economy/data/* is fetchable on country-diagnostic.vercel.app before the launch (the US page itself 404s until 3.2)."
+  - "Phase 1 changes the live UK zone (basePath removed, assets under /_zones/country-diagnostic). Mitigated by the URL inventory, rendered-page comparison, the host route first, and Instant Rollback."
+  - "Shared concurrency group: GitHub keeps one pending run per group, so a third queued run cancels an older pending one; slots are spaced and the next slot or the 24-hour alert catches a miss"
+  - "Licences: University of Michigan, Freddie Mac, Atlanta Fed and Philadelphia Fed terms not read; NY Fed SCE licence read and permits reuse with attribution. SPF is now in v1 (the toggle), so its terms must be read before launch."
+  - "Revisions: BEA annual update each September, CES benchmark each February, CPI seasonal factors each February, C-CPI-U final 10-12 months later. Revision thresholds from the UK apply."
+  - "Small 2016-19 SDs (core PCE 0.17) give extreme z-scores; floors and the 3 SD colour clamp handle the colour, but the |z| > 6 soft flag will fire for months (the UK rule already tolerates persistent extremes)"
+  - "Fiscal year labels: FY2027 (US) next to 2026-27 (UK) in shared components"
+  - "Quarterly BEA levels are annual rates: dividing a 12-month deficit by a sum of quarterly SAAR values would understate the ratio fourfold"
+
+decided_17_dec_2026:
+  - "Routing: one deployment (the existing country-diagnostic Vercel project) serves /uk/economy and /us/economy as a root-served multizone app with assetPrefix /_zones/country-diagnostic (routing)."
+  - "Prices dial: PCE needle against the 2% goal, CPI-U as a second marker with its own date; both in the heat map (dials)."
+  - "Keys: Vahid registers a free Census key (secret CENSUS_API_KEY); the pipeline skips Census API series cleanly without it. Contact address from repo variable CONTACT_EMAIL in the User-Agent, never hard-coded. Optional BLS_API_KEY secret, with the v1 2-year-window fallback (access.keys)."
+  - "Forecast vintages: CBO by default; Survey of Professional Forecasters as a toggle in v1 (forecast_vintages_chart)."
+  - "Updates: the same mechanism as the UK (in-job checks, straight to main), in the same workflow and concurrency group (release_calendar.cron)."
+  - "Households, example family: the Columbus family as proposed: married couple, children aged 5 and 8, one earner on $30,000 a year, rent $1,200 a month, Columbus, Ohio (households_tab.benefit_indexing.example_family)."
+  - "Households, frozen-thresholds counterfactual: each threshold raised with CPI-U from the year it was set (Social Security taxation 1984 and 1994, NIIT and Additional Medicare tax 2013, the $3,000 capital loss limit) (households_tab.frozen_thresholds)."
+
+decisions_for_vahid: []
+
+open_questions:
+  - "Growth dial: quarter on quarter at an annual rate (US headline, recommended) or 4-quarter change?"
+  - "Pay dial: real average hourly earnings (recommended) or the Atlanta Fed Wage Growth Tracker once its file resolves?"
+  - "May the University of Michigan, Freddie Mac and Philadelphia Fed series go in the all-data downloads before their terms are read?"
+  - "Launch order: ship the US only after the UK page is stable in production?"
+  - "Should the US page also appear in policyengine.org's US Research listing?"

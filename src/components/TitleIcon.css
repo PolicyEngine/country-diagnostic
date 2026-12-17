@@ -1,13 +1,14 @@
-/* A chart card's title icon (TitleIcon.jsx): the forecast tiles' tinted
-   chip, before the title, level with its first line */
+/* A card's or dial's title icon (TitleIcon.jsx): a small soft-tinted
+   rounded square before the title, level with its first line. Teal tint
+   only: the blue and red mean below and above the 2016-19 average. */
 .title-icon {
   display: inline-flex;
   flex: none;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
-  margin-right: 10px;
+  width: 32px;
+  height: 32px;
+  margin-right: 12px;
   border-radius: 8px;
   background: var(--pe-teal-50);
   color: var(--c-brand-text);
@@ -16,9 +17,5 @@
 
 h3:has(> .title-icon) {
   display: flex;
-  align-items: flex-start;
-}
-
-h3 > .title-icon {
-  margin-top: -2px;
+  align-items: center;
 }

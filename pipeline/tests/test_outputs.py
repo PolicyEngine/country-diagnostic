@@ -93,3 +93,22 @@ def test_triple_lock_earnings_input_is_due_in_october():
         "inputs_due"
     ]
     assert due["earnings"].startswith("October") and due["cpi"].startswith("October")
+
+
+def test_gdp_level_vintages_match_the_obrs_own_levels_as_an_index():
+    d = read_json(PUBLIC_DATA / "vintages" / "gdp_level.json")
+    assert (
+        d["variable"] == "gdp_level"
+        and d["unit"] == "gbp_bn"
+        and d["index_base"] == "2019"
+    )
+    assert "today's estimate of GDP in the year before the forecast" in d["method_note"]
+    latest = d["vintages"][-1]
+    assert latest["id"] == d["latest_vintage"] and latest["anchor_year"] == "2025"
+    outturn = {o["period"]: o["value"] for o in d["outturn"]}
+    assert latest["values"][0]["value"] == outturn["2025"]
+    checks = {c["vintage"]: c for c in d["obr_level_check"]}
+    # October 2026 EFO: the growth rates come from the same table, so only the
+    # level's price base and 2019-25 revisions can differ
+    assert checks["2026-10"]["max_abs_index_gap"] < 0.05
+    assert checks["2026-03"]["max_abs_index_gap"] < 0.5

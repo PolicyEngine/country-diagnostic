@@ -9,22 +9,22 @@
    "unit": "percent",
    "decimals": 1,
    "value": 3.6,
-   "period": "2026-10",
-   "period_label": "2026 OCT",
-   "period_name": "October 2026",
-   "data_through": "2026-10",
-   "data_through_label": "October 2026",
+   "period": "2026-11",
+   "period_label": "2026 NOV",
+   "period_name": "November 2026",
+   "data_through": "2026-11",
+   "data_through_label": "November 2026",
    "previous": {
-    "value": 3.5,
-    "period": "2026-09",
-    "period_name": "September 2026"
+    "value": 3.6,
+    "period": "2026-10",
+    "period_name": "October 2026"
    },
    "change": {
     "direction": "little_changed",
-    "amount": 0.1,
+    "amount": 0.0,
     "flat_threshold": 0.15
    },
-   "change_text": "Little changed from 3.5% in September 2026",
+   "change_text": "Little changed from 3.6% in October 2026",
    "scale": {
     "min": 0,
     "max": 10
@@ -54,10 +54,6 @@
     }
    ],
    "sparkline": [
-    {
-     "period": "2024-11",
-     "value": 2.6
-    },
     {
      "period": "2024-12",
      "value": 2.5
@@ -149,6 +145,10 @@
     {
      "period": "2026-10",
      "value": 3.6
+    },
+    {
+     "period": "2026-11",
+     "value": 3.6
     }
    ],
    "status": "ok",
@@ -166,23 +166,23 @@
    "subtitle": "Unemployment rate, Labour Force Survey; no official target",
    "unit": "percent",
    "decimals": 1,
-   "value": 4.6,
-   "period": "2026-08",
-   "period_label": "2026 JUL-SEP",
-   "period_name": "July to September 2026",
-   "data_through": "2026-08",
-   "data_through_label": "July to September 2026",
+   "value": 4.7,
+   "period": "2026-09",
+   "period_label": "2026 AUG-OCT",
+   "period_name": "August to October 2026",
+   "data_through": "2026-09",
+   "data_through_label": "August to October 2026",
    "previous": {
-    "value": 4.7,
-    "period": "2026-07",
-    "period_name": "June to August 2026"
+    "value": 4.6,
+    "period": "2026-08",
+    "period_name": "July to September 2026"
    },
    "change": {
     "direction": "little_changed",
-    "amount": -0.1,
+    "amount": 0.1,
     "flat_threshold": 0.15
    },
-   "change_text": "Little changed from 4.7% in June to August 2026",
+   "change_text": "Little changed from 4.6% in July to September 2026",
    "scale": {
     "min": 2,
     "max": 10
@@ -199,17 +199,13 @@
     },
     {
      "kind": "obr_forecast",
-     "value": 4.99,
-     "period": "2026-Q3",
-     "label": "OBR October 2026 forecast for 2026 Q3 (quarterly average)",
+     "value": 5.08,
+     "period": "2026-Q4",
+     "label": "OBR October 2026 forecast for 2026 Q4 (quarterly average)",
      "source": "OBR Economic and fiscal outlook, October 2026: detailed forecast tables, economy (28 Oct 2026), Table 1.6 sheet 1.6, column 'ILO unemployment rate (16+, per cent)'"
     }
    ],
    "sparkline": [
-    {
-     "period": "2024-09",
-     "value": 4.2
-    },
     {
      "period": "2024-10",
      "value": 4.4
@@ -301,12 +297,16 @@
     {
      "period": "2026-08",
      "value": 4.6
+    },
+    {
+     "period": "2026-09",
+     "value": 4.7
     }
    ],
    "status": "ok",
    "how_it_works": {
     "definition": "Unemployment rate, 16 and over. ONS, series MGSX (LMS).",
-    "references": "2016-19 average ± 1 standard deviation. OBR October 2026 forecast for 2026 Q3 (quarterly average).",
+    "references": "2016-19 average ± 1 standard deviation. OBR October 2026 forecast for 2026 Q4 (quarterly average).",
     "source": "https://api.beta.ons.gov.uk/v1/data?uri=/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms"
    }
   },
@@ -318,23 +318,23 @@
    "subtitle": "Average weekly earnings, regular pay, deflated by CPIH (ONS's headline measure)",
    "unit": "percent",
    "decimals": 1,
-   "value": 0.2,
-   "period": "2026-09",
-   "period_label": "2026 SEP",
-   "period_name": "July to September 2026",
-   "data_through": "2026-09",
-   "data_through_label": "July to September 2026",
+   "value": -0.2,
+   "period": "2026-10",
+   "period_label": "2026 OCT",
+   "period_name": "August to October 2026",
+   "data_through": "2026-10",
+   "data_through_label": "August to October 2026",
    "previous": {
-    "value": 0.6,
-    "period": "2026-08",
-    "period_name": "June to August 2026"
+    "value": 0.2,
+    "period": "2026-09",
+    "period_name": "July to September 2026"
    },
    "change": {
     "direction": "down",
     "amount": -0.4,
     "flat_threshold": 0.15
    },
-   "change_text": "Down from 0.6% in June to August 2026",
+   "change_text": "Down from 0.2% in July to September 2026",
    "scale": {
     "min": -4,
     "max": 6
@@ -357,10 +357,6 @@
     }
    ],
    "sparkline": [
-    {
-     "period": "2024-10",
-     "value": 2.4
-    },
     {
      "period": "2024-11",
      "value": 2.4
@@ -452,6 +448,10 @@
     {
      "period": "2026-09",
      "value": 0.2
+    },
+    {
+     "period": "2026-10",
+     "value": -0.2
     }
    ],
    "status": "ok",
@@ -620,6 +620,6 @@
    }
   }
  ],
- "content_hash": "sha256:64c18b517989cf0805aabfa1f34ac9cd32a14f9ad8d882b03b3170d9137cda7c",
- "generated_at": "2026-12-14T11:22:47Z"
+ "content_hash": "sha256:1c4c736530e66345794d50f0108daa90a3203eee9d3a4b572938886af34cb6c0",
+ "generated_at": "2026-12-17T15:02:51Z"
 }

@@ -7,6 +7,9 @@
 import { formatPeriod, observationLabel, periodKind, periodOrdinal } from "./periods";
 import { formatChange, formatValue, isFlat } from "./values";
 
+/** "in October 2026", but "on 30 Nov 2026" for a single day. */
+export const dateWord = (label) => (/^\d{1,2} [A-Z][a-z]+ \d{4}$/.test(String(label)) ? `on ${label}` : `in ${label}`);
+
 /** The last observation with a value, and the one before it. */
 export function lastTwo(observations = []) {
   const points = observations.filter((o) => o && o.value != null && Number.isFinite(Number(o.value)));
@@ -24,7 +27,7 @@ export function lastTwo(observations = []) {
  */
 export function changeClause(latest, previous, { unit, decimals, flatThreshold = null } = {}) {
   if (!latest || !previous || previous.value == null) return null;
-  const was = `${formatValue(previous.value, unit, { decimals })} in ${observationLabel(previous)}`;
+  const was = `${formatValue(previous.value, unit, { decimals })} ${dateWord(observationLabel(previous))}`;
   if (isFlat(previous.value, latest.value, unit, { flatThreshold })) return `broadly flat from ${was}`;
   return `${latest.value > previous.value ? "up" : "down"} from ${was}`;
 }
@@ -66,7 +69,7 @@ export function verbFor(name) {
 export function seriesHeadline({ name, observations, unit, decimals, flatThreshold = null }) {
   const { latest, previous } = lastTwo(observations);
   if (!latest) return null;
-  const first = `${name} ${verbFor(name)} ${formatValue(latest.value, unit, { decimals })} in ${observationLabel(latest)}`;
+  const first = `${name} ${verbFor(name)} ${formatValue(latest.value, unit, { decimals })} ${dateWord(observationLabel(latest))}`;
   const change = changeClause(latest, previous, { unit, decimals, flatThreshold });
   return `${first}${change ? `, ${change}` : ""}.`;
 }

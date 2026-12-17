@@ -1,13 +1,15 @@
 'use client';
 
-import { useState, useEffect, useLayoutEffect, useMemo, useRef } from "react";
+import { useCallback, useState, useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import useScrollReveal from "./hooks/useScrollReveal";
 import ViewTabs from "./components/ViewTabs";
 import { SUB_TAB_PARAM } from "./components/SubTabs";
-import TitleMark from "./components/HomeButton";
-import { AllDataButtons, BandDates } from "./components/HeaderStatus";
+import TitleMark, { EdgeAboutTab } from "./components/HomeButton";
+import OverviewDrawer from "./components/OverviewDrawer";
+import { UpdateStatus } from "./components/HeaderStatus";
 import DialStrip from "./components/dials/DialStrip";
-import ReleaseStrip from "./components/ReleaseStrip";
+import { ReleasesProvider } from "./utils/releases";
+import { useNarrowViewport } from "./utils/chartTheme";
 import SectionView from "./components/views/SectionView";
 import TopicContent from "./components/views/TopicContent";
 import { trackEngagement, trackEvent, trackLinkClicks } from "./utils/analytics";
@@ -20,9 +22,9 @@ import { createBandIntent, createSiteNavIntent, isProgrammaticScroll, LANDSCAPE_
 /** The dashboard's working title, in the band and the page title. */
 export const TITLE = "UK economy tracker";
 
-/** The band's one-line description, under the title. */
+/** What the tracker is: the page's description and the overview drawer's intro. */
 export const DESCRIPTION =
-  "Official statistics on UK prices, jobs, pay, growth, money, housing and the public finances, each against its recent history.";
+  "Official statistics on UK prices, jobs, pay, growth, money, housing and the public finances, each compared with its 2016-19 average.";
 
 export { VIEWS };
 
@@ -59,10 +61,10 @@ function dropSubTab(sub) {
 }
 
 /** A tab's content: its sub-tabs (SectionView), or its heat map and cards. */
-function ViewContent({ value, active }) {
+function ViewContent({ value, active, files, latest }) {
   const view = VIEW_BY_KEY[value];
   if (view.subTabs?.length) return <SectionView view={view} active={active} />;
-  return <TopicContent section={view} />;
+  return <TopicContent section={view} files={files} latest={latest} />;
 }
 
 // Tabs with no period of their own: the band leaves out "Data through"
@@ -78,7 +80,9 @@ const TABS_WITHOUT_DATA_THROUGH = new Set(["households", "methods"]);
  *
  * @param {Object} props
  * @param {string|null} [props.updated] - When the data was last refreshed
- * @param {string|null} [props.checked] - When the data job last ran without error
+ * @param {string|null} [props.checked] - When the data job last ran without error, as words
+ * @param {string|null} [props.checkedAt] - The same, as an ISO time (the band's status line)
+ * @param {{label: string, date?: string}|null} [props.latestRelease] - The newest release the tracker holds
  * @param {Record<string, string>} [props.dataThroughByTab] - Each tab's latest
  *   period, in words; the band shows the open tab's
  * @param {Array<Object>} [props.registry] - Every series file's metadata, for
@@ -86,7 +90,11 @@ const TABS_WITHOUT_DATA_THROUGH = new Set(["households", "methods"]);
  * @param {{excel?: string|null, csv?: string|null}} [props.files] - The
  *   all-data files, once published
  */
-function App({ updated = null, checked = null, dataThroughByTab = {}, registry = [], files = {} }) {
+function App({ updated = null, checked = null, checkedAt = null, latestRelease = null, dataThroughByTab = {}, registry = [], files = {} }) {
+  const [overviewOpen, setOverviewOpen] = useState(false);
+  const aboutTabRef = useRef(null);
+  const aboutInRow = useNarrowViewport();
+  const closeOverview = useCallback(() => setOverviewOpen(false), []);
   const [activeTab, setActiveTab] = useState(DEFAULT_VIEW);
   // The band's "Data through" is the open tab's. Households (model
   // calculations) and Sources and methods have none, so the band leaves it
@@ -529,6 +537,7 @@ function App({ updated = null, checked = null, dataThroughByTab = {}, registry =
   return (
     <DownloadContext.Provider value={downloadContext}>
     <RegistryContext.Provider value={registryContext}>
+    <ReleasesProvider dataThroughByTab={dataThroughByTab}>
     <div
       className="app"
       ref={appRef}
@@ -547,26 +556,22 @@ function App({ updated = null, checked = null, dataThroughByTab = {}, registry =
             <TitleMark />
             <h1>{TITLE}</h1>
           </div>
-          {/* When the data was refreshed and the latest period it covers */}
+          {/* How the tracker keeps itself up to date */}
           <div className="band-dates">
-            <BandDates updated={updated} dataThrough={dataThrough} showThrough={showThrough} />
-          </div>
-          {/* Every series in one file, as Excel and as CSV; disabled
-              until data is published */}
-          <div className="band-download">
-            <AllDataButtons files={files} />
+            <UpdateStatus checked={checkedAt} latest={latestRelease} />
           </div>
         </div>
-        <div className="band-lede">
-          <p>{DESCRIPTION}</p>
-        </div>
-
-        {/* The dials and the next releases scroll away; the tabs stick */}
-        <DialStrip />
-        <ReleaseStrip />
 
         <div ref={tabsSentinelRef} className="view-tabs-sentinel" aria-hidden="true" />
+        {/* "About": a tab on the window's left edge that opens the overview
+            drawer from the same edge; on a phone, first in the tab row */}
+        {!aboutInRow && (
+          <EdgeAboutTab open={overviewOpen} onToggle={() => setOverviewOpen((was) => !was)} buttonRef={aboutTabRef} />
+        )}
         <ViewTabs
+          leading={aboutInRow && (
+            <EdgeAboutTab placement="row" open={overviewOpen} onToggle={() => setOverviewOpen((was) => !was)} buttonRef={aboutTabRef} />
+          )}
           tabs={VIEWS}
           value={activeTab}
           onChange={handleTabChange}
@@ -574,6 +579,9 @@ function App({ updated = null, checked = null, dataThroughByTab = {}, registry =
           panelId={panelId}
           notch={hasSubTabs}
         />
+
+        {/* The four dials, on every tab, above the tab's own content */}
+        <DialStrip />
 
         <div className="view-stage">
           <div className="view-panels">
@@ -586,13 +594,23 @@ function App({ updated = null, checked = null, dataThroughByTab = {}, registry =
                 className="tab-panel"
                 hidden={value !== activeTab}
               >
-                <ViewContent value={value} active={value === activeTab} />
+                <ViewContent value={value} active={value === activeTab} files={files} latest={latestRelease} />
               </div>
             ))}
           </div>
         </div>
       </div>
+      {/* The overview drawer, opened by the About tab */}
+      <OverviewDrawer
+        open={overviewOpen}
+        onClose={closeOverview}
+        onOpen={handleTabChange}
+        returnFocus={aboutTabRef}
+        checked={checkedAt}
+        files={files}
+      />
     </div>
+    </ReleasesProvider>
     </RegistryContext.Provider>
     </DownloadContext.Provider>
   );

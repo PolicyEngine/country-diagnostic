@@ -1,0 +1,255 @@
+/* A measure's history in a dialog (SeriesHistoryDialog.jsx): a header,
+   a scrolling body and a footer, padded like the cards; a full-height
+   sheet on a phone. The ui-kit dialog's own layout (grid, padding, small
+   max-width) is replaced here. */
+
+.history-dialog[data-slot="dialog-content"] {
+  display: flex !important;
+  flex-direction: column;
+  gap: 0 !important;
+  width: min(960px, calc(100vw - 48px)) !important;
+  max-width: min(960px, calc(100vw - 48px)) !important;
+  max-height: calc(100dvh - 48px);
+  padding: 0 !important;
+  overflow: hidden;
+  background: var(--pe-surface);
+  border: 1px solid var(--card-border);
+  border-radius: 16px !important;
+  box-shadow: 0 24px 48px -12px var(--shadow-strong);
+}
+
+.history-dialog-header {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 24px 28px 12px;
+  border-bottom: 1px solid var(--card-border);
+}
+
+.history-dialog-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.history-dialog-title {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 10px;
+  min-width: 0;
+  margin: 0;
+  font-size: var(--fs-section);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--c-ink);
+}
+
+.history-dialog-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* The muted "History" after the name */
+.history-dialog-kicker {
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--pe-gray-600);
+}
+
+.history-dialog-close {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin: -6px -8px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--pe-gray-600);
+  cursor: pointer;
+}
+
+.history-dialog-close:hover {
+  background: var(--pe-gray-100);
+  color: var(--c-ink);
+}
+
+.history-dialog-close:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.history-dialog-headline {
+  margin: 0;
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  color: var(--pe-gray-700);
+}
+
+.history-dialog-chip-row {
+  margin: 2px 0 0;
+}
+
+/* The latest value's distance, in its tile colours */
+.history-dialog-chip {
+  display: inline-block;
+  padding: 3px 10px;
+  border: 1px solid var(--card-border);
+  border-radius: 999px;
+  font-size: var(--fs-caption);
+  font-weight: 500;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The body scrolls when the dialog is taller than the window */
+.history-dialog-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 16px 28px 8px;
+}
+
+/* Range left; chart/table and Download right, on one row */
+.history-dialog-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-bottom: 12px;
+}
+
+.history-dialog-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+
+/* The range as a segmented control */
+.history-range {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--pe-gray-100);
+}
+
+.history-range-option {
+  min-height: 34px;
+  padding: 4px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  font: inherit;
+  font-size: var(--fs-caption);
+  font-weight: 500;
+  color: var(--pe-gray-700);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.history-range-option:hover {
+  color: var(--c-ink);
+}
+
+.history-range-option.is-checked {
+  background: var(--pe-surface);
+  color: var(--pe-teal-700);
+  box-shadow: 0 1px 2px var(--shadow-strong);
+}
+
+.history-range-option:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 1px;
+}
+
+.history-dialog-plot {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.history-chart {
+  width: 100%;
+  min-width: 0;
+}
+
+.history-chart .recharts-wrapper {
+  max-width: 100%;
+}
+
+.history-dialog-table {
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+.history-dialog-table .data-table {
+  width: 100%;
+}
+
+.history-dialog-body .legend-box {
+  margin-top: 12px;
+}
+
+/* About this chart, padded like the cards' */
+.history-dialog-footer {
+  flex: 0 0 auto;
+  padding: 4px 28px 16px;
+}
+
+/* Reduced motion: no fade or zoom on open and close */
+@media (prefers-reduced-motion: reduce) {
+  .history-dialog[data-slot="dialog-content"],
+  [data-slot="dialog-overlay"] {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* A phone: a full-height sheet */
+@media (max-width: 600px) {
+  .history-dialog[data-slot="dialog-content"] {
+    top: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    max-width: 100vw !important;
+    height: 100dvh;
+    max-height: 100dvh;
+    /* The ui-kit centres with translate (-50% -50%) from these; the
+       compiled CSS drops a bare "translate: none" */
+    --tw-translate-x: 0 !important;
+    --tw-translate-y: 0 !important;
+    translate: 0 0 !important;
+    transform: none !important;
+    border: 0;
+    border-radius: 0 !important;
+  }
+
+  .history-dialog-header {
+    padding: 16px 16px 10px;
+  }
+
+  .history-dialog-title {
+    font-size: var(--fs-card-title);
+  }
+
+  .history-dialog-body {
+    padding: 12px 16px 8px;
+  }
+
+  .history-dialog-footer {
+    padding: 4px 16px calc(12px + env(safe-area-inset-bottom));
+  }
+
+  .history-range-option {
+    padding: 4px 9px;
+  }
+}

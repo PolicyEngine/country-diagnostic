@@ -9,6 +9,13 @@ export function upcomingReleases(releases, today = new Date().toISOString().slic
   return (releases ?? []).filter((r) => String(r.date) >= today).slice(0, limit);
 }
 
+/** A publisher's mark on its chips: "ONS", "BoE", "OBR". */
+export function publisherInitials(publisher) {
+  const known = { "Bank of England": "BoE", "Office for National Statistics": "ONS", "Office for Budget Responsibility": "OBR", "HM Treasury": "HMT" };
+  if (known[publisher]) return known[publisher];
+  return /^[A-Z]{2,5}$/.test(publisher) ? publisher : String(publisher).split(/\s+/).map((w) => w[0]).join("").slice(0, 3);
+}
+
 /** The line the strip shows when it has no chips, by the calendar file's state. */
 export const STRIP_LINES = {
   loading: "Loading release dates…",
@@ -30,20 +37,29 @@ export const STRIP_LINES = {
 export default function ReleaseStrip({ releases: given = null }) {
   const file = useDataFile(given ? null : FILES.calendar, PARSE.calendar);
   const releases =
-    given ?? upcomingReleases(file.rows?.releases).map((r) => ({ key: r.id, label: r.label, date: formatDate(r.date, { year: false }), title: r.title }));
+    given ??
+    upcomingReleases(file.rows?.releases).map((r) => ({ key: r.id, label: r.label, date: formatDate(r.date, { year: false }), title: r.title, publisher: r.publisher }));
   const notes = given ? [] : file.rows?.notes ?? [];
   const state = given || file.status === "ready" ? "empty" : file.status === "off" ? "missing" : file.status;
   return (
     <section className="release-strip" aria-label="Next releases" data-state={releases.length ? "ready" : state}>
       <span className="release-strip-lead">
-        <CalendarDays size={16} strokeWidth={2} aria-hidden="true" />
+        <CalendarDays size={16} aria-hidden="true" />
         Next releases
       </span>
       {releases.length > 0 ? (
         <ul className="release-strip-list">
           {releases.map((release) => (
             <li key={release.key} className="release-chip" title={release.title ?? undefined}>
-              {release.label}: {release.date}
+              <CalendarDays className="release-chip-icon" size={14} aria-hidden="true" />
+              {release.publisher && (
+                <abbr className="release-chip-publisher" title={release.publisher}>
+                  {publisherInitials(release.publisher)}
+                </abbr>
+              )}
+              <span>
+                {release.label}: {release.date}
+              </span>
             </li>
           ))}
         </ul>

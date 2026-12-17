@@ -1,8 +1,8 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { DEVIATION_RAMP, DEVIATION_TEXT } from "./chartTheme";
-import { DEVIATION_STEPS, baselineLabel, describeZ, deviationStyle, formatZ, legendSentence, zStep } from "./deviation";
+import { DEVIATION_COLOURS } from "./chartTheme";
+import { baselineLabel, describeZ, deviationStyle, flipPoints, formatZ, legendGradient, legendSentence, mixHex, tileTone, zStep } from "./deviation";
 
 const css = readFileSync(path.resolve(__dirname, "../app/globals.css"), "utf8");
 const token = (name) => css.match(new RegExp(`${name}:\\s*(#[0-9a-fA-F]{6})`))?.[1]?.toUpperCase();
@@ -27,49 +27,58 @@ const hue = (hex) => {
   return (h * 60 + 360) % 360;
 };
 
-describe("the deviation palette (plan.yaml design.deviation_palette)", () => {
-  it("uses exactly the plan's colours, mirrored between globals.css and chartTheme.js", () => {
-    // The plan's decided palette (plan.yaml design.deviation_palette.tokens)
-    const plan = readFileSync(path.resolve(__dirname, "../../plan.yaml"), "utf8");
-    const planned = Object.fromEntries(
-      [...plan.matchAll(/--c-dev-(below|above|near)-?(\d)?:\s*\{\s*hex:\s*"(#[0-9A-Fa-f]{6})"/g)].map(([, side, n, hex]) => [`${side}${n ?? ""}`, hex.toUpperCase()]),
-    );
-    expect(Object.keys(planned)).toHaveLength(7);
-    expect(DEVIATION_RAMP).toEqual(planned);
-    for (const [key, hex] of Object.entries(DEVIATION_RAMP)) {
-      const name = `--c-dev-${key.replace(/(\d)$/, "-$1")}`;
-      expect(token(name), name).toBe(hex);
-    }
-    expect(token("--c-dev-text")).toBe(DEVIATION_TEXT.dark.toUpperCase());
-    expect(token("--c-dev-text-strong")).toBe(DEVIATION_TEXT.light.toUpperCase());
+describe("the deviation scale", () => {
+  it("mirrors its three colours and two text colours between globals.css and chartTheme.js", () => {
+    expect(token("--c-dev-mid")).toBe(DEVIATION_COLOURS.mid);
+    expect(token("--c-dev-below")).toBe(DEVIATION_COLOURS.below);
+    expect(token("--c-dev-above")).toBe(DEVIATION_COLOURS.above);
+    expect(token("--c-dev-text")).toBe(DEVIATION_COLOURS.text);
+    expect(token("--c-dev-text-strong")).toBe(DEVIATION_COLOURS.textStrong);
+    // The old seven steps are gone
+    expect(css).not.toMatch(/--c-dev-(near|below-\d|above-\d)\b/);
   });
 
-  it("puts white text on step 3 only, and every cell's text at 4.5:1 or more", () => {
-    for (const step of DEVIATION_STEPS) {
-      expect(step.text).toBe(Math.abs(step.step) === 3 ? DEVIATION_TEXT.light : DEVIATION_TEXT.dark);
-      expect(contrast(step.background, step.text), step.key).toBeGreaterThanOrEqual(4.5);
+  it("gives every tile's text 4.5:1 or more, from −3 to +3 SD in 0.01 steps", () => {
+    for (let i = -300; i <= 300; i += 1) {
+      const tone = tileTone(i / 100);
+      expect(contrast(tone.background, tone.text), `z ${i / 100}: ${tone.background} / ${tone.text}`).toBeGreaterThanOrEqual(4.5);
+      // and the page's colour is the same mix of the same tokens
+      if (tone.t > 0) expect(tone.backgroundVar).toBe(`color-mix(in srgb, var(--c-dev-${tone.side}) ${(tone.t * 100).toFixed(1)}%, var(--c-dev-mid))`);
     }
   });
 
-  it("has no amber, red or green in it", () => {
-    for (const hex of Object.values(DEVIATION_RAMP)) {
-      const h = hue(hex);
-      if (h == null) continue;
-      // Red 345-15, amber/orange/yellow 15-70, green 70-160
-      expect(h >= 160 && h <= 345, `${hex} hue ${h}`).toBe(true);
+  it("deepens with distance, blue below and red above, white text only on the deepest tiles", () => {
+    expect(tileTone(0).background).toBe(DEVIATION_COLOURS.mid);
+    expect(tileTone(-3).background).toBe(DEVIATION_COLOURS.below);
+    expect(tileTone(3).background).toBe(DEVIATION_COLOURS.above);
+    expect(tileTone(9).background).toBe(DEVIATION_COLOURS.above);
+    expect(tileTone(1).strong).toBe(false);
+    expect(tileTone(3).strong).toBe(true);
+    expect(tileTone(-3).textVar).toBe("var(--c-dev-text-strong)");
+    expect(tileTone(0.5).textVar).toBe("var(--c-dev-text)");
+    // Lighter nearer the average
+    expect(luminance(tileTone(0.5).background)).toBeGreaterThan(luminance(tileTone(1.5).background));
+    expect(luminance(tileTone(-0.5).background)).toBeGreaterThan(luminance(tileTone(-1.5).background));
+    expect(hue(DEVIATION_COLOURS.below)).toBeGreaterThan(180);
+    expect(hue(DEVIATION_COLOURS.below)).toBeLessThan(240);
+    const red = hue(DEVIATION_COLOURS.above);
+    expect(red < 15 || red > 345).toBe(true);
+    expect(tileTone(null)).toBeNull();
+    expect(deviationStyle).toBe(tileTone);
+  });
+
+  it("flips the text where dark text stops clearing 4.5:1", () => {
+    for (const end of [DEVIATION_COLOURS.below, DEVIATION_COLOURS.above]) {
+      const flip = flipPoints(end);
+      expect(flip.dark).toBeGreaterThan(0.6);
+      expect(flip.white).not.toBeNull();
+      expect(contrast(mixHex(DEVIATION_COLOURS.mid, end, flip.white), DEVIATION_COLOURS.textStrong)).toBeGreaterThanOrEqual(4.5);
     }
   });
 
-  it("labels the seven legend steps in order", () => {
-    expect(DEVIATION_STEPS.map((s) => s.label)).toEqual([
-      "3 SD or more below",
-      "2 SD below",
-      "1 SD below",
-      "Within 0.5 SD",
-      "1 SD above",
-      "2 SD above",
-      "3 SD or more above",
-    ]);
+  it("draws the legend from the same scale", () => {
+    expect(legendGradient()).toMatch(/^linear-gradient\(to right, var\(--c-dev-below\) 0\.0%|^linear-gradient\(to right, color-mix/);
+    expect(legendGradient()).toContain("var(--c-dev-mid) 50.0%");
   });
 });
 
@@ -93,14 +102,6 @@ describe("zStep and deviationStyle", () => {
     expect(zStep(Number.NaN)).toBeNull();
   });
 
-  it("maps a z to its token and its text colour", () => {
-    expect(deviationStyle(2.0).backgroundVar).toBe("var(--c-dev-above-2)");
-    expect(deviationStyle(-2.7).backgroundVar).toBe("var(--c-dev-below-3)");
-    expect(deviationStyle(-2.7).textVar).toBe("var(--c-dev-text-strong)");
-    expect(deviationStyle(0.2).backgroundVar).toBe("var(--c-dev-near)");
-    expect(deviationStyle(0.2).textVar).toBe("var(--c-dev-text)");
-    expect(deviationStyle(null)).toBeNull();
-  });
 });
 
 describe("the words for a distance", () => {
@@ -116,24 +117,24 @@ describe("the words for a distance", () => {
 
   it("says neither colour is good or bad", () => {
     expect(legendSentence()).toBe(
-      "Shading shows how far each value sits from its 2016-19 average, in standard deviations. Teal is below the average and grey-purple above it. Neither colour means good or bad.",
+      "Colours show distance from the 2016-19 average, not good or bad: blue below it, red above it, deeper the further away, in standard deviations.",
     );
   });
 });
 
 describe("the keyboard focus ring", () => {
   // --focus-ring is a dark-teal ring with a white one inside it
-  // (--focus-ring-inner): on every step, one of the two clears 3:1
-  // (WCAG 1.4.11), so a focused cell always shows
-  it("shows on every heat-map step", () => {
-    expect(css).toMatch(/--focus-ring:\s*var\(--c-dev-below-3\)/);
+  // (--focus-ring-inner): on every tile one of the two clears 3:1
+  // (WCAG 1.4.11), so a focused tile always shows
+  it("shows on every heat-map tile", () => {
+    expect(css).toMatch(/--focus-ring:\s*var\(--c-focus\)/);
     expect(css).toMatch(/--focus-ring-inner:\s*var\(--c-surface\)/);
-    const outer = DEVIATION_RAMP.below3;
-    const inner = DEVIATION_TEXT.light;
-    for (const [key, background] of Object.entries(DEVIATION_RAMP)) {
-      expect(Math.max(contrast(outer, background), contrast(inner, background)), key).toBeGreaterThanOrEqual(3);
+    const outer = token("--c-focus");
+    const inner = DEVIATION_COLOURS.textStrong;
+    for (let i = -30; i <= 30; i += 1) {
+      const background = tileTone(i / 10).background;
+      expect(Math.max(contrast(outer, background), contrast(inner, background)), String(i / 10)).toBeGreaterThanOrEqual(3);
     }
-    // And on the white card around the grid
     expect(contrast(outer, inner)).toBeGreaterThanOrEqual(3);
   });
 });

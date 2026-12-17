@@ -71,6 +71,44 @@ export function parseColour(value) {
 
 const px = (value) => parseFloat(value) || 0;
 
+let gradientCount = 0;
+
+const escapeAttr = (text) => String(text).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+
+/** Split at commas outside brackets. */
+function topLevel(text) {
+  const parts = [];
+  let depth = 0;
+  let start = 0;
+  for (let i = 0; i < text.length; i += 1) {
+    if (text[i] === "(") depth += 1;
+    else if (text[i] === ")") depth -= 1;
+    else if (text[i] === "," && depth === 0) {
+      parts.push(text.slice(start, i).trim());
+      start = i + 1;
+    }
+  }
+  parts.push(text.slice(start).trim());
+  return parts;
+}
+
+/**
+ * A left-to-right linear gradient's stops ({colour, at: "0%"}), or null:
+ * the colour legend's bar (a deviation scale) is one.
+ */
+export function horizontalGradient(value) {
+  const match = /^linear-gradient\((.*)\)$/.exec(String(value ?? "").trim());
+  if (!match) return null;
+  const parts = topLevel(match[1]);
+  if (!/^(to right|90deg)$/.test(parts[0])) return null;
+  const stops = parts.slice(1).map((part, index, list) => {
+    const at = /\s(-?[\d.]+%)$/.exec(part);
+    return { colour: at ? part.slice(0, at.index).trim() : part, at: at ? at[1] : `${(index / Math.max(1, list.length - 1)) * 100}%` };
+  });
+  return stops.length >= 2 ? stops : null;
+}
+
+
 /** A corner radius ("4px", "50%") in pixels for a box of `size`. */
 function radius(value, size) {
   if (!value) return 0;
@@ -233,6 +271,18 @@ function boxShapes(rect, style, opacity) {
     const alpha = background.alpha * opacity;
     shapes.push(
       `<rect x="${round(rect.left)}" y="${round(rect.top)}" width="${round(rect.width)}" height="${round(rect.height)}"${corner} fill="${background.color}"${alpha < 1 ? ` fill-opacity="${round(alpha)}"` : ""}/>`,
+    );
+  }
+  const gradient = horizontalGradient(style.backgroundImage);
+  if (gradient) {
+    gradientCount += 1;
+    const gid = `export-gradient-${gradientCount}`;
+    const stops = gradient
+      .map(({ colour, at }) => `<stop offset="${at}" style="stop-color: ${escapeAttr(colour)}"/>`)
+      .join("");
+    shapes.push(
+      `<linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="0">${stops}</linearGradient>`,
+      `<rect x="${round(rect.left)}" y="${round(rect.top)}" width="${round(rect.width)}" height="${round(rect.height)}"${corner} fill="url(#${gid})"${opacity < 1 ? ` fill-opacity="${round(opacity)}"` : ""}/>`,
     );
   }
   const sides = ["Top", "Right", "Bottom", "Left"].map((side) => ({

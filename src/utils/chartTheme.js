@@ -47,7 +47,7 @@ export const CHART_COLOURS = {
   reference: "#6B7280",
   highlight: "#285E61",
   highlightBand: "#EAF5F4",
-  tenthBand: "#E0F2FE",
+  tenthBand: "#E3EFEE",
   hover: "#EEF6F6",
   rowBand: "#F9FAFB",
   obr: "#8D939D",
@@ -60,6 +60,7 @@ export const CHART_COLOURS = {
   axisTitle: "#4B5563",
   text: "#374151",
   ink: "#1F2937",
+  focus: "#1D3B3D",
   surface: "#FFFFFF",
   mutedFill: "#F3F4F6",
   hatchLine: "#B8BDC5",
@@ -67,32 +68,37 @@ export const CHART_COLOURS = {
 
 /**
  * Distance from the 2016-19 average, in standard deviations: the heat
- * map's seven steps, below the average (teal) through within 0.5 SD (grey)
- * to above it (grey-purple). Colour never says good or bad. The JS mirror
- * of the --c-dev-* tokens in src/app/globals.css (deviation.test.js keeps
- * the two equal and checks each step's text contrast).
+ * map's continuous scale, from a near-white neutral (mid) to a faded blue
+ * below the average and a faded red above it, with the tile text. Colour
+ * never says good or bad, and the red and blue mean only this. The JS
+ * mirror of the --c-dev-* tokens in src/app/globals.css (deviation.test.js
+ * keeps the two equal and checks every tile's text contrast).
  */
-export const DEVIATION_RAMP = Object.freeze({
-  below3: "#285E61",
-  below2: "#319795",
-  below1: "#81E6D9",
-  near: "#F3F4F6",
-  above1: "#D4D1F3",
-  above2: "#8784B2",
-  above3: "#545279",
+export const DEVIATION_COLOURS = Object.freeze({
+  mid: "#F6F5F3",
+  below: "#5377A3",
+  above: "#B15C54",
+  text: "#1F2937",
+  textStrong: "#FFFFFF",
 });
-
-/** The text on each deviation step: white on step 3 either side, --pe-gray-900 elsewhere. */
-export const DEVIATION_TEXT = Object.freeze({ dark: "#111827", light: "#FFFFFF" });
 
 /**
  * Lines that are categories with no meaning of their own (a forecast's
- * series), in this order: the ui-kit chart colours. Each such chart also
+ * series), in this order: PolicyEngine teal, navy, plum, muted gold-brown
+ * (under the amber guard's saturation) and mid grey (no blue or red,
+ * which mean below and above the 2016-19 average). Each such chart also
  * names its lines directly and draws them in different dashes, since no
  * five brand colours stay apart for every reader. The JS mirror of the
  * --series-* tokens in src/app/globals.css.
  */
-export const SERIES_COLOURS = Object.freeze(["#319795", "#026AA2", "#0EA5E9", "#285E61", "#64748B"]);
+export const SERIES_COLOURS = Object.freeze(["#319795", "#2B3A55", "#9653AC", "#88754E", "#868C96"]);
+
+/**
+ * Each series line's dash, by position: the first four solid (their colours
+ * stay apart under deuteranopia, min CIELAB distance 25), the fifth dashed,
+ * as grey and teal come close for a red-green colour-blind reader.
+ */
+export const SERIES_DASHES = Object.freeze([undefined, undefined, undefined, undefined, "6 3"]);
 
 /**
  * Names ordered by size, largest first: the mean absolute value over the

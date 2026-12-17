@@ -1,7 +1,10 @@
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import HeatMap, { heatmapHeadline, orderRows, rowFlags, rowHasBaseline, shownColumns } from "./HeatMap";
+import { isProvisional, shortWhen } from "./heatmapRows";
 import { readHeatmap } from "../../utils/dataContract";
+import { RegistryContext } from "../../utils/registryContext";
+import { downloadFile } from "../../utils/downloadFile";
 import { fixture, serveFixtures, stopServing } from "../../test/fixtureFetch";
 // Served only to the test that needs it: the shared fixtures have no Jobs
 // heat map, which the tab smoke test relies on
@@ -26,6 +29,11 @@ async function choose(name) {
 }
 
 const rowOf = (grid, name) => within(grid).getByRole("rowheader", { name: new RegExp(`^${name}`) }).closest("tr");
+// A row's info icon: its accessible name holds the tooltip's text
+const infoOf = (row) => within(row).getByRole("button", { name: /^About / });
+
+// The downloads write files through downloadFile: catch them instead
+vi.mock("../../utils/downloadFile", async (importOriginal) => ({ ...(await importOriginal()), downloadFile: vi.fn(), downloadSvg: vi.fn() }));
 
 beforeEach(() => serveFixtures());
 afterEach(() => {
@@ -70,17 +78,24 @@ describe("the heat map", () => {
     expect(latest).toHaveTextContent("3.6%");
     // z = (3.6 - 1.91) / 0.86 = 1.97: step 2 above
     expect(latest).toHaveAttribute("data-step", "2");
-    expect(latest.style.background).toBe("var(--c-dev-above-2)");
+    // 1.97 of the 3 SD to the end of the red side
+    expect(latest.style.getPropertyValue("--tile-bg")).toMatch(/^color-mix\(in srgb, var\(--c-dev-above\) 65\.\d%, var\(--c-dev-mid\)\)$/);
     expect(latest.style.color).toBe("var(--c-dev-text)");
     expect(latest).toHaveAttribute("aria-label", "CPI, 12-month rate, October 2026: 3.6%, 2.0 SD above the 2016-19 average");
   });
 
-  it("leaves a row without a baseline unshaded, with its note", async () => {
+  it("leaves a row without a baseline unshaded, marked, with its note in the tooltip only", async () => {
     const grid = await renderHeatMap();
     const row = rowOf(grid, "Household inflation expectations");
-    expect(within(row).getByText("No pre-2020 baseline")).toBeInTheDocument();
     for (const cell of within(row).getAllByRole("gridcell")) expect(cell).not.toHaveAttribute("data-step");
-    expect(within(grid).getByText("Short baseline: 2017-19")).toBeInTheDocument();
+    // A small mark by the name and a dashed latest tile, no visible note
+    expect(row.querySelector(".heatmap-nobase")).not.toBeNull();
+    expect(within(row).getAllByRole("gridcell")[0]).toHaveClass("is-uncoloured");
+    expect(within(grid).queryByText(/No pre-2020 baseline/)).toBeNull();
+    expect(within(grid).queryByText(/Short baseline/)).toBeNull();
+    expect(infoOf(row).getAttribute("aria-label")).toMatch(/Baseline: No pre-2020 baseline, so not coloured/);
+    expect(infoOf(rowOf(grid, "Firms' expected price growth")).getAttribute("aria-label")).toMatch(/Baseline: Short baseline: 2017-19; average/);
+    expect(rowOf(grid, "Household inflation expectations").querySelector("th").getAttribute("aria-label")).toMatch(/not coloured: no pre-2020 baseline/);
   });
 
   it("prints a dash in a month with no value", async () => {
@@ -91,12 +106,70 @@ describe("the heat map", () => {
     expect(empty).not.toHaveAttribute("data-step");
   });
 
-  it("shows the legend with seven steps and says neither colour is good or bad", async () => {
-    await renderHeatMap();
-    for (const label of ["3 SD or more below", "Within 0.5 SD", "3 SD or more above"]) expect(screen.getByText(label)).toBeInTheDocument();
-    expect(screen.getByText("Below the 2016-19 average")).toBeInTheDocument();
-    expect(screen.getByText("Above the 2016-19 average")).toBeInTheDocument();
-    expect(screen.getAllByText(/Teal is below the average and grey-purple above it\. Neither colour means good or bad\./).length).toBeGreaterThan(0);
+  it("puts one legend box below the grid, and the not-good-or-bad line in About this chart", async () => {
+    const grid = await renderHeatMap();
+    const legend = screen.getByRole("group", { name: "Heat map legend" });
+    // Below the grid, not in the controls row
+    expect(grid.compareDocumentPosition(legend) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(document.querySelector(".chart-controls").contains(legend)).toBe(false);
+    expect(within(legend).getByText(/Below the 2016-19 average/)).toBeInTheDocument();
+    expect(within(legend).getByText(/Above it/)).toBeInTheDocument();
+    expect(legend.querySelector(".deviation-scale-bar").style.getPropertyValue("--legend-bar")).toMatch(/^linear-gradient\(to right, /);
+    // The fixture has a row with no baseline (no provisional one)
+    expect(within(legend).getByText("Not coloured: no pre-2020 baseline")).toBeInTheDocument();
+    expect(within(legend).queryByText("Provisional")).toBeNull();
+    expect(screen.queryByText("Colours show distance from the 2016-19 average, not good or bad.")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: /About this chart/ }));
+    await settle();
+    expect(screen.getByText(/^Colour shows distance from the 2016-19 average, not good or bad/)).toBeInTheDocument();
+    expect(screen.getByText("z = (value − 2016-19 average) ÷ 2016-19 standard deviation")).toBeInTheDocument();
+    expect(screen.getByText("Quarterly values sit under the quarter's last month")).toBeInTheDocument();
+    expect(screen.getByText("Colour = distance from the average, not good or bad")).toBeInTheDocument();
+    expect(screen.getByText("Data through October 2026")).toBeInTheDocument();
+  });
+
+  it("heads the months on two levels, the year only where it changes, the latest month marked", async () => {
+    const grid = await renderHeatMap();
+    const heads = within(grid).getAllByRole("columnheader");
+    expect(heads.map((h) => h.textContent)).toEqual(
+      expect.arrayContaining(["Measure", "Latest", "2016-19", "12 months"]),
+    );
+    const months = heads.filter((h) => h.classList.contains("heatmap-month"));
+    expect(months).toHaveLength(12);
+    const year = (h) => h.querySelector(".heatmap-head-year").textContent;
+    const month = (h) => h.querySelector(".heatmap-head-month").textContent;
+    // 2025-11 to 2026-10: "2025" over Nov, "2026" over Jan, none elsewhere
+    expect(months.map(month)).toEqual(["Nov", "Dec", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct"]);
+    expect(months.map(year)).toEqual(["2025", "", "2026", "", "", "", "", "", "", "", "", ""]);
+    expect(months.at(-1)).toHaveClass("is-latest");
+    expect(months.at(-1).querySelector(".heatmap-head-dot")).not.toBeNull();
+    expect(months.at(-1)).toHaveTextContent(/October 2026, latest month/);
+    // "2016-19" on one line, with an info icon for "The 2016-19 average"
+    expect(within(grid).getByRole("button", { name: "About 2016-19 average" })).toBeInTheDocument();
+  });
+
+  it("heads each group with its count, and folds it away", async () => {
+    const grid = await renderHeatMap();
+    const toggle = within(grid).getByRole("button", { name: /^Headline/ });
+    expect(toggle).toHaveAttribute("aria-expanded", "true");
+    expect(toggle).toHaveTextContent("2 measures");
+    fireEvent.click(toggle);
+    await settle();
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    expect(within(grid).queryByRole("rowheader", { name: /^CPI, 12-month rate/ })).toBeNull();
+    expect(within(grid).getByRole("rowheader", { name: /^Firms' expected price growth/ })).toBeInTheDocument();
+    fireEvent.click(toggle);
+    await settle();
+    expect(within(grid).getByRole("rowheader", { name: /^CPI, 12-month rate/ })).toBeInTheDocument();
+  });
+
+  it("ends each row with its last 12 months as a line, and an arrow on the latest", async () => {
+    const grid = await renderHeatMap();
+    const cpi = rowOf(grid, "CPI, 12-month rate");
+    const trend = within(cpi).getAllByRole("gridcell").at(-1);
+    expect(trend.getAttribute("aria-label")).toMatch(/^CPI, 12-month rate\. Last 12 months: from /);
+    expect(trend.querySelector("polyline")).not.toBeNull();
+    expect(within(cpi).getAllByRole("gridcell")[0].querySelector(".heatmap-dir")).not.toBeNull();
   });
 
   it("moves between cells with the arrow keys, Home and End", async () => {
@@ -114,6 +187,9 @@ describe("the heat map", () => {
     expect(document.activeElement).toHaveAttribute("aria-label", expect.stringMatching(/^Core CPI, 12-month rate, October 2026/));
     fireEvent.keyDown(grid, { key: "End" });
     await settle();
+    expect(document.activeElement).toHaveAttribute("aria-label", expect.stringMatching(/^Core CPI, 12-month rate\. Last 12 months/));
+    fireEvent.keyDown(grid, { key: "ArrowLeft" });
+    await settle();
     expect(document.activeElement).toHaveAttribute("aria-label", expect.stringMatching(/^Core CPI, 12-month rate, October 2026: 3\.1%/));
     expect(document.activeElement).toHaveAttribute("tabindex", "0");
     fireEvent.keyDown(grid, { key: "Home", ctrlKey: true });
@@ -124,7 +200,7 @@ describe("the heat map", () => {
   it("sorts by distance and shows the distance in SD on request", async () => {
     const grid = await renderHeatMap();
     await choose("By distance from average");
-    const names = within(grid).getAllByRole("rowheader").map((h) => h.querySelector(".heatmap-measure-label")?.textContent).filter(Boolean);
+    const names = within(grid).getAllByRole("rowheader").map((h) => h.querySelector(".row-name-text")?.textContent).filter(Boolean);
     expect(names[0]).toBe("Core CPI, 12-month rate");
     await choose("Distance in SD");
     expect(within(rowOf(grid, "CPI, 12-month rate")).getAllByRole("gridcell")[0]).toHaveTextContent("+2.0");
@@ -200,7 +276,10 @@ describe("the heat map on real pipeline output (money and housing)", () => {
       },
     });
     const grid = await renderMoney();
-    expect(within(rowOf(grid, "2-year gilt yield")).getByText("Not updated since 2 Nov 2026")).toBeInTheDocument();
+    const row = rowOf(grid, "2-year gilt yield");
+    // In the row's tooltip, not printed under its name
+    expect(within(row).queryByText(/Not updated since/)).toBeNull();
+    expect(infoOf(row).getAttribute("aria-label")).toMatch(/Status: Not updated since 2 Nov 2026/);
   });
 });
 
@@ -213,6 +292,172 @@ describe("the heat map on real pipeline output (jobs)", () => {
     const latest = within(rowOf(grid, "Vacancies \\(thousands\\)")).getAllByRole("gridcell")[0];
     expect(latest.querySelector(".heatmap-value")).toHaveTextContent(/^690$/);
     expect(latest.getAttribute("aria-label")).toMatch(/690,000/);
+  });
+});
+
+// The prices fixture with real series ids (so the short names apply), CPI
+// provisional and a source on each row
+function namedPrices() {
+  const json = structuredClone(fixture("heatmap/prices.json"));
+  const ids = { dmp_price_exp: "dmp_price_expect", hh_infl_exp: "ias_expect" };
+  for (const group of json.groups) {
+    for (const row of group.rows) {
+      row.series = ids[row.series] ?? row.series;
+      row.source = { publisher: "ONS", dataset: "MM23", series_id: row.series.toUpperCase() };
+      if (row.series === "cpi") row.latest = { ...row.latest, label: "Oct-2026 [p]" };
+    }
+  }
+  return json;
+}
+
+async function renderNamed({ registry = [] } = {}) {
+  serveFixtures({ "heatmap/prices.json": namedPrices() });
+  render(
+    <RegistryContext.Provider value={{ registry, updated: "17 Dec 2026", checked: null }}>
+      <HeatMap tab="prices" label="Prices" />
+    </RegistryContext.Provider>,
+  );
+  await settle();
+  return screen.getByRole("grid", { name: "Prices: heat map" });
+}
+
+/** One CSV line's fields (RFC 4180 quoting). */
+function csvFields(line) {
+  const fields = [];
+  let field = "";
+  let quoted = false;
+  for (let i = 0; i < line.length; i += 1) {
+    const ch = line[i];
+    if (quoted && ch === '"' && line[i + 1] === '"') {
+      field += '"';
+      i += 1;
+    } else if (ch === '"') quoted = !quoted;
+    else if (ch === "," && !quoted) {
+      fields.push(field);
+      field = "";
+    } else field += ch;
+  }
+  return [...fields, field];
+}
+
+/** A CSV's data lines (after the "#" lines), each as its fields. */
+const csvRows = (text) =>
+  text
+    .replace(/^\uFEFF/, "")
+    .split("\r\n")
+    .filter((line) => line && !/^"?#/.test(line))
+    .map(csvFields);
+
+describe("the heat map's row names", () => {
+  it("shows the short name only, the full label behind the info icon and in screen-reader text", async () => {
+    const grid = await renderNamed({ registry: [{ id: "ias_expect", typical_lag: "About 2 months", source: { licence: "OGL-UK-3.0" } }] });
+    const row = rowOf(grid, "Household inflation expectations");
+    expect(row.querySelector(".row-name-text")).toHaveTextContent(/^Public inflation expectations$/);
+    expect(rowOf(grid, "Firms' expected price growth").querySelector(".row-name-text")).toHaveTextContent(/^Firms' price expectations$/);
+    // The full label is not printed in the grid
+    expect(within(grid).queryByText(/Household inflation expectations/)).toBeNull();
+    const info = infoOf(row).getAttribute("aria-label");
+    expect(info).toMatch(/^About Household inflation expectations\. Measure: Household inflation expectations\./);
+    expect(info).toMatch(/Unit: Per cent/);
+    expect(info).toMatch(/Source: ONS, MM23 IAS_EXPECT/);
+    expect(info).toMatch(/Typical lag: About 2 months/);
+    expect(info).toMatch(/Last 12 months: From /);
+    expect(info).toMatch(/Dates: Data through .* · Updated 17 Dec 2026/);
+    // No definition line, no visible notes
+    expect(grid.querySelector(".heatmap-measure-def, .heatmap-flag")).toBeNull();
+  });
+
+  it("marks a provisional row with a P badge, not words in its latest tile", async () => {
+    const grid = await renderNamed();
+    const cpi = rowOf(grid, "CPI, 12-month rate");
+    expect(cpi.querySelector(".row-badge")).toHaveTextContent("P");
+    expect(rowOf(grid, "Core CPI").querySelector(".row-badge")).toBeNull();
+    const latest = within(cpi).getAllByRole("gridcell")[0];
+    expect(latest.querySelector(".heatmap-when")).toHaveTextContent(/^Oct 26\+2\.0 SD$/);
+    expect(latest).not.toHaveTextContent(/provisional/i);
+    expect(infoOf(cpi).getAttribute("aria-label")).toMatch(/Status: Provisional: may be revised/);
+    expect(within(screen.getByRole("group", { name: "Heat map legend" })).getByText("Provisional")).toBeInTheDocument();
+  });
+
+  it("names a value's period as short as its column", () => {
+    expect(shortWhen({ period: "2026-09", label: "Sep-2026 [p]" }, {})).toBe("Sep 26");
+    expect(shortWhen({ period: "2026-Q3" }, {})).toBe("Q3 26");
+    // A 3-month window keyed by its middle month sits under its last
+    expect(shortWhen({ period: "2026-09" }, { period_convention: "middle_month_of_rolling_quarter" })).toBe("Oct 26");
+    expect(isProvisional({ latest: { label: "Sep-2026 [p]" } })).toBe(true);
+    expect(isProvisional({ latest: { label: "2026 SEP" }, flags: [] })).toBe(false);
+  });
+});
+
+describe("the heat map's download", () => {
+  it("has the download menu in its header, and a CSV of exactly the rows shown, in their order", async () => {
+    const grid = await renderNamed({ registry: ["cpi", "core_cpi", "dmp_price_expect", "ias_expect"].map((id) => ({ id, source: { licence: "OGL-UK-3.0" } })) });
+    await choose("By distance from average");
+    const button = screen.getByRole("button", { name: "Download Prices heat map" });
+    expect(button.closest(".chart-header")).not.toBeNull();
+    fireEvent.click(button);
+    await settle();
+    expect(screen.getByRole("button", { name: /^CSV/ })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^PNG/ })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^SVG/ })).toBeInTheDocument();
+    downloadFile.mockClear();
+    fireEvent.click(screen.getByRole("button", { name: /^CSV/ }));
+    await settle();
+    expect(downloadFile).toHaveBeenCalledTimes(1);
+    const [text, name] = downloadFile.mock.calls[0];
+    expect(name).toMatch(/\.csv$/);
+    expect(text).toMatch(/# Prices heat map/);
+    expect(name).toBe("prices-heat-map.csv");
+    expect(text).toMatch(/Source: ONS; via PolicyEngine UK economy tracker/);
+    expect(text).toMatch(/# Licence: Open Government Licence v3\.0 \(OGL-UK-3\.0\)/);
+    const [fields, ...rows] = csvRows(text);
+    expect(fields.slice(0, 10)).toEqual(["Group", "Measure", "Full label", "Unit", "Source", "Latest period", "Latest value", "Latest SD from average", "2016-19 average", "2016-19 SD"]);
+    expect(fields).toContain("2026-10");
+    expect(fields).toContain("2026-10 SD from average");
+    // The grid's order (by distance) and its short names
+    const shown = within(grid)
+      .getAllByRole("rowheader")
+      .map((h) => h.querySelector(".row-name-text")?.textContent)
+      .filter(Boolean);
+    expect(rows.map((r) => r[1])).toEqual(shown);
+    // Each row's numbers, as the grid shows them: CPI's latest 3.6% at 2.0 SD, its average 1.9%
+    const col = (name) => fields.indexOf(name);
+    const cpi = rows.find((r) => r[2] === "CPI, 12-month rate");
+    const cpiRow = rowOf(grid, "CPI, 12-month rate");
+    const cells = within(cpiRow).getAllByRole("gridcell");
+    expect(cells[0].querySelector(".heatmap-value")).toHaveTextContent("3.6%");
+    expect(cpi[col("Latest value")]).toBe("3.6");
+    expect(cpi[col("Latest SD from average")]).toBe("1.97");
+    expect(cells[1]).toHaveTextContent("1.9%");
+    expect(cpi[col("2016-19 average")]).toBe("1.91");
+    expect(cpi[col("Unit")]).toBe("Per cent");
+    expect(cpi[col("Source")]).toBe("ONS, MM23 CPI");
+    expect(cpi[col("Notes")]).toBe("Provisional");
+    // Every month column's value matches its tile
+    const months = fields.filter((f) => /^\d{4}-\d{2}$/.test(f));
+    months.forEach((month, i) => {
+      const tile = cells[2 + i].querySelector(".heatmap-value").textContent;
+      const value = cpi[col(month)];
+      expect(tile).toBe(value === "" ? "—" : `${Number(value).toFixed(1)}%`);
+    });
+    // A row with no baseline: values, but no average and no distances
+    const ias = rows.find((r) => r[1] === "Public inflation expectations");
+    expect(ias[col("2016-19 average")]).toBe("");
+    expect(ias[col("Latest SD from average")]).toBe("");
+  });
+
+  it("leaves a folded group out of the CSV and says so", async () => {
+    await renderNamed();
+    fireEvent.click(screen.getByRole("button", { name: /^Expectations/ }));
+    await settle();
+    fireEvent.click(screen.getByRole("button", { name: "Download Prices heat map" }));
+    await settle();
+    downloadFile.mockClear();
+    fireEvent.click(screen.getByRole("button", { name: /^CSV/ }));
+    await settle();
+    const [text] = downloadFile.mock.calls[0];
+    expect(csvRows(text).slice(1).map((r) => r[0])).toEqual(["Headline", "Headline"]);
+    expect(text).toMatch(/# Folded away, so left out: Expectations\./);
   });
 });
 

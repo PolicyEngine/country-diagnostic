@@ -2,7 +2,7 @@ import { buildChartSvg } from "./exportChartAsSvg";
 import { downloadFile, downloadSvg } from "./downloadFile";
 import { downloadSvgAsPng } from "./rasteriseSvg";
 import { unpublishedCsv } from "./chartCsv";
-import { frameCsv, frameFileName, frameSvg, frameText } from "./exportFrame";
+import { frameCsv, frameFileName, frameSvg } from "./exportFrame";
 import { CHART_LOGO } from "./chartLogo";
 
 /** Whether the chart in `container` is an SVG chart (Recharts, or `svgSelector`'s). */
@@ -19,7 +19,25 @@ function hasChartSvg(container, svgSelector) {
  */
 async function buildHtmlSvg(container) {
   const { buildDomSvg, domExportElements } = await import("./exportDomAsSvg");
-  return buildDomSvg(domExportElements(container));
+  // Controls marked data-export="skip" (a dial's History and How it works)
+  // would leave a gap: draw an off-screen copy without them instead, laid
+  // out at the same width, so the image closes up and the page never moves
+  const skipped = container?.querySelector?.("[data-export='skip']");
+  if (!skipped || !container.parentNode || typeof document === "undefined") return buildDomSvg(domExportElements(container));
+  const copy = container.cloneNode(true);
+  copy.querySelectorAll("[data-export='skip']").forEach((node) => node.remove());
+  copy.querySelectorAll("[id]").forEach((node) => node.removeAttribute("id"));
+  copy.removeAttribute("id");
+  copy.setAttribute("aria-hidden", "true");
+  copy.setAttribute("inert", "");
+  const width = container.getBoundingClientRect().width;
+  Object.assign(copy.style, { position: "fixed", top: "0", left: "-20000px", width: `${width}px`, margin: "0", pointerEvents: "none" });
+  container.parentNode.insertBefore(copy, container.nextSibling);
+  try {
+    return buildDomSvg(domExportElements(copy));
+  } finally {
+    copy.remove();
+  }
 }
 
 /**
@@ -49,7 +67,7 @@ export function htmlImageFormats(element, name) {
 
 /**
  * The formats a chart's Download menu offers (ChartDownloadMenu): its data
- * as CSV and plain text (TXT), and the chart as PNG and SVG, built from the Recharts chart in
+ * as CSV, and the chart as PNG and SVG, built from the Recharts chart in
  * `chartRef` with `exportOptions` (legend, logo; the title names the file
  * when no frame is given).
  *
@@ -107,8 +125,5 @@ export function chartDownloads({ chartRef, name, exportOptions = {}, csv, publis
       return true;
     };
   }
-  // The data as plain text, last in the menu
-  formats.txt = (frame) =>
-    downloadFile(frameText(published ? csv() : unpublishedCsv(csv()), frame), `${fileName(frame)}.txt`, "text/plain;charset=utf-8");
   return formats;
 }

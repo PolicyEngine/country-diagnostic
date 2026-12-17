@@ -3,7 +3,6 @@ import ChartCard from "../ChartCard";
 import ViewToggle from "../ViewToggle";
 import { HistoryBarChart } from "../charts/HistoryChart";
 import CardState from "./CardState";
-import CardFoot from "./CardFoot";
 import { useManifest } from "../../hooks/useManifest";
 import { sourceEntry } from "./SeriesCard";
 import { useDataFiles } from "../../hooks/useDataFile";
@@ -11,6 +10,7 @@ import { FILES, PARSE } from "../../utils/dataContract";
 import { buildChartCsv } from "../../utils/chartCsv";
 import { SERIES_COLOURS, fittedAxis } from "../../utils/chartTheme";
 import { dataThroughText, staleList } from "../../utils/headline";
+import { tickValue } from "./SeriesCard";
 import { observationLabel } from "../../utils/periods";
 import { formatValue } from "../../utils/values";
 
@@ -39,6 +39,25 @@ export function latestByGroup(seriesList) {
     .filter(Boolean);
 }
 
+/**
+ * The card's headline, one short sentence: "In July to September 2026,
+ * the 12-month rate ranged from 3.2% to 4.3% across groups." Which group
+ * is highest and lowest is in About this chart (groupsExtremes).
+ */
+export function groupsHeadline(rows, fmt, period) {
+  const sorted = [...rows].sort((a, b) => b.value - a.value);
+  if (!sorted.length) return null;
+  if (sorted.length === 1) return `The 12-month rate was ${fmt(sorted[0].value)} in ${period}.`;
+  return `In ${period}, the 12-month rate ranged from ${fmt(sorted.at(-1).value)} to ${fmt(sorted[0].value)} across groups.`;
+}
+
+/** The highest and lowest groups, for About this chart. */
+export function groupsExtremes(rows, fmt) {
+  const sorted = [...rows].sort((a, b) => b.value - a.value);
+  if (sorted.length < 2) return [];
+  return [`Highest: ${sorted[0].group}, ${fmt(sorted[0].value)}.`, `Lowest: ${sorted.at(-1).group}, ${fmt(sorted.at(-1).value)}.`];
+}
+
 export default function GroupsCard({ card }) {
   const ids = Array.isArray(card.series) ? card.series : [card.series];
   const loaded = useDataFiles(ids.map((id) => FILES.series(id)), PARSE.series);
@@ -52,17 +71,17 @@ export default function GroupsCard({ card }) {
   }
   const unit = series.unit ?? "percent";
   const fmt = (v) => formatValue(v, unit, { decimals: series.decimals ?? 1 });
-  const sorted = [...rows].sort((a, b) => b.value - a.value);
-  const period = observationLabel(rows.at(-1));
-  const summary =
-    sorted.length > 1
-      ? `In ${period}, the 12-month rate was highest for ${sorted[0].group} (${fmt(sorted[0].value)}) and lowest for ${sorted.at(-1).group} (${fmt(sorted.at(-1).value)}).`
-      : `${sorted[0].group}: ${fmt(sorted[0].value)} in ${period}.`;
+  // The period in words, without a publisher's "(provisional)"
+  const period = observationLabel(rows.at(-1)).replace(/\s*\([^)]*\)/g, "");
+  const summary = groupsHeadline(rows, fmt, period);
+  // Bars start from zero
   const axis = fittedAxis(rows.map((r) => r.value));
   const csv = () =>
     buildChartCsv({
       title: card.title,
       units: "Per cent, change on a year earlier",
+      source: [series.source?.publisher, series.source?.dataset, series.source?.series_id].filter(Boolean).join(", ") || undefined,
+      licence: series.source?.licence ?? null,
       columns: [
         { key: "group", label: "Group" },
         { key: "period", label: "Period" },
@@ -74,12 +93,16 @@ export default function GroupsCard({ card }) {
     <ChartCard
       id={card.id}
       title={card.title}
-      subtitle={card.subtitle}
       summary={summary}
       viewToggle={<ViewToggle value={view} onChange={setView} name={card.title} />}
-      download={{ filename: card.id, csv }}
-      foot={<CardFoot text={dataThroughText(seriesList)} stale={staleList(seriesList, manifest)} />}
-      info={{ shows: card.line, caveats: [card.subtitle].filter(Boolean), sources: [sourceEntry(series)] }}
+      download={{ filename: card.id, csv, legendItems: [{ label: `12-month rate, ${period}`, color: SERIES_COLOURS[0] }] }}
+      dates={{ text: dataThroughText(seriesList), stale: staleList(seriesList, manifest), series: ids }}
+      info={{
+        shows: card.line,
+        read: ["One bar per group: its latest 12-month rate.", ...groupsExtremes(rows, fmt)],
+        caveats: [card.subtitle].filter(Boolean),
+        sources: [sourceEntry(series)],
+      }}
     >
       {view === "table" ? (
         <div className="chart-plot ls-table-wrapper">
@@ -106,9 +129,8 @@ export default function GroupsCard({ card }) {
           series={[{ key: "value", name: "12-month rate", colour: SERIES_COLOURS[0] }]}
           xKey="group"
           xFormat={String}
-          yFormat={(v) => `${v}%`}
+          yFormat={(v) => tickValue(v, unit)}
           tooltipFormat={fmt}
-          yLabel="Per cent"
           yDomain={axis.domain}
           yTicks={axis.ticks}
           legendItems={[{ label: `12-month rate, ${period}`, color: SERIES_COLOURS[0] }]}

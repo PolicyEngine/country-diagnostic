@@ -2,6 +2,8 @@
 @import "@policyengine/ui-kit/theme.css";
 /* PolicyEngine Design System */
 :root {
+  /* The one gap between cards, across and down */
+  --card-gap: 24px;
   /* Primary Colors - Teal */
   --pe-teal-50: #f0fdfa;
   --pe-teal-100: #ccfbf1;
@@ -203,12 +205,11 @@ code {
   --tip-font-size: 13px;
   --tip-line-height: 1.45;
   --tip-color: var(--pe-gray-800);
-  /* The keyboard focus ring: a solid dark-teal ring (--c-dev-below-3,
-     #285e61) with a white ring inside it. The dark ring clears 3:1 on white,
-     on the near grey and on the light steps; the white ring clears 3:1 on
-     the dark steps (teal 700, grey-purple #545279) and on teal 500, so the
-     ring shows on every heat-map step (WCAG 1.4.11). */
-  --focus-ring: var(--c-dev-below-3);
+  /* The keyboard focus ring: a solid dark-teal ring (--c-focus, ui-kit
+     teal 700) with a white ring inside it. The dark ring clears 3:1 on white
+     and the light tiles; the white ring clears 3:1 on the dark tiles, so the
+     ring shows on every heat-map tile (WCAG 1.4.11). */
+  --focus-ring: var(--c-focus);
   --focus-ring-inner: var(--c-surface);
   --focus-ring-shadow: 0 0 0 2px var(--focus-ring-inner), 0 0 0 4px var(--focus-ring);
   /* The magnifier in a search field: a data URI cannot take var(), so the
@@ -228,7 +229,7 @@ code {
   --c-reference: #6b7280; /* a reference series, such as "All ages" (dashed) */
   --c-highlight: #285e61; /* the highlighted group, such as the age band */
   --c-highlight-band: #eaf5f4; /* behind a highlighted group */
-  --c-tenth-band: #e0f2fe; /* your income tenth behind a teal or grey distribution (ui-kit blue-100) */
+  --c-tenth-band: #e3efee; /* your income tenth behind a teal or grey distribution: a pale teal-grey (blue is the heat map's) */
   --c-hover: #eef6f6; /* behind the hovered bar or row */
   --c-row-band: #f9fafb; /* every second row of a chart with one row per series: --pe-gray-50, fainter than --c-grid and --c-hover */
   --c-obr: #8d939d; /* the OBR's figure (a ring, a dashed tick) */
@@ -244,31 +245,32 @@ code {
   --c-muted-fill: #f3f4f6; /* a shaded area with no data */
   --c-hatch-line: #b8bdc5; /* the map's "Not published" hatch: a faded grey, 1.9:1 on white */
   --c-ink: #1f2937; /* dark ink for small marks and overlays */
+  --c-focus: #1d3b3d; /* the keyboard focus ring: a very dark teal, 3:1 on every tile */
   /* Distance from the 2016-19 average, in standard deviations (the heat
-     map; PLAN.md section 11, decided 14 December 2026): seven steps,
-     never good or bad. Teal below the average (ui-kit teal 700, 500, 200),
-     the neutral grey within 0.5 SD (--pe-gray-100), grey-purple above it.
-     ui-kit has no purple, so the three above steps are new (CIELAB hue
-     295, lightness matched to the teal step at the same distance). No
-     amber, red or green. Step 3 takes white text, the rest --pe-gray-900;
-     every pair clears 4.5:1. The JS mirror is chartTheme.js
-     DEVIATION_RAMP; deviation.test.js keeps the two equal. */
-  --c-dev-below-3: #285e61;
-  --c-dev-below-2: #319795;
-  --c-dev-below-1: #81e6d9;
-  --c-dev-near: #f3f4f6;
-  --c-dev-above-1: #d4d1f3;
-  --c-dev-above-2: #8784b2;
-  --c-dev-above-3: #545279;
-  --c-dev-text: #111827;
+     map's tiles; decided 14 December 2026, replacing the teal and
+     grey-purple steps): a continuous scale from a near-white neutral to a
+     faded blue below the average and a faded red above it, capped at 3 SD.
+     Never good or bad. The red and blue appear nowhere else
+     (colourGuard.test.js). Dark text until a tile is too dark for it at
+     4.5:1, then white (utils/deviation.js tileTone). The two ends are a
+     shade darker than the requested 567caa and b86058, so white text on
+     them clears 4.5:1. The JS mirror is chartTheme.js DEVIATION_COLOURS;
+     deviation.test.js keeps the two equal. */
+  --c-dev-mid: #f6f5f3;
+  --c-dev-below: #5377a3;
+  --c-dev-above: #b15c54;
+  --c-dev-text: #1f2937;
   --c-dev-text-strong: #ffffff;
   /* Categorical lines with no meaning of their own (a forecast's series),
      in this order: ui-kit chart colours (chartTheme.js SERIES_COLOURS) */
+  /* Five lines told apart with deuteranopia too (the first four solid, the
+     fifth dashed): teal, navy, plum, muted gold-brown, mid grey. No blue or
+     red: those mean below and above the 2016-19 average */
   --series-1: #319795;
-  --series-2: #026aa2;
-  --series-3: #0ea5e9;
-  --series-4: #285e61;
-  --series-5: #64748b;
+  --series-2: #2b3a55;
+  --series-3: #9653ac;
+  --series-4: #88754e;
+  --series-5: #868c96;
   /* Type scale: section titles, card titles, body, small text, captions
      (sources, notes, axis units) and micro labels */
   --fs-stat: 1.75rem;
@@ -723,21 +725,17 @@ html[data-site-nav-shown] {
   }
 }
 
-/* Off a phone the eight view tabs fit the 1120px page column in one row:
-   names only, a little smaller and tighter (with icons they ran 1370px
-   and the ends were cut off). The sub-tabs match. A narrower window
-   scrolls the row, with a chevron at each end that has tabs out of sight
-   (ScrollNudge). */
+/* Off a phone the eight view tabs, each an icon and its name, fit the
+   1120px page column in one row: a little smaller and tighter. The
+   sub-tabs match. A narrower window scrolls the row, with a chevron at
+   each end that has tabs out of sight (ScrollNudge). */
 @media (min-width: 601px) {
   :root {
-    --tab-gap: 4px;
-    --tab-pad-x: 10px;
-    --tab-font-size: 0.9375rem;
-  }
-
-  .view-tab-icon,
-  .sub-tab-icon {
-    display: none !important;
+    --tab-gap: 2px;
+    --tab-pad-x: 9px;
+    --tab-icon-gap: 6px;
+    --tab-font-size: 0.875rem;
+    --tab-font-weight: 500;
   }
 }
 
@@ -775,8 +773,8 @@ html[data-site-nav-shown] {
 
 /* On a phone the view tabs are one row that scrolls sideways (faded at an
    edge with more beyond, the chosen tab kept in sight) and stick with the
-   sub-tab band under the title row: nothing scrolls away. Stuck, both show
-   icons only, the names kept for assistive tech. */
+   sub-tab band under the title row: nothing scrolls away. The names stay
+   (the row scrolls), stuck or not. */
 @media (max-width: 600px) {
   .app[data-tabs-stuck] {
     --tab-row-height: 44px;
@@ -788,15 +786,12 @@ html[data-site-nav-shown] {
     --tab-icon-gap: 6px;
     --tab-font-size: 0.9375rem;
   }
+}
 
-  .app[data-tabs-stuck] .view-tab-label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
+/* One outline icon set (Lucide), one stroke width everywhere */
+svg.lucide {
+  stroke-width: 1.75;
+  flex: none;
 }
 
 /* One keyboard focus ring for every button and link on the page; the
@@ -1131,7 +1126,7 @@ html[data-site-nav-shown] {
 }
 
 .section-anchor::before {
-  content: "#";
+  content: "";
 }
 
 .section-anchor.is-copied::before {
@@ -1229,9 +1224,9 @@ html[data-site-nav-shown] {
   align-self: center;
   margin: 0;
   font-size: var(--fs-card-title);
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.35;
-  color: var(--pe-gray-900);
+  color: var(--c-ink);
 }
 
 .main-content .chart-header .chart-download {
@@ -1242,7 +1237,7 @@ html[data-site-nav-shown] {
 .main-content .chart-header .chart-description {
   grid-column: 1 / -1;
   grid-row: 2;
-  margin-top: 12px;
+  margin-top: 10px;
 }
 
 /* Disclosures (Disclosure.jsx), closed by default: a full-width button
@@ -1308,7 +1303,7 @@ html[data-site-nav-shown] {
 .charts-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
+  gap: var(--card-gap);
   align-items: stretch;
   margin: 0;
 }
@@ -1322,7 +1317,7 @@ html[data-site-nav-shown] {
 .charts-stack {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: var(--card-gap);
   margin: 0;
 }
 
@@ -1476,8 +1471,19 @@ html[data-site-nav-shown] {
 }
 
 /* Sections in a row under one heading keep the cards' own gap between them */
+/* One gap between every pair of cards, across and down, and between
+   runs of cards: 24px, 16px on a phone (--card-gap) */
 .report-section + .report-section {
-  margin-top: 20px;
+  margin-top: var(--card-gap);
+}
+
+/* Paired cards share subgrid rows with no row gap, so a card below the
+   first row keeps the gap as its own top margin (grid margins never
+   collapse) */
+@media (min-width: 1025px) {
+  .charts-grid:has(> div + div) > div:nth-child(n + 3) {
+    margin-top: var(--card-gap);
+  }
 }
 
 /* Few rules: cards and whitespace separate things. Tables keep only the
@@ -2145,6 +2151,7 @@ html[data-site-nav-shown] {
 
 /* Chart or table */
 .view-toggle > .segment-thumb {
+  border-radius: 8px;
   background: var(--pe-teal-50);
 }
 
@@ -2378,4 +2385,359 @@ html[data-site-nav-shown] {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+
+/* One table style for every table on the page (data-table): sentence-case
+   12px secondary headers over one continuous hairline, one row height,
+   a soft hover tint, numbers right-aligned in tabular figures. A row name
+   is one line (row-name), its full detail behind an info icon (InfoTip). */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-small);
+  font-variant-numeric: tabular-nums;
+  color: var(--pe-gray-800);
+}
+
+.data-table thead th {
+  padding: 0 10px 8px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-align: right;
+  white-space: nowrap;
+  color: var(--pe-gray-600);
+  background: transparent;
+  border: none;
+  box-shadow: inset 0 -1px 0 var(--card-border);
+}
+
+.data-table thead th:first-child,
+.data-table tbody th,
+.data-table td.is-text {
+  text-align: left;
+}
+
+.data-table tbody th,
+.data-table tbody td {
+  height: 40px;
+  padding: 0 10px;
+  font-weight: 400;
+  text-align: right;
+  vertical-align: middle;
+  border: none;
+  border-bottom: 1px solid var(--pe-gray-100);
+}
+
+/* Row names (and any line under them) read from the left */
+.data-table tbody th {
+  text-align: left;
+}
+
+.data-table tbody tr:hover > * {
+  background: var(--pe-gray-50);
+}
+
+.data-table tbody tr:last-child > * {
+  border-bottom: none;
+}
+
+/* A section of rows: a quiet label row with a hairline above */
+.data-table tbody tr.data-table-group > th {
+  height: 34px;
+  padding-top: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--pe-gray-600);
+  border-bottom: 1px solid var(--card-border);
+}
+
+/* A row's name: one line, ellipsis, then its info icon */
+.row-name {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.row-name-text {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--pe-gray-900);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* A compact caveat mark beside a name: "P" for provisional */
+.row-badge {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 3px;
+  box-sizing: border-box;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--pe-gray-600);
+  background: var(--pe-gray-100);
+  border-radius: 4px;
+}
+
+/* The card foot's one short line: "Oct 2026 · next 20 Jan" */
+.card-through-short {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+}
+
+.card-through-part {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.card-through-part svg {
+  color: var(--pe-gray-400);
+}
+
+@media (max-width: 600px) {
+  .data-table tbody th,
+  .data-table tbody td {
+    height: 44px;
+    padding: 0 6px;
+  }
+
+  .data-table thead th {
+    padding: 0 6px 8px;
+  }
+}
+
+/* The PolicyEngine logo goes on downloaded images only (exportFrame draws
+   it there), never on the page under a chart */
+.chart-logo,
+.card-logo {
+  display: none !important;
+}
+
+@media (max-width: 600px) {
+  :root {
+    --card-gap: 16px;
+  }
+}
+
+/* The band (round 6): the logo and title on the left, the status line on
+   the right, one row; on a phone two rows, the title over the status. The
+   title never shrinks; the status line gives way (its "newest data" part
+   goes first, then it ellipsizes). */
+.title-row,
+.app[data-band="compact"] .title-row {
+  grid-template-columns: max-content minmax(0, 1fr);
+  grid-template-areas: "title dates";
+}
+
+.title-row .band-dates {
+  display: block;
+  justify-self: end;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.band-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: var(--fs-small);
+  line-height: 1.3;
+  color: var(--band-ink);
+}
+
+.band-status-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--band-ink-label);
+}
+
+.band-status-strong {
+  font-weight: 600;
+  color: var(--band-ink);
+}
+
+.band-status.is-stale .band-status-text {
+  color: var(--band-ink-label);
+  font-style: italic;
+}
+
+.band-status-info {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  color: var(--band-ink);
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  cursor: help;
+}
+
+.band-status-info:hover {
+  background: var(--band-control-fill);
+}
+
+.band-status-info:focus-visible {
+  outline: 2px solid var(--band-ink);
+  outline-offset: 1px;
+}
+
+.band-status .band-dates-sep {
+  display: inline;
+}
+
+@media (max-width: 899px) {
+  .band-status .band-status-wide {
+    display: none;
+  }
+}
+
+@media (min-width: 600px) {
+  :root,
+  .app[data-band="compact"] {
+    --title-row-height: 58px;
+  }
+}
+
+@media (max-width: 599px) {
+  :root,
+  .app[data-band="compact"] {
+    --title-row-height: 84px;
+  }
+
+  .title-row,
+  .app[data-band="compact"] .title-row {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "title"
+      "dates";
+    row-gap: 4px;
+    align-content: center;
+  }
+
+  .title-row .band-dates {
+    justify-self: start;
+  }
+
+  .band-status {
+    font-size: var(--fs-caption);
+  }
+
+  /* Two short lines rather than a cut-off one */
+  .band-status-text {
+    white-space: normal;
+    overflow: visible;
+  }
+
+  .band-status-info {
+    width: 44px;
+    height: 32px;
+    margin: -4px 0;
+  }
+}
+
+/* Modal dialogs (the History dialog and the ui-kit's others) sit above the
+   sticky band (1100) and tabs, like the About drawer (1300) */
+[data-slot="dialog-overlay"] {
+  z-index: 1290 !important;
+}
+
+[data-slot="dialog-content"] {
+  z-index: 1300 !important;
+}
+
+/* Tap targets on a phone or any touch screen: every control is at least
+   44px each way to the finger. The small ones keep their look; an
+   invisible box around them takes the tap. */
+@media (max-width: 599px), (pointer: coarse) {
+  .scroll-nudge,
+  .chart-download-button,
+  .dial-history,
+  .disclosure-toggle,
+  .tab-release-more-button,
+  .control-bar-button,
+  .heatmap-group-toggle,
+  .view-toggle-button,
+  .legend-chip,
+  .vintages-full-toggle,
+  .methods-chip,
+  .methods-copy,
+  .methods-expand,
+  .band-status-info,
+  .overview-close,
+  .history-dialog-close,
+  .history-range-option,
+  .vintages-switch > button,
+  .hci-chip,
+  .hci-reset,
+  .control-bar-done,
+  .control-bar-segment {
+    position: relative;
+  }
+
+  .scroll-nudge::after,
+  .chart-download-button::after,
+  .dial-history::after,
+  .disclosure-toggle::after,
+  .tab-release-more-button::after,
+  .control-bar-button::after,
+  .heatmap-group-toggle::after,
+  .view-toggle-button::after,
+  .legend-chip::after,
+  .vintages-full-toggle::after,
+  .methods-chip::after,
+  .methods-copy::after,
+  .methods-expand::after,
+  .band-status-info::after,
+  .overview-close::after,
+  .history-dialog-close::after,
+  .history-range-option::after,
+  .vintages-switch > button::after,
+  .hci-chip::after,
+  .hci-reset::after,
+  .control-bar-done::after,
+  .control-bar-segment::after {
+    content: "";
+    position: absolute;
+    top: min(0px, calc((100% - 44px) / 2));
+    bottom: min(0px, calc((100% - 44px) / 2));
+    left: min(0px, calc((100% - 44px) / 2));
+    right: min(0px, calc((100% - 44px) / 2));
+  }
+
+  /* The toggle's hit boxes reach past its rounded box */
+  div.view-toggle {
+    overflow: visible;
+  }
+
+  .methods-search,
+  .methods-sort-select select,
+  .methods-nav-select select {
+    min-height: 44px;
+  }
+
+  .vintage-slider input[type="range"] {
+    box-sizing: content-box;
+    padding-block: 19px;
+    margin-block: -19px;
+    background-clip: content-box;
+  }
 }

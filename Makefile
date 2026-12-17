@@ -1,4 +1,4 @@
-.PHONY: install dev build test lint data data-check test-python
+.PHONY: install dev build test lint data data-check test-python refresh-check
 
 # Install dependencies
 install:
@@ -35,3 +35,12 @@ test-python:
 	uv run ruff check pipeline
 	uv run ruff format --check pipeline
 	uv run pytest
+
+# Every check the scheduled refresh runs before it commits to main
+# (data-only is left out: it fails on any uncommitted code change)
+refresh-check: test-python
+	uv run country-diagnostic-data validate --strict --report /dev/stdout
+	bun run lint
+	bun run test
+	bun run build
+	bunx tsc --noEmit

@@ -11,7 +11,10 @@ import ControlBar from "./ControlBar";
  * jump when the view changes.
  *
  * views: [{ value, label, description?, view }], where a null view is left
- * out; a description explains that view behind an ⓘ beside "Show".
+ * out; a description explains that view behind an ⓘ beside "Show". A
+ * view's `dates` ({ text, stale, series }) give the card's one-line foot,
+ * the full dates going into About this chart. The card's `subtitle` goes
+ * into About this chart's caveats: the header carries one sentence.
  */
 export default function MultiViewCard({ id, title, subtitle, icon, views, value, onChange, moreNotes = [], moreCaveats = [] }) {
   const available = views.filter((v) => v.view);
@@ -22,20 +25,20 @@ export default function MultiViewCard({ id, title, subtitle, icon, views, value,
     <ChartCard
       id={id}
       title={title}
-      subtitle={subtitle}
       icon={icon}
       period={view.period}
       summary={view.summary}
       about={view.about}
-      notes={[...(view.notes || []), ...moreNotes]}
+      notes={[subtitle, ...(view.notes || []), ...moreNotes].filter(Boolean)}
       // A link to the card's twin (moreNotes) closes How it's calculated
       info={
         view.info && {
           ...view.info,
           how: [...(view.info.how || []), ...moreNotes],
-          caveats: [...moreCaveats, ...(view.info.caveats || [])],
+          caveats: [subtitle, ...moreCaveats, ...(view.info.caveats || [])].filter(Boolean),
         }
       }
+      dates={view.dates}
       source={view.source}
       sourceText={view.sourceText}
       download={view.download}

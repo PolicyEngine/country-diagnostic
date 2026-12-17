@@ -1,0 +1,4094 @@
+{
+ "variable": "gdp_level",
+ "label": "Real GDP, level (implied from each forecast's growth rates)",
+ "unit": "gbp_bn",
+ "unit_label": "£ billion, chained volume measures (ONS reference-year prices)",
+ "index_unit": "index, 2019 = 100",
+ "index_base": "2019",
+ "period_type": "calendar_year",
+ "default_view": true,
+ "growth_file": "gdp.json",
+ "outturn": [
+  {
+   "period": "1948",
+   "value": 468.35,
+   "index": 16.787,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "1949",
+   "value": 483.721,
+   "index": 17.337,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "1950",
+   "value": 499.756,
+   "index": 17.912,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "1951",
+   "value": 518.371,
+   "index": 18.579,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "1952",
+   "value": 526.105,
+   "index": 18.857,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "1953",
+   "value": 555.289,
+   "index": 19.903,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "1954",
+   "value": 579.478,
+   "index": 20.77,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "1955",
+   "value": 602.791,
+   "index": 21.605,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "1956",
+   "value": 613.03,
+   "index": 21.972,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "1957",
+   "value": 625.08,
+   "index": 22.404,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "1958",
+   "value": 633.418,
+   "index": 22.703,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "1959",
+   "value": 660.496,
+   "index": 23.673,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "1960",
+   "value": 702.331,
+   "index": 25.173,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "1961",
+   "value": 721.104,
+   "index": 25.846,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "1962",
+   "value": 728.813,
+   "index": 26.122,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "1963",
+   "value": 764.004,
+   "index": 27.383,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "1964",
+   "value": 807.668,
+   "index": 28.948,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "1965",
+   "value": 824.838,
+   "index": 29.564,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "1966",
+   "value": 837.664,
+   "index": 30.023,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "1967",
+   "value": 860.739,
+   "index": 30.85,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "1968",
+   "value": 907.772,
+   "index": 32.536,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "1969",
+   "value": 925.135,
+   "index": 33.159,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "1970",
+   "value": 950.106,
+   "index": 34.054,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "1971",
+   "value": 984.443,
+   "index": 35.284,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "1972",
+   "value": 1027.246,
+   "index": 36.818,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "1973",
+   "value": 1094.045,
+   "index": 39.213,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "1974",
+   "value": 1066.648,
+   "index": 38.231,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "1975",
+   "value": 1050.361,
+   "index": 37.647,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "1976",
+   "value": 1082.13,
+   "index": 38.786,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "1977",
+   "value": 1108.829,
+   "index": 39.742,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "1978",
+   "value": 1155.206,
+   "index": 41.405,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "1979",
+   "value": 1198.278,
+   "index": 42.948,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "1980",
+   "value": 1173.625,
+   "index": 42.065,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "1981",
+   "value": 1167.079,
+   "index": 41.83,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "1982",
+   "value": 1190.293,
+   "index": 42.662,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "1983",
+   "value": 1240.111,
+   "index": 44.448,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "1984",
+   "value": 1267.922,
+   "index": 45.445,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "1985",
+   "value": 1319.841,
+   "index": 47.306,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "1986",
+   "value": 1360.905,
+   "index": 48.777,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "1987",
+   "value": 1435.217,
+   "index": 51.441,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "1988",
+   "value": 1513.089,
+   "index": 54.232,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "1989",
+   "value": 1549.692,
+   "index": 55.544,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "1990",
+   "value": 1558.252,
+   "index": 55.851,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "1991",
+   "value": 1536.136,
+   "index": 55.058,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "1992",
+   "value": 1540.31,
+   "index": 55.208,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "1993",
+   "value": 1575.361,
+   "index": 56.464,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "1994",
+   "value": 1629.268,
+   "index": 58.396,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "1995",
+   "value": 1668.497,
+   "index": 59.802,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "1996",
+   "value": 1712.184,
+   "index": 61.368,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "1997",
+   "value": 1796.039,
+   "index": 64.373,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "1998",
+   "value": 1854.467,
+   "index": 66.467,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "1999",
+   "value": 1908.398,
+   "index": 68.4,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "2000",
+   "value": 1995.173,
+   "index": 71.511,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "2001",
+   "value": 2042.932,
+   "index": 73.222,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "2002",
+   "value": 2077.889,
+   "index": 74.475,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "2003",
+   "value": 2144.315,
+   "index": 76.856,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "2004",
+   "value": 2194.66,
+   "index": 78.661,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "2005",
+   "value": 2254.914,
+   "index": 80.82,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "2006",
+   "value": 2304.779,
+   "index": 82.607,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "2007",
+   "value": 2373.77,
+   "index": 85.08,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "2008",
+   "value": 2374.252,
+   "index": 85.098,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "2009",
+   "value": 2267.013,
+   "index": 81.254,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "2010",
+   "value": 2322.531,
+   "index": 83.244,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "2011",
+   "value": 2346.961,
+   "index": 84.119,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "2012",
+   "value": 2385.691,
+   "index": 85.508,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "2013",
+   "value": 2431.405,
+   "index": 87.146,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "2014",
+   "value": 2509.151,
+   "index": 89.933,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "2015",
+   "value": 2563.721,
+   "index": 91.888,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "2016",
+   "value": 2620.533,
+   "index": 93.925,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "2017",
+   "value": 2707.399,
+   "index": 97.038,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "2018",
+   "value": 2751.774,
+   "index": 98.629,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "2019",
+   "value": 2790.037,
+   "index": 100.0,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "2020",
+   "value": 2509.744,
+   "index": 89.954,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "2021",
+   "value": 2723.513,
+   "index": 97.616,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "2022",
+   "value": 2860.259,
+   "index": 102.517,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "2023",
+   "value": 2872.948,
+   "index": 102.972,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "2024",
+   "value": 2904.95,
+   "index": 104.119,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  },
+  {
+   "period": "2025",
+   "value": 2940.195,
+   "index": 105.382,
+   "source": "ONS ABMI (PN2), £ million / 1,000",
+   "as_of": "2026-12-14"
+  }
+ ],
+ "outturn_note": "Outturn is real GDP, chained volume measures (ONS ABMI), as in the ONS release of 12 November 2026, in £ billion and as an index (2019 = 100). ONS revises GDP. Implied level path: each forecast's growth rates applied to today's estimate of GDP in the year before the forecast. The first forecast year is the vintage's own year for forecasts made from March onwards (the previous year's fourth quarter is then published) and the year before for forecasts made in January or February; the path starts from today's ONS estimate (ABMI) for the year before that and compounds the vintage's calendar-year growth rates. The OBR forecast against the data at the time, which has since been revised, so a path shows the growth each forecast expected, not the level it expected.",
+ "method_note": "Implied level path: each forecast's growth rates applied to today's estimate of GDP in the year before the forecast. The first forecast year is the vintage's own year for forecasts made from March onwards (the previous year's fourth quarter is then published) and the year before for forecasts made in January or February; the path starts from today's ONS estimate (ABMI) for the year before that and compounds the vintage's calendar-year growth rates. The OBR forecast against the data at the time, which has since been revised, so a path shows the growth each forecast expected, not the level it expected.",
+ "outturn_as_at_last_forecast": [],
+ "vintages": [
+  {
+   "id": "1983-11",
+   "label": "November 1983",
+   "publisher": "HM Treasury",
+   "source": "database",
+   "anchor_year": "1982",
+   "values": [
+    {
+     "period": "1982",
+     "value": 1190.293,
+     "index": 42.662
+    },
+    {
+     "period": "1983",
+     "value": 1226.002,
+     "index": 43.942
+    },
+    {
+     "period": "1984",
+     "value": 1262.782,
+     "index": 45.26
+    }
+   ]
+  },
+  {
+   "id": "1984-03",
+   "label": "March 1984",
+   "publisher": "HM Treasury",
+   "source": "database",
+   "anchor_year": "1983",
+   "values": [
+    {
+     "period": "1983",
+     "value": 1240.111,
+     "index": 44.448
+    },
+    {
+     "period": "1984",
+     "value": 1277.314,
+     "index": 45.781
+    }
+   ]
+  },
+  {
+   "id": "1984-11",
+   "label": "November 1984",
+   "publisher": "HM Treasury",
+   "source": "database",
+   "anchor_year": "1983",
+   "values": [
+    {
+     "period": "1983",
+     "value": 1240.111,
+     "index": 44.448
+    },
+    {
+     "period": "1984",
+     "value": 1271.114,
+     "index": 45.559
+    },
+    {
+     "period": "1985",
+     "value": 1315.603,
+     "index": 47.154
+    }
+   ]
+  },
+  {
+   "id": "1985-03",
+   "label": "March 1985",
+   "publisher": "HM Treasury",
+   "source": "database",
+   "anchor_year": "1984",
+   "values": [
+    {
+     "period": "1984",
+     "value": 1267.922,
+     "index": 45.445
+    },
+    {
+     "period": "1985",
+     "value": 1312.299,
+     "index": 47.035
+    },
+    {
+     "period": "1986",
+     "value": 1345.107,
+     "index": 48.211
+    },
+    {
+     "period": "1987",
+     "value": 1372.009,
+     "index": 49.175
+    },
+    {
+     "period": "1988",
+     "value": 1399.449,
+     "index": 50.159
+    }
+   ]
+  },
+  {
+   "id": "1985-11",
+   "label": "November 1985",
+   "publisher": "HM Treasury",
+   "source": "database",
+   "anchor_year": "1984",
+   "values": [
+    {
+     "period": "1984",
+     "value": 1267.922,
+     "index": 45.445
+    },
+    {
+     "period": "1985",
+     "value": 1312.299,
+     "index": 47.035
+    },
+    {
+     "period": "1986",
+     "value": 1351.668,
+     "index": 48.446
+    }
+   ]
+  },
+  {
+   "id": "1986-03",
+   "label": "March 1986",
+   "publisher": "HM Treasury",
+   "source": "database",
+   "anchor_year": "1985",
+   "values": [
+    {
+     "period": "1985",
+     "value": 1319.841,
+     "index": 47.306
+    },
+    {
+     "period": "1986",
+     "value": 1359.436,
+     "index": 48.725
+    },
+    {
+     "period": "1987",
+     "value": 1393.422,
+     "index": 49.943
+    },
+    {
+     "period": "1988",
+     "value": 1428.258,
+     "index": 51.191
+    },
+    {
+     "period": "1989",
+     "value": 1463.964,
+     "index": 52.471
+    }
+   ]
+  },
+  {
+   "id": "1986-11",
+   "label": "November 1986",
+   "publisher": "HM Treasury",
+   "source": "database",
+   "anchor_year": "1985",
+   "values": [
+    {
+     "period": "1985",
+     "value": 1319.841,
+     "index": 47.306
+    },
+    {
+     "period": "1986",
+     "value": 1352.837,
+     "index": 48.488
+    },
+    {
+     "period": "1987",
+     "value": 1393.422,
+     "index": 49.943
+    }
+   ]
+  },
+  {
+   "id": "1987-03",
+   "label": "March 1987",
+   "publisher": "HM Treasury",
+   "source": "database",
+   "anchor_year": "1986",
+   "values": [
+    {
+     "period": "1986",
+     "value": 1360.905,
+     "index": 48.777
+    },
+    {
+     "period": "1987",
+     "value": 1401.732,
+     "index": 50.241
+    },
+    {
+     "period": "1988",
+     "value": 1436.775,
+     "index": 51.497
+    },
+    {
+     "period": "1989",
+     "value": 1472.695,
+     "index": 52.784
+    },
+    {
+     "period": "1990",
+     "value": 1509.512,
+     "index": 54.104
+    }
+   ]
+  },
+  {
+   "id": "1987-11",
+   "label": "November 1987",
+   "publisher": "HM Treasury",
+   "source": "database",
+   "anchor_year": "1986",
+   "values": [
+    {
+     "period": "1986",
+     "value": 1360.905,
+     "index": 48.777
+    },
+    {
+     "period": "1987",
+     "value": 1415.341,
+     "index": 50.728
+    },
+    {
+     "period": "1988",
+     "value": 1450.725,
+     "index": 51.997
+    }
+   ]
+  },
+  {
+   "id": "1988-03",
+   "label": "March 1988",
+   "publisher": "HM Treasury",
+   "source": "database",
+   "anchor_year": "1987",
+   "values": [
+    {
+     "period": "1987",
+     "value": 1435.217,
+     "index": 51.441
+    },
+    {
+     "period": "1988",
+     "value": 1478.274,
+     "index": 52.984
+    },
+    {
+     "period": "1989",
+     "value": 1515.23,
+     "index": 54.309
+    },
+    {
+     "period": "1990",
+     "value": 1553.111,
+     "index": 55.666
+    },
+    {
+     "period": "1991",
+     "value": 1591.939,
+     "index": 57.058
+    }
+   ]
+  },
+  {
+   "id": "1988-11",
+   "label": "November 1988",
+   "publisher": "HM Treasury",
+   "source": "database",
+   "anchor_year": "1987",
+   "values": [
+    {
+     "period": "1987",
+     "value": 1435.217,
+     "index": 51.441
+    },
+    {
+     "period": "1988",
+     "value": 1499.802,
+     "index": 53.756
+    },
+    {
+     "period": "1989",
+     "value": 1544.796,
+     "index": 55.368
+    }
+   ]
+  },
+  {
+   "id": "1989-03",
+   "label": "March 1989",
+   "publisher": "HM Treasury",
+   "source": "database",
+   "anchor_year": "1988",
+   "values": [
+    {
+     "period": "1988",
+     "value": 1513.089,
+     "index": 54.232
+    },
+    {
+     "period": "1989",
+     "value": 1550.916,
+     "index": 55.588
+    },
+    {
+     "period": "1990",
+     "value": 1581.935,
+     "index": 56.699
+    },
+    {
+     "period": "1991",
+     "value": 1625.438,
+     "index": 58.259
+    },
+    {
+     "period": "1992",
+     "value": 1670.137,
+     "index": 59.861
+    }
+   ]
+  },
+  {
+   "id": "1989-11",
+   "label": "November 1989",
+   "publisher": "HM Treasury",
+   "source": "database",
+   "anchor_year": "1988",
+   "values": [
+    {
+     "period": "1988",
+     "value": 1513.089,
+     "index": 54.232
+    },
+    {
+     "period": "1989",
+     "value": 1543.351,
+     "index": 55.316
+    },
+    {
+     "period": "1990",
+     "value": 1562.643,
+     "index": 56.008
+    }
+   ]
+  },
+  {
+   "id": "1990-03",
+   "label": "March 1990",
+   "publisher": "HM Treasury",
+   "source": "database",
+   "anchor_year": "1989",
+   "values": [
+    {
+     "period": "1989",
+     "value": 1549.692,
+     "index": 55.544
+    },
+    {
+     "period": "1990",
+     "value": 1565.189,
+     "index": 56.099
+    },
+    {
+     "period": "1991",
+     "value": 1592.58,
+     "index": 57.081
+    },
+    {
+     "period": "1992",
+     "value": 1636.376,
+     "index": 58.651
+    },
+    {
+     "period": "1993",
+     "value": 1681.376,
+     "index": 60.264
+    }
+   ]
+  },
+  {
+   "id": "1990-11",
+   "label": "November 1990",
+   "publisher": "HM Treasury",
+   "source": "database",
+   "anchor_year": "1989",
+   "values": [
+    {
+     "period": "1989",
+     "value": 1549.692,
+     "index": 55.544
+    },
+    {
+     "period": "1990",
+     "value": 1565.189,
+     "index": 56.099
+    },
+    {
+     "period": "1991",
+     "value": 1573.015,
+     "index": 56.38
+    }
+   ]
+  },
+  {
+   "id": "1991-03",
+   "label": "March 1991",
+   "publisher": "HM Treasury",
+   "source": "database",
+   "anchor_year": "1990",
+   "values": [
+    {
+     "period": "1990",
+     "value": 1558.252,
+     "index": 55.851
+    },
+    {
+     "period": "1991",
+     "value": 1527.087,
+     "index": 54.734
+    },
+    {
+     "period": "1992",
+     "value": 1565.264,
+     "index": 56.102
+    },
+    {
+     "period": "1993",
+     "value": 1616.135,
+     "index": 57.925
+    },
+    {
+     "period": "1994",
+     "value": 1668.66,
+     "index": 59.808
+    }
+   ]
+  },
+  {
+   "id": "1991-11",
+   "label": "November 1991",
+   "publisher": "HM Treasury",
+   "source": "database",
+   "anchor_year": "1990",
+   "values": [
+    {
+     "period": "1990",
+     "value": 1558.252,
+     "index": 55.851
+    },
+    {
+     "period": "1991",
+     "value": 1527.087,
+     "index": 54.734
+    },
+    {
+     "period": "1992",
+     "value": 1561.446,
+     "index": 55.965
+    }
+   ]
+  },
+  {
+   "id": "1992-03",
+   "label": "March 1992",
+   "publisher": "HM Treasury",
+   "source": "database",
+   "anchor_year": "1991",
+   "values": [
+    {
+     "period": "1991",
+     "value": 1536.136,
+     "index": 55.058
+    },
+    {
+     "period": "1992",
+     "value": 1551.497,
+     "index": 55.608
+    },
+    {
+     "period": "1993",
+     "value": 1598.042,
+     "index": 57.277
+    },
+    {
+     "period": "1994",
+     "value": 1657.969,
+     "index": 59.425
+    },
+    {
+     "period": "1995",
+     "value": 1715.998,
+     "index": 61.504
+    },
+    {
+     "period": "1996",
+     "value": 1771.768,
+     "index": 63.503
+    }
+   ]
+  },
+  {
+   "id": "1992-11",
+   "label": "November 1992",
+   "publisher": "HM Treasury",
+   "source": "database",
+   "anchor_year": "1991",
+   "values": [
+    {
+     "period": "1991",
+     "value": 1536.136,
+     "index": 55.058
+    },
+    {
+     "period": "1992",
+     "value": 1520.775,
+     "index": 54.507
+    },
+    {
+     "period": "1993",
+     "value": 1535.982,
+     "index": 55.052
+    },
+    {
+     "period": "1994",
+     "value": 1582.062,
+     "index": 56.704
+    },
+    {
+     "period": "1995",
+     "value": 1629.524,
+     "index": 58.405
+    }
+   ]
+  },
+  {
+   "id": "1993-03",
+   "label": "March 1993",
+   "publisher": "HM Treasury",
+   "source": "database",
+   "anchor_year": "1992",
+   "values": [
+    {
+     "period": "1992",
+     "value": 1540.31,
+     "index": 55.208
+    },
+    {
+     "period": "1993",
+     "value": 1559.564,
+     "index": 55.898
+    },
+    {
+     "period": "1994",
+     "value": 1606.351,
+     "index": 57.575
+    },
+    {
+     "period": "1995",
+     "value": 1650.525,
+     "index": 59.158
+    },
+    {
+     "period": "1996",
+     "value": 1695.915,
+     "index": 60.785
+    },
+    {
+     "period": "1997",
+     "value": 1742.553,
+     "index": 62.456
+    }
+   ]
+  },
+  {
+   "id": "1993-11",
+   "label": "November 1993",
+   "publisher": "HM Treasury",
+   "source": "database",
+   "anchor_year": "1992",
+   "values": [
+    {
+     "period": "1992",
+     "value": 1540.31,
+     "index": 55.208
+    },
+    {
+     "period": "1993",
+     "value": 1567.265,
+     "index": 56.174
+    },
+    {
+     "period": "1994",
+     "value": 1606.447,
+     "index": 57.578
+    },
+    {
+     "period": "1995",
+     "value": 1650.624,
+     "index": 59.161
+    },
+    {
+     "period": "1996",
+     "value": 1700.143,
+     "index": 60.936
+    },
+    {
+     "period": "1997",
+     "value": 1751.147,
+     "index": 62.764
+    },
+    {
+     "period": "1998",
+     "value": 1803.682,
+     "index": 64.647
+    }
+   ]
+  },
+  {
+   "id": "1994-06",
+   "label": "June 1994",
+   "publisher": "HM Treasury",
+   "source": "database",
+   "anchor_year": "1993",
+   "values": [
+    {
+     "period": "1993",
+     "value": 1575.361,
+     "index": 56.464
+    },
+    {
+     "period": "1994",
+     "value": 1618.683,
+     "index": 58.017
+    },
+    {
+     "period": "1995",
+     "value": 1663.197,
+     "index": 59.612
+    }
+   ]
+  },
+  {
+   "id": "1994-11",
+   "label": "November 1994",
+   "publisher": "HM Treasury",
+   "source": "database",
+   "anchor_year": "1993",
+   "values": [
+    {
+     "period": "1993",
+     "value": 1575.361,
+     "index": 56.464
+    },
+    {
+     "period": "1994",
+     "value": 1622.622,
+     "index": 58.158
+    },
+    {
+     "period": "1995",
+     "value": 1667.244,
+     "index": 59.757
+    },
+    {
+     "period": "1996",
+     "value": 1713.093,
+     "index": 61.4
+    },
+    {
+     "period": "1997",
+     "value": 1760.203,
+     "index": 63.089
+    },
+    {
+     "period": "1998",
+     "value": 1808.609,
+     "index": 64.824
+    },
+    {
+     "period": "1999",
+     "value": 1858.346,
+     "index": 66.606
+    }
+   ]
+  },
+  {
+   "id": "1995-06",
+   "label": "June 1995",
+   "publisher": "HM Treasury",
+   "source": "database",
+   "anchor_year": "1994",
+   "values": [
+    {
+     "period": "1994",
+     "value": 1629.268,
+     "index": 58.396
+    },
+    {
+     "period": "1995",
+     "value": 1678.146,
+     "index": 60.148
+    },
+    {
+     "period": "1996",
+     "value": 1724.295,
+     "index": 61.802
+    }
+   ]
+  },
+  {
+   "id": "1995-11",
+   "label": "November 1995",
+   "publisher": "HM Treasury",
+   "source": "database",
+   "anchor_year": "1994",
+   "values": [
+    {
+     "period": "1994",
+     "value": 1629.268,
+     "index": 58.396
+    },
+    {
+     "period": "1995",
+     "value": 1674.073,
+     "index": 60.002
+    },
+    {
+     "period": "1996",
+     "value": 1724.295,
+     "index": 61.802
+    },
+    {
+     "period": "1997",
+     "value": 1771.713,
+     "index": 63.501
+    },
+    {
+     "period": "1998",
+     "value": 1820.435,
+     "index": 65.248
+    },
+    {
+     "period": "1999",
+     "value": 1870.497,
+     "index": 67.042
+    },
+    {
+     "period": "2000",
+     "value": 1921.936,
+     "index": 68.886
+    }
+   ]
+  },
+  {
+   "id": "1996-07",
+   "label": "July 1996",
+   "publisher": "HM Treasury",
+   "source": "database",
+   "anchor_year": "1995",
+   "values": [
+    {
+     "period": "1995",
+     "value": 1668.497,
+     "index": 59.802
+    },
+    {
+     "period": "1996",
+     "value": 1710.209,
+     "index": 61.297
+    },
+    {
+     "period": "1997",
+     "value": 1765.791,
+     "index": 63.289
+    }
+   ]
+  },
+  {
+   "id": "1996-11",
+   "label": "November 1996",
+   "publisher": "HM Treasury",
+   "source": "database",
+   "anchor_year": "1995",
+   "values": [
+    {
+     "period": "1995",
+     "value": 1668.497,
+     "index": 59.802
+    },
+    {
+     "period": "1996",
+     "value": 1710.209,
+     "index": 61.297
+    },
+    {
+     "period": "1997",
+     "value": 1770.067,
+     "index": 63.442
+    },
+    {
+     "period": "1998",
+     "value": 1823.169,
+     "index": 65.346
+    },
+    {
+     "period": "1999",
+     "value": 1868.748,
+     "index": 66.979
+    },
+    {
+     "period": "2000",
+     "value": 1915.467,
+     "index": 68.654
+    },
+    {
+     "period": "2001",
+     "value": 1963.353,
+     "index": 70.37
+    }
+   ]
+  },
+  {
+   "id": "1997-07",
+   "label": "July 1997",
+   "publisher": "HM Treasury",
+   "source": "database",
+   "anchor_year": "1996",
+   "values": [
+    {
+     "period": "1996",
+     "value": 1712.184,
+     "index": 61.368
+    },
+    {
+     "period": "1997",
+     "value": 1767.83,
+     "index": 63.362
+    },
+    {
+     "period": "1998",
+     "value": 1812.026,
+     "index": 64.946
+    }
+   ]
+  },
+  {
+   "id": "1997-11",
+   "label": "November 1997",
+   "publisher": "HM Treasury",
+   "source": "database",
+   "anchor_year": "1996",
+   "values": [
+    {
+     "period": "1996",
+     "value": 1712.184,
+     "index": 61.368
+    },
+    {
+     "period": "1997",
+     "value": 1772.11,
+     "index": 63.516
+    },
+    {
+     "period": "1998",
+     "value": 1816.413,
+     "index": 65.104
+    },
+    {
+     "period": "1999",
+     "value": 1848.2,
+     "index": 66.243
+    },
+    {
+     "period": "2000",
+     "value": 1894.405,
+     "index": 67.899
+    },
+    {
+     "period": "2001",
+     "value": 1941.766,
+     "index": 69.596
+    },
+    {
+     "period": "2002",
+     "value": 1990.31,
+     "index": 71.336
+    }
+   ]
+  },
+  {
+   "id": "1998-06",
+   "label": "June 1998",
+   "publisher": "HM Treasury",
+   "source": "database",
+   "anchor_year": "1997",
+   "values": [
+    {
+     "period": "1997",
+     "value": 1796.039,
+     "index": 64.373
+    },
+    {
+     "period": "1998",
+     "value": 1836.45,
+     "index": 65.822
+    },
+    {
+     "period": "1999",
+     "value": 1873.179,
+     "index": 67.138
+    },
+    {
+     "period": "2000",
+     "value": 1920.008,
+     "index": 68.817
+    },
+    {
+     "period": "2001",
+     "value": 1968.009,
+     "index": 70.537
+    },
+    {
+     "period": "2002",
+     "value": 2017.209,
+     "index": 72.3
+    }
+   ]
+  },
+  {
+   "id": "1998-11",
+   "label": "November 1998",
+   "publisher": "HM Treasury",
+   "source": "database",
+   "anchor_year": "1997",
+   "values": [
+    {
+     "period": "1997",
+     "value": 1796.039,
+     "index": 64.373
+    },
+    {
+     "period": "1998",
+     "value": 1845.43,
+     "index": 66.144
+    },
+    {
+     "period": "1999",
+     "value": 1868.498,
+     "index": 66.97
+    },
+    {
+     "period": "2000",
+     "value": 1915.21,
+     "index": 68.645
+    },
+    {
+     "period": "2001",
+     "value": 1972.667,
+     "index": 70.704
+    },
+    {
+     "period": "2002",
+     "value": 2026.915,
+     "index": 72.648
+    },
+    {
+     "period": "2003",
+     "value": 2077.588,
+     "index": 74.465
+    }
+   ]
+  },
+  {
+   "id": "1999-03",
+   "label": "March 1999",
+   "publisher": "HM Treasury",
+   "source": "database",
+   "anchor_year": "1998",
+   "values": [
+    {
+     "period": "1998",
+     "value": 1854.467,
+     "index": 66.467
+    },
+    {
+     "period": "1999",
+     "value": 1877.648,
+     "index": 67.298
+    },
+    {
+     "period": "2000",
+     "value": 1924.589,
+     "index": 68.981
+    },
+    {
+     "period": "2001",
+     "value": 1982.327,
+     "index": 71.05
+    },
+    {
+     "period": "2002",
+     "value": 2036.841,
+     "index": 73.004
+    },
+    {
+     "period": "2003",
+     "value": 2087.762,
+     "index": 74.829
+    }
+   ]
+  },
+  {
+   "id": "1999-11",
+   "label": "November 1999",
+   "publisher": "HM Treasury",
+   "source": "database",
+   "anchor_year": "1998",
+   "values": [
+    {
+     "period": "1998",
+     "value": 1854.467,
+     "index": 66.467
+    },
+    {
+     "period": "1999",
+     "value": 1886.92,
+     "index": 67.631
+    },
+    {
+     "period": "2000",
+     "value": 1938.81,
+     "index": 69.49
+    },
+    {
+     "period": "2001",
+     "value": 1987.281,
+     "index": 71.228
+    },
+    {
+     "period": "2002",
+     "value": 2036.963,
+     "index": 73.008
+    },
+    {
+     "period": "2003",
+     "value": 2087.887,
+     "index": 74.834
+    },
+    {
+     "period": "2004",
+     "value": 2140.084,
+     "index": 76.705
+    }
+   ]
+  },
+  {
+   "id": "2000-03",
+   "label": "March 2000",
+   "publisher": "HM Treasury",
+   "source": "database",
+   "anchor_year": "1999",
+   "values": [
+    {
+     "period": "1999",
+     "value": 1908.398,
+     "index": 68.4
+    },
+    {
+     "period": "2000",
+     "value": 1965.65,
+     "index": 70.452
+    },
+    {
+     "period": "2001",
+     "value": 2014.791,
+     "index": 72.214
+    },
+    {
+     "period": "2002",
+     "value": 2065.161,
+     "index": 74.019
+    },
+    {
+     "period": "2003",
+     "value": 2116.79,
+     "index": 75.87
+    },
+    {
+     "period": "2004",
+     "value": 2169.71,
+     "index": 77.766
+    }
+   ]
+  },
+  {
+   "id": "2000-11",
+   "label": "November 2000",
+   "publisher": "HM Treasury",
+   "source": "database",
+   "anchor_year": "1999",
+   "values": [
+    {
+     "period": "1999",
+     "value": 1908.398,
+     "index": 68.4
+    },
+    {
+     "period": "2000",
+     "value": 1965.65,
+     "index": 70.452
+    },
+    {
+     "period": "2001",
+     "value": 2014.791,
+     "index": 72.214
+    },
+    {
+     "period": "2002",
+     "value": 2065.161,
+     "index": 74.019
+    },
+    {
+     "period": "2003",
+     "value": 2116.79,
+     "index": 75.87
+    },
+    {
+     "period": "2004",
+     "value": 2169.71,
+     "index": 77.766
+    },
+    {
+     "period": "2005",
+     "value": 2223.952,
+     "index": 79.711
+    }
+   ]
+  },
+  {
+   "id": "2001-03",
+   "label": "March 2001",
+   "publisher": "HM Treasury",
+   "source": "database",
+   "anchor_year": "2000",
+   "values": [
+    {
+     "period": "2000",
+     "value": 1995.173,
+     "index": 71.511
+    },
+    {
+     "period": "2001",
+     "value": 2045.052,
+     "index": 73.298
+    },
+    {
+     "period": "2002",
+     "value": 2096.179,
+     "index": 75.131
+    },
+    {
+     "period": "2003",
+     "value": 2148.583,
+     "index": 77.009
+    },
+    {
+     "period": "2004",
+     "value": 2202.298,
+     "index": 78.934
+    },
+    {
+     "period": "2005",
+     "value": 2257.355,
+     "index": 80.908
+    }
+   ]
+  },
+  {
+   "id": "2001-11",
+   "label": "November 2001",
+   "publisher": "HM Treasury",
+   "source": "database",
+   "anchor_year": "2000",
+   "values": [
+    {
+     "period": "2000",
+     "value": 1995.173,
+     "index": 71.511
+    },
+    {
+     "period": "2001",
+     "value": 2040.064,
+     "index": 73.12
+    },
+    {
+     "period": "2002",
+     "value": 2085.966,
+     "index": 74.765
+    },
+    {
+     "period": "2003",
+     "value": 2148.545,
+     "index": 77.008
+    },
+    {
+     "period": "2004",
+     "value": 2202.258,
+     "index": 78.933
+    },
+    {
+     "period": "2005",
+     "value": 2257.315,
+     "index": 80.906
+    },
+    {
+     "period": "2006",
+     "value": 2313.748,
+     "index": 82.929
+    }
+   ]
+  },
+  {
+   "id": "2002-04",
+   "label": "April 2002",
+   "publisher": "HM Treasury",
+   "source": "database",
+   "anchor_year": "2001",
+   "values": [
+    {
+     "period": "2001",
+     "value": 2042.932,
+     "index": 73.222
+    },
+    {
+     "period": "2002",
+     "value": 2088.898,
+     "index": 74.87
+    },
+    {
+     "period": "2003",
+     "value": 2156.787,
+     "index": 77.303
+    },
+    {
+     "period": "2004",
+     "value": 2216.099,
+     "index": 79.429
+    },
+    {
+     "period": "2005",
+     "value": 2271.501,
+     "index": 81.415
+    },
+    {
+     "period": "2006",
+     "value": 2328.289,
+     "index": 83.45
+    }
+   ]
+  },
+  {
+   "id": "2002-11",
+   "label": "November 2002",
+   "publisher": "HM Treasury",
+   "source": "database",
+   "anchor_year": "2001",
+   "values": [
+    {
+     "period": "2001",
+     "value": 2042.932,
+     "index": 73.222
+    },
+    {
+     "period": "2002",
+     "value": 2073.576,
+     "index": 74.321
+    },
+    {
+     "period": "2003",
+     "value": 2130.599,
+     "index": 76.365
+    },
+    {
+     "period": "2004",
+     "value": 2199.844,
+     "index": 78.846
+    },
+    {
+     "period": "2005",
+     "value": 2265.839,
+     "index": 81.212
+    },
+    {
+     "period": "2006",
+     "value": 2328.15,
+     "index": 83.445
+    },
+    {
+     "period": "2007",
+     "value": 2386.353,
+     "index": 85.531
+    }
+   ]
+  },
+  {
+   "id": "2003-04",
+   "label": "April 2003",
+   "publisher": "HM Treasury",
+   "source": "database",
+   "anchor_year": "2002",
+   "values": [
+    {
+     "period": "2002",
+     "value": 2077.889,
+     "index": 74.475
+    },
+    {
+     "period": "2003",
+     "value": 2124.642,
+     "index": 76.151
+    },
+    {
+     "period": "2004",
+     "value": 2193.692,
+     "index": 78.626
+    },
+    {
+     "period": "2005",
+     "value": 2264.987,
+     "index": 81.181
+    },
+    {
+     "period": "2006",
+     "value": 2327.275,
+     "index": 83.414
+    },
+    {
+     "period": "2007",
+     "value": 2385.456,
+     "index": 85.499
+    }
+   ]
+  },
+  {
+   "id": "2003-12",
+   "label": "December 2003",
+   "publisher": "HM Treasury",
+   "source": "database",
+   "anchor_year": "2002",
+   "values": [
+    {
+     "period": "2002",
+     "value": 2077.889,
+     "index": 74.475
+    },
+    {
+     "period": "2003",
+     "value": 2119.447,
+     "index": 75.965
+    },
+    {
+     "period": "2004",
+     "value": 2188.329,
+     "index": 78.434
+    },
+    {
+     "period": "2005",
+     "value": 2259.449,
+     "index": 80.983
+    },
+    {
+     "period": "2006",
+     "value": 2321.584,
+     "index": 83.21
+    },
+    {
+     "period": "2007",
+     "value": 2379.624,
+     "index": 85.29
+    },
+    {
+     "period": "2008",
+     "value": 2439.115,
+     "index": 87.422
+    }
+   ]
+  },
+  {
+   "id": "2004-03",
+   "label": "March 2004",
+   "publisher": "HM Treasury",
+   "source": "database",
+   "anchor_year": "2003",
+   "values": [
+    {
+     "period": "2003",
+     "value": 2144.315,
+     "index": 76.856
+    },
+    {
+     "period": "2004",
+     "value": 2214.005,
+     "index": 79.354
+    },
+    {
+     "period": "2005",
+     "value": 2285.96,
+     "index": 81.933
+    },
+    {
+     "period": "2006",
+     "value": 2348.824,
+     "index": 84.186
+    },
+    {
+     "period": "2007",
+     "value": 2407.545,
+     "index": 86.291
+    },
+    {
+     "period": "2008",
+     "value": 2467.734,
+     "index": 88.448
+    }
+   ]
+  },
+  {
+   "id": "2004-12",
+   "label": "December 2004",
+   "publisher": "HM Treasury",
+   "source": "database",
+   "anchor_year": "2003",
+   "values": [
+    {
+     "period": "2003",
+     "value": 2144.315,
+     "index": 76.856
+    },
+    {
+     "period": "2004",
+     "value": 2214.005,
+     "index": 79.354
+    },
+    {
+     "period": "2005",
+     "value": 2285.96,
+     "index": 81.933
+    },
+    {
+     "period": "2006",
+     "value": 2348.824,
+     "index": 84.186
+    },
+    {
+     "period": "2007",
+     "value": 2407.545,
+     "index": 86.291
+    },
+    {
+     "period": "2008",
+     "value": 2467.734,
+     "index": 88.448
+    },
+    {
+     "period": "2009",
+     "value": 2529.427,
+     "index": 90.659
+    }
+   ]
+  },
+  {
+   "id": "2005-03",
+   "label": "March 2005",
+   "publisher": "HM Treasury",
+   "source": "database",
+   "anchor_year": "2004",
+   "values": [
+    {
+     "period": "2004",
+     "value": 2194.66,
+     "index": 78.661
+    },
+    {
+     "period": "2005",
+     "value": 2265.986,
+     "index": 81.217
+    },
+    {
+     "period": "2006",
+     "value": 2328.301,
+     "index": 83.451
+    },
+    {
+     "period": "2007",
+     "value": 2386.509,
+     "index": 85.537
+    },
+    {
+     "period": "2008",
+     "value": 2446.171,
+     "index": 87.675
+    },
+    {
+     "period": "2009",
+     "value": 2507.326,
+     "index": 89.867
+    }
+   ]
+  },
+  {
+   "id": "2005-12",
+   "label": "December 2005",
+   "publisher": "HM Treasury",
+   "source": "database",
+   "anchor_year": "2004",
+   "values": [
+    {
+     "period": "2004",
+     "value": 2194.66,
+     "index": 78.661
+    },
+    {
+     "period": "2005",
+     "value": 2233.067,
+     "index": 80.037
+    },
+    {
+     "period": "2006",
+     "value": 2283.311,
+     "index": 81.838
+    },
+    {
+     "period": "2007",
+     "value": 2346.102,
+     "index": 84.089
+    },
+    {
+     "period": "2008",
+     "value": 2410.619,
+     "index": 86.401
+    },
+    {
+     "period": "2009",
+     "value": 2470.885,
+     "index": 88.561
+    },
+    {
+     "period": "2010",
+     "value": 2532.657,
+     "index": 90.775
+    }
+   ]
+  },
+  {
+   "id": "2006-03",
+   "label": "March 2006",
+   "publisher": "HM Treasury",
+   "source": "database",
+   "anchor_year": "2005",
+   "values": [
+    {
+     "period": "2005",
+     "value": 2254.914,
+     "index": 80.82
+    },
+    {
+     "period": "2006",
+     "value": 2305.65,
+     "index": 82.639
+    },
+    {
+     "period": "2007",
+     "value": 2374.819,
+     "index": 85.118
+    },
+    {
+     "period": "2008",
+     "value": 2440.127,
+     "index": 87.459
+    },
+    {
+     "period": "2009",
+     "value": 2501.13,
+     "index": 89.645
+    },
+    {
+     "period": "2010",
+     "value": 2563.658,
+     "index": 91.886
+    }
+   ]
+  },
+  {
+   "id": "2006-12",
+   "label": "December 2006",
+   "publisher": "HM Treasury",
+   "source": "database",
+   "anchor_year": "2005",
+   "values": [
+    {
+     "period": "2005",
+     "value": 2254.914,
+     "index": 80.82
+    },
+    {
+     "period": "2006",
+     "value": 2316.924,
+     "index": 83.043
+    },
+    {
+     "period": "2007",
+     "value": 2386.432,
+     "index": 85.534
+    },
+    {
+     "period": "2008",
+     "value": 2452.059,
+     "index": 87.886
+    },
+    {
+     "period": "2009",
+     "value": 2519.49,
+     "index": 90.303
+    },
+    {
+     "period": "2010",
+     "value": 2588.776,
+     "index": 92.786
+    },
+    {
+     "period": "2011",
+     "value": 2659.968,
+     "index": 95.338
+    }
+   ]
+  },
+  {
+   "id": "2007-03",
+   "label": "March 2007",
+   "publisher": "HM Treasury",
+   "source": "database",
+   "anchor_year": "2006",
+   "values": [
+    {
+     "period": "2006",
+     "value": 2304.779,
+     "index": 82.607
+    },
+    {
+     "period": "2007",
+     "value": 2373.922,
+     "index": 85.086
+    },
+    {
+     "period": "2008",
+     "value": 2439.205,
+     "index": 87.426
+    },
+    {
+     "period": "2009",
+     "value": 2506.283,
+     "index": 89.83
+    },
+    {
+     "period": "2010",
+     "value": 2575.206,
+     "index": 92.3
+    },
+    {
+     "period": "2011",
+     "value": 2646.024,
+     "index": 94.838
+    }
+   ]
+  },
+  {
+   "id": "2007-10",
+   "label": "October 2007",
+   "publisher": "HM Treasury",
+   "source": "database",
+   "anchor_year": "2006",
+   "values": [
+    {
+     "period": "2006",
+     "value": 2304.779,
+     "index": 82.607
+    },
+    {
+     "period": "2007",
+     "value": 2373.922,
+     "index": 85.086
+    },
+    {
+     "period": "2008",
+     "value": 2427.336,
+     "index": 87.0
+    },
+    {
+     "period": "2009",
+     "value": 2494.087,
+     "index": 89.393
+    },
+    {
+     "period": "2010",
+     "value": 2562.675,
+     "index": 91.851
+    },
+    {
+     "period": "2011",
+     "value": 2633.148,
+     "index": 94.377
+    },
+    {
+     "period": "2012",
+     "value": 2705.56,
+     "index": 96.972
+    }
+   ]
+  },
+  {
+   "id": "2008-03",
+   "label": "March 2008",
+   "publisher": "HM Treasury",
+   "source": "database",
+   "anchor_year": "2007",
+   "values": [
+    {
+     "period": "2007",
+     "value": 2373.77,
+     "index": 85.08
+    },
+    {
+     "period": "2008",
+     "value": 2421.245,
+     "index": 86.782
+    },
+    {
+     "period": "2009",
+     "value": 2481.777,
+     "index": 88.951
+    },
+    {
+     "period": "2010",
+     "value": 2550.025,
+     "index": 91.398
+    },
+    {
+     "period": "2011",
+     "value": 2620.151,
+     "index": 93.911
+    },
+    {
+     "period": "2012",
+     "value": 2692.205,
+     "index": 96.494
+    }
+   ]
+  },
+  {
+   "id": "2008-11",
+   "label": "November 2008",
+   "publisher": "HM Treasury",
+   "source": "database",
+   "anchor_year": "2007",
+   "values": [
+    {
+     "period": "2007",
+     "value": 2373.77,
+     "index": 85.08
+    },
+    {
+     "period": "2008",
+     "value": 2391.573,
+     "index": 85.718
+    },
+    {
+     "period": "2009",
+     "value": 2367.658,
+     "index": 84.861
+    },
+    {
+     "period": "2010",
+     "value": 2409.092,
+     "index": 86.346
+    },
+    {
+     "period": "2011",
+     "value": 2481.364,
+     "index": 88.937
+    },
+    {
+     "period": "2012",
+     "value": 2562.009,
+     "index": 91.827
+    },
+    {
+     "period": "2013",
+     "value": 2645.274,
+     "index": 94.811
+    }
+   ]
+  },
+  {
+   "id": "2009-04",
+   "label": "April 2009",
+   "publisher": "HM Treasury",
+   "source": "database",
+   "anchor_year": "2008",
+   "values": [
+    {
+     "period": "2008",
+     "value": 2374.252,
+     "index": 85.098
+    },
+    {
+     "period": "2009",
+     "value": 2291.153,
+     "index": 82.119
+    },
+    {
+     "period": "2010",
+     "value": 2319.793,
+     "index": 83.146
+    },
+    {
+     "period": "2011",
+     "value": 2400.985,
+     "index": 86.056
+    },
+    {
+     "period": "2012",
+     "value": 2485.02,
+     "index": 89.068
+    },
+    {
+     "period": "2013",
+     "value": 2571.996,
+     "index": 92.185
+    }
+   ]
+  },
+  {
+   "id": "2009-11",
+   "label": "November 2009",
+   "publisher": "HM Treasury",
+   "source": "database",
+   "anchor_year": "2008",
+   "values": [
+    {
+     "period": "2008",
+     "value": 2374.252,
+     "index": 85.098
+    },
+    {
+     "period": "2009",
+     "value": 2261.475,
+     "index": 81.055
+    },
+    {
+     "period": "2010",
+     "value": 2289.743,
+     "index": 82.069
+    },
+    {
+     "period": "2011",
+     "value": 2369.884,
+     "index": 84.941
+    },
+    {
+     "period": "2012",
+     "value": 2452.83,
+     "index": 87.914
+    },
+    {
+     "period": "2013",
+     "value": 2538.68,
+     "index": 90.991
+    },
+    {
+     "period": "2014",
+     "value": 2627.533,
+     "index": 94.176
+    }
+   ]
+  },
+  {
+   "id": "2010-03",
+   "label": "March 2010",
+   "publisher": "HM Treasury",
+   "source": "database",
+   "anchor_year": "2009",
+   "values": [
+    {
+     "period": "2009",
+     "value": 2267.013,
+     "index": 81.254
+    },
+    {
+     "period": "2010",
+     "value": 2295.351,
+     "index": 82.27
+    },
+    {
+     "period": "2011",
+     "value": 2369.95,
+     "index": 84.943
+    },
+    {
+     "period": "2012",
+     "value": 2452.898,
+     "index": 87.916
+    },
+    {
+     "period": "2013",
+     "value": 2538.749,
+     "index": 90.993
+    },
+    {
+     "period": "2014",
+     "value": 2627.605,
+     "index": 94.178
+    }
+   ]
+  },
+  {
+   "id": "2010-06",
+   "label": "June 2010",
+   "publisher": "OBR",
+   "source": "database",
+   "anchor_year": "2009",
+   "values": [
+    {
+     "period": "2009",
+     "value": 2267.013,
+     "index": 81.254
+    },
+    {
+     "period": "2010",
+     "value": 2294.217,
+     "index": 82.229
+    },
+    {
+     "period": "2011",
+     "value": 2346.984,
+     "index": 84.12
+    },
+    {
+     "period": "2012",
+     "value": 2412.7,
+     "index": 86.476
+    },
+    {
+     "period": "2013",
+     "value": 2482.668,
+     "index": 88.983
+    },
+    {
+     "period": "2014",
+     "value": 2549.7,
+     "index": 91.386
+    },
+    {
+     "period": "2015",
+     "value": 2618.542,
+     "index": 93.853
+    }
+   ]
+  },
+  {
+   "id": "2010-11",
+   "label": "November 2010",
+   "publisher": "OBR",
+   "source": "database",
+   "anchor_year": "2009",
+   "values": [
+    {
+     "period": "2009",
+     "value": 2267.013,
+     "index": 81.254
+    },
+    {
+     "period": "2010",
+     "value": 2307.819,
+     "index": 82.716
+    },
+    {
+     "period": "2011",
+     "value": 2356.283,
+     "index": 84.453
+    },
+    {
+     "period": "2012",
+     "value": 2417.547,
+     "index": 86.649
+    },
+    {
+     "period": "2013",
+     "value": 2487.656,
+     "index": 89.162
+    },
+    {
+     "period": "2014",
+     "value": 2557.31,
+     "index": 91.659
+    },
+    {
+     "period": "2015",
+     "value": 2626.357,
+     "index": 94.133
+    }
+   ]
+  },
+  {
+   "id": "2011-03",
+   "label": "March 2011",
+   "publisher": "OBR",
+   "source": "database",
+   "anchor_year": "2010",
+   "values": [
+    {
+     "period": "2010",
+     "value": 2322.531,
+     "index": 83.244
+    },
+    {
+     "period": "2011",
+     "value": 2362.014,
+     "index": 84.659
+    },
+    {
+     "period": "2012",
+     "value": 2421.064,
+     "index": 86.775
+    },
+    {
+     "period": "2013",
+     "value": 2491.275,
+     "index": 89.292
+    },
+    {
+     "period": "2014",
+     "value": 2563.522,
+     "index": 91.881
+    },
+    {
+     "period": "2015",
+     "value": 2635.301,
+     "index": 94.454
+    }
+   ]
+  },
+  {
+   "id": "2011-11",
+   "label": "November 2011",
+   "publisher": "OBR",
+   "source": "database",
+   "anchor_year": "2010",
+   "values": [
+    {
+     "period": "2010",
+     "value": 2322.531,
+     "index": 83.244
+    },
+    {
+     "period": "2011",
+     "value": 2343.434,
+     "index": 83.993
+    },
+    {
+     "period": "2012",
+     "value": 2359.838,
+     "index": 84.581
+    },
+    {
+     "period": "2013",
+     "value": 2409.394,
+     "index": 86.357
+    },
+    {
+     "period": "2014",
+     "value": 2474.448,
+     "index": 88.689
+    },
+    {
+     "period": "2015",
+     "value": 2548.682,
+     "index": 91.349
+    },
+    {
+     "period": "2016",
+     "value": 2625.142,
+     "index": 94.09
+    }
+   ]
+  },
+  {
+   "id": "2012-03",
+   "label": "March 2012",
+   "publisher": "OBR",
+   "source": "database",
+   "anchor_year": "2011",
+   "values": [
+    {
+     "period": "2011",
+     "value": 2346.961,
+     "index": 84.119
+    },
+    {
+     "period": "2012",
+     "value": 2365.737,
+     "index": 84.792
+    },
+    {
+     "period": "2013",
+     "value": 2413.051,
+     "index": 86.488
+    },
+    {
+     "period": "2014",
+     "value": 2478.204,
+     "index": 88.823
+    },
+    {
+     "period": "2015",
+     "value": 2552.55,
+     "index": 91.488
+    },
+    {
+     "period": "2016",
+     "value": 2629.126,
+     "index": 94.233
+    }
+   ]
+  },
+  {
+   "id": "2012-12",
+   "label": "December 2012",
+   "publisher": "OBR",
+   "source": "database",
+   "anchor_year": "2011",
+   "values": [
+    {
+     "period": "2011",
+     "value": 2346.961,
+     "index": 84.119
+    },
+    {
+     "period": "2012",
+     "value": 2344.614,
+     "index": 84.035
+    },
+    {
+     "period": "2013",
+     "value": 2372.749,
+     "index": 85.044
+    },
+    {
+     "period": "2014",
+     "value": 2420.204,
+     "index": 86.745
+    },
+    {
+     "period": "2015",
+     "value": 2475.869,
+     "index": 88.74
+    },
+    {
+     "period": "2016",
+     "value": 2542.718,
+     "index": 91.136
+    },
+    {
+     "period": "2017",
+     "value": 2613.914,
+     "index": 93.687
+    }
+   ]
+  },
+  {
+   "id": "2013-03",
+   "label": "March 2013",
+   "publisher": "OBR",
+   "source": "database",
+   "anchor_year": "2012",
+   "values": [
+    {
+     "period": "2012",
+     "value": 2385.691,
+     "index": 85.508
+    },
+    {
+     "period": "2013",
+     "value": 2400.005,
+     "index": 86.021
+    },
+    {
+     "period": "2014",
+     "value": 2443.205,
+     "index": 87.569
+    },
+    {
+     "period": "2015",
+     "value": 2499.399,
+     "index": 89.583
+    },
+    {
+     "period": "2016",
+     "value": 2566.883,
+     "index": 92.002
+    },
+    {
+     "period": "2017",
+     "value": 2638.755,
+     "index": 94.578
+    }
+   ]
+  },
+  {
+   "id": "2013-12",
+   "label": "December 2013",
+   "publisher": "OBR",
+   "source": "database",
+   "anchor_year": "2012",
+   "values": [
+    {
+     "period": "2012",
+     "value": 2385.691,
+     "index": 85.508
+    },
+    {
+     "period": "2013",
+     "value": 2419.091,
+     "index": 86.705
+    },
+    {
+     "period": "2014",
+     "value": 2477.149,
+     "index": 88.786
+    },
+    {
+     "period": "2015",
+     "value": 2531.646,
+     "index": 90.739
+    },
+    {
+     "period": "2016",
+     "value": 2597.469,
+     "index": 93.098
+    },
+    {
+     "period": "2017",
+     "value": 2667.601,
+     "index": 95.612
+    },
+    {
+     "period": "2018",
+     "value": 2739.626,
+     "index": 98.193
+    }
+   ]
+  },
+  {
+   "id": "2014-03",
+   "label": "March 2014",
+   "publisher": "OBR",
+   "source": "database",
+   "anchor_year": "2013",
+   "values": [
+    {
+     "period": "2013",
+     "value": 2431.405,
+     "index": 87.146
+    },
+    {
+     "period": "2014",
+     "value": 2497.053,
+     "index": 89.499
+    },
+    {
+     "period": "2015",
+     "value": 2554.485,
+     "index": 91.557
+    },
+    {
+     "period": "2016",
+     "value": 2620.902,
+     "index": 93.938
+    },
+    {
+     "period": "2017",
+     "value": 2689.045,
+     "index": 96.38
+    },
+    {
+     "period": "2018",
+     "value": 2756.271,
+     "index": 98.79
+    }
+   ]
+  },
+  {
+   "id": "2014-12",
+   "label": "December 2014",
+   "publisher": "OBR",
+   "source": "database",
+   "anchor_year": "2013",
+   "values": [
+    {
+     "period": "2013",
+     "value": 2431.405,
+     "index": 87.146
+    },
+    {
+     "period": "2014",
+     "value": 2504.347,
+     "index": 89.76
+    },
+    {
+     "period": "2015",
+     "value": 2564.451,
+     "index": 91.915
+    },
+    {
+     "period": "2016",
+     "value": 2620.869,
+     "index": 93.937
+    },
+    {
+     "period": "2017",
+     "value": 2683.77,
+     "index": 96.191
+    },
+    {
+     "period": "2018",
+     "value": 2745.497,
+     "index": 98.404
+    },
+    {
+     "period": "2019",
+     "value": 2808.643,
+     "index": 100.667
+    }
+   ]
+  },
+  {
+   "id": "2015-03",
+   "label": "March 2015",
+   "publisher": "OBR",
+   "source": "database",
+   "anchor_year": "2014",
+   "values": [
+    {
+     "period": "2014",
+     "value": 2509.151,
+     "index": 89.933
+    },
+    {
+     "period": "2015",
+     "value": 2571.88,
+     "index": 92.181
+    },
+    {
+     "period": "2016",
+     "value": 2631.033,
+     "index": 94.301
+    },
+    {
+     "period": "2017",
+     "value": 2691.547,
+     "index": 96.47
+    },
+    {
+     "period": "2018",
+     "value": 2753.452,
+     "index": 98.689
+    },
+    {
+     "period": "2019",
+     "value": 2819.535,
+     "index": 101.057
+    }
+   ]
+  },
+  {
+   "id": "2015-07",
+   "label": "July 2015",
+   "publisher": "OBR",
+   "source": "database",
+   "anchor_year": "2014",
+   "values": [
+    {
+     "period": "2014",
+     "value": 2509.151,
+     "index": 89.933
+    },
+    {
+     "period": "2015",
+     "value": 2569.371,
+     "index": 92.091
+    },
+    {
+     "period": "2016",
+     "value": 2628.466,
+     "index": 94.209
+    },
+    {
+     "period": "2017",
+     "value": 2691.549,
+     "index": 96.47
+    },
+    {
+     "period": "2018",
+     "value": 2756.147,
+     "index": 98.785
+    },
+    {
+     "period": "2019",
+     "value": 2822.294,
+     "index": 101.156
+    },
+    {
+     "period": "2020",
+     "value": 2890.029,
+     "index": 103.584
+    }
+   ]
+  },
+  {
+   "id": "2015-11",
+   "label": "November 2015",
+   "publisher": "OBR",
+   "source": "database",
+   "anchor_year": "2014",
+   "values": [
+    {
+     "period": "2014",
+     "value": 2509.151,
+     "index": 89.933
+    },
+    {
+     "period": "2015",
+     "value": 2569.371,
+     "index": 92.091
+    },
+    {
+     "period": "2016",
+     "value": 2631.036,
+     "index": 94.301
+    },
+    {
+     "period": "2017",
+     "value": 2696.811,
+     "index": 96.659
+    },
+    {
+     "period": "2018",
+     "value": 2761.535,
+     "index": 98.978
+    },
+    {
+     "period": "2019",
+     "value": 2825.05,
+     "index": 101.255
+    },
+    {
+     "period": "2020",
+     "value": 2890.026,
+     "index": 103.584
+    }
+   ]
+  },
+  {
+   "id": "2016-03",
+   "label": "March 2016",
+   "publisher": "OBR",
+   "source": "database",
+   "anchor_year": "2015",
+   "values": [
+    {
+     "period": "2015",
+     "value": 2563.721,
+     "index": 91.888
+    },
+    {
+     "period": "2016",
+     "value": 2614.995,
+     "index": 93.726
+    },
+    {
+     "period": "2017",
+     "value": 2672.525,
+     "index": 95.788
+    },
+    {
+     "period": "2018",
+     "value": 2728.648,
+     "index": 97.8
+    },
+    {
+     "period": "2019",
+     "value": 2785.95,
+     "index": 99.854
+    },
+    {
+     "period": "2020",
+     "value": 2844.455,
+     "index": 101.95
+    }
+   ]
+  },
+  {
+   "id": "2016-11",
+   "label": "November 2016",
+   "publisher": "OBR",
+   "source": "database",
+   "anchor_year": "2015",
+   "values": [
+    {
+     "period": "2015",
+     "value": 2563.721,
+     "index": 91.888
+    },
+    {
+     "period": "2016",
+     "value": 2616.313,
+     "index": 93.773
+    },
+    {
+     "period": "2017",
+     "value": 2652.931,
+     "index": 95.086
+    },
+    {
+     "period": "2018",
+     "value": 2698.076,
+     "index": 96.704
+    },
+    {
+     "period": "2019",
+     "value": 2754.638,
+     "index": 98.731
+    },
+    {
+     "period": "2020",
+     "value": 2812.414,
+     "index": 100.802
+    },
+    {
+     "period": "2021",
+     "value": 2869.163,
+     "index": 102.836
+    }
+   ]
+  },
+  {
+   "id": "2017-03",
+   "label": "March 2017",
+   "publisher": "OBR",
+   "source": "database",
+   "anchor_year": "2016",
+   "values": [
+    {
+     "period": "2016",
+     "value": 2620.533,
+     "index": 93.925
+    },
+    {
+     "period": "2017",
+     "value": 2673.138,
+     "index": 95.81
+    },
+    {
+     "period": "2018",
+     "value": 2714.593,
+     "index": 97.296
+    },
+    {
+     "period": "2019",
+     "value": 2761.886,
+     "index": 98.991
+    },
+    {
+     "period": "2020",
+     "value": 2814.149,
+     "index": 100.864
+    },
+    {
+     "period": "2021",
+     "value": 2870.48,
+     "index": 102.883
+    }
+   ]
+  },
+  {
+   "id": "2017-11",
+   "label": "November 2017",
+   "publisher": "OBR",
+   "source": "database",
+   "anchor_year": "2016",
+   "values": [
+    {
+     "period": "2016",
+     "value": 2620.533,
+     "index": 93.925
+    },
+    {
+     "period": "2017",
+     "value": 2660.669,
+     "index": 95.363
+    },
+    {
+     "period": "2018",
+     "value": 2698.498,
+     "index": 96.719
+    },
+    {
+     "period": "2019",
+     "value": 2733.441,
+     "index": 97.972
+    },
+    {
+     "period": "2020",
+     "value": 2769.091,
+     "index": 99.249
+    },
+    {
+     "period": "2021",
+     "value": 2810.264,
+     "index": 100.725
+    },
+    {
+     "period": "2022",
+     "value": 2854.02,
+     "index": 102.293
+    }
+   ]
+  },
+  {
+   "id": "2018-03",
+   "label": "March 2018",
+   "publisher": "OBR",
+   "source": "database",
+   "anchor_year": "2017",
+   "values": [
+    {
+     "period": "2017",
+     "value": 2707.399,
+     "index": 97.038
+    },
+    {
+     "period": "2018",
+     "value": 2748.963,
+     "index": 98.528
+    },
+    {
+     "period": "2019",
+     "value": 2783.49,
+     "index": 99.765
+    },
+    {
+     "period": "2020",
+     "value": 2819.372,
+     "index": 101.051
+    },
+    {
+     "period": "2021",
+     "value": 2857.701,
+     "index": 102.425
+    },
+    {
+     "period": "2022",
+     "value": 2899.178,
+     "index": 103.912
+    }
+   ]
+  },
+  {
+   "id": "2018-10",
+   "label": "October 2018",
+   "publisher": "OBR",
+   "source": "database",
+   "anchor_year": "2017",
+   "values": [
+    {
+     "period": "2017",
+     "value": 2707.399,
+     "index": 97.038
+    },
+    {
+     "period": "2018",
+     "value": 2741.409,
+     "index": 98.257
+    },
+    {
+     "period": "2019",
+     "value": 2785.617,
+     "index": 99.842
+    },
+    {
+     "period": "2020",
+     "value": 2825.452,
+     "index": 101.269
+    },
+    {
+     "period": "2021",
+     "value": 2866.361,
+     "index": 102.736
+    },
+    {
+     "period": "2022",
+     "value": 2909.093,
+     "index": 104.267
+    },
+    {
+     "period": "2023",
+     "value": 2954.673,
+     "index": 105.901
+    }
+   ]
+  },
+  {
+   "id": "2019-03",
+   "label": "March 2019",
+   "publisher": "OBR",
+   "source": "database",
+   "anchor_year": "2018",
+   "values": [
+    {
+     "period": "2018",
+     "value": 2751.774,
+     "index": 98.629
+    },
+    {
+     "period": "2019",
+     "value": 2785.582,
+     "index": 99.84
+    },
+    {
+     "period": "2020",
+     "value": 2825.876,
+     "index": 101.285
+    },
+    {
+     "period": "2021",
+     "value": 2870.971,
+     "index": 102.901
+    },
+    {
+     "period": "2022",
+     "value": 2916.938,
+     "index": 104.548
+    },
+    {
+     "period": "2023",
+     "value": 2963.472,
+     "index": 106.216
+    }
+   ]
+  },
+  {
+   "id": "2020-03",
+   "label": "March 2020",
+   "publisher": "OBR",
+   "source": "database",
+   "anchor_year": "2019",
+   "values": [
+    {
+     "period": "2019",
+     "value": 2790.037,
+     "index": 100.0
+    },
+    {
+     "period": "2020",
+     "value": 2819.525,
+     "index": 101.057
+    },
+    {
+     "period": "2021",
+     "value": 2869.182,
+     "index": 102.837
+    },
+    {
+     "period": "2022",
+     "value": 2911.345,
+     "index": 104.348
+    },
+    {
+     "period": "2023",
+     "value": 2948.025,
+     "index": 105.663
+    },
+    {
+     "period": "2024",
+     "value": 2989.0,
+     "index": 107.131
+    }
+   ]
+  },
+  {
+   "id": "2020-11",
+   "label": "November 2020",
+   "publisher": "OBR",
+   "source": "database",
+   "anchor_year": "2019",
+   "values": [
+    {
+     "period": "2019",
+     "value": 2790.037,
+     "index": 100.0
+    },
+    {
+     "period": "2020",
+     "value": 2474.406,
+     "index": 88.687
+    },
+    {
+     "period": "2021",
+     "value": 2610.614,
+     "index": 93.569
+    },
+    {
+     "period": "2022",
+     "value": 2782.946,
+     "index": 99.746
+    },
+    {
+     "period": "2023",
+     "value": 2846.729,
+     "index": 102.032
+    },
+    {
+     "period": "2024",
+     "value": 2894.497,
+     "index": 103.744
+    },
+    {
+     "period": "2025",
+     "value": 2945.998,
+     "index": 105.59
+    }
+   ]
+  },
+  {
+   "id": "2021-03",
+   "label": "March 2021",
+   "publisher": "OBR",
+   "source": "database",
+   "anchor_year": "2020",
+   "values": [
+    {
+     "period": "2020",
+     "value": 2509.744,
+     "index": 89.954
+    },
+    {
+     "period": "2021",
+     "value": 2611.098,
+     "index": 93.586
+    },
+    {
+     "period": "2022",
+     "value": 2801.214,
+     "index": 100.401
+    },
+    {
+     "period": "2023",
+     "value": 2849.824,
+     "index": 102.143
+    },
+    {
+     "period": "2024",
+     "value": 2894.563,
+     "index": 103.746
+    },
+    {
+     "period": "2025",
+     "value": 2944.966,
+     "index": 105.553
+    }
+   ]
+  },
+  {
+   "id": "2021-10",
+   "label": "October 2021",
+   "publisher": "OBR",
+   "source": "database",
+   "anchor_year": "2020",
+   "values": [
+    {
+     "period": "2020",
+     "value": 2509.744,
+     "index": 89.954
+    },
+    {
+     "period": "2021",
+     "value": 2672.378,
+     "index": 95.783
+    },
+    {
+     "period": "2022",
+     "value": 2831.411,
+     "index": 101.483
+    },
+    {
+     "period": "2023",
+     "value": 2890.22,
+     "index": 103.591
+    },
+    {
+     "period": "2024",
+     "value": 2928.752,
+     "index": 104.972
+    },
+    {
+     "period": "2025",
+     "value": 2976.066,
+     "index": 106.668
+    },
+    {
+     "period": "2026",
+     "value": 3026.281,
+     "index": 108.467
+    }
+   ]
+  },
+  {
+   "id": "2022-03",
+   "label": "March 2022",
+   "publisher": "OBR",
+   "source": "database",
+   "anchor_year": "2021",
+   "values": [
+    {
+     "period": "2021",
+     "value": 2723.513,
+     "index": 97.616
+    },
+    {
+     "period": "2022",
+     "value": 2826.59,
+     "index": 101.31
+    },
+    {
+     "period": "2023",
+     "value": 2876.372,
+     "index": 103.094
+    },
+    {
+     "period": "2024",
+     "value": 2937.296,
+     "index": 105.278
+    },
+    {
+     "period": "2025",
+     "value": 2989.554,
+     "index": 107.151
+    },
+    {
+     "period": "2026",
+     "value": 3039.013,
+     "index": 108.924
+    }
+   ]
+  },
+  {
+   "id": "2022-11",
+   "label": "November 2022",
+   "publisher": "OBR",
+   "source": "database",
+   "anchor_year": "2021",
+   "values": [
+    {
+     "period": "2021",
+     "value": 2723.513,
+     "index": 97.616
+    },
+    {
+     "period": "2022",
+     "value": 2838.301,
+     "index": 101.73
+    },
+    {
+     "period": "2023",
+     "value": 2797.764,
+     "index": 100.277
+    },
+    {
+     "period": "2024",
+     "value": 2834.32,
+     "index": 101.587
+    },
+    {
+     "period": "2025",
+     "value": 2909.123,
+     "index": 104.268
+    },
+    {
+     "period": "2026",
+     "value": 2986.34,
+     "index": 107.036
+    },
+    {
+     "period": "2027",
+     "value": 3053.1,
+     "index": 109.429
+    }
+   ]
+  },
+  {
+   "id": "2023-03",
+   "label": "March 2023",
+   "publisher": "OBR",
+   "source": "database",
+   "anchor_year": "2022",
+   "values": [
+    {
+     "period": "2022",
+     "value": 2860.259,
+     "index": 102.517
+    },
+    {
+     "period": "2023",
+     "value": 2854.415,
+     "index": 102.307
+    },
+    {
+     "period": "2024",
+     "value": 2905.49,
+     "index": 104.138
+    },
+    {
+     "period": "2025",
+     "value": 2976.869,
+     "index": 106.696
+    },
+    {
+     "period": "2026",
+     "value": 3040.19,
+     "index": 108.966
+    },
+    {
+     "period": "2027",
+     "value": 3097.342,
+     "index": 111.014
+    }
+   ]
+  },
+  {
+   "id": "2023-11",
+   "label": "November 2023",
+   "publisher": "OBR",
+   "source": "database",
+   "anchor_year": "2022",
+   "values": [
+    {
+     "period": "2022",
+     "value": 2860.259,
+     "index": 102.517
+    },
+    {
+     "period": "2023",
+     "value": 2876.108,
+     "index": 103.085
+    },
+    {
+     "period": "2024",
+     "value": 2896.436,
+     "index": 103.814
+    },
+    {
+     "period": "2025",
+     "value": 2936.407,
+     "index": 105.246
+    },
+    {
+     "period": "2026",
+     "value": 2994.231,
+     "index": 107.319
+    },
+    {
+     "period": "2027",
+     "value": 3053.097,
+     "index": 109.429
+    },
+    {
+     "period": "2028",
+     "value": 3106.303,
+     "index": 111.336
+    }
+   ]
+  },
+  {
+   "id": "2024-03",
+   "label": "March 2024",
+   "publisher": "OBR",
+   "source": "database",
+   "anchor_year": "2023",
+   "values": [
+    {
+     "period": "2023",
+     "value": 2872.948,
+     "index": 102.972
+    },
+    {
+     "period": "2024",
+     "value": 2894.547,
+     "index": 103.746
+    },
+    {
+     "period": "2025",
+     "value": 2948.223,
+     "index": 105.67
+    },
+    {
+     "period": "2026",
+     "value": 3007.574,
+     "index": 107.797
+    },
+    {
+     "period": "2027",
+     "value": 3062.531,
+     "index": 109.767
+    },
+    {
+     "period": "2028",
+     "value": 3114.567,
+     "index": 111.632
+    }
+   ]
+  },
+  {
+   "id": "2024-10",
+   "label": "October 2024",
+   "publisher": "OBR",
+   "source": "database",
+   "anchor_year": "2023",
+   "values": [
+    {
+     "period": "2023",
+     "value": 2872.948,
+     "index": 102.972
+    },
+    {
+     "period": "2024",
+     "value": 2905.182,
+     "index": 104.127
+    },
+    {
+     "period": "2025",
+     "value": 2962.894,
+     "index": 106.196
+    },
+    {
+     "period": "2026",
+     "value": 3016.916,
+     "index": 108.132
+    },
+    {
+     "period": "2027",
+     "value": 3063.642,
+     "index": 109.807
+    },
+    {
+     "period": "2028",
+     "value": 3110.351,
+     "index": 111.481
+    },
+    {
+     "period": "2029",
+     "value": 3159.211,
+     "index": 113.232
+    }
+   ]
+  },
+  {
+   "id": "2025-03",
+   "label": "March 2025",
+   "publisher": "OBR",
+   "source": "database",
+   "anchor_year": "2024",
+   "values": [
+    {
+     "period": "2024",
+     "value": 2904.95,
+     "index": 104.119
+    },
+    {
+     "period": "2025",
+     "value": 2933.174,
+     "index": 105.13
+    },
+    {
+     "period": "2026",
+     "value": 2987.781,
+     "index": 107.088
+    },
+    {
+     "period": "2027",
+     "value": 3041.275,
+     "index": 109.005
+    },
+    {
+     "period": "2028",
+     "value": 3093.664,
+     "index": 110.883
+    },
+    {
+     "period": "2029",
+     "value": 3149.374,
+     "index": 112.879
+    }
+   ]
+  },
+  {
+   "id": "2025-11",
+   "label": "November 2025",
+   "publisher": "OBR",
+   "source": "database",
+   "anchor_year": "2024",
+   "values": [
+    {
+     "period": "2024",
+     "value": 2904.95,
+     "index": 104.119
+    },
+    {
+     "period": "2025",
+     "value": 2948.039,
+     "index": 105.663
+    },
+    {
+     "period": "2026",
+     "value": 2988.471,
+     "index": 107.112
+    },
+    {
+     "period": "2027",
+     "value": 3034.572,
+     "index": 108.765
+    },
+    {
+     "period": "2028",
+     "value": 3079.101,
+     "index": 110.361
+    },
+    {
+     "period": "2029",
+     "value": 3125.999,
+     "index": 112.041
+    },
+    {
+     "period": "2030",
+     "value": 3174.433,
+     "index": 113.777
+    }
+   ]
+  },
+  {
+   "id": "2026-03",
+   "label": "March 2026",
+   "publisher": "OBR",
+   "source": "database",
+   "anchor_year": "2025",
+   "values": [
+    {
+     "period": "2025",
+     "value": 2940.195,
+     "index": 105.382
+    },
+    {
+     "period": "2026",
+     "value": 2972.481,
+     "index": 106.539
+    },
+    {
+     "period": "2027",
+     "value": 3019.705,
+     "index": 108.232
+    },
+    {
+     "period": "2028",
+     "value": 3067.48,
+     "index": 109.944
+    },
+    {
+     "period": "2029",
+     "value": 3114.673,
+     "index": 111.636
+    },
+    {
+     "period": "2030",
+     "value": 3161.891,
+     "index": 113.328
+    }
+   ]
+  },
+  {
+   "id": "2026-10",
+   "label": "October 2026",
+   "publisher": "OBR",
+   "source": "efo_tables",
+   "anchor_year": "2025",
+   "values": [
+    {
+     "period": "2025",
+     "value": 2940.195,
+     "index": 105.382
+    },
+    {
+     "period": "2026",
+     "value": 2976.745,
+     "index": 106.692
+    },
+    {
+     "period": "2027",
+     "value": 3007.831,
+     "index": 107.806
+    },
+    {
+     "period": "2028",
+     "value": 3056.843,
+     "index": 109.563
+    },
+    {
+     "period": "2029",
+     "value": 3111.992,
+     "index": 111.539
+    },
+    {
+     "period": "2030",
+     "value": 3164.693,
+     "index": 113.428
+    },
+    {
+     "period": "2031",
+     "value": 3215.173,
+     "index": 115.238
+    }
+   ]
+  }
+ ],
+ "latest_vintage": "2026-10",
+ "summary": {
+  "horizon": "the following calendar year",
+  "n_forecasts": 27,
+  "mean_abs_difference": 0.951,
+  "difference_unit": "percent of today's level",
+  "excluded_periods": [
+   "2020",
+   "2021"
+  ],
+  "since": "2010-06"
+ },
+ "obr_level_check": [
+  {
+   "vintage": "2026-03",
+   "anchor_year": "2025",
+   "rows": [
+    {
+     "period": "2025",
+     "implied_gbp_bn": 2940.195,
+     "obr_gbp_bn": 2820.884,
+     "gap_gbp_bn": 119.311,
+     "gap_percent": 4.23,
+     "implied_index": 105.382,
+     "obr_index": 105.514,
+     "index_gap": -0.132
+    },
+    {
+     "period": "2026",
+     "implied_gbp_bn": 2972.481,
+     "obr_gbp_bn": 2851.861,
+     "gap_gbp_bn": 120.62,
+     "gap_percent": 4.23,
+     "implied_index": 106.539,
+     "obr_index": 106.673,
+     "index_gap": -0.134
+    },
+    {
+     "period": "2027",
+     "implied_gbp_bn": 3019.705,
+     "obr_gbp_bn": 2897.168,
+     "gap_gbp_bn": 122.537,
+     "gap_percent": 4.23,
+     "implied_index": 108.232,
+     "obr_index": 108.368,
+     "index_gap": -0.136
+    },
+    {
+     "period": "2028",
+     "implied_gbp_bn": 3067.48,
+     "obr_gbp_bn": 2943.003,
+     "gap_gbp_bn": 124.477,
+     "gap_percent": 4.23,
+     "implied_index": 109.944,
+     "obr_index": 110.082,
+     "index_gap": -0.138
+    },
+    {
+     "period": "2029",
+     "implied_gbp_bn": 3114.673,
+     "obr_gbp_bn": 2988.28,
+     "gap_gbp_bn": 126.393,
+     "gap_percent": 4.23,
+     "implied_index": 111.636,
+     "obr_index": 111.776,
+     "index_gap": -0.14
+    },
+    {
+     "period": "2030",
+     "implied_gbp_bn": 3161.891,
+     "obr_gbp_bn": 3033.582,
+     "gap_gbp_bn": 128.309,
+     "gap_percent": 4.23,
+     "implied_index": 113.328,
+     "obr_index": 113.47,
+     "index_gap": -0.142
+    }
+   ],
+   "max_abs_gap_percent": 4.23,
+   "max_abs_index_gap": 0.142,
+   "note": "£ bn gaps mix two things: the price base (ONS ABMI and the OBR's tables can use different reference years) and revisions to the level since the forecast. The index gap (each source on its own 2019 = 100) removes the price base."
+  },
+  {
+   "vintage": "2026-10",
+   "anchor_year": "2025",
+   "rows": [
+    {
+     "period": "2025",
+     "implied_gbp_bn": 2940.195,
+     "obr_gbp_bn": 2817.414,
+     "gap_gbp_bn": 122.781,
+     "gap_percent": 4.358,
+     "implied_index": 105.382,
+     "obr_index": 105.384,
+     "index_gap": -0.002
+    },
+    {
+     "period": "2026",
+     "implied_gbp_bn": 2976.745,
+     "obr_gbp_bn": 2852.438,
+     "gap_gbp_bn": 124.307,
+     "gap_percent": 4.358,
+     "implied_index": 106.692,
+     "obr_index": 106.694,
+     "index_gap": -0.002
+    },
+    {
+     "period": "2027",
+     "implied_gbp_bn": 3007.831,
+     "obr_gbp_bn": 2882.226,
+     "gap_gbp_bn": 125.605,
+     "gap_percent": 4.358,
+     "implied_index": 107.806,
+     "obr_index": 107.809,
+     "index_gap": -0.003
+    },
+    {
+     "period": "2028",
+     "implied_gbp_bn": 3056.843,
+     "obr_gbp_bn": 2929.192,
+     "gap_gbp_bn": 127.651,
+     "gap_percent": 4.358,
+     "implied_index": 109.563,
+     "obr_index": 109.565,
+     "index_gap": -0.002
+    },
+    {
+     "period": "2029",
+     "implied_gbp_bn": 3111.992,
+     "obr_gbp_bn": 2982.037,
+     "gap_gbp_bn": 129.955,
+     "gap_percent": 4.358,
+     "implied_index": 111.539,
+     "obr_index": 111.542,
+     "index_gap": -0.003
+    },
+    {
+     "period": "2030",
+     "implied_gbp_bn": 3164.693,
+     "obr_gbp_bn": 3032.538,
+     "gap_gbp_bn": 132.155,
+     "gap_percent": 4.358,
+     "implied_index": 113.428,
+     "obr_index": 113.431,
+     "index_gap": -0.003
+    },
+    {
+     "period": "2031",
+     "implied_gbp_bn": 3215.173,
+     "obr_gbp_bn": 3080.909,
+     "gap_gbp_bn": 134.264,
+     "gap_percent": 4.358,
+     "implied_index": 115.238,
+     "obr_index": 115.24,
+     "index_gap": -0.002
+    }
+   ],
+   "max_abs_gap_percent": 4.358,
+   "max_abs_index_gap": 0.003,
+   "note": "£ bn gaps mix two things: the price base (ONS ABMI and the OBR's tables can use different reference years) and revisions to the level since the forecast. The index gap (each source on its own 2019 = 100) removes the price base."
+  }
+ ],
+ "reproduction_check": null,
+ "source_files": [
+  {
+   "name": "Historical_official_forecasts_database_Spring_2026.xlsx",
+   "sha256": "e00b17cb7ec8dfddc4bfd4d212c1e93362147fff81d74a10480e599b26e634db",
+   "publication": "OBR historical official forecasts database (Spring 2026 update; vintages to March 2026)"
+  },
+  {
+   "name": "efo-october-2026-detailed-forecast-tables-economy.xlsx",
+   "sha256": "96795d1747bb5a4978c7fb768689d5fd31f568e5223db8a94b1bd92ba7f6c118",
+   "publication": "OBR Economic and fiscal outlook, October 2026: detailed forecast tables, economy (28 Oct 2026)"
+  }
+ ],
+ "licence": "OGL-UK-3.0",
+ "content_hash": "sha256:59c26de1fb8b483656e9d4e5f46465ac2ee235435fdf93f2368f4f9b55a74fa3",
+ "generated_at": "2026-12-14T13:59:17Z"
+}

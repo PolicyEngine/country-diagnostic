@@ -429,37 +429,34 @@ The pattern is precomputed: a scheduled Python pipeline writes typed JSON, the r
 
 | Job | Runs on | When | Writes |
 |---|---|---|---|
-| `refresh-data` (`fetch` then `build` then `validate`) | GitHub Actions | Weekdays at 07:20 and 09:50 UK time (ONS publishes at 07:00, Bank of England statistics and gov.uk at 09:30), plus manual runs. GitHub cron runs in UTC, so four entries cover GMT and BST | `public/data/series/*.json`, `dials.json`, `heatmap/<tab>.json`, `vintages/*.json`, `calendar.json`, `manifest.json`, `all-data.xlsx`, `all-data.csv.zip` |
-| `households` | GitHub Actions | After a refresh that adds a CPI (D7G7) or earnings (KAC3) observation, on 1 April, and on a policyengine bundle bump | `households.json` |
+| `refresh-data` (fetch, build, households, every check, then a commit to `main`) | GitHub Actions | Every day at 07:20 UK time. On weekdays also at 07:05, 07:30, 09:00 and 12:00 (after ONS's 07:00 releases) and 09:35, 10:00 and 13:00 (after 09:30 and 12:00 releases), but only when a release due by then is not yet in the dashboard. Plus manual runs. GitHub cron runs in UTC, so each slot has a GMT and a BST entry | `public/data/series/*.json`, `dials.json`, `heatmap/<tab>.json`, `vintages/*.json`, `calendar.json`, `manifest.json`, `all-data.xlsx`, `all-data.csv.zip` |
+| `households` | GitHub Actions, inside `refresh-data` | Every refresh run (the output changes only when a CPI (D7G7) or earnings (KAC3) observation, the date or the policyengine bundle changes) | `households.json` |
 | `fiscal-drag` | Modal batch function (8 CPU, 64 GB, scales to zero; nothing calls it from the page) | Manual, on a new OBR vintage in `data_inputs/obr/`, or on a policyengine bundle bump | `fiscal_drag.json` |
 
-### Refresh pull requests and auto-merge (decided 14 December 2026)
+### Automatic updates: checked in the job, committed straight to `main` (decided 17 December 2026)
 
-Data reaches `main` only through a pull request, and that PR merges itself when every required check passes.
+The dashboard updates itself every day and after each release it tracks. There is no pull request and no GitHub App: the `refresh-data` workflow runs every check itself and pushes the data to `main` with the default `GITHUB_TOKEN` (`contents: write`). Vercel's Git integration deploys each push. This replaces the PR and auto-merge flow decided on 14 December.
 
-1. **Open or update one PR.** When a refresh changes any committed file, the `refresh-data` workflow commits to a single branch, `data/refresh`. It then opens a PR labelled `data-refresh`, or updates the open one. The households and fiscal drag jobs commit their outputs through the same branch. The PR body lists new observations, revisions above the thresholds below, and any stale sources.
-2. **Turn on auto-merge for that PR.** The workflow runs `gh pr merge --auto --squash` on it. It uses a GitHub App token because PRs and commits made with the default `GITHUB_TOKEN` do not trigger other workflows, so the checks would never run.
-3. **Required checks.** The branch rules on `main` require these jobs from `ci.yml`, run on every PR:
+1. **When it runs.** Every day at 07:20 UK time. On weekdays also shortly after each release time: 07:05, 07:30, 09:00 and 12:00 for ONS's 07:00 releases, and 09:35, 10:00 and 13:00 for the 09:30 and 12:00 releases from the Bank of England and gov.uk. Cron cannot read the calendar, so a first, cheap gate step (`country_diagnostic_data.due`, standard library only) lets a release-slot run continue only if `calendar.json` lists a release today, at or before now, that the dashboard does not yet hold. The daily slot runs once a day, at its first firing after 07:00 UK. Manual runs always continue.
+2. **What it does.** Fetch and build, then the households job, then every check in the same job:
 
    | Check | Fails when |
    |---|---|
+   | `data-only` | The run changed anything outside `public/data/` |
    | `schema` | Any file in `public/data/` does not validate against `schemas/` |
-   | `sanity-bounds` | A value breaks its hard bound; or a soft flag fires (\|z\| above 6, a month-on-month jump above 5 baseline SDs, a revision above the thresholds, a consistency or sign check) |
-   | `stale-data` | A series moves backwards (its `data_through` is earlier than on `main`), or a source that is stale lacks its "Not updated since" flag in `manifest.json` |
-   | `build` | The frontend job fails: ESLint (`bun run lint`), vitest (`bun run test`) or `next build` (`bun run build`) |
-   | `tests` | The Python job fails: `ruff check`, `ruff format --check` or pytest |
-   | `data-only` | The PR changes anything outside `public/data/`. This guard keeps auto-merge to data, so code changes always need a person |
+   | `sanity-bounds` | A value breaks its hard bound; or a soft flag fires (\|z\| above 6, a month-on-month jump above 5 baseline SDs, a revision above the thresholds, a consistency or sign check) and is not acknowledged |
+   | `stale-data` | A series moves backwards (its `data_through` is earlier than on `main`), or a stale source lacks its "Not updated since" flag. Also: a release more than 24 hours old that the dashboard does not hold (see 5) |
+   | ruff, pytest | `ruff check`, `ruff format --check` or pytest fails |
+   | ESLint, vitest, tsc, `next build` | `bun run lint`, `bun run test`, `tsc --noEmit` or `bun run build` fails |
 
-   A stale source on its own does not block a merge, so one late publisher cannot hold back the rest. The page shows it as stale and an issue tracks it.
-4. **On success** GitHub squash-merges the PR, and Vercel deploys `main`.
-5. **On failure** nothing merges. A `notify` job (triggered by `workflow_run` on a failed check for a `data-refresh` PR, and by a failed scheduled run) opens or updates one issue, "Data refresh blocked", lists the failing checks and assigns Vahid. GitHub emails him as the assignee. The next refresh adds its commits to the same PR, so fixing the cause lets the whole backlog merge at once.
+3. **On success** it commits to `main` if committed files changed, with a message naming what moved, for example "Data refresh: CPI October → November 2026". `manifest.checked` moves on every successful run, but a run whose only change is that stamp (and release statuses) commits only if it is the first of the day: at most one quiet "Data check" commit a day.
+4. **On failure** nothing is pushed. The run opens or updates one issue, "Data refresh blocked", lists the failing checks and assigns Vahid; GitHub emails him. A later passing run closes it.
+5. **A release that does not arrive.** A release still missing from the dashboard 24 hours after its time fails `stale-data` in the refresh job (`--strict`; on PRs it is a warning, so CI does not go red with the clock) but blocks nothing, so one late publisher cannot hold back the rest. The run opens or updates the issue "Data not updated after release", naming the release, and closes it once every release is in. Bank Rate decisions are exempt: Bank Rate is a monthly series, so a decision shows only when its month is published. A stale source still opens or updates the "Stale data sources" issue.
+6. **Safety.** One run at a time (concurrency group `data-refresh`), a 60-minute timeout, and no force-push. If `main` moved during the run, the job takes the new commits only if they touch `public/data/` alone, rebases and retries the push once. Otherwise it stops without pushing, and the next run starts from the new `main`.
 
-**Repository settings: a separate step that needs Vahid's go-ahead.** Nothing above works until someone with admin rights:
-- enables "Allow auto-merge" on the repo;
-- adds a ruleset on `main` requiring the six checks;
-- installs a GitHub App (or a fine-grained token) with contents and pull-requests write access, and stores its credentials as repo secrets.
+Pushes made with `GITHUB_TOKEN` do not start other workflows, so `ci.yml` does not run on these commits; the refresh job has already run the same checks. `ci.yml` still runs on every code PR and push.
 
-The plan does not change any GitHub setting.
+**Repository setting: a separate step that needs Vahid's go-ahead.** If `main` has branch protection or a ruleset that requires pull requests or status checks, it must let GitHub Actions (the `github-actions[bot]` identity) push to `main`, or the push is rejected. The plan does not change any GitHub setting.
 
 Python is 3.13 with uv. The package `country_diagnostic_data` depends on `policyengine[uk]`, pinned through `uv.lock`, as in the template.
 
@@ -521,7 +518,8 @@ The CPI figures in the heat-map example are real: October 2026 CPI against its 2
 
 ### How "Updated" and "Data through" are set
 
-- **Updated**: the time of the last pipeline run that changed any committed data file. The band shows "Updated 16 Dec 2026". The methods tab also shows "Checked": the last successful run, changed or not.
+- **Updated**: the time of the last pipeline run that changed any committed data file. The band shows "Updated 16 Dec 2026". The methods tab also shows "Checked": the last successful run, changed or not (committed at most once a day when nothing else changed).
+- **Latest release and next release**: `manifest.latest_release` is the most recent release the dashboard now holds, and `manifest.next_release` the next one due, both from `calendar.json` `releases[]`.
 - **Data through (series)**: the last period with a published value.
 - **Data through (card)**: the latest period across the card's series. If the series differ, the card names the earliest too: "Data through October 2026; labour market August to October 2026".
 - **Data through (band)**: the most common value among each tab's heat-map rows, shown per tab.
@@ -532,11 +530,11 @@ The CPI figures in the heat-map example are real: October 2026 CPI against its 2
 |---|---|---|
 | Schema | Every output validates against its schema | Run fails |
 | Hard bounds | Per series, e.g. CPI 12-month rate between −5 and 30 | Run fails |
-| Soft bounds | \|z\| above 6, or a month-on-month jump above 5 baseline SDs | `sanity-bounds` fails: no auto-merge; the notify job opens or updates the issue |
-| Revisions | A change above 0.3 points (rates) or 1% (levels) to an observation more than 3 months old | Listed in the PR summary; `sanity-bounds` fails |
+| Soft bounds | \|z\| above 6, or a month-on-month jump above 5 baseline SDs | `sanity-bounds` fails: the refresh does not push and opens or updates the "Data refresh blocked" issue |
+| Revisions | A change above 0.3 points (rates) or 1% (levels) to an observation more than 3 months old | Listed in the run summary; `sanity-bounds` fails |
 | Staleness | No new observation 2 working days after the expected release (ONS `nextRelease` or the release calendar), or a last period older than 100 days (monthly) or 200 days (quarterly) | The card shows "Not updated since <date>"; the run opens or updates one GitHub issue |
 | Sign | DZLS = −J5II for every month | `sanity-bounds` fails |
-| Consistency | D7G7 matches the 12-month change in D7BT within 0.1 points; KAC3 matches the 3-month average growth computed from KAB9 within 0.1 points | `sanity-bounds` fails |
+| Consistency | D7G7 matches the 12-month change in D7BT within 0.1 points; KAC3 matches the 3-month average growth computed from KAB9 within the published rounding (0.05 for KAC3 plus £1.50 on each 3-month KAB9 sum, about 0.19 points) | `sanity-bounds` fails |
 | Triple lock | The computed April 2027 State Pension equals DWP's £250.70 | Test fails |
 | Dataset pin | `description.datasetId` matches the configuration | Run fails for that series |
 | OBR files | A file in `data_inputs/obr/` matches its recorded sha256 | Test fails |
@@ -635,18 +633,21 @@ Teal marks values below the 2016-19 average and grey-purple marks values above i
 
 ## 15. Decisions (14 December 2026)
 
-Vahid settled four questions on 14 December 2026.
+Vahid settled four questions on 14 December 2026, two more (items 5 and 6) later the same day, and item 7 on 17 December 2026.
 
 1. **Name and address.** The dashboard is called "UK economy tracker" and lives at `policyengine.org/uk/economy`, with `basePath` `/uk/economy`. The repo stays `PolicyEngine/country-diagnostic`.
 2. **Heat-map baseline: 2016-19.** This matches EconHeatmap and leaves out 2015's near-zero inflation. Series that start inside the window are flagged with their real window; series without 24 monthly or 8 quarterly observations in it stay uncoloured (section 5).
 3. **Heat-map colours: teal below the 2016-19 average, grey-purple above.** The scale uses no amber, red or green, so no cell reads as a gain or a loss. The steps, contrast and colour-blind checks are in section 11.
-4. **Data-refresh PRs merge automatically when every required check passes.** A failed check notifies instead of merging (section 10). Turning on auto-merge and the branch rules in the GitHub repo settings is a separate step that needs Vahid's go-ahead.
+4. **Data-refresh PRs merge automatically when every required check passes.** A failed check notifies instead of merging (section 10). Turning on auto-merge and the branch rules in the GitHub repo settings is a separate step that needs Vahid's go-ahead. *Replaced by decision 7.*
+5. **Heat-map colours: faded blue below the 2016-19 average, faded red above.** Cells near the average are near-white. The legend keeps "Neither colour means good or bad". This replaces the teal and grey-purple scale in decision 3, and in sections 5 and 11 and plan.yaml `design.deviation_palette` wherever those still describe it. The frontend sets the new tokens.
+6. **GDP forecast vintages show the level of real GDP by default.** Each forecast's path is implied from its growth rates. The growth view stays available. The data is in `public/data/vintages/gdp_level.json`, built from ONS ABMI, with growth still in `gdp.json`. The method is in that file's `method_note` and in item 19 under "Changes during build".
+7. **Updates commit straight to `main` after in-job checks; no PR (17 December 2026).** The refresh job runs every check itself and pushes with `GITHUB_TOKEN`; there is no data-refresh PR, no auto-merge and no GitHub App. It runs every day and shortly after each tracked release, and it opens an issue when a check fails or a release is not in the dashboard 24 hours on (section 10). This replaces decision 4.
 
 ### Changes during build
 
 The data layer departs from the plan in these ways. The coordinator accepted each one on 14 December 2026.
 
-1. **The \|z\| above 6 flag.** A value beyond 6 blocks auto-merge only if none of the previous 12 values was also beyond 6. Some extremes persist and are real: 10-year gilt yields, receipts and debt interest have stayed far from their 2016-19 norm for months. Under the original rule they would block every refresh. The other soft flags are unchanged (section 10).
+1. **The \|z\| above 6 flag.** A value beyond 6 blocks the refresh only if none of the previous 12 values was also beyond 6. Some extremes persist and are real: 10-year gilt yields, receipts and debt interest have stayed far from their 2016-19 norm for months. Under the original rule they would block every refresh. The other soft flags are unchanged (section 10).
 2. **Debt interest.** The heat-map row is the 12-month total as a share of GDP, not the financial-year-to-date figure. A year-to-date total restarts every April, so its distance from the baseline would follow the calendar rather than the economy. The year-to-date total is still published as its own series (`debt_interest_fytd`).
 3. **Hard bounds from 2010.** The hard bounds apply only to periods from 2010 onward. Some genuine older history breaks them (nominal GDP in 2002 is one example), and refreshes never revise those periods.
 4. **No DMP in the all-data downloads.** The Decision Maker Panel series are left out of the Excel and CSV downloads until their licence is confirmed. The page still shows them.
@@ -691,6 +692,21 @@ The data layer departs from the plan in these ways. The coordinator accepted eac
 17. **The `hand_entered[]` notes in `calendar.json` are split in two.** `note` is shown on the page. `maintainer_note` is for whoever keeps `pipeline/config/release_dates.yaml`.
 18. **Frontend changes made during the build.** The grey design tokens are now #8d939d, which gives 3:1 contrast against the background. ajv is a devDependency, used by the schema test (`src/schemas.test.js`) that checks every `public/data` file against `schemas/`.
 
+19. **`vintages/gdp_level.json` (decision 6).**
+    - **Outturn:** ONS ABMI (PN2: real GDP, chained volume measures, £ million, currently in 2024 prices), shown in £ bn and as an index with 2019 = 100. It is added to the registry as `gdp_level_annual`.
+    - **Each vintage's path:** today's ABMI level for the year before the first forecast year, compounded by that vintage's calendar-year growth rates. The first forecast year is the vintage's own year for forecasts made from March onwards, and the previous year for forecasts made in January or February. Growth rates come from the historical forecasts database, and from the EFO tables for October 2026.
+    - **Caveat:** the OBR forecast against the data available at the time, which has since been revised. So a path shows the growth each forecast expected, not the level it expected.
+    - **`obr_level_check`:** compares the implied paths with the OBR's own Table 1.1 real GDP levels for March and October 2026.
+      - In £ bn the gap is a steady +4.2% (March) and +4.4% (October). That is almost entirely the price base: ABMI is in 2024 prices, while the OBR's tables appear to use 2023 prices.
+      - As an index (each source on its own 2019 = 100) the gap is -0.13 to -0.14 points for March 2026, because ONS has since revised 2019–25 growth slightly down. For October 2026 it is below 0.01 points.
+
+20. **Release tracking (decision 7).** `calendar.json` has `today` (the build's date) and `releases[]` covering the last 21 days and the next 45 (`from` and `to` give the window, so `from` is no longer today). Each release has `id`, `label`, `title`, `publisher`, `date`, `time` (UK, HH:MM, or null when the publisher gives none), `tabs`, `series` (the series ids it updates), `provisional`, `source`, `status`, `reflected_at`, `reflected_by` and `alert_after_hours`.
+    - **Sources:** the ONS release calendar API (upcoming and published), gov.uk statistics announcements for HMRC tax receipts, Insolvency Service company insolvencies and MHCLG housing supply (past ones are carried over, since gov.uk drops an announcement once it is published), and the hand-entered Bank of England MPC dates (12:00) and OBR forecast in `release_dates.yaml`. The Bank of England's statistical release calendar has no machine-readable form, so its IADB series are caught by the daily run.
+    - **Status:** `upcoming` (its time is ahead), `in_dashboard` (one of its series now carries it: a `last_release` on or after the release date, or, for sources with no release date, data that changed after the release time; Bank Rate when the series covers the decision's month; the OBR when the forecast vintages hold that month) or `awaiting`. `reflected_at` is when the data changed to include it, kept once set.
+    - **manifest.json** keeps `checked` and `updated` and adds `latest_release` `{label, publisher, date, series}` and `next_release` `{label, publisher, date, time}`.
+21. **A starting point for each forecast line.** Each vintage in `vintages/{gdp,cpi,unemployment,psnb}.json` has `base` `{period, value, source}`: the forecaster's own estimate for the year (or financial year) before its first forecast period, from the same database row or EFO table, or null when that row has none. The first forecast period follows item 19: the vintage's own year from March onwards, else the year before.
+22. **The KAC3 consistency check allows for rounding.** KAB9 is published to the nearest £1 and KAC3 to 0.1, so a 3-month growth rate recomputed from KAB9 can differ from KAC3 by up to about 0.19 points. The fixed 0.1 tolerance flagged September 2026 (3.7 against 3.60) in the 15 December release, which would have blocked the refresh.
+
 ## 16. Open questions
 
 1. **Pay dial deflator**: CPIH (ONS's headline, A2FA; proposed) or CPI (ONS dataset X09)?
@@ -717,7 +733,7 @@ The data layer departs from the plan in these ways. The coordinator accepted eac
 10. **Fiscal drag on Modal.**
 11. **Next releases strip and the OBR comparison table.**
 12. **Sources and methods tab**, then a copy review with the neutrality-reviewer agent.
-13. **Scheduled refresh**: the `data/refresh` PR, the six required checks, auto-merge on success, the notify-on-failure issue and staleness issues. Turning on auto-merge and the `main` ruleset in the repo settings needs Vahid's go-ahead.
+13. **Scheduled refresh**: daily and release-day runs, every check in the job, a commit straight to `main` on success, the "Data refresh blocked", "Data not updated after release" and staleness issues (decision 7). Letting GitHub Actions push to `main`, if a branch rule forbids it, needs Vahid's go-ahead.
 14. **Vercel deploy**, then the host-rewrite PR in policyengine-app-v2 and the `apps.json` entry, with Vahid's go-ahead.
 
 ## 18. What I dropped from the standard planner, and why

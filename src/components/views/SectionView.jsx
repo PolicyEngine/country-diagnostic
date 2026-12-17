@@ -30,7 +30,7 @@ export default function SectionView({ view, active = true }) {
         .filter((tab) => visited.includes(tab.value))
         .map((tab) => (
           <SubTabPanel key={tab.value} idPrefix={view.value} value={tab.value} hidden={tab.value !== sub}>
-            <TopicContent section={tab} />
+            <TopicContent section={tab} tab={view.value} />
           </SubTabPanel>
         ))}
     </>

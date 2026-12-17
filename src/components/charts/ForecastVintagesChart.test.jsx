@@ -1,7 +1,20 @@
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { cloneElement } from "react";
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
-import ForecastVintagesChart, { CHOSEN_DASH, EARLIER_DASH, clippedPoints, outturnSubtitle, vintagesAxis } from "./ForecastVintagesChart";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import ForecastVintagesChart, { CHOSEN_DASH, EARLIER_DASH, clippedPoints, levelAxis, outturnSubtitle, shortFiscal, vintagesAxis, yearTicks } from "./ForecastVintagesChart";
+import { ReleasesProvider } from "../../utils/releases";
+import { readVintages } from "../../utils/dataContract";
+import { vintageRows, vintagesInRange } from "../../utils/vintages";
 import { fixture, serveFixtures, stopServing } from "../../test/fixtureFetch";
+import { levelHeadline } from "../../utils/vintages";
+
+// jsdom measures nothing: draw the chart at a fixed size so its SVG renders
+vi.mock("recharts", async (importOriginal) => {
+  const actual = await importOriginal();
+  return { ...actual, ResponsiveContainer: ({ children }) => cloneElement(children, { width: 800, height: 400 }) };
+});
 
 const card = { id: "prices-vintages-cpi", title: "Forecast vintages: CPI inflation", variable: "cpi", measure: "CPI inflation", line: "Each OBR forecast against the outturn." };
 
@@ -12,6 +25,13 @@ const settle = async () => {
 async function renderChart(overrides) {
   serveFixtures(overrides);
   render(<ForecastVintagesChart card={card} />);
+  await settle();
+}
+
+const publicFile = (name) => JSON.parse(readFileSync(resolve(__dirname, `../../../public/data/${name}`), "utf8"));
+
+async function openAbout() {
+  fireEvent.click(screen.getByRole("button", { name: /About this chart/ }));
   await settle();
 }
 
@@ -30,11 +50,74 @@ afterEach(() => {
 describe("the forecast vintages chart", () => {
   beforeEach(() => serveFixtures());
 
-  it("states the forecast differences as a fact and names the outturn it uses", async () => {
+  it("heads the card with one short sentence and keeps the outturn note in About this chart", async () => {
     await renderChart();
     expect(screen.getByRole("heading", { level: 3, name: card.title })).toBeInTheDocument();
-    expect(screen.getByText(/^Across the \d+ OBR forecasts since June 2010, the forecast for CPI inflation/)).toBeInTheDocument();
-    expect(screen.getByText(outturnSubtitle(fixture("vintages/cpi.json"), "CPI inflation"))).toBeInTheDocument();
+    expect(screen.getByText(/^OBR forecasts of next year's CPI inflation have been off by \d\.\d points on average since 2010\.$/)).toBeInTheDocument();
+    const note = outturnSubtitle(fixture("vintages/cpi.json"), "CPI inflation");
+    // Not under the headline
+    expect(screen.queryByText(note)).toBeNull();
+    await openAbout();
+    expect(screen.getByText((_, el) => el?.classList?.contains("info-source-note") && el.textContent.includes(note))).toBeInTheDocument();
+    expect(screen.getByText(/^The headline is the average size of the gap between each of the \d+ OBR forecasts since June 2010 for the next calendar year and the latest estimate for that year, leaving out 2020 and 2021\.$/)).toBeInTheDocument();
+    expect(screen.getByText("Lines start from today's estimate of the year before each forecast.")).toBeInTheDocument();
+  });
+
+  it("puts the legend in one box under the chart", async () => {
+    await renderChart();
+    const boxes = document.querySelectorAll(".chart-legend .legend-box");
+    expect(boxes).toHaveLength(1);
+    for (const label of ["Outturn", "Latest forecast, October 2026", "Earlier forecasts"]) expect(within(boxes[0]).getByText(label)).toBeInTheDocument();
+    expect(document.querySelector(".chart-logo")).toBeNull();
+  });
+
+  it("names the next OBR forecast's status among the sources", async () => {
+    serveFixtures();
+    render(
+      <ReleasesProvider value={{ notes: [{ publisher: "Office for Budget Responsibility", label: "OBR forecast", note: "No date for the next OBR forecast had been announced." }] }}>
+        <ForecastVintagesChart card={card} />
+      </ReleasesProvider>,
+    );
+    await settle();
+    await openAbout();
+    expect(screen.getByText(/No date for the next OBR forecast had been announced\./)).toBeInTheDocument();
+  });
+
+  it("adds the year so far as a hollow point, from the monthly series", async () => {
+    // A small unemployment file whose outturn ends in 2025; the fixture's monthly series runs into 2026
+    const unemployment = {
+      variable: "unemployment",
+      unit: "percent",
+      period_type: "calendar_year",
+      outturn: ["2022", "2023", "2024", "2025"].map((period, i) => ({ period, value: [3.8, 4.0, 4.3, 4.8][i] })),
+      vintages: [
+        { id: "2024-10", label: "October 2024", publisher: "OBR", values: [{ period: "2024", value: 4.2 }, { period: "2025", value: 4.3 }, { period: "2026", value: 4.1 }] },
+        { id: "2025-11", label: "November 2025", publisher: "OBR", base: { period: "2024", value: 4.3 }, values: [{ period: "2025", value: 4.9 }, { period: "2026", value: 5.0 }, { period: "2027", value: 4.8 }] },
+      ],
+    };
+    serveFixtures({ "vintages/unemployment.json": unemployment });
+    render(<ForecastVintagesChart card={{ ...card, id: "jobs-vintages", title: "Forecast vintages: unemployment rate", variable: "unemployment", measure: "the unemployment rate" }} />);
+    await settle();
+    expect(screen.getByText(/^OBR forecasts of next year's unemployment have been off by \d\.\d points on average since 2024\.$/)).toBeInTheDocument();
+    const legend = document.querySelector(".chart-legend .legend-box");
+    const soFar = within(legend).getByText("2026 so far").closest(".legend-item");
+    expect(soFar.getAttribute("title")).toMatch(/^2026 so far, January to (March|June|September)$/);
+    // The hollow point is drawn, and the latest line leaves from its base
+    expect(document.querySelectorAll("circle.vintages-so-far")).toHaveLength(1);
+    fireEvent.click(screen.getByRole("radio", { name: /table/i }));
+    await settle();
+    expect(within(screen.getByRole("rowheader", { name: "Outturn" }).closest("tr")).getByText(/so far$/)).toBeInTheDocument();
+    const latest = screen.getByRole("rowheader", { name: "November 2025" }).closest("tr");
+    // Its first value is its own base, the forecaster's estimate of 2024
+    expect(latest.querySelector("td.is-start")).toHaveTextContent("4.3%");
+  });
+
+  it("puts the unit in the y ticks, with no .0 on whole ticks and no unit title", async () => {
+    await renderChart();
+    const ticks = [...document.querySelectorAll(".recharts-yAxis .recharts-cartesian-axis-tick-value")].map((t) => t.textContent);
+    expect(ticks.length).toBeGreaterThan(2);
+    for (const tick of ticks) expect(tick).toMatch(/^−?\d+%$/);
+    expect(screen.queryByText("per cent")).toBeNull();
   });
 
   it("lists each forecast as a table row, newest first, with the outturn above", async () => {
@@ -73,7 +156,7 @@ describe("the forecast vintages chart", () => {
 
   it("gives the plot a text equivalent and the chosen forecast its own dash", async () => {
     await renderChart();
-    const plot = screen.getByRole("img", { name: new RegExp(`^${card.title}\\. Across the`) });
+    const plot = screen.getByRole("img", { name: new RegExp(`^${card.title}\\. OBR forecasts of next year's`) });
     expect(plot).toBeInTheDocument();
     fireEvent.change(screen.getByRole("slider", { name: "Highlight a forecast" }), { target: { value: "0" } });
     await settle();
@@ -130,11 +213,123 @@ describe("the pandemic years on the scale", () => {
     serveFixtures();
     render(<ForecastVintagesChart card={{ ...card, id: "growth-vintages-gdp", title: "Forecast vintages: real GDP growth", variable: "gdp", measure: "GDP growth" }} />);
     await settle();
-    const toggle = screen.getByRole("button", { name: "Show 2020-21 in full" });
+    const toggle = screen.getByRole("button", { name: "Show 2020 and 2021 in full" });
+    await openAbout();
     expect(screen.getByText(/The scale leaves out the extremes of 2020 and 2021/)).toBeInTheDocument();
     fireEvent.click(toggle);
     await settle();
     expect(toggle).toHaveAttribute("aria-pressed", "true");
     expect(screen.queryByText(/The scale leaves out the extremes/)).toBeNull();
+  });
+
+  it("opens real GDP on its level as an index, with £ billion and growth a switch away", async () => {
+    serveFixtures();
+    const gdp = { ...card, id: "growth-vintages-gdp", title: "Forecast vintages: real GDP", variable: "gdp", measure: "GDP growth", levelVariable: "gdp_level", levelMeasure: "real GDP" };
+    render(<ForecastVintagesChart card={gdp} />);
+    await settle();
+    const level = screen.getByRole("button", { name: "Level" });
+    expect(level).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("button", { name: "Index (2019 = 100)" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByText(/^OBR forecasts of next year's real GDP level have been off by \d\.\d% on average since 2010\.$/)).toBeInTheDocument();
+    await openAbout();
+    expect(screen.getAllByText(/each forecast's growth rates applied to today's estimate of GDP in the year before the forecast/)).toHaveLength(1);
+    // A level runs through 2020 without a clip
+    expect(screen.queryByRole("button", { name: /in full$/ })).toBeNull();
+    // The table shows the index
+    fireEvent.click(screen.getByRole("radio", { name: /table/i }));
+    await settle();
+    const outturn = screen.getByRole("rowheader", { name: "Outturn" }).closest("tr");
+    expect(within(outturn).getAllByRole("cell").some((c) => /^100\.0$/.test(c.textContent))).toBe(true);
+    fireEvent.click(screen.getByRole("button", { name: "£ billion" }));
+    await settle();
+    expect(within(screen.getByRole("rowheader", { name: "Outturn" }).closest("tr")).getAllByRole("cell").some((c) => /^£2,9\d\d\.\dbn$/.test(c.textContent))).toBe(true);
+    fireEvent.click(screen.getByRole("button", { name: "Growth" }));
+    await settle();
+    expect(screen.queryByRole("button", { name: "£ billion" })).toBeNull();
+    expect(screen.getByText(/^OBR forecasts of next year's GDP growth have been off by \d\.\d points on average since 2010\.$/)).toBeInTheDocument();
+  });
+
+  it("computes the level headline as a share of today's estimate", () => {
+    const file = { period_type: "calendar_year", outturn: [{ period: "2012", value: 100 }], vintages: [{ id: "2011-03", label: "March 2011", values: [{ period: "2012", value: 102 }] }] };
+    expect(levelHeadline(file, { measure: "real GDP" })).toBe("OBR forecasts of next year's real GDP level have been off by 2.0% on average since 2011.");
+  });
+
+  it("fits a level's axis to its values, not from zero", () => {
+    expect(levelAxis([81.2, 100, 108.4])).toEqual({ domain: [80, 110], ticks: [80, 90, 100, 110] });
+  });
+
+  it("stays on growth, with no switch, when the level file is not published", async () => {
+    serveFixtures({ "vintages/gdp_level.json": null });
+    render(<ForecastVintagesChart card={{ ...card, id: "growth-vintages-gdp", title: "Forecast vintages: real GDP", variable: "gdp", measure: "GDP growth", levelVariable: "gdp_level", levelMeasure: "real GDP" }} />);
+    await settle();
+    expect(screen.queryByRole("button", { name: "Level" })).toBeNull();
+    expect(screen.getByText(/^OBR forecasts of next year's GDP growth have been off by \d\.\d points on average since 2010\.$/)).toBeInTheDocument();
+  });
+
+  it("keeps the switches in place while moving between level and growth", async () => {
+    serveFixtures();
+    render(<ForecastVintagesChart card={{ ...card, id: "growth-vintages-gdp", title: "Forecast vintages: real GDP", variable: "gdp", measure: "GDP growth", levelVariable: "gdp_level", levelMeasure: "real GDP" }} />);
+    await settle();
+    const growth = screen.getByRole("button", { name: "Growth" });
+    act(() => growth.focus());
+    fireEvent.click(growth);
+    expect(screen.getByRole("button", { name: "Growth" })).toBe(growth);
+    expect(document.activeElement).toBe(growth);
+    expect(growth).toHaveAttribute("aria-pressed", "true");
+  });
+});
+
+describe("the borrowing chart's axes", () => {
+  const psnb = readVintages(publicFile("vintages/psnb.json"));
+  const shown = vintagesInRange(psnb.vintages, "since2010");
+  const rows = vintageRows(psnb, shown);
+  const keys = ["outturn", ...shown.map((v) => v.id)];
+
+  it("has clean £bn ticks through zero, never the clipped extreme", () => {
+    const scale = vintagesAxis(rows, keys, true, { zero: true });
+    expect(scale.clips).toBe(true);
+    const { ticks } = scale.trimmed;
+    const step = ticks[1] - ticks[0];
+    // Whole multiples of one round step, through zero (forecasts of a surplus go below it)
+    expect([10, 20, 25, 50, 100]).toContain(step);
+    for (const tick of ticks) expect(Math.abs(tick % step)).toBe(0);
+    expect(ticks).toContain(0);
+    // The clipped extreme is never a tick
+    const extreme = rows.find((r) => r.period === "2020-21").outturn;
+    expect(ticks.at(-1)).toBeLessThan(extreme);
+    const marks = clippedPoints(rows, keys, scale.trimmed.domain);
+    expect(marks.find((m) => m.period === "2020-21")?.outturn).toBeGreaterThan(300);
+  });
+
+  it("starts and ends the x axis on the data", () => {
+    const lastDrawn = Math.max(...shown.flatMap((v) => v.values.filter((p) => p.value != null).map((p) => Number(p.period.slice(0, 4)))));
+    expect(Number(rows.at(-1).period.slice(0, 4))).toBe(lastDrawn);
+  });
+
+  it("thins or shortens financial years so labels never touch at 1280, 1024, 768 and 375", () => {
+    const periods = rows.map((r) => r.period);
+    // The plot's width on each screen, less the y axis
+    for (const plot of [1100, 860, 620, 260]) {
+      const { ticks, short } = yearTicks(periods, plot, true);
+      const per = plot / periods.length;
+      const gap = Math.min(...ticks.slice(1).map((t, i) => (periods.indexOf(t) - periods.indexOf(ticks[i])) * per));
+      expect(gap).toBeGreaterThanOrEqual(short ? 40 : 58);
+    }
+    expect(shortFiscal("2009-10")).toBe("09-10");
+    expect(yearTicks(periods, 260, true).short).toBe(true);
+  });
+});
+
+describe("the borrowing chart as drawn", () => {
+  it("labels the off-scale triangle with its year and value, and ticks in whole £bn", async () => {
+    serveFixtures({ "vintages/psnb.json": publicFile("vintages/psnb.json") });
+    render(<ForecastVintagesChart card={{ ...card, id: "pf-vintages", title: "Forecast vintages: borrowing", variable: "psnb", measure: "borrowing" }} />);
+    await settle();
+    expect(screen.getByText(/^OBR forecasts of next year's borrowing have been off by £\d+bn on average since 2010\.$/)).toBeInTheDocument();
+    const labels = [...document.querySelectorAll(".vintages-clip-marks text")].map((t) => t.textContent);
+    expect(labels).toContainEqual(expect.stringMatching(/^2020-21: £\d+bn$/));
+    const ticks = [...document.querySelectorAll(".recharts-yAxis .recharts-cartesian-axis-tick-value")].map((t) => t.textContent);
+    for (const tick of ticks) expect(tick).toMatch(/^−?£\d+bn$/);
+    expect(screen.getByRole("button", { name: "Show 2020-21 and 2021-22 in full" })).toBeInTheDocument();
   });
 });

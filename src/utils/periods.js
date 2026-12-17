@@ -111,10 +111,10 @@ export function formatPublisherLabel(label, { short = false } = {}) {
     const from = MONTH_BY_ABBR[a.toUpperCase()];
     const to = MONTH_BY_ABBR[b.toUpperCase()];
     if (from != null && to != null) {
-      // A window across the new year starts in the year before
-      const startYear = from > to ? Number(y) - 1 : Number(y);
+      // ONS dates a window across the new year by its first year:
+      // "2025 DEC-FEB" is December 2025 to February 2026 (period 2026-01)
       return from > to
-        ? `${names[from]} ${startYear} to ${names[to]} ${y}`
+        ? `${names[from]} ${y} to ${names[to]} ${Number(y) + 1}`
         : `${names[from]} to ${names[to]} ${y}`;
     }
   }

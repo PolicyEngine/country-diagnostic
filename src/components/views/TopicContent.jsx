@@ -15,6 +15,8 @@ import {
 } from "../cards/HouseholdCards";
 import MethodsContent from "../methods/MethodsContent";
 import Placeholder from "./Placeholder";
+import { CardIconContext } from "../ChartCard";
+import TabReleaseLine from "./TabReleaseLine";
 
 // Card kinds that take the full width: many lines or years need the room
 // (vintages, uprating history), and a card of a few figures or a table
@@ -80,17 +82,27 @@ export const cardId = (section, card) =>
  *
  * @param {Object} props
  * @param {import("../../utils/views").Section} props.section
+ * @param {string|null} [props.tab] - The parent tab's key, for a sub-tab
+ * @param {{excel?: string|null, csv?: string|null}|null} [props.files] - The all-data files (Sources and methods)
+ * @param {Object|null} [props.latest] - manifest.latest_release (Sources and methods)
  */
-export default function TopicContent({ section }) {
-  if (section.value === "methods") return <MethodsContent />;
+export default function TopicContent({ section, tab = null, files = null, latest = null }) {
+  if (section.value === "methods") return <MethodsContent files={files} latest={latest} />;
   const cards = section.cards ?? [];
   const render = (card) => {
     const Card = CARD_KINDS[card.kind];
     const spec = { ...card, id: cardId(section, card), icon: card.icon ?? section.icon };
-    return Card ? <Card key={spec.id} card={spec} /> : <Placeholder key={spec.id} title={card.title} icon={section.icon} line={card.line} />;
+    return Card ? (
+      <CardIconContext.Provider key={spec.id} value={spec.icon}>
+        <Card card={spec} />
+      </CardIconContext.Provider>
+    ) : (
+      <Placeholder key={spec.id} title={card.title} icon={spec.icon} line={card.line} />
+    );
   };
   return (
     <div className="results-container">
+      <TabReleaseLine tab={tab ?? section.value} />
       {section.heatMap?.length > 0 && (
         <section className="report-section charts-stack" aria-label={`${section.label}: heat map`}>
           <HeatMap tab={section.heatMapTab ?? section.value} label={section.label} />

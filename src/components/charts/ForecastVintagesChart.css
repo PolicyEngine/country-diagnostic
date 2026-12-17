@@ -69,3 +69,43 @@
   background: var(--pe-teal-50);
   border-color: var(--c-brand);
 }
+
+/* Level / Growth and Index / £ billion: a segmented pair of pills */
+.vintages-switch {
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid var(--pe-gray-200);
+  border-radius: 999px;
+  background: var(--pe-gray-50);
+}
+
+.vintages-switch button {
+  min-height: 28px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  font: inherit;
+  font-size: var(--fs-caption);
+  font-weight: 500;
+  color: var(--pe-gray-700);
+  cursor: pointer;
+}
+
+.vintages-switch button[aria-pressed="true"] {
+  background: var(--pe-surface);
+  color: var(--c-ink);
+  box-shadow: 0 1px 2px var(--shadow-soft);
+}
+
+.vintages-switch button:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 1px;
+}
+
+
+/* A forecast's starting point in the table: the estimate it starts from */
+.vintages-table td.is-start {
+  color: var(--pe-gray-500);
+  font-style: italic;
+}

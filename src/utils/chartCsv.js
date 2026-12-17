@@ -40,6 +40,7 @@ export function buildChartCsv({
   columns,
   rows,
   notes = [],
+  licence = null,
 }) {
   const cell = (column, row) => {
     const value = row[column.key];
@@ -49,11 +50,18 @@ export function buildChartCsv({
   const lines = [
     csvField(`# ${title}`),
     csvField(`# Units: ${units} | Source: ${source}`),
+    ...(licence ? [csvField(`# Licence: ${licenceText(licence)}`)] : []),
     columns.map((column) => csvField(column.label)).join(","),
     ...rows.map((row) => columns.map((column) => cell(column, row)).join(",")),
     ...notes.map((note) => csvField(`# ${note}`)),
   ];
   return `﻿${lines.join("\r\n")}\r\n`;
+}
+
+/** A licence code as words: "OGL-UK-3.0" -> "Open Government Licence v3.0 (OGL-UK-3.0)". */
+export function licenceText(code) {
+  if (/^OGL-UK-3\.0$/i.test(code)) return "Open Government Licence v3.0 (OGL-UK-3.0)";
+  return String(code);
 }
 
 /** "2026" -> "2026-27" */

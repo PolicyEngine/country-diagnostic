@@ -181,15 +181,6 @@
     font-size: var(--tab-font-size, 0.9375rem);
   }
 
-  /* Stuck on a phone: icons only, the names kept for assistive tech */
-  .app[data-tabs-stuck] .sub-tab-label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

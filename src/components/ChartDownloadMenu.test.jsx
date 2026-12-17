@@ -17,7 +17,7 @@ function openAt(bottom) {
     return this.classList?.contains("chart-download-menu") ? { top: bottom - 130, bottom, height: 130 } : rect.call(this);
   });
   render(<ChartDownloadMenu chartTitle="Household net income" formats={{ csv: () => {}, png: () => {} }} />);
-  fireEvent.click(screen.getByRole("button", { name: "Download chart: Household net income" }));
+  fireEvent.click(screen.getByRole("button", { name: "Download Household net income" }));
   return scroll;
 }
 

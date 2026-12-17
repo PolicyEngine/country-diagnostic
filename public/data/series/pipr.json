@@ -15,11 +15,11 @@
   "series_id": "Table 1, K02000001, 'Annual change'",
   "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/datasets/priceindexofprivaterentsukmonthlypricestatistics",
   "licence": "OGL-UK-3.0",
-  "file": "https://www.ons.gov.uk/file?uri=/economy/inflationandpriceindices/datasets/priceindexofprivaterentsukmonthlypricestatistics/18november2026/priceindexofprivaterentsukmonthlypricestatistics10.xlsx"
+  "file": "https://www.ons.gov.uk/file?uri=/economy/inflationandpriceindices/datasets/priceindexofprivaterentsukmonthlypricestatistics/16december2026/priceindexofprivaterentsukmonthlypricestatistics.xlsx"
  },
  "release": {
-  "last_release": "2026-11-18",
-  "next_release": "2026-12-16"
+  "last_release": "2026-12-16",
+  "next_release": "2027-01-20"
  },
  "typical_lag": "~2-6 weeks",
  "transform": "level",
@@ -668,13 +668,18 @@
   },
   {
    "period": "2026-09",
-   "value": 3.793,
+   "value": 3.787,
    "label": "2026 SEP"
   },
   {
    "period": "2026-10",
-   "value": 3.807,
+   "value": 3.794,
    "label": "2026 OCT"
+  },
+  {
+   "period": "2026-11",
+   "value": 3.586,
+   "label": "2026 NOV"
   }
  ],
  "transformed": [
@@ -1192,18 +1197,22 @@
   },
   {
    "period": "2026-09",
-   "value": 3.793
+   "value": 3.787
   },
   {
    "period": "2026-10",
-   "value": 3.807
+   "value": 3.794
+  },
+  {
+   "period": "2026-11",
+   "value": 3.586
   }
  ],
- "data_through": "2026-10",
- "data_through_label": "October 2026",
+ "data_through": "2026-11",
+ "data_through_label": "November 2026",
  "status": "ok",
  "status_note": null,
  "notes": [],
- "content_hash": "sha256:dccb05ec9b9899185e294ea06360f1741ee0a4b6a694f04c5f4eb4541e9c24a5",
- "fetched_at": "2026-12-14T12:31:46Z"
+ "content_hash": "sha256:f768c9678e96a83a6cdd20540d7aa5a32885d8fc6d32bfa49543cd878eb1f281",
+ "fetched_at": "2026-12-17T15:02:51Z"
 }

@@ -1,7 +1,9 @@
 {
- "from": "2026-12-14",
- "to": "2027-01-28",
+ "today": "2026-12-17",
+ "from": "2026-11-26",
+ "to": "2027-01-31",
  "ons_status": "ok",
+ "govuk_status": "ok",
  "ons_core_topics": [
   "CPI",
   "Labour market",
@@ -32,7 +34,57 @@
  ],
  "releases": [
   {
+   "id": "ons-household-costs-indices-2026-11-27",
+   "date": "2026-11-27",
+   "time": "09:30",
+   "label": "Household Costs Indices",
+   "title": "Household Costs Indices for UK household groups: July to September 2026",
+   "publisher": "ONS",
+   "tabs": [
+    "prices"
+   ],
+   "series": [
+    "hci_all",
+    "hci_decile_1",
+    "hci_decile_10",
+    "hci_retired",
+    "hci_private_renter"
+   ],
+   "provisional": false,
+   "source": "https://www.ons.gov.uk/releases/householdcostsindicesforukhouseholdgroupsjulytoseptember2026",
+   "alert_after_hours": 24,
+   "status": "in_dashboard",
+   "reflected_at": "2026-12-14T12:31:46Z",
+   "reflected_by": "hci_all: last released 2026-11-27"
+  },
+  {
+   "id": "ons-monthly-gdp-2026-12-11",
+   "date": "2026-12-11",
+   "time": "07:00",
+   "label": "Monthly GDP",
+   "title": "GDP monthly estimate, UK: October 2026",
+   "publisher": "ONS",
+   "tabs": [
+    "growth"
+   ],
+   "series": [
+    "gdp_3m3m",
+    "gdp_index",
+    "services",
+    "production",
+    "construction"
+   ],
+   "provisional": false,
+   "source": "https://www.ons.gov.uk/releases/gdpmonthlyestimateukoctober2026",
+   "alert_after_hours": 24,
+   "status": "in_dashboard",
+   "reflected_at": "2026-12-14T12:31:46Z",
+   "reflected_by": "gdp_3m3m: last released 2026-12-11"
+  },
+  {
+   "id": "ons-labour-market-2026-12-15",
    "date": "2026-12-15",
+   "time": "07:00",
    "label": "Labour market",
    "title": "UK Labour Market: December 2026",
    "publisher": "ONS",
@@ -40,66 +92,172 @@
     "jobs",
     "pay"
    ],
+   "series": [
+    "emp_rate",
+    "payrolled",
+    "unemp_rate",
+    "unemp_level",
+    "claimant",
+    "youth_unemp",
+    "inact_rate",
+    "lt_sick",
+    "vacancies",
+    "v_u",
+    "redund",
+    "awe_total",
+    "awe_regular",
+    "awe_private",
+    "awe_public",
+    "awe_total_level",
+    "rti_median_pay",
+    "real_regular",
+    "real_total"
+   ],
    "provisional": false,
-   "source": "https://www.ons.gov.uk/releases/uklabourmarketdecember2026"
+   "source": "https://www.ons.gov.uk/releases/uklabourmarketdecember2026",
+   "alert_after_hours": 24,
+   "status": "in_dashboard",
+   "reflected_at": "2026-12-17T15:02:51Z",
+   "reflected_by": "emp_rate: last released 2026-12-15"
   },
   {
+   "id": "ons-cpi-2026-12-16",
    "date": "2026-12-16",
+   "time": "07:00",
    "label": "CPI",
    "title": "Consumer price inflation, UK: November 2026",
    "publisher": "ONS",
    "tabs": [
     "prices"
    ],
-   "provisional": false,
-   "source": "https://www.ons.gov.uk/releases/consumerpriceinflationuknovember2026"
-  },
-  {
-   "date": "2026-12-16",
-   "label": "Private rents and house prices",
-   "title": "Private rent and house prices, UK: December 2026",
-   "publisher": "ONS",
-   "tabs": [
-    "money_housing"
+   "series": [
+    "cpi",
+    "cpi_index",
+    "cpih",
+    "rpi",
+    "core_cpi",
+    "cpi_services",
+    "cpi_goods",
+    "cpi_food",
+    "cpi_energy",
+    "cpi_motor_fuel",
+    "cpi_rents"
    ],
    "provisional": false,
-   "source": "https://www.ons.gov.uk/releases/privaterentandhousepricesukdecember2026"
+   "source": "https://www.ons.gov.uk/releases/consumerpriceinflationuknovember2026",
+   "alert_after_hours": 24,
+   "status": "in_dashboard",
+   "reflected_at": "2026-12-17T15:02:51Z",
+   "reflected_by": "cpi: last released 2026-12-16"
   },
   {
+   "id": "ons-producer-prices-2026-12-16",
    "date": "2026-12-16",
+   "time": "07:00",
    "label": "Producer prices",
    "title": "Producer price inflation, UK: November 2026",
    "publisher": "ONS",
    "tabs": [
     "prices"
    ],
+   "series": [
+    "ppi_output",
+    "ppi_input",
+    "import_prices"
+   ],
    "provisional": false,
-   "source": "https://www.ons.gov.uk/releases/producerpriceinflationuknovember2026"
+   "source": "https://www.ons.gov.uk/releases/producerpriceinflationuknovember2026",
+   "alert_after_hours": 24,
+   "status": "in_dashboard",
+   "reflected_at": "2026-12-17T15:02:51Z",
+   "reflected_by": "ppi_output: last released 2026-12-16"
   },
   {
+   "id": "ons-private-rents-and-house-prices-2026-12-16",
+   "date": "2026-12-16",
+   "time": "09:30",
+   "label": "Private rents and house prices",
+   "title": "Private rent and house prices, UK: December 2026",
+   "publisher": "ONS",
+   "tabs": [
+    "money_housing"
+   ],
+   "series": [
+    "hpi",
+    "afford",
+    "pipr"
+   ],
+   "provisional": false,
+   "source": "https://www.ons.gov.uk/releases/privaterentandhousepricesukdecember2026",
+   "alert_after_hours": 24,
+   "status": "in_dashboard",
+   "reflected_at": "2026-12-17T15:02:51Z",
+   "reflected_by": "hpi: data changed after the release (2026-12-17T15:02:51Z)"
+  },
+  {
+   "id": "bank-of-england-bank-rate-decision-2026-12-17",
    "date": "2026-12-17",
+   "time": "12:00",
    "label": "Bank Rate decision",
    "title": "Bank Rate decision",
    "publisher": "Bank of England",
    "tabs": [
     "money_housing"
    ],
+   "series": [
+    "bank_rate"
+   ],
    "provisional": false,
-   "source": "https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates"
+   "source": "https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates",
+   "alert_after_hours": null,
+   "status": "awaiting",
+   "reflected_at": null,
+   "reflected_by": null
   },
   {
+   "id": "ons-retail-sales-2026-12-18",
    "date": "2026-12-18",
+   "time": "07:00",
    "label": "Retail sales",
    "title": "Retail sales, Great Britain: November 2026",
    "publisher": "ONS",
    "tabs": [
     "growth"
    ],
+   "series": [
+    "retail"
+   ],
    "provisional": false,
-   "source": "https://www.ons.gov.uk/releases/retailsalesgreatbritainnovember2026"
+   "source": "https://www.ons.gov.uk/releases/retailsalesgreatbritainnovember2026",
+   "alert_after_hours": 24,
+   "status": "upcoming",
+   "reflected_at": null,
+   "reflected_by": null
   },
   {
+   "id": "insolvency-service-company-insolvencies-2026-12-18",
+   "date": "2026-12-18",
+   "time": "09:30",
+   "label": "Company insolvencies",
+   "title": "Company insolvencies, November 2026",
+   "publisher": "Insolvency Service",
+   "tabs": [
+    "growth"
+   ],
+   "series": [
+    "insolvencies"
+   ],
+   "provisional": false,
+   "source": "https://www.gov.uk/government/statistics/announcements/company-insolvencies-november-2026",
+   "alert_after_hours": 24,
+   "status": "upcoming",
+   "reflected_at": null,
+   "reflected_by": null
+  },
+  {
+   "id": "ons-gdp-quarterly-national-accounts-2026-12-22",
    "date": "2026-12-22",
+   "time": "07:00",
    "label": "GDP quarterly national accounts",
    "title": "GDP quarterly national accounts, UK: July to September 2026",
    "publisher": "ONS",
@@ -107,33 +265,103 @@
     "growth",
     "pay"
    ],
+   "series": [
+    "rhdi_ph",
+    "saving_ratio",
+    "gdp_qoq",
+    "gdp_level",
+    "gdp_annual",
+    "gdp_level_annual",
+    "gdp_ph",
+    "hh_consumption",
+    "business_inv",
+    "ngdp"
+   ],
    "provisional": false,
-   "source": "https://www.ons.gov.uk/releases/gdpquarterlynationalaccountsukjulytoseptember2026"
+   "source": "https://www.ons.gov.uk/releases/gdpquarterlynationalaccountsukjulytoseptember2026",
+   "alert_after_hours": 24,
+   "status": "upcoming",
+   "reflected_at": null,
+   "reflected_by": null
   },
   {
+   "id": "ons-public-finances-2026-12-22",
    "date": "2026-12-22",
+   "time": "07:00",
    "label": "Public finances",
    "title": "Public sector finances, UK: November 2026",
    "publisher": "ONS",
    "tabs": [
     "public_finances"
    ],
+   "series": [
+    "psnb",
+    "psnb_j5ii",
+    "psnb_fytd",
+    "debt_interest_fytd",
+    "psnd_ex_boe",
+    "psnd_ex",
+    "psnfl",
+    "debt_interest",
+    "receipts_total"
+   ],
    "provisional": false,
-   "source": "https://www.ons.gov.uk/releases/publicsectorfinancesuknovember2026"
+   "source": "https://www.ons.gov.uk/releases/publicsectorfinancesuknovember2026",
+   "alert_after_hours": 24,
+   "status": "upcoming",
+   "reflected_at": null,
+   "reflected_by": null
   },
   {
+   "id": "hmrc-tax-receipts-2026-12-22",
+   "date": "2026-12-22",
+   "time": "07:00",
+   "label": "Tax receipts",
+   "title": "HMRC tax receipts and National Insurance contributions for the UK",
+   "publisher": "HMRC",
+   "tabs": [
+    "public_finances"
+   ],
+   "series": [
+    "receipts_income_tax",
+    "receipts_nics",
+    "receipts_vat"
+   ],
+   "provisional": false,
+   "source": "https://www.gov.uk/government/statistics/announcements/hmrc-tax-receipts-and-national-insurance-contributions-for-the-uk--153",
+   "alert_after_hours": 24,
+   "status": "upcoming",
+   "reflected_at": null,
+   "reflected_by": null
+  },
+  {
+   "id": "ons-monthly-gdp-2027-01-15",
    "date": "2027-01-15",
+   "time": "07:00",
    "label": "Monthly GDP",
    "title": "GDP monthly estimate, UK: November 2026",
    "publisher": "ONS",
    "tabs": [
     "growth"
    ],
+   "series": [
+    "gdp_3m3m",
+    "gdp_index",
+    "services",
+    "production",
+    "construction"
+   ],
    "provisional": false,
-   "source": "https://www.ons.gov.uk/releases/gdpmonthlyestimateuknovember2026"
+   "source": "https://www.ons.gov.uk/releases/gdpmonthlyestimateuknovember2026",
+   "alert_after_hours": 24,
+   "status": "upcoming",
+   "reflected_at": null,
+   "reflected_by": null
   },
   {
+   "id": "ons-labour-market-2027-01-19",
    "date": "2027-01-19",
+   "time": "07:00",
    "label": "Labour market",
    "title": "UK Labour Market: January 2027",
    "publisher": "ONS",
@@ -141,65 +369,199 @@
     "jobs",
     "pay"
    ],
+   "series": [
+    "emp_rate",
+    "payrolled",
+    "unemp_rate",
+    "unemp_level",
+    "claimant",
+    "youth_unemp",
+    "inact_rate",
+    "lt_sick",
+    "vacancies",
+    "v_u",
+    "redund",
+    "awe_total",
+    "awe_regular",
+    "awe_private",
+    "awe_public",
+    "awe_total_level",
+    "rti_median_pay",
+    "real_regular",
+    "real_total"
+   ],
    "provisional": false,
-   "source": "https://www.ons.gov.uk/releases/uklabourmarketjanuary2027"
+   "source": "https://www.ons.gov.uk/releases/uklabourmarketjanuary2027",
+   "alert_after_hours": 24,
+   "status": "upcoming",
+   "reflected_at": null,
+   "reflected_by": null
   },
   {
+   "id": "ons-cpi-2027-01-20",
    "date": "2027-01-20",
+   "time": "07:00",
    "label": "CPI",
    "title": "Consumer price inflation, UK: December 2026",
    "publisher": "ONS",
    "tabs": [
     "prices"
    ],
-   "provisional": false,
-   "source": "https://www.ons.gov.uk/releases/consumerpriceinflationukdecember2026"
-  },
-  {
-   "date": "2027-01-20",
-   "label": "Private rents and house prices",
-   "title": "Private rent and house prices, UK: January 2027",
-   "publisher": "ONS",
-   "tabs": [
-    "money_housing"
+   "series": [
+    "cpi",
+    "cpi_index",
+    "cpih",
+    "rpi",
+    "core_cpi",
+    "cpi_services",
+    "cpi_goods",
+    "cpi_food",
+    "cpi_energy",
+    "cpi_motor_fuel",
+    "cpi_rents"
    ],
    "provisional": false,
-   "source": "https://www.ons.gov.uk/releases/privaterentandhousepricesukjanuary2027"
+   "source": "https://www.ons.gov.uk/releases/consumerpriceinflationukdecember2026",
+   "alert_after_hours": 24,
+   "status": "upcoming",
+   "reflected_at": null,
+   "reflected_by": null
   },
   {
+   "id": "ons-producer-prices-2027-01-20",
    "date": "2027-01-20",
+   "time": "07:00",
    "label": "Producer prices",
    "title": "Producer price inflation, UK: December 2026 including services, October to December 2026",
    "publisher": "ONS",
    "tabs": [
     "prices"
    ],
+   "series": [
+    "ppi_output",
+    "ppi_input",
+    "import_prices"
+   ],
    "provisional": false,
-   "source": "https://www.ons.gov.uk/releases/producerpriceinflationukdecember2026includingservicesoctobertodecember2026"
+   "source": "https://www.ons.gov.uk/releases/producerpriceinflationukdecember2026includingservicesoctobertodecember2026",
+   "alert_after_hours": 24,
+   "status": "upcoming",
+   "reflected_at": null,
+   "reflected_by": null
   },
   {
+   "id": "ons-private-rents-and-house-prices-2027-01-20",
+   "date": "2027-01-20",
+   "time": "09:30",
+   "label": "Private rents and house prices",
+   "title": "Private rent and house prices, UK: January 2027",
+   "publisher": "ONS",
+   "tabs": [
+    "money_housing"
+   ],
+   "series": [
+    "hpi",
+    "afford",
+    "pipr"
+   ],
+   "provisional": false,
+   "source": "https://www.ons.gov.uk/releases/privaterentandhousepricesukjanuary2027",
+   "alert_after_hours": 24,
+   "status": "upcoming",
+   "reflected_at": null,
+   "reflected_by": null
+  },
+  {
+   "id": "ons-public-finances-2027-01-22",
    "date": "2027-01-22",
+   "time": "07:00",
    "label": "Public finances",
    "title": "Public sector finances, UK: December 2026",
    "publisher": "ONS",
    "tabs": [
     "public_finances"
    ],
+   "series": [
+    "psnb",
+    "psnb_j5ii",
+    "psnb_fytd",
+    "debt_interest_fytd",
+    "psnd_ex_boe",
+    "psnd_ex",
+    "psnfl",
+    "debt_interest",
+    "receipts_total"
+   ],
    "provisional": false,
-   "source": "https://www.ons.gov.uk/releases/publicsectorfinancesukdecember2026"
+   "source": "https://www.ons.gov.uk/releases/publicsectorfinancesukdecember2026",
+   "alert_after_hours": 24,
+   "status": "upcoming",
+   "reflected_at": null,
+   "reflected_by": null
   },
   {
+   "id": "ons-retail-sales-2027-01-22",
    "date": "2027-01-22",
+   "time": "07:00",
    "label": "Retail sales",
    "title": "Retail Sales; Great Britain: December 2026",
    "publisher": "ONS",
    "tabs": [
     "growth"
    ],
+   "series": [
+    "retail"
+   ],
    "provisional": false,
-   "source": "https://www.ons.gov.uk/releases/retailsalesgreatbritaindecember2026"
+   "source": "https://www.ons.gov.uk/releases/retailsalesgreatbritaindecember2026",
+   "alert_after_hours": 24,
+   "status": "upcoming",
+   "reflected_at": null,
+   "reflected_by": null
+  },
+  {
+   "id": "hmrc-tax-receipts-2027-01-22",
+   "date": "2027-01-22",
+   "time": "07:00",
+   "label": "Tax receipts",
+   "title": "HMRC tax receipts and National Insurance contributions for the UK",
+   "publisher": "HMRC",
+   "tabs": [
+    "public_finances"
+   ],
+   "series": [
+    "receipts_income_tax",
+    "receipts_nics",
+    "receipts_vat"
+   ],
+   "provisional": false,
+   "source": "https://www.gov.uk/government/statistics/announcements/hmrc-tax-receipts-and-national-insurance-contributions-for-the-uk--154",
+   "alert_after_hours": 24,
+   "status": "upcoming",
+   "reflected_at": null,
+   "reflected_by": null
+  },
+  {
+   "id": "insolvency-service-company-insolvencies-2027-01-22",
+   "date": "2027-01-22",
+   "time": "09:30",
+   "label": "Company insolvencies",
+   "title": "Company insolvencies, December 2026",
+   "publisher": "Insolvency Service",
+   "tabs": [
+    "growth"
+   ],
+   "series": [
+    "insolvencies"
+   ],
+   "provisional": false,
+   "source": "https://www.gov.uk/government/statistics/announcements/company-insolvencies-december-2026",
+   "alert_after_hours": 24,
+   "status": "upcoming",
+   "reflected_at": null,
+   "reflected_by": null
   }
  ],
- "content_hash": "sha256:84d9bf8f854b66ff927983adcfeaa73e251d0871f10d39793af3eaf377ee2900",
- "generated_at": "2026-12-14T12:31:46Z"
+ "content_hash": "sha256:61c4614a8979b282267de91345d12d3b36f01e2e6a735ccc228913ae87ee69c8",
+ "generated_at": "2026-12-17T15:17:08Z"
 }

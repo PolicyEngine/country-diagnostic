@@ -40,6 +40,8 @@ function Disclosure({
   className = "",
   contentClassName = "",
   preview,
+  // An icon before the title (About this chart: an info icon)
+  icon = null,
   keepMounted = false,
   children,
 }) {
@@ -75,6 +77,7 @@ function Disclosure({
         aria-describedby={preview ? previewId : undefined}
         onClick={() => setOpen((value) => !value)}
       >
+        {icon && <span className="disclosure-icon" aria-hidden="true">{icon}</span>}
         <span className="disclosure-label">
           <span className="disclosure-title">{title}</span>
           {preview && (

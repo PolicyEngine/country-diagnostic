@@ -1,0 +1,145 @@
+/* One legend for every chart (LegendBox.jsx): a small centred box below
+   the chart, labels only */
+.legend-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 12px auto 0;
+  padding: 8px 12px;
+  box-sizing: border-box;
+  font-size: var(--fs-caption);
+  line-height: 1.35;
+  color: var(--pe-gray-700);
+  background: var(--pe-gray-50);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+}
+
+.legend-items {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 14px;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.legend-items > li {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.legend-item,
+.legend-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.legend-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.legend-swatch {
+  flex: none;
+}
+
+/* A line the reader can show or hide */
+.legend-chip {
+  min-height: 28px;
+  padding: 2px 8px 2px 6px;
+  font: inherit;
+  color: var(--pe-gray-800);
+  background: var(--pe-surface);
+  border: 1px solid var(--card-border);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color var(--motion-fast, 120ms) ease, color var(--motion-fast, 120ms) ease;
+}
+
+.legend-chip:hover {
+  background: var(--pe-gray-100);
+}
+
+.legend-chip.is-off {
+  color: var(--pe-gray-500);
+  background: transparent;
+  border-style: dashed;
+}
+
+.legend-chip:focus-visible {
+  outline: 2px solid var(--pe-teal-500);
+  outline-offset: 2px;
+}
+
+/* The colour scale: end labels either side of a slim rounded bar */
+.deviation-scale {
+  display: grid;
+  grid-template-columns: auto minmax(120px, 220px) auto;
+  align-items: start;
+  gap: 4px 10px;
+  max-width: 100%;
+}
+
+.deviation-scale-end {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding-top: 0;
+  line-height: 10px;
+  white-space: nowrap;
+  color: var(--pe-gray-700);
+}
+
+.deviation-scale-track {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.deviation-scale-bar {
+  display: block;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--legend-bar);
+  box-shadow: inset 0 0 0 1px var(--card-border);
+}
+
+.deviation-scale-ticks {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  line-height: 1;
+  color: var(--pe-gray-500);
+  font-variant-numeric: tabular-nums;
+}
+
+.deviation-scale.is-compact {
+  grid-template-columns: auto minmax(60px, 120px) auto;
+}
+
+@media (max-width: 600px) {
+  .deviation-scale {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .deviation-scale-track {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .deviation-scale-end:last-child {
+    justify-self: end;
+  }
+}

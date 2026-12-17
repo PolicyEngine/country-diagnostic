@@ -1,18 +1,19 @@
 import { useState } from "react";
 import ChartCard from "../ChartCard";
-import { HistoryChart, lineLegendItems } from "./HistoryChart";
+import { HistoryChart, lineAxis, lineLegendItems } from "./HistoryChart";
 import SeriesToggle from "../SeriesToggle";
 import ViewToggle from "../ViewToggle";
 import { buildChartCsv } from "../../utils/chartCsv";
-import { SERIES_COLOURS, fittedAxis, useNarrowViewport } from "../../utils/chartTheme";
+import { SERIES_COLOURS, SERIES_DASHES, useNarrowViewport } from "../../utils/chartTheme";
 
 /**
  * A multi-line time-series chart card: the card (ChartCard: title, one-sentence
  * headline, Download, "About this chart"), a chart/table switch in its
- * header, the lines drawn on one axis, and one chip per line under the plot
- * that shows or hides it (SeriesToggle; hovering a chip brings its line
- * forward). The table view lists the shown lines by period. The CSV holds
- * every line, shown or not.
+ * header, the lines drawn on one axis fitted to their values, and one
+ * legend box of chips under the plot, each showing or hiding its line
+ * (SeriesToggle; hovering a chip brings its line forward). The table view
+ * lists the shown lines by period. The CSV holds exactly the lines shown,
+ * over the rows shown.
  *
  * @param {Object} props
  * @param {string} props.id - The card's element id and download file name
@@ -21,7 +22,9 @@ import { SERIES_COLOURS, fittedAxis, useNarrowViewport } from "../../utils/chart
  * @param {string} [props.summary] - The headline sentence
  * @param {string} [props.period] - The years covered, for the downloads' title
  * @param {Array<Object>} props.rows - One object per period, keyed by `xKey` and each series' key
- * @param {Array<{key: string, label: string, colour?: string, dash?: string, short?: string}>} props.series
+ * @param {Array<{key: string, label: string, title?: string, colour?: string, dash?: string, short?: string}>} props.series
+ *   (`label` the short name on the chip; `title` the full name, in the
+ *   chip's tooltip, the chart's tooltip, the table and the CSV)
  * @param {string} [props.xKey] - The rows' period key (default "period")
  * @param {(x: any) => string} [props.xFormat] - A period as text
  * @param {(v: number) => string} [props.yFormat] - An axis tick
@@ -32,6 +35,11 @@ import { SERIES_COLOURS, fittedAxis, useNarrowViewport } from "../../utils/chart
  * @param {string} [props.sourceText] - The source in plain words, for the downloads
  * @param {import("../InfoSections").ChartInfo} [props.info] - "About this chart"
  * @param {React.ReactNode} [props.controls] - The card's controls pill (ControlBar)
+ * @param {{text: string, stale?: Array, series?: string[]}} [props.dates] - The card's
+ *   dates (ChartCard): one short foot line, the rest in About this chart
+ * @param {string} [props.licence] - The data's licence code, for the CSV ("OGL-UK-3.0")
+ * @param {boolean} [props.monthAxis] - Monthly or quarterly rows: two-level month ticks where they fit
+ * @param {boolean} [props.zeroAxis] - Keep 0 on the y axis (a measure that needs it)
  */
 export default function TimeSeriesCard({
   id,
@@ -53,6 +61,10 @@ export default function TimeSeriesCard({
   controls = null,
   subtitle,
   foot = null,
+  dates = null,
+  licence = null,
+  monthAxis = false,
+  zeroAxis = false,
   // Passed to HistoryChart: label only these x values, with this format
   xTickValues = null,
   xTickFormat,
@@ -69,23 +81,28 @@ export default function TimeSeriesCard({
   const [view, setView] = useState("chart");
   const [shown, setShown] = useState(() => series.map((s) => s.key));
   const [hovered, setHovered] = useState(null);
-  const styled = series.map((s, i) => ({ ...s, colour: s.colour ?? SERIES_COLOURS[i % SERIES_COLOURS.length] }));
-  const lines = styled
-    .filter((s) => shown.includes(s.key))
-    .map((s) => ({ key: s.key, name: s.label, colour: s.colour, dash: s.dash, connect: s.connect }));
+  const styled = series.map((s, i) => ({
+    ...s,
+    colour: s.colour ?? SERIES_COLOURS[i % SERIES_COLOURS.length],
+    dash: s.dash ?? (s.colour ? undefined : SERIES_DASHES[i % SERIES_DASHES.length]),
+  }));
+  const visible = styled.filter((s) => shown.includes(s.key));
+  // The full name in the chart's tooltip and the table; the short one on the chip
+  const lines = visible.map((s) => ({ key: s.key, name: s.title ?? s.label, colour: s.colour, dash: s.dash, connect: s.connect }));
   const csv = () =>
     buildChartCsv({
       title,
       units,
-      source: sourceText,
-      columns: [{ key: xKey, label: "Period" }, ...styled.map((s) => ({ key: s.key, label: s.label, decimals: csvDecimals }))],
+      source: sourceText || undefined,
+      licence,
+      columns: [{ key: xKey, label: "Period" }, ...visible.map((s) => ({ key: s.key, label: s.title ?? s.label, decimals: csvDecimals }))],
       rows,
       notes: [],
     });
   const chips =
     styled.length > 1 ? (
       <SeriesToggle
-        series={styled.map((s) => ({ key: s.key, label: s.label, short: s.short, colour: s.colour, dash: s.dash }))}
+        series={styled.map((s) => ({ key: s.key, label: s.label, title: s.title, short: s.short, colour: s.colour, dash: s.dash }))}
         shown={shown}
         onChange={setShown}
         onHover={setHovered}
@@ -98,6 +115,7 @@ export default function TimeSeriesCard({
     title,
     subtitle,
     foot,
+    dates,
     icon,
     period,
     summary,
@@ -139,9 +157,10 @@ export default function TimeSeriesCard({
   }
 
   const values = [...rows.flatMap((r) => lines.map((l) => r[l.key])), ...referenceLines.map((l) => l.y)].filter((v) => v != null);
-  const axis = fittedAxis(values);
+  const axis = lineAxis(values, { zero: zeroAxis });
+  const legendItems = lineLegendItems(visible.map((s) => ({ key: s.key, name: s.label, colour: s.colour, dash: s.dash })));
   return (
-    <ChartCard {...common} download={{ filename: id, legendItems: lineLegendItems(lines), csv }}>
+    <ChartCard {...common} download={{ filename: id, legendItems, csv }}>
       <HistoryChart
         data={rows}
         series={lines}
@@ -157,6 +176,7 @@ export default function TimeSeriesCard({
         keyContent={chips}
         xTickValues={xTickValues}
         xTickFormat={xTickFormat ?? xFormat}
+        monthAxis={monthAxis}
         dots={dots}
         highlight={highlight}
         highlightLabel={highlightLabel}

@@ -2,77 +2,57 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import ChartCard from "../ChartCard";
 import ControlBar, { Segmented } from "../ControlBar";
 import CardState from "../cards/CardState";
-import CardFoot from "../cards/CardFoot";
 import SeriesHistoryDialog from "../cards/SeriesHistoryDialog";
+import { VIEW_BY_KEY } from "../../utils/views";
+import InfoTip from "../InfoTip";
+import LegendBox, { DeviationScale } from "../legend/LegendBox";
 import useDataFile from "../../hooks/useDataFile";
 import { useManifest } from "../../hooks/useManifest";
-import { staleSource, staleText } from "../../utils/headline";
+import { useRegistry } from "../../utils/registryContext";
+import { staleList } from "../../utils/headline";
 import { FILES, PARSE } from "../../utils/dataContract";
-import { buildChartCsv } from "../../utils/chartCsv";
-import { columnOf, formatDate, formatPeriod, observationLabel, periodKind } from "../../utils/periods";
-import { formatValue, unitOf } from "../../utils/values";
-import { DEVIATION_STEPS, baselineLabel, describeZ, deviationStyle, formatZ, legendSentence } from "../../utils/deviation";
+import { displayLabel } from "../../utils/displayLabels";
+import { twoLevelMonths } from "../../utils/monthTicks";
+import { formatDate, formatPeriod, observationLabel } from "../../utils/periods";
+import { formatValue, isFlat, unitOf } from "../../utils/values";
+import { baselineLabel, describeZ, deviationStyle, formatZ, legendGradient, legendSentence } from "../../utils/deviation";
+import HeatMapRowName, { NoBaselineMark } from "./HeatMapRowName";
+import { cellsByColumn, heatmapCsv, isProvisional, rowHasBaseline, shortWhen, sparkSentence } from "./heatmapRows";
+import {
+  ArrowDownRight,
+  ArrowRight,
+  ArrowUpRight,
+  Banknote,
+  Briefcase,
+  Building2,
+  ChevronDown,
+  CircleDot,
+  Factory,
+  Gauge,
+  Home,
+  Landmark,
+  Layers,
+  PiggyBank,
+  Receipt,
+  RotateCcw,
+  SlidersHorizontal,
+  ShoppingBasket,
+  ShoppingCart,
+  Telescope,
+  TrendingUp,
+  UserMinus,
+  Users,
+  Wallet,
+  Armchair,
+  Percent,
+  Activity,
+} from "lucide-react";
 import "./HeatMap.css";
 
-// The fewest baseline observations a row needs to be coloured (PLAN.md section 5)
-const MIN_BASELINE = { month: 24, quarter: 8 };
+export { FLAG_TEXT, rowFlags, rowHasBaseline } from "./heatmapRows";
 
 // Fixed columns before the months: measure, latest, average
 const FIXED = 3;
-
-/** Flag codes the pipeline may write, in words; anything else is printed as given. */
-const FLAG_TEXT = {
-  no_baseline: "No pre-2020 baseline",
-  lfs_quality: "Labour Force Survey: low response",
-  provisional: "Provisional",
-};
-
-/**
- * Whether a row is coloured: it has a baseline with a positive SD and at
- * least 24 monthly or 8 quarterly observations in it (PLAN.md section 5).
- * A row without is printed, uncoloured, with "No pre-2020 baseline".
- */
-export function rowHasBaseline(row) {
-  if (row.coloured === false) return false;
-  const b = row.baseline;
-  if (!b || !Number.isFinite(Number(b.sd)) || Number(b.sd) <= 0 || b.insufficient) return false;
-  if ((row.flags ?? []).some((f) => (typeof f === "string" ? f : f?.code) === "no_baseline")) return false;
-  const kind = periodKind(row.latest?.period ?? row.cells?.[0]?.period);
-  const min = MIN_BASELINE[kind] ?? MIN_BASELINE.month;
-  return b.n == null || Number(b.n) >= min;
-}
-
-/**
- * A row's flags as text: "Not updated since …" first for a stale series,
- * then the short-baseline flag (naming its real window) and the rest.
- */
-export function rowFlags(row, baseline, manifest = null) {
-  const flags = [];
-  const stale = staleText(staleSource(row.series, manifest, row));
-  if (stale) flags.push(stale);
-  const given = (row.flags ?? []).map((f) => (typeof f === "string" ? f : f?.text ?? ""));
-  if (row.baseline?.short && rowHasBaseline(row) && !given.some((f) => /^short baseline/i.test(f))) {
-    const window = { start: row.baseline.start ?? baseline.start, end: row.baseline.end ?? baseline.end };
-    flags.push(`Short baseline: ${baselineLabel(window)}`);
-  }
-  if (!rowHasBaseline(row)) flags.push(FLAG_TEXT.no_baseline);
-  for (const flag of row.flags ?? []) {
-    const code = typeof flag === "string" ? flag : flag?.code;
-    const text = typeof flag === "string" ? FLAG_TEXT[flag] ?? flag : flag?.text ?? FLAG_TEXT[code] ?? code;
-    if (code === "no_baseline" || code === "short_baseline" || !text) continue;
-    if (!flags.includes(text)) flags.push(text);
-  }
-  return flags;
-}
-
-// A flag longer than this is a note under the grid, not a line in the row
-const NOTE_LENGTH = 40;
-
-/** A row's flags split: short ones print under its name, long ones as notes. */
-export function splitFlags(row, baseline, manifest = null) {
-  const all = rowFlags(row, baseline, manifest);
-  return { inline: all.filter((f) => f.length <= NOTE_LENGTH), notes: all.filter((f) => f.length > NOTE_LENGTH) };
-}
 
 /**
  * The heat map against another baseline window ("2015-19"): each row takes
@@ -110,16 +90,6 @@ export function orderRows(groups, sort) {
   return [...rows].sort((a, b) => size(b) - size(a));
 }
 
-/** A row's cells by month column. */
-function cellsByColumn(row) {
-  const map = new Map();
-  for (const cell of row.cells ?? []) {
-    const column = cell.column ?? columnOf(cell, row.period_convention);
-    if (column) map.set(column, cell);
-  }
-  return map;
-}
-
 /**
  * The month columns to show: the file's, less any at the end with no value
  * in any row (a month nothing has reached yet), then the last `count`.
@@ -137,6 +107,66 @@ export function shownColumns(data, count = 12) {
   return data.columns.slice(0, end).slice(-count);
 }
 
+// A small icon for each heat-map group, by its id (any other: a dot)
+const GROUP_ICONS = {
+  headline: Gauge,
+  underlying: Layers,
+  essentials: ShoppingBasket,
+  pipeline: Factory,
+  expectations: Telescope,
+  who_it_hits: Users,
+  employment: Briefcase,
+  unemployment: UserMinus,
+  inactivity: Armchair,
+  tightness: Activity,
+  earnings: Wallet,
+  real_pay: Banknote,
+  household_income: Home,
+  output: Factory,
+  spending: ShoppingCart,
+  business: Building2,
+  rates: Percent,
+  mortgages: Home,
+  credit_and_saving: PiggyBank,
+  housing: Home,
+  borrowing: Receipt,
+  debt: Landmark,
+  receipts: TrendingUp,
+};
+
+/** A group's icon component. */
+export const groupIcon = (group) => GROUP_ICONS[group?.id] ?? CircleDot;
+
+/**
+ * Which way a row's latest value moved from the one before it: "up",
+ * "down" or "flat" (within the series' flat threshold), or null.
+ */
+export function direction(row) {
+  const latest = row.latest;
+  if (!latest || latest.value == null) return null;
+  const earlier = (row.cells ?? []).filter((c) => c.value != null && String(c.period) < String(latest.period));
+  const previous = earlier.at(-1);
+  if (!previous) return null;
+  if (isFlat(previous.value, latest.value, row.unit, { flatThreshold: row.flat_threshold ?? null })) return "flat";
+  return latest.value > previous.value ? "up" : "down";
+}
+
+const DIRECTION_ICON = { up: ArrowUpRight, down: ArrowDownRight, flat: ArrowRight };
+
+/** A row's last-12-months line, as SVG points in a w × h box, and its last point. */
+export function sparkPoints(values, w = 64, h = 20, pad = 3) {
+  const shown = values.map((v, i) => ({ v, i })).filter((p) => p.v != null && Number.isFinite(Number(p.v)));
+  if (shown.length < 2) return null;
+  const lo = Math.min(...shown.map((p) => p.v));
+  const hi = Math.max(...shown.map((p) => p.v));
+  const span = hi - lo || 1;
+  const x = (i) => pad + (i * (w - 2 * pad)) / Math.max(1, values.length - 1);
+  const y = (v) => h - pad - ((v - lo) * (h - 2 * pad)) / span;
+  const points = shown.map((p) => `${x(p.i).toFixed(1)},${y(p.v).toFixed(1)}`).join(" ");
+  const last = shown.at(-1);
+  return { points, last: [x(last.i), y(last.v)] };
+}
+
 /** The headline: how many rows sit 1.5 SD or more from their average, each way. */
 export function heatmapHeadline(groups, baseline) {
   const rows = groups.flatMap((g) => g.rows).filter((r) => rowHasBaseline(r) && r.latest?.z != null);
@@ -148,24 +178,20 @@ export function heatmapHeadline(groups, baseline) {
   return `Of the ${rows.length} measures compared with their ${label} average, ${n(above)} 1.5 SD or more above it and ${n(below)} 1.5 SD or more below it at their latest reading.`;
 }
 
-/** The legend: seven labelled swatches between the two ends, and the sentence (PLAN.md section 11). */
+/**
+ * The legend: a slim bar sampling the colour scale from 3 SD below to 3 SD
+ * above, between its two ends, and the line that colour is not good or bad.
+ */
 export function HeatMapLegend({ baseline }) {
   const label = baselineLabel(baseline);
   return (
     <div className="heatmap-legend">
-      <ul className="heatmap-legend-steps" aria-hidden="true">
-        {DEVIATION_STEPS.map((step) => (
-          <li key={step.key}>
-            <span className="heatmap-legend-swatch" style={{ background: step.backgroundVar }} />
-            <span className="heatmap-legend-label">{step.label}</span>
-          </li>
-        ))}
-      </ul>
-      <div className="heatmap-legend-ends" aria-hidden="true">
-        <span>Below the {label} average</span>
-        <span>Above the {label} average</span>
+      <div className="heatmap-legend-scale" aria-hidden="true">
+        <span className="heatmap-legend-end">Below the {label} average</span>
+        <span className="heatmap-legend-bar" style={{ "--legend-bar": legendGradient() }} />
+        <span className="heatmap-legend-end">Above it</span>
       </div>
-      <p className="heatmap-legend-sentence">{legendSentence(baseline)}</p>
+      <p className="heatmap-legend-sentence">Colours show distance from the {label} average, not good or bad.</p>
     </div>
   );
 }
@@ -192,21 +218,26 @@ function AdvancedBaseline({ windows, value, defaultValue, onChange, isDefault, o
         }}
       />
       <button type="button" className="heatmap-advanced-reset" onClick={onReset} disabled={isDefault}>
+        <RotateCcw size={14} strokeWidth={1.75} aria-hidden="true" />
         Reset to baseline ({defaultValue})
       </button>
     </div>
   );
 }
 
+/** "3 measures", "1 measure". */
+const measures = (n) => `${n} ${n === 1 ? "measure" : "measures"}`;
+
 /**
  * A topic tab's heat map (PLAN.md section 5), as on EconHeatmap: one row
  * per measure in its group, with its latest value and period, its 2016-19
  * average and its last 12 months, each cell shaded by its distance from
- * the average in standard deviations (teal below, grey-purple above;
- * never good or bad). Every cell prints its value. A grid: the arrow keys,
- * Home and End move between cells; Enter or a click opens the measure's
- * history. Hovering or focusing a cell puts its details in the line under
- * the grid.
+ * the average in standard deviations (blue below, red above; never good
+ * or bad). Every cell prints its value. A row's name is its short name;
+ * the full label, source, baseline and dates sit behind its info icon.
+ * A grid: the arrow keys, Home and End move between cells; Enter or a
+ * click opens the measure's history. Hovering or focusing a cell puts its
+ * details in a tooltip and the line under the grid. Groups fold away.
  *
  * @param {Object} props
  * @param {string} props.tab - The heat map file's tab (heatmap/<tab>.json)
@@ -215,6 +246,7 @@ function AdvancedBaseline({ windows, value, defaultValue, onChange, isDefault, o
 export default function HeatMap({ tab, label }) {
   const file = useDataFile(FILES.heatmap(tab), PARSE.heatmap);
   const manifest = useManifest();
+  const { registry = [] } = useRegistry();
   const [sort, setSort] = useState("category");
   const [shading, setShading] = useState("on");
   const [show, setShow] = useState("values");
@@ -224,19 +256,79 @@ export default function HeatMap({ tab, label }) {
   // Whether a cell has had focus, so the detail line follows it
   const [focused, setFocused] = useState(false);
   const [opened, setOpened] = useState(null);
+  // The groups folded away (by id), in the category view
+  const [folded, setFolded] = useState(() => new Set());
   const cellRefs = useRef(new Map());
   const data = useMemo(() => withWindow(file.rows, win), [file.rows, win]);
 
   const ordered = useMemo(() => (data ? orderRows(data.groups, sort) : []), [data, sort]);
+  // The rows on screen, in order, and the group headers over them
+  const { visible, sections } = useMemo(() => {
+    if (!data) return { visible: [], sections: [] };
+    if (sort !== "category") return { visible: ordered, sections: [{ group: null, start: 0, count: ordered.length }] };
+    const rows = [];
+    const parts = [];
+    for (const group of data.groups) {
+      if (!group.rows.length) continue;
+      const isFolded = folded.has(group.id);
+      parts.push({ group, start: rows.length, count: isFolded ? 0 : group.rows.length, total: group.rows.length, folded: isFolded });
+      if (!isFolded) rows.push(...group.rows.map((row) => ({ row, group })));
+    }
+    return { visible: rows, sections: parts };
+  }, [data, sort, ordered, folded]);
   const columns = useMemo(() => shownColumns(data), [data]);
   // When the grid is wider than its box, open on the newest months: the
   // measure column stays put and the scroll starts at the right
   const scrollRef = useRef(null);
+  const plotRef = useRef(null);
   useLayoutEffect(() => {
     const box = scrollRef.current;
-    if (box && box.scrollWidth > box.clientWidth) box.scrollLeft = box.scrollWidth;
+    if (!box || box.scrollWidth <= box.clientWidth) return;
+    const max = box.scrollWidth - box.clientWidth;
+    // Rest on a whole column beside the pinned Measure and Latest: the
+    // furthest column start that scrolling can reach, so no sliver of a
+    // half-hidden tile shows next to them
+    // (the pinned two from their widths: a stuck column's offsetLeft moves)
+    const measure = box.querySelector("thead th.heatmap-measure");
+    const latest = box.querySelector("thead th.heatmap-latest");
+    const edge = (measure?.offsetWidth ?? 0) + (latest?.offsetWidth ?? 0);
+    const starts = [...box.querySelectorAll("thead th.heatmap-average, thead th.heatmap-month")]
+      .map((th) => th.offsetLeft - edge)
+      .filter((x) => x >= 0 && x <= max);
+    box.scrollLeft = starts.length && Math.abs(max - Math.max(...starts)) > 2 ? Math.max(...starts) : max;
   }, [columns, file.status]);
-  const width = FIXED + columns.length;
+  // Where the grid scrolls sideways, Latest pins just right of Measure and
+  // the months come to rest right of Latest: both from the columns' real
+  // widths, as the measure column takes whatever room the tiles leave
+  useLayoutEffect(() => {
+    const box = scrollRef.current;
+    const plot = plotRef.current;
+    if (!box || !plot) return undefined;
+    const pin = () => {
+      const measure = box.querySelector("thead th.heatmap-measure");
+      const latest = box.querySelector("thead th.heatmap-latest");
+      if (!measure || !latest || !measure.offsetWidth) return;
+      plot.style.setProperty("--pin-latest", `${measure.offsetWidth}px`);
+      plot.style.setProperty("--pin-months", `${measure.offsetWidth + latest.offsetWidth}px`);
+    };
+    pin();
+    if (typeof ResizeObserver === "undefined") return undefined;
+    const observer = new ResizeObserver(pin);
+    observer.observe(box);
+    return () => observer.disconnect();
+  }, [columns, file.status]);
+  // The months, then the last-12-months line
+  const width = FIXED + columns.length + 1;
+  const trendCol = width - 1;
+  // The hovered or focused tile's tooltip, placed over the grid
+  const [tip, setTip] = useState(null);
+  const showTip = (r, c, node) => {
+    const plot = plotRef.current;
+    if (!plot || !node || c === 0) return setTip(null);
+    const a = node.getBoundingClientRect();
+    const b = plot.getBoundingClientRect();
+    setTip({ r, c, x: a.left - b.left + a.width / 2, y: a.top - b.top, below: a.top - b.top < 96 ? a.bottom - b.top : null });
+  };
 
   // A key press moves focus to the new active cell once it has rendered
   const wantFocus = useRef(false);
@@ -264,10 +356,14 @@ export default function HeatMap({ tab, label }) {
   const baseline = data.baseline;
   const bLabel = baselineLabel(baseline);
   const coloured = shading === "on";
+  // The active cell, kept on a row still shown after a group folds away
+  const act = { r: Math.min(active.r, Math.max(0, visible.length - 1)), c: active.c };
 
   const onKeyDown = (event) => {
-    const { r, c } = active;
-    const last = ordered.length - 1;
+    // A button in the grid (a group's fold, an info icon) keeps its own keys
+    if (!visible.length || event.target.closest?.("button")) return;
+    const { r, c } = act;
+    const last = visible.length - 1;
     let next = null;
     switch (event.key) {
       case "ArrowRight":
@@ -291,7 +387,7 @@ export default function HeatMap({ tab, label }) {
       case "Enter":
       case " ":
         event.preventDefault();
-        setOpened(ordered[r].row);
+        setOpened(visible[r].row);
         return;
       default:
         return;
@@ -312,7 +408,16 @@ export default function HeatMap({ tab, label }) {
       unitOf(unit) === "thousands" && /thousands/i.test(row.label)
         ? formatValue(v, "", { decimals: decimals ?? 0 })
         : formatValue(v, unit, { decimals });
-    if (c === 0) return { text: row.label, aria: `${row.label}. Press Enter for its history.` };
+    if (c === 0) {
+      const marks = [isProvisional(row) ? "provisional" : null, has ? null : "not coloured: no pre-2020 baseline"].filter(Boolean);
+      return { text: displayLabel(row), aria: `${row.label}${marks.length ? ` (${marks.join("; ")})` : ""}. Press Enter for its history.` };
+    }
+    if (c === trendCol) {
+      const sentence = sparkSentence(row, columns);
+      const text = sentence ? `Last ${columns.length} months: ${sentence}` : `Last ${columns.length} months: too few values to draw`;
+      const byCol = cellsByColumn(row);
+      return { text: "", spark: sparkPoints(columns.map((col) => byCol.get(col)?.value ?? null)), aria: `${row.label}. ${text}`, detail: `${row.label}. ${text}` };
+    }
     if (c === 2) {
       const mean = row.baseline?.mean;
       return {
@@ -336,7 +441,14 @@ export default function HeatMap({ tab, label }) {
     const release = row.release?.last_release ?? cell.released ?? null;
     return {
       text: show === "sd" && has ? formatZ(z) : inGrid(cell.value),
-      sub: c === 1 ? observationLabel(cell, { short: true }) : null,
+      when: c === 1 ? shortWhen(cell, row) : null,
+      chip: c === 1 && show !== "sd" && has && z != null ? `${formatZ(z)} SD` : null,
+      tip: {
+        title: `${displayLabel(row)} · ${period}`,
+        value,
+        average: has ? `${bLabel} average ${formatValue(row.baseline.mean, unit, { decimals })}` : "No pre-2020 average",
+        z: has && z != null ? `${formatZ(z)} SD` : null,
+      },
       aria: `${row.label}, ${period}: ${value}, ${distance}`,
       detail: [
         `${row.label}, ${period}: ${value}`,
@@ -351,50 +463,122 @@ export default function HeatMap({ tab, label }) {
     };
   };
 
-  const csv = () => {
-    const cols = [
-      { key: "group", label: "Group" },
-      { key: "measure", label: "Measure" },
-      { key: "latest_period", label: "Latest period" },
-      { key: "latest", label: "Latest value", decimals: 4 },
-      { key: "latest_z", label: "Latest SD from average", decimals: 2 },
-      { key: "mean", label: `${bLabel} average`, decimals: 4 },
-      { key: "sd", label: `${bLabel} SD`, decimals: 4 },
-      ...columns.flatMap((col) => [
-        { key: `v_${col}`, label: col, decimals: 4 },
-        { key: `z_${col}`, label: `${col} SD from average`, decimals: 2 },
-      ]),
-      { key: "flags", label: "Flags" },
-    ];
-    const rows = ordered.map(({ row, group }) => {
-      const byCol = cellsByColumn(row);
-      const has = rowHasBaseline(row);
-      return {
-        group: group.label,
-        measure: row.label,
-        latest_period: row.latest?.period ?? "",
-        latest: row.latest?.value,
-        latest_z: has ? row.latest?.z : null,
-        mean: has ? row.baseline?.mean : null,
-        sd: has ? row.baseline?.sd : null,
-        ...Object.fromEntries(columns.flatMap((col) => [[`v_${col}`, byCol.get(col)?.value], [`z_${col}`, has ? byCol.get(col)?.z : null]])),
-        flags: rowFlags(row, baseline, manifest).join("; "),
-      };
-    });
-    return buildChartCsv({ title: `Heat map: ${label}`, units: "Each measure's own unit; SD = standard deviations from the average", columns: cols, rows, notes: [legendSentence(baseline)] });
-  };
+  // The download: what the grid shows, in its order, against its baseline
+  const hiddenGroups = sort === "category" ? sections.filter((s) => s.folded).map((s) => s.group.label) : [];
+  const csv = () => heatmapCsv({ title: `${label} heat map`, rows: visible, columns, baseline, manifest, registry, hidden: hiddenGroups });
 
-  const detailCell = hover ?? (focused ? active : null);
-  const detail = detailCell && ordered[detailCell.r] ? describe(ordered[detailCell.r].row, detailCell.c).detail : null;
+  const detailCell = hover ?? (focused ? act : null);
+  const detail = detailCell && visible[detailCell.r] ? describe(visible[detailCell.r].row, detailCell.c).detail : null;
   // The baseline windows the file offers, the file's own first
   const fileLabel = baselineLabel(file.rows.baseline);
   const windows = [fileLabel, ...Object.keys(data.baselineWindows ?? {}).filter((w) => w !== fileLabel)];
-  // Long flags, once each, with the measures they apply to
-  const notes = new Map();
-  for (const { row } of ordered) {
-    for (const note of splitFlags(row, baseline, manifest).notes) notes.set(note, [...(notes.get(note) ?? []), row.label]);
-  }
-  const latestPeriod = ordered.map(({ row }) => row.latest?.period).filter(Boolean).sort().at(-1);
+  // The newest month any row reaches (the last column shown)
+  const through = data.dataThrough ?? (columns.length ? formatPeriod(columns.at(-1)) : null);
+  const anyProvisional = ordered.some(({ row }) => isProvisional(row));
+  const anyUncoloured = ordered.some(({ row }) => !rowHasBaseline(row));
+  // The column under the pointer or focus: its header lights up
+  const hotCol = hover?.c ?? tip?.c ?? null;
+  const months = twoLevelMonths(columns);
+  const omitted = data.omittedGroups ?? [];
+  const omittedReason = omitted[0]?.reason && omitted.every((g) => g.reason === omitted[0].reason) ? ` ${omitted[0].reason}.` : "";
+
+  const toggleGroup = (id) =>
+    setFolded((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+
+  const renderRow = ({ row, group }, r) => {
+    const dir = direction(row);
+    const DirIcon = dir ? DIRECTION_ICON[dir] : null;
+    const has = rowHasBaseline(row);
+    const provisional = isProvisional(row);
+    return (
+      <tr key={`${group.id}-${row.series}`} role="row" aria-rowindex={r + 2} className={tip?.r === r ? "is-hot" : undefined}>
+        {Array.from({ length: width }, (_, c) => {
+          const d = describe(row, c);
+          const isActive = act.r === r && act.c === c;
+          const tone = d.style;
+          const props = {
+            ref: (node) => {
+              if (node) cellRefs.current.set(`${r}:${c}`, node);
+              else cellRefs.current.delete(`${r}:${c}`);
+            },
+            tabIndex: isActive ? 0 : -1,
+            "aria-label": d.aria,
+            "aria-colindex": c + 1,
+            onClick: () => {
+              setActive({ r, c });
+              setOpened(row);
+            },
+            onFocus: (event) => {
+              if (event.target !== event.currentTarget) return;
+              setActive({ r, c });
+              setFocused(true);
+              showTip(r, c, event.currentTarget);
+            },
+            onBlur: () => setTip(null),
+            onMouseEnter: (event) => {
+              setHover({ r, c });
+              showTip(r, c, event.currentTarget);
+            },
+            onMouseLeave: () => setHover(null),
+            "data-step": tone?.step,
+            "data-strong": tone?.strong ? "" : undefined,
+            style: tone ? { "--tile-bg": tone.backgroundVar, "--tile-text": tone.textVar, color: tone.textVar } : undefined,
+          };
+          if (c === 0) {
+            return (
+              <th key={c} {...props} role="rowheader" scope="row" className="heatmap-measure">
+                <HeatMapRowName
+                  row={row}
+                  group={group}
+                  baseline={baseline}
+                  coloured={has}
+                  provisional={provisional}
+                  spark={sparkSentence(row, columns)}
+                  months={columns.length}
+                  manifest={manifest}
+                />
+              </th>
+            );
+          }
+          if (c === trendCol) {
+            return (
+              <td key={c} {...props} role="gridcell" className="heatmap-trend">
+                {d.spark && (
+                  <svg className="heatmap-spark" viewBox="0 0 64 20" width="64" height="20" aria-hidden="true" focusable="false">
+                    <polyline points={d.spark.points} />
+                    <circle cx={d.spark.last[0]} cy={d.spark.last[1]} r="2.2" />
+                  </svg>
+                )}
+              </td>
+            );
+          }
+          const kind = c === 1 ? "heatmap-latest" : c === 2 ? "heatmap-average" : "heatmap-month";
+          const classes = [kind, tone ? "is-tile" : null, hotCol === c ? "is-col-hot" : null, c === 1 && !has ? "is-uncoloured" : null].filter(Boolean).join(" ");
+          return (
+            <td key={c} {...props} role="gridcell" className={classes}>
+              <span className="heatmap-tile">
+                <span className="heatmap-value">
+                  {d.text}
+                  {c === 1 && DirIcon && <DirIcon className={`heatmap-dir is-${dir}`} size={13} strokeWidth={2} aria-hidden="true" />}
+                </span>
+                {c === 1 && (d.when || d.chip) && (
+                  <span className="heatmap-when">
+                    {d.when}
+                    {d.chip && <span className="heatmap-chip">{d.chip}</span>}
+                  </span>
+                )}
+              </span>
+            </td>
+          );
+        })}
+      </tr>
+    );
+  };
 
   return (
     <>
@@ -402,7 +586,6 @@ export default function HeatMap({ tab, label }) {
         id={`heatmap-${tab}`}
         title="Heat map"
         icon="layers"
-        subtitle={`Each value against its own ${bLabel} average. Shading is distance, not good or bad.`}
         summary={heatmapHeadline(data.groups, baseline)}
         controls={
           <ControlBar
@@ -439,6 +622,7 @@ export default function HeatMap({ tab, label }) {
                 ? [
                     {
                       label: "Advanced options",
+                      icon: <SlidersHorizontal size={14} aria-hidden="true" className="control-bar-group-icon" />,
                       summary: bLabel === fileLabel ? "" : `Baseline ${bLabel}`,
                       control: (
                         <AdvancedBaseline
@@ -459,30 +643,47 @@ export default function HeatMap({ tab, label }) {
             ]}
           />
         }
-        download={{ filename: `heatmap-${tab}`, csv }}
-        foot={<CardFoot text={data.dataThrough || latestPeriod ? `Data through ${data.dataThrough ?? formatPeriod(latestPeriod)}` : null} />}
+        download={{ filename: `${tab.replace(/_/g, "-")}-heat-map`, title: `${label} heat map`, csv }}
+        dates={{
+          text: through ? `Data through ${through}` : null,
+          series: ordered.map(({ row }) => row.series),
+          stale: staleList(
+            ordered.map(({ row }) => ({ id: row.series, label: displayLabel(row), status: row.status, release: row.release })),
+            manifest,
+          ),
+        }}
         info={{
-          shows: `Each measure's latest value, its ${bLabel} average and its last 12 months. A cell's shade shows how far the value sits from that average, in standard deviations of the ${bLabel} values.`,
-          how: [
-            "z = (value − baseline average) ÷ baseline standard deviation, on the measure as the row names it (a rate, or a change on a year earlier for levels).",
-            "Within 0.5 SD is unshaded grey; steps at 0.5, 1.5 and 2.5 SD; values beyond 3 SD take the end step.",
-            "Quarterly values and 3-month windows sit under the window's last month.",
+          shows: `Each measure's latest value, its ${bLabel} average and its last ${columns.length} months, shaded by how far each value sits from that average.`,
+          read: [
+            `Colour shows distance from the ${bLabel} average, not good or bad: blue below it, red above it, deeper further away.`,
+            "P marks a provisional figure, which the publisher may revise.",
+            "A dashed tile and a crossed circle mark a row with no pre-2020 baseline: it is not coloured.",
+            "The arrow by the latest value shows its move since the reading before.",
           ],
+          formula: (
+            <div className="heatmap-formula">
+              <p>
+                z = (value − {bLabel} average) ÷ {bLabel} standard deviation
+              </p>
+              <DeviationScale label={bLabel} compact />
+            </div>
+          ),
+          how: ["Quarterly values sit under the quarter's last month", "The colour deepens up to 3 SD either side"],
           caveats: [
-            "A shade marks distance from the average only. It does not say whether a value is good or bad.",
-            "Rows with a short baseline use the years they have; rows with too few observations before 2020 are not shaded.",
+            "Colour = distance from the average, not good or bad",
+            "Short baselines use the years available; rows with too few pre-2020 values aren't coloured",
+            omitted.length ? `Not shown yet: ${omitted.map((g) => g.label).join(", ")}.${omittedReason}` : null,
           ],
         }}
       >
-        <div className="chart-plot heatmap-plot">
-          <HeatMapLegend baseline={baseline} />
-          <div className="heatmap-scroll" ref={scrollRef}>
+        <div className="chart-plot heatmap-plot" ref={plotRef} onMouseLeave={() => setTip(null)}>
+          <div className="heatmap-scroll" ref={scrollRef} onScroll={() => setTip(null)}>
             <table
               className={`heatmap-grid${show === "sd" ? " shows-sd" : ""}`}
               role="grid"
               aria-label={`${label}: heat map`}
               aria-describedby={`heatmap-legend-${tab}`}
-              aria-rowcount={ordered.length + 1}
+              aria-rowcount={visible.length + 1}
               aria-colcount={width}
               onKeyDown={onKeyDown}
             >
@@ -491,109 +692,124 @@ export default function HeatMap({ tab, label }) {
                   <th role="columnheader" scope="col" className="heatmap-measure">
                     Measure
                   </th>
-                  <th role="columnheader" scope="col" className="heatmap-latest">
+                  <th role="columnheader" scope="col" className={`heatmap-latest${hotCol === 1 ? " is-hot" : ""}`}>
                     Latest
                   </th>
-                  <th role="columnheader" scope="col" className="heatmap-average">
-                    {bLabel} average
+                  <th role="columnheader" scope="col" className={`heatmap-average${hotCol === 2 ? " is-hot" : ""}`} abbr={`${bLabel} average`}>
+                    <span className="heatmap-head-average">
+                      {bLabel}
+                      <InfoTip label={`${bLabel} average`} content={`The ${bLabel} average`} />
+                    </span>
                   </th>
-                  {columns.map((col) => (
-                    <th key={col} role="columnheader" scope="col" className="heatmap-month" abbr={formatPeriod(col)}>
-                      {formatPeriod(col, { short: true }).replace(/ \d{2}(\d{2})$/, " $1")}
-                    </th>
-                  ))}
+                  {months.map(({ period, month, year }, i) => {
+                    const isLatest = i === months.length - 1;
+                    const classes = ["heatmap-month", hotCol === FIXED + i ? "is-hot" : null, isLatest ? "is-latest" : null].filter(Boolean).join(" ");
+                    return (
+                      <th key={period} role="columnheader" scope="col" className={classes} abbr={formatPeriod(period)}>
+                        <span className="heatmap-head-year" aria-hidden="true">
+                          {year ?? ""}
+                        </span>
+                        <span className="heatmap-head-month" aria-hidden="true">
+                          {month}
+                          {isLatest && <span className="heatmap-head-dot" />}
+                        </span>
+                        <span className="policy-sr-only">
+                          {formatPeriod(period)}
+                          {isLatest ? ", latest month" : ""}
+                        </span>
+                      </th>
+                    );
+                  })}
+                  <th role="columnheader" scope="col" className="heatmap-trend">
+                    {columns.length} months
+                  </th>
                 </tr>
               </thead>
               <tbody>
-                {ordered.map(({ row, group }, r) => {
-                  const header =
-                    sort === "category" && (r === 0 || ordered[r - 1].group.id !== group.id) ? (
-                      <tr key={`g-${group.id}`} role="row" className="heatmap-group">
-                        <th role="rowheader" scope="colgroup" colSpan={width} aria-colspan={width}>
-                          <span className="heatmap-group-label">{group.label}</span>
-                        </th>
-                      </tr>
-                    ) : null;
-                  const flags = splitFlags(row, baseline, manifest).inline;
+                {sections.map(({ group, start, count, total, folded: isFolded }) => {
+                  const rows = visible.slice(start, start + count).map((item, i) => renderRow(item, start + i));
+                  if (!group) return rows;
+                  const GroupIcon = groupIcon(group);
                   return [
-                    header,
-                    <tr key={`${group.id}-${row.series}`} role="row" aria-rowindex={r + 2}>
-                      {Array.from({ length: width }, (_, c) => {
-                        const d = describe(row, c);
-                        const isActive = active.r === r && active.c === c;
-                        const props = {
-                          ref: (node) => {
-                            if (node) cellRefs.current.set(`${r}:${c}`, node);
-                            else cellRefs.current.delete(`${r}:${c}`);
-                          },
-                          tabIndex: isActive ? 0 : -1,
-                          "aria-label": d.aria,
-                          "aria-colindex": c + 1,
-                          title: d.detail ?? undefined,
-                          onClick: () => {
-                            setActive({ r, c });
-                            setOpened(row);
-                          },
-                          onFocus: () => {
-                            setActive({ r, c });
-                            setFocused(true);
-                          },
-                          onMouseEnter: () => setHover({ r, c }),
-                          onMouseLeave: () => setHover(null),
-                          "data-step": d.style?.step,
-                          style: d.style ? { background: d.style.backgroundVar, color: d.style.textVar } : undefined,
-                        };
-                        if (c === 0) {
-                          return (
-                            <th key={c} {...props} role="rowheader" scope="row" className="heatmap-measure">
-                              <span className="heatmap-measure-label">{row.label}</span>
-                              {sort === "distance" && <span className="heatmap-measure-group">{group.label}</span>}
-                              {flags.map((flag) => (
-                                <span key={flag} className="heatmap-flag">
-                                  {flag}
-                                </span>
-                              ))}
-                            </th>
-                          );
-                        }
-                        return (
-                          <td key={c} {...props} role="gridcell" className={c === 1 ? "heatmap-latest" : c === 2 ? "heatmap-average" : "heatmap-month"}>
-                            <span className="heatmap-value">{d.text}</span>
-                            {d.sub && <span className="heatmap-period">{d.sub}</span>}
-                          </td>
-                        );
-                      })}
+                    <tr key={`g-${group.id}`} role="row" className={`heatmap-group${isFolded ? " is-folded" : ""}`}>
+                      <th role="rowheader" scope="colgroup" colSpan={width} aria-colspan={width}>
+                        <span className="heatmap-group-label">
+                          <button type="button" className="heatmap-group-toggle" aria-expanded={!isFolded} onClick={() => toggleGroup(group.id)}>
+                            <span className="heatmap-group-icon" aria-hidden="true">
+                              <GroupIcon size={14} strokeWidth={1.75} />
+                            </span>
+                            <span className="heatmap-group-name">{group.label}</span>{" "}
+                            <span className="heatmap-group-count">{measures(total)}</span>
+                            <ChevronDown className="heatmap-group-chevron" size={14} strokeWidth={1.75} aria-hidden="true" />
+                          </button>
+                        </span>
+                      </th>
                     </tr>,
+                    ...rows,
                   ];
                 })}
               </tbody>
             </table>
           </div>
+          {tip && visible[tip.r] && (() => {
+            const d = describe(visible[tip.r].row, tip.c);
+            if (!d.tip && !d.detail) return null;
+            return (
+              <div className={`heatmap-tip${tip.below != null ? " is-below" : ""}`} style={{ left: tip.x, top: tip.below ?? tip.y }} aria-hidden="true" data-export="skip">
+                {d.tip ? (
+                  <>
+                    <strong>{d.tip.title}</strong>
+                    <span className="heatmap-tip-value">{d.tip.value}</span>
+                    <span>{d.tip.average}</span>
+                    {d.tip.z && <span>{d.tip.z} from it</span>}
+                  </>
+                ) : (
+                  <span>{d.detail}</span>
+                )}
+              </div>
+            );
+          })()}
           <p id={`heatmap-legend-${tab}`} className="policy-sr-only">
             {legendSentence(baseline)} Use the arrow keys to move between cells, Home and End to reach a row's ends, and Enter to open a measure's history.
           </p>
-          <p className="heatmap-detail" aria-live="polite">
+          <p className="heatmap-detail" aria-live="polite" data-export="skip">
             {detail ?? "Hover over or move to a cell for its details. Select a row for its history."}
           </p>
-          {notes.size > 0 && (
-            <ul className="heatmap-notes">
-              {[...notes].map(([note, measures]) => (
-                <li key={note}>
-                  {measures.join("; ")}: {note}
-                </li>
-              ))}
-            </ul>
-          )}
-          {data.omittedGroups?.length > 0 && (
-            <p className="heatmap-omitted">
-              Not shown yet: {data.omittedGroups.map((g) => g.label).join(", ")}.{" "}
-              {data.omittedGroups[0].reason && data.omittedGroups.every((g) => g.reason === data.omittedGroups[0].reason) ? `${data.omittedGroups[0].reason}.` : ""}
-            </p>
-          )}
+          <LegendBox label="Heat map legend" className="heatmap-legend-box">
+            <DeviationScale label={bLabel} />
+            {(anyProvisional || anyUncoloured) && (
+              <ul className="legend-items heatmap-legend-marks">
+                {anyProvisional && (
+                  <li>
+                    <span className="legend-item">
+                      <span className="row-badge" aria-hidden="true">
+                        P
+                      </span>
+                      <span className="legend-label">Provisional</span>
+                    </span>
+                  </li>
+                )}
+                {anyUncoloured && (
+                  <li>
+                    <span className="legend-item">
+                      <NoBaselineMark />
+                      <span className="legend-label">Not coloured: no pre-2020 baseline</span>
+                    </span>
+                  </li>
+                )}
+              </ul>
+            )}
+          </LegendBox>
         </div>
       </ChartCard>
       {opened && (
-        <SeriesHistoryDialog seriesId={opened.series} title={opened.label} onClose={() => setOpened(null)} />
+        <SeriesHistoryDialog
+          seriesId={opened.series}
+          title={opened.label}
+          baseline={opened.baseline ?? null}
+          icon={VIEW_BY_KEY[tab]?.icon ?? undefined}
+          onClose={() => setOpened(null)}
+        />
       )}
     </>
   );

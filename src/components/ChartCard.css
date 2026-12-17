@@ -547,8 +547,11 @@
 
 /* A card's one-line subtitle under its title: which side of a with/without
    pair it is, and the link to its twin (GrowthWithMeasuresCard) */
+/* Under the takeaway: the card's definition or main caveat, quieter */
 .main-content .chart-description .ls-card-subtitle {
-  margin: 0 0 8px;
+  margin: 6px 0 0;
+  font-size: var(--fs-caption);
+  color: var(--pe-gray-600);
 }
 .main-content .chart-description > p {
   margin: 0;

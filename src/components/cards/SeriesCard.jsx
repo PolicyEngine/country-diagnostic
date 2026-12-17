@@ -2,7 +2,6 @@ import { useMemo, useState } from "react";
 import ControlBar from "../ControlBar";
 import TimeSeriesCard from "../charts/TimeSeriesCard";
 import CardState from "./CardState";
-import CardFoot from "./CardFoot";
 import { useDataFiles } from "../../hooks/useDataFile";
 import { FILES, PARSE } from "../../utils/dataContract";
 import { applyTransform } from "../../utils/transforms";
@@ -11,6 +10,7 @@ import { formatValue, unitWords } from "../../utils/values";
 import { dataThroughText, seriesHeadline } from "../../utils/headline";
 import { DEFAULT_BASELINE, baselineLabel } from "../../utils/deviation";
 import { useManifest } from "../../hooks/useManifest";
+import { displayLabel } from "../../utils/displayLabels";
 import "./cards.css";
 
 /** The ranges a history card offers, newest data last. */
@@ -63,11 +63,26 @@ export function rowsInRange(rows, range) {
   return rows.filter((r) => periodOrdinal(r.period) >= from);
 }
 
-/** Each January's period in the rows (or each first quarter), for the x axis. */
-function yearTicks(rows) {
-  const starts = rows.filter((r) => /-(01|Q1)$/.test(r.period)).map((r) => r.period);
-  // Every other year when there are many
-  return starts.length > 8 ? starts.filter((_, i) => i % Math.ceil(starts.length / 8) === 0) : starts;
+// Units the tick labels carry themselves ("3%", "£50bn"): no title above the plot
+const UNITS_IN_TICKS = new Set(["percent", "pp", "gbp_bn", "gbp_m", "gbp"]);
+
+/** A y tick: as few decimals as the value needs ("3%", "2.5%"), never "3.0%". */
+export function tickValue(v, unit) {
+  const whole = Number.isInteger(Math.round(v * 1e6) / 1e6);
+  const tenths = Number.isInteger(Math.round(v * 10 * 1e6) / 1e6);
+  return formatValue(v, unit, { decimals: whole ? 0 : tenths ? 1 : 2 });
+}
+
+/**
+ * The card's headline as one short sentence: no parentheses, and the
+ * earlier value's date dropped when the sentence runs past 15 words
+ * ("…, down from 4.1%." for "…, down from 4.1% in June to August 2026.").
+ */
+export function shortHeadline(text) {
+  if (!text) return text;
+  let out = String(text).replace(/\s*\([^)]*\)/g, "");
+  if (out.split(/\s+/).length > 15) out = out.replace(/(from [^\s,]+) in [^,.]+\.$/, "$1.");
+  return out;
 }
 
 /**
@@ -122,7 +137,7 @@ export default function SeriesCard({ card }) {
     ? [baseline.start, baseline.end]
     : [`${baseline.start.slice(0, 4)}-Q1`, `${baseline.end.slice(0, 4)}-Q4`];
   // The card's own name for its first series, only when that series loaded
-  const headline = view.name && first.id === view.series[0]
+  const fullHeadline = view.name && first.id === view.series[0]
     ? seriesHeadline({
         name: view.name,
         observations: first.observations,
@@ -131,6 +146,8 @@ export default function SeriesCard({ card }) {
         flatThreshold: first.flat_threshold,
       })
     : seriesHeadline({ name: first.short_label, observations: first.observations, unit, decimals: first.decimals });
+  const headline = shortHeadline(fullHeadline);
+  const labelled = seriesList.map((s) => ({ id: s.id, short: displayLabel(s), full: s.label }));
   const stale = seriesList.filter((s) => manifest?.sources?.[s.id]?.status === "stale").map((s) => ({ series: s, source: manifest.sources[s.id] }));
   const periodText = rows.length ? `${formatPeriod(rows[0].period, { short: true })} to ${formatPeriod(rows.at(-1).period, { short: true })}` : "";
 
@@ -149,34 +166,36 @@ export default function SeriesCard({ card }) {
       key={view.value}
       id={card.id}
       title={card.title}
-      subtitle={card.subtitle}
       summary={headline}
       period={periodText}
       rows={rows}
       // Series of different frequencies share the rows, so each has gaps
-      // at the other's periods: join across them
-      series={seriesList.map((s) => ({ key: s.id, label: s.label, short: s.short_label, connect: mixed }))}
+      // at the other's periods: join across them. The chip shows the short
+      // name; the full one is in its tooltip, the chart's tooltip and the CSV
+      series={labelled.map((s) => ({ key: s.id, label: s.short, title: s.full, connect: mixed }))}
       xFormat={(p) => formatPeriod(p, { short: true })}
-      xTickValues={yearTicks(rows)}
-      xTickFormat={(p) => String(p).slice(0, 4)}
+      monthAxis
       dots={rows.length <= 24}
-      yFormat={(v) => formatValue(v, unit, { decimals: Math.abs(v) < 10 && !Number.isInteger(v) ? 1 : 0 })}
+      yFormat={(v) => tickValue(v, unit)}
       valueFormat={fmt}
-      yLabel={unitWords(unit) || undefined}
+      yLabel={UNITS_IN_TICKS.has(unit) ? undefined : unitWords(unit) || undefined}
       units={unitWords(unit)}
       sourceText={seriesList.map((s) => [s.source?.publisher, s.source?.series_id].filter(Boolean).join(" ")).join("; ")}
+      licence={first.source?.licence ?? null}
       highlight={band}
       highlightLabel={`${baselineLabel(baseline)}`}
       referenceLines={view.value === "main" && card.target ? [{ y: card.target.value, label: card.target.label }] : []}
       controls={controls}
-      foot={<CardFoot text={dataThroughText(seriesList)} stale={stale} />}
+      dates={{ text: dataThroughText(seriesList), stale, series: seriesList.map((s) => s.id) }}
       info={{
         shows: card.line,
-        how: [
-          ...seriesList.filter((s) => s.transformedBy).map((s) => `${s.label}: ${TRANSFORM_WORDS[s.transformedBy]}`),
-          `The shaded years are the ${baselineLabel(baseline)} baseline the heat map compares against.`,
+        read: [
+          labelled.length > 1 ? "Each chip under the chart shows or hides its line." : null,
+          `The shaded years are the ${baselineLabel(baseline)} average period the heat map compares against.`,
           card.target ? `The dashed line marks the ${card.target.label}.` : null,
         ].filter(Boolean),
+        how: seriesList.filter((s) => s.transformedBy).map((s) => `${displayLabel(s)}: ${TRANSFORM_WORDS[s.transformedBy]}`),
+        definitions: labelled.filter((s) => s.full && s.full !== s.short).map((s) => ({ term: s.short, meaning: s.full })),
         caveats: [
           card.subtitle,
           seriesList.some((s) => s.period_convention === "middle_month_of_rolling_quarter")

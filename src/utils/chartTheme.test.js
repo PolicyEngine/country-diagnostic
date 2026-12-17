@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { BAR_GAP, BAR_RADIUS, CHART_COLOURS, barShape, roundedRectPath } from "./chartTheme";
+import { BAR_GAP, BAR_RADIUS, CHART_COLOURS, SERIES_COLOURS, SERIES_DASHES, barShape, roundedRectPath } from "./chartTheme";
 
 const kebab = (name) => name.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
 const css = readFileSync(resolve(__dirname, "../app/globals.css"), "utf8");
@@ -145,5 +145,48 @@ describe("barShape: one bar style", () => {
 
   it("caps the radius at half the bar's thickness", () => {
     expect(roundedRectPath(0, 0, 100, 4, [BAR_RADIUS, BAR_RADIUS, BAR_RADIUS, BAR_RADIUS])).toContain("A2,2");
+  });
+});
+
+// Deuteranopia (Machado, Oliveira and Fernandes 2009, severity 1) and
+// CIELAB distance: the first four series colours stay clearly apart for a
+// red-green colour-blind reader, and every one is distinct for others
+describe("the series palette", () => {
+  const lin = (c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+  const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+  const DEUT = [
+    [0.367322, 0.860646, -0.227968],
+    [0.280085, 0.672501, 0.047413],
+    [-0.01182, 0.04294, 0.968881],
+  ];
+  const labOfLinear = ([r, g, b]) => {
+    const f = (t) => (t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116);
+    const x = (0.4124 * r + 0.3576 * g + 0.1805 * b) / 0.95047;
+    const y = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    const z = (0.0193 * r + 0.1192 * g + 0.9505 * b) / 1.08883;
+    return [116 * f(y) - 16, 500 * (f(x) - f(y)), 200 * (f(y) - f(z))];
+  };
+  const clamp = (v) => Math.max(0, Math.min(1, v));
+  const deut = (hex) => {
+    const l = rgb(hex).map(lin);
+    return labOfLinear(DEUT.map((row) => clamp(row.reduce((s, m, j) => s + m * l[j], 0))));
+  };
+  const normal = (hex) => labOfLinear(rgb(hex).map(lin));
+  const minDistance = (colours, lab) => {
+    let min = Infinity;
+    colours.forEach((a, i) => colours.slice(i + 1).forEach((b) => {
+      const [p, q] = [lab(a), lab(b)];
+      min = Math.min(min, Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]));
+    }));
+    return min;
+  };
+
+  it("keeps the first four lines apart under deuteranopia", () => {
+    expect(minDistance(SERIES_COLOURS.slice(0, 4), deut)).toBeGreaterThan(20);
+  });
+
+  it("keeps all five apart for other readers and dashes the fifth", () => {
+    expect(minDistance([...SERIES_COLOURS], normal)).toBeGreaterThan(20);
+    expect(SERIES_DASHES[4]).toBeTruthy();
   });
 });

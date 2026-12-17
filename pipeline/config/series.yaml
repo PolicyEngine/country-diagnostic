@@ -1246,6 +1246,30 @@ series:
   hard_bounds:
   - -20
   - 20
+- id: gdp_level_annual
+  plan_id: gdp_annual
+  typical_lag: "~6 weeks after Q4"
+  tab: growth
+  group: null
+  label: Real GDP, calendar-year level, chained volume measures (£ million, reference-year prices)
+  short_label: Real GDP level
+  unit: gbp_m
+  decimals: 0
+  frequency: A
+  period_convention: calendar_year
+  transform: level
+  heatmap: false
+  source:
+    kind: ons
+    publisher: ONS
+    dataset: PN2
+    series_id: ABMI
+    uri: /economy/grossdomesticproductgdp/timeseries/abmi/pn2
+    url: https://api.beta.ons.gov.uk/v1/data?uri=/economy/grossdomesticproductgdp/timeseries/abmi/pn2
+    licence: OGL-UK-3.0
+  hard_bounds:
+  - 1500000
+  - 5000000
 - id: gdp_ph
   plan_id: gdp_ph
   typical_lag: "~6 weeks"

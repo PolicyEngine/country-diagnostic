@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { buildChartCsv } from "./chartCsv";
+import { horizontalGradient } from "./exportDomAsSvg";
 import {
   EXPORT_FONT,
   MAX_PLOT_HEIGHT,
@@ -220,8 +221,19 @@ describe("chartDownloads", () => {
 
   it("offers no image for an unpublished year or a table, and always the text", () => {
     const base = { chartRef: { current: null }, name: "n", exportOptions: {}, csv: () => "a" };
-    expect(Object.keys(chartDownloads({ ...base, published: false }))).toEqual(["csv", "txt"]);
-    expect(Object.keys(chartDownloads({ ...base, image: false }))).toEqual(["csv", "txt"]);
-    expect(Object.keys(chartDownloads(base))).toEqual(["csv", "png", "svg", "txt"]);
+    expect(Object.keys(chartDownloads({ ...base, published: false }))).toEqual(["csv"]);
+    expect(Object.keys(chartDownloads({ ...base, image: false }))).toEqual(["csv"]);
+    expect(Object.keys(chartDownloads(base))).toEqual(["csv", "png", "svg"]);
+  });
+});
+
+describe("horizontalGradient", () => {
+  it("reads a left-to-right gradient's stops, colour functions and all", () => {
+    expect(horizontalGradient("linear-gradient(to right, color-mix(in srgb, var(--a) 50%, var(--b)) 0%, var(--c) 100%)")).toEqual([
+      { colour: "color-mix(in srgb, var(--a) 50%, var(--b))", at: "0%" },
+      { colour: "var(--c)", at: "100%" },
+    ]);
+    expect(horizontalGradient("none")).toBeNull();
+    expect(horizontalGradient("linear-gradient(to bottom, red, blue)")).toBeNull();
   });
 });

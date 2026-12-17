@@ -1,45 +1,51 @@
-import { HeatMapLegend, rowHasBaseline, withWindow } from "../heatmap/HeatMap";
+import { useEffect, useMemo, useState } from "react";
+import { ArrowRight, Calculator, ChartColumn, Clock, Database, Download, History, LayoutGrid, RefreshCw, Ruler, Scale, SquareStack } from "lucide-react";
+import { rowHasBaseline, withWindow } from "../heatmap/HeatMap";
+import LegendBox, { DeviationScale } from "../legend/LegendBox";
+import InfoTip from "../InfoTip";
+import { AllDataLinks } from "../HeaderStatus";
 import useDataFile from "../../hooks/useDataFile";
 import { useManifest } from "../../hooks/useManifest";
 import { useRegistry } from "../../utils/registryContext";
+import { useReleases } from "../../utils/releases";
 import { FILES, PARSE } from "../../utils/dataContract";
-import { DEFAULT_BASELINE, baselineLabel } from "../../utils/deviation";
-import { formatDate, formatPeriod, periodOrdinal } from "../../utils/periods";
-import { zStep } from "../../utils/deviation";
-import { unitWords } from "../../utils/values";
-import { GLOSSARY } from "../methodology/glossary";
+import { DEFAULT_BASELINE, baselineLabel, zStep } from "../../utils/deviation";
+import { displayLabel } from "../../utils/displayLabels";
+import { formatDate } from "../../utils/periods";
+import { OPEN_VIEW_EVENT } from "../../utils/methodLink";
+import { scrollBelowBars, smoothUnlessReduced } from "../../utils/pageScroll";
+import { IconList, MethodCard } from "./MethodsParts";
+import SeriesTable from "./SeriesTable";
+import ReleasesTimeline from "./ReleasesTimeline";
+import GlossaryList, { GLOSSARY_TERMS, termMatches } from "./GlossaryList";
+import {
+  DEFAULT_VIEW,
+  baselinesCsv,
+  chipOptions,
+  glossaryCsv,
+  leftOut,
+  leftOutCsv,
+  newestInTracker,
+  releasesCsv,
+  seriesCsv,
+  seriesRows,
+  seriesView,
+} from "./methodsData";
 import "./MethodsContent.css";
 
-const FREQUENCY = { M: "Monthly", Q: "Quarterly", A: "Annual", Y: "Annual", W: "Weekly", D: "Daily" };
+export { releaseLag } from "./methodsData";
 
-const TRANSFORM = {
-  level: "As published",
-  pct_change_12m: "Change on a year earlier",
-  pct_change_4q: "Change on a year earlier",
-  pct_change_3m_on_3m: "3 months on the previous 3",
-  ratio: "Ratio",
-};
-
-const LICENCE = { "OGL-UK-3.0": "Open Government Licence v3.0" };
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
 /**
- * A series' lag: the file's own typical_lag when it gives one, else the
- * time from the end of its latest period to the release that published it
- * ("about 3 weeks"). A 3-month window keyed by its middle month ends a
- * month later.
+ * The all-data files: the `files` prop (page.tsx checks each exists), else
+ * the manifest's own list ({ excel: "all-data.xlsx", … }) once its reader
+ * keeps it, else none (the links show as not yet published).
  */
-export function releaseLag(entry) {
-  if (entry?.typical_lag) return entry.typical_lag;
-  const released = entry?.release?.last_release;
-  const ordinal = periodOrdinal(entry?.data_through);
-  if (!released || !Number.isFinite(ordinal)) return null;
-  const end = ordinal + (entry.period_convention === "middle_month_of_rolling_quarter" ? 1 : 0);
-  const lastDay = Date.UTC(Math.floor(end / 12), (end % 12) + 1, 0);
-  const days = Math.round((Date.parse(`${String(released).slice(0, 10)}T00:00:00Z`) - lastDay) / 86400000);
-  if (!Number.isFinite(days) || days < 0) return null;
-  if (days < 14) return `${days} ${days === 1 ? "day" : "days"}`;
-  if (days < 70) return `About ${Math.round(days / 7)} weeks`;
-  return `About ${Math.round(days / 30.44)} months`;
+export function allDataFiles(files, manifestFiles) {
+  if (files) return files;
+  if (!manifestFiles || typeof manifestFiles !== "object") return {};
+  return Object.fromEntries(Object.entries(manifestFiles).map(([format, name]) => [format, name ? `${BASE}/data/${name}` : null]));
 }
 
 // The tabs with a heat map, for the baseline comparison
@@ -47,7 +53,7 @@ const HEATMAP_TABS = ["prices", "jobs", "pay", "growth", "money_housing", "publi
 
 /**
  * How the latest readings' shading changes under another baseline window:
- * of the shaded rows, how many move to a paler step, a darker step or the
+ * of the shaded rows, how many move to a paler shade, a darker shade or the
  * other side of the average.
  */
 export function windowShift(files, win) {
@@ -75,8 +81,95 @@ export function windowShift(files, win) {
   return { shaded, paler, darker, flipped };
 }
 
-/** The other baseline windows in words, from the heat-map files. */
-function BaselineWindows() {
+// The tab's sections, in order: [id, nav and card title, title icon]
+export const METHOD_SECTIONS = [
+  ["method-shows", "What it shows", "compass"],
+  ["method-baseline", "How to read the colours", "gauge"],
+  ["method-windows", "Baselines", "scale"],
+  ["method-series", "Every series", "database"],
+  ["method-calendar", "Updates and releases", "calendar"],
+  ["method-versions", "Revisions and models", "refresh"],
+  ["method-not-shown", "What's not included", "list"],
+  ["method-glossary", "Glossary", "book"],
+  ["method-downloads", "Download all data", null],
+];
+const TITLES = Object.fromEntries(METHOD_SECTIONS.map(([id, title]) => [id, title]));
+const ICONS = Object.fromEntries(METHOD_SECTIONS.map(([id, , icon]) => [id, icon]));
+
+/** Bring a section into view below the sticky bars and move focus to it. */
+function goTo(id) {
+  const target = typeof document === "undefined" ? null : document.getElementById(id);
+  if (!target) return;
+  scrollBelowBars(target, { behavior: smoothUnlessReduced() });
+  target.focus?.({ preventScroll: true });
+  window.history?.replaceState?.({}, "", `${window.location.pathname}${window.location.search}#${id}`);
+}
+
+/** The in-page nav: a sticky list of links on a wide screen, a select on a phone. */
+function MethodsNav({ active, onGo }) {
+  return (
+    <nav className="methods-nav" aria-label="Sources and methods sections">
+      <ul className="methods-nav-list">
+        {METHOD_SECTIONS.map(([id, title]) => (
+          <li key={id}>
+            <a
+              href={`#${id}`}
+              aria-current={active === id ? "location" : undefined}
+              onClick={(event) => {
+                if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+                event.preventDefault();
+                onGo(id);
+              }}
+            >
+              {title}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <label className="methods-nav-select">
+        <span className="policy-sr-only">Jump to section</span>
+        <select value={active} onChange={(event) => onGo(event.target.value)}>
+          {METHOD_SECTIONS.map(([id, title]) => (
+            <option key={id} value={id}>
+              {title}
+            </option>
+          ))}
+        </select>
+      </label>
+    </nav>
+  );
+}
+
+/** The section in view, for the nav's highlight (the first, without IntersectionObserver). */
+function useActiveSection() {
+  const [active, setActive] = useState(METHOD_SECTIONS[0][0]);
+  useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") return undefined;
+    const seen = new Map();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) seen.set(entry.target.id, entry.isIntersecting);
+        const first = METHOD_SECTIONS.find(([id]) => seen.get(id));
+        if (first) setActive(first[0]);
+      },
+      { rootMargin: "-140px 0px -55% 0px" },
+    );
+    for (const [id] of METHOD_SECTIONS) {
+      const element = document.getElementById(id);
+      if (element) observer.observe(element);
+    }
+    return () => observer.disconnect();
+  }, []);
+  return [active, setActive];
+}
+
+/** Open another view of the dashboard in place (App listens). */
+function openView(tab) {
+  window.dispatchEvent(new CustomEvent(OPEN_VIEW_EVENT, { detail: { tab } }));
+}
+
+/** 2016-19 against the longer windows, counted from the heat-map files. */
+function useWindowLines() {
   const files = [
     useDataFile(FILES.heatmap(HEATMAP_TABS[0]), PARSE.heatmap),
     useDataFile(FILES.heatmap(HEATMAP_TABS[1]), PARSE.heatmap),
@@ -86,238 +179,311 @@ function BaselineWindows() {
     useDataFile(FILES.heatmap(HEATMAP_TABS[5]), PARSE.heatmap),
   ];
   const ready = files.filter((f) => f.status === "ready" && f.rows).map((f) => f.rows);
-  const base = baselineLabel(DEFAULT_BASELINE);
-  const lines = ["2015-19", "2010-19"].map((win) => ({ win, ...windowShift(ready, win) })).filter((l) => l.shaded > 0);
+  const loading = files.some((f) => f.status === "loading");
+  const lines = ["2015-19", "2010-19"].map((win) => ({ win, ...windowShift(ready, win) }));
+  return { lines, loading };
+}
+
+function BaselineCompare({ lines, loading, base }) {
   return (
     <>
-      <p>
-        Advanced options on each heat map compare every value with its 2015-19 or 2010-19 average in place of {base}. A longer window takes in
-        more years, so its standard deviation is usually larger and the same value sits fewer standard deviations from the average: shades
-        mostly get paler. The 2010-19 window also takes in 2010 to 2014, when unemployment, inflation, gilt yields and mortgage rates were mostly
-        higher than in 2016-19, so its averages differ too, and a few values move to the other side of the average.
+      <ul className="methods-windows" aria-label="Baseline windows compared">
+        <li className="methods-window is-default">
+          <span className="methods-window-head">
+            <span className="methods-window-name">{base}</span>
+            <span className="methods-tag is-planned">Default</span>
+          </span>
+          <span className="methods-window-note">The last four years before the pandemic</span>
+        </li>
+        {lines.map((l) => (
+          <li key={l.win} className="methods-window">
+            <span className="methods-window-head">
+              <span className="methods-window-name">{l.win}</span>
+            </span>
+            {l.shaded > 0 ? (
+              <>
+                <span className="methods-window-stats">
+                  <span className="methods-stat-chip">{l.paler} paler</span>
+                  <span className="methods-stat-chip">{l.darker} darker</span>
+                  <span className="methods-stat-chip">{l.flipped} flip</span>
+                </span>
+                <span className="methods-window-note">Of {l.shaded} shaded latest readings</span>
+              </>
+            ) : (
+              <span className="methods-window-note">{loading ? "Counting…" : "No comparison yet"}</span>
+            )}
+          </li>
+        ))}
+      </ul>
+      <p className="methods-line">
+        Longer windows have a wider spread, so the same value sits fewer standard deviations from its average and most shades get paler.{" "}
+        <InfoTip
+          label="Longer baseline windows"
+          content={
+            <>
+              &ldquo;Flip&rdquo; means a reading moves to the other side of the average. The 2010-19 window also takes in 2010 to 2014, when
+              unemployment, inflation, gilt yields and mortgage rates were mostly higher than in {base}, so its averages differ too.
+              &ldquo;Reset to baseline&rdquo; returns to {base} with shading on.
+            </>
+          }
+        />
       </p>
-      {lines.length > 0 && (
-        <ul>
-          {lines.map((l) => (
-            <li key={l.win}>
-              {l.win}: of the {l.shaded} shaded latest readings, {l.paler} move to a paler step, {l.darker} to a darker step and {l.flipped} to the
-              other side of the average.
-            </li>
-          ))}
-        </ul>
-      )}
-      <p>&ldquo;Reset to baseline&rdquo; returns to {base} with shading on.</p>
+      <p className="methods-line">
+        <a
+          className="methods-link"
+          href="?tab=prices"
+          onClick={(event) => {
+            if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+            event.preventDefault();
+            openView("prices");
+          }}
+        >
+          Advanced options on each heat map
+          <ArrowRight size={14} aria-hidden="true" />
+        </a>
+      </p>
     </>
   );
 }
 
-/** One text card on the methods tab: a title and its body. */
-function MethodCard({ id, title, children }) {
+/** A small fact with an icon: "Last checked", "17 Dec 2026". */
+function IconStat({ icon: Icon, label, value }) {
   return (
-    <div id={id} className="ls-card method-card">
-      <div className="chart-header">
-        <h3>
-          <span className="title-text">{title}</span>
-        </h3>
-      </div>
-      <div className="method-body">{children}</div>
-    </div>
-  );
-}
-
-/** The registry table: one row per series file, from the files themselves. */
-export function SeriesRegistryTable({ registry, sources = {} }) {
-  if (!registry.length) {
-    return <p>The list of series appears here once the data job has written its files.</p>;
-  }
-  return (
-    <div className="ls-table-wrapper method-registry">
-      <table className="ls-table">
-        <caption className="policy-sr-only">Every series on the dashboard, with its source</caption>
-        <thead>
-          <tr>
-            <th scope="col">Series</th>
-            <th scope="col">Publisher</th>
-            <th scope="col">Dataset and ID</th>
-            <th scope="col">Frequency</th>
-            <th scope="col">Typical lag</th>
-            <th scope="col">Shown as</th>
-            <th scope="col">Data through</th>
-            <th scope="col">Next release</th>
-            <th scope="col">Licence</th>
-            <th scope="col">Endpoint</th>
-          </tr>
-        </thead>
-        <tbody>
-          {registry.map((s) => {
-            const src = s.source ?? {};
-            const status = sources[s.id]?.status;
-            return (
-              <tr key={s.id}>
-                <th scope="row">
-                  {s.label ?? s.id}
-                  {status === "stale" && <span className="card-stale"> Not updated since {formatDate(sources[s.id]?.last_release)}</span>}
-                </th>
-                <td>{src.publisher ?? "—"}</td>
-                <td>{[src.dataset, src.series_id].filter(Boolean).join(" ") || "—"}</td>
-                <td>{FREQUENCY[s.frequency] ?? s.frequency ?? "—"}</td>
-                <td>{releaseLag(s) ?? "—"}</td>
-                <td>
-                  {s.transform_label ?? TRANSFORM[s.transform] ?? s.transform ?? "—"}
-                  {(s.transform ?? "level") === "level" && s.unit && unitWords(s.unit) ? `, ${unitWords(s.unit)}` : ""}
-                </td>
-                <td>{s.data_through ? formatPeriod(s.data_through, { short: true }) : "—"}</td>
-                <td>{s.release?.next_release ? formatDate(String(s.release.next_release)) : "—"}</td>
-                <td>
-                  {LICENCE[src.licence] ? (
-                    // Short in the table, so the endpoint has room; in full on hover and for screen readers
-                    <abbr title={LICENCE[src.licence]}>OGL v3.0</abbr>
-                  ) : (
-                    src.licence ?? "—"
-                  )}
-                </td>
-                <td className="method-endpoint">
-                  {src.url ? (
-                    <a href={String(src.url)} target="_blank" rel="noreferrer">
-                      <code>{String(src.url)}</code>
-                    </a>
-                  ) : (
-                    "—"
-                  )}
-                </td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
+    <div className="methods-icon-stat">
+      <span className="methods-icon-stat-icon" aria-hidden="true">
+        <Icon size={16} strokeWidth={1.75} />
+      </span>
+      <span className="methods-icon-stat-text">
+        <span className="methods-icon-stat-label">{label}</span>
+        <span className="methods-icon-stat-value">{value ?? "—"}</span>
+      </span>
     </div>
   );
 }
 
 /**
- * The Sources and methods tab (PLAN.md section 4): what the dashboard
- * shows, the baseline and colour rule (with the heat map's legend), every
- * series from the registry (the series files' own metadata, read at
- * build), how Updated and Data through are set, the model versions and
- * revisions, the release calendar and the glossary.
+ * The Sources and methods tab (PLAN.md section 4): an in-page nav, then a
+ * card for each part: what the dashboard shows, how to read its colours,
+ * the baseline windows, every series (the series files' own metadata,
+ * read at build), updates and the release calendar, revisions and model
+ * versions, what is left out, the glossary and the all-data downloads
+ * (offered only here).
+ *
+ * @param {Object} props
+ * @param {{excel?: string|null, csv?: string|null}} [props.files] - The all-data files, once published
+ * @param {{label: string, date?: string}|null} [props.latest] - The newest release the tracker holds (manifest.latest_release)
  */
-export default function MethodsContent() {
-  const { registry, updated, checked } = useRegistry();
+export default function MethodsContent({ files = null, latest: latestProp = null }) {
+  const { registry = [], updated, checked } = useRegistry();
+  const { releases = [], notes = [], today, status: calendarStatus } = useReleases();
   const manifest = useManifest();
-  const calendar = useDataFile(FILES.calendar, PARSE.calendar);
-  const pe = manifest?.policyengine;
+  const latest = latestProp ?? manifest?.latest_release ?? null;
   const base = baselineLabel(DEFAULT_BASELINE);
-  const terms = Object.entries(GLOSSARY);
+  const [active, setActive] = useActiveSection();
+  const onGo = (id) => {
+    setActive(id);
+    goTo(id);
+  };
+
+  // Every series
+  const rows = useMemo(() => seriesRows(registry, { releases, today }), [registry, releases, today]);
+  const [view, setView] = useState(DEFAULT_VIEW);
+
+  // Baselines
+  const { lines, loading } = useWindowLines();
+
+  // Updates and releases
+  const [releasePublisher, setReleasePublisher] = useState("all");
+  const releaseOptions = useMemo(() => chipOptions(releases, "publisher"), [releases]);
+  const shownReleases = releasePublisher === "all" ? releases : releases.filter((r) => r.publisher === releasePublisher);
+  const held = newestInTracker(releases);
+  const newestEntry = registry.reduce(
+    (a, b) => (b.release?.last_release && (!a || String(b.release.last_release) > String(a.release.last_release)) ? b : a),
+    null,
+  );
+  const newest = latest?.label
+    ? [latest.label, latest.date && formatDate(latest.date)].filter(Boolean).join(", ")
+    : held
+      ? `${held.label}, ${formatDate(held.date)}`
+      : newestEntry
+        ? `${displayLabel(newestEntry, newestEntry.id)}, ${formatDate(String(newestEntry.release.last_release))}`
+        : null;
+
+  // What's not included, the glossary, the model
+  const left = leftOut(manifest?.excluded);
+  const [glossaryQuery, setGlossaryQuery] = useState("");
+  const pe = manifest?.policyengine;
+  const versions = [pe?.version && `PolicyEngine ${pe.version}`, pe?.policyengine_uk && `PolicyEngine UK ${pe.policyengine_uk}`].filter(Boolean);
+
+  const card = (id, props, children) => (
+    <MethodCard id={id} title={TITLES[id]} icon={ICONS[id]} {...props}>
+      {children}
+    </MethodCard>
+  );
+
   return (
-    <div className="results-container">
-      <section className="report-section methods-grid" aria-label="Sources and methods">
-        <MethodCard id="method-shows" title="What the dashboard shows">
-          <p>
-            The dashboard tracks UK prices, jobs, pay and incomes, output and spending, money and housing, and the public finances, from official
-            statistics. Each tab opens with a heat map of its measures, then a chart for each group of them.
-          </p>
-          <p>
-            It reports the figures as published. It does not forecast, and it does not rate a figure as good or bad. The Households tab adds
-            PolicyEngine UK calculations of benefit uprating, the triple lock and fiscal drag.
-          </p>
-        </MethodCard>
-        <MethodCard id="method-not-shown" title="What the dashboard does not show">
-          <ul>
-            <li>
-              The Ofgem energy price cap and the National Living Wage&apos;s bite (its share of median pay): neither has a machine-readable source
-              yet. Both are planned for version 1.1.
-            </li>
-            <li>The OBR&apos;s monthly borrowing profile: no published source was found. Version 1.1.</li>
-            <li>
-              Company incorporations: each quarterly Companies House file holds only the latest 6 months, so there is no history for a change on a
-              year earlier or a 2016-19 average.
-            </li>
-            <li>GfK consumer confidence and the S&amp;P Global PMIs: both need a paid licence.</li>
-            <li>
-              Nowcasts: version 1 has no estimate of figures not yet published, such as real household income or poverty by income decile this
-              year. These are planned for version 2.
-            </li>
-          </ul>
-        </MethodCard>
-        <MethodCard id="method-baseline" title="The baseline and colour rule">
-          <p>
-            Each value is compared with its own average over {base} ({formatPeriod(DEFAULT_BASELINE.start)} to {formatPeriod(DEFAULT_BASELINE.end)}),
-            the last four years before the pandemic. The distance is measured in standard deviations of the {base} values: z = (value − average) ÷
-            standard deviation.
-          </p>
-          <p>
-            Series that start after 2016 use the years they have and carry a &ldquo;Short baseline&rdquo; flag. Series with fewer than 24 monthly or 8
-            quarterly values before 2020 are not shaded.
-          </p>
-          <HeatMapLegend baseline={DEFAULT_BASELINE} />
-        </MethodCard>
-        <MethodCard id="method-windows" title="Other baseline windows">
-          <BaselineWindows />
-        </MethodCard>
-        <MethodCard id="method-series" title="Every series">
-          <SeriesRegistryTable registry={registry} sources={manifest?.sources ?? {}} />
-        </MethodCard>
-        <MethodCard id="method-dates" title="Updated and Data through">
-          <p>
-            &ldquo;Updated&rdquo; is when the data job last changed a data file{updated ? ` (${updated})` : ""}. The job checks every source each
-            weekday{checked ? `; it last ran without error on ${checked}` : ""}.
-          </p>
-          <p>
-            &ldquo;Data through&rdquo; is the latest period with a published value. A card that plots series ending in different periods names the
-            latest and the earliest. A source is marked &ldquo;Not updated since&rdquo; when its expected release has passed by two working days
-            with no new value.
-          </p>
-        </MethodCard>
-        <MethodCard id="method-versions" title="Model versions and revisions">
-          <p>
-            {pe?.version || pe?.policyengine_uk
-              ? `The household figures use PolicyEngine ${pe.version ?? ""}${pe.policyengine_uk ? ` with PolicyEngine UK ${pe.policyengine_uk}` : ""}.`
-              : "The household figures name the PolicyEngine UK version they use once they are published."}
-          </p>
-          <p>
-            Publishers revise figures after first release. The dashboard shows the latest published values, except where a rule uses the figure
-            published at the time. Benefit uprating and the triple lock use September CPI as first published in October. The triple lock&apos;s
-            earnings input is May to July average weekly earnings growth as published in ONS&apos;s October release, the figure DWP uses.
-          </p>
-        </MethodCard>
-        <MethodCard id="method-calendar" title="Release calendar">
-          {calendar.rows?.releases?.length ? (
-            <ul className="method-calendar">
-              {calendar.rows.releases.map((r) => (
-                <li key={r.id}>
-                  <span className="method-calendar-date">{formatDate(r.date)}</span> {r.label}
-                  {r.publisher ? ` (${r.publisher})` : ""}
+    <div className="results-container methods-page">
+      <div className="methods-layout">
+        <MethodsNav active={active} onGo={onGo} />
+        <div className="charts-stack methods-sections">
+          {card(
+            "method-shows",
+            { lead: `UK official statistics, as published, each against its own ${base} average.` },
+            <IconList
+              items={[
+                { key: "topics", icon: Database, text: "Prices, jobs, pay and incomes, growth and spending, money and housing, and the public finances." },
+                { key: "layout", icon: LayoutGrid, text: "Each tab opens with a heat map of its measures, then a chart for each group of them." },
+                { key: "neutral", icon: Scale, text: "Figures as published: no forecasts, and no figure rated good or bad." },
+                {
+                  key: "households",
+                  icon: Calculator,
+                  text: "The Households tab adds PolicyEngine UK calculations of benefit uprating, the triple lock and fiscal drag.",
+                },
+              ]}
+            />,
+          )}
+
+          {card(
+            "method-baseline",
+            { lead: `Each value is compared with its own ${base} average, the last four years before the pandemic.` },
+            <>
+              <div className="methods-formula" role="math" aria-label={`z equals the value minus the ${base} average, divided by the ${base} standard deviation`}>
+                z = (value − {base} average) ÷ {base} standard deviation
+              </div>
+              <LegendBox label="Colour scale" className="methods-legend">
+                <DeviationScale label={base} />
+              </LegendBox>
+              <p className="methods-line methods-neutral">
+                Neither colour is good or bad: it shows only the distance from the average.{" "}
+                <InfoTip
+                  label="How the colours deepen"
+                  content="Each tile's colour deepens smoothly with the distance, up to 3 standard deviations either way, and is near-white at the average. Text turns white on the deepest tiles so every value stays readable."
+                />
+              </p>
+              <IconList
+                items={[
+                  { key: "short", icon: Ruler, text: "Short baseline: a series that starts after 2016 uses the years it has, and is flagged." },
+                  { key: "unshaded", icon: SquareStack, text: "Not shaded: fewer than 24 monthly or 8 quarterly values before 2020." },
+                ]}
+              />
+            </>,
+          )}
+
+          {card(
+            "method-windows",
+            {
+              lead: "Each heat map can also compare values with a 2015-19 or 2010-19 average.",
+              download: { csv: () => baselinesCsv(lines.filter((l) => l.shaded > 0)) },
+            },
+            <BaselineCompare lines={lines} loading={loading} base={base} />,
+          )}
+
+          {card(
+            "method-series",
+            {
+              lead: "Every series on the dashboard, with its source and release dates.",
+              download: { csv: () => seriesCsv(seriesView(rows, view).rows), image: false },
+            },
+            <SeriesTable rows={rows} view={view} onView={setView} />,
+          )}
+
+          {card(
+            "method-calendar",
+            {
+              lead: "The tracker checks every source each morning at 07:20 and again shortly after each scheduled release; new data goes live once all checks pass.",
+              download: { csv: () => releasesCsv(shownReleases, today), image: false },
+            },
+            <>
+              <div className="methods-icon-stats">
+                <IconStat icon={RefreshCw} label="Last checked" value={checked} />
+                <IconStat icon={Clock} label="Last update" value={updated} />
+                <IconStat icon={ChartColumn} label="Newest data" value={newest} />
+              </div>
+              <ReleasesTimeline
+                releases={shownReleases}
+                total={releases.length}
+                publisherOptions={releaseOptions}
+                publisher={releasePublisher}
+                onPublisher={setReleasePublisher}
+                today={today}
+                status={calendarStatus}
+              />
+              {notes.map((n) => (
+                <p key={`${n.publisher}-${n.label}`} className="methods-line methods-note">
+                  {n.note}
+                </p>
+              ))}
+            </>,
+          )}
+
+          {card(
+            "method-versions",
+            {},
+            <div className="methods-mini-cards">
+              <div className="methods-mini-card">
+                <h4>
+                  <History size={16} aria-hidden="true" />
+                  Revisions
+                </h4>
+                <ul className="methods-bullets">
+                  <li>The latest published values, revisions included.</li>
+                  <li>
+                    Except where a rule uses the first-published figure: September CPI and the triple lock&apos;s earnings figure.{" "}
+                    <InfoTip
+                      label="First-published figures"
+                      content="Benefit uprating and the triple lock use September CPI as first published in October. The triple lock's earnings input is May to July average weekly earnings growth as published in ONS's October release, the figure DWP uses."
+                    />
+                  </li>
+                </ul>
+              </div>
+              <div className="methods-mini-card">
+                <h4>
+                  <Calculator size={16} aria-hidden="true" />
+                  Model
+                </h4>
+                <p className="methods-line">The Households tab&apos;s figures come from PolicyEngine UK.</p>
+                {versions.length ? (
+                  <p className="methods-version-chips">
+                    {versions.map((v) => (
+                      <span key={v} className="methods-tag">
+                        {v}
+                      </span>
+                    ))}
+                  </p>
+                ) : (
+                  <p className="methods-line">The versions appear here once the household figures are published.</p>
+                )}
+              </div>
+            </div>,
+          )}
+
+          {card(
+            "method-not-shown",
+            { lead: "Series the tracker leaves out for now, and why.", download: { csv: () => leftOutCsv(left) } },
+            <ul className="methods-left-out">
+              {left.map((item) => (
+                <li key={item.id}>
+                  <span className="methods-left-out-name">{item.name}</span>
+                  <span className={`methods-tag${/^Planned/.test(item.tag) ? " is-planned" : ""}`}>{item.tag}</span>
+                  <span className="methods-left-out-reason">{item.reason}</span>
                 </li>
               ))}
-            </ul>
-          ) : (
-            <p>
-              {calendar.status === "loading"
-                ? "Loading release dates…"
-                : calendar.status === "error"
-                  ? "Release dates could not be loaded. Try reloading the page."
-                  : calendar.status === "ready"
-                    ? "No releases are scheduled in the next few weeks."
-                    : "Release dates appear here once the calendar file is published."}
-            </p>
+            </ul>,
           )}
-          {(calendar.rows?.notes ?? []).map((n) => (
-            <p key={`${n.publisher}-${n.label}`}>{n.note}</p>
-          ))}
-        </MethodCard>
-        <MethodCard id="method-glossary" title="Glossary">
-          {terms.length ? (
-            <dl className="method-glossary">
-              {terms.map(([key, { term, meaning }]) => (
-                <div key={key} id={`term-${key}`}>
-                  <dt>{term}</dt>
-                  <dd>{meaning}</dd>
-                </div>
-              ))}
-            </dl>
-          ) : null}
-        </MethodCard>
-      </section>
+
+          {card(
+            "method-glossary",
+            { download: { csv: () => glossaryCsv(GLOSSARY_TERMS.filter((t) => termMatches(t, glossaryQuery))) } },
+            <GlossaryList query={glossaryQuery} onQuery={setGlossaryQuery} />,
+          )}
+
+          {card(
+            "method-downloads",
+            { iconNode: <Download size={18} aria-hidden="true" />, lead: "Every series in one file: the only place to download all the data at once." },
+            <AllDataLinks files={allDataFiles(files, manifest?.files)} />,
+          )}
+        </div>
+      </div>
     </div>
   );
 }

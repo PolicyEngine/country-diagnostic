@@ -1,0 +1,69 @@
+import { CircleSlash } from "lucide-react";
+import InfoTip from "../InfoTip";
+import { releaseDay } from "../cards/CardFoot";
+import { useNextRelease } from "../../utils/releases";
+import { useRegistry } from "../../utils/registryContext";
+import { displayLabel } from "../../utils/displayLabels";
+import { formatPeriod } from "../../utils/periods";
+import { baselineNote, rowCaveats, sourceText, unitLabel } from "./heatmapRows";
+
+// Stops a click or key on the info icon reaching the row (which opens its history)
+const stop = (event) => event.stopPropagation();
+
+/** The not-coloured mark: a small crossed circle, the same in the row and the legend. */
+export function NoBaselineMark({ size = 13 }) {
+  return <CircleSlash className="heatmap-nobase" size={size} strokeWidth={1.75} aria-hidden="true" />;
+}
+
+/**
+ * A row's name in the heat map: the short name on one line (ellipsis),
+ * a "P" badge when its latest value is provisional, the not-coloured mark
+ * when it has no pre-2020 baseline, and an info icon whose tooltip holds
+ * the rest: the full label, unit, source, baseline, status, typical lag,
+ * next release, the last 12 months in words and the dates.
+ *
+ * @param {Object} props
+ * @param {Object} props.row - The heat map row
+ * @param {Object} props.group - Its group ({id, label})
+ * @param {{start: string, end: string}} props.baseline
+ * @param {boolean} props.coloured - Whether the row has a baseline to colour by
+ * @param {boolean} props.provisional
+ * @param {string|null} props.spark - "from 3.4% in December 2025 to 3.6% in October 2026"
+ * @param {number} props.months - How many months the grid shows
+ * @param {Object|null} props.manifest
+ */
+export default function HeatMapRowName({ row, group, baseline, coloured, provisional, spark, months, manifest }) {
+  const { registry = [], updated } = useRegistry();
+  const next = useNextRelease([row.series]);
+  const entry = registry.find((e) => e.id === row.series) ?? null;
+  const caveats = rowCaveats(row, baseline, manifest);
+  const through = row.data_through_label ?? (row.data_through || row.latest?.period ? formatPeriod(row.data_through ?? row.latest?.period) : null);
+  const dates = [through && `Data through ${through}`, updated && `Updated ${updated}`].filter(Boolean).join(" · ");
+  const content = [
+    ["Measure", row.label],
+    ["Group", group?.label],
+    ["Unit", unitLabel(row.unit)],
+    ["Source", sourceText(row.source ?? entry?.source)],
+    ["Baseline", baselineNote(row, baseline)],
+    ["Status", caveats.status],
+    ["Note", caveats.notes],
+    ["Typical lag", entry?.typical_lag ?? null],
+    ["Next release", next ? `${next.label}, ${releaseDay(next, { long: true })}` : null],
+    [`Last ${months} months`, spark ? spark.charAt(0).toUpperCase() + spark.slice(1) : null],
+    ["Dates", dates || null],
+  ];
+  return (
+    <span className="row-name heatmap-row-name">
+      <span className="row-name-text">{displayLabel(row)}</span>
+      {provisional && (
+        <span className="row-badge" aria-hidden="true">
+          P
+        </span>
+      )}
+      {!coloured && <NoBaselineMark />}
+      <span className="heatmap-row-info" onClick={stop} onKeyDown={stop}>
+        <InfoTip label={row.label} content={content} />
+      </span>
+    </span>
+  );
+}

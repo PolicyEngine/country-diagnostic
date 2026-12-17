@@ -18,10 +18,9 @@ jobs:
       - run: bun run test
       - run: bun run build
 
-  # Data pipeline checks. The job names are the required status checks for
-  # data-refresh PRs (plan.yaml precomputed.schedule.auto_merge): schema,
-  # sanity-bounds, stale-data, build (the frontend job above), tests (ruff +
-  # pytest) and data-only.
+  # Data pipeline checks on code changes. The scheduled refresh
+  # (refresh-data.yml) runs these same checks in its own job before it
+  # commits data to main, so its commits need no CI run of their own.
   schema:
     name: schema
     runs-on: ubuntu-latest
@@ -63,17 +62,3 @@ jobs:
       - run: uv run ruff check pipeline
       - run: uv run ruff format --check pipeline
       - run: uv run pytest
-
-  data-only:
-    name: data-only
-    # Only data-refresh PRs must touch nothing but public/data; on any other
-    # PR the job is skipped, which a required check treats as passing.
-    if: github.event_name == 'pull_request' && github.head_ref == 'data/refresh'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - uses: astral-sh/setup-uv@v6
-      - run: uv sync --locked
-      - run: uv run country-diagnostic-data validate --check data-only --base-ref origin/main

@@ -1,8 +1,9 @@
 # UK economy tracker: data pipeline
 
 Python package `country_diagnostic_data` (source in `pipeline/`). It fetches
-public statistics, builds `public/data/`, and runs the checks CI requires on a
-data-refresh pull request. The page reads only the committed files in
+public statistics, builds `public/data/`, and runs the checks the scheduled
+refresh (`.github/workflows/refresh-data.yml`) passes before it commits the data
+straight to `main`. The page reads only the committed files in
 `public/data/`; nothing is fetched in the browser.
 
 ```sh
@@ -20,7 +21,8 @@ make test-python   # ruff + pytest (fixtures only, no network)
 | `country-diagnostic-data build` | Fetch (a cache younger than 3 hours is reused) and write `public/data/` |
 | `country-diagnostic-data households` | Benefit uprating and triple lock (`policyengine[uk]`) -> `households.json` |
 | `country-diagnostic-data validate` | `--check schema`, `sanity-bounds`, `stale-data`, `data-only` |
-| `country-diagnostic-data pr-body --summary s.json` | Markdown summary for the data-refresh PR |
+| `country-diagnostic-data refresh-commit` | What a refresh changed (`kind`: data, checked or none) and its commit message, for the refresh workflow |
+| `PYTHONPATH=pipeline python3 -m country_diagnostic_data.due "<cron>"` | Whether a scheduled refresh slot should run (standard library only; the workflow's gate) |
 
 `--offline` uses the cache only; `--only cpi,unemp_rate` limits a run;
 `--today YYYY-MM-DD` freezes the clock.
@@ -59,7 +61,7 @@ make test-python   # ruff + pytest (fixtures only, no network)
 - **Files change only when the data change**: each JSON file carries a
   `content_hash` that leaves out run timestamps; the Excel and CSV downloads
   are byte-for-byte reproducible. `manifest.updated` moves only when data moved.
-- **Review flags** (in `manifest.flags`) block auto-merge until acknowledged:
+- **Review flags** (in `manifest.flags`) block the refresh until acknowledged:
   a latest |z| above 6 when none of the previous 12 observations was, a jump
   above 5 baseline SDs of monthly changes, a revision above 0.3 pp (rates) or
   1% (levels) to an observation more than 3 months old, and the D7G7/D7BT and

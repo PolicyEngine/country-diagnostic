@@ -1,3 +1,4 @@
+import { Link2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import TitleIcon from "./TitleIcon";
 import Tip from "./Tip";
@@ -76,8 +77,9 @@ function SectionHeading({ title, subtitle, id, icon, className = "" }) {
               onClick={copyLink}
               aria-label={copied ? "Link copied" : `Copy a link to “${title}”`}
             >
-              {/* "#" or "Copied" is drawn by CSS, so the heading's text stays
-                  its title and subtitle */}
+              {/* A link icon, or "Copied" drawn by CSS, so the heading's
+                  text stays its title and subtitle */}
+              {!copied && <Link2 size={16} aria-hidden="true" />}
             </a>
             </Tip>
           )}

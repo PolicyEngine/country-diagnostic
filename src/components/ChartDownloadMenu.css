@@ -16,16 +16,17 @@
   font-size: var(--fs-caption);
   font-weight: 500;
   color: var(--pe-gray-600);
-  background: var(--pe-surface);
-  border: 1px solid var(--pe-gray-300);
-  border-radius: 6px;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
   cursor: pointer;
 }
 
+/* Quiet: no frame until hovered or open */
 .chart-download-button:hover,
 .chart-download-button[aria-expanded="true"] {
   color: var(--pe-teal-700);
-  border-color: var(--pe-teal-500);
+  background: var(--pe-gray-100);
 }
 
 .chart-download-menu {

@@ -109,3 +109,87 @@ describe("TimeSeriesCard", () => {
     expect(within(table).getAllByRole("row")).toHaveLength(ROWS.length + 1);
   });
 });
+
+describe("line chart axes", () => {
+  it("fits the y axis to the data with round ticks, not from zero", async () => {
+    const { lineAxis } = await import("./HistoryChart");
+    expect(lineAxis([85.1, 92.4, 97.8])).toEqual({ domain: [85, 100], ticks: [85, 90, 95, 100] });
+    expect(lineAxis([81.3, 99.2])).toEqual({ domain: [80, 100], ticks: [80, 85, 90, 95, 100] });
+    expect(lineAxis([3.6, 8.1]).ticks[0]).toBeGreaterThan(0);
+    expect(lineAxis([3.6, 8.1], { zero: true }).ticks[0]).toBe(0);
+    // Values either side of zero take zero as a tick
+    expect(lineAxis([-2.1, 4.3]).ticks).toContain(0);
+  });
+
+  it("drops .0 when every tick is whole and sizes the axis to its widest label", async () => {
+    const { tickWidth, wholeTicks } = await import("./HistoryChart");
+    const fmt = wholeTicks([0, 5, 10], (v) => `${v.toFixed(1)}%`);
+    expect([0, 5, 10].map(fmt)).toEqual(["0%", "5%", "10%"]);
+    expect(wholeTicks([0, 2.5, 5], (v) => `${v.toFixed(1)}%`)(5)).toBe("5.0%");
+    expect(tickWidth([0, 100], (v) => `${v}%`)).toBeGreaterThan(tickWidth([0, 5], (v) => `${v}%`));
+  });
+
+  it("leaves off a unit title the ticks already carry, and keeps an index's base", async () => {
+    const { unitTitle } = await import("./HistoryChart");
+    expect(unitTitle("Per cent", [0, 5], (v) => `${v}%`)).toBeNull();
+    expect(unitTitle("£ billion", [0, 50], (v) => `£${v}bn`)).toBeNull();
+    expect(unitTitle("Index, 2019 = 100", [90, 110], String)).toBe("Index, 2019 = 100");
+  });
+
+  it("labels a monthly axis in two levels where it fits, else by year, with labels never touching", async () => {
+    const { monthAxisTicks } = await import("./HistoryChart");
+    const months = [];
+    for (let y = 2021; y <= 2026; y += 1) for (let m = 1; m <= 12; m += 1) months.push(`${y}-${String(m).padStart(2, "0")}`);
+    const five = months.slice(-60);
+    // The plot's width at 1280 (a paired card), 1024, 768 and 375
+    for (const plot of [480, 880, 600, 250]) {
+      const { ticks, twoLevel } = monthAxisTicks(five, plot);
+      const per = plot / five.length;
+      const gap = Math.min(...ticks.slice(1).map((t, i) => (five.indexOf(t) - five.indexOf(ticks[i])) * per));
+      expect(gap).toBeGreaterThanOrEqual(twoLevel ? 34 : 40);
+    }
+    expect(monthAxisTicks(five, 480).twoLevel).toBe(true);
+    expect(monthAxisTicks(five, 250).twoLevel).toBe(false);
+    expect(monthAxisTicks(["2025-Q1", "2025-Q2", "2026-Q1"], 400)).toEqual({ ticks: ["2025-Q1", "2026-Q1"], twoLevel: false });
+    expect(monthAxisTicks(["2025", "2026"], 400)).toBeNull();
+  });
+});
+
+describe("chart legends", () => {
+  it("draws one legend box under the plot, from either item shape, and no logo", async () => {
+    const { ChartRows } = await import("./HistoryChart");
+    render(
+      <ChartRows
+        height={200}
+        legendItems={[
+          { label: "Before", color: "currentColor", type: "line", dash: "6 4" },
+          { key: "after", label: "After", colour: "currentColor", kind: "line" },
+        ]}
+      >
+        <svg />
+      </ChartRows>,
+    );
+    expect(document.querySelectorAll(".chart-legend .legend-box")).toHaveLength(1);
+    expect(screen.getByText("Before")).toBeInTheDocument();
+    expect(screen.getByText("After")).toBeInTheDocument();
+    expect(document.querySelector(".chart-logo")).toBeNull();
+  });
+
+  it("keeps the line chips in one legend box with no captions", () => {
+    render(
+      <TimeSeriesCard
+        id="x"
+        title="Inflation"
+        rows={ROWS}
+        series={[
+          { key: "cpi", label: "CPI", title: "CPI, 12-month rate" },
+          { key: "cpih", label: "CPIH", title: "CPIH, 12-month rate" },
+        ]}
+        yFormat={(v) => `${v}%`}
+      />,
+    );
+    expect(document.querySelectorAll(".legend-box")).toHaveLength(1);
+    expect(screen.queryByText(/Show lines|Click to show or hide/)).toBeNull();
+    expect(screen.getByRole("button", { name: "CPI" })).toHaveAttribute("title", "CPI, 12-month rate");
+  });
+});

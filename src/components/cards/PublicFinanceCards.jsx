@@ -1,11 +1,12 @@
 import { useMemo, useState } from "react";
 import ChartCard from "../ChartCard";
 import ViewToggle from "../ViewToggle";
+import LegendBox from "../legend/LegendBox";
 import { HistoryChart, lineLegendItems } from "../charts/HistoryChart";
 import CardState from "./CardState";
-import CardFoot from "./CardFoot";
-import FigureCard from "./FigureCard";
 import { sourceEntry } from "./SeriesCard";
+import { BorrowingBullet, OutturnTable } from "./finance/FinanceVisuals";
+import { bn, forecastSentence, fytdHeadline as headline, monthsInto, outturnSentence, sameMonthShare } from "./finance/financeData";
 import useDataFile from "../../hooks/useDataFile";
 import { useManifest } from "../../hooks/useManifest";
 import { FILES, PARSE } from "../../utils/dataContract";
@@ -14,9 +15,11 @@ import { CHART_COLOURS, fittedAxis } from "../../utils/chartTheme";
 import { financialYearToDate } from "../../utils/transforms";
 import { fyLabel } from "../../utils/format";
 import { formatPeriod, observationLabel, periodOrdinal } from "../../utils/periods";
-import { formatValue, isFlat, unitOf } from "../../utils/values";
+import { isFlat, unitOf } from "../../utils/values";
 import { dataThroughText, staleList, staleSource } from "../../utils/headline";
+import { useReleases } from "../../utils/releases";
 import { DIALS } from "../../utils/views";
+import "./cards.css";
 
 /** A £ series in £ billion: £m files are divided by 1,000. */
 export function inBillions(series) {
@@ -24,25 +27,18 @@ export function inBillions(series) {
   return series.observations.map((o) => ({ ...o, value: o.value == null ? null : o.value * factor }));
 }
 
-const bn = (v) => formatValue(v, "gbp_bn");
-
-
 /**
  * The year-to-date comparison in words: "Borrowing from April to October
- * 2026 was £118.0 billion, £9.2 billion more than in the same months of
- * 2025-26." Within 1% reads "broadly the same as".
+ * 2026 was £118.0bn, £9.2bn more than a year earlier." Within 1% reads
+ * "about the same as a year earlier".
  */
-export function fytdHeadline(rows, years, lastMonthLabel) {
-  if (years.length < 1) return null;
-  const year = years.at(-1);
-  const filled = rows.filter((r) => r[year] != null);
-  if (!filled.length) return null;
-  const now = filled.at(-1)[year];
-  const before = filled.at(-1)[year - 1];
-  const first = `Borrowing from April to ${lastMonthLabel} was ${bn(now)}`;
-  if (before == null) return `${first}.`;
-  if (isFlat(before, now, "gbp_bn", { level: before })) return `${first}, broadly the same as in the same months of ${fyLabel(year - 1)}.`;
-  return `${first}, ${bn(Math.abs(now - before))} ${now > before ? "more" : "less"} than in the same months of ${fyLabel(year - 1)}.`;
+export const fytdHeadline = (rows, years, lastMonthLabel) =>
+  headline(rows, years, lastMonthLabel, (before, now) => isFlat(before, now, "gbp_bn", { level: before }));
+
+/** The OBR's hand-entered calendar note ("No date for the next OBR forecast…"), if any. */
+function useObrNote() {
+  const { notes = [] } = useReleases() ?? {};
+  return notes.find((n) => /OBR|Office for Budget Responsibility/i.test(`${n.publisher ?? ""} ${n.label ?? ""}`))?.note ?? null;
 }
 
 /** Public sector net borrowing so far this financial year against the same months of the last. */
@@ -53,7 +49,7 @@ export function BorrowingYearToDate({ card }) {
   const series = file.rows;
   const { rows, years } = useMemo(() => financialYearToDate(series ? inBillions(series) : []), [series]);
   if (file.status !== "ready" || !series || !years.length) {
-    return <CardState title={card.title} status={file.status === "ready" ? "missing" : file.status} line={card.line} />;
+    return <CardState title={card.title} icon={card.icon} status={file.status === "ready" ? "missing" : file.status} line={card.line} />;
   }
   const shownYears = years.slice(-2);
   const last = series.observations.filter((o) => o.value != null).at(-1);
@@ -69,6 +65,7 @@ export function BorrowingYearToDate({ card }) {
     buildChartCsv({
       title: card.title,
       units: "£ billion, cumulative from April",
+      licence: series.source?.licence ?? null,
       columns: [{ key: "month", label: "Month" }, ...lines.map((l) => ({ key: l.key, label: l.name, decimals: 1 }))],
       rows: data,
     });
@@ -76,33 +73,36 @@ export function BorrowingYearToDate({ card }) {
     <ChartCard
       id={card.id}
       title={card.title}
-      subtitle={card.subtitle}
+      icon={card.icon}
       summary={fytdHeadline(rows, years, formatPeriod(last.period))}
       viewToggle={<ViewToggle value={view} onChange={setView} name={card.title} />}
       download={{ filename: card.id, csv, legendItems: lineLegendItems(lines) }}
-      foot={<CardFoot text={dataThroughText([series])} stale={staleList([series], manifest)} />}
+      dates={{ text: dataThroughText([series]), stale: staleList([series], manifest), series: [series.id ?? card.series] }}
       info={{
-        shows: card.line,
-        how: ["Each month's borrowing added up from April, the start of the financial year."],
+        shows: "Public sector net borrowing excluding public sector banks, added up month by month from April, this financial year and last.",
+        read: ["The solid line is this financial year; the dashed line the same months of last year."],
+        how: ["Each month's borrowing added up from April, the start of the financial year. Not seasonally adjusted."],
         caveats: ["Monthly borrowing is first published as an estimate and revised for several months, most for the latest month."],
         sources: [sourceEntry(series)],
       }}
     >
       {view === "table" ? (
         <div className="chart-plot ls-table-wrapper">
-          <table className="ls-table">
+          <table className="data-table">
             <thead>
               <tr>
-                <th>Month</th>
+                <th scope="col">Month</th>
                 {lines.map((l) => (
-                  <th key={l.key}>{l.name}</th>
+                  <th key={l.key} scope="col">
+                    {l.name}
+                  </th>
                 ))}
               </tr>
             </thead>
             <tbody>
               {data.map((r) => (
                 <tr key={r.month}>
-                  <td>{r.month}</td>
+                  <th scope="row">{r.month}</th>
                   {lines.map((l) => (
                     <td key={l.key}>{r[l.key] == null ? "—" : bn(r[l.key])}</td>
                   ))}
@@ -112,7 +112,10 @@ export function BorrowingYearToDate({ card }) {
           </table>
         </div>
       ) : (
-        <HistoryChart data={data} series={lines} xKey="month" xFormat={String} yFormat={(v) => `£${v}bn`} tooltipFormat={bn} yLabel="£ billion" yDomain={axis.domain} yTicks={axis.ticks} />
+        <>
+          <HistoryChart data={data} series={lines} xKey="month" xFormat={String} yFormat={(v) => `£${v}bn`} tooltipFormat={bn} yDomain={axis.domain} yTicks={axis.ticks} legend={false} />
+          <LegendBox items={lines.map((l) => ({ key: l.key, label: l.name, colour: l.colour, kind: l.dash ? "dash" : "line", dash: l.dash }))} label={`${card.title} legend`} />
+        </>
       )}
     </ChartCard>
   );
@@ -120,30 +123,34 @@ export function BorrowingYearToDate({ card }) {
 
 /**
  * Borrowing so far this year beside the OBR's latest forecast for the
- * whole year: the pipeline's figures (obr_comparison.json `psnb`) when
- * published, else the series summed from April and the vintages file's
- * latest forecast.
+ * whole year, as a bullet bar over the year's months: the pipeline's
+ * figures (obr_comparison.json `psnb`) when published, else the series
+ * summed from April and the vintages file's latest forecast. A marker
+ * shows the share of last year's borrowing done by the same month, when
+ * the series has all of last year.
  */
 export function BorrowingAgainstForecast({ card }) {
   const file = useDataFile(FILES.series(card.series), PARSE.series);
   const manifest = useManifest();
   const forecasts = useDataFile(FILES.vintages(card.variable), PARSE.vintages);
   const comparison = useDataFile(FILES.obrComparison, PARSE.obrComparison);
+  const obrNote = useObrNote();
   const series = file.rows;
+  const fytd = useMemo(() => (series ? financialYearToDate(inBillions(series)) : null), [series]);
   const obr = comparison.rows?.psnb ?? null;
   let figures = null;
   if (obr && obr.year_to_date_gbp_bn != null) {
     figures = {
       ytd: obr.year_to_date_gbp_bn,
       full: obr.obr_full_year_gbp_bn ?? null,
-      months: obr.year_to_date_to ? ((Number(obr.year_to_date_to.slice(5, 7)) + 8) % 12) + 1 : null,
+      months: monthsInto(obr.year_to_date_to),
       to: obr.year_to_date_to ? formatPeriod(obr.year_to_date_to) : obr.year_to_date_name,
       year: obr.fiscal_year,
       vintage: comparison.rows.vintage ? formatPeriod(comparison.rows.vintage) : null,
       note: obr.note ?? null,
     };
-  } else if (series) {
-    const { rows, years } = financialYearToDate(inBillions(series));
+  } else if (series && fytd) {
+    const { rows, years } = fytd;
     const year = years.at(-1);
     const filled = rows.filter((r) => r[year] != null);
     const latest = forecasts.rows?.vintages?.at(-1) ?? null;
@@ -162,41 +169,56 @@ export function BorrowingAgainstForecast({ card }) {
     const statuses = [file.status, comparison.status];
     // A failed load is an error, never "coming soon"
     const status = statuses.includes("loading") ? "loading" : statuses.includes("error") ? "error" : "missing";
-    return <CardState title={card.title} status={status} line={card.line} />;
+    return <CardState title={card.title} icon={card.icon} status={status} line={card.line} />;
   }
-  const items = [
-    { key: "ytd", label: `Borrowed, April to ${figures.to}`, value: bn(figures.ytd), sub: figures.months ? `${figures.months} of 12 months` : undefined },
-    {
-      key: "forecast",
-      label: `OBR forecast for ${figures.year}`,
-      value: figures.full == null ? "—" : bn(figures.full),
-      sub: figures.vintage ? `${figures.vintage} forecast` : "Forecast not published yet",
-    },
-  ];
-  const summary =
-    figures.full == null
-      ? `Borrowing from April to ${figures.to} was ${bn(figures.ytd)}.`
-      : `Borrowing from April to ${figures.to} was ${bn(figures.ytd)}, against an OBR forecast of ${bn(figures.full)} for the whole of ${figures.year}.`;
+  // The same month's share of last year, only when the series' latest year is the forecast's
+  const past = fytd && fyLabel(fytd.years.at(-1)) === figures.year ? sameMonthShare(fytd.rows, fytd.years, figures.months) : null;
+  const csv = () =>
+    buildChartCsv({
+      title: card.title,
+      units: "£ billion; per cent; months",
+      columns: [
+        { key: "label", label: "Figure" },
+        { key: "value", label: "Value", decimals: 1 },
+      ],
+      rows: [
+        { label: `Borrowed, April to ${figures.to}, £ billion`, value: figures.ytd },
+        { label: `OBR forecast for ${figures.year}${figures.vintage ? ` (${figures.vintage})` : ""}, £ billion`, value: figures.full },
+        { label: "Months of the year published", value: figures.months },
+        ...(figures.full != null ? [{ label: "Borrowed so far, % of the forecast", value: (figures.ytd / figures.full) * 100 }] : []),
+        ...(past ? [{ label: `${past.year}: % of that year's borrowing done by the same month`, value: past.share }] : []),
+      ],
+    });
   return (
-    <FigureCard
+    <ChartCard
       id={card.id}
       title={card.title}
-      subtitle={card.subtitle}
-      summary={summary}
-      items={items}
-      foot={series ? <CardFoot text={dataThroughText([series])} stale={staleList([series], manifest)} /> : null}
+      icon={card.icon}
+      summary={forecastSentence(figures)}
+      download={{ filename: card.id, csv }}
+      dates={series ? { text: dataThroughText([series]), stale: staleList([series], manifest), series: [series.id ?? card.series] } : { text: `Data through ${figures.to}`, series: [] }}
       info={{
-        shows: card.line,
+        shows: `Public sector net borrowing from April to ${figures.to} against the OBR's forecast for the whole of ${figures.year}.`,
+        read: [
+          "The bar is the borrowing so far; the track ends at the OBR's full-year forecast, marked by the dark line.",
+          past ? `The grey marker is the share of ${past.year}'s borrowing done by the same month.` : null,
+          "The 12 boxes are the months of the financial year; those filled are published.",
+        ],
         caveats: [
-          "Borrowing is not spread evenly through the year, so the months so far are not a fixed share of the full-year forecast.",
+          "Borrowing builds unevenly through the year, so the months so far are not a fixed share of the full-year forecast.",
           figures.note,
-        ].filter(Boolean),
+          obrNote,
+        ],
         sources: [
           ...(series ? [sourceEntry(series)] : []),
-          { label: comparison.rows?.publication ?? "Office for Budget Responsibility, Economic and fiscal outlook", href: "https://obr.uk/" },
+          { label: comparison.rows?.publication ?? `Office for Budget Responsibility, Economic and fiscal outlook${figures.vintage ? `, ${figures.vintage}` : ""}`, href: "https://obr.uk/" },
         ],
       }}
-    />
+    >
+      <div className="chart-plot figure-card-plot">
+        <BorrowingBullet ytd={figures.ytd} full={figures.full} months={figures.months} year={figures.year} past={past} />
+      </div>
+    </ChartCard>
   );
 }
 
@@ -211,23 +233,26 @@ export function ForecastComparisonTable({ card }) {
   const file = useDataFile(FILES.dials, PARSE.dials);
   const manifest = useManifest();
   const comparison = useDataFile(FILES.obrComparison, PARSE.obrComparison);
+  const obrNote = useObrNote();
   const dials = file.rows;
-  const fromFile = (comparison.rows?.rows ?? []).filter((r) => r.outturn != null && r.forecast != null).map((r) => ({
-    key: r.series ?? r.measure,
-    series: r.series ?? null,
-    raw: r.period ?? null,
-    title: r.measure,
-    measure: r.measure,
-    period: r.period_name ?? observationLabel(r),
-    outturn: r.outturn,
-    forecast: r.forecast,
-    unit: r.unit ?? "percent",
-  }));
+  const fromFile = (comparison.rows?.rows ?? [])
+    .filter((r) => r.outturn != null && r.forecast != null)
+    .map((r) => ({
+      key: r.series ?? r.measure,
+      series: r.series ?? null,
+      raw: r.period ?? null,
+      title: r.measure,
+      measure: r.measure,
+      period: r.period_name ?? observationLabel(r),
+      outturn: r.outturn,
+      forecast: r.forecast,
+      forecastSource: r.forecast_source ?? null,
+      unit: r.unit ?? "percent",
+    }));
   const fromDials = DIALS.map((spec) => {
     const dial = dials?.[spec.key] ?? dials?.[spec.series];
     const forecast = dial?.references?.find((r) => r.kind === "obr_forecast" && r.value != null);
     if (!dial || dial.value == null || !forecast) return null;
-    const unit = dial.unit ?? "percent";
     return {
       key: spec.key,
       series: spec.series,
@@ -238,7 +263,7 @@ export function ForecastComparisonTable({ card }) {
       outturn: dial.value,
       forecast: forecast.value,
       forecastLabel: forecast.label ?? "OBR forecast",
-      unit,
+      unit: dial.unit ?? "percent",
     };
   }).filter(Boolean);
   const rows = fromFile.length ? fromFile : fromDials;
@@ -246,7 +271,7 @@ export function ForecastComparisonTable({ card }) {
     const statuses = [file.status, comparison.status];
     // A failed load is an error, never "coming soon"
     const status = statuses.includes("loading") ? "loading" : statuses.includes("error") ? "error" : "missing";
-    return <CardState title={card.title} status={status} line={card.line} />;
+    return <CardState title={card.title} icon={card.icon} status={status} line={card.line} />;
   }
   const vintage = comparison.rows?.vintage ? formatPeriod(comparison.rows.vintage) : null;
   // "Data through": the latest period across the rows, and the earliest when they differ
@@ -256,9 +281,7 @@ export function ForecastComparisonTable({ card }) {
       ? `Data through ${ends.at(-1).period}`
       : `Data through ${ends.at(-1).period}; ${ends[0].title} ${ends[0].period}`
     : null;
-  const stale = rows
-    .map((r) => ({ series: { id: r.key, label: r.title }, source: staleSource(r.series, manifest) }))
-    .filter((x) => x.source);
+  const stale = rows.map((r) => ({ series: { id: r.key, label: r.title }, source: staleSource(r.series, manifest) })).filter((x) => x.source);
   const csv = () =>
     buildChartCsv({
       title: card.title,
@@ -266,7 +289,7 @@ export function ForecastComparisonTable({ card }) {
       columns: [
         { key: "measure", label: "Measure" },
         { key: "period", label: "Period" },
-        { key: "outturn", label: "Outturn", decimals: 2 },
+        { key: "outturn", label: "Latest", decimals: 2 },
         { key: "forecast", label: "OBR forecast", decimals: 2 },
         { key: "difference", label: "Difference", decimals: 2 },
       ],
@@ -276,46 +299,26 @@ export function ForecastComparisonTable({ card }) {
     <ChartCard
       id={card.id}
       title={card.title}
-      subtitle={`Each latest figure against the OBR's ${vintage ? `${vintage} ` : ""}forecast for the same period. Latest figures are often revised.`}
-      summary={`${rows
-        .map((r, i) => `${r.title}: ${formatValue(r.outturn, r.unit)} against ${i === 0 ? "an OBR forecast of " : ""}${formatValue(r.forecast, r.unit)}`)
-        .join("; ")}.`}
+      icon={card.icon}
+      summary={outturnSentence(rows)}
       download={{ filename: card.id, csv }}
-      foot={<CardFoot text={through} stale={stale} />}
+      dates={{ text: through, stale, series: rows.map((r) => r.series).filter(Boolean) }}
       info={{
-        shows: card.line,
-        caveats: ["Average earnings are not in the table: the OBR's earnings forecast is not on the same basis as ONS average weekly earnings (KAC3), so the two do not compare like for like."],
+        shows: `Each latest figure against the OBR's ${vintage ? `${vintage} ` : ""}forecast for the same period.`,
+        read: [
+          "Gap: the latest figure minus the forecast, in percentage points. The hollow dot is the forecast, the filled dot the latest figure.",
+          "Higher or lower than forecast is not good or bad in itself.",
+        ],
+        how: ["The sentence names a measure when it is 0.2 points or more from the forecast."],
+        caveats: [
+          "Latest figures are often revised.",
+          "Average earnings are not in the table: the OBR's earnings forecast is not on the same basis as ONS average weekly earnings (KAC3), so the two do not compare like for like.",
+          obrNote,
+        ],
         sources: comparison.rows?.publication ? [{ label: comparison.rows.publication, href: "https://obr.uk/" }] : [],
       }}
     >
-      <div className="chart-plot ls-table-wrapper">
-        {/* On a phone each row stacks as a small card, every value under
-            its column's name (cards.css); the roles keep it a table for
-            assistive tech once the cells are laid out as blocks */}
-        <table className="ls-table forecast-table" role="table">
-          <thead role="rowgroup">
-            <tr role="row">
-              <th scope="col" role="columnheader">Measure</th>
-              <th scope="col" role="columnheader">Period</th>
-              <th scope="col" role="columnheader">Latest</th>
-              <th scope="col" role="columnheader">OBR forecast</th>
-              <th scope="col" role="columnheader">Difference</th>
-            </tr>
-          </thead>
-          <tbody role="rowgroup">
-            {rows.map((r) => (
-              <tr key={r.key} role="row">
-                <th scope="row" role="rowheader">{r.measure}</th>
-                <td role="cell" data-label="Period">{r.period}</td>
-                <td role="cell" data-label="Latest">{formatValue(r.outturn, r.unit)}</td>
-                <td role="cell" data-label="OBR forecast">{formatValue(r.forecast, r.unit)}</td>
-                <td role="cell" data-label="Difference">{formatValue(r.outturn - r.forecast, r.unit === "percent" ? "pp" : r.unit, { plus: true })}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <OutturnTable rows={rows} />
     </ChartCard>
   );
 }
-

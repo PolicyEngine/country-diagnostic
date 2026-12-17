@@ -2,13 +2,16 @@
    icon and heading over bullets, in a fixed order. Compact text: 0.9rem,
    line-height 1.5. */
 .info-sections {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  font-size: 0.9rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px 24px;
+  padding: 16px 20px;
+  font-size: var(--fs-small);
   line-height: 1.5;
   color: var(--pe-gray-700);
-  container-type: inline-size;
+  background: var(--pe-gray-50);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
 }
 
 .info-section {
@@ -19,24 +22,119 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  margin: 0 0 1px;
-  font-size: var(--fs-caption);
-  font-weight: 600;
-  line-height: 1.5;
-  color: var(--pe-gray-800);
+  margin: 0 0 6px;
+  font-size: var(--fs-small);
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--pe-gray-900);
 }
 
-.info-heading svg {
-  flex: 0 0 auto;
-  width: 15px;
-  height: 15px;
+/* The section's icon in a small tinted square; Caveats in grey */
+.info-heading-icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
   color: var(--pe-teal-700);
+  background: var(--pe-teal-50);
 }
 
-/* The body lines up with the heading's text, past the icon */
+.info-heading-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.info-section.is-muted .info-heading-icon {
+  color: var(--pe-gray-600);
+  background: var(--pe-gray-100);
+}
+
 .info-body {
   min-width: 0;
-  padding-left: 23px;
+}
+
+/* The closed row's section names, as small chips */
+.info-chips {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.info-chip {
+  padding: 1px 8px;
+  font-size: var(--fs-micro);
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--pe-gray-600);
+  background: var(--pe-gray-100);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* A formula, set apart: "z = (value − average) ÷ SD" */
+.info-formula {
+  margin: 0 0 8px;
+  padding: 6px 10px;
+  font-size: var(--fs-small);
+  font-variant-numeric: tabular-nums;
+  color: var(--pe-gray-900);
+  background: var(--pe-surface);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+}
+
+/* Dates: an icon list */
+.info-dates {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.info-dates li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.info-dates svg {
+  flex: none;
+  color: var(--pe-gray-500);
+}
+
+.info-dates-stale {
+  color: var(--pe-gray-600);
+}
+
+/* A source: the publisher's mark as a chip, then the link */
+.info-source {
+  display: inline;
+}
+
+.info-publisher {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 0 5px;
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  line-height: 1.5;
+  text-decoration: none;
+  color: var(--pe-gray-700);
+  background: var(--pe-surface);
+  border: 1px solid var(--card-border);
+  border-radius: 4px;
+}
+
+@media (max-width: 600px) {
+  .info-sections {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 14px 14px;
+  }
 }
 
 .info-text {
@@ -47,6 +145,10 @@
   margin: 0;
   padding-left: 16px;
   list-style: disc;
+}
+
+.info-list li {
+  padding-left: 2px;
 }
 
 .info-list li + li {
@@ -99,8 +201,8 @@
 
 /* "More in Methodology:" the card's section and its shared terms, last */
 .info-method {
+  grid-column: 1 / -1;
   margin: 0;
-  padding-left: 23px;
   font-weight: 500;
 }
 
@@ -115,4 +217,11 @@
 
 .info-method a:hover {
   text-decoration: underline;
+}
+
+/* A source link opens in a new tab: an external-link icon after its name */
+.info-external svg {
+  display: inline-block;
+  margin-left: 4px;
+  vertical-align: -2px;
 }

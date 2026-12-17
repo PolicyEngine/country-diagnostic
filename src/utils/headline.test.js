@@ -63,7 +63,7 @@ describe("values and periods", () => {
     expect(formatPeriod("2026-Q3")).toBe("July to September 2026");
     expect(formatPublisherLabel("2026 JUL-SEP")).toBe("July to September 2026");
     // A window across the new year: the label's year is the end month's
-    expect(formatPublisherLabel("2026 DEC-FEB")).toBe("December 2025 to February 2026");
+    expect(formatPublisherLabel("2025 DEC-FEB")).toBe("December 2025 to February 2026");
     expect(formatPublisherLabel("Sep-2026 [p]")).toBe("September 2026 (provisional)");
     expect(formatPublisherLabel("Nov-26")).toBe("November 2026");
     expect(formatPublisherLabel("30 Nov 2026")).toBe("30 Nov 2026");
@@ -93,5 +93,14 @@ describe("verbFor", () => {
       { period: "2026-10", value: 1.9 },
     ];
     expect(seriesHeadline({ name: "House prices", observations, unit: "percent" })).toMatch(/^House prices were 1\.9% in October 2026/);
+  });
+});
+
+describe("dateWord", () => {
+  it("says on for a single day and in for a period", async () => {
+    const { dateWord } = await import("./headline");
+    expect(dateWord("30 Nov 2026")).toBe("on 30 Nov 2026");
+    expect(dateWord("October 2026")).toBe("in October 2026");
+    expect(dateWord("July to September 2026")).toBe("in July to September 2026");
   });
 });

@@ -8,10 +8,17 @@
 
 /* A stale source: grey, never amber (PLAN.md validation.staleness) */
 .card-stale {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
   margin: 4px 0 0;
   font-size: var(--fs-caption);
   color: var(--pe-gray-600);
-  font-style: italic;
+}
+
+.card-stale > svg {
+  flex: none;
+  margin-top: 2px;
 }
 
 .ls-card-through {
@@ -87,7 +94,6 @@
   color: var(--pe-gray-700);
 }
 
-.forecast-table td,
 .vintages-table td {
   font-variant-numeric: tabular-nums;
 }
@@ -106,62 +112,6 @@
 @media (max-width: 640px) {
   .figure-grid {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  /* Outturn against the OBR forecast: one small card per measure, no
-     sideways scroll (PublicFinanceCards.jsx) */
-  .ls-table-wrapper:has(> .forecast-table) {
-    overflow-x: visible;
-  }
-
-  .forecast-table,
-  .forecast-table tbody,
-  .forecast-table tr,
-  .forecast-table th,
-  .forecast-table td {
-    display: block;
-    width: 100%;
-  }
-
-  .forecast-table thead {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-
-  .forecast-table tbody tr {
-    padding: 10px 0;
-    border-bottom: 1px solid var(--pe-gray-200);
-  }
-
-  .forecast-table tbody tr:last-child {
-    border-bottom: 0;
-  }
-
-  .forecast-table tbody th {
-    padding: 0 0 4px;
-    border: 0;
-    text-align: left;
-    white-space: normal;
-  }
-
-  .forecast-table tbody td {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 2px 0;
-    border: 0;
-    text-align: right;
-    white-space: normal;
-  }
-
-  .forecast-table tbody td::before {
-    content: attr(data-label);
-    text-align: left;
-    color: var(--pe-gray-600);
   }
 }
 
@@ -187,4 +137,852 @@
   font-size: var(--fs-caption);
   white-space: normal;
   color: var(--pe-gray-700);
+}
+
+/* Household Costs Indices: the grouped dot chart (hci/HciDotPlot.jsx).
+   A name column and a plot column; the plot's grid, reference lines and
+   dots are placed in % of the plot column, so it fits any width */
+.hci-dots {
+  --hci-name: 168px;
+  --hci-gap: 12px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font-size: var(--fs-small);
+  color: var(--pe-gray-800);
+}
+
+.hci-dots-head,
+.hci-dots-axis,
+.hci-dots-row {
+  display: grid;
+  grid-template-columns: var(--hci-name) minmax(0, 1fr);
+  column-gap: var(--hci-gap);
+  align-items: center;
+}
+
+.hci-dots-head {
+  min-height: 40px;
+  align-items: end;
+  padding-bottom: 4px;
+}
+
+.hci-dots-period {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--pe-gray-600);
+}
+
+.hci-dots-refs,
+.hci-dots-ticks,
+.hci-dots-track {
+  position: relative;
+  height: 100%;
+  min-height: 18px;
+  /* Room so the end labels never clip */
+  margin: 0 18px 0 6px;
+}
+
+.hci-dots-refs {
+  height: 36px;
+}
+
+.hci-dots-ref-label {
+  position: absolute;
+  bottom: 0;
+  transform: translateX(-50%);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--pe-gray-700);
+}
+
+.hci-dots-ref-label.is-level-1 {
+  bottom: 17px;
+}
+
+/* A narrow chart stacks the two labels whatever their distance */
+@media (max-width: 899px) {
+  .hci-dots-ref-label + .hci-dots-ref-label {
+    bottom: 17px;
+  }
+}
+
+.hci-dots-ref-label.is-start {
+  transform: translateX(-12px);
+}
+
+.hci-dots-ref-label.is-end {
+  transform: translateX(calc(-100% + 12px));
+}
+
+.hci-dots-body {
+  position: relative;
+}
+
+.hci-dots-guides {
+  position: absolute;
+  inset: 0 18px 0 calc(var(--hci-name) + var(--hci-gap) + 6px);
+  pointer-events: none;
+}
+
+.hci-dots-grid,
+.hci-dots-refline {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  border-left: 1px solid var(--pe-gray-100);
+}
+
+.hci-dots-refline {
+  border-left: 1.5px dashed var(--pe-gray-500);
+}
+
+.hci-dots-refline.is-all {
+  border-left-style: solid;
+}
+
+.hci-dots-section-label {
+  margin: 10px 0 2px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--pe-gray-600);
+}
+
+.hci-dots-section:first-child .hci-dots-section-label {
+  margin-top: 2px;
+}
+
+.hci-dots-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hci-dots-row {
+  height: 26px;
+}
+
+.hci-dots-row:hover {
+  background: var(--pe-gray-50);
+}
+
+.hci-dots-name .row-name-text {
+  font-size: 13px;
+}
+
+.hci-dots-stem {
+  position: absolute;
+  top: 50%;
+  height: 2px;
+  margin-top: -1px;
+  background: var(--pe-gray-300);
+}
+
+.hci-dots-dot {
+  position: absolute;
+  top: 50%;
+  width: 11px;
+  height: 11px;
+  margin: -5.5px 0 0 -5.5px;
+  border: 1.5px solid var(--pe-gray-700);
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+
+.hci-dots-value {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 12px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: var(--pe-gray-700);
+}
+
+.hci-dots-row.is-highest .hci-dots-value,
+.hci-dots-row.is-lowest .hci-dots-value {
+  font-weight: 600;
+  color: var(--c-ink);
+}
+
+.hci-dots-mark {
+  font-weight: 400;
+  color: var(--pe-gray-600);
+}
+
+.hci-dots-axis {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--pe-gray-200);
+}
+
+.hci-dots-tick {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  font-size: 12px;
+  white-space: nowrap;
+  color: var(--pe-gray-600);
+}
+
+@media (max-width: 640px) {
+  .hci-dots {
+    --hci-name: 116px;
+    --hci-gap: 8px;
+  }
+
+  .hci-dots-mark {
+    display: none;
+  }
+}
+
+/* The options panel's chips (multi-select) and Reset */
+.hci-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.hci-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 4px 12px;
+  border: 1px solid var(--pe-gray-300);
+  border-radius: 999px;
+  background: var(--pe-gray-50);
+  font: inherit;
+  font-size: var(--fs-small);
+  color: var(--pe-gray-600);
+  cursor: pointer;
+}
+
+.hci-chip.is-on {
+  border-color: var(--pe-teal-600);
+  background: var(--pe-teal-50);
+  color: var(--pe-teal-800);
+  font-weight: 500;
+}
+
+.hci-chip:disabled {
+  cursor: default;
+}
+
+.hci-chip-note {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--pe-gray-500);
+}
+
+.hci-reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fs-small);
+  color: var(--pe-teal-700);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.hci-reset:disabled {
+  color: var(--pe-gray-500);
+  text-decoration: none;
+  cursor: default;
+}
+
+.hci-note {
+  margin: 0;
+  font-size: var(--fs-caption);
+  color: var(--pe-gray-600);
+}
+
+/* Headline figures joined by arrows (households/HouseholdVisuals.jsx) */
+.kpi-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12px 16px;
+}
+
+.kpi-flow-part {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  min-width: 0;
+}
+
+.kpi-flow-arrow {
+  flex: none;
+  margin-top: 12px;
+  color: var(--pe-gray-400);
+}
+
+.kpi-step {
+  min-width: 0;
+}
+
+.kpi-step p {
+  margin: 0;
+}
+
+.kpi-value {
+  font-size: var(--fs-stat);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--c-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi-label {
+  font-size: var(--fs-small);
+  color: var(--pe-gray-700);
+}
+
+.kpi-sub {
+  font-size: var(--fs-caption);
+  color: var(--pe-gray-600);
+}
+
+.kpi-chip {
+  align-self: flex-start;
+  margin: 0;
+  padding: 4px 12px;
+  border: 1px solid var(--card-border);
+  border-radius: 999px;
+  background: var(--pe-gray-50);
+  font-size: var(--fs-small);
+  color: var(--pe-gray-800);
+}
+
+.calendar-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 0;
+  font-size: var(--fs-caption);
+  color: var(--pe-gray-600);
+}
+
+.calendar-line > svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--pe-gray-400);
+}
+
+/* The example family: its facts, its table, its rent against the cap */
+.family-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-small);
+  color: var(--pe-gray-700);
+}
+
+.family-facts li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.family-facts svg {
+  color: var(--pe-teal-700);
+}
+
+.family-table tbody tr.is-indented > th {
+  padding-left: 24px;
+}
+
+.family-table tbody tr.is-total > th .row-name-text,
+.family-table tbody tr.is-total > td {
+  font-weight: 600;
+}
+
+.family-change {
+  white-space: nowrap;
+}
+
+.family-change-pct {
+  margin-left: 6px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--pe-gray-600);
+}
+
+/* A phone: the name and three figures fit the card, nothing scrolls or is
+   cut. Tighter cells, names may wrap, the per cent under the change. */
+@media (max-width: 599px) {
+  .family-table {
+    table-layout: auto;
+    width: 100%;
+    min-width: 0;
+    font-size: var(--fs-small);
+  }
+
+  .family-table thead th,
+  .family-table tbody th,
+  .family-table tbody td {
+    padding-inline: 4px;
+  }
+
+  .family-table thead th:first-child,
+  .family-table tbody th {
+    padding-left: 0;
+  }
+
+  .family-table tbody tr.is-indented > th {
+    padding-left: 10px;
+  }
+
+  .family-table tbody th .row-name-text {
+    white-space: normal;
+    overflow: visible;
+  }
+
+  .family-table tbody td,
+  .family-table tbody th {
+    height: auto;
+    padding-block: 7px;
+  }
+
+  .family-change-pct {
+    display: block;
+    margin-left: 0;
+    font-size: 11px;
+  }
+}
+
+.rent-cap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 4px;
+}
+
+.rent-cap-title {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--pe-gray-800);
+}
+
+.rent-cap-bar {
+  position: relative;
+  display: flex;
+  height: 28px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--pe-gray-100);
+}
+
+.rent-cap-covered {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  background: var(--pe-teal-600);
+}
+
+.rent-cap-in {
+  padding-left: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--c-surface);
+}
+
+.rent-cap-gap {
+  height: 100%;
+  background: repeating-linear-gradient(135deg, var(--pe-gray-200) 0 4px, var(--pe-gray-100) 4px 8px);
+}
+
+.rent-cap-mark {
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  width: 0;
+  border-left: 2px solid var(--c-ink);
+}
+
+.rent-cap-scale {
+  position: relative;
+  height: 18px;
+  font-size: 12px;
+  color: var(--pe-gray-600);
+}
+
+.rent-cap-cap {
+  position: absolute;
+  top: 0;
+  transform: translateX(-100%);
+  padding-right: 4px;
+  white-space: nowrap;
+}
+
+.rent-cap-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 12px;
+}
+
+.rent-cap-rent {
+  font-size: 12px;
+  white-space: nowrap;
+  color: var(--pe-gray-600);
+}
+
+.rent-cap-line {
+  margin: 0;
+  font-size: var(--fs-small);
+  color: var(--pe-gray-700);
+}
+
+/* The triple lock's three inputs as short bars */
+.input-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-small);
+}
+
+.input-bars li {
+  display: grid;
+  grid-template-columns: minmax(120px, 34%) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  color: var(--pe-gray-700);
+}
+
+.input-bars-name {
+  display: flex;
+  flex-direction: column;
+}
+
+.input-bars-when {
+  font-size: 12px;
+  color: var(--pe-gray-500);
+}
+
+.input-bars-track {
+  height: 10px;
+  border-radius: 5px;
+  background: var(--pe-gray-100);
+}
+
+.input-bars-fill {
+  display: block;
+  height: 100%;
+  border-radius: 5px;
+  background: var(--pe-gray-400);
+}
+
+.input-bars li.is-deciding {
+  color: var(--c-ink);
+  font-weight: 600;
+}
+
+.input-bars li.is-deciding .input-bars-fill {
+  background: var(--pe-teal-600);
+}
+
+.input-bars-value {
+  min-width: 48px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.input-bars-tag {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--pe-teal-700);
+}
+
+/* Borrowing against the OBR forecast: a bullet bar over the year's months
+   (finance/FinanceVisuals.jsx) */
+.bullet {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bullet-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 12px;
+}
+
+.bullet-value {
+  font-size: var(--fs-stat);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--c-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.bullet-target-text {
+  font-size: var(--fs-small);
+  color: var(--pe-gray-700);
+}
+
+.bullet-track {
+  position: relative;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--pe-gray-100);
+}
+
+.bullet-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: 6px 0 0 6px;
+  background: var(--pe-teal-600);
+}
+
+.bullet-target {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 0;
+  margin-left: -1px;
+  border-left: 3px solid var(--c-ink);
+}
+
+.bullet-past {
+  position: absolute;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border: 2px solid var(--pe-gray-700);
+  background: var(--c-surface);
+  transform: rotate(45deg);
+}
+
+.bullet-past-label {
+  position: relative;
+  height: 16px;
+  font-size: 12px;
+  color: var(--pe-gray-600);
+}
+
+.bullet-past-label > span {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+/* Near an end, the label runs inwards from the mark so it stays in the card */
+.bullet-past-label > span[data-align="end"] {
+  transform: translateX(-100%);
+}
+
+.bullet-past-label > span[data-align="start"] {
+  transform: none;
+}
+
+.bullet-months {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.bullet-month-track {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bullet-month-track li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.bullet-month-track li::before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--pe-gray-200);
+}
+
+.bullet-month-track li.is-done::before {
+  background: var(--pe-teal-600);
+}
+
+.bullet-month-label {
+  font-size: 11px;
+  color: var(--pe-gray-500);
+}
+
+/* A narrow card: each month by its initial (A M J J A S O N D J F M) */
+.bullet-month-initial {
+  display: none;
+}
+
+@media (max-width: 599px) {
+  .bullet-month-full {
+    display: none;
+  }
+
+  .bullet-month-initial {
+    display: inline;
+  }
+}
+
+.bullet-months-text {
+  flex: none;
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--pe-gray-700);
+}
+
+/* Outturn against the OBR forecast: the gap as dots and a chip, neutral */
+.outturn-table tbody th {
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+.outturn-period {
+  display: block;
+  font-size: 12px;
+  color: var(--pe-gray-500);
+}
+
+.outturn-gap-head,
+.outturn-gap {
+  width: 40%;
+}
+
+.outturn-gap {
+  white-space: nowrap;
+}
+
+.gap-dots {
+  position: relative;
+  display: inline-block;
+  width: calc(100% - 84px);
+  min-width: 60px;
+  height: 14px;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+.gap-dots-axis {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  border-left: 1px dashed var(--pe-gray-300);
+}
+
+.gap-dots-stem {
+  position: absolute;
+  top: 50%;
+  height: 2px;
+  margin-top: -1px;
+  background: var(--pe-gray-300);
+}
+
+.gap-dots-obr,
+.gap-dots-latest {
+  position: absolute;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+
+.gap-dots-obr {
+  border: 2px solid var(--pe-gray-500);
+  background: var(--c-surface);
+}
+
+.gap-dots-latest {
+  background: var(--series-2);
+}
+
+.gap-chip {
+  display: inline-block;
+  min-width: 64px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--pe-gray-100);
+  font-size: 12px;
+  font-weight: 500;
+  text-align: center;
+  color: var(--pe-gray-800);
+}
+
+@media (max-width: 640px) {
+  .gap-dots {
+    display: none;
+  }
+
+  .outturn-gap-head,
+  .outturn-gap {
+    width: auto;
+  }
+}
+
+/* Households: a phone's "Show all 16 years" above the uprating bars */
+.uprating-years-toggle {
+  align-self: flex-start;
+  margin-bottom: 8px;
+}
+
+/* Outturn against the OBR forecast on a narrow phone: tighter cells so
+   the gap's dots and chip fit without a sideways scroll */
+@media (max-width: 599px) {
+  .outturn-table thead th,
+  .outturn-table tbody th,
+  .outturn-table tbody td {
+    padding-inline: 4px;
+  }
+
+  .outturn-table thead th:first-child,
+  .outturn-table tbody th {
+    padding-left: 0;
+  }
+
+  .outturn-gap-head,
+  .outturn-gap {
+    width: 34%;
+  }
 }

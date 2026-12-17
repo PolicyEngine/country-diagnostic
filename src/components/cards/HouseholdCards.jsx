@@ -1,21 +1,25 @@
 import { useState } from "react";
-import { Bar, BarChart, CartesianGrid, Cell, ComposedChart, Customized, Line, ReferenceLine, ResponsiveContainer, XAxis, YAxis } from "recharts";
+import { Bar, BarChart, CartesianGrid, Cell, ReferenceArea, ReferenceLine, ResponsiveContainer, XAxis, YAxis } from "recharts";
 import ChartCard from "../ChartCard";
 import ViewToggle from "../ViewToggle";
-import { ChartRows, HistoryChart, lineLegendItems } from "../charts/HistoryChart";
+import LegendBox from "../legend/LegendBox";
+import { ChartRows, HistoryChart } from "../charts/HistoryChart";
 import { Tooltip } from "../ViewportTooltip";
 import { TOOLTIP_PROPS } from "../ChartTooltip";
-import CardFoot from "./CardFoot";
 import CardState from "./CardState";
 import FigureCard from "./FigureCard";
+import { CalendarLine, FamilyFacts, FamilyTable, InputBars, KpiChip, KpiFlow, RentCap, familyTableRows } from "./households/HouseholdVisuals";
+import { familyFacts, familyHeadline, frozenRuns, ratePounds, ucUplift, upratingSentence, yearsText } from "./households/householdData";
 import useDataFile from "../../hooks/useDataFile";
 import useElementWidth from "../../hooks/useElementWidth";
-import ChartUnitLabel, { UNIT_LABEL_TOP_MARGIN } from "../../utils/ChartUnitLabel";
 import { FILES, PARSE } from "../../utils/dataContract";
 import { buildChartCsv } from "../../utils/chartCsv";
-import { AXIS_LINE, CHART_COLOURS, GRID_PROPS, SERIES_COLOURS, TICK_STYLE, fittedAxis, useNarrowViewport } from "../../utils/chartTheme";
+import { AXIS_LINE, CHART_COLOURS, GRID_PROPS, SERIES_COLOURS, PHONE_QUERY, TICK_STYLE, axisWidth, fittedAxis, useNarrowViewport, useViewportMatch } from "../../utils/chartTheme";
 import { formatPeriod, observationLabel } from "../../utils/periods";
 import { formatValue } from "../../utils/values";
+import "./cards.css";
+
+export { riseCounts } from "./households/householdData";
 
 /** The uprating states (PLAN.md section 7), in words. */
 export const STATE_TEXT = {
@@ -26,16 +30,15 @@ export const STATE_TEXT = {
 };
 
 const pct = (v) => formatValue(v, "percent");
-const pounds = (v, unit) => {
-  if (v == null) return "—";
-  const text = `£${Number(v).toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-  return unit === "gbp_week" ? `${text} a week` : unit === "gbp_month" ? `${text} a month` : unit === "gbp_year" ? `${text} a year` : text;
-};
+// A y axis as wide as its widest tick (the unit is in the ticks)
+const yWidth = (ticks, format) => axisWidth(ticks?.length ? ticks : [0], format, { title: false }) + 12;
+const pctTick = (v) => `${v}%`;
 
 const PE_SOURCE = (hh) => ({
   label: `PolicyEngine UK${hh?.policyengine?.policyengine_uk ? ` ${hh.policyengine.policyengine_uk}` : ""}, household simulation`,
   href: "https://policyengine.org/uk",
 });
+const DWP_RATES = { label: "DWP, benefit and pension rates", href: "https://www.gov.uk/government/collections/benefit-and-pension-rates" };
 
 /** Read households.json; a card for each part, or its waiting state. */
 function useHouseholds() {
@@ -45,184 +48,190 @@ function useHouseholds() {
 /** "2027" as "April 2027"; anything else as a period. */
 const aprilText = (april, fallback) => (april == null ? fallback : /^\d{4}$/.test(String(april)) ? `April ${april}` : formatPeriod(april));
 
-const wait = (card, file) => <CardState title={card.title} status={file.status === "ready" ? "missing" : file.status} line={card.line} />;
+const wait = (card, file) => <CardState title={card.title} icon={card.icon} status={file.status === "ready" ? "missing" : file.status} line={card.line} />;
 
-/** September CPI and the April uprating it sets (PLAN.md section 7a). */
+/** A link in About this chart. */
+const Link = ({ href, children }) => (
+  <a href={href} target="_blank" rel="noreferrer">
+    {children}
+  </a>
+);
+
+/**
+ * September CPI and the April uprating it sets (PLAN.md section 7a): the
+ * CPI rate, an arrow, the rise from April, and a chip for the Universal
+ * Credit standard allowance's own rise. How the rules work and how
+ * PolicyEngine's rates are checked against DWP's are in About this chart.
+ */
 export function UpratingNow({ card }) {
   const file = useHouseholds();
   const u = file.rows?.benefit_uprating;
   if (!u?.september_cpi) return wait(card, file);
   const cpi = u.september_cpi;
+  const cpiWhen = observationLabel(cpi);
   const april = aprilText(u.april, "next April");
-  const items = [
-    { key: "cpi", label: `CPI, 12 months to ${observationLabel(cpi)}`, value: pct(cpi.value), sub: cpi.published ? `Published ${cpi.published}` : undefined },
-    { key: "uprating", label: `Uprating from ${april}`, value: pct(u.uprating ?? cpi.value), sub: "Most working-age and disability benefits" },
-  ];
-  const others = u.not_cpi ?? [];
-  // The next input: the following September's CPI, published each October
-  const nextYear = /^\d{4}$/.test(String(u.april ?? "")) ? Number(u.april) : null;
-  const nextInput = nextYear
-    ? `Next input: September ${nextYear} CPI, published in October ${nextYear}. It sets the rise from April ${nextYear + 1}.`
-    : null;
+  const rise = u.uprating ?? cpi.value;
+  const uc = ucUplift(u);
+  const year = /^\d{4}$/.test(String(u.april ?? "")) ? Number(u.april) : null;
+  const fiscal = year ? `${year}-${String(year + 1).slice(2)}` : null;
   const checks = u.dwp_comparison?.items ?? [];
   const matched = checks.filter((c) => c.matches).length;
   const differ = checks.filter((c) => !c.matches && c.dwp != null && c.policyengine != null);
+  const ucText =
+    uc && uc.uplift != null
+      ? uc.rise != null
+        ? `${pct(uc.rise)} rise, from ${pct(uc.cpi)} CPI then a ${pct(uc.uplift)} uplift`
+        : `${pct(uc.cpi)} CPI, then a ${pct(uc.uplift)} uplift`
+      : null;
+  const csv = () =>
+    buildChartCsv({
+      title: card.title,
+      units: "Per cent",
+      columns: [
+        { key: "label", label: "Figure" },
+        { key: "value", label: "Per cent", decimals: 2 },
+      ],
+      rows: [
+        { label: `CPI, 12 months to ${cpiWhen}`, value: cpi.value },
+        { label: `Rise in most benefits from ${april}`, value: rise },
+        ...(uc?.uplift != null ? [{ label: `Universal Credit Act 2025 uplift, ${fiscal}`, value: uc.uplift }] : []),
+        ...(uc?.rise != null ? [{ label: `Universal Credit standard allowance, rise from ${april}`, value: uc.rise }] : []),
+      ],
+    });
   return (
     <FigureCard
       id={card.id}
       title={card.title}
-      subtitle="By convention most working-age and disability benefits rise each April by the CPI rate for the September before. Some do not."
+      icon={card.icon}
       summary={`September's CPI rate of ${pct(cpi.value)} sets the rise in most benefits from ${april}.`}
       badge={STATE_TEXT[u.state] ?? u.state}
-      items={items}
-      foot={<CardFoot text={`Data through ${observationLabel(cpi)}`} />}
+      csv={csv}
+      dates={{ text: `Data through ${cpiWhen}`, series: [] }}
       info={{
-        shows: card.line,
-        how: ["The Department for Work and Pensions reviews benefit rates each autumn under the Social Security Administration Act 1992."],
-        caveats: others.length ? [] : ["Benefits that do not rise with CPI are listed under the figures when the data names them."],
-        sources: [{ label: "DWP, benefit and pension rates", href: "https://www.gov.uk/government/publications/benefit-and-pension-rates-2027-to-2028" }, PE_SOURCE(file.rows)],
+        shows: "The September CPI rate and the rise it sets in most benefits the next April.",
+        how: [
+          "By convention most working-age and disability benefits rise each April by the CPI rate for the September before, under DWP's annual review (Social Security Administration Act 1992, s.150).",
+          uc?.uplift != null ? (
+            <>
+              Universal Credit standard allowance: under the{" "}
+              {uc.href ? <Link href={uc.href}>{uc.citation ?? "Universal Credit Act 2025"}</Link> : uc.citation ?? "Universal Credit Act 2025"}, its CPI-only amount rises by September CPI, then by the
+              year&apos;s uplift ({pct(uc.uplift)} in {fiscal}). Each year starts from the CPI-only amount, so the rise on last April&apos;s rate is
+              {uc.rise != null ? ` ${pct(uc.rise)}` : " smaller than the two compounded"}
+              {uc.rise != null && uc.cpi != null ? `, not ${pct(((1 + uc.cpi / 100) * (1 + uc.uplift / 100) - 1) * 100)}` : ""}.
+            </>
+          ) : null,
+          checks.length
+            ? `How it's checked: PolicyEngine UK's ${u.dwp_comparison.year ?? ""} rates match DWP's published rates for ${matched} of ${checks.length} amounts.${differ
+                .map((c) => ` ${c.label}: DWP ${ratePounds(c.dwp)}, PolicyEngine ${ratePounds(c.policyengine)}.`)
+                .join("")}`
+            : null,
+        ],
+        sources: [
+          { label: "DWP, benefit and pension rates", href: u.source ?? DWP_RATES.href },
+          ...(uc?.href ? [{ label: uc.citation ?? "Universal Credit Act 2025", href: uc.href }] : []),
+          PE_SOURCE(file.rows),
+        ],
       }}
     >
-      {others.length > 0 && (
-        <ul className="figure-notes">
-          {others.map((o) => (
-            <li key={o.benefit}>
-              {o.text ? (
-                <>
-                  {o.benefit}: {o.text}
-                  {o.citation ? (
-                    <>
-                      {" "}
-                      ({o.href ? <a href={o.href}>{o.citation}</a> : o.citation})
-                    </>
-                  ) : null}
-                </>
-              ) : (
-                <>
-                  {o.benefit}: {pounds(o.from, o.unit)} to {pounds(o.to, o.unit)} ({pct(o.change)}), not the CPI rate
-                </>
-              )}
-            </li>
-          ))}
-        </ul>
-      )}
-      {nextInput && <p className="figure-next">{nextInput}</p>}
-      {checks.length > 0 && (
-        <p className="figure-next">
-          PolicyEngine UK&apos;s {u.dwp_comparison.year ?? ""} rates match DWP&apos;s published rates for {matched} of {checks.length} amounts checked.
-          {differ.map((c) => ` ${c.label}: DWP ${pounds(c.dwp, "gbp")}, PolicyEngine ${pounds(c.policyengine, "gbp")}.`).join("")}
-        </p>
-      )}
+      <KpiFlow
+        steps={[
+          { key: "cpi", value: pct(cpi.value), label: `${cpiWhen} CPI` },
+          { key: "rise", value: `${pct(rise)} rise`, label: `From ${april}`, sub: "Most working-age and disability benefits" },
+        ]}
+      />
+      {ucText && <KpiChip>Universal Credit standard allowance: {ucText}</KpiChip>}
+      {year && <CalendarLine>{`Next input: September ${year} CPI, out in October ${year}, for April ${year + 1}.`}</CalendarLine>}
     </FigureCard>
   );
 }
 
-/** The rises the history card draws against September CPI, when the file gives them. */
-const RISES = [
-  { key: "uc_standard_allowance", name: "Universal Credit standard allowance" },
-  { key: "basic_state_pension", name: "Basic State Pension" },
+// The rises drawn against September CPI, in three colours that stay apart
+const UPRATING_SERIES = [
+  { key: "september_cpi", name: "September CPI", colour: SERIES_COLOURS[1] },
+  { key: "uc_standard_allowance", name: "UC standard allowance", colour: SERIES_COLOURS[0] },
+  { key: "basic_state_pension", name: "Basic State Pension", colour: SERIES_COLOURS[2] },
 ];
+
+// The years a phone shows before "Show all years"
+const PHONE_YEARS = 8;
 
 /** "2027 (proposed)" for a year whose rates DWP has proposed but are not in force yet. */
 const aprilLabel = (h) => (h.proposed ? `${h.year} (proposed)` : h.year);
-
-/**
- * In how many years a rise matched September CPI (within 0.05 points), was
- * frozen at 0% while CPI was not, or was above or below it.
- */
-export function riseCounts(history, key) {
-  const both = history.filter((h) => h[key] != null && h.september_cpi != null);
-  const same = both.filter((h) => Math.abs(h[key] - h.september_cpi) < 0.05);
-  const frozen = both.filter((h) => h[key] === 0 && Math.abs(h.september_cpi) >= 0.05);
-  const above = both.filter((h) => h[key] !== 0 && h[key] - h.september_cpi >= 0.05);
-  return { n: both.length, same, frozen, above, first: both[0]?.year ?? null };
-}
-
-const yearList = (rows) => {
-  const years = rows.map((h) => h.year);
-  if (years.length > 2 && years.every((y, i) => i === 0 || Number(y) === Number(years[i - 1]) + 1)) return `${years[0]} to ${years.at(-1)}`;
-  return years.length > 1 ? `${years.slice(0, -1).join(", ")} and ${years.at(-1)}` : years[0];
-};
 
 /** September CPI against the actual April rises, each year (PLAN.md section 7a). */
 export function UpratingHistory({ card }) {
   const file = useHouseholds();
   const [view, setView] = useState("chart");
+  const [allYears, setAllYears] = useState(false);
+  const phone = useViewportMatch(PHONE_QUERY);
   const history = file.rows?.benefit_uprating?.history ?? [];
   if (!history.length) return wait(card, file);
-  const rises = RISES.filter((r) => history.some((h) => h[r.key] != null));
-  // The rises as bars (teal, light blue); September CPI as a dark line
-  // with a dot each year, so the comparison reads at a glance
-  const RISE_COLOURS = [SERIES_COLOURS[0], SERIES_COLOURS[2]];
-  const series = [
-    { key: "september_cpi", name: "September CPI", colour: CHART_COLOURS.ink, type: "line" },
-    ...rises.map((r, i) => ({ ...r, colour: RISE_COLOURS[i] })),
-  ];
+  // A phone shows the last 8 years first: 16 years of three bars is too tight
+  const trimmed = phone && !allYears && history.length > PHONE_YEARS;
+  const drawn = trimmed ? history.slice(-PHONE_YEARS) : history;
+  const drawnRuns = trimmed ? frozenRuns(drawn) : null;
+  const series = UPRATING_SERIES.filter((s) => history.some((h) => h[s.key] != null));
   const axis = fittedAxis(history.flatMap((h) => series.map((s) => h[s.key])));
-  const withCpi = history.filter((h) => h.september_cpi != null);
-  const low = withCpi.reduce((a, h) => (h.september_cpi < a.september_cpi ? h : a), withCpi[0]);
-  const high = withCpi.reduce((a, h) => (h.september_cpi > a.september_cpi ? h : a), withCpi[0]);
-  const uc = rises.some((r) => r.key === "uc_standard_allowance") ? riseCounts(history, "uc_standard_allowance") : null;
-  const summary = uc?.n
-    ? [
-        `The Universal Credit standard allowance rose by September CPI in ${uc.same.length} of the ${uc.n} years from April ${uc.first}.`,
-        uc.frozen.length ? `It was frozen in ${yearList(uc.frozen)}` : null,
-        uc.above.length ? `${uc.frozen.length ? "and" : "It"} rose by more than CPI in ${yearList(uc.above)}.` : uc.frozen.length ? "." : null,
-      ]
-        .filter(Boolean)
-        .join(" ")
-        .replace(" .", ".")
-    : `The September CPI rate behind each April's uprating ranged from ${pct(low.september_cpi)} (April ${low.year}) to ${pct(high.september_cpi)} (April ${high.year}).`;
+  const runs = frozenRuns(history);
+  const summary =
+    upratingSentence(history) ??
+    `The September CPI rate behind each April's rise ranged from ${pct(Math.min(...history.map((h) => h.september_cpi ?? Infinity)))} to ${pct(Math.max(...history.map((h) => h.september_cpi ?? -Infinity)))}.`;
   // One note per distinct reason, with the years it covers
   const notes = new Map();
   for (const h of history) {
     if (!h.note) continue;
     const entry = notes.get(h.note) ?? { note: h.note, citation: h.citation, years: [] };
-    entry.years.push(h);
+    entry.years.push(h.year);
     notes.set(h.note, entry);
   }
   const proposed = history.filter((h) => h.proposed);
   const latest = history.at(-1);
   const columns = [
-    { key: "year", label: "April", format: (_, h) => aprilLabel(h) },
+    { key: "year", label: "April", text: true, format: (_, h) => aprilLabel(h) },
     { key: "september_cpi", label: "September CPI", format: pct },
     { key: "uc_standard_allowance", label: "UC standard allowance", format: pct },
     { key: "uc_child_element", label: "UC child element", format: pct },
     { key: "basic_state_pension", label: "Basic State Pension", format: pct },
     { key: "new_state_pension", label: "New State Pension", format: pct },
-    { key: "note", label: "Note", format: (v) => v ?? "" },
-  ].filter((c) => c.key === "year" || c.key === "note" ? history.some((h) => c.key === "year" || h.note) : history.some((h) => h[c.key] != null));
+    { key: "note", label: "Note", text: true, format: (v) => v ?? "" },
+  ].filter((c) => (c.key === "year" ? true : c.key === "note" ? history.some((h) => h.note) : history.some((h) => h[c.key] != null)));
+  const shown = view === "table" ? columns.filter((c) => c.key !== "year" && c.key !== "note") : series.map((s) => ({ key: s.key, label: s.name }));
   const csv = () =>
     buildChartCsv({
       title: card.title,
       units: "Per cent",
       columns: [
         { key: "april", label: "April" },
-        ...columns.filter((c) => c.key !== "year" && c.key !== "note").map((c) => ({ key: c.key, label: c.label, decimals: 2 })),
+        ...shown.map((c) => ({ key: c.key, label: c.label, decimals: 2 })),
         { key: "basis", label: "Rates" },
-        { key: "note", label: "Note" },
+        ...(view === "table" ? [{ key: "note", label: "Note" }] : []),
       ],
       rows: history.map((h) => ({ ...h, april: h.year })),
     });
+  const legendItems = [
+    ...series.map((s) => ({ key: s.key, label: s.name, colour: s.colour, kind: "bar" })),
+    ...((drawnRuns ?? runs).length ? [{ key: "frozen", label: "UC frozen", colour: CHART_COLOURS.reference, kind: "band" }] : []),
+  ];
   return (
     <ChartCard
       id={card.id}
       title={card.title}
-      subtitle="September CPI against the actual April rise in the Universal Credit standard allowance and the basic State Pension. Most working-age benefits follow CPI; some years they did not."
+      icon={card.icon}
       summary={summary}
       viewToggle={<ViewToggle value={view} onChange={setView} name={card.title} />}
-      download={{ filename: card.id, csv, legendItems: series.map((s) => ({ label: s.name, color: s.colour, ...(s.type ? { type: s.type } : {}) })) }}
-      foot={<CardFoot text={latest?.september_cpi_period ? `Data through ${formatPeriod(latest.september_cpi_period)}` : null} />}
+      download={{ filename: card.id, csv, legendItems: legendItems.map((i) => ({ label: i.label, color: i.colour })) }}
+      dates={{ text: latest?.september_cpi_period ? `Data through ${formatPeriod(latest.september_cpi_period)}` : null, series: [] }}
       info={{
-        shows: card.line,
-        how: [
-          "Each rise is the change in the April rate on the April before, from PolicyEngine UK's parameters (the rates in force).",
-          proposed.length ? `${yearList(proposed)}: DWP's proposed rates, not yet in force.` : null,
-        ].filter(Boolean),
-        caveats: [...notes.values()].map((n) => `${yearList(n.years)}: ${n.note}`),
+        shows: "September CPI against the actual April rise in the Universal Credit standard allowance and the basic State Pension, each year.",
+        read: [
+          runs.length ? `The shaded years, ${yearsText(runs.flatMap(([a, b]) => Array.from({ length: Number(b) - Number(a) + 1 }, (_, i) => Number(a) + i)))}, are when the UC standard allowance was frozen.` : null,
+          proposed.length ? `${yearsText(proposed.map((h) => h.year))}: DWP's proposed rates, not yet in force, drawn lighter.` : null,
+        ],
+        how: ["Each rise is the change in the April rate on the April before, from PolicyEngine UK's parameters (the rates in force).", "Most working-age benefits follow September CPI; in some years they did not."],
+        caveats: [...notes.values()].map((n) => `${yearsText(n.years)}: ${n.note}`),
         sources: [
           ...[...notes.values()].filter((n) => n.citation?.url).map((n) => ({ label: n.citation.title, href: n.citation.url })),
-          { label: "DWP, benefit and pension rates", href: "https://www.gov.uk/government/collections/benefit-and-pension-rates" },
+          DWP_RATES,
           PE_SOURCE(file.rows),
         ],
       }}
@@ -230,32 +239,55 @@ export function UpratingHistory({ card }) {
       {view === "table" ? (
         <SimpleTable rows={history} columns={columns} />
       ) : (
-        <UpratingBars history={history} series={series} axis={axis} />
+        <>
+          {phone && history.length > PHONE_YEARS && (
+            <button type="button" className="vintages-full-toggle uprating-years-toggle" aria-pressed={allYears} onClick={() => setAllYears((was) => !was)}>
+              {allYears ? `Show the last ${PHONE_YEARS} years` : `Show all ${history.length} years`}
+            </button>
+          )}
+          <UpratingBars history={drawn} series={series} axis={axis} runs={drawnRuns ?? runs} />
+          <LegendBox items={legendItems} label={`${card.title} legend`} />
+        </>
       )}
     </ChartCard>
   );
 }
 
-/**
- * Each April's actual rises as bars and September CPI as a dark line with
- * a dot each year. The years' notes are in the table view and "About this
- * chart"; the tooltip names a year's note and whether its rates are
- * proposed.
- */
-function UpratingBars({ history, series, axis }) {
+/** The tick interval that keeps year labels apart (about 40px a label). */
+function useYearEvery(count) {
   const narrow = useNarrowViewport();
   const [ref, width] = useElementWidth();
-  const every = width ? Math.max(1, Math.ceil((history.length * 40) / Math.max(1, width - 60))) : narrow ? 2 : 1;
-  const bars = series.filter((s) => s.type !== "line");
-  const line = series.find((s) => s.type === "line");
+  const every = width ? Math.max(1, Math.ceil((count * 40) / Math.max(1, width - 60))) : narrow ? 2 : 1;
+  return { ref, every, narrow };
+}
+
+/**
+ * Each April's September CPI and actual rises as grouped bars, the years
+ * the UC standard allowance was frozen shaded and labelled, a proposed
+ * year's bars lighter.
+ */
+function UpratingBars({ history, series, axis, runs }) {
+  const { ref, every, narrow } = useYearEvery(history.length);
   return (
-    <ChartRows plotRef={ref} height={narrow ? 260 : 340} legendItems={series.map((s) => ({ label: s.name, color: s.colour, ...(s.type ? { type: s.type } : {}) }))}>
+    <ChartRows plotRef={ref} height={narrow ? 260 : 320} legend={false}>
       <ResponsiveContainer width="100%" height="100%">
-        <ComposedChart data={history} margin={{ top: UNIT_LABEL_TOP_MARGIN, right: 16, left: 0, bottom: 0 }} barGap={2} barCategoryGap="22%">
+        <BarChart data={history} margin={{ top: 22, right: 16, left: 0, bottom: 0 }} barGap={1} barCategoryGap="18%">
           <CartesianGrid {...GRID_PROPS} />
+          {runs.map(([a, b]) => (
+            <ReferenceArea
+              key={a}
+              x1={a}
+              x2={b}
+              fill={CHART_COLOURS.mutedFill}
+              fillOpacity={0.9}
+              stroke="none"
+              ifOverflow="extendDomain"
+              label={{ value: "UC frozen", position: "insideTop", offset: -16, fill: CHART_COLOURS.obrText, fontSize: 12 }}
+            />
+          ))}
           <XAxis dataKey="year" tick={TICK_STYLE} axisLine={AXIS_LINE} tickLine={false} interval={every - 1} />
-          <YAxis domain={axis.domain} ticks={axis.ticks} tickFormatter={(v) => `${v}%`} tick={TICK_STYLE} axisLine={false} tickLine={false} width={48} />
-          <ReferenceLine y={0} stroke={CHART_COLOURS.axis} />
+          <YAxis domain={axis.domain} ticks={axis.ticks} tickFormatter={pctTick} tick={TICK_STYLE} axisLine={false} tickLine={false} width={yWidth(axis.ticks, pctTick)} />
+          <ReferenceLine y={0} stroke={CHART_COLOURS.zeroLine} />
           <Tooltip
             {...TOOLTIP_PROPS}
             content={({ active, payload, label }) => {
@@ -280,63 +312,70 @@ function UpratingBars({ history, series, axis }) {
               );
             }}
           />
-          {bars.map((s) => (
-            <Bar key={s.key} dataKey={s.key} name={s.name} fill={s.colour} isAnimationActive={false} maxBarSize={22}>
+          {series.map((s) => (
+            <Bar key={s.key} dataKey={s.key} name={s.name} fill={s.colour} isAnimationActive={false} maxBarSize={14}>
               {history.map((h) => (
                 <Cell key={h.year} fillOpacity={h.proposed ? 0.55 : 1} />
               ))}
             </Bar>
           ))}
-          {line && (
-            <Line
-              dataKey={line.key}
-              name={line.name}
-              stroke={line.colour}
-              strokeWidth={2}
-              dot={{ r: 3.5, fill: line.colour, stroke: CHART_COLOURS.surface, strokeWidth: 1 }}
-              activeDot={{ r: 5 }}
-              isAnimationActive={false}
-            />
-          )}
-          <Customized component={<ChartUnitLabel text="Per cent" horizontal />} />
-        </ComposedChart>
+        </BarChart>
       </ResponsiveContainer>
     </ChartRows>
   );
 }
 
-/** The example family's amounts this year and next (PLAN.md section 7a). */
+/**
+ * The example family's amounts this year and next (PLAN.md section 7a):
+ * the change in one sentence, the family in short facts, a comparison
+ * table in whole pounds, and their rent against the housing cap.
+ */
 export function ExampleFamily({ card }) {
   const file = useHouseholds();
   const family = file.rows?.benefit_uprating?.example_family;
   if (!family?.rows?.length) return wait(card, file);
   const years = family.years ?? ["This year", "Next year"];
   const net = family.rows.find((r) => /net income/i.test(r.item));
-  const allYear = family.rows.every((r) => r.unit === "gbp_year");
   const lha = family.lha;
+  const rows = familyTableRows(family.rows);
+  const facts = familyFacts(family.description, { area: lha?.area });
   const csv = () =>
     buildChartCsv({
       title: card.title,
-      units: "£",
-      columns: [{ key: "item", label: "Amount" }, ...years.map((y, i) => ({ key: `y${i}`, label: y, decimals: 2 }))],
-      rows: family.rows.map((r) => ({ item: r.item, ...Object.fromEntries(years.map((_, i) => [`y${i}`, r.values?.[i]])) })),
+      units: "£ a year, whole pounds; change in £ and per cent",
+      columns: [
+        { key: "section", label: "Section" },
+        { key: "label", label: "Amount" },
+        { key: "from", label: years[0], decimals: 0 },
+        { key: "to", label: years[1], decimals: 0 },
+        { key: "change", label: "Change, £", decimals: 0 },
+        { key: "pct", label: "Change, %", decimals: 1 },
+      ],
+      rows: rows.filter((r) => !r.section).map((r) => ({ ...r, section: r.indent ? "Universal Credit" : "" })),
+      notes: [
+        family.description ? `Family: ${family.description}` : null,
+        lha?.cap != null ? `Rent ${ratePounds(lha.rent)} a month; Local Housing Allowance cap ${ratePounds(lha.cap)} a month; not covered ${ratePounds(lha.uncovered)} a month` : null,
+      ].filter(Boolean),
     });
   return (
     <ChartCard
       id={card.id}
       title={card.title}
-      subtitle={family.description}
-      summary={
-        net?.values?.length >= 2
-          ? `The family's net income is ${pounds(net.values[1], net.unit)} in ${years[1]}, against ${pounds(net.values[0], net.unit)} in ${years[0]}.`
-          : null
-      }
+      icon={card.icon}
+      summary={familyHeadline(net, years)}
       download={{ filename: card.id, csv }}
-      foot={<CardFoot text={years.length ? `Data through ${years.at(-1)} rates` : null} />}
+      dates={{ text: years.length ? `Data through ${years.at(-1)} rates` : null, series: [] }}
       info={{
-        shows: card.line,
-        how: ["PolicyEngine UK calculates each amount for the family under each year's rules. Amounts are £ a year."],
-        caveats: family.note ? [family.note] : [],
+        shows: "What one example family gets in Universal Credit and Child Benefit, and its net income, this year and next.",
+        how: [
+          "PolicyEngine UK calculates each amount for the family under each year's rules. Amounts are £ a year, rounded to whole pounds.",
+          "Change: next year's amount minus this year's, in pounds and per cent.",
+          lha?.cap != null ? "Universal Credit's housing element pays rent up to the Local Housing Allowance cap for the area and household size; rent above it is not covered." : null,
+        ],
+        caveats: [
+          lha?.caveat?.text ?? family.note,
+          "The family is an example; other families' changes differ.",
+        ],
         sources: [
           PE_SOURCE(file.rows),
           ...(lha?.source ? [{ label: "DWP, Universal Credit Local Housing Allowance rates", href: lha.source }] : []),
@@ -345,54 +384,18 @@ export function ExampleFamily({ card }) {
       }}
     >
       <div className="chart-plot family-plot">
-      <div className="ls-table-wrapper">
-        <table className="ls-table">
-          <thead>
-            <tr>
-              <th scope="col">{allYear ? "Amount, £ a year" : "Amount"}</th>
-              {years.map((y) => (
-                <th key={y} scope="col">
-                  {y}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {family.rows.map((r) => (
-              <tr key={r.item}>
-                <th scope="row">{r.item}</th>
-                {years.map((y, i) => (
-                  <td key={y}>{pounds(r.values?.[i], allYear ? undefined : r.unit)}</td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      {lha?.cap != null && (
-        <div className="family-lha">
-          <ul className="figure-notes">
-            <li>
-              Local Housing Allowance cap{lha.area ? ` (${[lha.area, lha.category].filter(Boolean).join(", ")}${lha.year ? `, ${lha.year}` : ""})` : ""}: {pounds(lha.cap, "gbp_month")}
-            </li>
-            {lha.rent != null && <li>Rent: {pounds(lha.rent, "gbp_month")}</li>}
-            {lha.uncovered != null && <li>Rent above the cap, not covered by Universal Credit: {pounds(lha.uncovered, "gbp_month")}</li>}
-          </ul>
-          {lha.caveat && (
-            <p className="figure-next">
-              {lha.caveat.text}
-              {lha.caveat.url ? (
-                <>
-                  {" "}
-                  <a href={lha.caveat.url} target="_blank" rel="noreferrer">
-                    {lha.caveat.title ?? "Source"}
-                  </a>
-                </>
-              ) : null}
-            </p>
-          )}
-        </div>
-      )}
+        <FamilyFacts facts={facts} />
+        <FamilyTable rows={rows} years={years} />
+        {lha?.cap != null && lha?.rent != null && (
+          <RentCap
+            rent={lha.rent}
+            cap={lha.cap}
+            uncovered={lha.uncovered}
+            area={lha.area}
+            category={lha.category}
+            tip={lha.caveat ? "Local Housing Allowance rates have been frozen since April 2025; PolicyEngine assumes they stay frozen in 2027-28. See About this chart." : null}
+          />
+        )}
       </div>
     </ChartCard>
   );
@@ -405,83 +408,93 @@ export function TripleLockNow({ card }) {
   if (!t?.rise && t?.rise !== 0) return wait(card, file);
   const april = aprilText(t.april, "April");
   const setBy = { earnings: "earnings growth", cpi: "September CPI", floor: "the 2.5% floor" }[t.set_by] ?? t.set_by;
-  const items = [
-    { key: "rise", label: `Rise from ${april}`, value: pct(t.rise), sub: setBy ? `Set by ${setBy}` : undefined },
-    { key: "weekly", label: "Full new State Pension", value: t.weekly ? `${pounds(t.weekly.to, "gbp")}` : "—", sub: t.weekly ? `A week, up from ${pounds(t.weekly.from, "gbp")}` : undefined },
-  ];
   const inputs = [
     { key: "earnings", label: "Earnings growth", value: t.earnings?.value, when: t.earnings ? t.earnings.label ?? observationLabel(t.earnings) : null },
     { key: "cpi", label: "September CPI", value: t.cpi?.value, when: t.cpi ? observationLabel(t.cpi) : null },
     { key: "floor", label: "Floor", value: t.floor ?? 2.5, when: null },
   ];
   const next = t.next;
+  const nextYear = /^\d{4}$/.test(String(next?.april ?? "")) ? Number(next.april) : null;
+  const csv = () =>
+    buildChartCsv({
+      title: card.title,
+      units: "Per cent; £ a week",
+      columns: [
+        { key: "label", label: "Figure" },
+        { key: "when", label: "Period" },
+        { key: "value", label: "Value", decimals: 2 },
+      ],
+      rows: [
+        { label: `Rise from ${april}`, value: t.rise },
+        ...inputs.map((i) => ({ label: i.key === t.set_by ? `${i.label} (sets the rise)` : i.label, when: i.when ?? "", value: i.value })),
+        ...(t.weekly ? [{ label: "Full new State Pension, £ a week, before", value: t.weekly.from }, { label: "Full new State Pension, £ a week, after", value: t.weekly.to }] : []),
+      ],
+    });
   return (
     <FigureCard
       id={card.id}
       title={card.title}
-      subtitle="The State Pension rises each April by the highest of earnings growth, September CPI and 2.5%."
-      summary={`The new and basic State Pension rise by ${pct(t.rise)} from ${april}, the highest of the three inputs.`}
+      icon={card.icon}
+      summary={`The State Pension rises ${pct(t.rise)} from ${april}, set by ${setBy}.`}
       badge={STATE_TEXT[t.state] ?? t.state}
-      items={items}
-      foot={<CardFoot text={t.cpi?.period ? `Data through ${formatPeriod(t.cpi.period)}` : null} />}
+      csv={csv}
+      dates={{ text: t.cpi?.period ? `Data through ${formatPeriod(t.cpi.period)}` : null, series: [] }}
       info={{
-        shows: card.line,
+        shows: "This April's rise in the new and basic State Pension, and the three inputs of the triple lock.",
+        read: ["The input in teal set the rise: the highest of the three."],
         how: [
+          "The State Pension rises each April by the highest of earnings growth, September CPI and 2.5%.",
           "Earnings: average weekly earnings growth, total pay, 3-month average on a year earlier, for May to July, as published in ONS's October release. DWP uses these figures.",
           "CPI: the 12-month rate for September, as first published in October.",
+          nextYear && next.projected != null
+            ? `${aprilText(next.april)}: on the latest readings, not the inputs (earnings ${pct(next.earnings)}, CPI ${pct(next.cpi)}), the rise would be ${pct(next.projected)}.`
+            : null,
         ],
         caveats: ["The rise uses each input as published at the time; later revisions do not change it."],
-        sources: [{ label: "DWP, benefit and pension rates", href: "https://www.gov.uk/government/publications/benefit-and-pension-rates-2027-to-2028" }, PE_SOURCE(file.rows)],
+        sources: [{ label: "DWP, benefit and pension rates", href: t.source ?? DWP_RATES.href }, PE_SOURCE(file.rows)],
       }}
     >
-      <ul className="figure-notes">
-        {inputs.map((i) => (
-          <li key={i.key} className={i.key === t.set_by ? "is-deciding" : undefined}>
-            {i.label}
-            {i.when ? ` (${i.when})` : ""}: {pct(i.value)}
-            {i.key === t.set_by ? " — sets the rise" : ""}
-          </li>
-        ))}
-      </ul>
+      <KpiFlow
+        steps={[
+          { key: "rise", value: pct(t.rise), label: `Rise from ${april}` },
+          ...(t.weekly ? [{ key: "weekly", value: ratePounds(t.weekly.to), label: "Full new State Pension a week", sub: `Up from ${ratePounds(t.weekly.from)}` }] : []),
+        ]}
+      />
+      <InputBars inputs={inputs} setBy={t.set_by} fmt={pct} />
       {next && (
-        <p className="figure-next">
-          {aprilText(next.april, "The April after")}: {(STATE_TEXT[next.state] ?? next.state ?? "inputs pending").toLowerCase()}.
-          {next.projected != null ? ` On the latest readings, not the inputs (earnings ${pct(next.earnings)}, CPI ${pct(next.cpi)}), the rise would be ${pct(next.projected)}.` : ""}
-          {/^\d{4}$/.test(String(next.april ?? ""))
-            ? ` The inputs are May to July ${Number(next.april) - 1} earnings growth and September ${Number(next.april) - 1} CPI, both published in October ${Number(next.april) - 1}.`
-            : ""}
-        </p>
+        <CalendarLine>
+          {`${aprilText(next.april, "The April after")}: ${(STATE_TEXT[next.state] ?? next.state ?? "inputs pending").toLowerCase()}.`}
+          {nextYear ? ` May to July ${nextYear - 1} earnings and September ${nextYear - 1} CPI, both out in October ${nextYear - 1}.` : ""}
+        </CalendarLine>
       )}
     </FigureCard>
   );
 }
 
+const TRIPLE_KEYS = [
+  { key: "floor", name: "2.5% floor", colour: SERIES_COLOURS[4] },
+  { key: "cpi", name: "September CPI", colour: SERIES_COLOURS[1] },
+  { key: "earnings", name: "Earnings growth", colour: SERIES_COLOURS[0] },
+];
+
 /** One bar group per April: 2.5%, September CPI and earnings, the deciding input outlined. */
 function TripleLockBars({ history }) {
-  const narrow = useNarrowViewport();
-  const [ref, width] = useElementWidth();
-  // Label every nth April so the years never touch (about 40px a label)
-  const every = width ? Math.max(1, Math.ceil((history.length * 40) / Math.max(1, width - 60))) : narrow ? 2 : 1;
-  const keys = [
-    { key: "floor", name: "2.5% floor", colour: SERIES_COLOURS[4] },
-    { key: "cpi", name: "September CPI", colour: SERIES_COLOURS[1] },
-    { key: "earnings", name: "Earnings growth", colour: SERIES_COLOURS[0] },
-  ];
-  const axis = fittedAxis(history.flatMap((h) => keys.map((k) => h[k.key])));
+  const { ref, every, narrow } = useYearEvery(history.length);
+  const axis = fittedAxis(history.flatMap((h) => TRIPLE_KEYS.map((k) => h[k.key])));
   return (
-    <ChartRows plotRef={ref} height={narrow ? 220 : 300} legendItems={[...keys.map((k) => ({ label: k.name, color: k.colour })), { label: "Outlined: the input that set the rise", color: CHART_COLOURS.ink, type: "line" }]}>
+    <ChartRows plotRef={ref} height={narrow ? 220 : 300} legend={false}>
       <ResponsiveContainer width="100%" height="100%">
-        <BarChart data={history} margin={{ top: UNIT_LABEL_TOP_MARGIN, right: 16, left: 0, bottom: 0 }} barGap={2}>
+        <BarChart data={history} margin={{ top: 12, right: 16, left: 0, bottom: 0 }} barGap={2}>
           <CartesianGrid {...GRID_PROPS} />
           <XAxis dataKey="year" tick={TICK_STYLE} axisLine={AXIS_LINE} tickLine={false} interval={every - 1} />
-          <YAxis domain={axis.domain} ticks={axis.ticks} tickFormatter={(v) => `${v}%`} tick={TICK_STYLE} axisLine={false} tickLine={false} width={44} />
+          <YAxis domain={axis.domain} ticks={axis.ticks} tickFormatter={pctTick} tick={TICK_STYLE} axisLine={false} tickLine={false} width={yWidth(axis.ticks, pctTick)} />
           <Tooltip
             {...TOOLTIP_PROPS}
             content={({ active, payload, label }) =>
               active && payload?.length ? (
                 <div className="chart-tooltip">
                   <p className="chart-tooltip-label">April {label}</p>
-                  {keys.map((k) => (
+                  {TRIPLE_KEYS.map((k) => (
                     <div key={k.key} className="chart-tooltip-row">
                       <span className="chart-tooltip-swatch" style={{ background: k.colour }} />
                       <span>
@@ -494,18 +507,27 @@ function TripleLockBars({ history }) {
               ) : null
             }
           />
-          {keys.map((k) => (
+          {TRIPLE_KEYS.map((k) => (
             <Bar key={k.key} dataKey={k.key} name={k.name} fill={k.colour} isAnimationActive={false} maxBarSize={18}>
               {history.map((h) => (
                 <Cell key={h.year} stroke={h.set_by === k.key ? CHART_COLOURS.ink : "none"} strokeWidth={h.set_by === k.key ? 2 : 0} />
               ))}
             </Bar>
           ))}
-          <Customized component={<ChartUnitLabel text="Per cent" horizontal />} />
         </BarChart>
       </ResponsiveContainer>
     </ChartRows>
   );
+}
+
+/** "7 times", "once", "twice". */
+const times = (n) => (n === 1 ? "once" : n === 2 ? "twice" : `${n} times`);
+
+/** The triple lock history's headline: how often each input set the rise. */
+export function tripleLockHeadline(history) {
+  if (!history.length) return null;
+  const counts = history.reduce((acc, h) => ({ ...acc, [h.set_by]: (acc[h.set_by] ?? 0) + 1 }), {});
+  return `From ${history[0].year} to ${history.at(-1).year}, earnings set the rise ${times(counts.earnings ?? 0)}, CPI ${times(counts.cpi ?? 0)} and the floor ${times(counts.floor ?? 0)}.`;
 }
 
 /** The three inputs each April (PLAN.md section 7b). */
@@ -514,7 +536,7 @@ export function TripleLockHistory({ card }) {
   const [view, setView] = useState("chart");
   const history = file.rows?.triple_lock?.history ?? [];
   if (!history.length) return wait(card, file);
-  const counts = history.reduce((acc, h) => ({ ...acc, [h.set_by]: (acc[h.set_by] ?? 0) + 1 }), {});
+  const setByText = (v) => ({ earnings: "Earnings", cpi: "CPI", floor: "Floor" })[v] ?? v ?? "—";
   const csv = () =>
     buildChartCsv({
       title: card.title,
@@ -527,52 +549,61 @@ export function TripleLockHistory({ card }) {
         { key: "rise", label: "Rise", decimals: 1 },
         { key: "set_by", label: "Set by" },
       ],
-      rows: history,
+      rows: history.map((h) => ({ ...h, set_by: setByText(h.set_by) })),
     });
+  const legendItems = [
+    ...TRIPLE_KEYS.map((k) => ({ key: k.key, label: k.name, colour: k.colour, kind: "bar" })),
+    { key: "outline", label: "Outlined: set the rise", colour: CHART_COLOURS.ink, kind: "hollow" },
+  ];
   return (
     <ChartCard
       id={card.id}
       title={card.title}
-      subtitle="Each input as used for the rise. In some years the government set the rise outside the triple lock."
-      summary={`From ${history[0].year} to ${history.at(-1).year}, earnings set the rise ${counts.earnings ?? 0} times, CPI ${counts.cpi ?? 0} times and the 2.5% floor ${counts.floor ?? 0} times.`}
+      icon={card.icon}
+      summary={tripleLockHeadline(history)}
       viewToggle={<ViewToggle value={view} onChange={setView} name={card.title} />}
-      download={{ filename: card.id, csv }}
-      foot={<CardFoot text={history.length ? `Data through September ${Number(history.at(-1).year) - 1}` : null} />}
+      download={{ filename: card.id, csv, legendItems: legendItems.map((i) => ({ label: i.label, color: i.colour })) }}
+      dates={{ text: `Data through September ${Number(history.at(-1).year) - 1}`, series: [] }}
       info={{
-        shows: card.line,
+        shows: "The triple lock's three inputs each April, and which one set the rise.",
+        read: ["The outlined bar each year is the input that set the rise."],
+        how: ["Each input as used for the rise. In some years the government set the rise outside the triple lock."],
         caveats: [
-          ...(history.some((h) => h.note) ? history.filter((h) => h.note).map((h) => h.note) : ["In 2022 the earnings input was suspended for one year, and the rise followed CPI."]),
+          ...(history.some((h) => h.note) ? history.filter((h) => h.note).map((h) => `${h.year}: ${h.note}`) : ["In 2022 the earnings input was suspended for one year, and the rise followed CPI."]),
           ...(history.some((h) => /^current estimate/i.test(h.basis ?? ""))
             ? ["ONS keeps earlier versions of its figures only from December 2015, so inputs before then are today's estimates, which may differ from the figures used at the time."]
             : []),
         ],
-        sources: [PE_SOURCE(file.rows)],
+        sources: [DWP_RATES, PE_SOURCE(file.rows)],
       }}
     >
       {view === "table" ? (
         <SimpleTable
           rows={history}
           columns={[
-            { key: "year", label: "April" },
+            { key: "year", label: "April", text: true },
             { key: "floor", label: "Floor", format: pct },
             { key: "cpi", label: "September CPI", format: pct },
             { key: "earnings", label: "Earnings growth", format: pct },
             { key: "rise", label: "Rise", format: pct },
-            { key: "set_by", label: "Set by", format: (v) => ({ earnings: "Earnings", cpi: "CPI", floor: "Floor" })[v] ?? v ?? "—" },
+            { key: "set_by", label: "Set by", text: true, format: setByText },
           ]}
         />
       ) : (
-        <TripleLockBars history={history} />
+        <>
+          <TripleLockBars history={history} />
+          <LegendBox items={legendItems} label={`${card.title} legend`} />
+        </>
       )}
     </ChartCard>
   );
 }
 
-/** A plain table of rows (a card's table view). */
+/** A card's table view in the shared table style: the first column names the row. */
 function SimpleTable({ rows, columns }) {
   return (
     <div className="chart-plot ls-table-wrapper">
-      <table className="ls-table">
+      <table className="data-table">
         <thead>
           <tr>
             {columns.map((c) => (
@@ -585,9 +616,18 @@ function SimpleTable({ rows, columns }) {
         <tbody>
           {rows.map((r, i) => (
             <tr key={i}>
-              {columns.map((c) => (
-                <td key={c.key}>{c.format ? c.format(r[c.key], r) : r[c.key] ?? "—"}</td>
-              ))}
+              {columns.map((c, j) => {
+                const value = c.format ? c.format(r[c.key], r) : r[c.key] ?? "—";
+                return j === 0 ? (
+                  <th key={c.key} scope="row">
+                    {value}
+                  </th>
+                ) : (
+                  <td key={c.key} className={c.text ? "is-text" : undefined}>
+                    {value}
+                  </td>
+                );
+              })}
             </tr>
           ))}
         </tbody>
@@ -610,11 +650,14 @@ const fiscalWait = (card, file) => {
   return (
     <CardState
       title={card.title}
+      icon={card.icon}
       status={file.status === "ready" ? "missing" : file.status}
       line={pending ? `${card.line} The PolicyEngine UK estimate is coming soon.` : card.line}
     />
   );
 };
+
+const FISCAL_CAVEAT = "PolicyEngine estimates from survey data reweighted to official totals; HMRC's own taxpayer projections differ.";
 
 /** The thresholds against average earnings, 2021-22 = 100. */
 export function FiscalDragThresholds({ card }) {
@@ -624,20 +667,22 @@ export function FiscalDragThresholds({ card }) {
   const series = [
     { key: "personal_allowance", name: "Personal allowance", colour: SERIES_COLOURS[0] },
     { key: "higher_rate", name: "Higher-rate threshold", colour: SERIES_COLOURS[1], dash: "6 3" },
-    { key: "earnings_index", name: "Average earnings", colour: SERIES_COLOURS[4], dash: "2 3" },
+    { key: "earnings_index", name: "Average earnings", colour: SERIES_COLOURS[2], dash: "2 3" },
   ];
   const axis = fittedAxis(d.thresholds.flatMap((r) => series.map((s) => r[s.key])));
   // The latest year's earnings average only the months published so far
   const partial = d.thresholds.filter((r) => r.earnings_index != null && r.earnings_months != null && r.earnings_months < 12);
+  const last = d.thresholds.at(-1);
+  const gap = last?.earnings_index != null && last?.personal_allowance != null ? Math.round(last.earnings_index - last.personal_allowance) : null;
   return (
     <ChartCard
       id={card.id}
       title={card.title}
-      subtitle="Indexed, 2021-22 = 100. PolicyEngine estimates from survey data reweighted to official totals; HMRC's own taxpayer projections differ."
-      summary={d.summary ?? null}
+      icon={card.icon}
+      summary={d.summary ?? (gap != null ? `By ${last.year}, average earnings had risen ${gap} points more than the personal allowance since 2021-22.` : null)}
       download={{
         filename: card.id,
-        legendItems: lineLegendItems(series),
+        legendItems: series.map((s) => ({ label: s.name, color: s.colour, type: "line", dash: s.dash })),
         csv: () =>
           buildChartCsv({
             title: card.title,
@@ -646,15 +691,19 @@ export function FiscalDragThresholds({ card }) {
             rows: d.thresholds,
           }),
       }}
-      foot={<CardFoot text={`Data through ${d.thresholds.at(-1).year}`} />}
-      info={{ shows: card.line, sources: [{ label: "PolicyEngine UK", href: "https://policyengine.org/uk" }] }}
+      dates={{ text: `Data through ${last.year}`, series: [] }}
+      info={{
+        shows: card.line,
+        read: ["Each line is indexed to 100 in 2021-22: a line at 120 is 20% above its 2021-22 level."],
+        caveats: [FISCAL_CAVEAT],
+        sources: [{ label: "PolicyEngine UK", href: "https://policyengine.org/uk" }],
+      }}
     >
-      <HistoryChart data={d.thresholds} series={series} xKey="year" xFormat={String} yFormat={(v) => String(v)} yLabel="Index, 2021-22 = 100" yDomain={axis.domain} yTicks={axis.ticks} />
+      <HistoryChart data={d.thresholds} series={series} xKey="year" xFormat={String} yFormat={(v) => String(v)} yDomain={axis.domain} yTicks={axis.ticks} legend={false} />
       {partial.length > 0 && (
-        <p className="figure-next">
-          {partial.map((r) => `Average earnings in ${r.year}: partial year, ${r.earnings_months} ${r.earnings_months === 1 ? "month" : "months"}.`).join(" ")}
-        </p>
+        <p className="hci-note">{partial.map((r) => `Average earnings in ${r.year}: partial year, ${r.earnings_months} ${r.earnings_months === 1 ? "month" : "months"}.`).join(" ")}</p>
       )}
+      <LegendBox items={series.map((s) => ({ key: s.key, label: s.name, colour: s.colour, kind: s.dash ? "dash" : "line", dash: s.dash }))} label={`${card.title} legend`} />
     </ChartCard>
   );
 }
@@ -669,14 +718,19 @@ export function FiscalDragCounts({ card }) {
     <FigureCard
       id={card.id}
       title={card.title}
-      subtitle="PolicyEngine estimates from survey data reweighted to official totals; HMRC's own taxpayer projections differ."
-      summary={`In ${d.tax_year ?? "this tax year"}, frozen thresholds mean ${n(d.extra.taxpayers)} more income taxpayers and ${n(d.extra.higher_rate_taxpayers)} more higher-rate taxpayers than if thresholds had risen with CPI since 2021-22.`}
+      icon={card.icon}
+      summary={`Frozen thresholds mean ${n(d.extra.taxpayers)} more income taxpayers in ${d.tax_year ?? "this tax year"}.`}
       items={[
         { key: "taxpayers", label: "Extra income taxpayers", value: n(d.extra.taxpayers) },
         { key: "higher", label: "Extra higher-rate taxpayers", value: n(d.extra.higher_rate_taxpayers) },
       ]}
-      foot={<CardFoot text={d.tax_year ? `Data through ${d.tax_year}` : null} />}
-      info={{ shows: card.line, sources: [{ label: "PolicyEngine UK", href: "https://policyengine.org/uk" }] }}
+      dates={{ text: d.tax_year ? `Data through ${d.tax_year}` : null, series: [] }}
+      info={{
+        shows: card.line,
+        how: ["Against thresholds raised each April by the previous September's CPI since 2021-22."],
+        caveats: [FISCAL_CAVEAT],
+        sources: [{ label: "PolicyEngine UK", href: "https://policyengine.org/uk" }],
+      }}
     />
   );
 }

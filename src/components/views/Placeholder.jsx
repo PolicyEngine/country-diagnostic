@@ -1,5 +1,11 @@
+import { useContext } from "react";
 import TitleIcon from "../TitleIcon";
+import { CardIconContext } from "../ChartCard";
 import "./Placeholder.css";
+import { Hourglass, LoaderCircle, TriangleAlert } from "lucide-react";
+
+// The chip's status icon, in the chip's own grey (never amber)
+const CHIP_ICONS = { "Coming soon": Hourglass, Loading: LoaderCircle, "Not loaded": TriangleAlert };
 
 /**
  * A placeholder card: where a heat map, dial or chart will go once its data
@@ -24,11 +30,17 @@ export default function Placeholder({
   className = "",
   chip = "Coming soon",
 }) {
+  const ChipIcon = CHIP_ICONS[chip] ?? Hourglass;
+  const contextIcon = useContext(CardIconContext);
+  const titleIcon = icon ?? contextIcon;
   return (
     <div className={`placeholder-card ${className}`.trim()} data-placeholder="">
-      <span className="placeholder-chip">{chip}</span>
+      <span className="placeholder-chip">
+        <ChipIcon size={14} aria-hidden="true" />
+        {chip}
+      </span>
       <h3>
-        {icon && <TitleIcon name={icon} />}
+        {titleIcon && <TitleIcon name={titleIcon} />}
         <span className="title-text">{title}</span>
       </h3>
       <p>{line}</p>

@@ -103,43 +103,55 @@ describe("the frame on every page", () => {
     expect(params().get("tab")).toBe("prices");
   });
 
-  it("shows the title band, dials, next releases and placeholders for the dates and downloads", async () => {
+  it("shows the title band, its status line, the About tab and the dials, and no downloads in the band", async () => {
     await openAt("");
     expect(screen.getByRole("heading", { level: 1, name: TITLE })).toBeInTheDocument();
-    expect(screen.getByText(DESCRIPTION)).toBeInTheDocument();
-    expect(screen.getByText("Updated")).toBeInTheDocument();
-    expect(screen.getByText("Data through")).toBeInTheDocument();
-    expect(document.querySelector('[data-band-date="updated"]')).toHaveTextContent("—");
-    expect(document.querySelector('[data-band-date="through"]')).toHaveTextContent("—");
-    for (const name of ["All data (Excel)", "All data (CSV)"]) {
-      expect(screen.getByRole("button", { name })).toBeDisabled();
-    }
+    // The band says how updates work, never the old dates or all-data buttons
+    expect(document.querySelector(".band-status")).toHaveTextContent("Checked daily");
+    expect(screen.queryByText(DESCRIPTION)).toBeNull();
+    expect(screen.queryByRole("button", { name: /All data/ })).toBeNull();
+    expect(screen.queryByRole("link", { name: /All data/ })).toBeNull();
+    expect(screen.getByRole("button", { name: "About this tracker" })).toBeInTheDocument();
     const dials = screen.getByRole("region", { name: "Headline dials" });
     expect(within(dials).getAllByRole("heading", { level: 3 }).map((h) => h.textContent)).toEqual(
       DIALS.map((dial) => dial.title),
     );
-    const releases = screen.getByRole("region", { name: "Next releases" });
-    expect(within(releases).queryByText(/Old release/)).toBeNull();
+    // The tabs come before the dials: the dials sit inside the content
+    const tabs = screen.getByRole("tablist", { name: /./ });
+    expect(tabs.compareDocumentPosition(dials) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.queryByRole("region", { name: "Next releases" })).toBeNull();
   });
 
-  it("shows the data's dates and links the downloads once published", async () => {
+  it("names the last check and the newest data, and offers the all-data files in the About drawer", async () => {
     await openAt("", {
-      updated: "16 December 2026",
-      dataThroughByTab: { prices: "November 2026" },
+      checkedAt: new Date(Date.now() - 3600 * 1000).toISOString(),
+      latestRelease: { label: "CPI", date: "2026-12-16" },
       files: { excel: "data/all-data.xlsx", csv: "data/all-data.csv" },
     });
-    expect(document.querySelector('[data-band-date="updated"]')).toHaveTextContent("16 December 2026");
-    expect(document.querySelector('[data-band-date="through"]')).toHaveTextContent("November 2026");
-    expect(screen.getByRole("link", { name: "All data (Excel)" })).toHaveAttribute("href", "data/all-data.xlsx");
-    expect(screen.getByRole("link", { name: "All data (CSV)" })).toHaveAttribute("href", "data/all-data.csv");
+    expect(document.querySelector(".band-status")).toHaveTextContent(/last checked .*newest data: CPI, 16 Dec 2026/);
+    fireEvent.click(screen.getByRole("button", { name: "About this tracker" }));
+    await settle();
+    const drawer = screen.getByRole("dialog", { name: "About this tracker" });
+    expect(within(drawer).getByText(DESCRIPTION)).toBeInTheDocument();
+    expect(within(drawer).getByRole("link", { name: "Download all data: Excel workbook" })).toHaveAttribute("href", "data/all-data.xlsx");
+    expect(within(drawer).getByRole("link", { name: "Download all data: CSV files" })).toHaveAttribute("href", "data/all-data.csv");
+    fireEvent.keyDown(document, { key: "Escape" });
+    await act(() => new Promise((resolve) => setTimeout(resolve, 350)));
+    expect(screen.queryByRole("dialog", { name: "About this tracker" })).toBeNull();
+  });
+
+  it("marks a check more than 36 hours old as possibly paused", async () => {
+    await openAt("", { checkedAt: new Date(Date.now() - 40 * 3600 * 1000).toISOString() });
+    expect(document.querySelector(".band-status")).toHaveAttribute("data-status", "stale");
+    expect(document.querySelector(".band-status")).toHaveTextContent(/automatic updates may be paused/);
   });
 
   it("gives each data tab its own Data through, and none on Households", async () => {
     await openAt("?tab=jobs", { dataThroughByTab: { prices: "November 2026", jobs: "July to September 2026" } });
-    expect(document.querySelector('[data-band-date="through"]')).toHaveTextContent("July to September 2026");
+    expect(panelOf("jobs").querySelector(".tab-release-line")).toHaveTextContent("Data through July to September 2026");
     cleanup();
     await openAt("?tab=households", { dataThroughByTab: { prices: "November 2026" } });
-    expect(document.querySelector('[data-band-date="through"]')).toBeNull();
+    expect(panelOf("households").querySelector(".tab-release-line")).toBeNull();
   });
 });
 

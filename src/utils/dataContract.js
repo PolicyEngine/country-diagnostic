@@ -173,6 +173,29 @@ export function readVintages(json) {
     })),
     outturn_note: json.outturn_note ?? null,
     source_files: asArray(json.source_files),
+    // A level file's extras (vintages/gdp_level.json): the index's unit
+    // and base, the method in words and the pipeline's own summary
+    unit_label: json.unit_label ?? null,
+    index_unit: json.index_unit ?? null,
+    index_base: json.index_base ?? null,
+    method_note: json.method_note ?? null,
+    summary: json.summary && typeof json.summary === "object" ? json.summary : null,
+    label: json.label ?? null,
+    licence: json.licence ?? json.source?.licence ?? null,
+  };
+}
+
+/**
+ * A level vintages file shown as its index (2019 = 100): every outturn and
+ * forecast value replaced by its `index`, the unit "index".
+ */
+export function asIndex(file) {
+  if (!file) return file;
+  return {
+    ...file,
+    unit: "index",
+    outturn: file.outturn.map((o) => ({ ...o, value: o.index == null ? null : num(o.index) })),
+    vintages: file.vintages.map((v) => ({ ...v, values: v.values.map((p) => ({ ...p, value: p.index == null ? null : num(p.index) })) })),
   };
 }
 
@@ -194,6 +217,10 @@ export function readManifest(json) {
     flags: asArray(json.flags),
     // Series the plan lists but this version leaves out: [{plan_id, reason}]
     excluded: asArray(json.excluded),
+    // The all-data files and the newest and next releases (data job)
+    files: json.files && typeof json.files === "object" ? json.files : null,
+    latest_release: json.latest_release ?? null,
+    next_release: json.next_release ?? null,
   };
 }
 
@@ -215,7 +242,13 @@ export function readCalendar(json) {
     .filter((h) => h && !h.next_date && h.note)
     // The note's first sentence only: the rest is for whoever keeps the file
     .map((h) => ({ publisher: h.publisher ?? null, label: h.label ?? null, note: String(h.note).split(/(?<=\.)\s+/)[0], source: h.source ?? null }));
-  return { releases, notes, onsStatus: Array.isArray(json) ? null : json?.ons_status ?? null };
+  return {
+    releases,
+    notes,
+    onsStatus: Array.isArray(json) ? null : json?.ons_status ?? null,
+    // The day the calendar was built ("from" is three weeks earlier)
+    today: Array.isArray(json) ? null : json?.today ?? null,
+  };
 }
 
 /**

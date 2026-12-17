@@ -70,3 +70,33 @@
 .expander-body[hidden] {
   display: none;
 }
+
+/* About this chart: an info icon, the title, the section chips on one row */
+.disclosure-icon {
+  display: inline-flex;
+  flex: none;
+  color: var(--pe-gray-500);
+}
+
+.chart-more-info .disclosure-label,
+.disclosure-in-card.has-chips .disclosure-label {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+
+.disclosure-in-card > .disclosure-toggle:hover {
+  background: var(--pe-gray-50);
+}
+
+.disclosure-in-card .disclosure-label {
+  flex: 1 1 auto;
+}
+
+.disclosure-in-card > .disclosure-toggle {
+  border-radius: 8px;
+  padding-inline: 8px;
+  margin-inline: -8px;
+  width: calc(100% + 16px);
+}

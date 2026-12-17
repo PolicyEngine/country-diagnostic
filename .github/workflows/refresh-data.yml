@@ -1,28 +1,44 @@
-# Scheduled data refresh (PLAN.md section 9, plan.yaml precomputed.schedule).
-#
-# Fetches every source, rebuilds public/data and, if any committed file
-# changed, force-pushes the single branch data/refresh and opens (or updates)
-# one PR labelled data-refresh. Auto-merge (squash) is enabled only when the
-# local checks pass with no review flags; GitHub then merges once the
-# required checks (schema, sanity-bounds, stale-data, build, tests,
-# data-only) pass on the PR.
-#
-# Needs, before it can run (repo settings: separate step, Vahid's go-ahead):
-#   - a GitHub App with contents + pull-requests write, installed on the repo:
-#     repo variable DATA_REFRESH_APP_ID, secret DATA_REFRESH_APP_PRIVATE_KEY.
-#     (PRs and pushes made with GITHUB_TOKEN do not trigger the required checks.)
-#   - "Allow auto-merge" turned on, and a ruleset on main requiring the checks.
-#   - a "data-refresh" label.
 name: Refresh data
+
+# The dashboard updates itself (PLAN.md section 10, plan.yaml
+# precomputed.schedule). This job fetches every source, rebuilds
+# public/data, runs every check in the same job and, if they all pass,
+# commits the new data straight to main with GITHUB_TOKEN. Vercel's Git
+# integration redeploys on the push. No pull request, no GitHub App
+# (decision of 2026-12-17, PLAN.md section 15).
+#
+# When it runs (UK times; each slot has one cron for GMT and one for BST,
+# and the gate drops the firing that is out of season or not needed):
+# - every day at 07:20: the daily check;
+# - weekdays at 07:05, 07:30, 09:00 and 12:00 (after ONS 07:00 releases)
+#   and 09:35, 10:00 and 13:00 (after 09:30 and 12:00 releases from the
+#   Bank of England and gov.uk): only if public/data/calendar.json lists a
+#   release today, at or before now, that the dashboard does not hold yet;
+# - by hand (workflow_dispatch): always.
+#
+# If any check fails (including a |z| > 6 reading not yet acknowledged,
+# which sanity-bounds reports), nothing is pushed and the "Data refresh
+# blocked" issue is opened or updated. A release still missing from the
+# dashboard 24 hours after it came out fails stale-data but blocks
+# nothing: it opens or updates the "Data not updated after release" issue.
+#
+# manifest.checked moves on every successful run, but a run whose only
+# change is that stamp (and release statuses) commits only when it is the
+# first of the day: at most one quiet "Data check" commit a day.
+#
+# Pushes made with GITHUB_TOKEN do not start other workflows, so CI does
+# not run again on these commits; the checks below are the same ones.
 
 on:
   schedule:
-    # Weekdays 07:20 and 09:50 UK time: ONS publishes at 07:00, BoE and gov.uk
-    # at 09:30. Cron is UTC, so two entries per run time cover GMT and BST.
-    - cron: "20 6 * * 1-5"
-    - cron: "20 7 * * 1-5"
-    - cron: "50 8 * * 1-5"
-    - cron: "50 9 * * 1-5"
+    - cron: "20 6,7 * * *"     # 07:20 daily check
+    - cron: "5 6,7 * * 1-5"    # 07:05
+    - cron: "30 6,7 * * 1-5"   # 07:30
+    - cron: "0 8,9 * * 1-5"    # 09:00
+    - cron: "35 8,9 * * 1-5"   # 09:35
+    - cron: "0 9,10 * * 1-5"   # 10:00
+    - cron: "0 11,12 * * 1-5"  # 12:00
+    - cron: "0 12,13 * * 1-5"  # 13:00
   workflow_dispatch:
 
 concurrency:
@@ -33,39 +49,57 @@ permissions:
   contents: read
 
 jobs:
+  gate:
+    # Cheap: Python's standard library only, before anything is installed.
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      run: ${{ steps.due.outputs.run }}
+      first_of_day: ${{ steps.due.outputs.first_of_day }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: |
+            pipeline/country_diagnostic_data
+            public/data/calendar.json
+            public/data/manifest.json
+          sparse-checkout-cone-mode: false
+      - name: Is a refresh due?
+        id: due
+        env:
+          SCHEDULE: ${{ github.event.schedule }}
+        run: PYTHONPATH=pipeline python3 -m country_diagnostic_data.due
+
   refresh:
-    # Skipped until the GitHub App is set up (repo settings, needs go-ahead)
-    if: vars.DATA_REFRESH_APP_ID != ''
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     permissions:
-      contents: read
-      issues: write   # the "Stale data sources" issue
-    outputs:
-      changed: ${{ steps.commit.outputs.changed }}
+      contents: write   # commit to main
+      issues: write     # the issues below
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
     steps:
-      - name: App token
-        id: app
-        uses: actions/create-github-app-token@v2
-        with:
-          app-id: ${{ vars.DATA_REFRESH_APP_ID }}
-          private-key: ${{ secrets.DATA_REFRESH_APP_PRIVATE_KEY }}
-
       - uses: actions/checkout@v4
         with:
           ref: main
           fetch-depth: 0
-          token: ${{ steps.app.outputs.token }}
 
       - uses: astral-sh/setup-uv@v6
         with:
           enable-cache: true
+      - uses: oven-sh/setup-bun@v2
 
       - name: Install
-        run: uv sync --locked --extra households
+        run: |
+          uv sync --locked --extra households
+          bun install --frozen-lockfile
 
       - name: Fetch and build
-        id: build
         run: uv run country-diagnostic-data build --summary "$RUNNER_TEMP/summary.json"
 
       - name: Households (benefit uprating, triple lock)
@@ -73,81 +107,118 @@ jobs:
 
       - name: Checks
         id: checks
-        continue-on-error: true
-        run: uv run country-diagnostic-data validate --check schema --check sanity-bounds --check stale-data --base-ref origin/main
-
-      - name: Commit to data/refresh
-        id: commit
         run: |
-          if [ -z "$(git status --porcelain -- public/data)" ]; then
-            echo "No data changed."
-            echo "changed=false" >> "$GITHUB_OUTPUT"
+          failed=()
+          check() { local name="$1"; shift; echo "::group::$name"; "$@" || failed+=("$name"); echo "::endgroup::"; }
+          # nothing outside public/data changed (before the frontend build writes anything)
+          check data-only uv run country-diagnostic-data validate --check data-only --base-ref HEAD
+          # schema, sanity-bounds (bounds, |z| > 6, review flags) and stale-data.
+          # Releases not yet in the dashboard are listed in the report apart
+          # from the blocking failures, so they do not stop the push.
+          uv run country-diagnostic-data validate --check schema --check sanity-bounds --check stale-data \
+            --strict --base-ref HEAD --report "$RUNNER_TEMP/validate.json" || true
+          if [ ! -s "$RUNNER_TEMP/validate.json" ]; then
+            failed+=("validate (no report)")
+          elif ! jq -e '.blocking | length == 0' "$RUNNER_TEMP/validate.json" > /dev/null; then
+            failed+=("schema / sanity-bounds / stale-data")
+          fi
+          check ruff uv run ruff check pipeline
+          check ruff-format uv run ruff format --check pipeline
+          check pytest uv run pytest -q
+          check lint bun run lint
+          check vitest bun run test
+          check next-build bun run build
+          check tsc bunx tsc --noEmit
+          if [ ${#failed[@]} -gt 0 ]; then
+            echo "blocked=true" >> "$GITHUB_OUTPUT"
+            {
+              printf -- '- %s\n' "${failed[@]}"
+              jq -r '.blocking[]? | "  - " + .' "$RUNNER_TEMP/validate.json" 2>/dev/null || true
+            } > "$RUNNER_TEMP/failed.md"
+            echo "::error::checks failed: ${failed[*]}"
+          else
+            echo "blocked=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: What changed
+        id: change
+        if: steps.checks.outputs.blocked == 'false'
+        run: uv run country-diagnostic-data refresh-commit
+
+      - name: Commit to main and push
+        if: >-
+          steps.checks.outputs.blocked == 'false' &&
+          (steps.change.outputs.kind == 'data' ||
+           (steps.change.outputs.kind == 'checked' && needs.gate.outputs.first_of_day == 'true'))
+        env:
+          MESSAGE: ${{ steps.change.outputs.message }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          base=$(git rev-parse HEAD)
+          git add public/data
+          git commit -q -m "$MESSAGE" -m "Run: $RUN_URL"
+          if git push origin HEAD:main; then exit 0; fi
+          # main moved while this ran. Take the new commits only if they touch
+          # public/data alone (code changes would need the checks again), then
+          # retry once; otherwise stop: the next run starts from the new main.
+          git fetch -q origin main
+          if git diff --name-only "$base" origin/main | grep -qv '^public/data/'; then
+            echo "::warning::main moved with code changes; not pushing. The next run rebuilds from the new main."
             exit 0
           fi
-          if [ -n "$(git status --porcelain | grep -v ' public/data/')" ]; then
-            echo "::error::the pipeline changed files outside public/data"
-            git status --porcelain
-            exit 1
+          if ! git pull --rebase -q origin main; then
+            git rebase --abort || true
+            echo "::warning::main moved and the rebase conflicts; not pushing. The next run rebuilds from the new main."
+            exit 0
           fi
-          git config user.name "policyengine-data-refresh[bot]"
-          git config user.email "policyengine-data-refresh[bot]@users.noreply.github.com"
-          git checkout -B data/refresh
-          git add public/data
-          git commit -m "Data refresh $(date -u +%Y-%m-%d)"
-          git push --force-with-lease origin data/refresh
-          echo "changed=true" >> "$GITHUB_OUTPUT"
+          git push origin HEAD:main
 
-      - name: Open or update the PR
-        if: steps.commit.outputs.changed == 'true'
-        env:
-          GH_TOKEN: ${{ steps.app.outputs.token }}
+      - name: Releases not in the dashboard 24 hours on
+        if: always()
         run: |
-          uv run country-diagnostic-data pr-body --summary "$RUNNER_TEMP/summary.json" > "$RUNNER_TEMP/body.md"
-          pr=$(gh pr list --head data/refresh --base main --state open --json number --jq '.[0].number')
-          if [ -z "$pr" ]; then
-            gh pr create --base main --head data/refresh --label data-refresh \
-              --title "Data refresh" --body-file "$RUNNER_TEMP/body.md"
-          else
-            gh pr edit "$pr" --body-file "$RUNNER_TEMP/body.md"
+          report="$RUNNER_TEMP/validate.json"
+          [ -s "$report" ] || exit 0
+          title="Data not updated after release"
+          issue=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number')
+          lines=$(jq -r '.awaiting_releases[] | "- \(.publisher) \(.label), \(.date)\(if .time then " " + .time else "" end) UK: \(.series | join(", ")) (\(.source))"' "$report")
+          if [ -n "$lines" ]; then
+            body=$(printf 'Released more than 24 hours ago and not yet in the dashboard (run %s):\n\n%s\n' "$RUN_URL" "$lines")
+            if [ -z "$issue" ]; then
+              gh issue create --title "$title" --assignee vahid-ahmadi --body "$body"
+            else
+              gh issue comment "$issue" --body "$body"
+            fi
+          elif [ -n "$issue" ]; then
+            gh issue close "$issue" --comment "Every tracked release is now in the dashboard (run $RUN_URL)."
           fi
 
-      - name: Enable auto-merge
-        if: steps.commit.outputs.changed == 'true' && steps.checks.outcome == 'success'
-        env:
-          GH_TOKEN: ${{ steps.app.outputs.token }}
-        run: gh pr merge data/refresh --auto --squash
-
-      - name: Stale sources issue
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Stale data sources
+        if: always()
         run: |
+          [ -s "$RUNNER_TEMP/summary.json" ] || exit 0
           stale=$(jq -r '.stale_sources | to_entries | map("- `\(.key)`: \(.value)") | join("\n")' "$RUNNER_TEMP/summary.json")
-          if [ -z "$stale" ]; then exit 0; fi
-          body=$(printf 'Sources not updated when expected (run %s):\n\n%s\n' "$GITHUB_RUN_ID" "$stale")
+          [ -n "$stale" ] || exit 0
+          body=$(printf 'Sources not updated when expected (run %s):\n\n%s\n' "$RUN_URL" "$stale")
           issue=$(gh issue list --state open --search 'in:title "Stale data sources"' --json number --jq '.[0].number')
           if [ -z "$issue" ]; then gh issue create --title "Stale data sources" --body "$body"; else gh issue comment "$issue" --body "$body"; fi
 
-      - name: Fail if checks failed
-        if: steps.checks.outcome != 'success'
-        run: exit 1
-
-  notify:
-    needs: refresh
-    if: failure()
-    runs-on: ubuntu-latest
-    permissions:
-      issues: write
-    steps:
-      - name: Open or update "Data refresh blocked"
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      - name: Data refresh blocked
+        if: failure() || steps.checks.outputs.blocked == 'true'
         run: |
-          body="The scheduled data refresh failed: $RUN_URL"
-          issue=$(gh issue list --state open --search 'in:title "Data refresh blocked"' --json number --jq '.[0].number')
+          title="Data refresh blocked"
+          failed=$(cat "$RUNNER_TEMP/failed.md" 2>/dev/null || echo "- a step failed outside the checks (fetch, build, households, commit or push): see the run log")
+          body=$(printf 'The data refresh did not push (run %s). Failed:\n\n%s\n' "$RUN_URL" "$failed")
+          issue=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number')
           if [ -z "$issue" ]; then
-            gh issue create --title "Data refresh blocked" --assignee vahid-ahmadi --body "$body"
+            gh issue create --title "$title" --assignee vahid-ahmadi --body "$body"
           else
             gh issue comment "$issue" --body "$body"
           fi
+          exit 1
+
+      - name: Close "Data refresh blocked"
+        if: success() && steps.checks.outputs.blocked == 'false'
+        run: |
+          issue=$(gh issue list --state open --search 'in:title "Data refresh blocked"' --json number --jq '.[0].number')
+          [ -z "$issue" ] || gh issue close "$issue" --comment "The refresh passed every check again (run $RUN_URL)."

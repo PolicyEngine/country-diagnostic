@@ -1,281 +1,583 @@
-/* The heat map (PLAN.md section 5 and design.deviation_palette) */
+/* The heat map as tiles (decided 14 December 2026): each value a rounded
+   tile, shaded on a continuous scale from a near-white neutral to a faded
+   blue below the 2016-19 average and a faded red above it. No grid lines.
+
+   The table has no border spacing: each cell pads its tile by 1.5px, so
+   the gaps between tiles belong to the cells. That keeps one continuous
+   hairline under the header and one continuous tint on a hovered row. */
 
 .heatmap-plot {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
-.heatmap-legend-steps {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 4px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.heatmap-legend-steps li {
+/* The legend Sources and methods shows (HeatMapLegend) */
+.heatmap-legend {
   display: flex;
   flex-direction: column;
+  align-items: flex-end;
   gap: 4px;
-  min-width: 0;
+  margin-left: auto;
 }
 
-.heatmap-legend-swatch {
-  display: block;
-  height: 14px;
-  border-radius: 2px;
-  border: 1px solid var(--pe-gray-200);
-}
-
-.heatmap-legend-label {
+.heatmap-legend-scale {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   font-size: var(--fs-micro);
-  line-height: 1.3;
-  color: var(--pe-gray-600);
-}
-
-.heatmap-legend-ends {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 4px;
-  font-size: var(--fs-caption);
-  font-weight: 600;
   color: var(--pe-gray-700);
 }
 
+.heatmap-legend-bar {
+  display: block;
+  width: 168px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--legend-bar);
+}
+
 .heatmap-legend-sentence {
-  margin: 6px 0 0;
-  font-size: var(--fs-caption);
+  margin: 0;
+  font-size: var(--fs-micro);
   color: var(--pe-gray-600);
 }
 
 .heatmap-scroll {
   overflow-x: auto;
-  border: 1px solid var(--pe-gray-200);
-  border-radius: var(--pe-radius-md);
 }
 
 .heatmap-grid {
   width: 100%;
   border-collapse: separate;
   border-spacing: 0;
-  font-size: var(--fs-small);
+  font-size: var(--fs-micro);
   font-variant-numeric: tabular-nums;
 }
 
 .heatmap-grid th,
 .heatmap-grid td {
-  padding: 6px 8px;
-  border-bottom: 1px solid var(--pe-gray-200);
-  text-align: right;
+  box-sizing: border-box;
+  padding: 1.5px;
+  text-align: center;
+  vertical-align: middle;
   white-space: nowrap;
   background: var(--pe-surface);
   color: var(--c-dev-text);
   cursor: pointer;
 }
 
+/* Column headers: 12px, secondary, sentence case, over one continuous
+   hairline; they stay in view as the page scrolls (off a phone, where the
+   grid does not scroll sideways) */
 .heatmap-grid thead th {
   position: sticky;
   top: 0;
   z-index: 2;
-  font-size: var(--fs-caption);
-  font-weight: 600;
-  color: var(--pe-gray-600);
-  cursor: default;
-}
-
-.heatmap-grid .heatmap-measure {
-  text-align: left;
-  white-space: normal;
-  min-width: 180px;
-  max-width: 260px;
+  padding: 4px 1.5px 6px;
+  vertical-align: bottom;
+  font-size: 12px;
   font-weight: 500;
-}
-
-.heatmap-grid .heatmap-latest {
-  border-right: 1px solid var(--pe-gray-200);
-}
-
-.heatmap-grid .heatmap-average {
+  line-height: 1.2;
+  letter-spacing: 0.01em;
   color: var(--pe-gray-600);
-  border-right: 1px solid var(--pe-gray-300);
+  cursor: default;
+  box-shadow: inset 0 -1px 0 var(--card-border);
 }
 
-/* The measure and latest columns stay put while the months scroll */
-.heatmap-grid .heatmap-measure {
-  position: sticky;
-  left: 0;
-  z-index: 1;
-}
-
-.heatmap-grid thead .heatmap-measure {
-  z-index: 3;
-}
-
-.heatmap-grid td.heatmap-month {
-  min-width: 52px;
-}
-
-.heatmap-grid td:focus-visible,
-.heatmap-grid th:focus-visible {
-  /* Dark teal outside, white inside: one of the two clears 3:1 on every step */
-  outline: 2px solid var(--focus-ring);
-  outline-offset: -2px;
-  box-shadow: inset 0 0 0 4px var(--focus-ring-inner);
-}
-
-.heatmap-grid td:hover {
-  box-shadow: inset 0 0 0 2px var(--c-ink);
-}
-
-.heatmap-group th {
+.heatmap-grid thead th.heatmap-measure {
+  padding: 4px 8px 6px 0;
   text-align: left;
+}
+
+/* The column under the pointer: its header in ink */
+.heatmap-grid thead th.is-hot {
+  color: var(--c-ink);
+}
+
+/* Two-level months: the month, and the year over it only where it changes */
+.heatmap-head-year,
+.heatmap-head-month {
+  display: block;
+}
+
+.heatmap-head-year {
+  min-height: 12px;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 12px;
+  letter-spacing: 0.02em;
+  color: var(--pe-gray-500);
+}
+
+.heatmap-head-month {
+  position: relative;
+}
+
+/* The latest month: bold, with a small dot */
+.heatmap-grid thead th.is-latest {
+  font-weight: 600;
+  color: var(--c-ink);
+}
+
+.heatmap-head-dot {
+  position: absolute;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  margin: -2px 0 0 2px;
+  border-radius: 50%;
+  background: var(--pe-teal-600);
+}
+
+/* "2016-19" and its info icon, on one line */
+.heatmap-head-average {
+  display: inline-flex;
+  align-items: center;
+}
+
+.heatmap-head-average .info-tip {
+  margin: -4px -4px -4px -2px;
+}
+
+/* A fine pointer needs less room round the header's icon than a finger */
+@media (pointer: fine) {
+  .heatmap-head-average .info-tip {
+    width: 20px;
+    margin: -4px -3px -4px -2px;
+  }
+}
+
+/* A row's name: short, one line, then its marks and info icon */
+.heatmap-grid .heatmap-measure {
+  padding: 0 8px 0 0;
+  text-align: left;
+}
+
+.heatmap-grid tbody .heatmap-measure {
+  height: 40px;
+}
+
+.heatmap-row-name .row-name-text {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--pe-gray-900);
+}
+
+.heatmap-row-info {
+  display: inline-flex;
+  flex: none;
+}
+
+/* The mark of a row with no pre-2020 baseline */
+.heatmap-nobase {
+  flex: none;
+  color: var(--pe-gray-500);
+}
+
+/* A tile: the cell's own shade (--tile-bg, set per cell) */
+.heatmap-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 37px;
+  padding: 0 3px;
+  border-radius: 6px;
+  background: var(--tile-bg, transparent);
+  color: var(--tile-text, inherit);
+}
+
+.heatmap-value {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: var(--fs-micro);
+  line-height: 1.2;
+}
+
+/* Latest: the value a little larger, its short month and distance under it */
+.heatmap-grid .heatmap-latest .heatmap-tile {
+  padding: 0 4px;
+}
+
+.heatmap-grid .heatmap-latest .heatmap-value {
   font-size: var(--fs-caption);
   font-weight: 600;
-  letter-spacing: 0.02em;
-  color: var(--pe-gray-700);
-  background: var(--pe-gray-50);
+}
+
+/* In the tile's own text colour: grey would fail contrast on the deeper tiles */
+.heatmap-when {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10.5px;
+  line-height: 1.2;
+  color: inherit;
+}
+
+.heatmap-chip {
+  padding: 0 4px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 14px;
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+
+/* A row not coloured: its latest tile is a dashed outline */
+.heatmap-grid td.is-uncoloured .heatmap-tile {
+  outline: 1px dashed var(--pe-gray-300);
+  outline-offset: -1px;
+}
+
+.heatmap-dir {
+  flex: none;
+}
+
+/* The 2016-19 average: a muted column */
+.heatmap-grid td.heatmap-average {
+  color: var(--pe-gray-600);
+}
+
+/* The last 12 months as a line, a dot on the latest */
+.heatmap-spark {
+  display: block;
+  margin: 0 auto;
+  overflow: visible;
+}
+
+.heatmap-spark polyline {
+  fill: none;
+  stroke: var(--pe-gray-500);
+  stroke-width: 1.25;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.heatmap-spark circle {
+  fill: var(--c-ink);
+}
+
+/* Group rows: an icon in a soft square, the name, a muted count and a
+   chevron that folds the group; room above and a full-width hairline */
+.heatmap-grid .heatmap-group th {
+  padding: 14px 0 4px;
+  text-align: left;
   cursor: default;
-  position: static;
+  box-shadow: inset 0 -1px 0 var(--card-border);
+}
+
+.heatmap-grid tbody .heatmap-group:first-child th {
+  padding-top: 8px;
 }
 
 /* The group's name stays in view while the months scroll sideways */
 .heatmap-group-label {
   position: sticky;
-  left: 8px;
+  left: 0;
+  display: inline-flex;
 }
 
-.heatmap-measure-label {
-  display: block;
+.heatmap-group-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+  padding: 0 6px 0 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  font: inherit;
+  color: var(--pe-gray-900);
+  cursor: pointer;
 }
 
-.heatmap-measure-group,
-.heatmap-flag {
-  display: block;
-  font-size: var(--fs-micro);
+.heatmap-group-toggle:hover .heatmap-group-chevron {
+  color: var(--pe-gray-800);
+}
+
+.heatmap-group-toggle:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 1px;
+}
+
+.heatmap-group-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  color: var(--pe-teal-700);
+  background: var(--pe-teal-50);
+}
+
+.heatmap-group-name {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.heatmap-group-count {
+  font-size: 12px;
   font-weight: 400;
-  color: var(--pe-gray-600);
+  color: var(--pe-gray-500);
 }
 
-.heatmap-value {
-  display: block;
+.heatmap-group-chevron {
+  color: var(--pe-gray-500);
+  transition: transform var(--motion-fast, 120ms) ease;
 }
 
-/* In the cell's own text colour: grey would fail contrast on the darker steps */
-.heatmap-period {
-  display: block;
-  font-size: var(--fs-micro);
-  color: inherit;
+.heatmap-group.is-folded .heatmap-group-chevron {
+  transform: rotate(-90deg);
+}
+
+/* Hover: the row takes a soft tint, the tile under the pointer a ring */
+.heatmap-grid tbody tr:not(.heatmap-group):hover > th,
+.heatmap-grid tbody tr:not(.heatmap-group):hover > td,
+.heatmap-grid tbody tr.is-hot > th,
+.heatmap-grid tbody tr.is-hot > td {
+  background: var(--pe-gray-50);
+}
+
+.heatmap-grid td:hover .heatmap-tile {
+  box-shadow: inset 0 0 0 1.5px var(--c-ink);
+}
+
+/* The column under the pointer: a faint ring on its other tiles */
+.heatmap-grid td.is-col-hot:not(:hover) .heatmap-tile {
+  box-shadow: inset 0 0 0 1px var(--pe-gray-300);
+}
+
+.heatmap-grid td:focus-visible,
+.heatmap-grid th:focus-visible {
+  /* Dark teal outside, white inside: one of the two clears 3:1 on every tile */
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+  box-shadow: inset 0 0 0 4px var(--focus-ring-inner);
+}
+
+/* The tooltip: the heat map's, matched by every chart's (ChartCard.css) */
+.heatmap-tip {
+  position: absolute;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 150px;
+  padding: var(--tip-padding);
+  border: var(--tip-border);
+  border-radius: var(--tip-radius);
+  background: var(--tip-bg);
+  box-shadow: var(--tip-shadow);
+  font-size: var(--tip-font-size);
+  line-height: var(--tip-line-height);
+  color: var(--tip-color);
+  pointer-events: none;
+  transform: translate(-50%, calc(-100% - 8px));
+  white-space: nowrap;
+}
+
+.heatmap-tip.is-below {
+  transform: translate(-50%, 8px);
+}
+
+.heatmap-tip strong {
+  font-weight: 600;
+  color: var(--pe-gray-900);
+}
+
+.heatmap-tip-value {
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--c-ink);
+  font-variant-numeric: tabular-nums;
 }
 
 .heatmap-detail {
   margin: 0;
   min-height: 1.5em;
-  font-size: var(--fs-caption);
-  color: var(--pe-gray-700);
+  font-size: var(--fs-micro);
+  color: var(--pe-gray-600);
 }
 
-/* Off a phone the grid fits the page column (1068px inside the card at
-   1280): a narrower measure column and compact month cells */
-@media (min-width: 641px) {
-  .heatmap-grid th,
-  .heatmap-grid td {
-    padding: 6px 6px;
+/* The legend box under the grid: the colour scale, then the row marks */
+.heatmap-legend-box {
+  margin-top: 2px;
+}
+
+/* About this chart's formula block: the formula, then the scale */
+.heatmap-formula {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 20px;
+}
+
+.heatmap-formula p {
+  margin: 0;
+}
+
+.heatmap-formula .deviation-scale {
+  font-size: var(--fs-micro);
+}
+
+/* Off a phone, narrow columns at their content's width, and the measure
+   column takes the room they leave (at least 176px), so short names
+   rarely need an ellipsis. HeatMap.jsx sets --pin-latest and
+   --pin-months from the measured columns where the grid scrolls. */
+@media (min-width: 601px) {
+  .heatmap-grid .heatmap-measure {
+    width: auto;
+    min-width: 176px;
+    max-width: 0;
   }
 
-  .heatmap-grid .heatmap-measure {
-    width: 170px;
-    min-width: 170px;
-    max-width: 170px;
-    padding-left: 8px;
+  .heatmap-grid .heatmap-latest {
+    width: 1px;
+    min-width: 104px;
+  }
+
+  .heatmap-grid .heatmap-average {
+    width: 1px;
+    min-width: 50px;
+  }
+
+  .heatmap-grid .heatmap-month {
+    width: 1px;
+  }
+
+  .heatmap-grid .heatmap-trend {
+    width: 1px;
+    min-width: 70px;
   }
 
   .heatmap-grid td.heatmap-month,
   .heatmap-grid th.heatmap-month {
-    min-width: 0;
-    padding-inline: 4px;
-    font-size: var(--fs-caption);
+    min-width: 45px;
   }
 
-  /* "Sep 2026 (provisional)" wraps under the value, not across the grid.
-     It stays put beside the measure when a wide tab (large numbers) still
-     scrolls its months */
-  .heatmap-grid .heatmap-latest {
-    position: sticky;
-    left: 170px;
-    z-index: 1;
-    white-space: normal;
-    width: 92px;
-    min-width: 92px;
-    max-width: 92px;
-  }
-
-  .heatmap-grid thead .heatmap-latest {
-    z-index: 3;
-  }
-
-  /* "2016-19 average" on two lines */
-  .heatmap-grid th.heatmap-average {
-    white-space: normal;
-    width: 76px;
-    min-width: 76px;
-    max-width: 76px;
+  .heatmap-grid .heatmap-month .heatmap-tile {
+    padding: 0 2px;
   }
 }
 
-@media (max-width: 640px) {
-  .heatmap-legend-steps {
-    grid-template-columns: repeat(7, minmax(36px, 1fr));
+/* A window wide enough for the whole grid (1030px inside the card at
+   1160, 1070px at 1280): no sideways scroll, and the headers stick under
+   the tab bars as the page scrolls. The measure may give up a little room
+   here so the widest tab (2-decimal rates) still fits at 1160. */
+@media (min-width: 1160px) {
+  .heatmap-scroll {
+    overflow-x: visible;
   }
 
-  .heatmap-legend-label {
-    font-size: 12px;
+  .heatmap-grid thead th {
+    top: var(--sticky-offset, 0px);
   }
 
-  /* The measure and latest columns both stay put; the months scroll */
   .heatmap-grid .heatmap-measure {
-    width: 128px;
-    min-width: 128px;
-    max-width: 128px;
+    min-width: 168px;
+  }
+}
+
+/* Narrower: the months scroll sideways while Measure and Latest stay put */
+@media (max-width: 1159px) {
+  .heatmap-plot {
+    --pin-latest: 176px;
+    --pin-months: 280px;
+  }
+
+  .heatmap-grid .heatmap-measure {
+    position: sticky;
+    left: 0;
+    z-index: 1;
   }
 
   .heatmap-grid .heatmap-latest {
     position: sticky;
-    left: 128px;
+    left: var(--pin-latest);
     z-index: 1;
-    /* Narrow, its period wrapping, so the months keep most of the box */
-    white-space: normal;
-    width: 80px;
-    min-width: 80px;
-    max-width: 80px;
   }
 
+  .heatmap-grid thead .heatmap-measure,
   .heatmap-grid thead .heatmap-latest {
     z-index: 3;
   }
 
-  /* "2016-19 average" on two lines */
-  .heatmap-grid th.heatmap-average {
-    white-space: normal;
-    width: 76px;
-    min-width: 76px;
-    max-width: 76px;
+  /* The columns come to rest whole beside the pinned two (so no sliver of
+     a half-hidden tile shows) */
+  .heatmap-scroll {
+    scroll-snap-type: x proximity;
+  }
+
+  .heatmap-grid thead th.heatmap-month,
+  .heatmap-grid thead th.heatmap-average {
+    scroll-snap-align: start;
+    scroll-margin-left: var(--pin-months);
+  }
+
+  .heatmap-grid thead th.heatmap-trend {
+    scroll-snap-align: end;
   }
 }
 
-.heatmap-notes {
-  margin: 0;
-  padding-left: 18px;
-  font-size: var(--fs-caption);
-  color: var(--pe-gray-600);
-}
+/* A phone: narrower pinned columns, so the last month and the 12-month
+   line just fit beside them at the end; 44px rows */
+@media (max-width: 600px) {
+  .heatmap-plot {
+    --pin-latest: 116px;
+    --pin-months: 190px;
+  }
 
-.heatmap-omitted {
-  margin: 0;
-  font-size: var(--fs-caption);
-  color: var(--pe-gray-600);
+  .heatmap-grid .heatmap-measure {
+    width: 116px;
+    min-width: 116px;
+    max-width: 116px;
+    padding-right: 4px;
+  }
+
+  .heatmap-grid tbody .heatmap-measure {
+    height: 44px;
+  }
+
+  .heatmap-row-name .row-name-text {
+    font-size: 13px;
+  }
+
+  .heatmap-grid .heatmap-latest {
+    width: 74px;
+    min-width: 74px;
+    max-width: 74px;
+  }
+
+  .heatmap-tile {
+    height: 41px;
+  }
+
+  .heatmap-grid .heatmap-latest .heatmap-tile {
+    padding: 0 3px;
+  }
+
+  /* The distance is in the tooltip and the screen-reader text */
+  .heatmap-chip {
+    display: none;
+  }
+
+  .heatmap-grid .heatmap-average {
+    min-width: 66px;
+  }
+
+  .heatmap-grid td.heatmap-month,
+  .heatmap-grid th.heatmap-month {
+    min-width: 50px;
+  }
+
+  .heatmap-grid .heatmap-trend {
+    min-width: 72px;
+  }
 }
 
 /* Advanced options: the other baseline windows and Reset to baseline */
@@ -291,6 +593,9 @@
 }
 
 .heatmap-advanced-reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   align-self: flex-start;
   padding: 0;
   border: 0;

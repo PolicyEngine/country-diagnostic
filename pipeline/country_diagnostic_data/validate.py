@@ -20,7 +20,7 @@ from __future__ import annotations
 
 import json
 import subprocess
-from datetime import date
+from datetime import date, datetime, time, timezone
 from pathlib import Path
 
 from jsonschema import Draft202012Validator
@@ -87,7 +87,9 @@ def _load(path: Path):
     return json.loads(path.read_text()) if path.exists() else None
 
 
-def check_calendar(data_dir: Path = PUBLIC_DATA) -> list[str]:
+def check_calendar(
+    data_dir: Path = PUBLIC_DATA, today: date | None = None
+) -> list[str]:
     """The next-releases strip: every tracked ONS topic (CPI, labour market,
     GDP, public finances) has a release in the window, and the last fetch did
     not come back without them."""
@@ -98,7 +100,9 @@ def check_calendar(data_dir: Path = PUBLIC_DATA) -> list[str]:
         return ["calendar.json missing"]
     errors = [
         f"calendar.json: no upcoming ONS release for {topic}"
-        for topic in missing_core_topics(cal.get("releases") or [])
+        for topic in missing_core_topics(
+            cal.get("releases") or [], today or date.today()
+        )
     ]
     if "ONS returned no upcoming releases" in (cal.get("ons_status") or ""):
         errors.append(f"calendar.json: {cal['ons_status']}")
@@ -250,11 +254,25 @@ def check_stale(
     return errors, warnings
 
 
+def check_releases(now: datetime, data_dir: Path = PUBLIC_DATA) -> list[dict]:
+    """Releases the dashboard still does not hold 24 hours (their
+    ``alert_after_hours``) after they came out."""
+    from .calendar import awaiting_overdue
+
+    return awaiting_overdue(_load(data_dir / "calendar.json"), now)
+
+
 def check_data_only(base_ref: str) -> list[str]:
+    """Nothing outside public/data changed against ``base_ref``: committed
+    changes since the merge base, uncommitted ones and new files (the refresh
+    workflow runs this before it commits)."""
     merge_base = _git("merge-base", base_ref, "HEAD").strip()
     changed = [
+        line for line in _git("diff", "--name-only", merge_base).splitlines() if line
+    ]
+    changed += [
         line
-        for line in _git("diff", "--name-only", merge_base, "HEAD").splitlines()
+        for line in _git("ls-files", "--others", "--exclude-standard").splitlines()
         if line
     ]
     return [
@@ -264,28 +282,90 @@ def check_data_only(base_ref: str) -> list[str]:
     ]
 
 
-def run(checks: list[str], today: date, base_ref: str | None) -> int:
+def run(
+    checks: list[str],
+    today: date,
+    base_ref: str | None,
+    strict: bool | None = None,
+    now: datetime | None = None,
+    report: Path | None = None,
+) -> int:
+    """Run the checks; exit code 1 if any fails. ``strict`` forces the strict
+    stale-data rules (the refresh workflow); by default they apply when the
+    branch changes public/data. ``report`` writes a JSON summary that tells
+    blocking failures apart from releases the dashboard has not caught up
+    with (those fail stale-data but must not stop a refresh from landing)."""
+    now = now or (
+        datetime.now(timezone.utc)
+        if today == date.today()
+        else datetime.combine(today, time(23, 59), timezone.utc)
+    )
     failed = False
+    summary = {"blocking": [], "awaiting_releases": [], "warnings": []}
     for check in checks:
         warnings: list[str] = []
+        awaiting: list[dict] = []
         if check == "schema":
             errors = check_schema()
         elif check == "sanity-bounds":
             errors = check_sanity()
         elif check == "stale-data":
             ref = base_ref if _ref_exists(base_ref) else None
-            errors, warnings = check_stale(today, ref, strict=touches_data(ref))
+            hard = touches_data(ref) if strict is None else strict
+            errors, warnings = check_stale(today, ref, strict=hard)
+            overdue = check_releases(now)
+            # only the refresh job (--strict) fails on a late release; on a
+            # PR it is a warning, so CI does not go red with the clock
+            if strict:
+                awaiting = overdue
+            else:
+                warnings += [
+                    _release_text(r)
+                    + " (warning; the refresh job runs this check with --strict)"
+                    for r in overdue
+                ]
         elif check == "data-only":
             errors = check_data_only(base_ref)
         else:
             raise SystemExit(f"unknown check {check!r}")
-        print(f"{check}: {'FAIL' if errors else 'ok'}")
+        print(f"{check}: {'FAIL' if errors or awaiting else 'ok'}")
         for e in errors:
             print(f"::error title={check}::{e}")
+        for r in awaiting:
+            print(
+                f"::error title={check} (release not in the dashboard)::{_release_text(r)}"
+            )
         for w in warnings:
             print(f"::warning title={check}::{w}")
-        failed |= bool(errors)
+        failed |= bool(errors or awaiting)
+        summary["blocking"] += [f"{check}: {e}" for e in errors]
+        summary["awaiting_releases"] += [
+            {
+                k: r.get(k)
+                for k in (
+                    "id",
+                    "label",
+                    "publisher",
+                    "date",
+                    "time",
+                    "series",
+                    "source",
+                )
+            }
+            for r in awaiting
+        ]
+        summary["warnings"] += [f"{check}: {w}" for w in warnings]
+    if report:
+        Path(report).write_text(json.dumps(summary, indent=1) + "\n")
     return 1 if failed else 0
+
+
+def _release_text(r: dict) -> str:
+    when = r["date"] + (f" {r['time']}" if r.get("time") else "")
+    return (
+        f"{r['publisher']} {r['label']} ({when} UK) was released more than 24 hours "
+        f"ago and the dashboard does not hold it yet: {', '.join(r.get('series') or []) or 'forecast vintages'}"
+    )
 
 
 def _ref_exists(ref: str | None) -> bool:

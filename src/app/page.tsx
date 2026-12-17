@@ -12,6 +12,8 @@ export const dynamic = 'force-static';
 type Manifest = {
   updated?: string;
   checked?: string;
+  // Added by the data job: the newest release the tracker holds
+  latest_release?: { label?: string; publisher?: string; date?: string; series?: string[] } | null;
   data_through?: { by_tab?: Record<string, string> } & Record<string, unknown>;
 };
 
@@ -27,6 +29,7 @@ type RegistryEntry = {
   period_convention: string | null;
   data_through: string | null;
   typical_lag: string | null;
+  tab: string | null;
   source: Record<string, unknown> | null;
   release: Record<string, unknown> | null;
 };
@@ -75,6 +78,7 @@ function readRegistry(): RegistryEntry[] {
       period_convention: (json.period_convention as string) ?? null,
       data_through: (json.data_through as string) ?? null,
       typical_lag: (json.typical_lag as string) ?? null,
+      tab: (json.tab as string) ?? null,
       source: (json.source as Record<string, unknown>) ?? null,
       release: (json.release as Record<string, unknown>) ?? null,
     }))
@@ -90,6 +94,8 @@ export default function HomePage() {
     <App
       updated={manifest.updated ? formatDate(manifest.updated) : null}
       checked={manifest.checked ? formatDate(manifest.checked) : null}
+      checkedAt={manifest.checked ?? null}
+      latestRelease={manifest.latest_release?.label ? { label: manifest.latest_release.label, date: manifest.latest_release.date ?? undefined } : null}
       dataThroughByTab={dataThroughByTab(manifest)}
       registry={readRegistry()}
       files={files}

@@ -1,7 +1,9 @@
 import { createContext, useContext, useRef } from "react";
 import ChartDownloadMenu from "./ChartDownloadMenu";
 import Disclosure from "./Disclosure";
-import InfoSections, { hasInfo, infoPreview } from "./InfoSections";
+import { Info } from "lucide-react";
+import InfoSections, { hasInfo, InfoPreviewChips } from "./InfoSections";
+import CardFoot, { useCardDates } from "./cards/CardFoot";
 import { ABOUT_THIS_CHART } from "./ChartMoreInfo";
 import { CHART_LOGO } from "../utils/chartLogo";
 import { fyDash } from "../utils/format";
@@ -15,6 +17,13 @@ import "./ChartCard.css";
  */
 const ChartTextContext = createContext(null);
 export const useChartText = () => useContext(ChartTextContext);
+
+/**
+ * The topic icon of the card being drawn (TopicContent sets it from
+ * views.js), for a card component that does not pass its own: every card
+ * header carries an icon.
+ */
+export const CardIconContext = createContext(null);
 
 /**
  * A chart card in the dashboard's card layout: the title
@@ -33,7 +42,9 @@ export const useChartText = () => useContext(ChartTextContext);
  * words, which the PNG and SVG carry after the definition (the CSV carries
  * its own source line).
  *
- * download: { filename, csv: () => string, legendItems?, image?: false }.
+ * download: { filename, csv: () => string, legendItems?, image?: false, title? }
+ * (title: the downloads' and menu's name when the card's own is too
+ * general, e.g. "Prices heat map").
  */
 export default function ChartCard({
   // The card's element id, for a link to it (a twin card's)
@@ -58,12 +69,18 @@ export default function ChartCard({
   info,
   // A footer of the card's own in place of "About this chart"
   footer,
-  // A line above "About this chart": the card's "Data through" (and a
-  // stale-data note)
+  // A line above "About this chart": the card's own (rare); most cards
+  // pass `dates` instead
   foot,
+  // The card's dates: { text: "Data through October 2026", stale, series }.
+  // The foot shows one short line ("Oct 2026 · next 20 Jan"); the full
+  // dates go into About this chart
+  dates,
   className = "",
 }) {
   const plotRef = useRef(null);
+  const contextIcon = useContext(CardIconContext);
+  const titleIcon = icon ?? contextIcon;
   const fullTitle = period ? `${title}, ${period}` : title;
   const aboutText = typeof about === "string" ? fyDash(about) : "";
   const downloadSpec = download && {
@@ -81,6 +98,7 @@ export default function ChartCard({
     image: download.image !== false,
   };
   const text = (n) => (typeof n === "string" ? fyDash(n) : n);
+  const cardDates = useCardDates(dates);
   const aboutNotes = (notes || []).filter(Boolean);
   // A card without `info`: its definition, notes and source in the same
   // shared sections as every other card
@@ -95,7 +113,7 @@ export default function ChartCard({
       <div className="chart-header">
         <div>
           <h3>
-            {icon && <TitleIcon name={icon} />}
+            {titleIcon && <TitleIcon name={titleIcon} />}
             {/* The years are on the axes, the From/to pill and the headline
                 sentence; the downloads keep them in their titles */}
             <span className="title-text">{title}</span>
@@ -104,8 +122,8 @@ export default function ChartCard({
               (one grid row each) still line up */}
           {subtitle ? (
             <div className="chart-description">
+              {summary && <p className="chart-takeaway">{summary}</p>}
               <p className="ls-card-subtitle">{subtitle}</p>
-              {summary && <p>{summary}</p>}
             </div>
           ) : (
             summary && <p className="chart-description">{summary}</p>
@@ -114,10 +132,10 @@ export default function ChartCard({
         {viewToggle ? (
           <div className="chart-header-actions">
             {viewToggle}
-            {downloadSpec && <ChartDownloadMenu download={downloadSpec} chartTitle={fullTitle} />}
+            {downloadSpec && <ChartDownloadMenu download={downloadSpec} chartTitle={download?.title ?? fullTitle} />}
           </div>
         ) : (
-          downloadSpec && <ChartDownloadMenu download={downloadSpec} chartTitle={fullTitle} />
+          downloadSpec && <ChartDownloadMenu download={downloadSpec} chartTitle={download?.title ?? fullTitle} />
         )}
       </div>
       <div className="chart-controls ls-controls">{controls}</div>
@@ -129,18 +147,36 @@ export default function ChartCard({
       </div>
       <div className="ls-card-footer">
         {foot && <div className="ls-card-through">{foot}</div>}
+        {!foot && dates && (
+          <div className="ls-card-through">
+            <CardFoot compact dates={cardDates} />
+          </div>
+        )}
         {footer}
-        {!footer && info && hasInfo(info) && (
-          <Disclosure inCard title={ABOUT_THIS_CHART} preview={infoPreview(info)}>
-            <InfoSections info={info} />
-          </Disclosure>
-        )}
-        {!footer && !info && hasInfo(legacyInfo) && (
-          <Disclosure inCard title={ABOUT_THIS_CHART} preview={infoPreview(legacyInfo)}>
-            <InfoSections info={legacyInfo} />
-          </Disclosure>
-        )}
+        {!footer && <AboutThisChart info={withDates(info ?? legacyInfo, cardDates)} />}
       </div>
     </div>
+  );
+}
+
+/** The card's dates into its info, as the Dates section. */
+export function withDates(info, dates) {
+  if (!dates) return info;
+  return { ...info, dates: { through: dates.through, updated: dates.updated, next: dates.nextLong, stale: dates.staleLines } };
+}
+
+/** "About this chart": an info icon, the title and its sections as chips; nothing when empty. */
+export function AboutThisChart({ info }) {
+  if (!info || !hasInfo(info)) return null;
+  return (
+    <Disclosure
+      inCard
+      className="chart-more-info"
+      title={ABOUT_THIS_CHART}
+      icon={<Info size={16} />}
+      preview={<InfoPreviewChips info={info} />}
+    >
+      <InfoSections info={info} />
+    </Disclosure>
   );
 }

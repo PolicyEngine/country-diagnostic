@@ -265,6 +265,7 @@ function CustomGroup({ group }) {
   return (
     <div className="control-bar-group" role="group" aria-labelledby={labelId} data-summary={group.summary ?? ""}>
       <span id={labelId} className="control-bar-group-label">
+        {group.icon}
         {group.label}
       </span>
       {group.control}

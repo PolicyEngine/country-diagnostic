@@ -1,12 +1,14 @@
 import useDataFile from "../../hooks/useDataFile";
 import { FILES, PARSE } from "../../utils/dataContract";
 import { DIALS } from "../../utils/views";
+import LegendBox, { DeviationScale } from "../legend/LegendBox";
 import Dial from "./Dial";
 
 /**
  * The four dials under the title band, above the tabs (PLAN.md section 6):
  * Prices, Jobs, Pay and Growth, from dials.json. On every page; it scrolls
- * away while the tab bar stays. Four in a row, two by two, then one column.
+ * away while the tab bar stays. Four in a row, then two by two. Under them,
+ * one legend for the four: the dial colour scale (the heat map's), compact.
  */
 export default function DialStrip() {
   const file = useDataFile(FILES.dials, PARSE.dials);
@@ -17,6 +19,9 @@ export default function DialStrip() {
           <Dial key={spec.key} spec={spec} dial={file.rows?.[spec.key] ?? file.rows?.[spec.series] ?? null} status={file.status} />
         ))}
       </div>
+      <LegendBox className="dial-strip-legend" label="Dial colours">
+        <DeviationScale compact />
+      </LegendBox>
     </section>
   );
 }

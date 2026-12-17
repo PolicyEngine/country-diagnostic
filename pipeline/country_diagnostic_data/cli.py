@@ -11,7 +11,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-from datetime import date
+from datetime import date, datetime
 
 from . import registry as reg
 from .http import Fetcher
@@ -55,9 +55,14 @@ def cmd_build(args) -> int:
     add_first_published(r, fetched, fetcher, previous)
     # offline, the fetcher reads the cache; on a miss the previous ONS dates are kept
     calendar = build_calendar(
-        fetcher, today, previous=read_json(PUBLIC_DATA / "calendar.json")
+        fetcher,
+        today,
+        previous=read_json(PUBLIC_DATA / "calendar.json"),
+        registry=r,
     )
-    report = build_all(r, fetched, today, calendar=calendar)
+    # an online run checked the sources: manifest.checked moves even if
+    # nothing changed (the refresh workflow commits that at most once a day)
+    report = build_all(r, fetched, today, calendar=calendar, checked=not args.offline)
     summary = {
         "changed": report.changed,
         "errors": report.errors,
@@ -90,7 +95,15 @@ def cmd_validate(args) -> int:
     from . import validate
 
     checks = args.check or validate.ALL_CHECKS
-    return validate.run(checks, today=_today(args.today), base_ref=args.base_ref)
+    now = datetime.fromisoformat(args.now) if args.now else None
+    return validate.run(
+        checks,
+        today=_today(args.today),
+        base_ref=args.base_ref,
+        strict=True if args.strict else None,
+        now=now,
+        report=args.report,
+    )
 
 
 def cmd_households(args) -> int:
@@ -100,40 +113,22 @@ def cmd_households(args) -> int:
     return 0
 
 
-def cmd_pr_body(args) -> int:
-    """Markdown for the data-refresh PR from a build summary."""
-    s = json.load(open(args.summary))
-    lines = [
-        "Automated data refresh. Merges itself when every required check passes.",
-        "",
-    ]
-    new = s.get("new_observations") or {}
-    lines.append(
-        f"**New observations:** {sum(len(v) for v in new.values())} in {len(new)} series"
-    )
-    for sid, ps in sorted(new.items()):
-        lines.append(f"- `{sid}`: {', '.join(ps[-6:])}")
-    revisions = [f for f in s.get("flags", []) if f["kind"] == "revision"]
-    others = [f for f in s.get("flags", []) if f["kind"] != "revision"]
-    lines += ["", f"**Revisions above threshold:** {len(revisions)}"]
-    lines += [f"- `{f['series']}` {f['period']}: {f['detail']}" for f in revisions]
-    lines += [
-        "",
-        f"**Review flags (block auto-merge until acknowledged):** {len(others)}",
-    ]
-    lines += [
-        f"- `{f['series']}` {f['kind']} {f['period']}: {f['detail']}" for f in others
-    ]
-    for key, title in (
-        ("stale_sources", "Stale sources"),
-        ("failed_sources", "Failed fetches (previous values kept)"),
-    ):
-        items = s.get(key) or {}
-        lines += ["", f"**{title}:** {len(items)}"]
-        lines += [f"- `{k}`: {v}" for k, v in sorted(items.items())]
-    if s.get("errors"):
-        lines += ["", "**Errors:**"] + [f"- {e}" for e in s["errors"]]
-    print("\n".join(lines))
+def cmd_refresh_commit(args) -> int:
+    """Print (and write to $GITHUB_OUTPUT) what this refresh changed: kind
+    (data | checked | none) and the commit message."""
+    import os
+
+    from . import refresh
+
+    paths = refresh.changed_paths()
+    kind = refresh.kind(paths)
+    msg = refresh.message(paths, _today(args.today).isoformat())
+    print(f"kind={kind}")
+    print(f"message={msg}")
+    out = os.environ.get("GITHUB_OUTPUT")
+    if out:
+        with open(out, "a") as f:
+            f.write(f"kind={kind}\nmessage={msg}\n")
     return 0
 
 
@@ -169,10 +164,20 @@ def main(argv: list[str] | None = None) -> int:
         help="git ref to compare against (stale-data, data-only)",
     )
     p.add_argument("--today")
+    p.add_argument("--now", help="override now (ISO 8601 with offset)")
+    p.add_argument(
+        "--strict",
+        action="store_true",
+        help="stale-data: apply the data-change rules even with no data diff (refresh workflow)",
+    )
+    p.add_argument(
+        "--report",
+        help="write a JSON summary: blocking failures, releases not yet in the dashboard, warnings",
+    )
     p.set_defaults(fn=cmd_validate)
-    p = sub.add_parser("pr-body")
-    p.add_argument("--summary", required=True)
-    p.set_defaults(fn=cmd_pr_body)
+    p = sub.add_parser("refresh-commit")
+    p.add_argument("--today")
+    p.set_defaults(fn=cmd_refresh_commit)
     p = sub.add_parser("households")
     p.add_argument("--today")
     p.add_argument("--offline", action="store_true")

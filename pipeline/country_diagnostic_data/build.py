@@ -504,7 +504,10 @@ def consistency_checks(payloads: dict, report: Report) -> None:
         if None in cur or None in old:
             continue
         calc = (sum(cur) / sum(old) - 1) * 100
-        if abs(calc - kac3[p]) > 0.1 + 1e-9:
+        # KAB9 is published rounded to £1 and KAC3 to 0.1, so allow both
+        # roundings: 0.05 for KAC3 plus up to £1.50 on each 3-month sum
+        tol = 0.05 + 100 * 1.5 * (1 / sum(cur) + 1 / sum(old)) * (1 + calc / 100)
+        if abs(calc - kac3[p]) > tol + 1e-9:
             report.flags.append(
                 {
                     "series": "awe_total",
@@ -1071,6 +1074,237 @@ def vintage_outturn_note(var: str, payloads: dict) -> str:
     raise ValueError(var)
 
 
+GDP_LEVEL_INDEX_BASE = "2019"
+GDP_LEVEL_METHOD = (
+    "Implied level path: each forecast's growth rates applied to today's estimate of GDP in "
+    "the year before the forecast. The first forecast year is the vintage's own year for "
+    "forecasts made from March onwards (the previous year's fourth quarter is then published) "
+    "and the year before for forecasts made in January or February; the path starts from "
+    "today's ONS estimate (ABMI) for the year before that and compounds the vintage's "
+    "calendar-year growth rates. The OBR forecast against the data at the time, which has "
+    "since been revised, so a path shows the growth each forecast expected, not the level it "
+    "expected."
+)
+
+
+def first_forecast_year(vintage_id: str) -> int:
+    year, month = int(vintage_id[:4]), int(vintage_id[5:7])
+    return year if month >= 3 else year - 1
+
+
+def base_period(vintage_id: str, period_type: str) -> str:
+    """The year (or financial year) before a vintage's first forecast period:
+    a forecast published in March or later starts with that calendar year (and
+    the financial year that begins in April), so the year before is the last
+    one the forecaster could only estimate."""
+    first = first_forecast_year(vintage_id)
+    if period_type == "fiscal_year":
+        return f"{first - 1}-{str(first)[-2:]}"
+    return str(first - 1)
+
+
+BASE_SOURCE = {
+    "database": "OBR historical forecasts database",
+    "efo_tables": "OBR Economic and fiscal outlook tables",
+}
+
+
+def vintage_base(vintage: dict, period_type: str) -> dict | None:
+    """The forecaster's own estimate for the period before its first forecast
+    period, from the same row of the database (or the same EFO tables), so a
+    forecast line can start from where the forecaster thought it stood. None
+    when that row has no value for it."""
+    period = base_period(vintage["id"], period_type)
+    value = {x["period"]: x["value"] for x in vintage["values"]}.get(period)
+    if value is None:
+        return None
+    source = BASE_SOURCE[vintage["source"]]
+    if vintage["publisher"] != "OBR":
+        source += " (HM Treasury forecast)"
+    return {"period": period, "value": value, "source": source}
+
+
+def implied_level_path(
+    growth: dict[str, float], levels: dict[str, float], vintage_id: str
+) -> list[dict] | None:
+    """[{period, value (£ bn), index}] from the anchor year to the vintage's last
+    year, or None if today's level for the anchor year or a year's growth is
+    missing."""
+    first = first_forecast_year(vintage_id)
+    anchor = str(first - 1)
+    base = levels.get(GDP_LEVEL_INDEX_BASE)
+    years = sorted(int(p) for p in growth if int(p) >= first)
+    if anchor not in levels or not years or not base:
+        return None
+    if years != list(range(first, years[-1] + 1)):
+        return None
+    level = levels[anchor]
+    path = [
+        {"period": anchor, "value": _r(level, 3), "index": _r(level / base * 100, 3)}
+    ]
+    for y in years:
+        level *= 1 + growth[str(y)] / 100
+        path.append(
+            {
+                "period": str(y),
+                "value": _r(level, 3),
+                "index": _r(level / base * 100, 3),
+            }
+        )
+    return path
+
+
+def gdp_level_check(
+    vintage_id: str,
+    path: list[dict],
+    obr_levels: dict[str, float],
+    levels: dict[str, float],
+) -> dict:
+    """The implied path against the OBR's own published level for the same
+    vintage, in £ bn and as an index (each on its own 2019 = 100)."""
+    base_obr = obr_levels.get(GDP_LEVEL_INDEX_BASE)
+    rows = []
+    for x in path:
+        o = obr_levels.get(x["period"])
+        if o is None:
+            continue
+        obr_index = o / base_obr * 100 if base_obr else None
+        rows.append(
+            {
+                "period": x["period"],
+                "implied_gbp_bn": x["value"],
+                "obr_gbp_bn": _r(o, 3),
+                "gap_gbp_bn": _r(x["value"] - o, 3),
+                "gap_percent": _r((x["value"] / o - 1) * 100, 3),
+                "implied_index": x["index"],
+                "obr_index": _r(obr_index, 3),
+                "index_gap": _r(x["index"] - obr_index, 3) if obr_index else None,
+            }
+        )
+    anchor = path[0]["period"]
+    return {
+        "vintage": vintage_id,
+        "anchor_year": anchor,
+        "rows": rows,
+        "max_abs_gap_percent": _r(max(abs(r["gap_percent"]) for r in rows), 3)
+        if rows
+        else None,
+        "max_abs_index_gap": _r(
+            max(abs(r["index_gap"]) for r in rows if r["index_gap"] is not None), 3
+        )
+        if rows
+        else None,
+        "note": (
+            "£ bn gaps mix two things: the price base (ONS ABMI and the OBR's tables can use "
+            "different reference years) and revisions to the level since the forecast. The "
+            "index gap (each source on its own 2019 = 100) removes the price base."
+        ),
+    }
+
+
+def build_gdp_level_vintages(
+    growth_vintages: list[dict],
+    payloads: dict,
+    files: dict,
+    var_files: list[dict],
+    out_dir: Path,
+    now: str,
+    today: date,
+    report: Report,
+) -> str | None:
+    """vintages/gdp_level.json: the GDP growth vintages turned into implied
+    level paths on today's ONS level (ABMI)."""
+    level_payload = payloads.get("gdp_level_annual") or {}
+    levels = {
+        o["period"]: o["value"] / 1000
+        for o in level_payload.get("observations", [])
+        if o["value"] is not None
+    }
+    if not levels or GDP_LEVEL_INDEX_BASE not in levels:
+        report.notes.append("no ABMI annual level: vintages/gdp_level.json not built")
+        return None
+    base = levels[GDP_LEVEL_INDEX_BASE]
+    vintages = []
+    for v in growth_vintages:
+        growth = {x["period"]: x["value"] for x in v["values"]}
+        path = implied_level_path(growth, levels, v["id"])
+        if path:
+            vintages.append(
+                {k: v[k] for k in ("id", "label", "publisher", "source")}
+                | {"anchor_year": path[0]["period"], "values": path}
+            )
+    outturn = [
+        {
+            "period": p,
+            "value": _r(x, 3),
+            "index": _r(x / base * 100, 3),
+            "source": "ONS ABMI (PN2), £ million / 1,000",
+        }
+        for p, x in sorted(levels.items())
+    ]
+    # headline: the implied level for the following calendar year against today's level
+    out_map = dict(sorted(levels.items()))
+    diffs = []
+    for v in vintages:
+        if v["publisher"] != "OBR":
+            continue
+        target = str(int(v["id"][:4]) + 1)
+        if target in ("2020", "2021"):
+            continue
+        fv = {x["period"]: x["value"] for x in v["values"]}.get(target)
+        if fv is not None and target in out_map:
+            diffs.append(abs(fv / out_map[target] - 1) * 100)
+    # the OBR's own levels for the vintages whose EFO tables are vendored
+    checks = []
+    for role in ("efo_economy_check", "efo_economy"):
+        f = files.get(role)
+        if not f:
+            continue
+        obr_levels = obr.read_efo_column(
+            f["path"], r"GDP expenditure components.*chain-linked.*", r"Real GDP"
+        )["years"]
+        v = next((x for x in vintages if x["id"] == f["vintage"]), None)
+        if v:
+            checks.append(gdp_level_check(v["id"], v["values"], obr_levels, levels))
+    payload = {
+        "variable": "gdp_level",
+        "label": "Real GDP, level (implied from each forecast's growth rates)",
+        "unit": "gbp_bn",
+        "unit_label": "£ billion, chained volume measures (ONS reference-year prices)",
+        "index_unit": f"index, {GDP_LEVEL_INDEX_BASE} = 100",
+        "index_base": GDP_LEVEL_INDEX_BASE,
+        "period_type": "calendar_year",
+        "default_view": True,
+        "growth_file": "gdp.json",
+        "outturn": [dict(o, as_of=today.isoformat()) for o in outturn],
+        "outturn_note": (
+            "Outturn is real GDP, chained volume measures (ONS ABMI), as in "
+            f"{_released(level_payload)}, in £ billion and as an index ({GDP_LEVEL_INDEX_BASE} = 100). "
+            "ONS revises GDP. " + GDP_LEVEL_METHOD
+        ),
+        "method_note": GDP_LEVEL_METHOD,
+        "outturn_as_at_last_forecast": [],
+        "vintages": vintages,
+        "latest_vintage": vintages[-1]["id"] if vintages else None,
+        "summary": {
+            "horizon": "the following calendar year",
+            "n_forecasts": len(diffs),
+            "mean_abs_difference": _r(sum(diffs) / len(diffs), 3) if diffs else None,
+            "difference_unit": "percent of today's level",
+            "excluded_periods": ["2020", "2021"],
+            "since": "2010-06",
+        },
+        "obr_level_check": checks,
+        "reproduction_check": None,
+        "source_files": var_files,
+        "licence": "OGL-UK-3.0",
+    }
+    write_if_changed(
+        out_dir / "vintages" / "gdp_level.json", payload, report, {"generated_at": now}
+    )
+    return payload["latest_vintage"]
+
+
 def build_vintages(
     payloads: dict,
     efo: dict | None,
@@ -1175,6 +1409,8 @@ def build_vintages(
                     report.errors.append(
                         f"vintages {var}: EFO reader does not reproduce the database's {row['id']} row ({check})"
                     )
+        for v in vintages:
+            v["base"] = vintage_base(v, meta["period_type"])
         outturn = vintage_outturn(var, payloads)
         # headline statistic: OBR forecasts for the following period against the latest outturn
         out_map = {o["period"]: o["value"] for o in outturn}
@@ -1229,6 +1465,10 @@ def build_vintages(
             out_dir / "vintages" / f"{var}.json", payload, report, {"generated_at": now}
         )
         summary[var] = payload["latest_vintage"]
+        if var == "gdp":
+            summary["gdp_level"] = build_gdp_level_vintages(
+                vintages, payloads, files, var_files, out_dir, now, today, report
+            )
     return summary
 
 
@@ -1370,7 +1610,13 @@ def build_manifest(
     now: str,
     report: Report,
     force: bool = False,
+    calendar: dict | None = None,
+    checked: bool = False,
 ) -> bool:
+    """manifest.json. ``updated`` moves when any data file changed; ``checked``
+    moves on every online build (``checked=True``), changed or not."""
+    from .calendar import latest_and_next
+
     acknowledged = load_acknowledged()
 
     def is_ack(f):
@@ -1424,17 +1670,18 @@ def build_manifest(
         "files": {"excel": "all-data.xlsx", "csv": "all-data.csv.zip"},
         "excluded": registry.excluded,
     }
-    if (
-        not data_changed
-        and not force
-        and previous.get("content_hash") == content_hash(payload)
-    ):
+    latest_release, next_release = latest_and_next(calendar)
+    payload["latest_release"] = latest_release
+    payload["next_release"] = next_release
+    same = previous.get("content_hash") == content_hash(payload)
+    if not data_changed and not force and same and not checked:
         return False
     stamp = {
         "updated": now
         if data_changed or not previous
         else previous.get("updated", now),
-        "checked": now,
+        # an offline rebuild read no source, so it keeps the last check
+        "checked": now if checked else previous.get("checked", now),
     }
     payload["content_hash"] = content_hash(payload)
     payload.update(stamp)
@@ -1473,7 +1720,10 @@ def build_all(
     out_dir: Path = PUBLIC_DATA,
     calendar: dict | None = None,
     now: str | None = None,
+    checked: bool = False,
 ) -> Report:
+    """Build every output. ``checked``: this run read the sources (an online
+    build), so manifest.checked moves to now even when no data changed."""
     from . import export
 
     now = now or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -1498,6 +1748,15 @@ def build_all(
 
     write_pending(out_dir / "fiscal_drag.json")
     if calendar is not None:
+        from .calendar import assign_status
+
+        assign_status(
+            calendar,
+            payloads,
+            datetime.fromisoformat(now.replace("Z", "+00:00")),
+            previous=read_json(out_dir / "calendar.json"),
+            latest_vintage=(vintages or {}).get("gdp"),
+        )
         write_if_changed(
             out_dir / "calendar.json", calendar, report, {"generated_at": now}
         )
@@ -1505,5 +1764,17 @@ def build_all(
         out_dir / "all-data.xlsx"
     ).exists():
         export.write_all_data(registry, payloads, out_dir, now, report)
-    build_manifest(registry, payloads, heat, vintages, out_dir, now, report)
+    build_manifest(
+        registry,
+        payloads,
+        heat,
+        vintages,
+        out_dir,
+        now,
+        report,
+        calendar=calendar
+        if calendar is not None
+        else read_json(out_dir / "calendar.json"),
+        checked=checked,
+    )
     return report

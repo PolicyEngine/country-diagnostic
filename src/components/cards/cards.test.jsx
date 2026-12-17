@@ -27,17 +27,21 @@ afterEach(() => {
 describe("series cards", () => {
   const card = { id: "prices-cpi", title: "CPI, CPIH and RPI", line: "x", kind: "series", series: ["cpi", "cpih", "rpi"], name: "CPI inflation", target: { value: 2, label: "2% target" }, subtitle: "12-month rates." };
 
-  it("heads the card with a sentence computed from the data, and its caveat", async () => {
+  it("heads the card with a sentence computed from the data; its caveat and dates in About this chart", async () => {
     await show(<SeriesCard card={card} />);
     expect(screen.getByText("CPI inflation was 3.6% in October 2026, broadly flat from 3.5% in September 2026.")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /About this chart/ }));
+    await settle();
     expect(screen.getByText("12-month rates.")).toBeInTheDocument();
-    expect(screen.getByText("Data through October 2026")).toBeInTheDocument();
+    expect(screen.getByText(/Data through October 2026/)).toBeInTheDocument();
   });
 
   it("marks a stale source in grey words, not colour", async () => {
     await show(<SeriesCard card={card} />);
-    const note = screen.getByText(/Not updated since 15 Oct 2026/);
-    expect(note).toHaveClass("card-stale");
+    expect(document.querySelector(".card-through .card-stale")).not.toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: /About this chart/ }));
+    await settle();
+    expect(screen.getAllByText(/Not updated since 15 Oct 2026/).length).toBeGreaterThan(0);
   });
 
   it("waits quietly when none of its files are published", async () => {
@@ -47,18 +51,15 @@ describe("series cards", () => {
 
   it("shows each group's latest rate", async () => {
     await show(<GroupsCard card={{ id: "hci", title: "Household Costs Indices", series: "hci_decile", line: "x" }} />);
-    expect(screen.getByText("In July to September 2026, the 12-month rate was highest for Lowest income decile (4.3%) and lowest for Highest income decile (3.2%).")).toBeInTheDocument();
+    expect(screen.getByText("In July to September 2026, the 12-month rate ranged from 3.2% to 4.3% across groups.")).toBeInTheDocument();
   });
 });
 
 describe("Household Costs Indices by group", () => {
-  it("reads hci_groups.json and names the highest and lowest group", async () => {
+  it("reads hci_groups.json and heads the card with the tenths' rates", async () => {
     await show(<HciGroupsCard card={{ id: "hci", title: "Household Costs Indices", line: "x" }} />);
-    expect(
-      screen.getByText(
-        "In September 2026 (provisional), the 12-month rate was highest, at 4.1%, for income decile 1, income decile 2 and social and other renter; and lowest, at 3.6%, for income decile 10. For all households it was 3.9%.",
-      ),
-    ).toBeInTheDocument();
+    expect(screen.getByText("Household costs rose 4.1% for the lowest-income tenth and 3.6% for the highest in the year to September 2026.")).toBeInTheDocument();
+    expect(screen.getByText("Social renters", { selector: ".row-name-text" })).toBeInTheDocument();
   });
 
   it("puts ONS group names in sentence case", () => {
@@ -70,12 +71,17 @@ describe("Household Costs Indices by group", () => {
 describe("public finance cards", () => {
   it("compares borrowing so far this year with the same months last year", async () => {
     await show(<BorrowingYearToDate card={{ id: "fytd", title: "Borrowing so far this year", series: "psnb", line: "x" }} />);
-    expect(screen.getByText(/^Borrowing from April to October 2026 was £[\d.]+bn, £[\d.]+bn more than in the same months of 2025-26\.$/)).toBeInTheDocument();
+    expect(screen.getByText(/^Borrowing from April to October 2026 was £[\d.]+bn, £[\d.]+bn more than a year earlier\.$/)).toBeInTheDocument();
   });
 
-  it("calls a change under 1% broadly the same", () => {
+  it("calls a change under 1% about the same", () => {
     const rows = [{ month: "Apr", 2025: 100, 2026: 100.5 }];
-    expect(fytdHeadline(rows, [2025, 2026], "April 2026")).toBe("Borrowing from April to April 2026 was £100.5bn, broadly the same as in the same months of 2025-26.");
+    expect(fytdHeadline(rows, [2025, 2026], "April 2026")).toBe("Borrowing from April to April 2026 was £100.5bn, about the same as a year earlier.");
+  });
+
+  it("shows a failed forecast table as an error", async () => {
+    await show(<ForecastComparisonTable card={{ id: "o", title: "Outturn against the OBR forecast", line: "x" }} />, { "obr_comparison.json": FAIL, "dials.json": FAIL });
+    expect(screen.getByText("Not loaded")).toBeInTheDocument();
   });
 });
 
@@ -88,19 +94,17 @@ describe("household cards", () => {
 
   it("names the triple lock input that set the rise", async () => {
     await show(<TripleLockNow card={{ id: "t", title: "This April's State Pension rise", line: "x" }} />);
-    expect(screen.getByText(/Earnings growth \(May to July 2026\): 3\.9% — sets the rise/)).toBeInTheDocument();
+    expect(screen.getByText("The State Pension rises 3.9% from April 2027, set by earnings growth.")).toBeInTheDocument();
+    expect(document.querySelector(".input-bars li.is-deciding")).toHaveTextContent(/Earnings growth/);
   });
 
-  it("reads the triple lock history and the next April's projection", async () => {
+  it("describes the triple lock's earnings input as DWP uses it, in About this chart", async () => {
     await show(<TripleLockNow card={{ id: "t", title: "This April's State Pension rise", line: "x" }} />);
-    expect(screen.getByText("The new and basic State Pension rise by 3.9% from April 2027, the highest of the three inputs.")).toBeInTheDocument();
-    expect(screen.getByText(/April 2028: inputs pending\. On the latest readings/)).toBeInTheDocument();
-  });
-
-  it("notes the Universal Credit uplift and the check against DWP's rates", async () => {
-    await show(<UpratingNow card={{ id: "u", title: "September CPI and the uprating it sets", line: "x" }} />);
-    expect(screen.getByText(/Universal Credit standard allowance: September CPI, then a further 3\.1% uplift in 2027-28/)).toBeInTheDocument();
-    expect(screen.getByText(/match DWP's published rates for \d+ of 10 amounts checked/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /About this chart/ }));
+    await settle();
+    expect(screen.getByText(/for May to July, as published in ONS's October release\. DWP uses these figures\./)).toBeInTheDocument();
+    expect(screen.getByText(/April 2028: on the latest readings, not the inputs/)).toBeInTheDocument();
+    expect(document.body.textContent).not.toMatch(/first published in September/);
   });
 
   it("shows fiscal drag as coming soon while its file is pending", async () => {
@@ -108,6 +112,7 @@ describe("household cards", () => {
     expect(screen.getByText("Coming soon")).toBeInTheDocument();
     expect(screen.getByText(/The PolicyEngine UK estimate is coming soon\./)).toBeInTheDocument();
   });
+
   it("shows a failed fiscal drag file as an error, never coming soon", async () => {
     await show(<FiscalDragCounts card={{ id: "f", title: "Extra taxpayers", line: "Income taxpayers." }} />, { "fiscal_drag.json": FAIL });
     expect(screen.getByText("Not loaded")).toBeInTheDocument();
@@ -115,35 +120,14 @@ describe("household cards", () => {
     expect(screen.queryByText(/coming soon/i)).toBeNull();
   });
 
-  it("shows a failed forecast table as an error", async () => {
-    await show(<ForecastComparisonTable card={{ id: "o", title: "Outturn against the OBR forecast", line: "x" }} />, { "obr_comparison.json": FAIL, "dials.json": FAIL });
-    expect(screen.getByText("Not loaded")).toBeInTheDocument();
-  });
-
-  it("gives the September CPI tile its next input date", async () => {
-    await show(<UpratingNow card={{ id: "u", title: "September CPI and the uprating it sets", line: "x" }} />);
-    expect(screen.getByText("Next input: September 2027 CPI, published in October 2027. It sets the rise from April 2028.")).toBeInTheDocument();
-  });
-
-  it("describes the triple lock's earnings input as DWP uses it", async () => {
-    await show(<TripleLockNow card={{ id: "t", title: "This April's State Pension rise", line: "x" }} />);
-    expect(screen.getByText(/The inputs are May to July 2027 earnings growth and September 2027 CPI, both published in October 2027\./)).toBeInTheDocument();
-    expect(document.body.textContent).not.toMatch(/first published in September/);
-  });
-
   it("draws September CPI against the actual Universal Credit and State Pension rises", async () => {
     await show(<UpratingHistory card={{ id: "h", title: "September CPI and the April uprating", line: "x" }} />);
-    expect(
-      screen.getByText(
-        "The Universal Credit standard allowance rose by September CPI in 6 of the 12 years from April 2016. It was frozen in 2016 to 2019 and rose by more than CPI in 2026 and 2027.",
-      ),
-    ).toBeInTheDocument();
-    expect(screen.getByText("Data through September 2026")).toBeInTheDocument();
+    expect(screen.getByText("UC rose with September CPI in 6 of the last 12 years; it was frozen in 2016-19 and rose faster in 2026 and 2027.")).toBeInTheDocument();
     // The years' notes are in the table view, not under the chart
     expect(document.querySelector(".figure-notes")).toBeNull();
     fireEvent.click(screen.getByRole("radio", { name: /table/i }));
     await act(() => new Promise((resolve) => setTimeout(resolve, 0)));
-    expect(screen.getByRole("cell", { name: "2027 (proposed)" })).toBeInTheDocument();
+    expect(screen.getByRole("rowheader", { name: "2027 (proposed)" })).toBeInTheDocument();
     expect(screen.getAllByRole("cell", { name: /Working-age benefits, including the UC standard allowance, were frozen\./ }).length).toBe(4);
   });
 });
@@ -173,14 +157,11 @@ describe("card foot", () => {
 });
 
 describe("example family and fiscal drag details", () => {
-  it("shows the Local Housing Allowance cap, the rent it leaves uncovered and the freeze", async () => {
+  it("shows the rent against the Local Housing Allowance cap and the amount not covered", async () => {
     await show(<ExampleFamily card={{ id: "fam", title: "An example family", line: "x" }} />);
-    expect(screen.getByText(/Local Housing Allowance cap \(Leeds, 2 bedrooms, 2027-28\): £775\.00 a month/)).toBeInTheDocument();
-    expect(screen.getByText(/^Rent: £950\.00 a month/)).toBeInTheDocument();
-    expect(screen.getByText(/Rent above the cap, not covered by Universal Credit: £175\.00 a month/)).toBeInTheDocument();
-    // The freeze caveat is the file's own text, with its legislation link
-    expect(screen.getByText(/held at their April 2024 level since April 2025/)).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /Modification\) Order 2026/ })).toHaveAttribute("href", "https://www.legislation.gov.uk/uksi/2026/5/made");
+    expect(screen.getByText("Cap £775, Leeds, 2 bedrooms")).toBeInTheDocument();
+    expect(screen.getByText("Rent £950 a month")).toBeInTheDocument();
+    expect(screen.getByText("£175 a month")).toBeInTheDocument();
   });
 
   it("labels a partial year of earnings once fiscal drag has data", async () => {

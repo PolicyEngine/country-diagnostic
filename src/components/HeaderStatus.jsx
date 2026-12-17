@@ -1,81 +1,117 @@
-import { CalendarDays, Download } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ClockAlert, Download, Info, RefreshCw } from "lucide-react";
+import Tip from "./Tip";
+import { CHECK_EXPLAINER, formatCheck, isStale, newestData } from "../utils/updateStatus";
 
 /**
- * The title band's right side: when the figures were last updated and the
- * latest period they cover (from public/data/manifest.json at build), then
- * the all-data downloads. Placeholders until the data job publishes its
- * manifest: the dates read "—" and the buttons are disabled.
+ * The title band's status line: how the tracker keeps itself up to date.
+ * "Checked daily · last checked 14 Dec 2026, 13:59 · newest data: CPI,
+ * 16 Dec 2026", with an info tip that says how the checks run. A last
+ * check more than 36 hours old turns the line muted: "Last checked
+ * 14 Dec 2026 — automatic updates may be paused". The age is worked out
+ * after the page opens (the page itself is built once), so the static
+ * HTML always shows the plain line.
  *
  * @param {Object} props
- * @param {string|null} [props.updated] - When the data was last refreshed
- * @param {string|null} [props.dataThrough] - The latest period covered
- * @param {boolean} [props.showThrough] - False on a tab with no period of
- *   its own (Households, Sources and methods)
+ * @param {string|null} [props.checked] - manifest.checked (ISO time)
+ * @param {{label: string, date?: string}|null} [props.latest] - manifest.latest_release
+ * @param {Date} [props.now] - For tests: the time to compare with
  */
-export function BandDates({ updated = null, dataThrough = null, showThrough = true }) {
+export function UpdateStatus({ checked = null, latest = null, now: fixedNow = null }) {
+  const [now, setNow] = useState(fixedNow);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the reader's clock, once the page is open
+    if (!fixedNow) setNow(new Date());
+  }, [fixedNow]);
+  const when = formatCheck(checked);
+  const stale = isStale(checked, now);
+  const newest = newestData(latest);
+  if (stale) {
+    return (
+      <div className="band-status is-stale" data-status="stale">
+        <ClockAlert className="band-control-icon" size={16} aria-hidden="true" />
+        <span className="band-status-text">
+          Last checked {formatCheck(checked, { time: false })} — automatic updates may be paused
+        </span>
+        <StatusTip />
+      </div>
+    );
+  }
   return (
-    <div className="band-dates-text">
-      <CalendarDays className="band-control-icon" size={16} strokeWidth={2} aria-hidden="true" />
-      <span className="band-control-text">
-        <span className="band-control-label">Updated</span>
-        <span className="band-control-value" data-band-date="updated">{updated ?? "—"}</span>
+    <div className="band-status" data-status={when ? "ok" : "none"}>
+      <RefreshCw className="band-control-icon" size={15} aria-hidden="true" />
+      <span className="band-status-text">
+        <span className="band-status-strong">Checked daily</span>
+        {when && (
+          <>
+            <span className="band-dates-sep" aria-hidden="true"> · </span>
+            <span className="band-status-part">last checked {when}</span>
+          </>
+        )}
+        {newest && (
+          <>
+            <span className="band-dates-sep band-status-wide" aria-hidden="true"> · </span>
+            <span className="band-status-part band-status-wide">newest data: {newest}</span>
+          </>
+        )}
       </span>
-      {showThrough && (
-        <>
-          <span className="band-dates-sep" aria-hidden="true">·</span>
-          <span className="band-control-text">
-            <span className="band-control-label">Data through</span>
-            <span className="band-control-value" data-band-date="through">{dataThrough ?? "—"}</span>
-          </span>
-        </>
-      )}
+      <StatusTip />
     </div>
   );
 }
 
-// The two all-data files, in the band's order: [format, short label]
-const FORMATS = [
-  ["excel", "Excel"],
-  ["csv", "CSV"],
+function StatusTip() {
+  return (
+    <Tip content={CHECK_EXPLAINER}>
+      <button type="button" className="band-status-info" aria-label={`How updates work: ${CHECK_EXPLAINER}`}>
+        <Info size={15} aria-hidden="true" />
+      </button>
+    </Tip>
+  );
+}
+
+// The two all-data files: [format, label, detail]
+export const ALL_DATA_FORMATS = [
+  ["excel", "Excel workbook", "Every series, one sheet each (.xlsx)"],
+  ["csv", "CSV files", "Every series as CSV, zipped (.zip)"],
 ];
 
 /**
- * "All data (Excel)" and "All data (CSV)": every series in one file. Each
- * is a disabled button until its file is published, then a download link.
- * On a phone the band shows only the format ("Excel", "CSV").
+ * The all-data downloads, as rows with a download icon (the overview
+ * drawer and the Sources and methods tab). Each is a disabled row until its
+ * file is published, then a download link.
  *
  * @param {Object} props
- * @param {{excel?: string|null, csv?: string|null}} [props.files] - Each
- *   file's address, once published
+ * @param {{excel?: string|null, csv?: string|null}} [props.files] - Each file's address, once published
  */
-export function AllDataButtons({ files = {} }) {
-  return FORMATS.map(([format, short]) => {
-    const href = files[format] ?? null;
-    const name = `All data (${short})`;
-    const content = (
-      <>
-        <Download className="band-control-icon" size={16} strokeWidth={2} aria-hidden="true" />
-        <span className="band-control-value">
-          <span className="band-long">{name}</span>
-          <span className="band-short" aria-hidden="true">{short}</span>
-        </span>
-      </>
-    );
-    return href ? (
-      <a key={format} className="band-control band-download-button" href={href} download aria-label={name}>
-        {content}
-      </a>
-    ) : (
-      <button
-        key={format}
-        type="button"
-        className="band-control band-download-button"
-        disabled
-        aria-label={name}
-        title="Available once the first data is published"
-      >
-        {content}
-      </button>
-    );
-  });
+export function AllDataLinks({ files = {} }) {
+  return (
+    <ul className="all-data-links">
+      {ALL_DATA_FORMATS.map(([format, label, detail]) => {
+        const href = files[format] ?? null;
+        const body = (
+          <>
+            <Download className="all-data-icon" size={16} aria-hidden="true" />
+            <span className="all-data-text">
+              <span className="all-data-label">{label}</span>
+              <span className="all-data-detail">{href ? detail : "Available once the data is published"}</span>
+            </span>
+          </>
+        );
+        return (
+          <li key={format}>
+            {href ? (
+              <a className="all-data-link" href={href} download aria-label={`Download all data: ${label}`}>
+                {body}
+              </a>
+            ) : (
+              <span className="all-data-link is-disabled" aria-disabled="true">
+                {body}
+              </span>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  );
 }

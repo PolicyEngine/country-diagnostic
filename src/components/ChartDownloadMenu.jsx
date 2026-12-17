@@ -11,10 +11,9 @@ const FORMAT_LABELS = {
   csv: { name: "CSV", detail: "Data" },
   png: { name: "PNG", detail: "Image" },
   svg: { name: "SVG", detail: "Vector image" },
-  txt: { name: "TXT", detail: "Plain text" },
 };
 
-const ORDER = ["csv", "png", "svg", "txt"];
+const ORDER = ["csv", "png", "svg"];
 
 function DownloadIcon() {
   return (
@@ -65,10 +64,8 @@ function ChartDownloadMenu({ formats: formatsProp, download, chartTitle, period,
   const available = ORDER.filter((format) => typeof formats?.[format] === "function");
   // An icon-only button: its name says what it downloads, its tooltip the
   // formats.
-  const name = ariaLabel ?? `Download chart: ${chartTitle ?? "chart"}`;
-  const tooltip = `Download (${available
-    .map((format) => FORMAT_LABELS[format].name)
-    .join(", ")})`;
+  const name = ariaLabel ?? `Download ${chartTitle ?? "chart"}`;
+  const tooltip = "Download";
 
   useEffect(() => {
     if (!open) return undefined;

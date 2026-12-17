@@ -2,11 +2,11 @@ import { useState } from "react";
 import { Bar, BarChart, CartesianGrid, Cell, Customized, Line, LineChart, ReferenceArea, ReferenceLine, ResponsiveContainer, XAxis, YAxis } from "recharts";
 import { Tooltip } from "../ViewportTooltip";
 import ChartTooltip, { TOOLTIP_PROPS } from "../ChartTooltip";
-import GroupedLegend from "../GroupedLegend";
+import LegendBox from "../legend/LegendBox";
+import MonthYearTick from "./MonthYearTick";
 import { useChartText } from "../ChartCard";
 import SelectedYearShade from "../SelectedYearShade";
 import ChartUnitLabel, { UNIT_LABEL_TOP_MARGIN } from "../../utils/ChartUnitLabel";
-import { CHART_LOGO } from "../../utils/chartLogo";
 import useElementWidth from "../../hooks/useElementWidth";
 import {
   barShape,
@@ -19,6 +19,7 @@ import {
   CHART_COLOURS,
   fiscalYearTicks,
   HOVER_CURSOR,
+  tickTextWidth,
 } from "../../utils/chartTheme";
 import { fyLabel } from "../../utils/format";
 
@@ -29,9 +30,123 @@ const BASE_YEAR = null;
 /** Lines on one chart differ in pattern as well as colour. */
 export const dashOf = (s) => s.dash ?? (s.dashed ? "8 4" : undefined);
 
-/** Legend items for a line chart's series (GroupedLegend and the exports). */
+/** Legend items for a line chart's series (the legend and the exports). */
 export const lineLegendItems = (series) =>
   series.filter((s) => !s.hidden).map((s) => ({ label: s.name, color: s.colour, type: "line", dash: dashOf(s) }));
+
+/**
+ * A legend item as LegendBox takes it ({key, label, colour, kind, dash}),
+ * from either that shape or the older one ({label, color, type, dash,
+ * muted}) the downloads still use.
+ */
+export function legendBoxItem(item, index = 0) {
+  if (item.kind || item.colour) return { key: item.key ?? `${item.label}-${index}`, ...item };
+  const kind = item.type === "line" ? (item.dash ? "dash" : "line") : item.type === "hollow" ? "hollow" : item.type === "dot" ? "dot" : "bar";
+  return { key: item.key ?? `${item.label}-${index}`, label: item.label, title: item.title, colour: item.color, kind, dash: item.dash };
+}
+
+/**
+ * A line chart's y axis fitted to its values with round ticks, not from
+ * zero (zero only when `zero`, or when the values cross it): 80 to 100
+ * for debt at 81% to 99%. About five intervals, at 1, 2 or 5 times a
+ * power of ten.
+ *
+ * @param {number[]} values
+ * @param {{zero?: boolean}} [options]
+ * @returns {{domain: [number, number], ticks: number[]}}
+ */
+export function lineAxis(values, { zero = false } = {}) {
+  const vals = values.filter((v) => v != null && Number.isFinite(v));
+  if (!vals.length) return { domain: [0, 1], ticks: [0, 1] };
+  let lo = Math.min(...vals);
+  let hi = Math.max(...vals);
+  if (zero) {
+    lo = Math.min(0, lo);
+    hi = Math.max(0, hi);
+  }
+  const span = Math.max(hi - lo, Math.abs(hi) * 0.02, 1e-9);
+  // About five intervals: a step of at least a fifth of the span
+  const raw = span / 5;
+  const mag = 10 ** Math.floor(Math.log10(raw));
+  const step = [1, 2, 5, 10].map((m) => m * mag).find((candidate) => candidate >= raw * 0.999);
+  const clean = (v) => Math.round(v * 1e9) / 1e9 || 0;
+  const domain = [clean(Math.floor(lo / step + 1e-9) * step), clean(Math.ceil(hi / step - 1e-9) * step)];
+  if (domain[1] - domain[0] < 1e-12) domain[1] = clean(domain[0] + step);
+  const ticks = [];
+  for (let v = domain[0]; v <= domain[1] + step * 1e-6; v += step) ticks.push(clean(v));
+  return { domain, ticks };
+}
+
+/**
+ * Tick labels without a trailing ".0" when every tick is whole ("10%",
+ * not "10.0%"; "£50bn", not "£50.0bn").
+ */
+export function wholeTicks(ticks, format) {
+  if (!ticks?.length || !ticks.every((t) => Number.isInteger(Math.round(t * 1e9) / 1e9))) return format;
+  return (v) => String(format(v)).replace(/(\d)\.0+(?!\d)/g, "$1");
+}
+
+// Unit titles the ticks already carry ("10%", "£50bn"), so the chart
+// leaves them off; an index's base ("Index, 2019 = 100") stays
+const UNIT_ONLY = /^(per ?cent|percent|percentage points?|£ ?billion|£ ?million|£ ?bn|£)$/i;
+
+/** The unit title above the plot, or null where the ticks already say it. */
+export function unitTitle(yLabel, ticks, format) {
+  if (!yLabel) return null;
+  const sample = ticks?.length ? String(format(ticks.at(-1))) : "";
+  return UNIT_ONLY.test(String(yLabel).trim()) && /[%£]|pp/.test(sample) ? null : yLabel;
+}
+
+// The plot's top margin with no unit title above it: room for half the
+// top tick label
+const BARE_TOP_MARGIN = 12;
+
+// Room a two-level month tick needs (a month name and its gap), and a year label
+const MONTH_TICK_WIDTH = 34;
+const YEAR_TICK_WIDTH = 40;
+
+const MONTH_PERIOD = /^(\d{4})-(\d{2})$/;
+const QUARTER_PERIOD = /^(\d{4})-Q([1-4])$/;
+
+/**
+ * The x ticks of a monthly or quarterly axis at a plot width: two levels
+ * (month, and the year where it changes: MonthYearTick) every 1, 2, 3 or
+ * 6 months where they fit; otherwise each January alone, as the year,
+ * thinned to every 2nd, 5th... year so labels never touch. Quarterly
+ * rows take years only. Null for any other periods.
+ *
+ * @param {string[]} periods - The rows' periods, in order
+ * @param {number} plotWidth - The plot's width in px (0 before it is measured)
+ * @returns {{ticks: string[], twoLevel: boolean}|null}
+ */
+export function monthAxisTicks(periods, plotWidth) {
+  const list = periods.map(String);
+  const months = list.filter((p) => MONTH_PERIOD.test(p));
+  const quarters = list.filter((p) => QUARTER_PERIOD.test(p));
+  if (!months.length && !quarters.length) return null;
+  const per = plotWidth > 0 ? plotWidth / Math.max(1, list.length) : 0;
+  const gap = (ticks) => {
+    let least = Infinity;
+    for (let i = 1; i < ticks.length; i += 1) least = Math.min(least, (list.indexOf(ticks[i]) - list.indexOf(ticks[i - 1])) * per);
+    return least;
+  };
+  if (months.length >= quarters.length && per > 0) {
+    for (const step of [1, 2, 3, 6]) {
+      const ticks = months.filter((p) => (Number(MONTH_PERIOD.exec(p)[2]) - 1) % step === 0);
+      if (ticks.length >= 2 && ticks.length <= 14 && gap(ticks) >= MONTH_TICK_WIDTH) return { ticks, twoLevel: true };
+    }
+  }
+  // Years only: each January (or first quarter)
+  const starts = list.filter((p) => /-(01|Q1)$/.test(p));
+  const years = starts.length ? starts : [list[0]];
+  if (!per) return { ticks: years, twoLevel: false };
+  for (const every of [1, 2, 5, 10, 20]) {
+    const ticks = years.filter((p) => Number(p.slice(0, 4)) % every === 0);
+    const keep = ticks.length ? ticks : [years[0]];
+    if (keep.length < 2 || gap(keep) >= YEAR_TICK_WIDTH) return { ticks: keep, twoLevel: false };
+  }
+  return { ticks: [years[0], years.at(-1)], twoLevel: false };
+}
 
 // Width a calendar-year tick needs; below it every other year is labelled
 const SHORT_YEAR_TICK = 38;
@@ -53,11 +168,17 @@ function xTicksFor({ width, data, xKey, yAxisWidth, fiscal, xFormat, base }) {
   return { tickFormatter: fyLabel, ticks: fiscalYearTicks(years, plotWidth, { base }), interval: 0 };
 }
 
-// The shared axisWidth sizes digits; "%", "£" and "−" are wider, so give
-// the ticks a little more room.
-// The unit sits above the plot (ChartUnitLabel horizontal), so the axis
-// keeps no gutter for a rotated title.
-const tickWidth = (ticks, format) => axisWidth(ticks?.length ? ticks : [0], format, { title: false }) + 12;
+/**
+ * The y axis's width from its widest tick label, measured in the page's
+ * font ("−£250bn" is wider than its characters suggest), plus the gap to
+ * the plot: no tick label is ever clipped ("10.0%" read as "0.0%"). The
+ * unit sits in the ticks or above the plot, so no gutter for a title.
+ */
+export function tickWidth(ticks, format = String) {
+  const list = ticks?.length ? ticks : [0];
+  const widest = Math.max(...list.map((tick) => tickTextWidth(String(format(tick)), 12)), axisWidth(list, format, { title: false }) - 10);
+  return Math.ceil(widest) + 14;
+}
 
 // The plot's least height. Room for an x-axis title is kept only when a
 // chart has one, so the legend sits 12-16px under the axis.
@@ -69,8 +190,8 @@ const plotHeight = (narrow) => (narrow ? 210 : 300);
 const MARGIN = { top: UNIT_LABEL_TOP_MARGIN, right: 30, left: 0, bottom: 0 };
 
 /**
- * The card rows a chart fills: the plot, then its legend, then the logo
- * (each its own row, so two cards side by side keep them level). The plot
+ * The card rows a chart fills: the plot, then its legend (each its own
+ * row, so two cards side by side keep them level). The plot
  * is at least `height` tall and fills its row, so beside a taller plot
  * (a dot plot with many rows) its x axis still sits on the same line.
  */
@@ -161,6 +282,7 @@ export function ChartRows({ plotRef, children, legendItems, height, legendNote =
   // table view has the values); `label` replaces it
   const fromCard = useChartText();
   const text = label ?? fromCard;
+  const items = (legendItems ?? []).map(legendBoxItem);
   return (
     <>
       <div className="chart-plot ls-plot-fill" ref={plotRef} style={{ minHeight: height }}>
@@ -168,28 +290,27 @@ export function ChartRows({ plotRef, children, legendItems, height, legendNote =
           {children}
         </div>
       </div>
-      {/* The card's own chips (SeriesToggle) under the plot, as every chart's key */}
+      {/* The card's own chips (SeriesToggle: a LegendBox) under the plot, as its key */}
       {keyContent && <div className="chart-legend">{keyContent}</div>}
-      {/* A chart whose lines are labelled on the plot has no key */}
-      {legend && !keyContent && (
+      {/* One legend for every chart: a LegendBox centred under the plot */}
+      {legend && !keyContent && (items.length > 0 || ramp || legendNote) && (
         <div className="chart-legend">
-          {ramp ? <RampLegend ramp={ramp} /> : <GroupedLegend items={legendItems} />}
-          {/* A line on what the chart leaves out, under the key */}
-          {legendNote && <p className="ls-legend-note">{legendNote}</p>}
+          <LegendBox items={ramp ? [] : items}>
+            {ramp && <RampLegend ramp={ramp} />}
+            {/* A line on what the chart leaves out, under the key */}
+            {legendNote && <p className="ls-legend-note">{legendNote}</p>}
+          </LegendBox>
         </div>
       )}
-      <div className="chart-logo">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={CHART_LOGO.href} alt="PolicyEngine" />
-      </div>
     </>
   );
 }
 
 /**
  * Line chart in the dashboard's chart theme: light horizontal grid, the
- * unit above the plot, the shared tooltip, and the shared legend and the
- * logo in the card's rows below the plot.
+ * unit in the ticks (or an index's base above the plot), straight
+ * segments between the points, the shared tooltip, and one LegendBox in
+ * the card's row below the plot.
  *
  * series: [{ key, name, colour, dash?, dashed?, hidden?, width? }].
  * Hidden series are not drawn; width (default 2.5) emphasises a line.
@@ -235,6 +356,10 @@ export function HistoryChart({
   referenceLines = [],
   // The label of a shaded `highlight` band ("2016-19 average period")
   highlightLabel = null,
+  // Monthly or quarterly rows ("2026-03", "2026-Q1"): two-level month and
+  // year ticks where they fit, else years only (monthAxisTicks); in place
+  // of xTickValues
+  monthAxis = false,
 }) {
   const narrow = useNarrowViewport();
   const [ref, width] = useElementWidth();
@@ -247,15 +372,22 @@ export function HistoryChart({
   const asKey = (fy) => (typeof data[0]?.[xKey] === "number" ? Number(String(fy).slice(0, 4)) : fy);
   const band = highlight ? highlight.map(asKey) : null;
   const shaded = band && data.some((d) => d[xKey] === band[0]) && data.some((d) => d[xKey] === band[1]);
-  const yWidth = tickWidth(yTicks, yFormat);
-  const xTicks = xTickValues
-    ? { ticks: xTickValues, tickFormatter: xTickFormat, interval: 0 }
-    : xTicksFor({ width, data, xKey, yAxisWidth: yWidth, fiscal: xFormat === fyLabel, xFormat, base: baseYear });
+  const yTickFormat = wholeTicks(yTicks, yFormat);
+  const yWidth = tickWidth(yTicks, yTickFormat);
+  const title = unitTitle(yLabel, yTicks, yTickFormat);
+  const months = monthAxis ? monthAxisTicks(data.map((d) => d[xKey]), Math.max(0, width - yWidth - MARGIN.right - 16)) : null;
+  const xTicks = months
+    ? months.twoLevel
+      ? { ticks: months.ticks, interval: 0, tick: <MonthYearTick ticks={months.ticks} />, height: 36 }
+      : { ticks: months.ticks, interval: 0, tickFormatter: (p) => String(p).slice(0, 4) }
+    : xTickValues
+      ? { ticks: xTickValues, tickFormatter: xTickFormat, interval: 0 }
+      : xTicksFor({ width, data, xKey, yAxisWidth: yWidth, fiscal: xFormat === fyLabel, xFormat, base: baseYear });
 
   return (
     <ChartRows plotRef={ref} legendItems={lineLegendItems(visible)} height={plotHeight(narrow)} legend={legend} keyContent={keyContent}>
       <ResponsiveContainer width="100%" height="100%">
-        <LineChart data={data} margin={MARGIN}>
+        <LineChart data={data} margin={title ? MARGIN : { ...MARGIN, top: BARE_TOP_MARGIN }}>
           <CartesianGrid {...GRID_PROPS} />
           <XAxis
             dataKey={xKey}
@@ -272,7 +404,7 @@ export function HistoryChart({
           <YAxis
             domain={yDomain}
             ticks={yTicks}
-            tickFormatter={yFormat}
+            tickFormatter={yTickFormat}
             tick={TICK_STYLE}
             axisLine={false}
             tickLine={false}
@@ -335,7 +467,7 @@ export function HistoryChart({
           {[...visible.filter((s) => groupOf(s) !== focusKey), ...visible.filter((s) => groupOf(s) === focusKey)].map((s) => (
             <Line
               key={s.key}
-              type="monotone"
+              type="linear"
               dataKey={s.key}
               name={s.name}
               stroke={s.colour}
@@ -354,7 +486,7 @@ export function HistoryChart({
             visible.map((s) => (
               <Line
                 key={`${s.key}-hit`}
-                type="monotone"
+                type="linear"
                 dataKey={s.key}
                 stroke="transparent"
                 strokeWidth={14}
@@ -368,7 +500,7 @@ export function HistoryChart({
                 onMouseLeave={() => onLineHover(null)}
               />
             ))}
-          <Customized component={<ChartUnitLabel text={yLabel} horizontal />} />
+          {title && <Customized component={<ChartUnitLabel text={title} horizontal />} />}
         </LineChart>
       </ResponsiveContainer>
     </ChartRows>
@@ -421,7 +553,9 @@ export function HistoryBarChart({
   // The hovered year's index, to place the year panel beside its band
   const [activeIndex, setActiveIndex] = useState(null);
   const [ref, width] = useElementWidth();
-  const yWidth = tickWidth(yTicks, yFormat);
+  const yTickFormat = wholeTicks(yTicks, yFormat);
+  const yWidth = tickWidth(yTicks, yTickFormat);
+  const title = unitTitle(yLabel, yTicks, yTickFormat);
   const xTicks = xTicksFor({ width, data, xKey, yAxisWidth: yWidth, fiscal: xFormat === fyLabel, xFormat, base: baseYear });
   const items = legendItems ?? series.map((s) => ({ label: s.name, color: s.colour }));
   // The year panel's place: under the plot, so it never covers a bar,
@@ -440,7 +574,7 @@ export function HistoryBarChart({
       <ResponsiveContainer width="100%" height="100%">
         <BarChart
           data={data}
-          margin={MARGIN}
+          margin={title ? MARGIN : { ...MARGIN, top: BARE_TOP_MARGIN }}
           barCategoryGap={barCategoryGap}
           barGap={barGap}
           onMouseMove={describeYear ? (state) => setActiveIndex(state?.activeTooltipIndex ?? null) : undefined}
@@ -459,7 +593,7 @@ export function HistoryBarChart({
           <YAxis
             domain={yDomain}
             ticks={yTicks}
-            tickFormatter={yFormat}
+            tickFormatter={yTickFormat}
             tick={TICK_STYLE}
             axisLine={false}
             tickLine={false}
@@ -522,7 +656,7 @@ export function HistoryBarChart({
                 ))}
             </Bar>
           ))}
-          <Customized component={<ChartUnitLabel text={yLabel} horizontal />} />
+          {title && <Customized component={<ChartUnitLabel text={title} horizontal />} />}
         </BarChart>
       </ResponsiveContainer>
     </ChartRows>

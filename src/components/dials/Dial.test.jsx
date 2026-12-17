@@ -1,8 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { act, cleanup, render, screen, within } from "@testing-library/react";
-import Dial, { dialPosition, referenceTexts } from "./Dial";
+import Dial, { changeBadge, dialCsv, dialPosition, referenceTexts, shortPeriod } from "./Dial";
 import DialStrip from "./DialStrip";
+import { arcSegments, bandBaseline, windowBaseline, zChipText, zOf } from "./dialScale";
 import { readDials } from "../../utils/dataContract";
+import { tileTone } from "../../utils/deviation";
 import { DIALS } from "../../utils/views";
 import { fixture, serveFixtures, stopServing } from "../../test/fixtureFetch";
 
@@ -24,17 +26,119 @@ describe("dialPosition", () => {
   });
 });
 
+describe("the distance from the 2016-19 average", () => {
+  it("takes the average and SD from the dial's band (average ± 1 SD)", () => {
+    const base = bandBaseline(dials.prices.references);
+    expect(base.mean).toBe(1.91);
+    expect(base.sd).toBeCloseTo(0.86, 6);
+    expect(bandBaseline(dials.pay.references)).toBeNull();
+  });
+
+  it("computes a window's sample SD (ddof 1), as the pipeline does", () => {
+    const points = [
+      { period: "2015-12", value: 100 },
+      { period: "2016-01", value: 1 },
+      { period: "2017-06", value: 2 },
+      { period: "2019-12", value: 3 },
+      { period: "2020-01", value: 100 },
+    ];
+    const base = windowBaseline(points);
+    expect(base.mean).toBe(2);
+    expect(base.sd).toBe(1);
+    expect(windowBaseline(points, undefined, { sdFloor: 1.5 }).sd).toBe(1.5);
+  });
+
+  it("words the chip by the size of the distance", () => {
+    expect(zChipText(1.97)).toBe("2.0 SD above 2016-19 avg");
+    expect(zChipText(-1.24)).toBe("1.2 SD below 2016-19 avg");
+    expect(zChipText(0.49)).toBe("Near the 2016-19 average");
+    expect(zChipText(-0.3)).toBe("Near the 2016-19 average");
+    expect(zChipText(1.97, { signed: true })).toBe("+2.0 SD above 2016-19 avg");
+    expect(zChipText(null)).toBeNull();
+  });
+
+  it("paints the arc piece by piece on the tiles' scale, capped at 3 SD", () => {
+    const base = bandBaseline(dials.prices.references);
+    const pieces = arcSegments(dials.prices.scale, base);
+    expect(pieces).toHaveLength(60);
+    // Each piece is the tile colour of its own middle value
+    for (const piece of pieces) {
+      const middle = ((piece.t0 + piece.t1) / 2) * 10;
+      expect(piece.colour).toBe(tileTone(zOf(middle, base)).background);
+    }
+    // Blue at 0% (below the average), red at 10% (far above, capped)
+    expect(pieces[0].z).toBeLessThan(-2);
+    expect(tileTone(pieces[0].z).side).toBe("below");
+    expect(pieces.at(-1).colour).toBe(tileTone(3).background);
+    expect(arcSegments(dials.pay.scale, null)).toEqual([]);
+  });
+});
+
 describe("a dial", () => {
-  it("gives the gauge a text equivalent with the value, period, scale and references", () => {
+  it("gives the gauge a text equivalent with the value, period, scale, references and distance", () => {
     render(<Dial spec={spec("prices")} dial={dials.prices} />);
     const gauge = screen.getByRole("img");
     expect(gauge).toHaveAccessibleName(
-      "Prices: Consumer prices index, change on a year earlier, 3.6% in October 2026. Scale 0% to 10%. 2% target. 2016-19 average ± 1 SD: 1.9%, 1.1% to 2.8%. OBR October 2026 forecast for this quarter: 3.4%.",
+      "Prices: Consumer prices index, change on a year earlier, 3.6% in October 2026. Scale 0% to 10%. 2% target. 2016-19 average ± 1 SD: 1.9%, 1.1% to 2.8%. OBR October 2026 forecast for this quarter: 3.4%. 2.0 SD above the 2016-19 average.",
     );
     expect(screen.getByText("3.6%", { selector: ".dial-value" })).toBeInTheDocument();
-    expect(screen.getByText("Broadly flat from 3.5% in September 2026.")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "History: CPI, 12-month rate" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /How it works/ })).toBeInTheDocument();
+  });
+
+  it("lays out its header, measure line, value with change, chip and short foot", () => {
+    render(<Dial spec={spec("prices")} dial={dials.prices} />);
+    const card = screen.getByRole("article", { name: "Prices" });
+    // Header: title left, period and Download right
+    const header = card.querySelector(".dial-header");
+    expect(header.querySelector(".dial-period")).toHaveTextContent("Oct 2026");
+    expect(within(header).getByRole("button", { name: "Download Prices" })).toBeInTheDocument();
+    // The measure's plain name, its definition in an InfoTip
+    expect(card.querySelector(".dial-measure-text")).toHaveTextContent("CPI inflation");
+    expect(within(card).getByRole("button", { name: /^About CPI, 12-month rate\. .*Definition: Consumer prices index, change on a year earlier/ })).toBeInTheDocument();
+    // The change as a small arrow and points, the sentence for screen readers
+    expect(card.querySelector(".dial-change")).toHaveTextContent("+0.1 pts");
+    expect(card.querySelector(".dial-change")).toHaveClass("is-flat");
+    expect(card.querySelector(".dial-reading .policy-sr-only")).toHaveTextContent("in October 2026, broadly flat from 3.5% in September 2026.");
+    // The chip in the tile's colours
+    const chip = card.querySelector(".dial-chip");
+    expect(chip).toHaveTextContent("2.0 SD above 2016-19 avg");
+    const tone = tileTone(zOf(3.6, bandBaseline(dials.prices.references)));
+    expect(chip.style.background).toBe(tone.backgroundVar);
+    expect(chip.style.color).toBe(tone.textVar);
+    // The foot: one short line
+    expect(card.querySelector(".dial-foot .card-through-short")).toHaveTextContent("Oct 2026");
+    // Eight rows, the same in every card (subgrid)
+    expect(card.children).toHaveLength(8);
+  });
+
+  it("draws the arc in coloured pieces with dark ticks for the target and the OBR forecast", () => {
+    render(<Dial spec={spec("prices")} dial={dials.prices} />);
+    const gauge = screen.getByRole("img");
+    const pieces = gauge.querySelectorAll(".dial-segment");
+    expect(pieces).toHaveLength(60);
+    expect(new Set([...pieces].map((p) => p.getAttribute("stroke"))).size).toBeGreaterThan(10);
+    expect(gauge.querySelector(".dial-tick.is-target line")).not.toBeNull();
+    expect(gauge.querySelector(".dial-tick.is-obr_forecast circle")).not.toBeNull();
+    expect(gauge.querySelector(".dial-needle")).not.toBeNull();
+  });
+
+  it("keeps a neutral arc and no chip without a 2016-19 baseline, with the same rows", () => {
+    render(<Dial spec={spec("pay")} dial={dials.pay} />);
+    const card = screen.getByRole("article", { name: "Pay" });
+    expect(card.querySelector(".dial-segment")).toBeNull();
+    expect(card.querySelector(".dial-track")).not.toBeNull();
+    expect(card.querySelector(".dial-chip")).toBeNull();
+    expect(card.children).toHaveLength(8);
+  });
+
+  it("says near the average within half an SD, and below it in blue", () => {
+    const { unmount } = render(<Dial spec={spec("jobs")} dial={{ ...dials.jobs, value: 4.5 }} />);
+    expect(document.querySelector(".dial-chip")).toHaveTextContent("Near the 2016-19 average");
+    unmount();
+    render(<Dial spec={spec("jobs")} dial={{ ...dials.jobs, value: 3.6 }} />);
+    expect(document.querySelector(".dial-chip")).toHaveTextContent("1.6 SD below 2016-19 avg");
+    expect(document.querySelector(".dial-chip").style.background).toContain("--c-dev-below");
   });
 
   it("takes its subtitle from the plan, not the file, with the window's last month", async () => {
@@ -44,9 +148,11 @@ describe("a dial", () => {
     expect(spec("pay").subtitle).toBe("Average weekly earnings, regular pay, deflated by CPIH (ONS's headline measure)");
   });
 
-  it("says when its series is not updated on time", () => {
+  it("says when its series is not updated on time, in its foot", () => {
     render(<Dial spec={spec("prices")} dial={{ ...dials.prices, status: "stale", release: { last_release: "2026-11-18" } }} />);
-    expect(screen.getByText("Not updated since 18 Nov 2026")).toBeInTheDocument();
+    const late = document.querySelector(".dial-foot .card-stale");
+    expect(late).toHaveTextContent("late");
+    expect(late).toHaveAttribute("title", "Not updated since 18 Nov 2026");
   });
 
   it("pins a value off the scale and still prints it in full", () => {
@@ -54,13 +160,22 @@ describe("a dial", () => {
     expect(screen.getByRole("img")).toHaveAccessibleName(expect.stringContaining("2.1% in September 2026, beyond the top of the −1.5% to 1.5% scale"));
     expect(screen.getByText(/2\.1%/, { selector: ".dial-value" })).toHaveTextContent("2.1% (off the scale)");
     expect(document.querySelector(".dial-pin")).not.toBeNull();
-    expect(screen.getByText("Up from 0.2% in August 2026.")).toBeInTheDocument();
+    expect(document.querySelector(".dial-change")).toHaveTextContent("+1.9 pts");
+    expect(document.querySelector(".dial-change")).toHaveClass("is-up");
   });
 
-  it("uses the publisher's period labels", () => {
+  it("uses the publisher's period labels, short in the header", () => {
     render(<Dial spec={spec("jobs")} dial={dials.jobs} />);
-    expect(screen.getByText("July to September 2026")).toBeInTheDocument();
-    expect(screen.getByText("Broadly flat from 4.7% in June to August 2026.")).toBeInTheDocument();
+    expect(document.querySelector(".dial-period")).toHaveTextContent("Jul-Sep 2026");
+    expect(document.querySelector(".dial-reading .policy-sr-only")).toHaveTextContent("in July to September 2026, broadly flat from 4.7% in June to August 2026.");
+    expect(shortPeriod("August to October 2026")).toBe("Aug-Oct 2026");
+    expect(shortPeriod("November 2026")).toBe("Nov 2026");
+  });
+
+  it("badges the change on the previous release", () => {
+    expect(changeBadge(dials.pay)).toEqual({ direction: "down", amount: expect.closeTo(-0.5, 6), text: "−0.5 pts" });
+    expect(changeBadge({ ...dials.pay, previous: null })).toBeNull();
+    expect(changeBadge({ value: 3.6, previous: { value: 3.6 }, unit: "percent" }).text).toBe("0.0 pts");
   });
 
   it("lists its references in words, never by colour alone", () => {
@@ -69,7 +184,21 @@ describe("a dial", () => {
     expect(referenceTexts(dials.growth, fmt)).toEqual(["OBR forecast: 0.3%"]);
   });
 
-  it("says when its figure is not published", () => {
+  it("downloads its recent values with the band and marks as CSV", () => {
+    const base = bandBaseline(dials.prices.references);
+    const csv = dialCsv({ dial: dials.prices, title: "Prices", measure: "CPI inflation", base });
+    const lines = csv.replace(/^﻿/, "").split("\r\n");
+    expect(lines[0]).toBe("# Prices: CPI inflation");
+    const header = lines.find((l) => l.startsWith("Period,"));
+    expect(header).toBe("Period,\"CPI, 12-month rate\",Distance from the 2016-19 average (SD),2016-19 average,2016-19 average minus 1 SD,2016-19 average plus 1 SD,2% target,OBR October 2026 forecast for this quarter");
+    expect(lines.filter((l) => /^\d{4}-\d{2},/.test(l))).toHaveLength(24);
+    expect(lines.find((l) => l.startsWith("2026-10,"))).toBe("2026-10,3.6,1.97,1.91,1.05,2.77,2,3.4");
+    // No line: the latest value alone
+    const jobs = dialCsv({ dial: dials.jobs, title: "Jobs", measure: "Unemployment rate", base: bandBaseline(dials.jobs.references) });
+    expect(jobs.split("\r\n").filter((l) => /^\d{4}-\d{2},/.test(l))).toHaveLength(1);
+  });
+
+  it("says when its figure is not published, in the same rows", () => {
     render(<Dial spec={spec("pay")} dial={null} status="missing" />);
     expect(screen.getByRole("heading", { level: 3, name: "Pay" })).toBeInTheDocument();
     expect(screen.getByText("The latest figure appears here once the data is published.")).toBeInTheDocument();
@@ -78,13 +207,16 @@ describe("a dial", () => {
 });
 
 describe("the dial strip", () => {
-  it("draws the four dials from dials.json", async () => {
+  it("draws the four dials from dials.json, with one colour legend under them", async () => {
     render(<DialStrip />);
     await act(() => new Promise((resolve) => setTimeout(resolve, 0)));
     await act(() => new Promise((resolve) => setTimeout(resolve, 0)));
     const strip = screen.getByRole("region", { name: "Headline dials" });
     expect(within(strip).getAllByRole("heading", { level: 3 }).map((h) => h.textContent)).toEqual(["Prices", "Jobs", "Pay", "Growth"]);
-    expect(within(strip).getAllByRole("img")).toHaveLength(4);
+    expect(strip.querySelectorAll("svg.dial-gauge")).toHaveLength(4);
+    const legend = within(strip).getByRole("group", { name: "Dial colours" });
+    expect(within(legend).getByRole("img", { name: /Colour scale: below the 2016-19 average in blue/ })).toBeInTheDocument();
+    expect(strip.querySelectorAll(".legend-box")).toHaveLength(1);
   });
 });
 

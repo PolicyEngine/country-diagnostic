@@ -62,3 +62,23 @@ def test_october_2026_efo_values():
     assert obr.efo_psnb(FILES["efo_aggregates"])["fiscal"]["2026-27"] == pytest.approx(
         133.196, abs=0.001
     )
+
+
+def test_implied_gdp_level_path():
+    """Each vintage's growth compounded on today's level for the year before
+    its first forecast year (March onwards: the vintage's own year)."""
+    from country_diagnostic_data.build import first_forecast_year, implied_level_path
+
+    assert first_forecast_year("2026-03") == 2026
+    assert first_forecast_year("2026-10") == 2026
+    assert first_forecast_year("1984-02") == 1983
+    levels = {"2019": 2000.0, "2025": 2100.0}
+    path = implied_level_path(
+        {"2025": 9.0, "2026": 1.0, "2027": 2.0}, levels, "2026-03"
+    )
+    assert [p["period"] for p in path] == ["2025", "2026", "2027"]
+    assert path[0]["value"] == 2100.0 and path[0]["index"] == 105.0
+    assert path[2]["value"] == pytest.approx(2100 * 1.01 * 1.02, abs=1e-3)
+    # a gap in the forecast years, or no level for the anchor year: no path
+    assert implied_level_path({"2026": 1.0, "2028": 2.0}, levels, "2026-03") is None
+    assert implied_level_path({"2024": 1.0}, levels, "2024-03") is None

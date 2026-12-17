@@ -159,7 +159,7 @@ function ViewTabs({ tabs, value, onChange, tabId, panelId, notch = false, hidden
               className="view-tab"
               onClick={() => onChange(tab.value)}
             >
-              <TitleIcon name={tab.icon} bare size={18} className="view-tab-icon" />
+              <TitleIcon name={tab.icon} bare size={16} className="view-tab-icon" />
               <span className="view-tab-label">{tab.label}</span>
             </button>
           );

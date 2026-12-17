@@ -95,4 +95,67 @@ describe("colour guard", () => {
     }
     expect(amber).toEqual([]);
   });
+
+  // The heat map's faded blue and red mean below and above the 2016-19
+  // average and nothing else: only the deviation tokens hold them, and only
+  // the heat map and its scale use those tokens. No other red or blue-grey
+  // of their hue sits in the token files
+  it("keeps the deviation blue and red to the heat map", () => {
+    const src = resolve(__dirname);
+    const walk = (dir) =>
+      readdirSync(dir, { withFileTypes: true }).flatMap((entry) =>
+        entry.isDirectory() ? walk(join(dir, entry.name)) : /\.(jsx?|tsx?|css)$/.test(entry.name) ? [join(dir, entry.name)] : [],
+      );
+    const allowed = /(app\/globals\.css|utils\/chartTheme\.js|utils\/deviation(\.test)?\.js|components\/heatmap\/|components\/legend\/|components\/dials\/|components\/cards\/(SeriesHistoryDialog|HciGroupsCard|hci\/)|colourGuard)/;
+    const uses = walk(src)
+      .filter((file) => !allowed.test(file))
+      .flatMap((file) =>
+        readFileSync(file, "utf8")
+          .split("\n")
+          .map((line, i) => (/--c-dev-(below|above)|DEVIATION_COLOURS\.(below|above)|tileTone|deviationStyle/.test(line) ? `${file.replace(src, "src")}:${i + 1}` : null))
+          .filter(Boolean),
+      );
+    expect(uses).toEqual([]);
+    // Any red in the token files is the deviation red
+    const root = resolve(__dirname, "..");
+    const reds = [];
+    for (const file of ["src/app/globals.css", "src/utils/chartTheme.js"]) {
+      readFileSync(join(root, file), "utf8")
+        .split("\n")
+        .forEach((line, i) => {
+          for (const [, hex] of line.matchAll(/#([0-9a-fA-F]{6})\b/g)) {
+            const [r, g, b] = [0, 2, 4].map((k) => parseInt(hex.slice(k, k + 2), 16) / 255);
+            const max = Math.max(r, g, b);
+            const min = Math.min(r, g, b);
+            if (max - min < 0.15 || max !== r) continue;
+            const h = ((((g - b) / (max - min)) % 6) * 60 + 360) % 360;
+            if ((h < 20 || h > 330) && !/--c-dev-above|above:/.test(line)) reds.push(`${file}:${i + 1} #${hex}`);
+          }
+        });
+    }
+    expect(reds).toEqual([]);
+  });
+
+  it("keeps blue to the heat map's below-average side", () => {
+    // Blue: hue 200 to 255 degrees with clear colour in it. Teal (about 180)
+    // and the series' deep cyan (193) are not blue
+    const root = resolve(__dirname, "..");
+    const blues = [];
+    for (const file of ["src/app/globals.css", "src/utils/chartTheme.js"]) {
+      readFileSync(join(root, file), "utf8")
+        .split("\n")
+        .forEach((line, i) => {
+          for (const [, hex] of line.matchAll(/#([0-9a-fA-F]{6})\b/g)) {
+            const [r, g, b] = [0, 2, 4].map((k) => parseInt(hex.slice(k, k + 2), 16) / 255);
+            const max = Math.max(r, g, b);
+            const min = Math.min(r, g, b);
+            // Slate greys (chroma under 0.2) are not blue
+            if (max - min < 0.2 || max !== b) continue;
+            const h = ((r - g) / (max - min)) * 60 + 240;
+            if (h >= 200 && h <= 255 && !/--c-dev-below|below:/.test(line)) blues.push(`${file}:${i + 1} #${hex}`);
+          }
+        });
+    }
+    expect(blues).toEqual([]);
+  });
 });
