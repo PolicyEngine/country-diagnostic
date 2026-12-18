@@ -1,5 +1,5 @@
 import { Fragment, useMemo, useState } from "react";
-import { ArrowDown, ArrowUp, ArrowUpDown, ChevronDown, ChevronRight, ExternalLink } from "lucide-react";
+import { ArrowDown, ArrowUp, ArrowUpDown, ChevronDown, ChevronRight, ExternalLink, Eye, FileBadge, Ruler, Timer } from "lucide-react";
 import TitleIcon from "../TitleIcon";
 import { VIEWS } from "../../utils/views";
 import { useCountry } from "../../utils/country";
@@ -28,6 +28,15 @@ function SeriesName({ row }) {
   );
 }
 
+/** A detail's small icon, before its label. */
+function DetailIcon({ icon: Icon }) {
+  return (
+    <span className="methods-detail-icon" aria-hidden="true">
+      <Icon size={13} strokeWidth={1.75} aria-hidden="true" focusable="false" />
+    </span>
+  );
+}
+
 /** The detail behind a row's chevron: unit, lag, shown as, licence, and the source as a button. */
 function RowDetail({ row }) {
   const { code } = useCountry();
@@ -35,19 +44,31 @@ function RowDetail({ row }) {
     <div className="methods-row-detail">
       <dl>
         <div>
-          <dt>Unit</dt>
+          <dt>
+            <DetailIcon icon={Ruler} />
+            Unit
+          </dt>
           <dd>{row.unit ?? "—"}</dd>
         </div>
         <div>
-          <dt>Typical lag</dt>
+          <dt>
+            <DetailIcon icon={Timer} />
+            Typical lag
+          </dt>
           <dd>{row.lag ?? "—"}</dd>
         </div>
         <div>
-          <dt>Shown as</dt>
+          <dt>
+            <DetailIcon icon={Eye} />
+            Shown as
+          </dt>
           <dd>{row.shownAs ?? "—"}</dd>
         </div>
         <div>
-          <dt>{usSpelling("Licence", code)}</dt>
+          <dt>
+            <DetailIcon icon={FileBadge} />
+            {usSpelling("Licence", code)}
+          </dt>
           <dd>{row.licenceText ?? "—"}</dd>
         </div>
       </dl>

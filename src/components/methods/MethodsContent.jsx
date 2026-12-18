@@ -1,5 +1,30 @@
 import { useEffect, useMemo, useState } from "react";
-import { ArrowRight, Calculator, CalendarOff, ChartColumn, Clock, Cpu, Database, Download, History, LayoutGrid, Palette, RefreshCw, Ruler, Scale, SlidersHorizontal, SquareDashed, Users } from "lucide-react";
+import {
+  ArchiveX,
+  ArrowRight,
+  Calculator,
+  CalendarCheck,
+  CalendarOff,
+  CalendarRange,
+  ChartColumn,
+  Clock,
+  Cpu,
+  Database,
+  Download,
+  History,
+  Hourglass,
+  KeyRound,
+  LayoutGrid,
+  Package,
+  Palette,
+  RefreshCw,
+  Ruler,
+  Scale,
+  SlidersHorizontal,
+  SquareDashed,
+  Users,
+} from "lucide-react";
+import TitleIcon from "../TitleIcon";
 import { rowHasBaseline, withWindow } from "../heatmap/HeatMap";
 import LegendBox, { DeviationScale } from "../legend/LegendBox";
 import InfoTip from "../InfoTip";
@@ -49,6 +74,25 @@ export function allDataFiles(files, manifestFiles, base = "") {
 }
 
 const SHOWS_ICONS = { pce: ChartColumn, floor: Ruler, shutdown: CalendarOff };
+
+// Each baseline window's icon: the default, the one-year-longer window, the decade
+const WINDOW_ICONS = { "2015-19": CalendarRange, "2010-19": History };
+
+/** A left-out series' icon, by its reason: planned, a paid licence or no history. */
+export function leftOutIcon(tag) {
+  if (/licen[cs]e/i.test(tag ?? "")) return KeyRound;
+  if (/^No history/i.test(tag ?? "")) return ArchiveX;
+  return Hourglass;
+}
+
+/** A small decorative icon before a line's text, hidden from screen readers. */
+function LineIcon({ icon: Icon, className, size = 16 }) {
+  return (
+    <span className={className} aria-hidden="true">
+      <Icon size={size} strokeWidth={1.75} aria-hidden="true" focusable="false" />
+    </span>
+  );
+}
 
 // The tabs with a heat map, for the baseline comparison
 const HEATMAP_TABS = ["prices", "jobs", "pay", "growth", "money_housing", "public_finances"];
@@ -120,7 +164,7 @@ function MethodsNav({ active, onGo, sections = METHOD_SECTIONS }) {
   return (
     <nav className="methods-nav" aria-label="Sources and methods sections">
       <ul className="methods-nav-list">
-        {sections.map(([id, title]) => (
+        {sections.map(([id, title, icon]) => (
           <li key={id}>
             <a
               href={`#${id}`}
@@ -131,6 +175,7 @@ function MethodsNav({ active, onGo, sections = METHOD_SECTIONS }) {
                 onGo(id);
               }}
             >
+              {icon ? <TitleIcon name={icon} size={14} className="methods-nav-icon" /> : <LineIcon icon={Download} size={14} className="methods-nav-icon" />}
               {title}
             </a>
           </li>
@@ -200,6 +245,7 @@ function BaselineCompare({ lines, loading, base, us }) {
       <ul className="methods-windows" aria-label="Baseline windows compared">
         <li className="methods-window is-default">
           <span className="methods-window-head">
+            <LineIcon icon={CalendarCheck} className="methods-window-icon" />
             <span className="methods-window-name">{base}</span>
             <span className="methods-tag is-planned">Default</span>
           </span>
@@ -208,6 +254,7 @@ function BaselineCompare({ lines, loading, base, us }) {
         {lines.map((l) => (
           <li key={l.win} className="methods-window">
             <span className="methods-window-head">
+              <LineIcon icon={WINDOW_ICONS[l.win] ?? CalendarRange} className="methods-window-icon" />
               <span className="methods-window-name">{l.win}</span>
             </span>
             {l.shaded > 0 ? (
@@ -346,7 +393,7 @@ export default function MethodsContent({ files = null, latest: latestProp = null
   return (
     <div className="results-container methods-page">
       <div className="methods-layout">
-        <MethodsNav active={active} onGo={onGo} sections={sections.map(([id, title]) => [id, spell(title)])} />
+        <MethodsNav active={active} onGo={onGo} sections={sections.map(([id, title, icon]) => [id, spell(title), icon])} />
         <div className="charts-stack methods-sections">
           {card(
             "method-shows",
@@ -435,7 +482,7 @@ export default function MethodsContent({ files = null, latest: latestProp = null
               {notes.length > 0 && (
                 <Points
                   label="Releases without a date"
-                  items={notes.map((n) => ({ key: `${n.publisher}-${n.label}`, lead: [n.publisher, n.label].filter(Boolean).join(": "), text: n.note }))}
+                  items={notes.map((n) => ({ key: `${n.publisher}-${n.label}`, icon: CalendarOff, lead: [n.publisher, n.label].filter(Boolean).join(": "), text: n.note }))}
                 />
               )}
             </>,
@@ -465,6 +512,7 @@ export default function MethodsContent({ files = null, latest: latestProp = null
                     <span className="methods-version-chips">
                       {versions.map((v) => (
                         <span key={v} className="methods-tag">
+                          <LineIcon icon={Package} size={12} className="methods-tag-icon" />
                           {v}
                         </span>
                       ))}
@@ -483,7 +531,10 @@ export default function MethodsContent({ files = null, latest: latestProp = null
             <ul className="methods-left-out">
               {left.map((item) => (
                 <li key={item.id}>
-                  <span className="methods-left-out-name">{item.name}</span>
+                  <span className="methods-left-out-name">
+                    <LineIcon icon={leftOutIcon(item.tag)} className="methods-left-out-icon" />
+                    {item.name}
+                  </span>
                   <span className={`methods-tag${/^Planned/.test(item.tag) ? " is-planned" : ""}`}>{spell(item.tag)}</span>
                   <span className="methods-left-out-reason">{spell(item.reason)}</span>
                 </li>
