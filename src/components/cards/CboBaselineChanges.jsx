@@ -15,6 +15,8 @@ import { tileTone } from "../../utils/deviation";
 import { formatValue } from "../../utils/values";
 import TitleIcon from "../TitleIcon";
 import InfoTip from "../InfoTip";
+import BudgetTotals, { BUDGET_MEASURES, BUDGET_UNITS, measureSeries } from "./cbo/BudgetTotals";
+import useUrlParam from "./hci/useUrlParam";
 import "./CboBaselineChanges.css";
 
 // What a reader needs about a row, a group or the two baselines: an info
@@ -285,13 +287,17 @@ function ChangesTable({ file, series }) {
 export default function CboBaselineChanges({ card }) {
   const file = useDataFile(FILES.cboBaselineChanges, PARSE.cboBaselineChanges);
   const [view, setView] = useState("chart");
-  const [group, setGroup] = useState("budget");
   const data = file.rows;
+  const [group, setGroup] = useUrlParam("cbo-group", "budget", (t) => t);
+  const [measure, setMeasure] = useUrlParam("cbo-measure", "deficit", (t) => (BUDGET_MEASURES.some((m) => m.value === t) ? t : "deficit"));
+  const [unit, setUnit] = useUrlParam("cbo-unit", "level", (t) => (BUDGET_UNITS.some((u) => u.value === t) ? t : "level"));
   if (file.status !== "ready" || !data?.series?.length) {
     return <CardState title={card.title} icon={card.icon ?? "refresh"} status={file.status === "ready" ? "missing" : file.status} line={card.line} />;
   }
   const years = changeYears(data.series);
-  const chosen = data.series.filter((s) => s.group === group);
+  const budget = group === "budget";
+  // Budget totals: the chosen measure's series; other groups: all of theirs
+  const chosen = budget ? measureSeries(data, measure) : data.series.filter((s) => s.group === group);
   const groupLabel = data.groups.find((g) => g.id === group)?.label ?? group;
   const credit = data.credit;
   const ffRow = data.convention_check?.rows?.find((r) => r.baseline === data.new.id && r.period === String(data.new.id).slice(0, 4));
@@ -311,7 +317,7 @@ export default function CboBaselineChanges({ card }) {
         { key: "abs", label: "Change", decimals: 3 },
         { key: "pct", label: "Change (%)", decimals: 2 },
       ],
-      rows: data.series.flatMap((s) => {
+      rows: chosen.flatMap((s) => {
         const o = Object.fromEntries(s.old.map((p) => [p.period, p.value]));
         const n = Object.fromEntries(s.new.map((p) => [p.period, p.value]));
         return s.change.map((c) => ({ series: s.label, unit: s.unit === "usd_bn" ? "$ billion" : "index", year: yearLabel(c.period, s.period_type), old: o[c.period], new: n[c.period], abs: c.abs, pct: c.pct }));
@@ -336,11 +342,18 @@ export default function CboBaselineChanges({ card }) {
               onChange: setGroup,
               options: data.groups.map((g) => ({ value: g.id, label: g.label })),
             },
+            ...(budget
+              ? [
+                  { label: "Measure", value: measure, onChange: setMeasure, options: BUDGET_MEASURES.map(({ value, label }) => ({ value, label })) },
+                  ...(view === "table" ? [] : [{ label: "Unit", value: unit, onChange: setUnit, options: BUDGET_UNITS }]),
+                ]
+              : []),
           ]}
         />
       }
       download={{ filename: card.id, csv, html: true }}
-      dates={{ text: `${data.old.label} and ${data.new.label} baselines` }}
+      // Two projections: their own dates, not the tab's latest data and next release
+      dates={{ text: `${data.old.label} and ${data.new.label} baselines`, own: true }}
       info={{
         shows: `${card.line} The heat map gives each series' revision from the ${data.old.label} baseline to the ${data.new.label} one, by year; the small charts show both baselines for the chosen group.`,
         read: [
@@ -381,11 +394,15 @@ export default function CboBaselineChanges({ card }) {
           <RevisionLegend file={data} />
           <RevisionHeatMap file={data} years={years} />
           <h4 className="cbo-minis-heading">{groupLabel}: both baselines</h4>
-          <div className="cbo-minis">
-            {chosen.map((s) => (
-              <MiniChart key={s.id} series={s} file={data} />
-            ))}
-          </div>
+          {budget ? (
+            <BudgetTotals file={data} measure={measure} unit={unit} />
+          ) : (
+            <div className="cbo-minis">
+              {chosen.map((s) => (
+                <MiniChart key={s.id} series={s} file={data} />
+              ))}
+            </div>
+          )}
         </div>
       )}
     </ChartCard>

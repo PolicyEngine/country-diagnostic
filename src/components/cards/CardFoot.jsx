@@ -33,15 +33,17 @@ export const TabDatesContext = createContext(null);
  * A card's dates, worked out once (ChartCard, HeatMap, Dial): the full
  * lines for About this chart and the short ones for the foot's tags.
  *
- * @param {{text?: string|null, stale?: Array, series?: string[], updated?: string|null}|null} dates
+ * @param {{text?: string|null, stale?: Array, series?: string[], updated?: string|null, own?: boolean}|null} dates
+ *   `own`: the card's dates are its own (two projections' dates), never the tab's
  */
 export function useCardDates(dates) {
   const { updated: fromRun } = useRegistry();
   const { releases, today, dataThroughByTab = {} } = useReleases();
   const next = useNextRelease(dates?.series ?? []);
   const missing = useMissingReleases(dates?.series ?? []);
-  const tab = useContext(TabDatesContext);
+  const tabDates = useContext(TabDatesContext);
   if (!dates) return null;
+  const tab = dates.own ? null : tabDates;
   const updated = dates.updated === undefined ? fromRun : dates.updated;
   const staleLines = (dates.stale ?? [])
     .map(({ series, source }) => {
