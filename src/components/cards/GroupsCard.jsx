@@ -67,7 +67,9 @@ export default function GroupsCard({ card }) {
   const seriesList = ids
     .map((id) => loaded.files[FILES.series(id)])
     .filter(Boolean)
-    .map((s) => (card.transform ? { ...s, ...applyTransform(s, card.transform), decimals: 1 } : s));
+    .map((s) => (card.transform ? { ...s, ...applyTransform(s, card.transform), decimals: 1 } : s))
+    // A card's own short names for the bars (`labels`: { id: name })
+    .map((s) => (card.labels?.[s.id] ? { ...s, short_label: card.labels[s.id] } : s));
   const manifest = useManifest();
   const series = seriesList[0];
   const rows = latestByGroup(seriesList);

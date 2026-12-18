@@ -106,6 +106,8 @@ export function readHeatmap(json) {
     value: num(c.value),
     z: num(c.z),
   });
+  // A US file: the US pipeline lists its not-yet-available rows (the UK's has no such list)
+  const isUs = json.country === "us" || Array.isArray(json.not_yet_available);
   return {
     tab: json.tab,
     baseline: json.baseline ?? DEFAULT_BASELINE,
@@ -116,9 +118,11 @@ export function readHeatmap(json) {
       asArray(json.groups).map((g) => ({
         id: g.id ?? g.label,
         label: g.label ?? g.id,
+        // A detail group the page opens folded (the US files mark them)
+        folded: g.folded === true,
         rows: asArray(g.rows).map((r) => ({
           ...r,
-          ...(US_ROW.test(r.source?.publisher ?? "") ? { unit: usUnit(r.unit) } : {}),
+          ...(isUs ? { unit: usUnit(r.unit) } : {}),
           label: r.label ?? r.series,
           latest: r.latest ? { ...r.latest, value: num(r.latest.value), z: num(r.latest.z) } : null,
           baseline: r.baseline ?? null,
@@ -134,8 +138,6 @@ export function readHeatmap(json) {
   };
 }
 
-// A US heat-map row (its file names no country): the US publishers
-const US_ROW = /^(BEA|BLS|Census Bureau|FHFA|Federal Reserve|Freddie Mac|University of Michigan|Treasury|PolicyEngine from (BLS|BEA|Treasury|Federal Reserve))/;
 /** A US unit as the page shows it: a share of GDP as a percentage. */
 const usUnit = (unit) => (unit === "percent_of_gdp" ? "percent" : unit);
 

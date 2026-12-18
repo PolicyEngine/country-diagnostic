@@ -17,7 +17,7 @@ export const US_VIEWS = [
     cards: [
       { title: "CPI-U and PCE inflation", icon: "percent", line: "Each index's change on a year earlier, with the Federal Reserve's 2% goal.", kind: "series", series: ["cpi", "pce_price", "core_cpi", "core_pce"], transform: "as_file", name: "CPI-U inflation", target: { value: 2, label: "2% goal (applies to PCE)" }, subtitle: "12-month changes. The FOMC's 2% goal is defined on PCE inflation, not CPI-U. No October 2025 CPI-U was collected (federal shutdown), so its October 2026 change is missing." },
       { title: "CPI-U by component", icon: "cart", line: "Food at home, energy, shelter, and services and goods excluding food and energy.", kind: "series", series: ["cpi_food_home", "cpi_energy", "cpi_shelter", "cpi_services_less_energy", "cpi_core_goods"], transform: "as_file", name: "Food-at-home inflation", subtitle: "Each component's own 12-month change, not its contribution to the headline rate." },
-      { title: "Who it hits", icon: "users", line: "CPI-W, chained CPI-U and the four Census regions, latest month.", kind: "groups", series: ["cpi", "cpi_w", "c_cpi_u", "cpi_northeast", "cpi_midwest", "cpi_south", "cpi_west"], transform: "as_file", subtitle: "12-month changes, latest month. CPI-W sets the Social Security COLA; chained CPI-U the IRS's tax amounts." },
+      { title: "Who it hits", icon: "users", line: "CPI-W, chained CPI-U and the four Census regions, latest month.", kind: "groups", series: ["cpi", "cpi_w", "c_cpi_u", "cpi_northeast", "cpi_midwest", "cpi_south", "cpi_west"], labels: { c_cpi_u: "Chained", cpi_northeast: "Northeast" }, transform: "as_file", subtitle: "12-month changes, latest month. CPI-W sets the Social Security COLA; chained CPI-U the IRS's tax amounts." },
       { title: "Inflation expectations", icon: "telescope", line: "Households (Michigan, New York Fed) and markets (5-year breakeven).", kind: "series", series: ["umich_1y", "umich_5y", "sce_1y", "sce_3y", "breakeven_5y"], name: "Expected inflation a year ahead", subtitle: "Medians of each survey; the breakeven is the gap between Treasury and TIPS yields." },
       { title: "Forecast vintages: CPI-U inflation", icon: "telescope", line: "Each CBO projection against the outturn, with professional forecasters as an option.", kind: "vintages", variable: "cpi", measure: "CPI-U inflation", forecasters: ["cbo", "spf"] },
       { title: "Forecast vintages: PCE inflation", icon: "telescope", line: "Each CBO projection against the outturn, with professional forecasters as an option.", kind: "vintages", variable: "pce", measure: "PCE inflation", forecasters: ["cbo", "spf"] },
@@ -211,7 +211,10 @@ export const US = {
   licenceLine: "Federal statistics are works of the US Government, in the public domain within the United States (17 U.S.C. 105). Survey and market series from the University of Michigan, Freddie Mac and the Philadelphia Fed are shown on the page but left out of the downloads.",
   hasDials: true,
   // The heat map: a sort by latest release, and long maps open with their first groups
-  heatMapSorts: [{ value: "release", label: "By latest release" }],
+  heatMapSorts: [
+    { value: "importance", label: "By importance" },
+    { value: "release", label: "By latest release" },
+  ],
   heatMapFoldAfter: { rows: 30, groups: 3 },
   // Sources and methods: the US words where the UK's name UK bodies
   methods: {

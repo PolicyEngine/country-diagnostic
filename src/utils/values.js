@@ -32,7 +32,10 @@ const UNIT_ALIASES = {
   usd_m: "usd_m",
   applications: "count",
   thousands: "thousands",
+  thousands_saar: "thousands",
   count: "count",
+  hours: "hours",
+  weeks: "weeks",
   index: "index",
   ratio: "ratio",
 };
@@ -79,6 +82,11 @@ export function formatValue(value, unit, { decimals, plus = false } = {}) {
       return signed(`£${abs}`, v, plus);
     case "thousands":
       return signed(`${abs},000`.replace(/^0,000$/, "0"), v, plus);
+    // US hours worked a week and weeks of unemployment: short, for the tiles
+    case "hours":
+      return signed(`${abs} hrs`, v, plus);
+    case "weeks":
+      return signed(`${abs} wks`, v, plus);
     default:
       return signed(abs, v, plus);
   }
@@ -99,6 +107,8 @@ export function unitWords(unit) {
       gbp: "£",
       thousands: "thousand",
       index: "index points",
+      hours: "hours a week",
+      weeks: "weeks",
     }[u] ?? ""
   );
 }
@@ -117,6 +127,8 @@ export function formatChange(delta, unit, { decimals } = {}) {
   if (u === "gbp_m") return `£${abs} million`;
   if (u === "usd_bn") return `$${abs} billion`;
   if (u === "usd_m") return `$${abs} million`;
+  if (u === "hours") return `${abs} hours`;
+  if (u === "weeks") return `${abs} weeks`;
   return abs;
 }
 

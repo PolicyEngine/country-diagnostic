@@ -234,6 +234,9 @@
 .dial-chip-row {
   display: flex;
   justify-content: center;
+  /* The chip keeps its height when a neighbour's row is taller (the US
+     Prices dial's second line) */
+  align-items: flex-start;
   min-height: 24px;
   margin: 2px 0 0;
 }
@@ -454,6 +457,9 @@
   flex-direction: column;
   align-items: center;
   gap: 4px;
+}
+.dial-chip-row.has-second .dial-second {
+  order: 1;
 }
 .dial-second {
   display: flex;

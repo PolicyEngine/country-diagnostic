@@ -90,6 +90,12 @@ export function withWindow(data, win) {
  */
 export function orderRows(groups, sort) {
   const rows = groups.flatMap((g) => g.rows.map((row) => ({ row, group: g })));
+  if (sort === "importance") {
+    // Headline rows (importance 1, the default) first, then supporting (2)
+    // and detail (3), each in the file's order
+    const rank = ({ row }) => row.importance ?? 1;
+    return rows.map((r, i) => ({ r, i })).sort((a, b) => rank(a.r) - rank(b.r) || a.i - b.i).map(({ r }) => r);
+  }
   if (sort === "release") {
     const when = ({ row }) => row.release?.last_release ?? "";
     return rows.map((r, i) => ({ r, i })).sort((a, b) => (when(b.r) > when(a.r) ? 1 : when(b.r) < when(a.r) ? -1 : a.i - b.i)).map(({ r }) => r);
@@ -278,9 +284,11 @@ export default function HeatMap({ tab, label }) {
     if (autoFolded.current || !heatMapFoldAfter || !file.rows?.groups?.length) return;
     autoFolded.current = true;
     const groups = file.rows.groups.filter((g) => g.rows.length);
-    if (groups.reduce((n, g) => n + g.rows.length, 0) <= heatMapFoldAfter.rows) return;
+    // The file's own detail groups where it marks them, else all after the first few
+    const marked = groups.filter((g) => g.folded).map((g) => g.id);
+    if (!marked.length && groups.reduce((n, g) => n + g.rows.length, 0) <= heatMapFoldAfter.rows) return;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- once, when the file first arrives
-    setFolded(new Set(groups.slice(heatMapFoldAfter.groups).map((g) => g.id)));
+    setFolded(new Set(marked.length ? marked : groups.slice(heatMapFoldAfter.groups).map((g) => g.id)));
   }, [file.rows, heatMapFoldAfter]);
 
   const ordered = useMemo(() => (data ? orderRows(data.groups, sort) : []), [data, sort]);

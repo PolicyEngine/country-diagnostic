@@ -52,3 +52,14 @@ describe("US data files", () => {
     expect(applyTransform({ ...series, transform: "level", transformed: [] }, "as_file").observations.at(-1).value).toBe(330);
   });
 });
+
+describe("US heat-map order", () => {
+  it("puts headline rows first by importance, in the file's order", async () => {
+    const { orderRows } = await import("../heatmap/HeatMap");
+    const groups = [
+      { id: "a", rows: [{ series: "x", importance: 3 }, { series: "y" }] },
+      { id: "b", rows: [{ series: "z", importance: 2 }, { series: "w", importance: 1 }] },
+    ];
+    expect(orderRows(groups, "importance").map(({ row }) => row.series)).toEqual(["y", "w", "z", "x"]);
+  });
+});
