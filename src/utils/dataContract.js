@@ -452,7 +452,7 @@ function readLha(lha) {
  * {april, rise, binding, inputs {earnings, cpi, floor}, new_state_pension_
  * before, new_state_pension_after_dwp, state}, history [{april,
  * cpi_september, earnings_may_july, floor, rule, rule_rise, binding,
- * actual_rise_basic, note}], projection {april, rise, binding, cpi_latest,
+ * actual_rise_basic, note, citation, basic_state_pension, new_state_pension}], projection {april, rise, binding, cpi_latest,
  * earnings_latest} }. Read into what the cards draw.
  */
 function readTripleLock(t) {
@@ -488,7 +488,11 @@ function readTripleLock(t) {
       set_by: h.binding ?? null,
       rule: h.rule ?? null,
       note: h.note ?? null,
+      citation: h.citation?.title ? { title: String(h.citation.title), url: h.citation.url ?? null } : null,
       basis: h.cpi_september?.basis ?? null,
+      // The full weekly rates from that April, £ a week, where the file has them
+      basic_weekly: num(h.basic_state_pension),
+      new_weekly: num(h.new_state_pension),
     })),
   };
 }

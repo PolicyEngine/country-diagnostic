@@ -157,6 +157,18 @@ export function frozenRuns(history, key = "uc_standard_allowance") {
   return runs;
 }
 
+/**
+ * The triple lock inputs a year's rule left out: none under the triple
+ * lock ("triple"), earnings where the rule was "cpi_or_floor" (the
+ * earnings link suspended for April 2022), and so on for any rule the
+ * file names as its inputs joined by "_or_".
+ */
+export function suspendedInputs(h, keys = ["earnings", "cpi", "floor"]) {
+  if (!h?.rule || h.rule === "triple") return [];
+  const kept = String(h.rule).split("_or_");
+  return keys.filter((k) => !kept.includes(k));
+}
+
 const NEAR = 1;
 
 /**
@@ -171,6 +183,14 @@ function withOther(lines, net, other) {
   const missing = Math.abs(from) > NEAR || Math.abs(to) > NEAR ? [{ key: "other", icon: "dots", from, to, ...other }] : [];
   return [...lines, ...missing, net];
 }
+
+/**
+ * The steps from one year's net income to the next: a family's lines (not
+ * the parts nested in one, nor the total) whose whole-unit amount changes,
+ * in their order.
+ */
+export const familySteps = (rows) =>
+  rows.filter((r) => !r.of && !r.total && Math.round(r.to) - Math.round(r.from) !== 0).map((r) => ({ key: r.key, icon: r.icon, label: r.label, change: Math.round(r.to) - Math.round(r.from) }));
 
 /** Whether a family's lines (not the parts nested under them) add up to its net income in both years, within a unit. */
 export function addsUp(rows) {

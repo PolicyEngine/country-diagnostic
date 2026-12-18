@@ -644,6 +644,65 @@
      "unit": "£ a year"
     }
    },
+   "rows": [
+    {
+     "variable": "employment_income",
+     "label": "Earnings",
+     "kind": "income",
+     "2026-27": 20000.0,
+     "2027-28": 20000.0
+    },
+    {
+     "variable": "child_benefit",
+     "label": "Child Benefit",
+     "kind": "income",
+     "2026-27": 2337.4,
+     "2027-28": 2419.21
+    },
+    {
+     "variable": "universal_credit",
+     "label": "Universal Credit",
+     "kind": "income",
+     "2026-27": 17422.02,
+     "2027-28": 18120.84
+    },
+    {
+     "variable": "warm_home_discount",
+     "label": "Warm Home Discount",
+     "kind": "income",
+     "2026-27": 150.0,
+     "2027-28": 150.0
+    },
+    {
+     "variable": "household_energy_payment",
+     "label": "Household energy payment",
+     "kind": "income",
+     "2026-27": 100.0,
+     "2027-28": 0.0
+    },
+    {
+     "variable": "income_tax",
+     "label": "Income tax",
+     "kind": "deduction",
+     "2026-27": -1234.0,
+     "2027-28": -1234.0
+    },
+    {
+     "variable": "national_insurance",
+     "label": "National Insurance (employee)",
+     "kind": "deduction",
+     "2026-27": -594.4,
+     "2027-28": -594.4
+    },
+    {
+     "variable": "hbai_household_net_income",
+     "label": "Net income",
+     "kind": "total",
+     "2026-27": 38181.02,
+     "2027-28": 38861.65
+    }
+   ],
+   "rows_note": "Every amount PolicyEngine adds to or takes from the family's net income (HBAI definition, before housing costs). Council tax is not counted: PolicyEngine has no council tax band for this family, so council tax and council tax reduction are both £0.",
    "note": "Rent is capped at Universal Credit's Local Housing Allowance for Leeds, 2 bedrooms (a couple with two children under 10 who share): £775.00 a month, held at the April 2024 determination by the 2025 and 2026 Modification Orders. PolicyEngine assumes it stays frozen in 2027-28 (announced, no order made yet). The rent above the cap (£175.00 a month) is not covered.",
    "lha": {
     "brma": "Leeds",

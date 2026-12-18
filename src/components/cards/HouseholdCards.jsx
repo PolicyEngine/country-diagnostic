@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Bar, BarChart, CartesianGrid, Cell, ReferenceArea, ReferenceLine, ResponsiveContainer, XAxis, YAxis } from "recharts";
+import { Bar, BarChart, CartesianGrid, Cell, Line, LineChart, ReferenceArea, ReferenceDot, ReferenceLine, ResponsiveContainer, XAxis, YAxis } from "recharts";
 import ChartCard from "../ChartCard";
 import ViewToggle from "../ViewToggle";
 import LegendBox from "../legend/LegendBox";
@@ -8,14 +8,16 @@ import { Tooltip } from "../ViewportTooltip";
 import { TOOLTIP_PROPS } from "../ChartTooltip";
 import CardState from "./CardState";
 import FigureCard from "./FigureCard";
-import { Answer, Breakdown, MoneyRows, NextStrip, Part, QuietNote, Steps } from "./households/Answer";
+import { Answer, Breakdown, MoneyRows, Part, QuietNote, StatusTag, Steps } from "./households/Answer";
+import { AddsUpBar, NotKnownYet, PairedBars, Waterfall } from "./households/UsVisuals";
+import TitleIcon from "../TitleIcon";
 import { FamilyFacts, InputBars, RentCap } from "./households/HouseholdVisuals";
-import { change, familyFacts, frozenRuns, ratePounds, signedPounds, ucUplift, ukFamilyRows, upratingSentence, wholePounds, yearsText } from "./households/householdData";
+import { change, familyFacts, familySteps, frozenRuns, ratePounds, signedPounds, suspendedInputs, ucUplift, ukFamilyRows, upratingSentence, wholePounds, yearsText } from "./households/householdData";
 import useDataFile from "../../hooks/useDataFile";
 import useElementWidth from "../../hooks/useElementWidth";
 import { FILES, PARSE } from "../../utils/dataContract";
 import { buildChartCsv } from "../../utils/chartCsv";
-import { AXIS_LINE, CHART_COLOURS, GRID_PROPS, SERIES_COLOURS, PHONE_QUERY, TICK_STYLE, axisWidth, fittedAxis, useNarrowViewport, useViewportMatch } from "../../utils/chartTheme";
+import { AXIS_LINE, CHART_COLOURS, GRID_PROPS, LINE_STYLE, SERIES_COLOURS, PHONE_QUERY, TICK_STYLE, axisWidth, fittedAxis, tickTextWidth, useNarrowViewport, useViewportMatch } from "../../utils/chartTheme";
 import { formatPeriod, observationLabel } from "../../utils/periods";
 import { formatValue } from "../../utils/values";
 import "./cards.css";
@@ -88,6 +90,7 @@ export function UpratingNow({ card }) {
   // The allowance's monthly rate this year and next, from the uprating history
   const rates = [year - 1, year].map((y) => (u.history ?? []).find((h) => Number(h.year) === y)?.uc_standard_allowance_monthly ?? null);
   const monthly = rates.every((v) => v != null) ? { from: rates[0], to: rates[1] } : null;
+  const status = statusOf(u.state, u.source);
   const csv = () =>
     buildChartCsv({
       title: card.title,
@@ -118,6 +121,7 @@ export function UpratingNow({ card }) {
       dates={{ text: `Data through ${cpiWhen}`, series: [] }}
       info={{
         shows: "The September CPI rate and the rise it sets in most benefits the next April.",
+        read: monthly ? [`The bars are the Universal Credit standard allowance for a single person aged 25 or over, a month, in ${year - 1} (grey) and ${year} (teal), from zero.`] : [],
         how: [
           "By convention most working-age and disability benefits rise each April by the CPI rate for the September before, under DWP's annual review (Social Security Administration Act 1992, s.150).",
           uc?.uplift != null ? (
@@ -142,40 +146,60 @@ export function UpratingNow({ card }) {
         ],
       }}
     >
-      <Answer value={pct(rise)} status={statusOf(u.state, u.source)}>
-        rise in most working-age and disability benefits from {april}
-      </Answer>
-      <Part title="How it's worked out" icon="calculator">
-        <Steps
-          steps={[
-            { key: "cpi", icon: "cart", label: `CPI inflation, ${cpiWhen}`, value: pct(cpi.value) },
-            { key: "rise", icon: "trend", label: `Rise from ${april}`, value: formatValue(rise, "percent", { plus: true }), result: true },
-          ]}
-        />
-      </Part>
-      {monthly && (
-        <Part title="What it means in pounds" icon="banknote" note="a month">
-          <MoneyRows
-            years={[String(year - 1), String(year)]}
-            rows={[
-              {
-                key: "uc",
-                icon: "user",
-                label: "Universal Credit standard allowance, single person aged 25 or over",
-                sub: ucText,
-                from: ratePounds(monthly.from),
-                to: ratePounds(monthly.to),
-                change: `${ratePence(monthly.to - monthly.from)}${uc?.rise != null ? ` · ${formatValue(uc.rise, "percent", { plus: true })}` : ""}`,
-              },
+      <div className="cola-grid">
+        <div className="cola-lead">
+          <span className="answer-value">{pct(rise)}</span>
+          <p className="cola-lead-text">Most working-age and disability benefits rise from {april}.</p>
+          {status && (
+            <StatusTag kind={status.kind} href={status.href}>
+              {status.text}
+            </StatusTag>
+          )}
+          {year && (
+            <NotKnownYet title={`April ${year + 1}: not known yet.`}>
+              It depends on the CPI rate for September {year}, out in October {year}.
+            </NotKnownYet>
+          )}
+        </div>
+        {monthly && (
+          <section className="cola-money">
+            <h4 className="answer-part-title">
+              <TitleIcon name="banknote" size={15} className="answer-part-icon" />
+              What it means in pounds
+              <span className="answer-part-note">Universal Credit standard allowance, a month</span>
+            </h4>
+            <PairedBars
+              years={[String(year - 1), String(year)]}
+              rows={[
+                {
+                  key: "uc",
+                  icon: "user",
+                  label: "Single person aged 25 or over",
+                  foot: ucText,
+                  from: monthly.from,
+                  to: monthly.to,
+                  fromText: ratePounds(monthly.from),
+                  toText: ratePounds(monthly.to),
+                  changeText: ratePence(monthly.to - monthly.from),
+                  unit: "a month",
+                },
+              ]}
+            />
+          </section>
+        )}
+        <section className="answer-part cola-how">
+          <h4 className="answer-part-title">
+            <TitleIcon name="calculator" size={15} className="answer-part-icon" />
+            How it&apos;s worked out
+          </h4>
+          <Steps
+            steps={[
+              { key: "cpi", icon: "cart", label: `CPI inflation, ${cpiWhen}`, value: pct(cpi.value) },
+              { key: "rise", icon: "trend", label: `Rise from ${april}`, value: formatValue(rise, "percent", { plus: true }), result: true },
             ]}
           />
-        </Part>
-      )}
-      {year && (
-        <NextStrip title={`April ${year + 1}`}>
-          It depends on the CPI rate for September {year}, out in October {year}.
-        </NextStrip>
-      )}
+        </section>
+      </div>
     </FigureCard>
   );
 }
@@ -243,10 +267,8 @@ export function UpratingHistory({ card }) {
       ],
       rows: history.map((h) => ({ ...h, april: h.year })),
     });
-  const legendItems = [
-    ...series.map((s) => ({ key: s.key, label: s.name, colour: s.colour, kind: "bar" })),
-    ...((drawnRuns ?? runs).length ? [{ key: "frozen", label: "UC frozen", colour: CHART_COLOURS.reference, kind: "band" }] : []),
-  ];
+  // The freeze is named once, on its band, not in the key
+  const legendItems = series.map((s) => ({ key: s.key, label: s.name, colour: s.colour, kind: "bar" }));
   return (
     <ChartCard
       id={card.id}
@@ -288,25 +310,28 @@ export function UpratingHistory({ card }) {
   );
 }
 
+/** A run of frozen years as its band's one label: "UC frozen, 2016-19"; one year alone, "UC frozen, 2016". */
+export const frozenLabel = ([a, b]) => `UC frozen, ${yearsText(Array.from({ length: Number(b) - Number(a) + 1 }, (_, i) => Number(a) + i))}`;
+
 /** The tick interval that keeps year labels apart (about 40px a label). */
 function useYearEvery(count) {
   const narrow = useNarrowViewport();
   const [ref, width] = useElementWidth();
   const every = width ? Math.max(1, Math.ceil((count * 40) / Math.max(1, width - 60))) : narrow ? 2 : 1;
-  return { ref, every, narrow };
+  return { ref, every, narrow, width };
 }
 
 /**
- * Each April's September CPI and actual rises as grouped bars, the years
- * the UC standard allowance was frozen shaded and labelled, a proposed
- * year's bars lighter.
+ * Each April's September CPI and actual rises as grouped bars, each run
+ * of years the UC standard allowance was frozen one shaded band labelled
+ * once inside its top, a proposed year's bars lighter.
  */
 function UpratingBars({ history, series, axis, runs }) {
   const { ref, every, narrow } = useYearEvery(history.length);
   return (
     <ChartRows plotRef={ref} height={narrow ? 260 : 320} legend={false}>
       <ResponsiveContainer width="100%" height="100%">
-        <BarChart data={history} margin={{ top: 22, right: 16, left: 0, bottom: 0 }} barGap={1} barCategoryGap="18%">
+        <BarChart data={history} margin={{ top: 12, right: 16, left: 0, bottom: 0 }} barGap={1} barCategoryGap="18%">
           <CartesianGrid {...GRID_PROPS} />
           {runs.map(([a, b]) => (
             <ReferenceArea
@@ -317,7 +342,7 @@ function UpratingBars({ history, series, axis, runs }) {
               fillOpacity={0.9}
               stroke="none"
               ifOverflow="extendDomain"
-              label={{ value: "UC frozen", position: "insideTop", offset: -16, fill: CHART_COLOURS.obrText, fontSize: 12 }}
+              label={{ value: narrow ? "UC frozen" : frozenLabel([a, b]), position: "insideTop", offset: 8, fill: CHART_COLOURS.obrText, fontSize: 12, fontWeight: 600 }}
             />
           ))}
           <XAxis dataKey="year" tick={TICK_STYLE} axisLine={AXIS_LINE} tickLine={false} interval={every - 1} />
@@ -361,18 +386,23 @@ function UpratingBars({ history, series, axis, runs }) {
 }
 
 /**
- * The example family's amounts this year and next (PLAN.md section 7a):
- * the change in one sentence, the family in short facts, a comparison
- * table in whole pounds, and their rent against the housing cap.
+ * The example family's net income this year and next (PLAN.md section
+ * 7a), as the US family's card: the change first, the lines that make it
+ * as a waterfall, what next year's net income adds up from, and their rent
+ * against the housing cap; every line, £0 ones too, in the table.
  */
 export function ExampleFamily({ card }) {
   const file = useHouseholds();
+  const [view, setView] = useState("chart");
   const family = file.rows?.benefit_uprating?.example_family;
-  if (!family?.rows?.length) return wait(card, file);
+  const rows = family?.rows?.length || family?.lines?.length ? ukFamilyRows(family) : [];
+  if (!rows.length) return wait(card, file);
   const years = family.years ?? ["This year", "Next year"];
-  const net = family.rows.find((r) => /net income/i.test(r.item));
+  const net = rows.at(-1);
+  const netChange = Math.round(net.to) - Math.round(net.from);
+  const steps = familySteps(rows);
+  const parts = rows.filter((r) => !r.of && !r.total && Math.round(r.to) !== 0).map((r) => ({ key: r.key, label: r.label, value: Math.round(r.to) }));
   const lha = family.lha;
-  const rows = ukFamilyRows(family);
   const facts = familyFacts(family.description, { area: lha?.area });
   const csv = () =>
     buildChartCsv({
@@ -397,21 +427,25 @@ export function ExampleFamily({ card }) {
       id={card.id}
       title={card.title}
       icon={card.icon}
+      viewToggle={<ViewToggle value={view} onChange={setView} name={card.title} />}
       download={{ filename: card.id, csv }}
       dates={{ text: years.length ? `Data through ${years.at(-1)} rates` : null, series: [] }}
       info={{
-        shows: "What one example family gets in Universal Credit and Child Benefit, and its net income, this year and next.",
-        read: ["Amounts the family receives are positive and amounts it pays are negative, so the lines add up to net income. The indented lines make up the Universal Credit above them."],
+        shows: "What one example family gets and pays, and its net income, this year and next.",
+        read: [
+          steps.length
+            ? `The first bars are the amounts that change from ${years[0]} to ${years[1]}, each starting where the last ended; the last bar is their total, the change in net income. All are on one scale from zero, with no break, so nothing is cut off.`
+            : null,
+          `The single bar is the family's ${years[1]} net income: what it receives side by side, what it pays faded over the end, and net income marked where the two leave it. It starts at zero, with no break.`,
+          "The table has every amount in both years, including those that are £0 or do not change. Amounts the family receives are positive and amounts it pays are negative, so the lines add up to net income. The indented lines make up the Universal Credit above them.",
+        ],
         how: [
           family.rows_note,
-          "PolicyEngine UK calculates each amount for the family under each year's rules. Amounts are £ a year, rounded to whole pounds.",
+          "PolicyEngine UK calculates each amount for the family under each year's rules, with the same earnings both years. Amounts are £ a year, rounded to whole pounds.",
           "Change: next year's amount minus this year's, in pounds and per cent.",
           lha?.cap != null ? "Universal Credit's housing element pays rent up to the Local Housing Allowance cap for the area and household size; rent above it is not covered." : null,
         ],
-        caveats: [
-          lha?.caveat?.text ?? family.note,
-          "The family is an example; other families' changes differ.",
-        ],
+        caveats: [lha?.caveat?.text ?? family.note, "The family is an example; other families' changes differ."],
         sources: [
           PE_SOURCE(file.rows),
           ...(lha?.source ? [{ label: "DWP, Universal Credit Local Housing Allowance rates", href: lha.source }] : []),
@@ -419,47 +453,83 @@ export function ExampleFamily({ card }) {
         ],
       }}
     >
-      <div className="chart-plot family-plot">
-        <FamilyFacts facts={facts} />
-        {net?.values?.every((v) => v != null) && (
-          <Answer value={signedPounds(net.values[1] - net.values[0])}>
-            a year in net income: {wholePounds(net.values[0])} in {years[0]}, {wholePounds(net.values[1])} in {years[1]}
+      {view === "table" ? (
+        <div className="chart-plot family-plot">
+          <Breakdown rows={rows} years={years} money={wholeSigned} signed={signedPounds} unit="£ a year" />
+        </div>
+      ) : (
+        <div className="chart-plot family-plot">
+          <FamilyFacts facts={facts} />
+          <Answer value={signedPounds(netChange)}>
+            a year in net income: {wholePounds(net.from)} in {years[0]}, {wholePounds(net.to)} in {years[1]}
           </Answer>
-        )}
-        {rows.length > 0 && <Breakdown rows={rows} years={years} money={wholeSigned} signed={signedPounds} unit="£ a year" />}
-        {lha?.cap != null && lha?.rent != null && (
-          <RentCap
-            rent={lha.rent}
-            cap={lha.cap}
-            uncovered={lha.uncovered}
-            area={lha.area}
-            category={lha.category}
-            tip={lha.caveat ? "Local Housing Allowance rates have been frozen since April 2025; PolicyEngine assumes they stay frozen in 2027-28. See About this chart." : null}
-          />
-        )}
-      </div>
+          {steps.length > 0 && (
+            <Part title="What changes" icon="bars" note={`£ a year, ${years[1]} against ${years[0]}`}>
+              <Waterfall steps={steps} total={{ label: net.label, change: netChange }} signed={signedPounds} />
+            </Part>
+          )}
+          <Part title={`How ${years[1]}'s net income adds up`} icon="wallet" note="£ a year">
+            <AddsUpBar
+              parts={parts}
+              total={{ label: net.label, value: Math.round(net.to) }}
+              money={wholePounds}
+              label={`${years[1]}: ${parts.map((p) => `${p.label} ${signedPounds(p.value)}`).join(", ")}; ${net.label.toLowerCase()} ${wholePounds(net.to)}`}
+            />
+          </Part>
+          {lha?.cap != null && lha?.rent != null && (
+            <RentCap
+              rent={lha.rent}
+              cap={lha.cap}
+              uncovered={lha.uncovered}
+              area={lha.area}
+              category={lha.category}
+              tip={lha.caveat ? "Local Housing Allowance rates have been frozen since April 2025; PolicyEngine assumes they stay frozen in 2027-28. See About this chart." : null}
+            />
+          )}
+        </div>
+      )}
     </ChartCard>
   );
 }
 
-/** This April's State Pension rise under the triple lock (PLAN.md section 7b). */
+// A year of State Pension: the weekly rate times 52, as the card says
+const WEEKS = 52;
+
+/**
+ * This April's State Pension rise under the triple lock (PLAN.md section
+ * 7b): the rise and its status beside the full weekly rates before and
+ * after (a year's worth under each), then the three inputs on one scale,
+ * and when the April after it will be known.
+ */
 export function TripleLockNow({ card }) {
   const file = useHouseholds();
   const t = file.rows?.triple_lock;
   if (!t?.rise && t?.rise !== 0) return wait(card, file);
   const april = aprilText(t.april, "April");
-  const setBy = { earnings: "earnings growth", cpi: "September CPI", floor: "the 2.5% floor" }[t.set_by] ?? t.set_by;
+  const year = /^\d{4}$/.test(String(t.april ?? "")) ? Number(t.april) : null;
+  const floorText = t.floor != null ? `the ${pct(t.floor)} floor` : "the floor";
+  const setBy = { earnings: "earnings growth", cpi: "September CPI", floor: floorText }[t.set_by] ?? t.set_by;
   const inputs = [
     { key: "earnings", label: "Earnings growth", value: t.earnings?.value, when: t.earnings ? t.earnings.label ?? observationLabel(t.earnings) : null },
     { key: "cpi", label: "September CPI", value: t.cpi?.value, when: t.cpi ? observationLabel(t.cpi) : null },
-    { key: "floor", label: "Floor", value: t.floor ?? 2.5, when: null },
+    { key: "floor", label: "Floor", value: t.floor, when: null },
   ];
   const next = t.next;
   const nextYear = /^\d{4}$/.test(String(next?.april ?? "")) ? Number(next.april) : null;
+  const status = statusOf(t.state, t.source);
+  const nextStatus = statusOf(next?.state) ?? STATUS.inputs_pending;
+  // The basic State Pension's full rate, only where the file has it for both years
+  const rowOf = (y) => (t.history ?? []).find((h) => Number(h.year) === y);
+  const basic = year && rowOf(year - 1)?.basic_weekly != null && rowOf(year)?.basic_weekly != null ? { from: rowOf(year - 1).basic_weekly, to: rowOf(year).basic_weekly } : null;
+  const rates = [
+    t.weekly ? { key: "new", icon: "armchair", label: "Full new State Pension", ...t.weekly } : null,
+    basic ? { key: "basic", icon: "armchair", label: "Full basic State Pension", ...basic } : null,
+  ].filter((r) => r && r.from != null && r.to != null);
+  const years = year ? [String(year - 1), String(year)] : ["Before", "After"];
   const csv = () =>
     buildChartCsv({
       title: card.title,
-      units: "Per cent; £ a week",
+      units: "Per cent; £ a week; £ a year (52 × the weekly rate)",
       columns: [
         { key: "label", label: "Figure" },
         { key: "when", label: "Period" },
@@ -468,7 +538,12 @@ export function TripleLockNow({ card }) {
       rows: [
         { label: `Rise from ${april}`, value: t.rise },
         ...inputs.map((i) => ({ label: i.key === t.set_by ? `${i.label} (sets the rise)` : i.label, when: i.when ?? "", value: i.value })),
-        ...(t.weekly ? [{ label: "Full new State Pension, £ a week, before", value: t.weekly.from }, { label: "Full new State Pension, £ a week, after", value: t.weekly.to }] : []),
+        ...rates.flatMap((r) => [
+          { label: `${r.label}, £ a week, ${years[0]}`, value: r.from },
+          { label: `${r.label}, £ a week, ${years[1]}`, value: r.to },
+          { label: `${r.label}, £ a year (52 × the weekly rate), ${years[0]}`, value: r.from * WEEKS },
+          { label: `${r.label}, £ a year (52 × the weekly rate), ${years[1]}`, value: r.to * WEEKS },
+        ]),
       ],
     });
   return (
@@ -480,9 +555,12 @@ export function TripleLockNow({ card }) {
       dates={{ text: t.cpi?.period ? `Data through ${formatPeriod(t.cpi.period)}` : null, series: [] }}
       info={{
         shows: "This April's rise in the new and basic State Pension, and the three inputs of the triple lock.",
-        read: ["The input in teal set the rise: the highest of the three."],
+        read: [
+          rates.length ? `Each pair of bars is a full weekly rate in ${years[0]} (grey) and ${years[1]} (teal), from zero on one scale. A year is 52 × the weekly rate.` : null,
+          `The three inputs are bars on one scale from zero; the dashed line marks the floor. The input in teal set the rise: the highest of the three.`,
+        ],
         how: [
-          "The State Pension rises each April by the highest of earnings growth, September CPI and 2.5%.",
+          `The State Pension rises each April by the highest of earnings growth, September CPI and ${t.floor != null ? pct(t.floor) : "the floor"}.`,
           "Earnings: average weekly earnings growth, total pay, 3-month average on a year earlier, for May to July, as published in ONS's October release. DWP uses these figures.",
           "CPI: the 12-month rate for September, as first published in October.",
           nextYear && next.projected != null
@@ -493,75 +571,169 @@ export function TripleLockNow({ card }) {
         sources: [{ label: "DWP, benefit and pension rates", href: t.source ?? DWP_RATES.href }, PE_SOURCE(file.rows)],
       }}
     >
-      <Answer value={pct(t.rise)} status={statusOf(t.state, t.source)}>
-        rise in the State Pension from {april}, set by {setBy}
-      </Answer>
-      <Part title="How it's worked out" icon="calculator" note="the highest of three">
-        <InputBars inputs={inputs} setBy={t.set_by} fmt={pct} />
-      </Part>
-      {t.weekly && (
-        <Part title="What it means in pounds" icon="banknote" note="a week">
-          <MoneyRows
-            years={/^\d{4}$/.test(String(t.april)) ? [String(Number(t.april) - 1), String(t.april)] : ["Now", "Then"]}
-            rows={[{ key: "new", icon: "armchair", label: "Full new State Pension", from: ratePounds(t.weekly.from), to: ratePounds(t.weekly.to), change: ratePence(t.weekly.to - t.weekly.from) }]}
-          />
-        </Part>
-      )}
-      {next && (
-        <NextStrip title={aprilText(next.april, "The April after")} status={statusOf(next.state) ?? STATUS.inputs_pending}>
-          {nextYear
-            ? `It depends on earnings growth for May to July ${nextYear - 1} and the CPI rate for September ${nextYear - 1}, both out in October ${nextYear - 1}.`
-            : "Its inputs are not out yet."}
-        </NextStrip>
-      )}
+      <div className="cola-grid">
+        <div className="cola-lead">
+          <span className="answer-value">{pct(t.rise)}</span>
+          <p className="cola-lead-text">
+            The State Pension rises from {april}, set by {setBy}.
+          </p>
+          {status && (
+            <StatusTag kind={status.kind} href={status.href}>
+              {status.text}
+            </StatusTag>
+          )}
+          {next && (
+            <NotKnownYet title={`${aprilText(next.april, "The April after")}: ${nextStatus.text.toLowerCase()}.`}>
+              {nextYear
+                ? `It depends on earnings growth for May to July ${nextYear - 1} and the CPI rate for September ${nextYear - 1}, both out in October ${nextYear - 1}.`
+                : "Its inputs are not out yet."}
+            </NotKnownYet>
+          )}
+        </div>
+        {rates.length > 0 && (
+          <section className="cola-money">
+            <h4 className="answer-part-title">
+              <TitleIcon name="banknote" size={15} className="answer-part-icon" />
+              What it means in pounds
+              <span className="answer-part-note">a week</span>
+            </h4>
+            <PairedBars
+              years={years}
+              rows={rates.map((r) => ({
+                key: r.key,
+                icon: r.icon,
+                label: r.label,
+                from: r.from,
+                to: r.to,
+                fromText: ratePounds(r.from),
+                toText: ratePounds(r.to),
+                changeText: ratePence(r.to - r.from),
+                unit: "a week",
+                foot: (
+                  <>
+                    A year: {ratePounds(r.from * WEEKS)} → <strong>{ratePounds(r.to * WEEKS)}</strong>, {ratePence(r.to * WEEKS - r.from * WEEKS)} <span className="us-nowrap">(52 × the weekly rate)</span>
+                  </>
+                ),
+              }))}
+            />
+          </section>
+        )}
+        <section className="answer-part cola-how">
+          <h4 className="answer-part-title">
+            <TitleIcon name="calculator" size={15} className="answer-part-icon" />
+            How it&apos;s worked out
+            <span className="answer-part-note">the highest of three</span>
+          </h4>
+          <InputBars inputs={inputs} setBy={t.set_by} fmt={pct} floor={t.floor} />
+        </section>
+      </div>
     </FigureCard>
   );
 }
 
 const TRIPLE_KEYS = [
-  { key: "floor", name: "2.5% floor", colour: SERIES_COLOURS[4] },
-  { key: "cpi", name: "September CPI", colour: SERIES_COLOURS[1] },
-  { key: "earnings", name: "Earnings growth", colour: SERIES_COLOURS[0] },
+  { key: "earnings", name: "Earnings growth", short: "Earnings", colour: SERIES_COLOURS[0] },
+  { key: "cpi", name: "September CPI", short: "CPI", colour: SERIES_COLOURS[1] },
+  { key: "floor", name: "Floor", short: "Floor", colour: SERIES_COLOURS[4], dash: "6 3" },
 ];
+const TRIPLE_BY_KEY = Object.fromEntries(TRIPLE_KEYS.map((k) => [k.key, k]));
+// The inputs faint behind the rise
+const INPUT_OPACITY = 0.45;
+const SUSPENDED_TEXT = { earnings: "Earnings link suspended", cpi: "CPI link suspended", floor: "Floor suspended" };
 
-/** One bar group per April: 2.5%, September CPI and earnings, the deciding input outlined. */
-function TripleLockBars({ history }) {
-  const { ref, every, narrow } = useYearEvery(history.length);
-  const axis = fittedAxis(history.flatMap((h) => TRIPLE_KEYS.map((k) => h[k.key])));
+/** Each April's actual rise: a bold dot in the colour of the input that set it. */
+function RiseDot({ cx, cy, payload }) {
+  if (cx == null || cy == null || payload?.rise == null) return null;
+  const colour = TRIPLE_BY_KEY[payload.set_by]?.colour ?? CHART_COLOURS.ink;
+  return <circle cx={cx} cy={cy} r={5.5} fill={colour} stroke={CHART_COLOURS.surface} strokeWidth={1.5} />;
+}
+
+const LINES_TOP = 22;
+
+/**
+ * A suspended input's note: a dotted leader from its hollow ring up to the
+ * plot's top, where the words run away from the nearer edge, clear of the
+ * dots below.
+ */
+function SuspendedLabel({ viewBox, text, plotRight }) {
+  if (!viewBox) return null;
+  const x = viewBox.x + viewBox.width / 2;
+  const y = viewBox.y + viewBox.height / 2;
+  const top = LINES_TOP - 8;
+  const leftward = plotRight != null && x + 6 + tickTextWidth(text, 12) > plotRight;
   return (
-    <ChartRows plotRef={ref} height={narrow ? 220 : 300} legend={false}>
+    <g>
+      <line x1={x} x2={x} y1={top + 4} y2={y - 7} stroke={CHART_COLOURS.tick} strokeWidth={1} strokeDasharray="2 2" />
+      <text x={leftward ? x - 6 : x + 6} y={top + 4} textAnchor={leftward ? "end" : "start"} fontSize={12} fill={CHART_COLOURS.obrText} stroke={CHART_COLOURS.surface} strokeWidth={4} paintOrder="stroke">
+        {text}
+      </text>
+    </g>
+  );
+}
+
+/**
+ * The three inputs each April as faint lines (the floor dashed), the
+ * actual rise as a bold dot in the colour of the input that set it, and a
+ * suspended input as a hollow ring with a note, not as having set it.
+ */
+function TripleLockLines({ history }) {
+  const { ref, every, narrow, width } = useYearEvery(history.length);
+  const axis = fittedAxis(history.flatMap((h) => [h.rise, ...TRIPLE_KEYS.map((k) => h[k.key])]));
+  const suspended = history.flatMap((h) => suspendedInputs(h).filter((key) => h[key] != null).map((key) => ({ year: h.year, key, value: h[key] })));
+  return (
+    <ChartRows plotRef={ref} height={narrow ? 240 : 300} legend={false}>
       <ResponsiveContainer width="100%" height="100%">
-        <BarChart data={history} margin={{ top: 12, right: 16, left: 0, bottom: 0 }} barGap={2}>
+        <LineChart data={history} margin={{ top: LINES_TOP, right: 16, left: 0, bottom: 0 }}>
           <CartesianGrid {...GRID_PROPS} />
-          <XAxis dataKey="year" tick={TICK_STYLE} axisLine={AXIS_LINE} tickLine={false} interval={every - 1} />
+          <XAxis dataKey="year" tick={TICK_STYLE} axisLine={AXIS_LINE} tickLine={false} interval={every - 1} padding={{ left: 10, right: 10 }} />
           <YAxis domain={axis.domain} ticks={axis.ticks} tickFormatter={pctTick} tick={TICK_STYLE} axisLine={false} tickLine={false} width={yWidth(axis.ticks, pctTick)} />
+          <ReferenceLine y={0} stroke={CHART_COLOURS.zeroLine} />
           <Tooltip
             {...TOOLTIP_PROPS}
-            content={({ active, payload, label }) =>
-              active && payload?.length ? (
+            content={({ active, payload, label }) => {
+              if (!active || !payload?.length) return null;
+              const h = payload[0].payload;
+              const off = suspendedInputs(h);
+              return (
                 <div className="chart-tooltip">
                   <p className="chart-tooltip-label">April {label}</p>
+                  <div className="chart-tooltip-row">
+                    <span className="chart-tooltip-swatch" style={{ background: TRIPLE_BY_KEY[h.set_by]?.colour ?? CHART_COLOURS.ink }} />
+                    <span>
+                      <strong>Rise: {pct(h.rise)}</strong>, set by {TRIPLE_BY_KEY[h.set_by]?.short ?? h.set_by}
+                    </span>
+                  </div>
                   {TRIPLE_KEYS.map((k) => (
                     <div key={k.key} className="chart-tooltip-row">
                       <span className="chart-tooltip-swatch" style={{ background: k.colour }} />
                       <span>
-                        {k.name}: {pct(payload[0].payload[k.key])}
-                        {payload[0].payload.set_by === k.key ? " (set the rise)" : ""}
+                        {k.name}: {pct(h[k.key])}
+                        {off.includes(k.key) ? " (suspended)" : ""}
                       </span>
                     </div>
                   ))}
                 </div>
-              ) : null
-            }
+              );
+            }}
           />
           {TRIPLE_KEYS.map((k) => (
-            <Bar key={k.key} dataKey={k.key} name={k.name} fill={k.colour} isAnimationActive={false} maxBarSize={18}>
-              {history.map((h) => (
-                <Cell key={h.year} stroke={h.set_by === k.key ? CHART_COLOURS.ink : "none"} strokeWidth={h.set_by === k.key ? 2 : 0} />
-              ))}
-            </Bar>
+            <Line key={k.key} {...LINE_STYLE} dataKey={k.key} name={k.name} stroke={k.colour} strokeOpacity={INPUT_OPACITY} strokeDasharray={k.dash} activeDot={false} />
           ))}
-        </BarChart>
+          <Line dataKey="rise" name="Rise" stroke="none" dot={<RiseDot />} activeDot={false} isAnimationActive={false} legendType="none" />
+          {suspended.map((x) => (
+            <ReferenceDot
+              key={`${x.year}-${x.key}`}
+              x={x.year}
+              y={x.value}
+              r={5}
+              fill={CHART_COLOURS.surface}
+              stroke={TRIPLE_BY_KEY[x.key].colour}
+              strokeWidth={2}
+              ifOverflow="extendDomain"
+              label={<SuspendedLabel text={SUSPENDED_TEXT[x.key] ?? `${TRIPLE_BY_KEY[x.key].name} suspended`} plotRight={width ? width - 16 : null} />}
+            />
+          ))}
+        </LineChart>
       </ResponsiveContainer>
     </ChartRows>
   );
@@ -577,7 +749,7 @@ export function tripleLockHeadline(history) {
   return `From ${history[0].year} to ${history.at(-1).year}, earnings set the rise ${times(counts.earnings ?? 0)}, CPI ${times(counts.cpi ?? 0)} and the floor ${times(counts.floor ?? 0)}.`;
 }
 
-/** The three inputs each April (PLAN.md section 7b). */
+/** The three inputs each April and the rise they set (PLAN.md section 7b). */
 export function TripleLockHistory({ card }) {
   const file = useHouseholds();
   const [view, setView] = useState("chart");
@@ -585,7 +757,11 @@ export function TripleLockHistory({ card }) {
   const phone = useViewportMatch(PHONE_QUERY);
   const history = file.rows?.triple_lock?.history ?? [];
   if (!history.length) return wait(card, file);
-  const setByText = (v) => ({ earnings: "Earnings", cpi: "CPI", floor: "Floor" })[v] ?? v ?? "—";
+  const setByText = (v) => TRIPLE_BY_KEY[v]?.short ?? v ?? "—";
+  const floors = [...new Set(history.map((h) => h.floor).filter((v) => v != null))];
+  const floorName = floors.length === 1 ? `${pct(floors[0])} floor` : "Floor";
+  const firstSuspended = history.flatMap((h) => suspendedInputs(h))[0];
+  const notes = history.filter((h) => h.note);
   const csv = () =>
     buildChartCsv({
       title: card.title,
@@ -595,14 +771,16 @@ export function TripleLockHistory({ card }) {
         { key: "floor", label: "Floor", decimals: 1 },
         { key: "cpi", label: "September CPI", decimals: 1 },
         { key: "earnings", label: "Earnings growth", decimals: 1 },
-        { key: "rise", label: "Rise", decimals: 1 },
+        { key: "rise", label: "Rise", decimals: 2 },
         { key: "set_by", label: "Set by" },
+        { key: "suspended", label: "Suspended" },
       ],
-      rows: history.map((h) => ({ ...h, set_by: setByText(h.set_by) })),
+      rows: history.map((h) => ({ ...h, set_by: setByText(h.set_by), suspended: suspendedInputs(h).map((k) => TRIPLE_BY_KEY[k].name).join(", ") })),
     });
   const legendItems = [
-    ...TRIPLE_KEYS.map((k) => ({ key: k.key, label: k.name, colour: k.colour, kind: "bar" })),
-    { key: "outline", label: "Outlined: set the rise", colour: CHART_COLOURS.ink, kind: "hollow" },
+    ...TRIPLE_KEYS.map((k) => ({ key: k.key, label: k.key === "floor" ? floorName : k.name, colour: k.colour, kind: k.dash ? "dash" : "line", dash: k.dash })),
+    { key: "rise", label: "Rise, in the colour of the input that set it", colour: CHART_COLOURS.ink, kind: "dot" },
+    ...(firstSuspended ? [{ key: "suspended", label: "Input suspended that year", colour: TRIPLE_BY_KEY[firstSuspended].colour, kind: "hollow" }] : []),
   ];
   return (
     <ChartCard
@@ -611,19 +789,22 @@ export function TripleLockHistory({ card }) {
       icon={card.icon}
       summary={tripleLockHeadline(history)}
       viewToggle={<ViewToggle value={view} onChange={setView} name={card.title} />}
-      download={{ filename: card.id, csv, legendItems: legendItems.map((i) => ({ label: i.label, color: i.colour })) }}
+      download={{ filename: card.id, csv, legendItems: legendItems.map((i) => ({ label: i.label, color: i.colour, type: i.kind === "dot" ? "dot" : i.kind === "hollow" ? "hollow" : "line", dash: i.dash })) }}
       dates={{ text: `Data through September ${Number(history.at(-1).year) - 1}`, series: [] }}
       info={{
-        shows: "The triple lock's three inputs each April, and which one set the rise.",
-        read: ["The outlined bar each year is the input that set the rise."],
-        how: ["Each input as used for the rise. In some years the government set the rise outside the triple lock."],
+        shows: "The triple lock's three inputs each April, the State Pension's actual rise, and which input set it.",
+        read: [
+          "The faint lines are the three inputs; the floor is dashed. Each dot is that April's actual rise in the basic State Pension, in the colour of the input that set it.",
+          firstSuspended ? "A hollow ring marks an input the law left out that year: it could not set the rise." : null,
+        ],
+        how: ["Each input as used for the rise. The rise is the change in the full basic State Pension on the April before, from PolicyEngine UK's parameters. In some years the government set the rise outside the triple lock."],
         caveats: [
-          ...(history.some((h) => h.note) ? history.filter((h) => h.note).map((h) => `${h.year}: ${h.note}`) : ["In 2022 the earnings input was suspended for one year, and the rise followed CPI."]),
+          ...notes.map((h) => `${h.year}: ${h.note}`),
           ...(history.some((h) => /^current estimate/i.test(h.basis ?? ""))
             ? ["ONS keeps earlier versions of its figures only from December 2015, so inputs before then are today's estimates, which may differ from the figures used at the time."]
             : []),
         ],
-        sources: [DWP_RATES, PE_SOURCE(file.rows)],
+        sources: [...notes.filter((h) => h.citation?.url).map((h) => ({ label: h.citation.title, href: h.citation.url })), DWP_RATES, PE_SOURCE(file.rows)],
       }}
     >
       {view === "table" ? (
@@ -633,7 +814,7 @@ export function TripleLockHistory({ card }) {
             { key: "year", label: "April", text: true },
             { key: "floor", label: "Floor", format: pct },
             { key: "cpi", label: "September CPI", format: pct },
-            { key: "earnings", label: "Earnings growth", format: pct },
+            { key: "earnings", label: "Earnings growth", format: (v, h) => `${pct(v)}${suspendedInputs(h).includes("earnings") ? " (suspended)" : ""}` },
             { key: "rise", label: "Rise", format: pct },
             { key: "set_by", label: "Set by", text: true, format: setByText },
           ]}
@@ -645,7 +826,7 @@ export function TripleLockHistory({ card }) {
               {allYears ? `Show the last ${PHONE_YEARS} years` : `Show all ${history.length} years`}
             </button>
           )}
-          <TripleLockBars history={phone && !allYears ? history.slice(-PHONE_YEARS) : history} />
+          <TripleLockLines history={phone && !allYears ? history.slice(-PHONE_YEARS) : history} />
           <LegendBox items={legendItems} label={`${card.title} legend`} />
         </>
       )}

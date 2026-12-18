@@ -1,8 +1,9 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
-import { ExampleFamily, TripleLockHistory, TripleLockNow, UpratingHistory, UpratingNow, tripleLockHeadline } from "../HouseholdCards";
-import { addsUp, familyFacts, frozenRuns, ratePounds, signedPct, signedPounds, ukFamilyRows, upratingSentence, wholePounds, yearsText } from "./householdData";
+import { ExampleFamily, TripleLockHistory, TripleLockNow, UpratingHistory, UpratingNow, frozenLabel, tripleLockHeadline } from "../HouseholdCards";
+import { addsUp, familyFacts, frozenRuns, ratePounds, signedPct, signedPounds, suspendedInputs, ukFamilyRows, upratingSentence, wholePounds, yearsText } from "./householdData";
 import { serveFixtures, stopServing } from "../../../test/fixtureFetch";
+import FIXTURE from "../../../test/fixtures/households.json";
 
 const settle = async () => {
   for (let i = 0; i < 3; i += 1) await act(() => new Promise((resolve) => setTimeout(resolve, 0)));
@@ -52,6 +53,11 @@ describe("household numbers", () => {
     ];
     expect(upratingSentence(history)).toBe("UC rose with September CPI in 1 of the last 6 years; it was frozen in 2016-19 and rose faster in 2026.");
     expect(frozenRuns(history)).toEqual([["2016", "2019"]]);
+  });
+
+  it("labels each run of frozen years once, with its years", () => {
+    expect(frozenLabel(["2016", "2019"])).toBe("UC frozen, 2016-19");
+    expect(frozenLabel(["2016", "2016"])).toBe("UC frozen, 2016");
   });
 
   it("makes the UK family's lines add up to its net income in both years, with the reduction for earnings", () => {
@@ -105,14 +111,23 @@ describe("household numbers", () => {
 describe("benefit uprating cards", () => {
   const card = { id: "u", title: "September CPI and the uprating it sets", line: "x" };
 
-  it("leads with the rise, then how it is worked out, the money and what is not known yet", async () => {
+  it("leads with the rise beside the allowance in pounds, then how it is worked out", async () => {
     await show(<UpratingNow card={card} />);
-    expect(document.querySelector(".answer")).toHaveTextContent(/^3\.5% rise in most working-age and disability benefits from April 2027Announced/);
-    const steps = document.querySelector(".steps");
-    expect(steps).toHaveTextContent(/CPI inflation, September 20263\.5%.*Rise from April 2027\+3\.5%/);
-    // The allowance's own rise on last April's rate (4.3%), from CPI and the year's uplift
-    expect(document.querySelector(".money-rows")).toHaveTextContent(/Universal Credit standard allowance.*Rises 4\.3%, more than the 3\.5% CPI rise\. Under the Universal Credit Act 2025.*£\d+\.\d\d.*· \+4\.3%/);
-    expect(document.querySelector(".next-strip")).toHaveTextContent("April 2028Not known yetIt depends on the CPI rate for September 2027, out in October 2027.");
+    const u = FIXTURE.benefit_uprating;
+    const april = Number(u.april);
+    const cpi = u.september_cpi.find((r) => r.april === u.april).value;
+    const [from, to] = [april - 1, april].map((y) => u.uprating_by_year.find((r) => Number(r.april) === y).uc_standard_allowance_monthly);
+    const lead = document.querySelector(".cola-lead");
+    expect(lead).toHaveTextContent(`${cpi.toFixed(1)}%Most working-age and disability benefits rise from April ${april}.Announced`);
+    // The following April stays visible, quietly
+    expect(lead.querySelector(".us-not-known")).toHaveTextContent(`April ${april + 1}: not known yet. It depends on the CPI rate for September ${april}, out in October ${april}.`);
+    const money = document.querySelector(".cola-money .paired-bars");
+    expect(money).toHaveTextContent(`+${ratePounds(Math.round((to - from) * 100) / 100)} a month`);
+    expect(money).toHaveTextContent(`${april - 1}${ratePounds(from)}${april}${ratePounds(to)}`);
+    // The Universal Credit Act 2025 rise in the pipeline's own words
+    expect(money.querySelector(".paired-bars-foot")).toHaveTextContent(u.uc_act_2025.explanation.text);
+    expect(document.querySelector(".cola-how .steps")).toHaveTextContent(`CPI inflation, September ${april - 1}${cpi.toFixed(1)}%Rise from April ${april}+${cpi.toFixed(1)}%`);
+    expect(document.querySelector(".cola-money .cola-money")).toBeNull();
     // The check against DWP is in About this chart, not on the card face
     expect(screen.queryByText(/match DWP's published rates/)).toBeNull();
   });
@@ -129,7 +144,9 @@ describe("benefit uprating cards", () => {
     await show(<UpratingHistory card={{ id: "h", title: "September CPI and the April uprating", line: "x" }} />);
     expect(screen.getByText("UC rose with September CPI in 6 of the last 12 years; it was frozen in 2016-19 and rose faster in 2026 and 2027.")).toBeInTheDocument();
     const legend = screen.getByRole("group", { name: /legend/ });
-    for (const name of ["September CPI", "UC standard allowance", "Basic State Pension", "UC frozen"]) expect(within(legend).getByText(name)).toBeInTheDocument();
+    for (const name of ["September CPI", "UC standard allowance", "Basic State Pension"]) expect(within(legend).getByText(name)).toBeInTheDocument();
+    // The freeze is named once, on its shaded band, not again in the key
+    expect(within(legend).queryByText(/frozen/)).toBeNull();
     expect(document.body.textContent).not.toMatch(/Per cent/);
     fireEvent.click(screen.getByRole("radio", { name: /table/i }));
     await settle();
@@ -149,13 +166,39 @@ describe("example family", () => {
     expect(within(facts).getByText("Leeds")).toBeInTheDocument();
   });
 
-  it("compares the two years in whole pounds with a signed change, without the cap row", async () => {
+  it("draws the lines that change as a waterfall to the net change, then what next year's net income adds up from", async () => {
     await show(<ExampleFamily card={card} />);
+    const fam = FIXTURE.benefit_uprating.example_family;
+    const [a, b] = Object.keys(fam.years);
+    const lines = fam.rows.filter((r) => r.kind !== "total");
+    const total = fam.rows.find((r) => r.kind === "total");
+    const changed = lines.filter((r) => Math.round(r[b]) - Math.round(r[a]) !== 0);
+    const steps = [...document.querySelectorAll(".waterfall > li:not(.is-total)")];
+    expect(steps.map((li) => li.querySelector(".waterfall-name").textContent)).toEqual(changed.map((r) => r.label));
+    expect(steps.map((li) => li.querySelector(".waterfall-value").textContent)).toEqual(changed.map((r) => signedPounds(Math.round(r[b]) - Math.round(r[a]))));
+    const net = Math.round(total[b]) - Math.round(total[a]);
+    expect(document.querySelector(".waterfall > li.is-total")).toHaveTextContent(`${total.label}${signedPounds(net)}`);
+    // The steps add up to the change in net income
+    expect(changed.reduce((sum, r) => sum + Math.round(r[b]) - Math.round(r[a]), 0)).toBe(net);
+    // Every amount next year that is not £0, received and paid, and the total
+    const key = document.querySelector(".adds-up-key");
+    for (const r of lines.filter((x) => Math.round(x[b]) !== 0)) expect(key).toHaveTextContent(`${r.label} ${r[b] < 0 ? "−" : ""}${wholePounds(Math.abs(r[b]))}`);
+    expect(key).toHaveTextContent(`${total.label} ${wholePounds(total[b])}`);
+    // No table on the card face
+    expect(screen.queryByRole("table")).toBeNull();
+  });
+
+  it("keeps every line, £0 ones too, in the table view, in whole pounds and without the cap row", async () => {
+    await show(<ExampleFamily card={card} />);
+    fireEvent.click(screen.getByRole("radio", { name: /table/i }));
+    await settle();
+    const fam = FIXTURE.benefit_uprating.example_family;
+    const [a, b] = Object.keys(fam.years);
     const table = screen.getByRole("table");
-    const net = within(table).getByRole("row", { name: /Net income/ });
-    expect(within(net).getByText("£38,181")).toBeInTheDocument();
-    expect(within(net).getByText("£38,862")).toBeInTheDocument();
-    expect(within(net).getByText("+£681")).toBeInTheDocument();
+    for (const r of fam.rows) {
+      const row = within(table).getByRole("row", { name: new RegExp(r.label.replace(/[()]/g, "\\$&")) });
+      expect(within(row).getAllByText(signedPounds(Math.round(r[b]) - Math.round(r[a]))).length).toBeGreaterThan(0);
+    }
     expect(within(table).getByRole("rowheader", { name: /Housing element/ })).toBeInTheDocument();
     expect(within(table).queryByText(/Local Housing Allowance cap/)).toBeNull();
     expect(table.textContent).not.toMatch(/\.\d\d/);
@@ -174,20 +217,73 @@ describe("example family", () => {
 });
 
 describe("triple lock cards", () => {
-  it("shows the rise, the new weekly rate and the input that set it", async () => {
+  it("shows the rise beside the weekly rates, a year's worth of each, and the inputs on one scale", async () => {
     await show(<TripleLockNow card={{ id: "t", title: "This April's State Pension rise", line: "x" }} />);
-    expect(document.querySelector(".answer")).toHaveTextContent(/^3\.9% rise in the State Pension from April 2027, set by earnings growth/);
-    expect(document.querySelector(".money-rows")).toHaveTextContent(/£241\.30.*£250\.70.*\+£9\.40/);
-    const deciding = document.querySelector(".input-bars li.is-deciding");
-    expect(deciding).toHaveTextContent(/Earnings growth.*May to July 2026.*3\.9%.*Sets the rise/);
-    expect(document.querySelector(".next-strip")).toHaveTextContent("April 2028Not known yetIt depends on earnings growth for May to July 2027 and the CPI rate for September 2027, both out in October 2027.");
+    const c = FIXTURE.triple_lock.current;
+    const april = Number(c.april);
+    const lead = document.querySelector(".cola-lead");
+    expect(lead).toHaveTextContent(`${c.rise.toFixed(1)}%The State Pension rises from April ${april}, set by earnings growth.Announced`);
+    expect(lead.querySelector(".us-not-known")).toHaveTextContent(
+      `April ${april + 1}: not known yet. It depends on earnings growth for May to July ${april} and the CPI rate for September ${april}, both out in October ${april}.`,
+    );
+    const [newRate, basicRate] = document.querySelectorAll(".cola-money .paired-bars > li");
+    const from = c.new_state_pension_before;
+    const to = c.new_state_pension_after_dwp;
+    expect(newRate).toHaveTextContent(`Full new State Pension+${ratePounds(Math.round((to - from) * 100) / 100)} a week`);
+    expect(newRate).toHaveTextContent(`${april - 1}${ratePounds(from)}${april}${ratePounds(to)}`);
+    // A year's worth, said to be 52 times the weekly rate
+    expect(newRate.querySelector(".paired-bars-foot")).toHaveTextContent(`A year: ${ratePounds(from * 52)} → ${ratePounds(to * 52)}`);
+    expect(newRate.querySelector(".paired-bars-foot")).toHaveTextContent("(52 × the weekly rate)");
+    // The basic State Pension, as the file has it for both years
+    const basic = [april - 1, april].map((y) => FIXTURE.triple_lock.history.find((h) => Number(h.april) === y).basic_state_pension);
+    expect(basicRate).toHaveTextContent(`Full basic State Pension`);
+    expect(basicRate).toHaveTextContent(`${april - 1}${ratePounds(basic[0])}${april}${ratePounds(basic[1])}`);
+    const deciding = document.querySelector(".cola-how .input-bars li.is-deciding");
+    expect(deciding).toHaveTextContent(/Earnings growth.*May to July 2026.*Sets the rise/);
+    expect(document.querySelectorAll(".input-bars li")).toHaveLength(3);
+    expect(document.querySelectorAll(".input-bars-floor")).toHaveLength(3);
     // DWP uses the earnings figure as published in October, with September CPI
     expect(document.body.textContent).not.toMatch(/Earnings out September|published in September/);
   });
 
-  it("heads the history with how often each input set the rise", async () => {
+  it("leaves the basic State Pension out where the file does not have it", async () => {
+    const raw = structuredClone(FIXTURE);
+    for (const h of raw.triple_lock.history) delete h.basic_state_pension;
+    await show(<TripleLockNow card={{ id: "t", title: "This April's State Pension rise", line: "x" }} />, { "households.json": raw });
+    expect(document.querySelectorAll(".cola-money .paired-bars > li")).toHaveLength(1);
+    expect(document.body.textContent).not.toMatch(/basic State Pension\+/);
+  });
+
+  it("heads the history with how often each input set the rise, counted from the data", async () => {
     await show(<TripleLockHistory card={{ id: "th", title: "The three inputs each April", line: "x" }} />);
-    expect(screen.getByText("From 2012 to 2027, earnings set the rise 7 times, CPI 5 times and the floor 4 times.")).toBeInTheDocument();
-    expect(screen.getByRole("group", { name: /legend/ })).toHaveTextContent("Outlined: set the rise");
+    const rows = FIXTURE.triple_lock.history;
+    const n = (key) => rows.filter((h) => h.binding === key).length;
+    const times = (k) => (k === 1 ? "once" : k === 2 ? "twice" : `${k} times`);
+    expect(screen.getByText(`From ${rows[0].april} to ${rows.at(-1).april}, earnings set the rise ${times(n("earnings"))}, CPI ${times(n("cpi"))} and the floor ${times(n("floor"))}.`)).toBeInTheDocument();
+    const legend = screen.getByRole("group", { name: /legend/ });
+    expect(legend).toHaveTextContent("Rise, in the colour of the input that set it");
+    expect(legend).toHaveTextContent(`${rows[0].floor}% floor`);
+    expect(legend).toHaveTextContent("Input suspended that year");
+    expect(legend).not.toHaveTextContent("Outlined");
+  });
+
+  it("marks a suspended input from the year's rule, not as having set the rise, and cites the law from the data", async () => {
+    const rows = FIXTURE.triple_lock.history;
+    const off = rows.filter((h) => h.rule !== "triple");
+    expect(off.length).toBeGreaterThan(0);
+    for (const h of off) {
+      expect(suspendedInputs(h)).toEqual(["earnings"]);
+      expect(h.binding).not.toBe("earnings");
+    }
+    expect(rows.filter((h) => h.rule === "triple").every((h) => suspendedInputs(h).length === 0)).toBe(true);
+    await show(<TripleLockHistory card={{ id: "th", title: "The three inputs each April", line: "x" }} />);
+    fireEvent.click(screen.getByRole("radio", { name: /table/i }));
+    await settle();
+    for (const h of off) expect(within(screen.getByRole("row", { name: new RegExp(`^${h.april}`) })).getByText(/\(suspended\)/)).toBeInTheDocument();
+    await openAbout();
+    for (const h of off) {
+      expect(screen.getByText(new RegExp(h.note.replace(/[().]/g, "\\$&")))).toBeInTheDocument();
+      expect(screen.getByRole("link", { name: new RegExp(h.citation.title.replace(/[().]/g, "\\$&")) })).toHaveAttribute("href", h.citation.url);
+    }
   });
 });
