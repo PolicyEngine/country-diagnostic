@@ -309,6 +309,7 @@ class Down:
 def test_with_every_source_down_the_data_stay_and_nothing_is_held(us_copy):
     # far in the future: later than any change the committed files can hold
     reg = load()
+    derived = {s.id for s in reg.series if s.source["kind"] == "derived"}
     before = {
         p.stem: json.loads(p.read_text()) for p in (us_copy / "series").glob("*.json")
     }
@@ -331,8 +332,9 @@ def test_with_every_source_down_the_data_stay_and_nothing_is_held(us_copy):
     assert report.errors == []  # nothing blocks
     for sid, old in before.items():
         new = json.loads((us_copy / "series" / f"{sid}.json").read_text())
-        assert new["observations"] == old["observations"], sid
-        assert new["fetched_at"] == old["fetched_at"], sid
+        if sid not in derived:  # those are worked out again from the others
+            assert new["observations"] == old["observations"], sid
+            assert new["fetched_at"] == old["fetched_at"], sid
         assert new["status"] == "failed", sid
     # rewritten files do not make the release look held
     assert cal["releases"][0]["status"] == "awaiting"
