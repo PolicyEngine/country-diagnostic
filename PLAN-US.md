@@ -653,6 +653,10 @@ The eight UK entries stay as they are: `20 6,7 * * *` (the daily check), and `5 
 - **A release calendar:** its releases stay from the last calendar, and the check warns instead of failing.
 - **The Households tab's BLS price files, and the poverty guidelines:** the committed file or rows stay. GitHub's runners have no `policyengine-us`, so every run there keeps the committed PolicyEngine amounts. Someone refreshes them by hand with `PE_US_PYTHON` set.
 
+**Published amounts.** `pipeline/config/us/published_amounts.yaml` holds the figures the IRS, SSA and USDA have published, read by hand, each with its source. They win over `policyengine-us` on every run, with or without the model, and `us-validate` warns where the two differ. An amount not listed falls back to the model and is marked as not published. SNAP's source is Pennsylvania's agency, because USDA's pages refuse scripts. The example family's rows must add up to its net income, so a benefit missing from the list fails the check.
+
+The family and the model's amounts come from `policyengine-us` 2.238.11, the first version used here that has the published 2027 amounts, under `policyengine` 6.28.3. That release pins `policyengine-us` 2.2.3, so the pair is installed by hand (`pipeline/README.md`).
+
 An observation's `label` is a period's name or empty, never a note: the page prints it as the period. Notes go in the series' `notes`.
 
 A release counts as "in the dashboard" only when the observations changed after it came out, so a failed fetch never marks one as held. `us-validate` stops the push if a series, a heat-map row, a dial, a forecast file or a Households table loses data it had on `main`.

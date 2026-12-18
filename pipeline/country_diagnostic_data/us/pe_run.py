@@ -35,7 +35,16 @@ FAMILY_VARS = [
     ("employee_payroll_tax", "Payroll tax (employee)"),
     ("state_income_tax", "Ohio income tax"),
     ("snap", "SNAP"),
+    ("free_school_meals", "Free school meals"),
     ("household_net_income", "Net income"),
+]
+# what net income is made of, to check that the rows above account for it
+FAMILY_TOTALS = [
+    "household_market_income",
+    "household_benefits",
+    "household_refundable_tax_credits",
+    "household_tax_before_refundable_credits",
+    "household_net_income",
 ]
 PARAMS = {
     "standard_deduction_single": "gov.irs.deductions.standard.amount.SINGLE",
@@ -86,7 +95,7 @@ def run() -> dict:
         },
         "params": {},
         "snap_max_allotment": {},
-        "family": {"label": FAMILY["label"], "years": {}},
+        "family": {"label": FAMILY["label"], "years": {}, "totals": {}},
         "ssa_uprating": {},
     }
     for key, path in PARAMS.items():
@@ -109,10 +118,11 @@ def run() -> dict:
             tax_unit=FAMILY["tax_unit"],
             household=FAMILY["household"],
             year=y,
-            extra_variables=[v for v, _ in FAMILY_VARS],
+            extra_variables=[v for v, _ in FAMILY_VARS] + FAMILY_TOTALS[:-1],
         )
         r = r.to_dict() if hasattr(r, "to_dict") else dict(r)
         out["family"]["years"][str(y)] = {v: _find(r, v) for v, _ in FAMILY_VARS}
+        out["family"]["totals"][str(y)] = {v: _find(r, v) for v in FAMILY_TOTALS}
     out["family"]["variables"] = [
         {"variable": v, "label": lab} for v, lab in FAMILY_VARS
     ]

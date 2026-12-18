@@ -5,7 +5,9 @@ schema         every file validates against schemas/us/*.schema.json
 sanity-bounds  hard bounds (post-2010 values), unacknowledged review flags,
                an upcoming BLS CPI and jobs release in the calendar (a
                warning if that calendar could not be read this run), the
-               COLA rule against the COLAs SSA paid 2012-2026
+               COLA rule against the COLAs SSA published, the example
+               family's rows against its net income; a warning where a
+               published amount and policyengine-us differ
 stale-data     no series moves backwards against the base ref, and no file
                loses data it had there (``check_lost``); a series stale
                today says so in its file (strict on a data change)
@@ -22,6 +24,7 @@ from jsonschema import Draft202012Validator
 
 from .. import periods
 from ..build import staleness
+from . import published
 from .paths import REPO_ROOT, US_DATA, US_SCHEMAS_DIR
 from .registry import load
 
@@ -153,11 +156,15 @@ def check_sanity(data_dir: Path = US_DATA, today: date | None = None) -> list[st
                 errors.append(f"calendar.json: no upcoming BLS {need} release")
     hh = _load(data_dir / "households.json")
     if hh:
+        errors += published.family_errors(hh.get("example_family"))
+        colas = PUBLISHED_COLAS | {
+            y: e["cola_percent"] for y, e in (published.load().get("ssa") or {}).items()
+        }
         for h in hh["social_security"]["history"]:
-            known = PUBLISHED_COLAS.get(h["year"])
+            known = colas.get(h["year"])
             if known is not None and abs(known - h["cola_percent"]) > 1e-9:
                 errors.append(
-                    f"COLA {h['year']}: the rule gives {h['cola_percent']}% but SSA paid {known}%"
+                    f"COLA {h['year']}: the rule gives {h['cola_percent']}% but SSA's is {known}%"
                 )
     return errors
 
@@ -343,6 +350,7 @@ def run(
         elif check == "sanity-bounds":
             errors = check_sanity(today=today)
             warnings = calendar_warnings()
+            warnings += published.differences(_load(US_DATA / "households.json") or {})
         elif check == "stale-data":
             ref = base_ref if _ref_exists(base_ref) else None
             hard = touches_data(ref) if strict is None else strict

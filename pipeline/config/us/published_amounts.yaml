@@ -1,0 +1,40 @@
+# Amounts the agencies have published, read by hand from the pages named here.
+# They win over policyengine-us's values on the Households tab, and us-validate
+# warns where the two differ. A year, or an amount, that is not listed falls
+# back to the model with `published: false`.
+#
+# Each autumn: SNAP in August (from 1 October), SSA's COLA in October, the
+# IRS's Revenue Procedure in October or November.
+
+irs:  # by tax year, $
+  2027:
+    source: IRS Rev. Proc. 2026-35 (IR-2026-133)
+    source_url: https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts
+    published: 2026-11-05
+    checked: 2026-12-18
+    amounts:
+      standard_deduction_single: 16600
+      standard_deduction_joint: 33200
+      ctc_per_child: 2300
+      eitc_max_3_children: 8496
+
+ssa:  # by the January the new rate is paid from, $ a month
+  2027:
+    source: SSA notice in the Federal Register, 91 FR 67380
+    source_url: https://www.federalregister.gov/documents/2026/10/26/2026-21796/cost-of-living-increase-and-other-determinations-for-2027
+    published: 2026-10-26
+    checked: 2026-12-18
+    cola_percent: 3.6
+    amounts:
+      ssi_individual_monthly: 1029
+      ssi_couple_monthly: 1544
+
+snap:  # by federal fiscal year, maximum allotment by household size, $ a month, 48 states and DC
+  2027:
+    # USDA's own pages refuse scripts. Pennsylvania's agency lists all eight
+    # sizes; Virginia's (dss.virginia.gov/relief/food-assistance/snap/) agrees.
+    source: Pennsylvania Department of Human Services, SNAP maximum benefit amounts effective 1 October 2026
+    source_url: https://www.pa.gov/agencies/dhs/resources/snap
+    effective: 2026-10-01
+    checked: 2026-12-18
+    amounts: {1: 306, 2: 562, 3: 808, 4: 1023, 5: 1217, 6: 1463, 7: 1616, 8: 1841}

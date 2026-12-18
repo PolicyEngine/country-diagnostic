@@ -3,8 +3,8 @@
  "status": "ok",
  "status_note": null,
  "policyengine": {
-  "version": "6.28.0",
-  "policyengine_us": "2.2.3",
+  "version": "6.28.3",
+  "policyengine_us": "2.238.11",
   "run": "PE_US_PYTHON"
  },
  "social_security": {
@@ -16,11 +16,11 @@
    "q3_average": 328.746,
    "base_average": 317.265,
    "base_year": 2025,
-   "state": "input_known",
-   "state_note": "Computed from BLS CPI-W by the rule. SSA's announcement page (ssa.gov) does not answer scripts, so the 'announced' state is set by hand after checking it.",
+   "state": "announced",
+   "state_note": "Computed from BLS CPI-W by the rule; SSA has published the same figure (SSA notice in the Federal Register, 91 FR 67380).",
    "in_force_from": "2027-01-01",
-   "policyengine_cola": 2.8,
-   "policyengine_note": "policyengine-us's gov.ssa.uprating for this year is a projection, not BLS's third-quarter average"
+   "policyengine_cola": 3.6,
+   "policyengine_note": "policyengine-us holds the same third-quarter average"
   },
   "next": {
    "year": 2028,
@@ -189,25 +189,33 @@
   "ssi": {
    "year_before": 2026,
    "year": 2027,
-   "rule": "SSI federal benefit rates rise by the COLA. SSA applies it to the unrounded annual amount and rounds down, so the approximate figure can differ from SSA's by a dollar.",
+   "rule": "SSI federal benefit rates rise by the COLA. SSA applies it to the unrounded annual amount and rounds down. Where SSA has published the new rates, the card shows those; otherwise it shows this year's rate times the COLA, which can differ from SSA's by a dollar.",
    "rows": [
     {
+     "key": "ssi_individual_monthly",
      "label": "Individual, monthly",
      "before": 994.0,
-     "after_approx": 1029.78,
+     "after_approx": 1029.0,
      "policyengine": {
-      "value": 1021.83,
-      "projected": true
-     }
+      "value": 1029.0,
+      "projected": false
+     },
+     "published": true,
+     "source": "SSA notice in the Federal Register, 91 FR 67380",
+     "source_url": "https://www.federalregister.gov/documents/2026/10/26/2026-21796/cost-of-living-increase-and-other-determinations-for-2027"
     },
     {
+     "key": "ssi_couple_monthly",
      "label": "Couple, monthly",
      "before": 1491.0,
-     "after_approx": 1544.68,
+     "after_approx": 1544.0,
      "policyengine": {
-      "value": 1532.75,
-      "projected": true
-     }
+      "value": 1544.0,
+      "projected": false
+     },
+     "published": true,
+     "source": "SSA notice in the Federal Register, 91 FR 67380",
+     "source_url": "https://www.federalregister.gov/documents/2026/10/26/2026-21796/cost-of-living-increase-and-other-determinations-for-2027"
     }
    ]
   },
@@ -870,93 +878,133 @@
      "household_size": 1,
      "fy2026": {
       "value": 298.0,
-      "projected": false
+      "projected": false,
+      "policyengine": 298.0
      },
      "fy2027": {
-      "value": 308.52,
-      "projected": true
+      "value": 306.0,
+      "projected": false,
+      "policyengine": 306.0,
+      "published": true,
+      "source": "Pennsylvania Department of Human Services, SNAP maximum benefit amounts effective 1 October 2026",
+      "source_url": "https://www.pa.gov/agencies/dhs/resources/snap"
      }
     },
     {
      "household_size": 2,
      "fy2026": {
       "value": 546.0,
-      "projected": false
+      "projected": false,
+      "policyengine": 546.0
      },
      "fy2027": {
-      "value": 565.28,
-      "projected": true
+      "value": 562.0,
+      "projected": false,
+      "policyengine": 562.0,
+      "published": true,
+      "source": "Pennsylvania Department of Human Services, SNAP maximum benefit amounts effective 1 October 2026",
+      "source_url": "https://www.pa.gov/agencies/dhs/resources/snap"
      }
     },
     {
      "household_size": 3,
      "fy2026": {
       "value": 785.0,
-      "projected": false
+      "projected": false,
+      "policyengine": 785.0
      },
      "fy2027": {
-      "value": 812.72,
-      "projected": true
+      "value": 808.0,
+      "projected": false,
+      "policyengine": 808.0,
+      "published": true,
+      "source": "Pennsylvania Department of Human Services, SNAP maximum benefit amounts effective 1 October 2026",
+      "source_url": "https://www.pa.gov/agencies/dhs/resources/snap"
      }
     },
     {
      "household_size": 4,
      "fy2026": {
       "value": 994.0,
-      "projected": false
+      "projected": false,
+      "policyengine": 994.0
      },
      "fy2027": {
-      "value": 1029.1,
-      "projected": true
+      "value": 1023.0,
+      "projected": false,
+      "policyengine": 1023.0,
+      "published": true,
+      "source": "Pennsylvania Department of Human Services, SNAP maximum benefit amounts effective 1 October 2026",
+      "source_url": "https://www.pa.gov/agencies/dhs/resources/snap"
      }
     },
     {
      "household_size": 5,
      "fy2026": {
       "value": 1183.0,
-      "projected": false
+      "projected": false,
+      "policyengine": 1183.0
      },
      "fy2027": {
-      "value": 1224.78,
-      "projected": true
+      "value": 1217.0,
+      "projected": false,
+      "policyengine": 1217.0,
+      "published": true,
+      "source": "Pennsylvania Department of Human Services, SNAP maximum benefit amounts effective 1 October 2026",
+      "source_url": "https://www.pa.gov/agencies/dhs/resources/snap"
      }
     },
     {
      "household_size": 6,
      "fy2026": {
       "value": 1421.0,
-      "projected": false
+      "projected": false,
+      "policyengine": 1421.0
      },
      "fy2027": {
-      "value": 1471.18,
-      "projected": true
+      "value": 1463.0,
+      "projected": false,
+      "policyengine": 1463.0,
+      "published": true,
+      "source": "Pennsylvania Department of Human Services, SNAP maximum benefit amounts effective 1 October 2026",
+      "source_url": "https://www.pa.gov/agencies/dhs/resources/snap"
      }
     },
     {
      "household_size": 7,
      "fy2026": {
       "value": 1571.0,
-      "projected": false
+      "projected": false,
+      "policyengine": 1571.0
      },
      "fy2027": {
-      "value": 1626.48,
-      "projected": true
+      "value": 1616.0,
+      "projected": false,
+      "policyengine": 1616.0,
+      "published": true,
+      "source": "Pennsylvania Department of Human Services, SNAP maximum benefit amounts effective 1 October 2026",
+      "source_url": "https://www.pa.gov/agencies/dhs/resources/snap"
      }
     },
     {
      "household_size": 8,
      "fy2026": {
       "value": 1789.0,
-      "projected": false
+      "projected": false,
+      "policyengine": 1789.0
      },
      "fy2027": {
-      "value": 1852.18,
-      "projected": true
+      "value": 1841.0,
+      "projected": false,
+      "policyengine": 1841.0,
+      "published": true,
+      "source": "Pennsylvania Department of Human Services, SNAP maximum benefit amounts effective 1 October 2026",
+      "source_url": "https://www.pa.gov/agencies/dhs/resources/snap"
      }
     }
    ],
    "rule": "USDA resets the maximum allotments each 1 October from the cost of the Thrifty Food Plan in June.",
-   "note": "Amounts marked projected are policyengine-us's uprated values, not USDA's published figures."
+   "note": "FY2027 amounts are the published figures (Pennsylvania Department of Human Services, SNAP maximum benefit amounts effective 1 October 2026)."
   },
   "irs": {
    "years": [
@@ -965,28 +1013,48 @@
    ],
    "rows": [
     {
+     "key": "standard_deduction_single",
      "label": "Standard deduction, single",
      "2026": 16100.0,
-     "2027": 16550.0
+     "2027": 16600.0,
+     "policyengine": 16600.0,
+     "published": true,
+     "source": "IRS Rev. Proc. 2026-35 (IR-2026-133)",
+     "source_url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts"
     },
     {
+     "key": "standard_deduction_joint",
      "label": "Standard deduction, married filing jointly",
      "2026": 32200.0,
-     "2027": 33150.0
+     "2027": 33200.0,
+     "policyengine": 33200.0,
+     "published": true,
+     "source": "IRS Rev. Proc. 2026-35 (IR-2026-133)",
+     "source_url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts"
     },
     {
+     "key": "ctc_per_child",
      "label": "Child tax credit, per child",
      "2026": 2200.0,
-     "2027": 2300.0
+     "2027": 2300.0,
+     "policyengine": 2300.0,
+     "published": true,
+     "source": "IRS Rev. Proc. 2026-35 (IR-2026-133)",
+     "source_url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts"
     },
     {
+     "key": "eitc_max_3_children",
      "label": "EITC maximum, three or more children",
      "2026": 8231.0,
-     "2027": 8476.0
+     "2027": 8496.0,
+     "policyengine": 8496.0,
+     "published": true,
+     "source": "IRS Rev. Proc. 2026-35 (IR-2026-133)",
+     "source_url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts"
     }
    ],
    "rule": "Amounts rise with chained CPI-U over the 12 months to 31 August of the previous year (26 USC 1(f)); the IRS publishes a Revenue Procedure each October or November.",
-   "note": "Values held in policyengine-us. Check 2027 values against the IRS Revenue Procedure before quoting them as published."
+   "note": "The 2027 amounts are the IRS's published figures (IRS Rev. Proc. 2026-35 (IR-2026-133))."
   }
  },
  "example_family": {
@@ -1006,13 +1074,13 @@
     "variable": "income_tax",
     "label": "Federal income tax (after credits)",
     "2026": -10716.0,
-    "2027": -11134.0
+    "2027": -11152.0
    },
    {
     "variable": "eitc",
     "label": "Earned income tax credit",
     "2026": 7316.0,
-    "2027": 7534.0
+    "2027": 7552.0
    },
    {
     "variable": "ctc",
@@ -1035,18 +1103,40 @@
    {
     "variable": "snap",
     "label": "SNAP",
-    "2026": 6762.0,
-    "2027": 7123.0
+    "2026": 6741.0,
+    "2027": 7107.0
+   },
+   {
+    "variable": "free_school_meals",
+    "label": "Free school meals",
+    "2026": 2239.0,
+    "2027": 2315.0
    },
    {
     "variable": "household_net_income",
     "label": "Net income",
-    "2026": 47468.0,
-    "2027": 48288.0
+    "2026": 47401.0,
+    "2027": 48279.0
    }
   ],
-  "note": "PolicyEngine calculation with policyengine-us; negative federal income tax means refundable credits exceed tax. Health coverage (Medicaid) is not counted in net income here."
+  "totals": {
+   "2026": {
+    "household_market_income": 30000.0,
+    "household_benefits": 8980.2,
+    "household_refundable_tax_credits": 10716.0,
+    "household_tax_before_refundable_credits": 2295.0,
+    "household_net_income": 47401.2
+   },
+   "2027": {
+    "household_market_income": 30000.0,
+    "household_benefits": 9421.8,
+    "household_refundable_tax_credits": 11152.0,
+    "household_tax_before_refundable_credits": 2295.0,
+    "household_net_income": 48278.8
+   }
+  },
+  "note": "PolicyEngine calculation with policyengine-us; negative federal income tax means refundable credits exceed tax. The earned income tax credit and the child tax credit are already counted in the federal income tax line. Health coverage (Medicaid) is not counted in net income here."
  },
- "content_hash": "sha256:ba795f7ae2c53609891e812569be17bd47265df2edbafa8db1d82930669ff62b",
- "generated_at": "2026-12-18T08:33:35Z"
+ "content_hash": "sha256:c90009fb418e3eec773631b04983c1df36d3b2bfaff16226e8a21aa21a8b3150",
+ "generated_at": "2026-12-18T11:20:43Z"
 }

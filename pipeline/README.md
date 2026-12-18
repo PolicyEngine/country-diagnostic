@@ -87,6 +87,17 @@ time through the weeks when only one country has changed its clocks.
 - `fetched_at` in a US series file is when its observations last changed, which
   is how the calendar decides that a release is in the dashboard.
 
+- To refresh the PolicyEngine amounts on the Households tab, install the US model
+  apart from this environment (`policyengine` pins an older `policyengine-us`,
+  hence the two steps) and point the command at it. Update
+  `config/us/published_amounts.yaml` first if the IRS, SSA or USDA has published.
+
+  ```
+  uv venv --python 3.13 /tmp/pe-us && uv pip install --python /tmp/pe-us/bin/python policyengine-us==2.238.11
+  uv pip install --python /tmp/pe-us/bin/python --no-deps policyengine==6.28.3
+  PE_US_PYTHON=/tmp/pe-us/bin/python uv run country-diagnostic-data us-households
+  ```
+
 ## Fiscal drag (not run)
 
 `modal_fiscal_drag.py` is the Modal job for the fiscal-drag card. It is not
