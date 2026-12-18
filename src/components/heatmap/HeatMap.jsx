@@ -764,10 +764,12 @@ export default function HeatMap({ tab, label, title = "Heat map", picked = null 
             return (
               <td key={c} {...props} role="gridcell" className="heatmap-trend">
                 {d.spark && (
-                  <svg className="heatmap-spark" viewBox="0 0 64 20" width={room.phone ? 44 : 56} height="20" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-                    <polyline points={d.spark.points} />
-                    <circle cx={d.spark.last[0]} cy={d.spark.last[1]} r="2.2" />
-                  </svg>
+                  <span className="heatmap-spark-button">
+                    <svg className="heatmap-spark" viewBox="0 0 64 20" width={room.phone ? 36 : 50} height="18" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                      <polyline points={d.spark.points} />
+                      <circle cx={d.spark.last[0]} cy={d.spark.last[1]} r="2.2" />
+                    </svg>
+                  </span>
                 )}
               </td>
             );
@@ -922,10 +924,8 @@ export default function HeatMap({ tab, label, title = "Heat map", picked = null 
                     Latest
                   </th>
                   <th role="columnheader" scope="col" className={`heatmap-average${hotCol === 2 ? " is-hot" : ""}`} abbr={`${bLabel} average`}>
-                    <span className="heatmap-head-average">
-                      <span className="heatmap-head-label">{bLabel}</span>
-                      <InfoTip label={`${bLabel} average`} content={`The ${bLabel} average`} />
-                    </span>
+                    <span className="heatmap-head-year">Average</span>
+                    <span className="heatmap-head-label">{bLabel}</span>
                   </th>
                   {months.map(({ period, month, year }, i) => {
                     const isLatest = i === months.length - 1;
@@ -947,14 +947,8 @@ export default function HeatMap({ tab, label, title = "Heat map", picked = null 
                     );
                   })}
                   <th role="columnheader" scope="col" className="heatmap-trend">
-                    {room.phone ? (
-                      <>
-                        <span aria-hidden="true">{columns.length} mo</span>
-                        <span className="policy-sr-only">{`${columns.length} months`}</span>
-                      </>
-                    ) : (
-                      `${columns.length} months`
-                    )}
+                    <span className="heatmap-head-year">{`${columns.length} months`}</span>
+                    <span className="heatmap-head-label">History</span>
                   </th>
                 </tr>
               </thead>
@@ -1022,7 +1016,7 @@ export default function HeatMap({ tab, label, title = "Heat map", picked = null 
             {usSpelling(legendSentence(baseline), country)} Use the arrow keys to move between cells, Home and End to reach a row's ends, and Enter to open a measure's history.
           </p>
           <p className="heatmap-detail" aria-live="polite" data-export="skip">
-            {detail ?? "Hover over or move to a cell for its details. Select a row for its history."}
+            {detail ?? "Hover over or move to a cell for its details. Select a row or its line to open its history."}
           </p>
           <LegendBox label="Heat map legend" className="heatmap-legend-box">
             <DeviationScale label={bLabel} />

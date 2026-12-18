@@ -132,7 +132,7 @@ describe("the heat map", () => {
     const grid = await renderHeatMap();
     const heads = within(grid).getAllByRole("columnheader");
     expect(heads.map((h) => h.textContent)).toEqual(
-      expect.arrayContaining(["Measure", "Latest", "2016-19", "12 months"]),
+      expect.arrayContaining(["Measure", "Latest", "Average2016-19", "12 monthsHistory"]),
     );
     const months = heads.filter((h) => h.classList.contains("heatmap-month"));
     expect(months).toHaveLength(12);
@@ -144,8 +144,6 @@ describe("the heat map", () => {
     expect(months.at(-1)).toHaveClass("is-latest");
     expect(months.at(-1).querySelector(".heatmap-head-dot")).not.toBeNull();
     expect(months.at(-1)).toHaveTextContent(/October 2026, latest month/);
-    // "2016-19" on one line, with an info icon for "The 2016-19 average"
-    expect(within(grid).getByRole("button", { name: "About 2016-19 average" })).toBeInTheDocument();
   });
 
   it("heads each group with its count, and folds it away", async () => {

@@ -133,29 +133,9 @@
   background: var(--pe-teal-600);
 }
 
-/* "2016-19" centred over its column, its info icon on the line above (the
-   months' year line), so it never reaches the first month */
+/* "Average" over "2016-19", as the year sits over its month */
 .heatmap-grid thead th.heatmap-average {
   z-index: 3;
-}
-
-.heatmap-head-average {
-  position: relative;
-  display: inline-block;
-}
-
-.heatmap-head-average .tip-anchor > .info-tip {
-  position: absolute;
-  bottom: 100%;
-  left: 50%;
-  width: 20px;
-  height: 20px;
-  margin: 0 0 -3px -10px;
-}
-
-.heatmap-head-average .info-tip svg {
-  width: 14px;
-  height: 14px;
 }
 
 /* A row's name, then its marks and info icon */
@@ -281,16 +261,39 @@
   overflow: visible;
 }
 
+/* The line opens the row's history, so it is drawn as a small button */
+.heatmap-spark-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 68px;
+  height: 30px;
+  margin: 0 auto;
+  border: 1px solid var(--pe-gray-300);
+  border-radius: 6px;
+  background: var(--c-surface);
+  cursor: pointer;
+  transition: border-color 120ms, background-color 120ms;
+}
+
+.heatmap-trend:hover .heatmap-spark-button,
+.heatmap-trend:focus-visible .heatmap-spark-button {
+  border-color: var(--pe-teal-600);
+  background: var(--pe-teal-50);
+}
+
 .heatmap-spark polyline {
   fill: none;
-  stroke: var(--pe-gray-500);
-  stroke-width: 1.25;
+  stroke: var(--pe-teal-600);
+  stroke-width: 1.5;
   stroke-linejoin: round;
   stroke-linecap: round;
 }
 
 .heatmap-spark circle {
-  fill: var(--c-ink);
+  fill: var(--pe-teal-600);
 }
 
 /* Group rows: an icon in a soft square, the name, a muted count and a
