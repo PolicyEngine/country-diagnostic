@@ -54,7 +54,9 @@ TIMEOUT_S = 3600
 FIRST_YEAR = 2021
 PA = "gov.hmrc.income_tax.allowances.personal_allowance.amount"
 BASIC_BAND = "gov.hmrc.income_tax.rates.uk[1].threshold"
-OUT = Path(__file__).resolve().parents[2] / "public" / "data" / "uk" / "fiscal_drag.json"
+OUT = (
+    Path(__file__).resolve().parents[2] / "public" / "data" / "uk" / "fiscal_drag.json"
+)
 
 
 def cpi_uprated(base: float, september_cpi: list[float]) -> float:

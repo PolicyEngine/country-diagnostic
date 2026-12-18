@@ -1,0 +1,4528 @@
+{
+ "old": {
+  "id": "2025-01",
+  "label": "January 2025"
+ },
+ "new": {
+  "id": "2026-02",
+  "label": "February 2026"
+ },
+ "groups": [
+  {
+   "id": "budget",
+   "label": "Budget totals"
+  },
+  {
+   "id": "revenue",
+   "label": "Revenue by source"
+  },
+  {
+   "id": "programs",
+   "label": "Programs"
+  },
+  {
+   "id": "prices",
+   "label": "Prices"
+  },
+  {
+   "id": "income",
+   "label": "Income on tax returns"
+  }
+ ],
+ "series": [
+  {
+   "id": "revenue_total",
+   "group": "budget",
+   "label": "Revenue",
+   "unit": "usd_bn",
+   "period_type": "fiscal_year_us",
+   "variable": "proj_rev_total",
+   "datasets": {
+    "old": "budget/ten_year_budget/annual_fy_2025-01",
+    "new": "budget/ten_year_budget/annual_fy_2026-02"
+   },
+   "note": "Fiscal years (October to September), $ billion. All federal revenue.",
+   "old": [
+    {
+     "period": "2025",
+     "value": 5162.893,
+     "estimate_type": null
+    },
+    {
+     "period": "2026",
+     "value": 5580.34,
+     "estimate_type": null
+    },
+    {
+     "period": "2027",
+     "value": 5934.837,
+     "estimate_type": null
+    },
+    {
+     "period": "2028",
+     "value": 6108.402,
+     "estimate_type": null
+    },
+    {
+     "period": "2029",
+     "value": 6289.898,
+     "estimate_type": null
+    },
+    {
+     "period": "2030",
+     "value": 6549.497,
+     "estimate_type": null
+    },
+    {
+     "period": "2031",
+     "value": 6834.134,
+     "estimate_type": null
+    },
+    {
+     "period": "2032",
+     "value": 7106.348,
+     "estimate_type": null
+    },
+    {
+     "period": "2033",
+     "value": 7404.515,
+     "estimate_type": null
+    },
+    {
+     "period": "2034",
+     "value": 7708.286,
+     "estimate_type": null
+    },
+    {
+     "period": "2035",
+     "value": 8031.419,
+     "estimate_type": null
+    }
+   ],
+   "new": [
+    {
+     "period": "2025",
+     "value": 5234.616,
+     "estimate_type": null
+    },
+    {
+     "period": "2026",
+     "value": 5595.916,
+     "estimate_type": null
+    },
+    {
+     "period": "2027",
+     "value": 5885.198,
+     "estimate_type": null
+    },
+    {
+     "period": "2028",
+     "value": 6071.468,
+     "estimate_type": null
+    },
+    {
+     "period": "2029",
+     "value": 6319.789,
+     "estimate_type": null
+    },
+    {
+     "period": "2030",
+     "value": 6594.999,
+     "estimate_type": null
+    },
+    {
+     "period": "2031",
+     "value": 6869.493,
+     "estimate_type": null
+    },
+    {
+     "period": "2032",
+     "value": 7129.682,
+     "estimate_type": null
+    },
+    {
+     "period": "2033",
+     "value": 7391.476,
+     "estimate_type": null
+    },
+    {
+     "period": "2034",
+     "value": 7668.923,
+     "estimate_type": null
+    },
+    {
+     "period": "2035",
+     "value": 7971.863,
+     "estimate_type": null
+    },
+    {
+     "period": "2036",
+     "value": 8300.755,
+     "estimate_type": null
+    }
+   ],
+   "change": [
+    {
+     "period": "2025",
+     "abs": 71.723,
+     "pct": 1.3892
+    },
+    {
+     "period": "2026",
+     "abs": 15.576,
+     "pct": 0.2791
+    },
+    {
+     "period": "2027",
+     "abs": -49.639,
+     "pct": -0.8364
+    },
+    {
+     "period": "2028",
+     "abs": -36.934,
+     "pct": -0.6046
+    },
+    {
+     "period": "2029",
+     "abs": 29.891,
+     "pct": 0.4752
+    },
+    {
+     "period": "2030",
+     "abs": 45.502,
+     "pct": 0.6947
+    },
+    {
+     "period": "2031",
+     "abs": 35.359,
+     "pct": 0.5174
+    },
+    {
+     "period": "2032",
+     "abs": 23.334,
+     "pct": 0.3284
+    },
+    {
+     "period": "2033",
+     "abs": -13.039,
+     "pct": -0.1761
+    },
+    {
+     "period": "2034",
+     "abs": -39.363,
+     "pct": -0.5107
+    },
+    {
+     "period": "2035",
+     "abs": -59.556,
+     "pct": -0.7415
+    }
+   ]
+  },
+  {
+   "id": "outlays_total",
+   "group": "budget",
+   "label": "Outlays",
+   "unit": "usd_bn",
+   "period_type": "fiscal_year_us",
+   "variable": "proj_outlays_total",
+   "datasets": {
+    "old": "budget/ten_year_budget/annual_fy_2025-01",
+    "new": "budget/ten_year_budget/annual_fy_2026-02"
+   },
+   "note": "Fiscal years (October to September), $ billion. All outlays: mandatory, discretionary and net interest; Fannie Mae and Freddie Mac are in mandatory outlays.",
+   "old": [
+    {
+     "period": "2025",
+     "value": 7028.144,
+     "estimate_type": null
+    },
+    {
+     "period": "2026",
+     "value": 7293.598,
+     "estimate_type": null
+    },
+    {
+     "period": "2027",
+     "value": 7621.779,
+     "estimate_type": null
+    },
+    {
+     "period": "2028",
+     "value": 8019.178,
+     "estimate_type": null
+    },
+    {
+     "period": "2029",
+     "value": 8228.166,
+     "estimate_type": null
+    },
+    {
+     "period": "2030",
+     "value": 8689.218,
+     "estimate_type": null
+    },
+    {
+     "period": "2031",
+     "value": 9066.92,
+     "estimate_type": null
+    },
+    {
+     "period": "2032",
+     "value": 9476.93,
+     "estimate_type": null
+    },
+    {
+     "period": "2033",
+     "value": 10041.814,
+     "estimate_type": null
+    },
+    {
+     "period": "2034",
+     "value": 10305.536,
+     "estimate_type": null
+    },
+    {
+     "period": "2035",
+     "value": 10562.797,
+     "estimate_type": null
+    }
+   ],
+   "new": [
+    {
+     "period": "2025",
+     "value": 7009.986,
+     "estimate_type": null
+    },
+    {
+     "period": "2026",
+     "value": 7448.619,
+     "estimate_type": null
+    },
+    {
+     "period": "2027",
+     "value": 7772.401,
+     "estimate_type": null
+    },
+    {
+     "period": "2028",
+     "value": 8151.126,
+     "estimate_type": null
+    },
+    {
+     "period": "2029",
+     "value": 8339.504,
+     "estimate_type": null
+    },
+    {
+     "period": "2030",
+     "value": 8795.641,
+     "estimate_type": null
+    },
+    {
+     "period": "2031",
+     "value": 9155.188,
+     "estimate_type": null
+    },
+    {
+     "period": "2032",
+     "value": 9569.1,
+     "estimate_type": null
+    },
+    {
+     "period": "2033",
+     "value": 10172.211,
+     "estimate_type": null
+    },
+    {
+     "period": "2034",
+     "value": 10487.423,
+     "estimate_type": null
+    },
+    {
+     "period": "2035",
+     "value": 10750.897,
+     "estimate_type": null
+    },
+    {
+     "period": "2036",
+     "value": 11416.142,
+     "estimate_type": null
+    }
+   ],
+   "change": [
+    {
+     "period": "2025",
+     "abs": -18.158,
+     "pct": -0.2584
+    },
+    {
+     "period": "2026",
+     "abs": 155.021,
+     "pct": 2.1254
+    },
+    {
+     "period": "2027",
+     "abs": 150.622,
+     "pct": 1.9762
+    },
+    {
+     "period": "2028",
+     "abs": 131.948,
+     "pct": 1.6454
+    },
+    {
+     "period": "2029",
+     "abs": 111.338,
+     "pct": 1.3531
+    },
+    {
+     "period": "2030",
+     "abs": 106.423,
+     "pct": 1.2248
+    },
+    {
+     "period": "2031",
+     "abs": 88.268,
+     "pct": 0.9735
+    },
+    {
+     "period": "2032",
+     "abs": 92.17,
+     "pct": 0.9726
+    },
+    {
+     "period": "2033",
+     "abs": 130.397,
+     "pct": 1.2985
+    },
+    {
+     "period": "2034",
+     "abs": 181.887,
+     "pct": 1.7649
+    },
+    {
+     "period": "2035",
+     "abs": 188.1,
+     "pct": 1.7808
+    }
+   ]
+  },
+  {
+   "id": "deficit_total",
+   "group": "budget",
+   "label": "Deficit",
+   "unit": "usd_bn",
+   "period_type": "fiscal_year_us",
+   "variable": "proj_deficit_total",
+   "datasets": {
+    "old": "budget/ten_year_budget/annual_fy_2025-01",
+    "new": "budget/ten_year_budget/annual_fy_2026-02"
+   },
+   "note": "Fiscal years (October to September), $ billion. Outlays minus revenue, so a larger number is a larger deficit (CBO's files show it as a negative balance).",
+   "old": [
+    {
+     "period": "2025",
+     "value": 1865.251,
+     "estimate_type": null
+    },
+    {
+     "period": "2026",
+     "value": 1713.258,
+     "estimate_type": null
+    },
+    {
+     "period": "2027",
+     "value": 1686.942,
+     "estimate_type": null
+    },
+    {
+     "period": "2028",
+     "value": 1910.776,
+     "estimate_type": null
+    },
+    {
+     "period": "2029",
+     "value": 1938.268,
+     "estimate_type": null
+    },
+    {
+     "period": "2030",
+     "value": 2139.721,
+     "estimate_type": null
+    },
+    {
+     "period": "2031",
+     "value": 2232.786,
+     "estimate_type": null
+    },
+    {
+     "period": "2032",
+     "value": 2370.582,
+     "estimate_type": null
+    },
+    {
+     "period": "2033",
+     "value": 2637.299,
+     "estimate_type": null
+    },
+    {
+     "period": "2034",
+     "value": 2597.25,
+     "estimate_type": null
+    },
+    {
+     "period": "2035",
+     "value": 2531.378,
+     "estimate_type": null
+    }
+   ],
+   "new": [
+    {
+     "period": "2025",
+     "value": 1775.37,
+     "estimate_type": null
+    },
+    {
+     "period": "2026",
+     "value": 1852.703,
+     "estimate_type": null
+    },
+    {
+     "period": "2027",
+     "value": 1887.203,
+     "estimate_type": null
+    },
+    {
+     "period": "2028",
+     "value": 2079.658,
+     "estimate_type": null
+    },
+    {
+     "period": "2029",
+     "value": 2019.715,
+     "estimate_type": null
+    },
+    {
+     "period": "2030",
+     "value": 2200.642,
+     "estimate_type": null
+    },
+    {
+     "period": "2031",
+     "value": 2285.695,
+     "estimate_type": null
+    },
+    {
+     "period": "2032",
+     "value": 2439.418,
+     "estimate_type": null
+    },
+    {
+     "period": "2033",
+     "value": 2780.735,
+     "estimate_type": null
+    },
+    {
+     "period": "2034",
+     "value": 2818.5,
+     "estimate_type": null
+    },
+    {
+     "period": "2035",
+     "value": 2779.034,
+     "estimate_type": null
+    },
+    {
+     "period": "2036",
+     "value": 3115.387,
+     "estimate_type": null
+    }
+   ],
+   "change": [
+    {
+     "period": "2025",
+     "abs": -89.881,
+     "pct": -4.8187
+    },
+    {
+     "period": "2026",
+     "abs": 139.445,
+     "pct": 8.1392
+    },
+    {
+     "period": "2027",
+     "abs": 200.261,
+     "pct": 11.8712
+    },
+    {
+     "period": "2028",
+     "abs": 168.882,
+     "pct": 8.8384
+    },
+    {
+     "period": "2029",
+     "abs": 81.447,
+     "pct": 4.2021
+    },
+    {
+     "period": "2030",
+     "abs": 60.921,
+     "pct": 2.8471
+    },
+    {
+     "period": "2031",
+     "abs": 52.909,
+     "pct": 2.3696
+    },
+    {
+     "period": "2032",
+     "abs": 68.836,
+     "pct": 2.9038
+    },
+    {
+     "period": "2033",
+     "abs": 143.436,
+     "pct": 5.4387
+    },
+    {
+     "period": "2034",
+     "abs": 221.25,
+     "pct": 8.5186
+    },
+    {
+     "period": "2035",
+     "abs": 247.656,
+     "pct": 9.7834
+    }
+   ]
+  },
+  {
+   "id": "rev_individual_income",
+   "group": "revenue",
+   "label": "Individual income taxes",
+   "unit": "usd_bn",
+   "period_type": "fiscal_year_us",
+   "variable": "proj_rev_individual_income",
+   "datasets": {
+    "old": "budget/ten_year_budget/annual_fy_2025-01",
+    "new": "budget/ten_year_budget/annual_fy_2026-02"
+   },
+   "note": "Fiscal years (October to September), $ billion.",
+   "old": [
+    {
+     "period": "2025",
+     "value": 2621.342,
+     "estimate_type": null
+    },
+    {
+     "period": "2026",
+     "value": 2968.42,
+     "estimate_type": null
+    },
+    {
+     "period": "2027",
+     "value": 3252.893,
+     "estimate_type": null
+    },
+    {
+     "period": "2028",
+     "value": 3355.389,
+     "estimate_type": null
+    },
+    {
+     "period": "2029",
+     "value": 3454.996,
+     "estimate_type": null
+    },
+    {
+     "period": "2030",
+     "value": 3583.738,
+     "estimate_type": null
+    },
+    {
+     "period": "2031",
+     "value": 3720.614,
+     "estimate_type": null
+    },
+    {
+     "period": "2032",
+     "value": 3869.849,
+     "estimate_type": null
+    },
+    {
+     "period": "2033",
+     "value": 4036.699,
+     "estimate_type": null
+    },
+    {
+     "period": "2034",
+     "value": 4220.347,
+     "estimate_type": null
+    },
+    {
+     "period": "2035",
+     "value": 4412.832,
+     "estimate_type": null
+    }
+   ],
+   "new": [
+    {
+     "period": "2025",
+     "value": 2656.044,
+     "estimate_type": null
+    },
+    {
+     "period": "2026",
+     "value": 2751.291,
+     "estimate_type": null
+    },
+    {
+     "period": "2027",
+     "value": 2947.025,
+     "estimate_type": null
+    },
+    {
+     "period": "2028",
+     "value": 3044.174,
+     "estimate_type": null
+    },
+    {
+     "period": "2029",
+     "value": 3193.323,
+     "estimate_type": null
+    },
+    {
+     "period": "2030",
+     "value": 3338.979,
+     "estimate_type": null
+    },
+    {
+     "period": "2031",
+     "value": 3461.053,
+     "estimate_type": null
+    },
+    {
+     "period": "2032",
+     "value": 3594.393,
+     "estimate_type": null
+    },
+    {
+     "period": "2033",
+     "value": 3743.854,
+     "estimate_type": null
+    },
+    {
+     "period": "2034",
+     "value": 3902.609,
+     "estimate_type": null
+    },
+    {
+     "period": "2035",
+     "value": 4071.909,
+     "estimate_type": null
+    },
+    {
+     "period": "2036",
+     "value": 4248.998,
+     "estimate_type": null
+    }
+   ],
+   "change": [
+    {
+     "period": "2025",
+     "abs": 34.702,
+     "pct": 1.3238
+    },
+    {
+     "period": "2026",
+     "abs": -217.129,
+     "pct": -7.3146
+    },
+    {
+     "period": "2027",
+     "abs": -305.868,
+     "pct": -9.403
+    },
+    {
+     "period": "2028",
+     "abs": -311.215,
+     "pct": -9.2751
+    },
+    {
+     "period": "2029",
+     "abs": -261.673,
+     "pct": -7.5738
+    },
+    {
+     "period": "2030",
+     "abs": -244.759,
+     "pct": -6.8297
+    },
+    {
+     "period": "2031",
+     "abs": -259.561,
+     "pct": -6.9763
+    },
+    {
+     "period": "2032",
+     "abs": -275.456,
+     "pct": -7.118
+    },
+    {
+     "period": "2033",
+     "abs": -292.845,
+     "pct": -7.2546
+    },
+    {
+     "period": "2034",
+     "abs": -317.738,
+     "pct": -7.5287
+    },
+    {
+     "period": "2035",
+     "abs": -340.923,
+     "pct": -7.7257
+    }
+   ]
+  },
+  {
+   "id": "rev_payroll",
+   "group": "revenue",
+   "label": "Payroll taxes",
+   "unit": "usd_bn",
+   "period_type": "fiscal_year_us",
+   "variable": "proj_rev_payroll",
+   "datasets": {
+    "old": "budget/ten_year_budget/annual_fy_2025-01",
+    "new": "budget/ten_year_budget/annual_fy_2026-02"
+   },
+   "note": "Fiscal years (October to September), $ billion.",
+   "old": [
+    {
+     "period": "2025",
+     "value": 1758.622,
+     "estimate_type": null
+    },
+    {
+     "period": "2026",
+     "value": 1840.255,
+     "estimate_type": null
+    },
+    {
+     "period": "2027",
+     "value": 1915.35,
+     "estimate_type": null
+    },
+    {
+     "period": "2028",
+     "value": 1989.977,
+     "estimate_type": null
+    },
+    {
+     "period": "2029",
+     "value": 2071.876,
+     "estimate_type": null
+    },
+    {
+     "period": "2030",
+     "value": 2155.48,
+     "estimate_type": null
+    },
+    {
+     "period": "2031",
+     "value": 2241.791,
+     "estimate_type": null
+    },
+    {
+     "period": "2032",
+     "value": 2329.39,
+     "estimate_type": null
+    },
+    {
+     "period": "2033",
+     "value": 2418.53,
+     "estimate_type": null
+    },
+    {
+     "period": "2034",
+     "value": 2510.311,
+     "estimate_type": null
+    },
+    {
+     "period": "2035",
+     "value": 2605.182,
+     "estimate_type": null
+    }
+   ],
+   "new": [
+    {
+     "period": "2025",
+     "value": 1748.294,
+     "estimate_type": null
+    },
+    {
+     "period": "2026",
+     "value": 1825.573,
+     "estimate_type": null
+    },
+    {
+     "period": "2027",
+     "value": 1896.664,
+     "estimate_type": null
+    },
+    {
+     "period": "2028",
+     "value": 1970.161,
+     "estimate_type": null
+    },
+    {
+     "period": "2029",
+     "value": 2048.466,
+     "estimate_type": null
+    },
+    {
+     "period": "2030",
+     "value": 2131.557,
+     "estimate_type": null
+    },
+    {
+     "period": "2031",
+     "value": 2216.305,
+     "estimate_type": null
+    },
+    {
+     "period": "2032",
+     "value": 2301.556,
+     "estimate_type": null
+    },
+    {
+     "period": "2033",
+     "value": 2388.562,
+     "estimate_type": null
+    },
+    {
+     "period": "2034",
+     "value": 2477.672,
+     "estimate_type": null
+    },
+    {
+     "period": "2035",
+     "value": 2570.009,
+     "estimate_type": null
+    },
+    {
+     "period": "2036",
+     "value": 2666.066,
+     "estimate_type": null
+    }
+   ],
+   "change": [
+    {
+     "period": "2025",
+     "abs": -10.328,
+     "pct": -0.5873
+    },
+    {
+     "period": "2026",
+     "abs": -14.682,
+     "pct": -0.7978
+    },
+    {
+     "period": "2027",
+     "abs": -18.686,
+     "pct": -0.9756
+    },
+    {
+     "period": "2028",
+     "abs": -19.816,
+     "pct": -0.9958
+    },
+    {
+     "period": "2029",
+     "abs": -23.41,
+     "pct": -1.1299
+    },
+    {
+     "period": "2030",
+     "abs": -23.923,
+     "pct": -1.1099
+    },
+    {
+     "period": "2031",
+     "abs": -25.486,
+     "pct": -1.1369
+    },
+    {
+     "period": "2032",
+     "abs": -27.834,
+     "pct": -1.1949
+    },
+    {
+     "period": "2033",
+     "abs": -29.968,
+     "pct": -1.2391
+    },
+    {
+     "period": "2034",
+     "abs": -32.639,
+     "pct": -1.3002
+    },
+    {
+     "period": "2035",
+     "abs": -35.173,
+     "pct": -1.3501
+    }
+   ]
+  },
+  {
+   "id": "rev_corporate_income",
+   "group": "revenue",
+   "label": "Corporate income taxes",
+   "unit": "usd_bn",
+   "period_type": "fiscal_year_us",
+   "variable": "proj_rev_corporate_income",
+   "datasets": {
+    "old": "budget/ten_year_budget/annual_fy_2025-01",
+    "new": "budget/ten_year_budget/annual_fy_2026-02"
+   },
+   "note": "Fiscal years (October to September), $ billion.",
+   "old": [
+    {
+     "period": "2025",
+     "value": 523.681,
+     "estimate_type": null
+    },
+    {
+     "period": "2026",
+     "value": 495.147,
+     "estimate_type": null
+    },
+    {
+     "period": "2027",
+     "value": 468.977,
+     "estimate_type": null
+    },
+    {
+     "period": "2028",
+     "value": 462.338,
+     "estimate_type": null
+    },
+    {
+     "period": "2029",
+     "value": 452.812,
+     "estimate_type": null
+    },
+    {
+     "period": "2030",
+     "value": 450.154,
+     "estimate_type": null
+    },
+    {
+     "period": "2031",
+     "value": 455.777,
+     "estimate_type": null
+    },
+    {
+     "period": "2032",
+     "value": 467.897,
+     "estimate_type": null
+    },
+    {
+     "period": "2033",
+     "value": 493.134,
+     "estimate_type": null
+    },
+    {
+     "period": "2034",
+     "value": 503.378,
+     "estimate_type": null
+    },
+    {
+     "period": "2035",
+     "value": 517.115,
+     "estimate_type": null
+    }
+   ],
+   "new": [
+    {
+     "period": "2025",
+     "value": 452.089,
+     "estimate_type": null
+    },
+    {
+     "period": "2026",
+     "value": 403.979,
+     "estimate_type": null
+    },
+    {
+     "period": "2027",
+     "value": 419.298,
+     "estimate_type": null
+    },
+    {
+     "period": "2028",
+     "value": 432.534,
+     "estimate_type": null
+    },
+    {
+     "period": "2029",
+     "value": 451.539,
+     "estimate_type": null
+    },
+    {
+     "period": "2030",
+     "value": 477.34,
+     "estimate_type": null
+    },
+    {
+     "period": "2031",
+     "value": 493.465,
+     "estimate_type": null
+    },
+    {
+     "period": "2032",
+     "value": 509.962,
+     "estimate_type": null
+    },
+    {
+     "period": "2033",
+     "value": 525.923,
+     "estimate_type": null
+    },
+    {
+     "period": "2034",
+     "value": 539.067,
+     "estimate_type": null
+    },
+    {
+     "period": "2035",
+     "value": 551.906,
+     "estimate_type": null
+    },
+    {
+     "period": "2036",
+     "value": 575.645,
+     "estimate_type": null
+    }
+   ],
+   "change": [
+    {
+     "period": "2025",
+     "abs": -71.592,
+     "pct": -13.6709
+    },
+    {
+     "period": "2026",
+     "abs": -91.168,
+     "pct": -18.4123
+    },
+    {
+     "period": "2027",
+     "abs": -49.679,
+     "pct": -10.5931
+    },
+    {
+     "period": "2028",
+     "abs": -29.804,
+     "pct": -6.4464
+    },
+    {
+     "period": "2029",
+     "abs": -1.273,
+     "pct": -0.2811
+    },
+    {
+     "period": "2030",
+     "abs": 27.186,
+     "pct": 6.0393
+    },
+    {
+     "period": "2031",
+     "abs": 37.688,
+     "pct": 8.269
+    },
+    {
+     "period": "2032",
+     "abs": 42.065,
+     "pct": 8.9902
+    },
+    {
+     "period": "2033",
+     "abs": 32.789,
+     "pct": 6.6491
+    },
+    {
+     "period": "2034",
+     "abs": 35.689,
+     "pct": 7.0899
+    },
+    {
+     "period": "2035",
+     "abs": 34.791,
+     "pct": 6.7279
+    }
+   ]
+  },
+  {
+   "id": "social_security",
+   "group": "programs",
+   "label": "Social Security",
+   "unit": "usd_bn",
+   "period_type": "fiscal_year_us",
+   "variable": "proj_mand_social_security_timing_adj",
+   "datasets": {
+    "old": "budget/ten_year_budget/annual_fy_2025-01",
+    "new": "budget/ten_year_budget/annual_fy_2026-02"
+   },
+   "note": "Fiscal years, $ billion, adjusted for shifts in payment dates (the only version CBO published for both baselines).",
+   "old": [
+    {
+     "period": "2025",
+     "value": 1572.108,
+     "estimate_type": null
+    },
+    {
+     "period": "2026",
+     "value": 1664.223,
+     "estimate_type": null
+    },
+    {
+     "period": "2027",
+     "value": 1760.878,
+     "estimate_type": null
+    },
+    {
+     "period": "2028",
+     "value": 1865.222,
+     "estimate_type": null
+    },
+    {
+     "period": "2029",
+     "value": 1967.506,
+     "estimate_type": null
+    },
+    {
+     "period": "2030",
+     "value": 2071.613,
+     "estimate_type": null
+    },
+    {
+     "period": "2031",
+     "value": 2179.337,
+     "estimate_type": null
+    },
+    {
+     "period": "2032",
+     "value": 2288.683,
+     "estimate_type": null
+    },
+    {
+     "period": "2033",
+     "value": 2399.465,
+     "estimate_type": null
+    },
+    {
+     "period": "2034",
+     "value": 2510.597,
+     "estimate_type": null
+    },
+    {
+     "period": "2035",
+     "value": 2623.808,
+     "estimate_type": null
+    }
+   ],
+   "new": [
+    {
+     "period": "2025",
+     "value": 1575.309,
+     "estimate_type": null
+    },
+    {
+     "period": "2026",
+     "value": 1665.942,
+     "estimate_type": null
+    },
+    {
+     "period": "2027",
+     "value": 1768.983,
+     "estimate_type": null
+    },
+    {
+     "period": "2028",
+     "value": 1875.116,
+     "estimate_type": null
+    },
+    {
+     "period": "2029",
+     "value": 1978.541,
+     "estimate_type": null
+    },
+    {
+     "period": "2030",
+     "value": 2082.769,
+     "estimate_type": null
+    },
+    {
+     "period": "2031",
+     "value": 2189.776,
+     "estimate_type": null
+    },
+    {
+     "period": "2032",
+     "value": 2298.339,
+     "estimate_type": null
+    },
+    {
+     "period": "2033",
+     "value": 2408.571,
+     "estimate_type": null
+    },
+    {
+     "period": "2034",
+     "value": 2519.408,
+     "estimate_type": null
+    },
+    {
+     "period": "2035",
+     "value": 2631.845,
+     "estimate_type": null
+    },
+    {
+     "period": "2036",
+     "value": 2746.54,
+     "estimate_type": null
+    }
+   ],
+   "change": [
+    {
+     "period": "2025",
+     "abs": 3.201,
+     "pct": 0.2036
+    },
+    {
+     "period": "2026",
+     "abs": 1.719,
+     "pct": 0.1033
+    },
+    {
+     "period": "2027",
+     "abs": 8.105,
+     "pct": 0.4603
+    },
+    {
+     "period": "2028",
+     "abs": 9.894,
+     "pct": 0.5304
+    },
+    {
+     "period": "2029",
+     "abs": 11.035,
+     "pct": 0.5609
+    },
+    {
+     "period": "2030",
+     "abs": 11.156,
+     "pct": 0.5385
+    },
+    {
+     "period": "2031",
+     "abs": 10.439,
+     "pct": 0.479
+    },
+    {
+     "period": "2032",
+     "abs": 9.656,
+     "pct": 0.4219
+    },
+    {
+     "period": "2033",
+     "abs": 9.106,
+     "pct": 0.3795
+    },
+    {
+     "period": "2034",
+     "abs": 8.811,
+     "pct": 0.351
+    },
+    {
+     "period": "2035",
+     "abs": 8.037,
+     "pct": 0.3063
+    }
+   ]
+  },
+  {
+   "id": "snap",
+   "group": "programs",
+   "label": "SNAP",
+   "unit": "usd_bn",
+   "period_type": "fiscal_year_us",
+   "variable": "proj_mand_snap_timing_adj",
+   "datasets": {
+    "old": "budget/ten_year_budget/annual_fy_2025-01",
+    "new": "budget/ten_year_budget/annual_fy_2026-02"
+   },
+   "note": "Fiscal years, $ billion, adjusted for shifts in payment dates (the only version CBO published for both baselines). All SNAP outlays, benefits and administration.",
+   "old": [
+    {
+     "period": "2025",
+     "value": 109.635,
+     "estimate_type": null
+    },
+    {
+     "period": "2026",
+     "value": 107.348,
+     "estimate_type": null
+    },
+    {
+     "period": "2027",
+     "value": 110.291,
+     "estimate_type": null
+    },
+    {
+     "period": "2028",
+     "value": 110.633,
+     "estimate_type": null
+    },
+    {
+     "period": "2029",
+     "value": 110.823,
+     "estimate_type": null
+    },
+    {
+     "period": "2030",
+     "value": 111.12,
+     "estimate_type": null
+    },
+    {
+     "period": "2031",
+     "value": 111.522,
+     "estimate_type": null
+    },
+    {
+     "period": "2032",
+     "value": 114.841,
+     "estimate_type": null
+    },
+    {
+     "period": "2033",
+     "value": 115.347,
+     "estimate_type": null
+    },
+    {
+     "period": "2034",
+     "value": 115.784,
+     "estimate_type": null
+    },
+    {
+     "period": "2035",
+     "value": 116.32,
+     "estimate_type": null
+    }
+   ],
+   "new": [
+    {
+     "period": "2025",
+     "value": 106.33,
+     "estimate_type": null
+    },
+    {
+     "period": "2026",
+     "value": 100.053,
+     "estimate_type": null
+    },
+    {
+     "period": "2027",
+     "value": 97.418,
+     "estimate_type": null
+    },
+    {
+     "period": "2028",
+     "value": 93.684,
+     "estimate_type": null
+    },
+    {
+     "period": "2029",
+     "value": 94.641,
+     "estimate_type": null
+    },
+    {
+     "period": "2030",
+     "value": 96.032,
+     "estimate_type": null
+    },
+    {
+     "period": "2031",
+     "value": 97.521,
+     "estimate_type": null
+    },
+    {
+     "period": "2032",
+     "value": 99.193,
+     "estimate_type": null
+    },
+    {
+     "period": "2033",
+     "value": 100.251,
+     "estimate_type": null
+    },
+    {
+     "period": "2034",
+     "value": 101.212,
+     "estimate_type": null
+    },
+    {
+     "period": "2035",
+     "value": 102.24,
+     "estimate_type": null
+    },
+    {
+     "period": "2036",
+     "value": 103.187,
+     "estimate_type": null
+    }
+   ],
+   "change": [
+    {
+     "period": "2025",
+     "abs": -3.305,
+     "pct": -3.0145
+    },
+    {
+     "period": "2026",
+     "abs": -7.295,
+     "pct": -6.7957
+    },
+    {
+     "period": "2027",
+     "abs": -12.873,
+     "pct": -11.6718
+    },
+    {
+     "period": "2028",
+     "abs": -16.949,
+     "pct": -15.32
+    },
+    {
+     "period": "2029",
+     "abs": -16.182,
+     "pct": -14.6017
+    },
+    {
+     "period": "2030",
+     "abs": -15.088,
+     "pct": -13.5781
+    },
+    {
+     "period": "2031",
+     "abs": -14.001,
+     "pct": -12.5545
+    },
+    {
+     "period": "2032",
+     "abs": -15.648,
+     "pct": -13.6258
+    },
+    {
+     "period": "2033",
+     "abs": -15.096,
+     "pct": -13.0875
+    },
+    {
+     "period": "2034",
+     "abs": -14.572,
+     "pct": -12.5855
+    },
+    {
+     "period": "2035",
+     "abs": -14.08,
+     "pct": -12.1045
+    }
+   ]
+  },
+  {
+   "id": "ssi",
+   "group": "programs",
+   "label": "Supplemental Security Income",
+   "unit": "usd_bn",
+   "period_type": "fiscal_year_us",
+   "variable": "proj_mand_ssi_timing_adj",
+   "datasets": {
+    "old": "budget/ten_year_budget/annual_fy_2025-01",
+    "new": "budget/ten_year_budget/annual_fy_2026-02"
+   },
+   "note": "Fiscal years, $ billion, adjusted for shifts in payment dates (the only version CBO published for both baselines).",
+   "old": [
+    {
+     "period": "2025",
+     "value": 64.87,
+     "estimate_type": null
+    },
+    {
+     "period": "2026",
+     "value": 66.63,
+     "estimate_type": null
+    },
+    {
+     "period": "2027",
+     "value": 68.64,
+     "estimate_type": null
+    },
+    {
+     "period": "2028",
+     "value": 70.711,
+     "estimate_type": null
+    },
+    {
+     "period": "2029",
+     "value": 72.839,
+     "estimate_type": null
+    },
+    {
+     "period": "2030",
+     "value": 75.12,
+     "estimate_type": null
+    },
+    {
+     "period": "2031",
+     "value": 77.4,
+     "estimate_type": null
+    },
+    {
+     "period": "2032",
+     "value": 79.68,
+     "estimate_type": null
+    },
+    {
+     "period": "2033",
+     "value": 81.984,
+     "estimate_type": null
+    },
+    {
+     "period": "2034",
+     "value": 84.132,
+     "estimate_type": null
+    },
+    {
+     "period": "2035",
+     "value": 87.064,
+     "estimate_type": null
+    }
+   ],
+   "new": [
+    {
+     "period": "2025",
+     "value": 64.64,
+     "estimate_type": null
+    },
+    {
+     "period": "2026",
+     "value": 66.52,
+     "estimate_type": null
+    },
+    {
+     "period": "2027",
+     "value": 68.5,
+     "estimate_type": null
+    },
+    {
+     "period": "2028",
+     "value": 70.54,
+     "estimate_type": null
+    },
+    {
+     "period": "2029",
+     "value": 72.73,
+     "estimate_type": null
+    },
+    {
+     "period": "2030",
+     "value": 75.2,
+     "estimate_type": null
+    },
+    {
+     "period": "2031",
+     "value": 77.61,
+     "estimate_type": null
+    },
+    {
+     "period": "2032",
+     "value": 80.14,
+     "estimate_type": null
+    },
+    {
+     "period": "2033",
+     "value": 82.759,
+     "estimate_type": null
+    },
+    {
+     "period": "2034",
+     "value": 85.293,
+     "estimate_type": null
+    },
+    {
+     "period": "2035",
+     "value": 88.088,
+     "estimate_type": null
+    },
+    {
+     "period": "2036",
+     "value": 91.02,
+     "estimate_type": null
+    }
+   ],
+   "change": [
+    {
+     "period": "2025",
+     "abs": -0.23,
+     "pct": -0.3546
+    },
+    {
+     "period": "2026",
+     "abs": -0.11,
+     "pct": -0.1651
+    },
+    {
+     "period": "2027",
+     "abs": -0.14,
+     "pct": -0.204
+    },
+    {
+     "period": "2028",
+     "abs": -0.171,
+     "pct": -0.2418
+    },
+    {
+     "period": "2029",
+     "abs": -0.109,
+     "pct": -0.1496
+    },
+    {
+     "period": "2030",
+     "abs": 0.08,
+     "pct": 0.1065
+    },
+    {
+     "period": "2031",
+     "abs": 0.21,
+     "pct": 0.2713
+    },
+    {
+     "period": "2032",
+     "abs": 0.46,
+     "pct": 0.5773
+    },
+    {
+     "period": "2033",
+     "abs": 0.775,
+     "pct": 0.9453
+    },
+    {
+     "period": "2034",
+     "abs": 1.161,
+     "pct": 1.38
+    },
+    {
+     "period": "2035",
+     "abs": 1.024,
+     "pct": 1.1761
+    }
+   ]
+  },
+  {
+   "id": "unemployment",
+   "group": "programs",
+   "label": "Unemployment compensation",
+   "unit": "usd_bn",
+   "period_type": "fiscal_year_us",
+   "variable": "proj_mand_unemployment_timing_adj",
+   "datasets": {
+    "old": "budget/ten_year_budget/annual_fy_2025-01",
+    "new": "budget/ten_year_budget/annual_fy_2026-02"
+   },
+   "note": "Fiscal years, $ billion, adjusted for shifts in payment dates (the only version CBO published for both baselines).",
+   "old": [
+    {
+     "period": "2025",
+     "value": 43.156,
+     "estimate_type": null
+    },
+    {
+     "period": "2026",
+     "value": 46.904,
+     "estimate_type": null
+    },
+    {
+     "period": "2027",
+     "value": 48.618,
+     "estimate_type": null
+    },
+    {
+     "period": "2028",
+     "value": 50.016,
+     "estimate_type": null
+    },
+    {
+     "period": "2029",
+     "value": 51.252,
+     "estimate_type": null
+    },
+    {
+     "period": "2030",
+     "value": 52.607,
+     "estimate_type": null
+    },
+    {
+     "period": "2031",
+     "value": 52.779,
+     "estimate_type": null
+    },
+    {
+     "period": "2032",
+     "value": 54.479,
+     "estimate_type": null
+    },
+    {
+     "period": "2033",
+     "value": 56.115,
+     "estimate_type": null
+    },
+    {
+     "period": "2034",
+     "value": 57.764,
+     "estimate_type": null
+    },
+    {
+     "period": "2035",
+     "value": 59.441,
+     "estimate_type": null
+    }
+   ],
+   "new": [
+    {
+     "period": "2025",
+     "value": 38.735,
+     "estimate_type": null
+    },
+    {
+     "period": "2026",
+     "value": 44.704,
+     "estimate_type": null
+    },
+    {
+     "period": "2027",
+     "value": 47.247,
+     "estimate_type": null
+    },
+    {
+     "period": "2028",
+     "value": 48.276,
+     "estimate_type": null
+    },
+    {
+     "period": "2029",
+     "value": 48.942,
+     "estimate_type": null
+    },
+    {
+     "period": "2030",
+     "value": 49.013,
+     "estimate_type": null
+    },
+    {
+     "period": "2031",
+     "value": 50.319,
+     "estimate_type": null
+    },
+    {
+     "period": "2032",
+     "value": 51.778,
+     "estimate_type": null
+    },
+    {
+     "period": "2033",
+     "value": 53.263,
+     "estimate_type": null
+    },
+    {
+     "period": "2034",
+     "value": 54.763,
+     "estimate_type": null
+    },
+    {
+     "period": "2035",
+     "value": 56.279,
+     "estimate_type": null
+    },
+    {
+     "period": "2036",
+     "value": 57.819,
+     "estimate_type": null
+    }
+   ],
+   "change": [
+    {
+     "period": "2025",
+     "abs": -4.421,
+     "pct": -10.2442
+    },
+    {
+     "period": "2026",
+     "abs": -2.2,
+     "pct": -4.6904
+    },
+    {
+     "period": "2027",
+     "abs": -1.371,
+     "pct": -2.8199
+    },
+    {
+     "period": "2028",
+     "abs": -1.74,
+     "pct": -3.4789
+    },
+    {
+     "period": "2029",
+     "abs": -2.31,
+     "pct": -4.5071
+    },
+    {
+     "period": "2030",
+     "abs": -3.594,
+     "pct": -6.8318
+    },
+    {
+     "period": "2031",
+     "abs": -2.46,
+     "pct": -4.6609
+    },
+    {
+     "period": "2032",
+     "abs": -2.701,
+     "pct": -4.9579
+    },
+    {
+     "period": "2033",
+     "abs": -2.852,
+     "pct": -5.0824
+    },
+    {
+     "period": "2034",
+     "abs": -3.001,
+     "pct": -5.1953
+    },
+    {
+     "period": "2035",
+     "abs": -3.162,
+     "pct": -5.3196
+    }
+   ]
+  },
+  {
+   "id": "cpi_u",
+   "group": "prices",
+   "label": "CPI-U",
+   "unit": "index",
+   "period_type": "calendar_year",
+   "variable": "cpiu",
+   "datasets": {
+    "old": "economic/economic_projections/calendar_2025-01",
+    "new": "economic/economic_projections/calendar_2026-02"
+   },
+   "note": "Calendar-year average of the monthly index (1982-84 = 100).",
+   "old": [
+    {
+     "period": "2025",
+     "value": 320.618,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2026",
+     "value": 328.446,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2027",
+     "value": 336.05,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2028",
+     "value": 343.636,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2029",
+     "value": 351.341,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2030",
+     "value": 359.203,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2031",
+     "value": 367.238,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2032",
+     "value": 375.461,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2033",
+     "value": 383.883,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2034",
+     "value": 392.507,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2035",
+     "value": 401.339,
+     "estimate_type": "projected"
+    }
+   ],
+   "new": [
+    {
+     "period": "2025",
+     "value": 322.378,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2026",
+     "value": 331.807,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2027",
+     "value": 340.26,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2028",
+     "value": 348.295,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2029",
+     "value": 356.264,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2030",
+     "value": 364.328,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2031",
+     "value": 372.557,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2032",
+     "value": 380.967,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2033",
+     "value": 389.564,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2034",
+     "value": 398.355,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2035",
+     "value": 407.346,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2036",
+     "value": 416.542,
+     "estimate_type": "projected"
+    }
+   ],
+   "change": [
+    {
+     "period": "2025",
+     "abs": 1.76,
+     "pct": 0.5489
+    },
+    {
+     "period": "2026",
+     "abs": 3.361,
+     "pct": 1.0233
+    },
+    {
+     "period": "2027",
+     "abs": 4.21,
+     "pct": 1.2528
+    },
+    {
+     "period": "2028",
+     "abs": 4.659,
+     "pct": 1.3558
+    },
+    {
+     "period": "2029",
+     "abs": 4.923,
+     "pct": 1.4012
+    },
+    {
+     "period": "2030",
+     "abs": 5.125,
+     "pct": 1.4268
+    },
+    {
+     "period": "2031",
+     "abs": 5.319,
+     "pct": 1.4484
+    },
+    {
+     "period": "2032",
+     "abs": 5.506,
+     "pct": 1.4665
+    },
+    {
+     "period": "2033",
+     "abs": 5.681,
+     "pct": 1.4799
+    },
+    {
+     "period": "2034",
+     "abs": 5.848,
+     "pct": 1.4899
+    },
+    {
+     "period": "2035",
+     "abs": 6.007,
+     "pct": 1.4967
+    }
+   ]
+  },
+  {
+   "id": "chained_cpi_u",
+   "group": "prices",
+   "label": "Chained CPI-U",
+   "unit": "index",
+   "period_type": "calendar_year",
+   "variable": "chained_cpiu",
+   "datasets": {
+    "old": "economic/economic_projections/calendar_2025-01",
+    "new": "economic/economic_projections/calendar_2026-02"
+   },
+   "note": "Calendar-year average of the monthly index (December 1999 = 100).",
+   "old": [
+    {
+     "period": "2025",
+     "value": 177.871,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2026",
+     "value": 181.648,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2027",
+     "value": 185.284,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2028",
+     "value": 188.945,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2029",
+     "value": 192.677,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2030",
+     "value": 196.489,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2031",
+     "value": 200.379,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2032",
+     "value": 204.353,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2033",
+     "value": 208.411,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2034",
+     "value": 212.557,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2035",
+     "value": 216.792,
+     "estimate_type": "projected"
+    }
+   ],
+   "new": [
+    {
+     "period": "2025",
+     "value": 178.522,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2026",
+     "value": 183.112,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2027",
+     "value": 187.212,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2028",
+     "value": 191.088,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2029",
+     "value": 194.917,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2030",
+     "value": 198.775,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2031",
+     "value": 202.695,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2032",
+     "value": 206.688,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2033",
+     "value": 210.759,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2034",
+     "value": 214.912,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2035",
+     "value": 219.152,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2036",
+     "value": 223.479,
+     "estimate_type": "projected"
+    }
+   ],
+   "change": [
+    {
+     "period": "2025",
+     "abs": 0.651,
+     "pct": 0.366
+    },
+    {
+     "period": "2026",
+     "abs": 1.464,
+     "pct": 0.806
+    },
+    {
+     "period": "2027",
+     "abs": 1.928,
+     "pct": 1.0406
+    },
+    {
+     "period": "2028",
+     "abs": 2.143,
+     "pct": 1.1342
+    },
+    {
+     "period": "2029",
+     "abs": 2.24,
+     "pct": 1.1626
+    },
+    {
+     "period": "2030",
+     "abs": 2.286,
+     "pct": 1.1634
+    },
+    {
+     "period": "2031",
+     "abs": 2.316,
+     "pct": 1.1558
+    },
+    {
+     "period": "2032",
+     "abs": 2.335,
+     "pct": 1.1426
+    },
+    {
+     "period": "2033",
+     "abs": 2.348,
+     "pct": 1.1266
+    },
+    {
+     "period": "2034",
+     "abs": 2.355,
+     "pct": 1.1079
+    },
+    {
+     "period": "2035",
+     "abs": 2.36,
+     "pct": 1.0886
+    }
+   ]
+  },
+  {
+   "id": "wages",
+   "group": "income",
+   "label": "Wages and salaries",
+   "unit": "usd_bn",
+   "period_type": "calendar_year",
+   "variable": "rev_iit_wages",
+   "datasets": {
+    "old": "budget/revenue_detail/annual_cy_iit_2025-01",
+    "new": "budget/revenue_detail/annual_cy_iit_2026-02"
+   },
+   "note": "Calendar years, $ billion: CBO's projection of the amounts reported on individual income tax returns (its revenue detail tables), not national accounts income. Close to, but not the same as, the policyengine-us calibration values the CBO baseline tracker shows.",
+   "old": [
+    {
+     "period": "2025",
+     "value": 11389.1,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2026",
+     "value": 11910.8,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2027",
+     "value": 12415.0,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2028",
+     "value": 12944.8,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2029",
+     "value": 13479.9,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2030",
+     "value": 14016.3,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2031",
+     "value": 14563.3,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2032",
+     "value": 15128.6,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2033",
+     "value": 15705.0,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2034",
+     "value": 16306.7,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2035",
+     "value": 16926.1,
+     "estimate_type": "projected"
+    }
+   ],
+   "new": [
+    {
+     "period": "2025",
+     "value": 11367.3,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2026",
+     "value": 11843.5,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2027",
+     "value": 12350.9,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2028",
+     "value": 12861.9,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2029",
+     "value": 13377.8,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2030",
+     "value": 13905.4,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2031",
+     "value": 14443.0,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2032",
+     "value": 14985.2,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2033",
+     "value": 15538.3,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2034",
+     "value": 16113.0,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2035",
+     "value": 16708.7,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2036",
+     "value": 17325.9,
+     "estimate_type": "projected"
+    }
+   ],
+   "change": [
+    {
+     "period": "2025",
+     "abs": -21.8,
+     "pct": -0.1914
+    },
+    {
+     "period": "2026",
+     "abs": -67.3,
+     "pct": -0.565
+    },
+    {
+     "period": "2027",
+     "abs": -64.1,
+     "pct": -0.5163
+    },
+    {
+     "period": "2028",
+     "abs": -82.9,
+     "pct": -0.6404
+    },
+    {
+     "period": "2029",
+     "abs": -102.1,
+     "pct": -0.7574
+    },
+    {
+     "period": "2030",
+     "abs": -110.9,
+     "pct": -0.7912
+    },
+    {
+     "period": "2031",
+     "abs": -120.3,
+     "pct": -0.826
+    },
+    {
+     "period": "2032",
+     "abs": -143.4,
+     "pct": -0.9479
+    },
+    {
+     "period": "2033",
+     "abs": -166.7,
+     "pct": -1.0614
+    },
+    {
+     "period": "2034",
+     "abs": -193.7,
+     "pct": -1.1879
+    },
+    {
+     "period": "2035",
+     "abs": -217.4,
+     "pct": -1.2844
+    }
+   ]
+  },
+  {
+   "id": "business_income",
+   "group": "income",
+   "label": "Business income",
+   "unit": "usd_bn",
+   "period_type": "calendar_year",
+   "variable": "rev_iit_business_income",
+   "datasets": {
+    "old": "budget/revenue_detail/annual_cy_iit_2025-01",
+    "new": "budget/revenue_detail/annual_cy_iit_2026-02"
+   },
+   "note": "Calendar years, $ billion: CBO's projection of the amounts reported on individual income tax returns (its revenue detail tables), not national accounts income. Close to, but not the same as, the policyengine-us calibration values the CBO baseline tracker shows. Sole proprietorships, partnerships and S corporations.",
+   "old": [
+    {
+     "period": "2025",
+     "value": 1867.8,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2026",
+     "value": 1929.3,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2027",
+     "value": 1983.2,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2028",
+     "value": 1994.8,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2029",
+     "value": 2021.8,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2030",
+     "value": 2061.8,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2031",
+     "value": 2112.9,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2032",
+     "value": 2171.2,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2033",
+     "value": 2232.1,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2034",
+     "value": 2320.3,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2035",
+     "value": 2412.4,
+     "estimate_type": "projected"
+    }
+   ],
+   "new": [
+    {
+     "period": "2025",
+     "value": 1805.6,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2026",
+     "value": 1919.9,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2027",
+     "value": 2025.2,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2028",
+     "value": 2068.7,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2029",
+     "value": 2207.1,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2030",
+     "value": 2307.9,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2031",
+     "value": 2408.8,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2032",
+     "value": 2509.8,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2033",
+     "value": 2610.2,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2034",
+     "value": 2715.0,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2035",
+     "value": 2825.2,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2036",
+     "value": 2935.0,
+     "estimate_type": "projected"
+    }
+   ],
+   "change": [
+    {
+     "period": "2025",
+     "abs": -62.2,
+     "pct": -3.3301
+    },
+    {
+     "period": "2026",
+     "abs": -9.4,
+     "pct": -0.4872
+    },
+    {
+     "period": "2027",
+     "abs": 42.0,
+     "pct": 2.1178
+    },
+    {
+     "period": "2028",
+     "abs": 73.9,
+     "pct": 3.7046
+    },
+    {
+     "period": "2029",
+     "abs": 185.3,
+     "pct": 9.1651
+    },
+    {
+     "period": "2030",
+     "abs": 246.1,
+     "pct": 11.9362
+    },
+    {
+     "period": "2031",
+     "abs": 295.9,
+     "pct": 14.0044
+    },
+    {
+     "period": "2032",
+     "abs": 338.6,
+     "pct": 15.5951
+    },
+    {
+     "period": "2033",
+     "abs": 378.1,
+     "pct": 16.9392
+    },
+    {
+     "period": "2034",
+     "abs": 394.7,
+     "pct": 17.0107
+    },
+    {
+     "period": "2035",
+     "abs": 412.8,
+     "pct": 17.1116
+    }
+   ]
+  },
+  {
+   "id": "capital_gains",
+   "group": "income",
+   "label": "Capital gains",
+   "unit": "usd_bn",
+   "period_type": "calendar_year",
+   "variable": "rev_iit_capital_gain_loss",
+   "datasets": {
+    "old": "budget/revenue_detail/annual_cy_iit_2025-01",
+    "new": "budget/revenue_detail/annual_cy_iit_2026-02"
+   },
+   "note": "Calendar years, $ billion: CBO's projection of the amounts reported on individual income tax returns (its revenue detail tables), not national accounts income. Close to, but not the same as, the policyengine-us calibration values the CBO baseline tracker shows. Net capital gains less deductible losses.",
+   "old": [
+    {
+     "period": "2025",
+     "value": 1451.0,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2026",
+     "value": 1411.3,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2027",
+     "value": 1373.9,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2028",
+     "value": 1375.5,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2029",
+     "value": 1402.4,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2030",
+     "value": 1442.3,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2031",
+     "value": 1490.0,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2032",
+     "value": 1543.8,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2033",
+     "value": 1601.2,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2034",
+     "value": 1661.7,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2035",
+     "value": 1724.6,
+     "estimate_type": "projected"
+    }
+   ],
+   "new": [
+    {
+     "period": "2025",
+     "value": 1639.5,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2026",
+     "value": 1703.5,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2027",
+     "value": 1644.2,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2028",
+     "value": 1558.8,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2029",
+     "value": 1532.8,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2030",
+     "value": 1542.2,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2031",
+     "value": 1572.9,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2032",
+     "value": 1615.5,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2033",
+     "value": 1666.3,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2034",
+     "value": 1724.1,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2035",
+     "value": 1786.6,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2036",
+     "value": 1851.5,
+     "estimate_type": "projected"
+    }
+   ],
+   "change": [
+    {
+     "period": "2025",
+     "abs": 188.5,
+     "pct": 12.991
+    },
+    {
+     "period": "2026",
+     "abs": 292.2,
+     "pct": 20.7043
+    },
+    {
+     "period": "2027",
+     "abs": 270.3,
+     "pct": 19.6739
+    },
+    {
+     "period": "2028",
+     "abs": 183.3,
+     "pct": 13.3261
+    },
+    {
+     "period": "2029",
+     "abs": 130.4,
+     "pct": 9.2983
+    },
+    {
+     "period": "2030",
+     "abs": 99.9,
+     "pct": 6.9264
+    },
+    {
+     "period": "2031",
+     "abs": 82.9,
+     "pct": 5.5638
+    },
+    {
+     "period": "2032",
+     "abs": 71.7,
+     "pct": 4.6444
+    },
+    {
+     "period": "2033",
+     "abs": 65.1,
+     "pct": 4.0657
+    },
+    {
+     "period": "2034",
+     "abs": 62.4,
+     "pct": 3.7552
+    },
+    {
+     "period": "2035",
+     "abs": 62.0,
+     "pct": 3.595
+    }
+   ]
+  },
+  {
+   "id": "interest_dividends",
+   "group": "income",
+   "label": "Taxable interest and ordinary dividends",
+   "unit": "usd_bn",
+   "period_type": "calendar_year",
+   "variable": "rev_iit_interest_dividends",
+   "datasets": {
+    "old": "budget/revenue_detail/annual_cy_iit_2025-01",
+    "new": "budget/revenue_detail/annual_cy_iit_2026-02"
+   },
+   "note": "Calendar years, $ billion: CBO's projection of the amounts reported on individual income tax returns (its revenue detail tables), not national accounts income. Close to, but not the same as, the policyengine-us calibration values the CBO baseline tracker shows.",
+   "old": [
+    {
+     "period": "2025",
+     "value": 336.8,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2026",
+     "value": 349.4,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2027",
+     "value": 367.7,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2028",
+     "value": 396.7,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2029",
+     "value": 424.5,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2030",
+     "value": 436.9,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2031",
+     "value": 448.7,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2032",
+     "value": 462.9,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2033",
+     "value": 472.9,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2034",
+     "value": 484.7,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2035",
+     "value": 494.9,
+     "estimate_type": "projected"
+    }
+   ],
+   "new": [
+    {
+     "period": "2025",
+     "value": 323.9,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2026",
+     "value": 356.5,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2027",
+     "value": 381.7,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2028",
+     "value": 415.7,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2029",
+     "value": 448.3,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2030",
+     "value": 462.5,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2031",
+     "value": 476.4,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2032",
+     "value": 492.2,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2033",
+     "value": 504.5,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2034",
+     "value": 517.8,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2035",
+     "value": 527.4,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2036",
+     "value": 535.1,
+     "estimate_type": "projected"
+    }
+   ],
+   "change": [
+    {
+     "period": "2025",
+     "abs": -12.9,
+     "pct": -3.8302
+    },
+    {
+     "period": "2026",
+     "abs": 7.1,
+     "pct": 2.0321
+    },
+    {
+     "period": "2027",
+     "abs": 14.0,
+     "pct": 3.8075
+    },
+    {
+     "period": "2028",
+     "abs": 19.0,
+     "pct": 4.7895
+    },
+    {
+     "period": "2029",
+     "abs": 23.8,
+     "pct": 5.6066
+    },
+    {
+     "period": "2030",
+     "abs": 25.6,
+     "pct": 5.8595
+    },
+    {
+     "period": "2031",
+     "abs": 27.7,
+     "pct": 6.1734
+    },
+    {
+     "period": "2032",
+     "abs": 29.3,
+     "pct": 6.3297
+    },
+    {
+     "period": "2033",
+     "abs": 31.6,
+     "pct": 6.6822
+    },
+    {
+     "period": "2034",
+     "abs": 33.1,
+     "pct": 6.829
+    },
+    {
+     "period": "2035",
+     "abs": 32.5,
+     "pct": 6.567
+    }
+   ]
+  },
+  {
+   "id": "qualified_dividends",
+   "group": "income",
+   "label": "Qualified dividends",
+   "unit": "usd_bn",
+   "period_type": "calendar_year",
+   "variable": "rev_iit_qualified_dividends",
+   "datasets": {
+    "old": "budget/revenue_detail/annual_cy_iit_2025-01",
+    "new": "budget/revenue_detail/annual_cy_iit_2026-02"
+   },
+   "note": "Calendar years, $ billion: CBO's projection of the amounts reported on individual income tax returns (its revenue detail tables), not national accounts income. Close to, but not the same as, the policyengine-us calibration values the CBO baseline tracker shows.",
+   "old": [
+    {
+     "period": "2025",
+     "value": 358.8,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2026",
+     "value": 379.6,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2027",
+     "value": 395.5,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2028",
+     "value": 410.1,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2029",
+     "value": 426.8,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2030",
+     "value": 454.9,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2031",
+     "value": 482.9,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2032",
+     "value": 510.0,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2033",
+     "value": 536.4,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2034",
+     "value": 562.0,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2035",
+     "value": 586.9,
+     "estimate_type": "projected"
+    }
+   ],
+   "new": [
+    {
+     "period": "2025",
+     "value": 364.3,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2026",
+     "value": 387.7,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2027",
+     "value": 388.1,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2028",
+     "value": 387.9,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2029",
+     "value": 387.2,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2030",
+     "value": 405.2,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2031",
+     "value": 428.8,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2032",
+     "value": 455.3,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2033",
+     "value": 483.2,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2034",
+     "value": 511.3,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2035",
+     "value": 539.8,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2036",
+     "value": 567.2,
+     "estimate_type": "projected"
+    }
+   ],
+   "change": [
+    {
+     "period": "2025",
+     "abs": 5.5,
+     "pct": 1.5329
+    },
+    {
+     "period": "2026",
+     "abs": 8.1,
+     "pct": 2.1338
+    },
+    {
+     "period": "2027",
+     "abs": -7.4,
+     "pct": -1.871
+    },
+    {
+     "period": "2028",
+     "abs": -22.2,
+     "pct": -5.4133
+    },
+    {
+     "period": "2029",
+     "abs": -39.6,
+     "pct": -9.2784
+    },
+    {
+     "period": "2030",
+     "abs": -49.7,
+     "pct": -10.9255
+    },
+    {
+     "period": "2031",
+     "abs": -54.1,
+     "pct": -11.2031
+    },
+    {
+     "period": "2032",
+     "abs": -54.7,
+     "pct": -10.7255
+    },
+    {
+     "period": "2033",
+     "abs": -53.2,
+     "pct": -9.918
+    },
+    {
+     "period": "2034",
+     "abs": -50.7,
+     "pct": -9.0214
+    },
+    {
+     "period": "2035",
+     "abs": -47.1,
+     "pct": -8.0252
+    }
+   ]
+  },
+  {
+   "id": "pensions",
+   "group": "income",
+   "label": "Taxable pensions and annuities",
+   "unit": "usd_bn",
+   "period_type": "calendar_year",
+   "variable": "rev_iit_pensions",
+   "datasets": {
+    "old": "budget/revenue_detail/annual_cy_iit_2025-01",
+    "new": "budget/revenue_detail/annual_cy_iit_2026-02"
+   },
+   "note": "Calendar years, $ billion: CBO's projection of the amounts reported on individual income tax returns (its revenue detail tables), not national accounts income. Close to, but not the same as, the policyengine-us calibration values the CBO baseline tracker shows.",
+   "old": [
+    {
+     "period": "2025",
+     "value": 1746.6,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2026",
+     "value": 1843.4,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2027",
+     "value": 1914.0,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2028",
+     "value": 1975.6,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2029",
+     "value": 2043.2,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2030",
+     "value": 2116.7,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2031",
+     "value": 2198.0,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2032",
+     "value": 2286.3,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2033",
+     "value": 2373.8,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2034",
+     "value": 2467.7,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2035",
+     "value": 2571.4,
+     "estimate_type": "projected"
+    }
+   ],
+   "new": [
+    {
+     "period": "2025",
+     "value": 1818.9,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2026",
+     "value": 1981.4,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2027",
+     "value": 2053.2,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2028",
+     "value": 2076.7,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2029",
+     "value": 2096.6,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2030",
+     "value": 2121.0,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2031",
+     "value": 2164.4,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2032",
+     "value": 2221.5,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2033",
+     "value": 2287.2,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2034",
+     "value": 2364.7,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2035",
+     "value": 2452.5,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2036",
+     "value": 2543.6,
+     "estimate_type": "projected"
+    }
+   ],
+   "change": [
+    {
+     "period": "2025",
+     "abs": 72.3,
+     "pct": 4.1395
+    },
+    {
+     "period": "2026",
+     "abs": 138.0,
+     "pct": 7.4862
+    },
+    {
+     "period": "2027",
+     "abs": 139.2,
+     "pct": 7.2727
+    },
+    {
+     "period": "2028",
+     "abs": 101.1,
+     "pct": 5.1174
+    },
+    {
+     "period": "2029",
+     "abs": 53.4,
+     "pct": 2.6135
+    },
+    {
+     "period": "2030",
+     "abs": 4.3,
+     "pct": 0.2031
+    },
+    {
+     "period": "2031",
+     "abs": -33.6,
+     "pct": -1.5287
+    },
+    {
+     "period": "2032",
+     "abs": -64.8,
+     "pct": -2.8343
+    },
+    {
+     "period": "2033",
+     "abs": -86.6,
+     "pct": -3.6482
+    },
+    {
+     "period": "2034",
+     "abs": -103.0,
+     "pct": -4.1739
+    },
+    {
+     "period": "2035",
+     "abs": -118.9,
+     "pct": -4.6239
+    }
+   ]
+  },
+  {
+   "id": "taxable_social_security",
+   "group": "income",
+   "label": "Taxable Social Security benefits",
+   "unit": "usd_bn",
+   "period_type": "calendar_year",
+   "variable": "rev_iit_ss_benefits",
+   "datasets": {
+    "old": "budget/revenue_detail/annual_cy_iit_2025-01",
+    "new": "budget/revenue_detail/annual_cy_iit_2026-02"
+   },
+   "note": "Calendar years, $ billion: CBO's projection of the amounts reported on individual income tax returns (its revenue detail tables), not national accounts income. Close to, but not the same as, the policyengine-us calibration values the CBO baseline tracker shows.",
+   "old": [
+    {
+     "period": "2025",
+     "value": 651.9,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2026",
+     "value": 699.6,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2027",
+     "value": 743.6,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2028",
+     "value": 791.2,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2029",
+     "value": 845.2,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2030",
+     "value": 899.8,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2031",
+     "value": 950.7,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2032",
+     "value": 1007.6,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2033",
+     "value": 1068.6,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2034",
+     "value": 1132.1,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2035",
+     "value": 1194.9,
+     "estimate_type": "projected"
+    }
+   ],
+   "new": [
+    {
+     "period": "2025",
+     "value": 657.8,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2026",
+     "value": 713.0,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2027",
+     "value": 761.7,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2028",
+     "value": 808.1,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2029",
+     "value": 858.5,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2030",
+     "value": 907.7,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2031",
+     "value": 952.5,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2032",
+     "value": 1005.0,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2033",
+     "value": 1062.2,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2034",
+     "value": 1121.5,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2035",
+     "value": 1184.6,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2036",
+     "value": 1247.7,
+     "estimate_type": "projected"
+    }
+   ],
+   "change": [
+    {
+     "period": "2025",
+     "abs": 5.9,
+     "pct": 0.905
+    },
+    {
+     "period": "2026",
+     "abs": 13.4,
+     "pct": 1.9154
+    },
+    {
+     "period": "2027",
+     "abs": 18.1,
+     "pct": 2.4341
+    },
+    {
+     "period": "2028",
+     "abs": 16.9,
+     "pct": 2.136
+    },
+    {
+     "period": "2029",
+     "abs": 13.3,
+     "pct": 1.5736
+    },
+    {
+     "period": "2030",
+     "abs": 7.9,
+     "pct": 0.878
+    },
+    {
+     "period": "2031",
+     "abs": 1.8,
+     "pct": 0.1893
+    },
+    {
+     "period": "2032",
+     "abs": -2.6,
+     "pct": -0.258
+    },
+    {
+     "period": "2033",
+     "abs": -6.4,
+     "pct": -0.5989
+    },
+    {
+     "period": "2034",
+     "abs": -10.6,
+     "pct": -0.9363
+    },
+    {
+     "period": "2035",
+     "abs": -10.3,
+     "pct": -0.862
+    }
+   ]
+  },
+  {
+   "id": "other_income",
+   "group": "income",
+   "label": "Other income",
+   "unit": "usd_bn",
+   "period_type": "calendar_year",
+   "variable": "rev_iit_other_income",
+   "datasets": {
+    "old": "budget/revenue_detail/annual_cy_iit_2025-01",
+    "new": "budget/revenue_detail/annual_cy_iit_2026-02"
+   },
+   "note": "Calendar years, $ billion: CBO's projection of the amounts reported on individual income tax returns (its revenue detail tables), not national accounts income. Close to, but not the same as, the policyengine-us calibration values the CBO baseline tracker shows.",
+   "old": [
+    {
+     "period": "2025",
+     "value": 30.2,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2026",
+     "value": 32.4,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2027",
+     "value": 87.0,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2028",
+     "value": 88.6,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2029",
+     "value": 12.7,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2030",
+     "value": 11.5,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2031",
+     "value": 10.4,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2032",
+     "value": 9.3,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2033",
+     "value": 8.6,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2034",
+     "value": 7.3,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2035",
+     "value": 4.4,
+     "estimate_type": "projected"
+    }
+   ],
+   "new": [
+    {
+     "period": "2025",
+     "value": 26.7,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2026",
+     "value": 79.3,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2027",
+     "value": 84.3,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2028",
+     "value": 87.3,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2029",
+     "value": 93.9,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2030",
+     "value": 96.8,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2031",
+     "value": 42.2,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2032",
+     "value": 43.3,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2033",
+     "value": 44.3,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2034",
+     "value": 45.4,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2035",
+     "value": 46.5,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2036",
+     "value": 44.8,
+     "estimate_type": "projected"
+    }
+   ],
+   "change": [
+    {
+     "period": "2025",
+     "abs": -3.5,
+     "pct": -11.5894
+    },
+    {
+     "period": "2026",
+     "abs": 46.9,
+     "pct": 144.7531
+    },
+    {
+     "period": "2027",
+     "abs": -2.7,
+     "pct": -3.1034
+    },
+    {
+     "period": "2028",
+     "abs": -1.3,
+     "pct": -1.4673
+    },
+    {
+     "period": "2029",
+     "abs": 81.2,
+     "pct": 639.3701
+    },
+    {
+     "period": "2030",
+     "abs": 85.3,
+     "pct": 741.7391
+    },
+    {
+     "period": "2031",
+     "abs": 31.8,
+     "pct": 305.7692
+    },
+    {
+     "period": "2032",
+     "abs": 34.0,
+     "pct": 365.5914
+    },
+    {
+     "period": "2033",
+     "abs": 35.7,
+     "pct": 415.1163
+    },
+    {
+     "period": "2034",
+     "abs": 38.1,
+     "pct": 521.9178
+    },
+    {
+     "period": "2035",
+     "abs": 42.1,
+     "pct": 956.8182
+    }
+   ]
+  },
+  {
+   "id": "statutory_adjustments",
+   "group": "income",
+   "label": "Above-the-line deductions",
+   "unit": "usd_bn",
+   "period_type": "calendar_year",
+   "variable": "rev_iit_statutory_adjustments",
+   "datasets": {
+    "old": "budget/revenue_detail/annual_cy_iit_2025-01",
+    "new": "budget/revenue_detail/annual_cy_iit_2026-02"
+   },
+   "note": "Calendar years, $ billion: CBO's projection of the amounts reported on individual income tax returns (its revenue detail tables), not national accounts income. Close to, but not the same as, the policyengine-us calibration values the CBO baseline tracker shows. Statutory adjustments to income.",
+   "old": [
+    {
+     "period": "2025",
+     "value": 168.0,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2026",
+     "value": 177.0,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2027",
+     "value": 184.0,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2028",
+     "value": 191.0,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2029",
+     "value": 199.0,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2030",
+     "value": 207.0,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2031",
+     "value": 215.0,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2032",
+     "value": 225.0,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2033",
+     "value": 233.0,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2034",
+     "value": 243.0,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2035",
+     "value": 253.0,
+     "estimate_type": "projected"
+    }
+   ],
+   "new": [
+    {
+     "period": "2025",
+     "value": 166.1,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2026",
+     "value": 174.5,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2027",
+     "value": 182.5,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2028",
+     "value": 190.4,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2029",
+     "value": 199.3,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2030",
+     "value": 207.8,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2031",
+     "value": 216.5,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2032",
+     "value": 225.9,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2033",
+     "value": 234.5,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2034",
+     "value": 243.5,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2035",
+     "value": 253.5,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2036",
+     "value": 263.2,
+     "estimate_type": "projected"
+    }
+   ],
+   "change": [
+    {
+     "period": "2025",
+     "abs": -1.9,
+     "pct": -1.131
+    },
+    {
+     "period": "2026",
+     "abs": -2.5,
+     "pct": -1.4124
+    },
+    {
+     "period": "2027",
+     "abs": -1.5,
+     "pct": -0.8152
+    },
+    {
+     "period": "2028",
+     "abs": -0.6,
+     "pct": -0.3141
+    },
+    {
+     "period": "2029",
+     "abs": 0.3,
+     "pct": 0.1508
+    },
+    {
+     "period": "2030",
+     "abs": 0.8,
+     "pct": 0.3865
+    },
+    {
+     "period": "2031",
+     "abs": 1.5,
+     "pct": 0.6977
+    },
+    {
+     "period": "2032",
+     "abs": 0.9,
+     "pct": 0.4
+    },
+    {
+     "period": "2033",
+     "abs": 1.5,
+     "pct": 0.6438
+    },
+    {
+     "period": "2034",
+     "abs": 0.5,
+     "pct": 0.2058
+    },
+    {
+     "period": "2035",
+     "abs": 0.5,
+     "pct": 0.1976
+    }
+   ]
+  },
+  {
+   "id": "agi",
+   "group": "income",
+   "label": "Adjusted gross income",
+   "unit": "usd_bn",
+   "period_type": "calendar_year",
+   "variable": "rev_iit_agi",
+   "datasets": {
+    "old": "budget/revenue_detail/annual_cy_iit_2025-01",
+    "new": "budget/revenue_detail/annual_cy_iit_2026-02"
+   },
+   "note": "Calendar years, $ billion: CBO's projection of the amounts reported on individual income tax returns (its revenue detail tables), not national accounts income. Close to, but not the same as, the policyengine-us calibration values the CBO baseline tracker shows.",
+   "old": [
+    {
+     "period": "2025",
+     "value": 17664.342,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2026",
+     "value": 18378.709,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2027",
+     "value": 19095.999,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2028",
+     "value": 19786.421,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2029",
+     "value": 20457.344,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2030",
+     "value": 21233.112,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2031",
+     "value": 22041.746,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2032",
+     "value": 22895.19,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2033",
+     "value": 23765.454,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2034",
+     "value": 24700.059,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2035",
+     "value": 25662.882,
+     "estimate_type": "projected"
+    }
+   ],
+   "new": [
+    {
+     "period": "2025",
+     "value": 17837.9,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2026",
+     "value": 18810.4,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2027",
+     "value": 19506.7,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2028",
+     "value": 20074.8,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2029",
+     "value": 20802.9,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2030",
+     "value": 21540.9,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2031",
+     "value": 22272.4,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2032",
+     "value": 23101.9,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2033",
+     "value": 23961.7,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2034",
+     "value": 24869.3,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2035",
+     "value": 25817.9,
+     "estimate_type": "projected"
+    },
+    {
+     "period": "2036",
+     "value": 26787.8,
+     "estimate_type": "projected"
+    }
+   ],
+   "change": [
+    {
+     "period": "2025",
+     "abs": 173.558,
+     "pct": 0.9825
+    },
+    {
+     "period": "2026",
+     "abs": 431.691,
+     "pct": 2.3489
+    },
+    {
+     "period": "2027",
+     "abs": 410.701,
+     "pct": 2.1507
+    },
+    {
+     "period": "2028",
+     "abs": 288.379,
+     "pct": 1.4575
+    },
+    {
+     "period": "2029",
+     "abs": 345.556,
+     "pct": 1.6892
+    },
+    {
+     "period": "2030",
+     "abs": 307.788,
+     "pct": 1.4496
+    },
+    {
+     "period": "2031",
+     "abs": 230.654,
+     "pct": 1.0464
+    },
+    {
+     "period": "2032",
+     "abs": 206.71,
+     "pct": 0.9029
+    },
+    {
+     "period": "2033",
+     "abs": 196.246,
+     "pct": 0.8258
+    },
+    {
+     "period": "2034",
+     "abs": 169.241,
+     "pct": 0.6852
+    },
+    {
+     "period": "2035",
+     "abs": 155.018,
+     "pct": 0.6041
+    }
+   ]
+  }
+ ],
+ "convention_check": {
+  "note": "cbo-data's ten-year budget counts Fannie Mae and Freddie Mac in mandatory outlays; eval-projections lists them on their own line and leaves them out of its totals. With that line added back to outlays (and so taken off the balance), the two repos' revenue, outlays and deficit agree in every year of both baselines.",
+  "max_abs_gap": 0.0,
+  "rows": [
+   {
+    "baseline": "2025-01",
+    "period": "2025",
+    "eval_projections_deficit": -1871.831,
+    "eval_projections_fannie_freddie": -6.58,
+    "cbo_data_deficit": -1865.251,
+    "deficit_gap": -0.0,
+    "outlays_gap": 0.0,
+    "revenue_gap": 0.0
+   },
+   {
+    "baseline": "2025-01",
+    "period": "2026",
+    "eval_projections_deficit": -1709.089,
+    "eval_projections_fannie_freddie": 4.169,
+    "cbo_data_deficit": -1713.258,
+    "deficit_gap": 0.0,
+    "outlays_gap": 0.0,
+    "revenue_gap": 0.0
+   },
+   {
+    "baseline": "2025-01",
+    "period": "2027",
+    "eval_projections_deficit": -1680.7,
+    "eval_projections_fannie_freddie": 6.242,
+    "cbo_data_deficit": -1686.942,
+    "deficit_gap": 0.0,
+    "outlays_gap": 0.0,
+    "revenue_gap": 0.0
+   },
+   {
+    "baseline": "2025-01",
+    "period": "2028",
+    "eval_projections_deficit": -1903.926,
+    "eval_projections_fannie_freddie": 6.85,
+    "cbo_data_deficit": -1910.776,
+    "deficit_gap": -0.0,
+    "outlays_gap": 0.0,
+    "revenue_gap": 0.0
+   },
+   {
+    "baseline": "2025-01",
+    "period": "2029",
+    "eval_projections_deficit": -1931.362,
+    "eval_projections_fannie_freddie": 6.906,
+    "cbo_data_deficit": -1938.268,
+    "deficit_gap": 0.0,
+    "outlays_gap": -0.0,
+    "revenue_gap": 0.0
+   },
+   {
+    "baseline": "2025-01",
+    "period": "2030",
+    "eval_projections_deficit": -2132.618,
+    "eval_projections_fannie_freddie": 7.103,
+    "cbo_data_deficit": -2139.721,
+    "deficit_gap": -0.0,
+    "outlays_gap": 0.0,
+    "revenue_gap": -0.0
+   },
+   {
+    "baseline": "2025-01",
+    "period": "2031",
+    "eval_projections_deficit": -2225.188,
+    "eval_projections_fannie_freddie": 7.598,
+    "cbo_data_deficit": -2232.786,
+    "deficit_gap": 0.0,
+    "outlays_gap": 0.0,
+    "revenue_gap": 0.0
+   },
+   {
+    "baseline": "2025-01",
+    "period": "2032",
+    "eval_projections_deficit": -2362.472,
+    "eval_projections_fannie_freddie": 8.11,
+    "cbo_data_deficit": -2370.582,
+    "deficit_gap": 0.0,
+    "outlays_gap": 0.0,
+    "revenue_gap": 0.0
+   },
+   {
+    "baseline": "2025-01",
+    "period": "2033",
+    "eval_projections_deficit": -2626.989,
+    "eval_projections_fannie_freddie": 10.31,
+    "cbo_data_deficit": -2637.299,
+    "deficit_gap": 0.0,
+    "outlays_gap": -0.0,
+    "revenue_gap": 0.0
+   },
+   {
+    "baseline": "2025-01",
+    "period": "2034",
+    "eval_projections_deficit": -2585.557,
+    "eval_projections_fannie_freddie": 11.693,
+    "cbo_data_deficit": -2597.25,
+    "deficit_gap": 0.0,
+    "outlays_gap": -0.0,
+    "revenue_gap": -0.0
+   },
+   {
+    "baseline": "2025-01",
+    "period": "2035",
+    "eval_projections_deficit": -2518.547,
+    "eval_projections_fannie_freddie": 12.831,
+    "cbo_data_deficit": -2531.378,
+    "deficit_gap": 0.0,
+    "outlays_gap": -0.0,
+    "revenue_gap": 0.0
+   },
+   {
+    "baseline": "2026-02",
+    "period": "2026",
+    "eval_projections_deficit": -1859.16,
+    "eval_projections_fannie_freddie": -6.457,
+    "cbo_data_deficit": -1852.703,
+    "deficit_gap": 0.0,
+    "outlays_gap": 0.0,
+    "revenue_gap": 0.0
+   },
+   {
+    "baseline": "2026-02",
+    "period": "2027",
+    "eval_projections_deficit": -1883.267,
+    "eval_projections_fannie_freddie": 3.936,
+    "cbo_data_deficit": -1887.203,
+    "deficit_gap": 0.0,
+    "outlays_gap": 0.0,
+    "revenue_gap": 0.0
+   },
+   {
+    "baseline": "2026-02",
+    "period": "2028",
+    "eval_projections_deficit": -2075.275,
+    "eval_projections_fannie_freddie": 4.383,
+    "cbo_data_deficit": -2079.658,
+    "deficit_gap": 0.0,
+    "outlays_gap": 0.0,
+    "revenue_gap": 0.0
+   },
+   {
+    "baseline": "2026-02",
+    "period": "2029",
+    "eval_projections_deficit": -2014.344,
+    "eval_projections_fannie_freddie": 5.371,
+    "cbo_data_deficit": -2019.715,
+    "deficit_gap": 0.0,
+    "outlays_gap": 0.0,
+    "revenue_gap": 0.0
+   },
+   {
+    "baseline": "2026-02",
+    "period": "2030",
+    "eval_projections_deficit": -2193.929,
+    "eval_projections_fannie_freddie": 6.713,
+    "cbo_data_deficit": -2200.642,
+    "deficit_gap": 0.0,
+    "outlays_gap": 0.0,
+    "revenue_gap": 0.0
+   },
+   {
+    "baseline": "2026-02",
+    "period": "2031",
+    "eval_projections_deficit": -2278.039,
+    "eval_projections_fannie_freddie": 7.656,
+    "cbo_data_deficit": -2285.695,
+    "deficit_gap": 0.0,
+    "outlays_gap": 0.0,
+    "revenue_gap": 0.0
+   },
+   {
+    "baseline": "2026-02",
+    "period": "2032",
+    "eval_projections_deficit": -2431.437,
+    "eval_projections_fannie_freddie": 7.981,
+    "cbo_data_deficit": -2439.418,
+    "deficit_gap": 0.0,
+    "outlays_gap": 0.0,
+    "revenue_gap": 0.0
+   },
+   {
+    "baseline": "2026-02",
+    "period": "2033",
+    "eval_projections_deficit": -2770.255,
+    "eval_projections_fannie_freddie": 10.48,
+    "cbo_data_deficit": -2780.735,
+    "deficit_gap": 0.0,
+    "outlays_gap": 0.0,
+    "revenue_gap": 0.0
+   },
+   {
+    "baseline": "2026-02",
+    "period": "2034",
+    "eval_projections_deficit": -2807.346,
+    "eval_projections_fannie_freddie": 11.154,
+    "cbo_data_deficit": -2818.5,
+    "deficit_gap": 0.0,
+    "outlays_gap": 0.0,
+    "revenue_gap": 0.0
+   },
+   {
+    "baseline": "2026-02",
+    "period": "2035",
+    "eval_projections_deficit": -2766.892,
+    "eval_projections_fannie_freddie": 12.142,
+    "cbo_data_deficit": -2779.034,
+    "deficit_gap": -0.0,
+    "outlays_gap": 0.0,
+    "revenue_gap": 0.0
+   },
+   {
+    "baseline": "2026-02",
+    "period": "2036",
+    "eval_projections_deficit": -3102.467,
+    "eval_projections_fannie_freddie": 12.92,
+    "cbo_data_deficit": -3115.387,
+    "deficit_gap": 0.0,
+    "outlays_gap": 0.0,
+    "revenue_gap": 0.0
+   }
+  ]
+ },
+ "revision_check": {
+  "note": "The deficit's revision equals CBO's own total change in the deficit since the previous baseline (chg_deficit_net_total).",
+  "rows": [
+   {
+    "period": "2026",
+    "computed": 139.445,
+    "cbo": 139.445,
+    "gap": 0.0
+   },
+   {
+    "period": "2027",
+    "computed": 200.261,
+    "cbo": 200.261,
+    "gap": 0.0
+   },
+   {
+    "period": "2028",
+    "computed": 168.882,
+    "cbo": 168.882,
+    "gap": 0.0
+   },
+   {
+    "period": "2029",
+    "computed": 81.447,
+    "cbo": 81.447,
+    "gap": 0.0
+   },
+   {
+    "period": "2030",
+    "computed": 60.921,
+    "cbo": 60.921,
+    "gap": 0.0
+   },
+   {
+    "period": "2031",
+    "computed": 52.909,
+    "cbo": 52.909,
+    "gap": 0.0
+   },
+   {
+    "period": "2032",
+    "computed": 68.836,
+    "cbo": 68.836,
+    "gap": 0.0
+   },
+   {
+    "period": "2033",
+    "computed": 143.436,
+    "cbo": 143.436,
+    "gap": 0.0
+   },
+   {
+    "period": "2034",
+    "computed": 221.25,
+    "cbo": 221.25,
+    "gap": 0.0
+   },
+   {
+    "period": "2035",
+    "computed": 247.656,
+    "cbo": 247.656,
+    "gap": 0.0
+   }
+  ]
+ },
+ "source": {
+  "repo": "US-CBO/cbo-data",
+  "commit": "c22d416f24055a05cbdf0b49dde4b99f66be66e2",
+  "url": "https://github.com/US-CBO/cbo-data/tree/c22d416f24055a05cbdf0b49dde4b99f66be66e2/data"
+ },
+ "credit": {
+  "text": "Based on the CBO baseline tracker by Max Ghenis and Pavel Makarchuk",
+  "url": "https://cbo-baseline-tracker.vercel.app",
+  "repo": "https://github.com/PolicyEngine/cbo-baseline-tracker"
+ },
+ "licence": "Public domain (US Government work, 17 U.S.C. 105)",
+ "source_files": [
+  {
+   "name": "US-CBO/cbo-data data/budget/ten_year_budget/annual_fy_2025-01.csv",
+   "sha256": "183d904b2c562ba565a9a679735549877bfa26e042f18656dbd0f1103d889843",
+   "publication": "US-CBO/cbo-data at c22d416f2405"
+  },
+  {
+   "name": "US-CBO/cbo-data data/budget/ten_year_budget/annual_fy_2026-02.csv",
+   "sha256": "6a2d727e70fb53512e45afdcc8d145f7dc952b2d4e87ca03591cb4e5bd63f0db",
+   "publication": "US-CBO/cbo-data at c22d416f2405"
+  },
+  {
+   "name": "US-CBO/cbo-data data/economic/economic_projections/calendar_2025-01.csv",
+   "sha256": "dfe6699335b84dfaaca1ae92ee2671b4e1ed766cf0e7eedfc780897c1ee653e4",
+   "publication": "US-CBO/cbo-data at c22d416f2405"
+  },
+  {
+   "name": "US-CBO/cbo-data data/economic/economic_projections/calendar_2026-02.csv",
+   "sha256": "6b54df40058d206247e78fadfe5ebd11e02ae29efd2f0e1a4a86b6767c9ca559",
+   "publication": "US-CBO/cbo-data at c22d416f2405"
+  },
+  {
+   "name": "US-CBO/cbo-data data/budget/revenue_detail/annual_cy_iit_2025-01.csv",
+   "sha256": "62428a585f85a5a61bbd2573f7200934909dd512c191daac1bd1e1944b32ae55",
+   "publication": "US-CBO/cbo-data at c22d416f2405"
+  },
+  {
+   "name": "US-CBO/cbo-data data/budget/revenue_detail/annual_cy_iit_2026-02.csv",
+   "sha256": "18fa9e57a67009f2c704659cae31eca382eb03a77a86eb7191bb9b313b2cccf6",
+   "publication": "US-CBO/cbo-data at c22d416f2405"
+  }
+ ],
+ "content_hash": "sha256:44a61855eb984b6e53b08f6ae874d33e4ecd9934fb97edf6becc9b094b963bce",
+ "generated_at": "2026-12-18T08:14:10Z"
+}

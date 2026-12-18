@@ -40,7 +40,26 @@ def cmd_fetch(args) -> int:
     return 0
 
 
+def cmd_build_us(args) -> int:
+    """The US files (public/data/us) from CBO's repos at pinned commits."""
+    from .sources.cbo import CboDataError
+    from .us_build import build_us
+
+    fetcher = Fetcher(max_age=args.max_age, offline=args.offline)
+    try:
+        report = build_us(fetcher)
+    except CboDataError as error:
+        print("ERROR", error)
+        return 1
+    print(f"{len(report.changed)} file(s) changed")
+    for path in report.changed:
+        print("  ", path)
+    return 0
+
+
 def cmd_build(args) -> int:
+    if getattr(args, "country", "uk") == "us":
+        return cmd_build_us(args)
     from .build import build_all, read_json
     from .calendar import build_calendar
     from .fetch import add_first_published, fetch_all
@@ -147,6 +166,12 @@ def main(argv: list[str] | None = None) -> int:
             p.add_argument("--only", help="comma-separated series ids")
         p.add_argument("--today", help="override today's date (YYYY-MM-DD)")
         if name == "build":
+            p.add_argument(
+                "--country",
+                choices=["uk", "us"],
+                default="uk",
+                help="uk (default) or us (CBO's repos -> public/data/us)",
+            )
             p.add_argument(
                 "--summary",
                 help="write a JSON run summary here (used by the refresh workflow)",

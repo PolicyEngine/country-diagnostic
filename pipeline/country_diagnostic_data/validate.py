@@ -27,7 +27,7 @@ from jsonschema import Draft202012Validator
 
 from . import periods
 from . import registry as reg
-from .paths import OBR_INPUTS, PUBLIC_DATA, REPO_ROOT, SCHEMAS_DIR
+from .paths import OBR_INPUTS, PUBLIC_DATA, REPO_ROOT, SCHEMAS_DIR, US_PUBLIC_DATA
 
 ALL_CHECKS = ["schema", "sanity-bounds", "stale-data"]
 DATA_PREFIX = "public/data/"
@@ -43,6 +43,18 @@ SCHEMA_FOR = {
 }
 DIR_SCHEMA = {"series": "series", "heatmap": "heatmap", "vintages": "vintages"}
 BINARY = {"all-data.xlsx", "all-data.csv.zip"}
+# The US files (public/data/us), each with its own schema where its shape
+# differs from the UK file of the same name
+US_SCHEMA_FOR = {
+    "manifest.json": "us_manifest",
+    "cbo_baseline_changes.json": "cbo_baseline_changes",
+}
+US_REQUIRED = [
+    "manifest.json",
+    "cbo_baseline_changes.json",
+    "vintages/deficit.json",
+    "vintages/debt.json",
+]
 
 
 def _schema(name: str) -> Draft202012Validator:
@@ -51,7 +63,11 @@ def _schema(name: str) -> Draft202012Validator:
     )
 
 
-def check_schema(data_dir: Path = PUBLIC_DATA) -> list[str]:
+def check_schema(
+    data_dir: Path = PUBLIC_DATA, us_dir: Path | None = US_PUBLIC_DATA
+) -> list[str]:
+    """Every UK file (and, unless ``us_dir`` is None, every US file) against
+    its schema."""
     errors = []
     validators: dict[str, Draft202012Validator] = {}
     for path in sorted(data_dir.rglob("*")):
@@ -78,6 +94,38 @@ def check_schema(data_dir: Path = PUBLIC_DATA) -> list[str]:
                 f"{rel}: {'/'.join(map(str, e.absolute_path))}: {e.message[:200]}"
             )
     for required in ["manifest.json", "dials.json", "calendar.json", *BINARY]:
+        if not (data_dir / required).exists():
+            errors.append(f"{required}: missing")
+    if us_dir is not None and us_dir.exists():
+        errors += [f"us/{e}" for e in check_us_schema(us_dir, validators)]
+    return errors
+
+
+def check_us_schema(
+    data_dir: Path = US_PUBLIC_DATA, validators: dict | None = None
+) -> list[str]:
+    """The US files (public/data/us) against their schemas."""
+    errors = []
+    validators = {} if validators is None else validators
+    for path in sorted(data_dir.rglob("*")):
+        if path.is_dir():
+            continue
+        rel = path.relative_to(data_dir)
+        name = US_SCHEMA_FOR.get(rel.as_posix()) or (
+            DIR_SCHEMA.get(rel.parts[0]) if len(rel.parts) == 2 else None
+        )
+        if path.suffix != ".json" or name is None:
+            errors.append(f"{rel}: no schema for this file")
+            continue
+        v = validators.setdefault(name, _schema(name))
+        for e in sorted(
+            v.iter_errors(json.loads(path.read_text())),
+            key=lambda e: list(e.absolute_path),
+        )[:5]:
+            errors.append(
+                f"{rel}: {'/'.join(map(str, e.absolute_path))}: {e.message[:200]}"
+            )
+    for required in US_REQUIRED:
         if not (data_dir / required).exists():
             errors.append(f"{required}: missing")
     return errors

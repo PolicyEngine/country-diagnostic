@@ -10,7 +10,9 @@
         "gdp_level",
         "cpi",
         "unemployment",
-        "psnb"
+        "psnb",
+        "deficit",
+        "debt"
       ]
     },
     "label": {
@@ -19,7 +21,8 @@
     "unit": {
       "enum": [
         "percent",
-        "gbp_bn"
+        "gbp_bn",
+        "usd_bn"
       ]
     },
     "unit_label": {
@@ -44,7 +47,8 @@
     "period_type": {
       "enum": [
         "calendar_year",
-        "fiscal_year"
+        "fiscal_year",
+        "fiscal_year_us"
       ]
     },
     "outturn": {
@@ -118,13 +122,15 @@
           "publisher": {
             "enum": [
               "OBR",
-              "HM Treasury"
+              "HM Treasury",
+              "CBO"
             ]
           },
           "source": {
             "enum": [
               "database",
-              "efo_tables"
+              "efo_tables",
+              "eval_projections"
             ]
           },
           "anchor_year": {
