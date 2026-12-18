@@ -17,7 +17,7 @@ from datetime import date
 
 from ..fetch import Fetched
 from ..http import FetchError
-from . import bea, bls, census, fed, files, nyfed, treasury
+from . import bea, bls, breadth, census, fed, files, fred, nyfed, regional, treasury
 from .paths import US_DATA
 from .registry import USRegistry, required_key
 
@@ -82,36 +82,57 @@ def fetch_all(
     # BLS: one batch for every series, window by committed history
     bls_series = by_kind.get("bls", [])
     if bls_series:
-        ids = [s.source["series_id"] for s in bls_series]
+        # Series with committed history ask for the last two years; new ones
+        # backfill. Two batches, so one new id does not make every BLS series
+        # backfill (the keyless API allows 25 queries a day).
+        for history in (True, False):
+            batch = [s for s in bls_series if _has_history(s.id) is history]
+            if not batch:
+                continue
 
-        def run_bls():
-            history = all(_has_history(s.id) for s in bls_series)
-            start, end = bls.default_window(today, history)
-            data = bls.fetch_api(fetcher, ids, start, end, notes)
-            for s in bls_series:
-                raw = data.get(s.source["series_id"])
-                if raw is None:
-                    out[s.id] = Fetched(
-                        status="failed", error="series missing from the BLS response"
-                    )
-                    continue
-                obs, annual = bls.parse_api_series(raw)
-                ok(s.id, obs, {"annual": annual, "window": [start, end]})
+            def run_bls(batch=batch, history=history):
+                start, end = bls.default_window(today, history)
+                data = bls.fetch_api(
+                    fetcher, [s.source["series_id"] for s in batch], start, end, notes
+                )
+                for s in batch:
+                    raw = data.get(s.source["series_id"])
+                    if raw is None:
+                        out[s.id] = Fetched(
+                            status="failed",
+                            error="series missing from the BLS response",
+                        )
+                        continue
+                    obs, annual = bls.parse_api_series(raw)
+                    ok(s.id, obs, {"annual": annual, "window": [start, end]})
 
-        guarded([s.id for s in bls_series], run_bls)
+            guarded([s.id for s in batch], run_bls)
 
-    # BEA flat files
+    # BEA flat files (the breadth rows read the PCE detail in the monthly file)
+    breadth_series = by_kind.get("bea_breadth", [])
     for freq in ("M", "Q"):
         group = [s for s in by_kind.get("bea", []) if s.source["file"] == freq]
-        if not group:
+        extra = breadth_series if freq == "M" else []
+        if not group and not extra:
             continue
 
-        def run_bea(group=group, freq=freq):
-            data = bea.fetch(fetcher, freq, {s.source["series_id"] for s in group})
+        def run_bea(group=group, freq=freq, extra=extra):
+            cats = breadth.categories() if extra else []
+            data = bea.fetch(
+                fetcher,
+                freq,
+                {s.source["series_id"] for s in group} | breadth.wanted(cats),
+            )
             for s in group:
                 ok(s.id, data.get(s.source["series_id"], []))
+            for s in extra:
+                ok(
+                    s.id,
+                    breadth.compute(data, cats, s.source["measure"]),
+                    {"categories": len(cats)},
+                )
 
-        guarded([s.id for s in group], run_bea)
+        guarded([s.id for s in group + extra], run_bea)
 
     # Federal Reserve Board zips (one per release)
     fed_series = by_kind.get("fed", [])
@@ -170,6 +191,10 @@ def fetch_all(
         "census_bfs": lambda s: files.fetch_bfs(fetcher, s.source["bfs_series"]),
         "umich": lambda s: files.fetch_umich(fetcher, s.source["column"]),
         "pmms": lambda s: files.fetch_pmms(fetcher, s.source["column"], today),
+        "regional": lambda s: regional.fetch(fetcher, s),
+        "fred": lambda s: fred.fetch(
+            fetcher, s.source["series_id"], s.source.get("monthly", "first"), today
+        ),
         "census_api": lambda s: census.fetch(
             fetcher, s.source["program"], s.source["category"], s.source["data_type"]
         ),

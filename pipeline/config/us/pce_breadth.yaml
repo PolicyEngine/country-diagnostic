@@ -1,0 +1,223 @@
+# PCE categories for the inflation-breadth rows (us/breadth.py): the lowest-level lines of
+# NIPA Table 2.4.4U (price indexes) with their Table 2.4.5U nominal-spending codes, read from the
+# indentation of BEA's Section2All_xls.xlsx (U20404-A, published 25 Nov 2026). Left out: lines
+# 369 and after (addenda), 'Less:' lines, the gross output and sales of nonprofit institutions
+# (final consumption expenditures of NPISH) and net expenditures abroad, and lines 157-158 (no monthly nominal
+# spending; line 159 carries tenant rent including landlord durables). 214 categories, 97.8% of
+# PCE in October 2026.
+source: "https://apps.bea.gov/national/Release/XLS/Underlying/Section2All_xls.xlsx"
+categories:
+- {line: 7, price: DNDCRG, nominal: DNDCRC, label: "New domestic autos"}
+- {line: 8, price: DNFCRG, nominal: DNFCRC, label: "New foreign autos"}
+- {line: 10, price: IA001081, nominal: LA001081, label: "New domestic light trucks"}
+- {line: 11, price: IA001083, nominal: LA001083, label: "New foreign light trucks"}
+- {line: 14, price: DNETRG, nominal: DNETRC, label: "Net transactions in used autos"}
+- {line: 15, price: DMARRG, nominal: DMARRC, label: "Used auto margin"}
+- {line: 16, price: DREERG, nominal: DREERC, label: "Employee reimbursement"}
+- {line: 18, price: DUTNRG, nominal: DUTNRC, label: "Net transactions in used trucks"}
+- {line: 19, price: DUTMRG, nominal: DUTMRC, label: "Used truck margin"}
+- {line: 21, price: DTATRG, nominal: DTATRC, label: "Tires"}
+- {line: 22, price: DPAARG, nominal: DPAARC, label: "Accessories and parts"}
+- {line: 25, price: DFNRRG, nominal: DFNRRC, label: "Furniture"}
+- {line: 26, price: DCLFRG, nominal: DCLFRC, label: "Clocks, lamps, lighting fixtures, and other household decorative items"}
+- {line: 27, price: DFLRRG, nominal: DFLRRC, label: "Carpets and other floor coverings"}
+- {line: 28, price: DWCTRG, nominal: DWCTRC, label: "Window coverings"}
+- {line: 30, price: DMHARG, nominal: DMHARC, label: "Major household appliances"}
+- {line: 31, price: DSEARG, nominal: DSEARC, label: "Small electric household appliances"}
+- {line: 33, price: DCHNRG, nominal: DCHNRC, label: "Dishes and flatware"}
+- {line: 34, price: DNECRG, nominal: DNECRC, label: "Nonelectric cookware and tableware"}
+- {line: 36, price: DHDWRG, nominal: DHDWRC, label: "Tools, hardware, and supplies"}
+- {line: 37, price: DLWNRG, nominal: DLWNRC, label: "Outdoor equipment and supplies"}
+- {line: 41, price: DTVSRG, nominal: DTVSRC, label: "Televisions"}
+- {line: 42, price: DOVARG, nominal: DOVARC, label: "Other video equipment"}
+- {line: 43, price: DAUDRG, nominal: DAUDRC, label: "Audio equipment"}
+- {line: 45, price: DRTDRG, nominal: DRTDRC, label: "Audio discs, tapes, vinyl, and permanent digital downloads"}
+- {line: 46, price: DOVERG, nominal: DOVERC, label: "Video discs, tapes, and permanent digital downloads"}
+- {line: 47, price: DCAMRG, nominal: DCAMRC, label: "Photographic equipment"}
+- {line: 49, price: DCPPRG, nominal: DCPPRC, label: "Personal computers/tablets and peripheral equipment"}
+- {line: 50, price: DCPSRG, nominal: DCPSRC, label: "Computer software and accessories"}
+- {line: 51, price: DOIPRG, nominal: DOIPRC, label: "Calculators, typewriters, and other information processing equipment"}
+- {line: 52, price: DSPGRG, nominal: DSPGRC, label: "Sporting equipment, supplies, guns, and ammunition (part of 80)"}
+- {line: 54, price: DMCYRG, nominal: DMCYRC, label: "Motorcycles"}
+- {line: 55, price: DBCYRG, nominal: DBCYRC, label: "Bicycles and accessories"}
+- {line: 57, price: DBOARG, nominal: DBOARC, label: "Pleasure boats"}
+- {line: 58, price: DAIRRG, nominal: DAIRRC, label: "Pleasure aircraft"}
+- {line: 59, price: DREVRG, nominal: DREVRC, label: "Other recreational vehicles"}
+- {line: 60, price: DRBKRG, nominal: DRBKRC, label: "Recreational books (part of 90)"}
+- {line: 61, price: DMSCRG, nominal: DMSCRC, label: "Musical instruments (part of 80)"}
+- {line: 64, price: DJLYRG, nominal: DJLYRC, label: "Jewelry"}
+- {line: 65, price: DWTCRG, nominal: DWTCRC, label: "Watches"}
+- {line: 67, price: DTMERG, nominal: DTMERC, label: "Therapeutic medical equipment"}
+- {line: 68, price: DEYERG, nominal: DEYERC, label: "Corrective eyeglasses and contact lenses"}
+- {line: 69, price: DEBKRG, nominal: DEBKRC, label: "Educational books (96)"}
+- {line: 70, price: DLUGRG, nominal: DLUGRC, label: "Luggage and similar personal items (part of 119)"}
+- {line: 71, price: DTCERG, nominal: DTCERC, label: "Telephone and related communication equipment"}
+- {line: 77, price: DGRARG, nominal: DGRARC, label: "Cereals"}
+- {line: 78, price: DBAKRG, nominal: DBAKRC, label: "Bakery products"}
+- {line: 80, price: DBEERG, nominal: DBEERC, label: "Beef and veal"}
+- {line: 81, price: DPORRG, nominal: DPORRC, label: "Pork"}
+- {line: 82, price: DMEARG, nominal: DMEARC, label: "Other meats"}
+- {line: 83, price: DPOURG, nominal: DPOURC, label: "Poultry"}
+- {line: 84, price: DFISRG, nominal: DFISRC, label: "Fish and seafood"}
+- {line: 86, price: DMILRG, nominal: DMILRC, label: "Fresh milk"}
+- {line: 87, price: DDAIRG, nominal: DDAIRC, label: "Processed dairy products"}
+- {line: 88, price: DGGSRG, nominal: DGGSRC, label: "Eggs"}
+- {line: 89, price: DFATRG, nominal: DFATRC, label: "Fats and oils"}
+- {line: 91, price: DFRURG, nominal: DFRURC, label: "Fruit (fresh)"}
+- {line: 92, price: DVEGRG, nominal: DVEGRC, label: "Vegetables (fresh)"}
+- {line: 93, price: DPFVRG, nominal: DPFVRC, label: "Processed fruits and vegetables"}
+- {line: 94, price: DSWERG, nominal: DSWERC, label: "Sugar and sweets"}
+- {line: 95, price: DOFDRG, nominal: DOFDRC, label: "Food products, not elsewhere classified"}
+- {line: 97, price: DCTMRG, nominal: DCTMRC, label: "Coffee, tea, and other beverage materials"}
+- {line: 98, price: DJNBRG, nominal: DJNBRC, label: "Mineral waters, soft drinks, and vegetable juices"}
+- {line: 100, price: DLIQRG, nominal: DLIQRC, label: "Spirits"}
+- {line: 101, price: DWINRG, nominal: DWINRC, label: "Wine"}
+- {line: 102, price: DMLTRG, nominal: DMLTRC, label: "Beer"}
+- {line: 103, price: DFFDRG, nominal: DFFDRC, label: "Food produced and consumed on farms (6)"}
+- {line: 106, price: DWGCRG, nominal: DWGCRC, label: "Women's and girls' clothing (10)"}
+- {line: 107, price: DMBCRG, nominal: DMBCRC, label: "Men's and boys' clothing (11)"}
+- {line: 108, price: DCICRG, nominal: DCICRC, label: "Children's and infants' clothing (12)"}
+- {line: 110, price: DCSMRG, nominal: DCSMRC, label: "Clothing materials"}
+- {line: 111, price: DMICRG, nominal: DMICRC, label: "Standard clothing issued to military personnel"}
+- {line: 112, price: DSHURG, nominal: DSHURC, label: "Shoes and other footwear"}
+- {line: 115, price: DGASRG, nominal: DGASRC, label: "Gasoline and other motor fuel"}
+- {line: 116, price: DLUBRG, nominal: DLUBRC, label: "Lubricants and fluids"}
+- {line: 118, price: DOILRG, nominal: DOILRC, label: "Fuel oil"}
+- {line: 119, price: DLPFRG, nominal: DLPFRC, label: "Other fuels"}
+- {line: 123, price: DRXDRG, nominal: DRXDRC, label: "Prescription drugs"}
+- {line: 124, price: DNRDRG, nominal: DNRDRC, label: "Nonprescription drugs"}
+- {line: 125, price: DOMPRG, nominal: DOMPRC, label: "Other medical products"}
+- {line: 127, price: DDOLRG, nominal: DDOLRC, label: "Games, toys, and hobbies"}
+- {line: 128, price: DPRPRG, nominal: DPRPRC, label: "Pets and related products"}
+- {line: 129, price: DFLORG, nominal: DFLORC, label: "Flowers, seeds, and potted plants"}
+- {line: 130, price: DFLMRG, nominal: DFLMRC, label: "Film and photographic supplies"}
+- {line: 132, price: DCLERG, nominal: DCLERC, label: "Household cleaning products"}
+- {line: 133, price: DPAPRG, nominal: DPAPRC, label: "Household paper products"}
+- {line: 134, price: DLINRG, nominal: DLINRC, label: "Household linens"}
+- {line: 135, price: DSEWRG, nominal: DSEWRC, label: "Sewing items"}
+- {line: 136, price: DMHPRG, nominal: DMHPRC, label: "Miscellaneous household products"}
+- {line: 138, price: DOPHRG, nominal: DOPHRC, label: "Hair, dental, shaving, and miscellaneous personal care products except electrical products"}
+- {line: 139, price: DCOSRG, nominal: DCOSRC, label: "Cosmetic / perfumes / bath / nail preparations and implements"}
+- {line: 140, price: DEAPRG, nominal: DEAPRC, label: "Electric appliances for personal care"}
+- {line: 141, price: DTOBRG, nominal: DTOBRC, label: "Tobacco (127)"}
+- {line: 143, price: DMAGRG, nominal: DMAGRC, label: "Newspapers and periodicals"}
+- {line: 144, price: DSTYRG, nominal: DSTYRC, label: "Stationery and miscellaneous printed materials"}
+- {line: 155, price: DTMHRG, nominal: DTMHRC, label: "Tenant-occupied mobile homes"}
+- {line: 159, price: IA000630, nominal: LA000630, label: "Tenant-occupied, including landlord durables"}
+- {line: 161, price: DOMHRG, nominal: DOMHRC, label: "Owner-occupied mobile homes"}
+- {line: 162, price: DOSTRG, nominal: DOSTRC, label: "Owner-occupied stationary homes"}
+- {line: 163, price: DFARRG, nominal: DFARRC, label: "Rental value of farm dwellings (22)"}
+- {line: 164, price: DGRHRG, nominal: DGRHRC, label: "Group housing (23)"}
+- {line: 167, price: DWSMRG, nominal: DWSMRC, label: "Water supply and sewage maintenance"}
+- {line: 168, price: DREFRG, nominal: DREFRC, label: "Garbage and trash collection"}
+- {line: 170, price: DELCRG, nominal: DELCRC, label: "Electricity (27)"}
+- {line: 171, price: DGHERG, nominal: DGHERC, label: "Natural gas (28)"}
+- {line: 174, price: DPHYRG, nominal: DPHYRC, label: "Physician services (44)"}
+- {line: 175, price: DDENRG, nominal: DDENRC, label: "Dental services (45)"}
+- {line: 177, price: DHHCRG, nominal: DHHCRC, label: "Home health care"}
+- {line: 178, price: DMLBRG, nominal: DMLBRC, label: "Medical laboratories"}
+- {line: 180, price: DOMSRG, nominal: DOMSRC, label: "Specialty outpatient care facilities and health and allied services"}
+- {line: 181, price: DOMORG, nominal: DOMORC, label: "All other professional medical services"}
+- {line: 184, price: DNPHRG, nominal: DNPHRC, label: "Nonprofit hospitals' services to households"}
+- {line: 185, price: DFPHRG, nominal: DFPHRC, label: "Proprietary hospitals"}
+- {line: 186, price: DGVHRG, nominal: DGVHRC, label: "Government hospitals"}
+- {line: 188, price: DNPNRG, nominal: DNPNRC, label: "Nonprofit nursing homes' services to households"}
+- {line: 189, price: DFPNRG, nominal: DFPNRC, label: "Proprietary and government nursing homes"}
+- {line: 192, price: DVMRRG, nominal: DVMRRC, label: "Motor vehicle maintenance and repair (60)"}
+- {line: 195, price: DALERG, nominal: DALERC, label: "Auto leasing"}
+- {line: 196, price: DTLERG, nominal: DTLERC, label: "Truck leasing"}
+- {line: 197, price: DMVRRG, nominal: DMVRRC, label: "Motor vehicle rental"}
+- {line: 198, price: DPFTRG, nominal: DPFTRC, label: "Parking fees and tolls"}
+- {line: 201, price: DIRRRG, nominal: DIRRRC, label: "Railway transportation"}
+- {line: 203, price: DIBURG, nominal: DIBURC, label: "Intercity buses"}
+- {line: 204, price: DTAXRG, nominal: DTAXRC, label: "Taxicabs and ride sharing services"}
+- {line: 205, price: DIMTRG, nominal: DIMTRC, label: "Intracity mass transit"}
+- {line: 206, price: DORTRG, nominal: DORTRC, label: "Other road transportation service"}
+- {line: 207, price: DAITRG, nominal: DAITRC, label: "Air transportation (64)"}
+- {line: 208, price: DWATRG, nominal: DWATRC, label: "Water transportation (65)"}
+- {line: 211, price: DMDFRG, nominal: DMDFRC, label: "Membership clubs and participant sports centers"}
+- {line: 212, price: DORSRG, nominal: DORSRC, label: "Amusement parks, campgrounds, and related recreational services"}
+- {line: 214, price: DMOVRG, nominal: DMOVRC, label: "Motion picture theaters"}
+- {line: 215, price: DLIGRG, nominal: DLIGRC, label: "Live entertainment, excluding sports"}
+- {line: 216, price: DSPERG, nominal: DSPERC, label: "Spectator sports"}
+- {line: 217, price: DMUSRG, nominal: DMUSRC, label: "Museums and libraries"}
+- {line: 219, price: DCTVRG, nominal: DCTVRC, label: "Cable, satellite, and other live television services"}
+- {line: 220, price: DFDVRG, nominal: DFDVRC, label: "Photo processing"}
+- {line: 221, price: DPICRG, nominal: DPICRC, label: "Photo studios"}
+- {line: 222, price: DAPIRG, nominal: DAPIRC, label: "Repair and rental of audio-visual, photographic, and information processing equipment"}
+- {line: 224, price: IA000233, nominal: LA000233, label: "Video streaming and rental"}
+- {line: 225, price: IA000232, nominal: LA000232, label: "Audio streaming and radio services (including satellite radio)"}
+- {line: 227, price: DCASRG, nominal: DCASRC, label: "Casino gambling"}
+- {line: 228, price: DLOTRG, nominal: DLOTRC, label: "Lotteries"}
+- {line: 229, price: DPARRG, nominal: DPARRC, label: "Pari-mutuel net receipts"}
+- {line: 231, price: DVETRG, nominal: DVETRC, label: "Veterinary and other services for pets"}
+- {line: 232, price: DHOLRG, nominal: DHOLRC, label: "Package tours"}
+- {line: 233, price: DRRERG, nominal: DRRERC, label: "Maintenance and repair of recreational vehicles and sports equipment"}
+- {line: 239, price: DESLRG, nominal: DESLRC, label: "Elementary and secondary school lunches"}
+- {line: 240, price: DHSLRG, nominal: DHSLRC, label: "Higher education school lunches"}
+- {line: 242, price: DMLSRG, nominal: DMLSRC, label: "Meals at limited service eating places"}
+- {line: 243, price: DMOERG, nominal: DMOERC, label: "Meals at other eating places"}
+- {line: 244, price: DMDPRG, nominal: DMDPRC, label: "Meals at drinking places"}
+- {line: 245, price: DAPMRG, nominal: DAPMRC, label: "Alcohol in purchased meals"}
+- {line: 247, price: DCFDRG, nominal: DCFDRC, label: "Food supplied to civilians"}
+- {line: 248, price: DMFDRG, nominal: DMFDRC, label: "Food supplied to military"}
+- {line: 250, price: DHOTRG, nominal: DHOTRC, label: "Hotels and motels"}
+- {line: 251, price: DSCHRG, nominal: DSCHRC, label: "Housing at schools"}
+- {line: 255, price: DIMCRG, nominal: DIMCRC, label: "Commercial banks"}
+- {line: 256, price: DIMNRG, nominal: DIMNRC, label: "Other depository institutions and regulated investment companies"}
+- {line: 257, price: DPENRG, nominal: DPENRC, label: "Pension funds"}
+- {line: 259, price: DFEERG, nominal: DFEERC, label: "Financial service charges and fees"}
+- {line: 262, price: DDCERG, nominal: DDCERC, label: "Exchange-listed equities"}
+- {line: 263, price: DDCORG, nominal: DDCORC, label: "Other direct commissions"}
+- {line: 265, price: DICVRG, nominal: DICVRC, label: "Over-the-counter equity securities"}
+- {line: 266, price: DICORG, nominal: DICORC, label: "Other imputed commissions"}
+- {line: 267, price: DMUTRG, nominal: DMUTRC, label: "Mutual fund sales charges"}
+- {line: 268, price: DPMIRG, nominal: DPMIRC, label: "Portfolio management and investment advice services"}
+- {line: 269, price: DTRURG, nominal: DTRURC, label: "Trust, fiduciary, and custody activities"}
+- {line: 271, price: DLIFRG, nominal: DLIFRC, label: "Life insurance (110)"}
+- {line: 273, price: DFIPRG, nominal: DFIPRC, label: "Household insurance premiums and premium supplements"}
+- {line: 276, price: DMINRG, nominal: DMINRC, label: "Medical care and hospitalization"}
+- {line: 277, price: DIINRG, nominal: DIINRC, label: "Income loss"}
+- {line: 278, price: DPWCRG, nominal: DPWCRC, label: "Workers' compensation"}
+- {line: 279, price: DTINRG, nominal: DTINRC, label: "Net motor vehicle and other transportation insurance (116)"}
+- {line: 283, price: DLOCRG, nominal: DLOCRC, label: "Land-line telephone services, local charges"}
+- {line: 284, price: DLDTRG, nominal: DLDTRC, label: "Land-line telephone services, long-distance charges"}
+- {line: 285, price: DCELRG, nominal: DCELRC, label: "Cellular telephone services"}
+- {line: 287, price: DPSTRG, nominal: DPSTRC, label: "First-class postal service (by U.S. Postal Service)"}
+- {line: 288, price: DODSRG, nominal: DODSRC, label: "Other delivery services (by non-U.S. postal facilities)"}
+- {line: 289, price: DINTRG, nominal: DINTRC, label: "Internet access (72)"}
+- {line: 292, price: DGEDRG, nominal: DGEDRC, label: "Proprietary and public higher education"}
+- {line: 293, price: DPEDRG, nominal: DPEDRC, label: "Nonprofit private higher education services to households"}
+- {line: 295, price: DESCRG, nominal: DESCRC, label: "Elementary and secondary schools"}
+- {line: 296, price: DNSCRG, nominal: DNSCRC, label: "Day care and nursery schools"}
+- {line: 297, price: DVEDRG, nominal: DVEDRC, label: "Commercial and vocational schools (99)"}
+- {line: 299, price: DGALRG, nominal: DGALRC, label: "Legal services"}
+- {line: 301, price: DTAPRG, nominal: DTAPRC, label: "Tax preparation and other related services"}
+- {line: 302, price: DGENRG, nominal: DGENRC, label: "Employment agency services"}
+- {line: 303, price: DTHERG, nominal: DTHERC, label: "Other personal business services"}
+- {line: 304, price: DUNSRG, nominal: DUNSRC, label: "Labor organization dues"}
+- {line: 305, price: DAXSRG, nominal: DAXSRC, label: "Professional association dues"}
+- {line: 306, price: DFUNRG, nominal: DFUNRC, label: "Funeral and burial services"}
+- {line: 309, price: DBBBRG, nominal: DBBBRC, label: "Hairdressing salons and personal grooming establishments"}
+- {line: 310, price: DMPCRG, nominal: DMPCRC, label: "Miscellaneous personal care services"}
+- {line: 312, price: DDRYRG, nominal: DDRYRC, label: "Laundry and drycleaning services"}
+- {line: 313, price: DLGRRG, nominal: DLGRRC, label: "Clothing repair, rental, and alterations"}
+- {line: 314, price: DSCLRG, nominal: DSCLRC, label: "Repair and hire of footwear"}
+- {line: 316, price: DCHCRG, nominal: DCHCRC, label: "Child care"}
+- {line: 318, price: DELDRG, nominal: DELDRC, label: "Homes for the elderly"}
+- {line: 319, price: DMENRG, nominal: DMENRC, label: "Residential mental health and substance abuse"}
+- {line: 320, price: DFAMRG, nominal: DFAMRC, label: "Individual and family services"}
+- {line: 321, price: DVOCRG, nominal: DVOCRC, label: "Vocational rehabilitation services"}
+- {line: 322, price: DCFORG, nominal: DCFORC, label: "Community food and housing / emergency / other relief services"}
+- {line: 323, price: DSIARG, nominal: DSIARC, label: "Other social assistance, not elsewere classified"}
+- {line: 324, price: DSADRG, nominal: DSADRC, label: "Social advocacy and civic and social organizations"}
+- {line: 325, price: DRELRG, nominal: DRELRC, label: "Religious organizations' services to households"}
+- {line: 326, price: DGIVRG, nominal: DGIVRC, label: "Foundations and grantmaking and giving services to households"}
+- {line: 328, price: DDMSRG, nominal: DDMSRC, label: "Domestic services"}
+- {line: 329, price: DMSERG, nominal: DMSERC, label: "Moving, storage, and freight services"}
+- {line: 330, price: DFRERG, nominal: DFRERC, label: "Repair of furniture, furnishings, and floor coverings"}
+- {line: 331, price: DERERG, nominal: DERERC, label: "Repair of household appliances"}
+- {line: 332, price: DMHSRG, nominal: DMHSRC, label: "Other household services"}
+- {line: 335, price: DAFTRG, nominal: DAFTRC, label: "Passenger fares for foreign travel"}
+- {line: 336, price: DUSTRG, nominal: DUSTRC, label: "U.S. travel outside the United States"}
+- {line: 337, price: DUSSRG, nominal: DUSSRC, label: "U.S. student expenditures"}

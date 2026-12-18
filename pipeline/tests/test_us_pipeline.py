@@ -57,7 +57,7 @@ def test_series_ids_unique_and_tabs_known():
 def test_keyed_series_are_declared():
     r = us_registry.load()
     keyed = {s.id for s in r.series if us_registry.required_key(s)}
-    assert keyed == {"retail_sales", "housing_starts", "new_home_sales"}
+    assert keyed == {"retail_sales"}
 
 
 def test_missing_key_skips_without_a_request(monkeypatch):

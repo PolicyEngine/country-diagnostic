@@ -1,0 +1,760 @@
+{
+ "id": "spf_pce10",
+ "country": "us",
+ "label": "Expected PCE inflation, average over the next 10 years (median, Survey of Professional Forecasters)",
+ "short_label": "SPF 10-year PCE",
+ "unit": "percent",
+ "decimals": 2,
+ "frequency": "Q",
+ "period_convention": "quarter",
+ "tab": "prices",
+ "group": "Expectations detail",
+ "source": {
+  "publisher": "Federal Reserve Bank of Philadelphia",
+  "dataset": "Survey of Professional Forecasters (medianLevel.xlsx, sheet PCE10)",
+  "series_id": "PCE10",
+  "url": "https://www.philadelphiafed.org/-/media/frbp/assets/surveys-and-data/survey-of-professional-forecasters/historical-data/medianlevel.xlsx",
+  "licence": "Federal Reserve Bank of Philadelphia, Survey of Professional Forecasters; terms not read: shown on the page, left out of the all-data downloads"
+ },
+ "release": {
+  "last_release": null,
+  "next_release": null
+ },
+ "typical_lag": "survey published mid-quarter",
+ "transform": "level",
+ "transform_label": "As published",
+ "transformed_unit": "percent",
+ "observations": [
+  {
+   "period": "2007-Q1",
+   "value": 2.0,
+   "label": "survey of 2007-02"
+  },
+  {
+   "period": "2007-Q2",
+   "value": 2.0,
+   "label": "survey of 2007-05"
+  },
+  {
+   "period": "2007-Q3",
+   "value": 2.1,
+   "label": "survey of 2007-08"
+  },
+  {
+   "period": "2007-Q4",
+   "value": 2.1,
+   "label": "survey of 2007-11"
+  },
+  {
+   "period": "2008-Q1",
+   "value": 2.2,
+   "label": "survey of 2008-02"
+  },
+  {
+   "period": "2008-Q2",
+   "value": 2.2,
+   "label": "survey of 2008-05"
+  },
+  {
+   "period": "2008-Q3",
+   "value": 2.2,
+   "label": "survey of 2008-08"
+  },
+  {
+   "period": "2008-Q4",
+   "value": 2.2,
+   "label": "survey of 2008-11"
+  },
+  {
+   "period": "2009-Q1",
+   "value": 2.2,
+   "label": "survey of 2009-02"
+  },
+  {
+   "period": "2009-Q2",
+   "value": 2.275,
+   "label": "survey of 2009-05"
+  },
+  {
+   "period": "2009-Q3",
+   "value": 2.15,
+   "label": "survey of 2009-08"
+  },
+  {
+   "period": "2009-Q4",
+   "value": 2.1,
+   "label": "survey of 2009-11"
+  },
+  {
+   "period": "2010-Q1",
+   "value": 2.1,
+   "label": "survey of 2010-02"
+  },
+  {
+   "period": "2010-Q2",
+   "value": 2.15,
+   "label": "survey of 2010-05"
+  },
+  {
+   "period": "2010-Q3",
+   "value": 2.105,
+   "label": "survey of 2010-08"
+  },
+  {
+   "period": "2010-Q4",
+   "value": 2.0,
+   "label": "survey of 2010-11"
+  },
+  {
+   "period": "2011-Q1",
+   "value": 2.1,
+   "label": "survey of 2011-02"
+  },
+  {
+   "period": "2011-Q2",
+   "value": 2.2692,
+   "label": "survey of 2011-05"
+  },
+  {
+   "period": "2011-Q3",
+   "value": 2.25,
+   "label": "survey of 2011-08"
+  },
+  {
+   "period": "2011-Q4",
+   "value": 2.155,
+   "label": "survey of 2011-11"
+  },
+  {
+   "period": "2012-Q1",
+   "value": 2.15,
+   "label": "survey of 2012-02"
+  },
+  {
+   "period": "2012-Q2",
+   "value": 2.2,
+   "label": "survey of 2012-05"
+  },
+  {
+   "period": "2012-Q3",
+   "value": 2.2,
+   "label": "survey of 2012-08"
+  },
+  {
+   "period": "2012-Q4",
+   "value": 2.1,
+   "label": "survey of 2012-11"
+  },
+  {
+   "period": "2013-Q1",
+   "value": 2.0,
+   "label": "survey of 2013-02"
+  },
+  {
+   "period": "2013-Q2",
+   "value": 2.0,
+   "label": "survey of 2013-05"
+  },
+  {
+   "period": "2013-Q3",
+   "value": 2.0,
+   "label": "survey of 2013-08"
+  },
+  {
+   "period": "2013-Q4",
+   "value": 2.0,
+   "label": "survey of 2013-11"
+  },
+  {
+   "period": "2014-Q1",
+   "value": 2.0,
+   "label": "survey of 2014-02"
+  },
+  {
+   "period": "2014-Q2",
+   "value": 2.0,
+   "label": "survey of 2014-05"
+  },
+  {
+   "period": "2014-Q3",
+   "value": 2.0,
+   "label": "survey of 2014-08"
+  },
+  {
+   "period": "2014-Q4",
+   "value": 2.0,
+   "label": "survey of 2014-11"
+  },
+  {
+   "period": "2015-Q1",
+   "value": 2.0,
+   "label": "survey of 2015-02"
+  },
+  {
+   "period": "2015-Q2",
+   "value": 1.975,
+   "label": "survey of 2015-05"
+  },
+  {
+   "period": "2015-Q3",
+   "value": 2.0,
+   "label": "survey of 2015-08"
+  },
+  {
+   "period": "2015-Q4",
+   "value": 1.9,
+   "label": "survey of 2015-11"
+  },
+  {
+   "period": "2016-Q1",
+   "value": 1.973,
+   "label": "survey of 2016-02"
+  },
+  {
+   "period": "2016-Q2",
+   "value": 2.0,
+   "label": "survey of 2016-05"
+  },
+  {
+   "period": "2016-Q3",
+   "value": 2.0,
+   "label": "survey of 2016-08"
+  },
+  {
+   "period": "2016-Q4",
+   "value": 2.0,
+   "label": "survey of 2016-11"
+  },
+  {
+   "period": "2017-Q1",
+   "value": 2.1,
+   "label": "survey of 2017-02"
+  },
+  {
+   "period": "2017-Q2",
+   "value": 2.0875,
+   "label": "survey of 2017-05"
+  },
+  {
+   "period": "2017-Q3",
+   "value": 2.0,
+   "label": "survey of 2017-08"
+  },
+  {
+   "period": "2017-Q4",
+   "value": 2.0,
+   "label": "survey of 2017-11"
+  },
+  {
+   "period": "2018-Q1",
+   "value": 2.0,
+   "label": "survey of 2018-02"
+  },
+  {
+   "period": "2018-Q2",
+   "value": 2.0,
+   "label": "survey of 2018-05"
+  },
+  {
+   "period": "2018-Q3",
+   "value": 2.0,
+   "label": "survey of 2018-08"
+  },
+  {
+   "period": "2018-Q4",
+   "value": 2.005,
+   "label": "survey of 2018-11"
+  },
+  {
+   "period": "2019-Q1",
+   "value": 2.0,
+   "label": "survey of 2019-02"
+  },
+  {
+   "period": "2019-Q2",
+   "value": 2.0,
+   "label": "survey of 2019-05"
+  },
+  {
+   "period": "2019-Q3",
+   "value": 2.0,
+   "label": "survey of 2019-08"
+  },
+  {
+   "period": "2019-Q4",
+   "value": 2.0,
+   "label": "survey of 2019-11"
+  },
+  {
+   "period": "2020-Q1",
+   "value": 2.0,
+   "label": "survey of 2020-02"
+  },
+  {
+   "period": "2020-Q2",
+   "value": 1.865,
+   "label": "survey of 2020-05"
+  },
+  {
+   "period": "2020-Q3",
+   "value": 1.85,
+   "label": "survey of 2020-08"
+  },
+  {
+   "period": "2020-Q4",
+   "value": 1.9,
+   "label": "survey of 2020-11"
+  },
+  {
+   "period": "2021-Q1",
+   "value": 2.0262,
+   "label": "survey of 2021-02"
+  },
+  {
+   "period": "2021-Q2",
+   "value": 2.1,
+   "label": "survey of 2021-05"
+  },
+  {
+   "period": "2021-Q3",
+   "value": 2.2,
+   "label": "survey of 2021-08"
+  },
+  {
+   "period": "2021-Q4",
+   "value": 2.3,
+   "label": "survey of 2021-11"
+  },
+  {
+   "period": "2022-Q1",
+   "value": 2.2,
+   "label": "survey of 2022-02"
+  },
+  {
+   "period": "2022-Q2",
+   "value": 2.4,
+   "label": "survey of 2022-05"
+  },
+  {
+   "period": "2022-Q3",
+   "value": 2.45,
+   "label": "survey of 2022-08"
+  },
+  {
+   "period": "2022-Q4",
+   "value": 2.575,
+   "label": "survey of 2022-11"
+  },
+  {
+   "period": "2023-Q1",
+   "value": 2.15,
+   "label": "survey of 2023-02"
+  },
+  {
+   "period": "2023-Q2",
+   "value": 2.2,
+   "label": "survey of 2023-05"
+  },
+  {
+   "period": "2023-Q3",
+   "value": 2.2,
+   "label": "survey of 2023-08"
+  },
+  {
+   "period": "2023-Q4",
+   "value": 2.22,
+   "label": "survey of 2023-11"
+  },
+  {
+   "period": "2024-Q1",
+   "value": 2.0,
+   "label": "survey of 2024-02"
+  },
+  {
+   "period": "2024-Q2",
+   "value": 2.1,
+   "label": "survey of 2024-05"
+  },
+  {
+   "period": "2024-Q3",
+   "value": 2.1,
+   "label": "survey of 2024-08"
+  },
+  {
+   "period": "2024-Q4",
+   "value": 2.1,
+   "label": "survey of 2024-11"
+  },
+  {
+   "period": "2025-Q1",
+   "value": 2.11,
+   "label": "survey of 2025-02"
+  },
+  {
+   "period": "2025-Q2",
+   "value": 2.2,
+   "label": "survey of 2025-05"
+  },
+  {
+   "period": "2025-Q3",
+   "value": 2.2,
+   "label": "survey of 2025-08"
+  },
+  {
+   "period": "2025-Q4",
+   "value": 2.2,
+   "label": "survey of 2025-11"
+  },
+  {
+   "period": "2026-Q1",
+   "value": 2.2,
+   "label": "survey of 2026-02"
+  },
+  {
+   "period": "2026-Q2",
+   "value": 2.2172,
+   "label": "survey of 2026-05"
+  },
+  {
+   "period": "2026-Q3",
+   "value": 2.2,
+   "label": "survey of 2026-08"
+  },
+  {
+   "period": "2026-Q4",
+   "value": 2.2264,
+   "label": "survey of 2026-11"
+  }
+ ],
+ "transformed": [
+  {
+   "period": "2007-Q1",
+   "value": 2.0
+  },
+  {
+   "period": "2007-Q2",
+   "value": 2.0
+  },
+  {
+   "period": "2007-Q3",
+   "value": 2.1
+  },
+  {
+   "period": "2007-Q4",
+   "value": 2.1
+  },
+  {
+   "period": "2008-Q1",
+   "value": 2.2
+  },
+  {
+   "period": "2008-Q2",
+   "value": 2.2
+  },
+  {
+   "period": "2008-Q3",
+   "value": 2.2
+  },
+  {
+   "period": "2008-Q4",
+   "value": 2.2
+  },
+  {
+   "period": "2009-Q1",
+   "value": 2.2
+  },
+  {
+   "period": "2009-Q2",
+   "value": 2.275
+  },
+  {
+   "period": "2009-Q3",
+   "value": 2.15
+  },
+  {
+   "period": "2009-Q4",
+   "value": 2.1
+  },
+  {
+   "period": "2010-Q1",
+   "value": 2.1
+  },
+  {
+   "period": "2010-Q2",
+   "value": 2.15
+  },
+  {
+   "period": "2010-Q3",
+   "value": 2.105
+  },
+  {
+   "period": "2010-Q4",
+   "value": 2.0
+  },
+  {
+   "period": "2011-Q1",
+   "value": 2.1
+  },
+  {
+   "period": "2011-Q2",
+   "value": 2.2692
+  },
+  {
+   "period": "2011-Q3",
+   "value": 2.25
+  },
+  {
+   "period": "2011-Q4",
+   "value": 2.155
+  },
+  {
+   "period": "2012-Q1",
+   "value": 2.15
+  },
+  {
+   "period": "2012-Q2",
+   "value": 2.2
+  },
+  {
+   "period": "2012-Q3",
+   "value": 2.2
+  },
+  {
+   "period": "2012-Q4",
+   "value": 2.1
+  },
+  {
+   "period": "2013-Q1",
+   "value": 2.0
+  },
+  {
+   "period": "2013-Q2",
+   "value": 2.0
+  },
+  {
+   "period": "2013-Q3",
+   "value": 2.0
+  },
+  {
+   "period": "2013-Q4",
+   "value": 2.0
+  },
+  {
+   "period": "2014-Q1",
+   "value": 2.0
+  },
+  {
+   "period": "2014-Q2",
+   "value": 2.0
+  },
+  {
+   "period": "2014-Q3",
+   "value": 2.0
+  },
+  {
+   "period": "2014-Q4",
+   "value": 2.0
+  },
+  {
+   "period": "2015-Q1",
+   "value": 2.0
+  },
+  {
+   "period": "2015-Q2",
+   "value": 1.975
+  },
+  {
+   "period": "2015-Q3",
+   "value": 2.0
+  },
+  {
+   "period": "2015-Q4",
+   "value": 1.9
+  },
+  {
+   "period": "2016-Q1",
+   "value": 1.973
+  },
+  {
+   "period": "2016-Q2",
+   "value": 2.0
+  },
+  {
+   "period": "2016-Q3",
+   "value": 2.0
+  },
+  {
+   "period": "2016-Q4",
+   "value": 2.0
+  },
+  {
+   "period": "2017-Q1",
+   "value": 2.1
+  },
+  {
+   "period": "2017-Q2",
+   "value": 2.0875
+  },
+  {
+   "period": "2017-Q3",
+   "value": 2.0
+  },
+  {
+   "period": "2017-Q4",
+   "value": 2.0
+  },
+  {
+   "period": "2018-Q1",
+   "value": 2.0
+  },
+  {
+   "period": "2018-Q2",
+   "value": 2.0
+  },
+  {
+   "period": "2018-Q3",
+   "value": 2.0
+  },
+  {
+   "period": "2018-Q4",
+   "value": 2.005
+  },
+  {
+   "period": "2019-Q1",
+   "value": 2.0
+  },
+  {
+   "period": "2019-Q2",
+   "value": 2.0
+  },
+  {
+   "period": "2019-Q3",
+   "value": 2.0
+  },
+  {
+   "period": "2019-Q4",
+   "value": 2.0
+  },
+  {
+   "period": "2020-Q1",
+   "value": 2.0
+  },
+  {
+   "period": "2020-Q2",
+   "value": 1.865
+  },
+  {
+   "period": "2020-Q3",
+   "value": 1.85
+  },
+  {
+   "period": "2020-Q4",
+   "value": 1.9
+  },
+  {
+   "period": "2021-Q1",
+   "value": 2.0262
+  },
+  {
+   "period": "2021-Q2",
+   "value": 2.1
+  },
+  {
+   "period": "2021-Q3",
+   "value": 2.2
+  },
+  {
+   "period": "2021-Q4",
+   "value": 2.3
+  },
+  {
+   "period": "2022-Q1",
+   "value": 2.2
+  },
+  {
+   "period": "2022-Q2",
+   "value": 2.4
+  },
+  {
+   "period": "2022-Q3",
+   "value": 2.45
+  },
+  {
+   "period": "2022-Q4",
+   "value": 2.575
+  },
+  {
+   "period": "2023-Q1",
+   "value": 2.15
+  },
+  {
+   "period": "2023-Q2",
+   "value": 2.2
+  },
+  {
+   "period": "2023-Q3",
+   "value": 2.2
+  },
+  {
+   "period": "2023-Q4",
+   "value": 2.22
+  },
+  {
+   "period": "2024-Q1",
+   "value": 2.0
+  },
+  {
+   "period": "2024-Q2",
+   "value": 2.1
+  },
+  {
+   "period": "2024-Q3",
+   "value": 2.1
+  },
+  {
+   "period": "2024-Q4",
+   "value": 2.1
+  },
+  {
+   "period": "2025-Q1",
+   "value": 2.11
+  },
+  {
+   "period": "2025-Q2",
+   "value": 2.2
+  },
+  {
+   "period": "2025-Q3",
+   "value": 2.2
+  },
+  {
+   "period": "2025-Q4",
+   "value": 2.2
+  },
+  {
+   "period": "2026-Q1",
+   "value": 2.2
+  },
+  {
+   "period": "2026-Q2",
+   "value": 2.2172
+  },
+  {
+   "period": "2026-Q3",
+   "value": 2.2
+  },
+  {
+   "period": "2026-Q4",
+   "value": 2.2264
+  }
+ ],
+ "data_through": "2026-Q4",
+ "data_through_label": "October to December 2026",
+ "status": "ok",
+ "status_note": null,
+ "notes": [
+  "Quarterly survey, published in the middle month of the quarter; shown under the quarter's last month"
+ ],
+ "content_hash": "sha256:5ecce41c0d38201af26d8c9e95dade5a05ac8ddd468f79a1a5ae96da60b36a18",
+ "fetched_at": "2026-12-18T09:11:18Z"
+}

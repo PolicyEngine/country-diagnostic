@@ -19,6 +19,7 @@ class USRegistry(uk_registry.Registry):
     groups: dict | None = None
     heatmap_tabs: list[str] | None = None
     public_finances_ids: list[str] | None = None
+    folded_groups: dict | None = None
 
 
 def load(path: Path = US_REGISTRY_FILE) -> USRegistry:
@@ -33,6 +34,7 @@ def load(path: Path = US_REGISTRY_FILE) -> USRegistry:
         groups=raw["groups"],
         heatmap_tabs=raw["heatmap_tabs"],
         public_finances_ids=raw.get("public_finances_ids", []),
+        folded_groups=raw.get("folded_groups", {}),
     )
 
 

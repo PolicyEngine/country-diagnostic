@@ -87,6 +87,42 @@ def _derived(raw: dict, meta: dict, fetched: dict, registry: USRegistry) -> None
             if o["period"] in t
         ]
         meta["breakeven_5y"] = {"status": "ok", "error": None, "file": None}
+
+    def pair(a: str, b: str, fn, sid: str) -> None:
+        """A derived series from two raw series matched by period."""
+        if sid not in ids or a not in raw or b not in raw:
+            return
+        right = {o["period"]: o["value"] for o in raw[b] if o["value"] is not None}
+        raw[sid] = [
+            {
+                "period": o["period"],
+                "value": round(fn(o["value"], right[o["period"]]), 4),
+                "label": None,
+            }
+            for o in raw[a]
+            if o["value"] is not None and o["period"] in right
+        ]
+        meta[sid] = {
+            "status": status(a, b) if a in meta and b in meta else "ok",
+            "error": None,
+            "file": None,
+        }
+
+    pair("tsy_10y", "real_10y", lambda n, r: n - r, "breakeven_10y")
+    # 5-year, 5-year forward breakeven from the 5- and 10-year breakevens
+    pair(
+        "breakeven_10y",
+        "breakeven_5y",
+        lambda b10, b5: (
+            (((1 + b10 / 100) ** 10 / (1 + b5 / 100) ** 5) ** 0.2 - 1) * 100
+        ),
+        "fwd_5y5y",
+    )
+    pair("tsy_10y", "tsy_2y", lambda a, b: a - b, "curve_2s10s")
+    pair("tsy_10y", "tsy_3m", lambda a, b: a - b, "curve_3m10y")
+    if "sahm" in ids and "unemp_rate" in raw:
+        raw["sahm"] = sahm(raw["unemp_rate"])
+        meta["sahm"] = {"status": status("unemp_rate"), "error": None, "file": None}
     if "min_wage_real" in ids and "cpi" in raw:
         s = next(s for s in registry.series if s.id == "min_wage_real")
         nominal_wage = float(s.extra["nominal"])
@@ -154,6 +190,45 @@ def _public_finances(raw: dict, meta: dict, ids: set, status) -> None:
             "error": None,
             "file": None,
         }
+
+
+def sahm(unemp: list[dict]) -> list[dict]:
+    """The Sahm rule indicator from today's unemployment rates: the 3-month
+    average less its lowest value over the previous 12 months. A 3-month
+    window with a missing month (October 2025: no survey) averages the months
+    it has."""
+    rate = {o["period"]: o["value"] for o in unemp if o["value"] is not None}
+    if not rate:
+        return []
+    first, last = min(rate), max(rate)
+    months = []
+    m = first
+    while m <= last:
+        months.append(m)
+        m = periods.add_months(m, 1)
+    ma = {}
+    for m in months:
+        vals = [
+            rate[k] for k in (periods.add_months(m, -i) for i in range(3)) if k in rate
+        ]
+        if len(vals) >= 2:
+            ma[m] = sum(vals) / len(vals)
+    out = []
+    for m in months:
+        prior = [
+            ma[k] for k in (periods.add_months(m, -i) for i in range(1, 13)) if k in ma
+        ]
+        if m in ma and len(prior) >= 11:
+            label = (
+                None
+                if m in rate
+                and all(periods.add_months(m, -i) in rate for i in range(3))
+                else "3-month average of the months available"
+            )
+            out.append(
+                {"period": m, "value": round(ma[m] - min(prior), 4), "label": label}
+            )
+    return out
 
 
 def _gap_note(s, obs: list[dict]) -> str | None:
@@ -321,6 +396,8 @@ def build_heatmaps(
         for s in registry.series:
             if s.tab == tab and s.heatmap and s.id in payloads:
                 row = heat_row(s, payloads[s.id])
+                # 1 headline, 2 supporting, 3 detail: lets the page sort or trim
+                row["importance"] = int(s.extra.get("importance", 1))
                 if SHUTDOWN_NOTE in payloads[s.id].get("notes", []):
                     row["flags"].append(SHUTDOWN_NOTE)
                 if payloads[s.id]["status"] == "skipped_no_key":
@@ -329,9 +406,17 @@ def build_heatmaps(
                     )
                 rows_by_group.setdefault(s.group, []).append(row)
         all_rows = [r for rows in rows_by_group.values() for r in rows]
+        # the grid ends at the latest month of the headline (unfolded) groups,
+        # so an early survey in a folded group (the Philadelphia Fed's, the
+        # Cleveland Fed's model) does not leave every headline row's last
+        # cell empty; such a row's newest value stays in its ``latest``
+        folded = set((registry.folded_groups or {}).get(tab, []))
+        headline = [
+            r for g, rows in rows_by_group.items() if g not in folded for r in rows
+        ]
         cols = [
             r["latest"]["column"]
-            for r in all_rows
+            for r in (headline or all_rows)
             if r["latest"] and r["latest"]["column"]
         ]
         last = max(cols) if cols else None
@@ -365,7 +450,14 @@ def build_heatmaps(
                 r.pop("_tr", None)
                 r.pop("_labels", None)
             if rows:
-                groups.append({"id": _slug(g), "label": g, "rows": rows})
+                groups.append(
+                    {
+                        "id": _slug(g),
+                        "label": g,
+                        "folded": g in (registry.folded_groups or {}).get(tab, []),
+                        "rows": rows,
+                    }
+                )
             else:
                 omitted.append(
                     {
