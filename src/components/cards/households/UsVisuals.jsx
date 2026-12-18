@@ -46,7 +46,7 @@ export function NotKnownYet({ title, children }) {
  * across every panel, the increase the most prominent figure.
  *
  * @param {Object} props
- * @param {Array<{key: string, icon?: string, label: string, from: number, to: number, fromText: string, toText: string, changeText: string, unit?: string}>} props.rows
+ * @param {Array<{key: string, icon?: string, label: string, sub?: React.ReactNode, from: number, to: number, fromText: string, toText: string, changeText: string, unit?: string, foot?: React.ReactNode}>} props.rows - `sub` under the name; `foot` under the bars
  * @param {[string, string]} props.years
  */
 export function PairedBars({ rows, years }) {
@@ -66,6 +66,7 @@ export function PairedBars({ rows, years }) {
               {r.unit && <span className="paired-bars-unit"> {r.unit}</span>}
             </span>
           </p>
+          {r.sub && <p className="paired-bars-sub">{r.sub}</p>}
           <span className="paired-bars-pair">
             {[
               [years[0], r.from, r.fromText, "is-before"],
@@ -80,6 +81,7 @@ export function PairedBars({ rows, years }) {
               </span>
             ))}
           </span>
+          {r.foot && <p className="paired-bars-foot">{r.foot}</p>}
         </li>
       ))}
     </ul>

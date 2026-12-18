@@ -8,7 +8,9 @@ import { Tooltip } from "../ViewportTooltip";
 import { TOOLTIP_PROPS } from "../ChartTooltip";
 import CardState from "./CardState";
 import FigureCard from "./FigureCard";
-import { Answer, Breakdown, MoneyRows, NextStrip, Part, QuietNote, Steps } from "./households/Answer";
+import { Answer, Breakdown, MoneyRows, NextStrip, Part, QuietNote, StatusTag, Steps } from "./households/Answer";
+import { NotKnownYet, PairedBars } from "./households/UsVisuals";
+import TitleIcon from "../TitleIcon";
 import { FamilyFacts, InputBars, RentCap } from "./households/HouseholdVisuals";
 import { change, familyFacts, frozenRuns, ratePounds, signedPounds, ucUplift, ukFamilyRows, upratingSentence, wholePounds, yearsText } from "./households/householdData";
 import useDataFile from "../../hooks/useDataFile";
@@ -88,6 +90,7 @@ export function UpratingNow({ card }) {
   // The allowance's monthly rate this year and next, from the uprating history
   const rates = [year - 1, year].map((y) => (u.history ?? []).find((h) => Number(h.year) === y)?.uc_standard_allowance_monthly ?? null);
   const monthly = rates.every((v) => v != null) ? { from: rates[0], to: rates[1] } : null;
+  const status = statusOf(u.state, u.source);
   const csv = () =>
     buildChartCsv({
       title: card.title,
@@ -118,6 +121,7 @@ export function UpratingNow({ card }) {
       dates={{ text: `Data through ${cpiWhen}`, series: [] }}
       info={{
         shows: "The September CPI rate and the rise it sets in most benefits the next April.",
+        read: monthly ? [`The bars are the Universal Credit standard allowance for a single person aged 25 or over, a month, in ${year - 1} (grey) and ${year} (teal), from zero.`] : [],
         how: [
           "By convention most working-age and disability benefits rise each April by the CPI rate for the September before, under DWP's annual review (Social Security Administration Act 1992, s.150).",
           uc?.uplift != null ? (
@@ -142,40 +146,60 @@ export function UpratingNow({ card }) {
         ],
       }}
     >
-      <Answer value={pct(rise)} status={statusOf(u.state, u.source)}>
-        rise in most working-age and disability benefits from {april}
-      </Answer>
-      <Part title="How it's worked out" icon="calculator">
-        <Steps
-          steps={[
-            { key: "cpi", icon: "cart", label: `CPI inflation, ${cpiWhen}`, value: pct(cpi.value) },
-            { key: "rise", icon: "trend", label: `Rise from ${april}`, value: formatValue(rise, "percent", { plus: true }), result: true },
-          ]}
-        />
-      </Part>
-      {monthly && (
-        <Part title="What it means in pounds" icon="banknote" note="a month">
-          <MoneyRows
-            years={[String(year - 1), String(year)]}
-            rows={[
-              {
-                key: "uc",
-                icon: "user",
-                label: "Universal Credit standard allowance, single person aged 25 or over",
-                sub: ucText,
-                from: ratePounds(monthly.from),
-                to: ratePounds(monthly.to),
-                change: `${ratePence(monthly.to - monthly.from)}${uc?.rise != null ? ` · ${formatValue(uc.rise, "percent", { plus: true })}` : ""}`,
-              },
+      <div className="cola-grid">
+        <div className="cola-lead">
+          <span className="answer-value">{pct(rise)}</span>
+          <p className="cola-lead-text">Most working-age and disability benefits rise from {april}.</p>
+          {status && (
+            <StatusTag kind={status.kind} href={status.href}>
+              {status.text}
+            </StatusTag>
+          )}
+          {year && (
+            <NotKnownYet title={`April ${year + 1}: not known yet.`}>
+              It depends on the CPI rate for September {year}, out in October {year}.
+            </NotKnownYet>
+          )}
+        </div>
+        {monthly && (
+          <section className="cola-money">
+            <h4 className="answer-part-title">
+              <TitleIcon name="banknote" size={15} className="answer-part-icon" />
+              What it means in pounds
+              <span className="answer-part-note">Universal Credit standard allowance, a month</span>
+            </h4>
+            <PairedBars
+              years={[String(year - 1), String(year)]}
+              rows={[
+                {
+                  key: "uc",
+                  icon: "user",
+                  label: "Single person aged 25 or over",
+                  foot: ucText,
+                  from: monthly.from,
+                  to: monthly.to,
+                  fromText: ratePounds(monthly.from),
+                  toText: ratePounds(monthly.to),
+                  changeText: ratePence(monthly.to - monthly.from),
+                  unit: "a month",
+                },
+              ]}
+            />
+          </section>
+        )}
+        <section className="answer-part cola-how">
+          <h4 className="answer-part-title">
+            <TitleIcon name="calculator" size={15} className="answer-part-icon" />
+            How it&apos;s worked out
+          </h4>
+          <Steps
+            steps={[
+              { key: "cpi", icon: "cart", label: `CPI inflation, ${cpiWhen}`, value: pct(cpi.value) },
+              { key: "rise", icon: "trend", label: `Rise from ${april}`, value: formatValue(rise, "percent", { plus: true }), result: true },
             ]}
           />
-        </Part>
-      )}
-      {year && (
-        <NextStrip title={`April ${year + 1}`}>
-          It depends on the CPI rate for September {year}, out in October {year}.
-        </NextStrip>
-      )}
+        </section>
+      </div>
     </FigureCard>
   );
 }

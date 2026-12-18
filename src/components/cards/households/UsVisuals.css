@@ -162,6 +162,25 @@
   color: var(--pe-gray-900);
 }
 
+.paired-bars-sub,
+.paired-bars-foot {
+  margin: 0 0 8px;
+  max-width: 62ch;
+  font-size: var(--fs-caption);
+  line-height: 1.5;
+  color: var(--pe-gray-700);
+}
+
+.paired-bars-foot {
+  margin: 8px 0 0;
+}
+
+.paired-bars-foot strong {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--pe-gray-900);
+}
+
 /* Percentage changes on one scale */
 .change-bars {
   margin: 0;

@@ -105,7 +105,7 @@ describe("public finance cards", () => {
 describe("household cards", () => {
   it("shows September CPI and the uprating it sets, with its state", async () => {
     await show(<UpratingNow card={{ id: "u", title: "September CPI and the uprating it sets", line: "x" }} />);
-    expect(document.querySelector(".answer")).toHaveTextContent(/^3\.5% rise in most working-age and disability benefits from April 2027Announced/);
+    expect(document.querySelector(".cola-lead")).toHaveTextContent(/^3\.5%Most working-age and disability benefits rise from April 2027\.Announced/);
   });
 
   it("names the triple lock input that set the rise", async () => {

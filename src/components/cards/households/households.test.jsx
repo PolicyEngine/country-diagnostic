@@ -3,6 +3,7 @@ import { act, cleanup, fireEvent, render, screen, within } from "@testing-librar
 import { ExampleFamily, TripleLockHistory, TripleLockNow, UpratingHistory, UpratingNow, tripleLockHeadline } from "../HouseholdCards";
 import { addsUp, familyFacts, frozenRuns, ratePounds, signedPct, signedPounds, ukFamilyRows, upratingSentence, wholePounds, yearsText } from "./householdData";
 import { serveFixtures, stopServing } from "../../../test/fixtureFetch";
+import FIXTURE from "../../../test/fixtures/households.json";
 
 const settle = async () => {
   for (let i = 0; i < 3; i += 1) await act(() => new Promise((resolve) => setTimeout(resolve, 0)));
@@ -105,14 +106,23 @@ describe("household numbers", () => {
 describe("benefit uprating cards", () => {
   const card = { id: "u", title: "September CPI and the uprating it sets", line: "x" };
 
-  it("leads with the rise, then how it is worked out, the money and what is not known yet", async () => {
+  it("leads with the rise beside the allowance in pounds, then how it is worked out", async () => {
     await show(<UpratingNow card={card} />);
-    expect(document.querySelector(".answer")).toHaveTextContent(/^3\.5% rise in most working-age and disability benefits from April 2027Announced/);
-    const steps = document.querySelector(".steps");
-    expect(steps).toHaveTextContent(/CPI inflation, September 20263\.5%.*Rise from April 2027\+3\.5%/);
-    // The allowance's own rise on last April's rate (4.3%), from CPI and the year's uplift
-    expect(document.querySelector(".money-rows")).toHaveTextContent(/Universal Credit standard allowance.*Rises 4\.3%, more than the 3\.5% CPI rise\. Under the Universal Credit Act 2025.*£\d+\.\d\d.*· \+4\.3%/);
-    expect(document.querySelector(".next-strip")).toHaveTextContent("April 2028Not known yetIt depends on the CPI rate for September 2027, out in October 2027.");
+    const u = FIXTURE.benefit_uprating;
+    const april = Number(u.april);
+    const cpi = u.september_cpi.find((r) => r.april === u.april).value;
+    const [from, to] = [april - 1, april].map((y) => u.uprating_by_year.find((r) => Number(r.april) === y).uc_standard_allowance_monthly);
+    const lead = document.querySelector(".cola-lead");
+    expect(lead).toHaveTextContent(`${cpi.toFixed(1)}%Most working-age and disability benefits rise from April ${april}.Announced`);
+    // The following April stays visible, quietly
+    expect(lead.querySelector(".us-not-known")).toHaveTextContent(`April ${april + 1}: not known yet. It depends on the CPI rate for September ${april}, out in October ${april}.`);
+    const money = document.querySelector(".cola-money .paired-bars");
+    expect(money).toHaveTextContent(`+${ratePounds(Math.round((to - from) * 100) / 100)} a month`);
+    expect(money).toHaveTextContent(`${april - 1}${ratePounds(from)}${april}${ratePounds(to)}`);
+    // The Universal Credit Act 2025 rise in the pipeline's own words
+    expect(money.querySelector(".paired-bars-foot")).toHaveTextContent(u.uc_act_2025.explanation.text);
+    expect(document.querySelector(".cola-how .steps")).toHaveTextContent(`CPI inflation, September ${april - 1}${cpi.toFixed(1)}%Rise from April ${april}+${cpi.toFixed(1)}%`);
+    expect(document.querySelector(".cola-money .cola-money")).toBeNull();
     // The check against DWP is in About this chart, not on the card face
     expect(screen.queryByText(/match DWP's published rates/)).toBeNull();
   });
