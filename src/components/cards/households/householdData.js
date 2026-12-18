@@ -206,7 +206,7 @@ export function usFamilyRows(fam) {
         ...credits.map((c) => ({ key: c.variable, label: c.label, from: c[a], to: c[b], of: true })),
       ];
     });
-  return withOther(lines, { key: "net", icon: US_ICONS.household_net_income, label: "Net income", from: net[a], to: net[b], total: true }, { label: "Other amounts in net income", tip: "Not listed separately in the data" });
+  return [...lines, { key: "net", icon: US_ICONS.household_net_income, label: "Net income", from: net[a], to: net[b], total: true }];
 }
 
 const UK_PARTS = [

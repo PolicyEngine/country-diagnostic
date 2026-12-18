@@ -1,4 +1,4 @@
-import { ArrowDownUp, CalendarRange, ChartNoAxesCombined, Grid3x3, Palette, Settings2, Telescope } from "lucide-react";
+import { ArrowDownUp, CalendarRange, ChartLine, Ruler, Table2, Timer, Users, ChartNoAxesCombined, Grid3x3, Palette, Settings2, Telescope } from "lucide-react";
 import { createContext, useContext, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import usePresence, { leavingProps, popoverClass } from "../hooks/usePresence";
 import useSegmentThumb from "../hooks/useSegmentThumb";
@@ -269,6 +269,12 @@ const GROUP_ICONS = {
   "Cells show": Grid3x3,
   Shading: Palette,
   "Advanced options": Settings2,
+  Baseline: Timer,
+  "Show groups": Users,
+  View: ChartLine,
+  Measure: Ruler,
+  "Table for": Table2,
+  "Charts for": ChartLine,
 };
 
 function GroupIcon({ group }) {

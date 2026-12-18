@@ -435,7 +435,7 @@ export default function MethodsContent({ files = null, latest: latestProp = null
               {notes.length > 0 && (
                 <Points
                   label="Releases without a date"
-                  items={notes.map((n) => ({ key: `${n.publisher}-${n.label}`, icon: CalendarOff, lead: [n.publisher, n.label].filter(Boolean).join(": "), text: n.note }))}
+                  items={notes.map((n) => ({ key: `${n.publisher}-${n.label}`, lead: [n.publisher, n.label].filter(Boolean).join(": "), text: n.note }))}
                 />
               )}
             </>,

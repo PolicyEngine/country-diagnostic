@@ -84,9 +84,11 @@ export function Points({ items, label }) {
     <ul className="methods-points" aria-label={label}>
       {items.map(({ key, icon: Icon, lead, text }) => (
         <li key={key}>
-          <span className="methods-point-icon" aria-hidden="true">
-            <Icon size={16} strokeWidth={1.75} />
-          </span>
+          {Icon && (
+            <span className="methods-point-icon" aria-hidden="true">
+              <Icon size={16} strokeWidth={1.75} />
+            </span>
+          )}
           <div className="methods-point-text">
             <strong>{lead}</strong>
             <div>{text}</div>

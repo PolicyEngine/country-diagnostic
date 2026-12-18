@@ -177,7 +177,7 @@ describe("every tab and sub-tab from its address", () => {
         const scope = sub ? document.getElementById(subPanelId(view.value, section.value)) : panel;
         expect(scope).toBeVisible();
         // Pending estimates: one quiet line in place of the cards
-        if (section.value === "fiscal_drag") {
+        if (section.value === "fiscal_drag" && scope.querySelector(".quiet-note")) {
           expect(scope.querySelectorAll(".quiet-note")).toHaveLength(1);
           return;
         }

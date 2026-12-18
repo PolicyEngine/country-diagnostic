@@ -1,4 +1,5 @@
 /** The US Households cards, from figures made up for the test: statuses and "about" follow the data's fields. */
+import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it } from "vitest";
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { ColaNow, FrozenCounts, FrozenThresholds, IrsIndexing, SnapAndPoverty, UsExampleFamily } from "../UsHouseholdCards";
@@ -97,10 +98,13 @@ describe("the US example family", () => {
     expect(rows.find((r) => r.key === "employee_payroll_tax").to).toBe(-2300);
   });
 
-  it("shows an amount the data leaves out as a line of its own, so the lines still add up", () => {
-    const rows = usFamilyRows(fam());
-    expect(rows.find((r) => r.key === "other")).toMatchObject({ label: "Other amounts in net income", from: 2000, to: 2100 });
+  it("adds up to net income in both years in the published data, with every line listed", () => {
+    const rows = usFamilyRows(JSON.parse(readFileSync("public/data/us/households.json", "utf8")).example_family);
+    expect(rows.length).toBeGreaterThan(4);
     expect(addsUp(rows)).toBe(true);
+    expect(rows.some((r) => r.key === "other")).toBe(false);
+    // ...and the check can fail
+    expect(addsUp(usFamilyRows(fam()))).toBe(false);
   });
 
   it("leads with the change and the family in icons", async () => {
