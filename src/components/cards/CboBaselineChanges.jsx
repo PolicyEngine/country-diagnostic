@@ -343,7 +343,7 @@ export default function CboBaselineChanges({ card }) {
         ].filter(Boolean),
         caveats: [
           "Income on tax returns is CBO's projection of amounts reported on individual income tax returns (its revenue detail tables), not national accounts income.",
-          `Other income starts from a low base ($4-13 billion a year), so its percentage revisions run to hundreds of per cent: its heat-map row shows and is coloured by the $ billion change (deepest at ±$${REVISION_ABS_CLAMP} billion); the tooltip and table keep the percentage.`,
+          `Other income starts from a low base ($4-13 billion a year), so its percentage revisions run to hundreds of percent: its heat-map row shows and is coloured by the $ billion change (deepest at ±$${REVISION_ABS_CLAMP} billion); the tooltip and table keep the percentage.`,
           "CBO's September 2025 update covered the economy only, so it has no budget figures to compare.",
           "Customs duties are not shown: the January 2025 file has no separate line.",
           `The first year in each baseline is the one just ended, so the ${data.new.label} baseline's FY${Number(String(data.new.id).slice(0, 4)) - 1} is close to the outturn while the ${data.old.label} one projected it.`,

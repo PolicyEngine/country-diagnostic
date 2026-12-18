@@ -200,7 +200,7 @@ export function DeficitAgainstCbo({ card }) {
   const csv = () =>
     buildChartCsv({
       title: card.title,
-      units: "$ billion; per cent; months",
+      units: "$ billion; percent; months",
       columns: [
         { key: "label", label: "Figure" },
         { key: "value", label: "Value", decimals: 1 },

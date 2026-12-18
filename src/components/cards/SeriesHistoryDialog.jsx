@@ -18,7 +18,8 @@ import { CHART_LOGO } from "../../utils/chartLogo";
 import { DEFAULT_BASELINE, baselineLabel, describeZ } from "../../utils/deviation";
 import { dataThroughText, seriesHeadline, staleList } from "../../utils/headline";
 import { observationLabel, periodOrdinal } from "../../utils/periods";
-import { formatValue, unitWords } from "../../utils/values";
+import { formatValue, unitWords, usSpelling } from "../../utils/values";
+import { useCountry } from "../../utils/country";
 import { DIALS } from "../../utils/views";
 import { chipStyle, shortPeriod, windowBaseline, zChipText, zOf } from "../dials/dialScale";
 import "./SeriesHistoryDialog.css";
@@ -142,6 +143,7 @@ const sdText = (z) => {
  * @param {() => void} props.onClose
  */
 export default function SeriesHistoryDialog({ seriesId, title, icon = null, baseline = null, target = null, onClose }) {
+  const { code: countryCode } = useCountry();
   const [range, setRange] = useState(DEFAULT_RANGE);
   const [view, setView] = useState("chart");
   const plotRef = useRef(null);
@@ -202,7 +204,7 @@ export default function SeriesHistoryDialog({ seriesId, title, icon = null, base
   const csv = () =>
     buildChartCsv({
       title: fullTitle,
-      units: unitWords(unit) || unit,
+      units: usSpelling(unitWords(unit), countryCode) || unit,
       source: [series?.source?.publisher, series?.source?.dataset, series?.source?.series_id].filter(Boolean).join(", ") || undefined,
       licence: series?.source?.licence ?? null,
       columns: [
@@ -237,7 +239,7 @@ export default function SeriesHistoryDialog({ seriesId, title, icon = null, base
         : null,
     ].filter(Boolean),
     how: [
-      transformed ? TRANSFORM_WORDS[series.transform] ?? series.transform_label ?? null : null,
+      transformed ? usSpelling(TRANSFORM_WORDS[series.transform], countryCode) ?? series.transform_label ?? null : null,
       base ? "The average and the sample standard deviation are taken over January 2016 to December 2019." : null,
     ].filter(Boolean),
     caveats: [series.period_convention === "middle_month_of_rolling_quarter" ? "ONS dates a 3-month window by its middle month; the chart and table use ONS's dates." : null].filter(Boolean),

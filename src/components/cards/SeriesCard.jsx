@@ -6,7 +6,8 @@ import { useDataFiles } from "../../hooks/useDataFile";
 import { FILES, PARSE } from "../../utils/dataContract";
 import { applyTransform } from "../../utils/transforms";
 import { formatPeriod, periodKind, periodOrdinal } from "../../utils/periods";
-import { formatValue, unitWords } from "../../utils/values";
+import { formatValue, unitWords, usSpelling } from "../../utils/values";
+import { useCountry } from "../../utils/country";
 import { dataThroughText, seriesHeadline } from "../../utils/headline";
 import { DEFAULT_BASELINE, baselineLabel } from "../../utils/deviation";
 import { useManifest } from "../../hooks/useManifest";
@@ -97,6 +98,7 @@ export function shortHeadline(text) {
  * @param {Object} props.card - The card's spec from views.js
  */
 export default function SeriesCard({ card }) {
+  const { code: countryCode } = useCountry();
   const [range, setRange] = useState("5y");
   const [show, setShow] = useState("main");
   const views = [
@@ -179,7 +181,7 @@ export default function SeriesCard({ card }) {
       yFormat={(v) => tickValue(v, unit)}
       valueFormat={fmt}
       yLabel={UNITS_IN_TICKS.has(unit) ? undefined : unitWords(unit) || undefined}
-      units={unitWords(unit)}
+      units={usSpelling(unitWords(unit), countryCode)}
       sourceText={seriesList.map((s) => [s.source?.publisher, s.source?.series_id].filter(Boolean).join(" ")).join("; ")}
       licence={first.source?.licence ?? null}
       highlight={band}
@@ -194,7 +196,7 @@ export default function SeriesCard({ card }) {
           `The shaded years are the ${baselineLabel(baseline)} average period the heat map compares against.`,
           card.target ? `The dashed line marks the ${card.target.label}.` : null,
         ].filter(Boolean),
-        how: seriesList.filter((s) => s.transformedBy).map((s) => `${displayLabel(s)}: ${TRANSFORM_WORDS[s.transformedBy]}`),
+        how: seriesList.filter((s) => s.transformedBy).map((s) => `${displayLabel(s)}: ${usSpelling(TRANSFORM_WORDS[s.transformedBy], countryCode)}`),
         definitions: labelled.filter((s) => s.full && s.full !== s.short).map((s) => ({ term: s.short, meaning: s.full })),
         caveats: [
           card.subtitle,

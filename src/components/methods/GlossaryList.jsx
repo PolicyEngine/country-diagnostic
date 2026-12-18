@@ -1,9 +1,11 @@
 import { useMemo } from "react";
-import { GLOSSARY, glossaryAnchor } from "../methodology/glossary";
+import { GLOSSARY, US_GLOSSARY, glossaryAnchor } from "../methodology/glossary";
 import { SearchField } from "./MethodsParts";
 
 /** The glossary's terms, [{ key, term, meaning }], in its own order. */
 export const GLOSSARY_TERMS = Object.entries(GLOSSARY).map(([key, { term, meaning }]) => ({ key, term, meaning }));
+/** The US page's terms, in the same shape. */
+export const US_GLOSSARY_TERMS = Object.entries(US_GLOSSARY).map(([key, { term, meaning }]) => ({ key, term, meaning }));
 
 /** Whether a term matches the search text (its name or its meaning). */
 export const termMatches = (entry, query) => {
@@ -16,8 +18,8 @@ export const termMatches = (entry, query) => {
  * wide screen. Every term stays on the page (hidden when it does not
  * match), so a card's link to #term-<key> always finds it.
  */
-export default function GlossaryList({ query, onQuery }) {
-  const shown = useMemo(() => GLOSSARY_TERMS.filter((t) => termMatches(t, query)).length, [query]);
+export default function GlossaryList({ query, onQuery, terms = GLOSSARY_TERMS }) {
+  const shown = useMemo(() => terms.filter((t) => termMatches(t, query)).length, [terms, query]);
   return (
     <div className="methods-glossary">
       <div className="methods-toolbar">
@@ -25,7 +27,7 @@ export default function GlossaryList({ query, onQuery }) {
       </div>
       {shown === 0 && <p className="methods-empty">No terms match.</p>}
       <dl className="methods-glossary-list">
-        {GLOSSARY_TERMS.map((t) => (
+        {terms.map((t) => (
           <div key={t.key} id={glossaryAnchor(t.key)} hidden={!termMatches(t, query) || undefined}>
             <dt>{t.term}</dt>
             <dd>{t.meaning}</dd>

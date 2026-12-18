@@ -105,7 +105,7 @@ export function ColaNow({ card }) {
   const csv = () =>
     buildChartCsv({
       title: card.title,
-      units: "Index (CPI-W, 1982-84 = 100); per cent; $ a month",
+      units: "Index (CPI-W, 1982-84 = 100); percent; $ a month",
       columns: [
         { key: "label", label: "Figure" },
         { key: "value", label: "Value", decimals: 3 },
@@ -113,7 +113,7 @@ export function ColaNow({ card }) {
       rows: [
         { label: `CPI-W, July to September ${now.base_year} average`, value: now.base_average },
         { label: `CPI-W, July to September ${now.year - 1} average`, value: now.q3_average },
-        { label: `COLA from January ${now.year}, per cent`, value: now.cola_percent },
+        { label: `COLA from January ${now.year}, percent`, value: now.cola_percent },
         ...ssi.flatMap((r) => [
           { label: `SSI federal benefit rate, ${r.label}, ${ss.ssi.year_before}`, value: r.before },
           { label: `SSI federal benefit rate, ${r.label}, ${ss.ssi.year} (after the COLA, approximate)`, value: r.after_approx },
@@ -512,7 +512,7 @@ export function FrozenThresholds({ card }) {
   const csv = () =>
     buildChartCsv({
       title: card.title,
-      units: "$; per cent",
+      units: "$; percent",
       columns: [
         { key: "label", label: "Threshold" },
         { key: "filing", label: "Filing" },

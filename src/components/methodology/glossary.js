@@ -22,5 +22,28 @@ export const GLOSSARY = {
   fiscal_drag: { term: "Fiscal drag", meaning: "The rise in tax paid when tax thresholds stay fixed while incomes rise." },
 };
 
+/** The US page's glossary (its Sources and methods tab). */
+export const US_GLOSSARY = {
+  cpi_u: { term: "CPI-U", meaning: "BLS's consumer price index for all urban consumers: the most-quoted US inflation measure. BLS does not revise the unadjusted index once published." },
+  cpi_w: { term: "CPI-W", meaning: "The consumer price index for urban wage earners and clerical workers. Its July-September average sets the Social Security cost-of-living adjustment." },
+  chained: { term: "Chained CPI-U", meaning: "A CPI-U that allows for shoppers switching between goods as relative prices change. The IRS indexes tax brackets and other amounts to it." },
+  pce: { term: "PCE prices", meaning: "BEA's price index for personal consumption expenditures. The Federal Reserve's 2% inflation goal is defined on it." },
+  cps: { term: "Current Population Survey", meaning: "The monthly household survey (Census Bureau for BLS) behind the unemployment rate, participation and U-6." },
+  ces: { term: "Current Employment Statistics", meaning: "The monthly BLS survey of employers behind payroll employment and average hourly earnings." },
+  fiscal_year: { term: "Fiscal year", meaning: "The federal budget year, October to September, named by the year it ends: FY2027 runs from October 2026 to September 2027." },
+  mts: { term: "Monthly Treasury Statement", meaning: "Treasury's monthly account of federal receipts, outlays and the deficit." },
+  debt_public: { term: "Debt held by the public", meaning: "Federal debt held outside the government's own accounts (including by the Federal Reserve), here as a share of GDP." },
+  sd: GLOSSARY.sd,
+  cbo: { term: "CBO", meaning: "Congressional Budget Office: Congress's nonpartisan budget and economic forecaster, publishing a baseline each year and updates between." },
+  spf: { term: "Survey of Professional Forecasters", meaning: "The Philadelphia Fed's quarterly survey of about 40 private forecasters; the charts show its median forecasts." },
+  vintage: GLOSSARY.vintage,
+  cola: { term: "COLA", meaning: "The cost-of-living adjustment to Social Security and SSI each January, the CPI-W rise between the July-September averages of the last two years." },
+  indexing: { term: "Indexing", meaning: "Raising an amount set in law each year by a price index, as the IRS does for tax brackets with chained CPI-U." },
+  frozen: { term: "Frozen threshold", meaning: "An amount set in law in dollars and never indexed, so inflation lowers its real value each year." },
+};
+
+/** A country's glossary: the US page's, else the UK's. */
+export const glossaryFor = (code) => (code === "us" ? US_GLOSSARY : GLOSSARY);
+
 /** The Methodology tab's anchor for a shared term. */
 export const glossaryAnchor = (key) => `term-${key}`;

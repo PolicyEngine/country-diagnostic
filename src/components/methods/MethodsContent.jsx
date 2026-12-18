@@ -18,7 +18,7 @@ import { scrollBelowBars, smoothUnlessReduced } from "../../utils/pageScroll";
 import { IconList, MethodCard } from "./MethodsParts";
 import SeriesTable from "./SeriesTable";
 import ReleasesTimeline from "./ReleasesTimeline";
-import GlossaryList, { GLOSSARY_TERMS, termMatches } from "./GlossaryList";
+import GlossaryList, { GLOSSARY_TERMS, US_GLOSSARY_TERMS, termMatches } from "./GlossaryList";
 import {
   DEFAULT_VIEW,
   baselinesCsv,
@@ -323,6 +323,7 @@ export default function MethodsContent({ files = null, latest: latestProp = null
   // What's not included, the glossary, the model
   const left = leftOut(manifest?.excluded);
   const [glossaryQuery, setGlossaryQuery] = useState("");
+  const glossaryTerms = code === "us" ? US_GLOSSARY_TERMS : GLOSSARY_TERMS;
   const pe = manifest?.policyengine;
   const versions = [pe?.version && `PolicyEngine ${pe.version}`, pe?.policyengine_uk && `PolicyEngine UK ${pe.policyengine_uk}`, pe?.policyengine_us && `PolicyEngine US ${pe.policyengine_us}`].filter(Boolean);
 
@@ -355,7 +356,7 @@ export default function MethodsContent({ files = null, latest: latestProp = null
             />,
           )}
 
-          {us && card("method-cbo", { lead: "CBO plays the OBR's role: its projections are read from CBO's own GitHub repos at pinned commits." }, <UsCboSection />)}
+          {us && card("method-cbo", { lead: "The Congressional Budget Office's projections, read from CBO's own GitHub repos at pinned commits." }, <UsCboSection />)}
 
           {card(
             "method-baseline",
@@ -491,8 +492,8 @@ export default function MethodsContent({ files = null, latest: latestProp = null
 
           {card(
             "method-glossary",
-            { download: { csv: () => glossaryCsv(GLOSSARY_TERMS.filter((t) => termMatches(t, glossaryQuery))) } },
-            <GlossaryList query={glossaryQuery} onQuery={setGlossaryQuery} />,
+            { download: { csv: () => glossaryCsv(glossaryTerms.filter((t) => termMatches(t, glossaryQuery))) } },
+            <GlossaryList query={glossaryQuery} onQuery={setGlossaryQuery} terms={glossaryTerms} />,
           )}
 
           {us && card("method-credits", { lead: "Where the tracker's ideas come from." }, <UsCredits />)}

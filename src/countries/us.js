@@ -85,8 +85,8 @@ export const US_VIEWS = [
         heatMapTab: "public_finances",
         cards: [
           { title: "The deficit so far this year", icon: "banknote", line: "Fiscal year to date against the same months last year.", kind: "us_fytd", series: "mts_deficit", subtitle: "Monthly Treasury Statement, cumulative from October. Not seasonally adjusted." },
-          { title: "Debt held by the public", icon: "handCoins", line: "As a share of GDP, at the end of each month.", kind: "series", series: ["debt_pct_gdp"], name: "Debt held by the public", subtitle: "Month-end debt over the mean of the last four quarters of nominal GDP at annual rates." },
-          { title: "Interest and receipts", icon: "receipt", line: "Net interest and receipts over the last 12 months, as shares of GDP.", kind: "series", series: ["interest_12m_pct_gdp", "receipts_12m_pct_gdp", "deficit_12m_pct_gdp"], name: "Net interest", subtitle: "Rolling 12-month sums over 12-month GDP." },
+          { title: "Debt held by the public", icon: "handCoins", line: "As a share of GDP, at the end of each month.", kind: "series", series: ["debt_pct_gdp"], name: "Debt held by the public as a share of GDP", subtitle: "Month-end debt over the mean of the last four quarters of nominal GDP at annual rates." },
+          { title: "Interest and receipts", icon: "receipt", line: "Net interest and receipts over the last 12 months, as shares of GDP.", kind: "series", series: ["interest_12m_pct_gdp", "receipts_12m_pct_gdp", "deficit_12m_pct_gdp"], name: "Net interest as a share of GDP", subtitle: "Rolling 12-month sums over 12-month GDP." },
           { title: "Customs duties", icon: "landmark", line: "Customs duties each month and over the last 12 months.", kind: "series", series: ["mts_customs", "customs_12m"], name: "Customs duties", subtitle: "$ billion. Monthly duties are net of refunds, which exceeded collections in June and July 2026." },
         ],
       },
