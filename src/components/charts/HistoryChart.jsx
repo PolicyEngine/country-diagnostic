@@ -461,6 +461,8 @@ export function HistoryChart({
   // draws the rows and the key), its x labels hidden where `hideXAxis`
   panelHeight = null,
   hideXAxis = false,
+  // (row) => lines under the tooltip's values (amounts behind an index)
+  tooltipNote = null,
 }) {
   const narrow = useNarrowViewport();
   const country = useCountry();
@@ -545,6 +547,7 @@ export function HistoryChart({
               grouped={false}
               showPlus={showPlus}
               labelNote={gapSet.has(props.label) ? gapNote(props.label, country) : null}
+              note={tooltipNote ?? undefined}
             />
           )}
         />

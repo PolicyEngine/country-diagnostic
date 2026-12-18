@@ -3,7 +3,7 @@ import { Bar, BarChart, CartesianGrid, Cell, ReferenceArea, ReferenceLine, Respo
 import ChartCard from "../ChartCard";
 import ViewToggle from "../ViewToggle";
 import LegendBox from "../legend/LegendBox";
-import { ChartRows, HistoryChart } from "../charts/HistoryChart";
+import { ChartRows, HistoryChart, lineAxis } from "../charts/HistoryChart";
 import { Tooltip } from "../ViewportTooltip";
 import { TOOLTIP_PROPS } from "../ChartTooltip";
 import CardState from "./CardState";
@@ -703,11 +703,45 @@ const fiscalWait = (card, file) => <CardState title={card.title} icon={card.icon
 
 const FISCAL_CAVEAT = "PolicyEngine estimates from survey data reweighted to official totals; HMRC's own taxpayer projections differ.";
 
-/** The thresholds against average earnings, 2021-22 = 100. */
+/**
+ * The thresholds' rows for the chart: the frozen thresholds as an index
+ * (2021-22 = 100) split into years in force and years only legislated
+ * (joined at the last year in force), average earnings where published,
+ * and the thresholds raised with prices (CPI) where the file has them.
+ */
+export function fiscalRows(d) {
+  const cf = new Map((d.counterfactual_thresholds?.by_year ?? []).map((r) => [r.year, r]));
+  const base = d.thresholds[0];
+  const lastInForce = d.thresholds.findLast((r) => r.in_force !== false)?.year;
+  return d.thresholds.map((r) => {
+    const planned = r.in_force === false;
+    const prices = cf.get(r.year);
+    return {
+      ...r,
+      frozen: planned ? null : r.personal_allowance,
+      frozen_plan: planned || r.year === lastInForce ? r.personal_allowance : null,
+      prices: prices?.personal_allowance_gbp != null && base?.personal_allowance_gbp ? Math.round((prices.personal_allowance_gbp / base.personal_allowance_gbp) * 1000) / 10 : null,
+      prices_pa_gbp: prices?.personal_allowance_gbp ?? null,
+      prices_hr_gbp: prices?.higher_rate_gbp ?? null,
+      planned,
+    };
+  });
+}
+
+/** The share of a frozen amount's value lost against prices, in whole %. */
+export const valueLost = (frozen, withPrices) => (frozen && withPrices ? Math.round((1 - frozen / withPrices) * 100) : null);
+
+/**
+ * The income tax thresholds frozen in pounds, against prices and average
+ * earnings: the answer first (the share of their value lost to prices),
+ * the pounds frozen and raised with prices, then the chart, indexed to
+ * 2021-22 = 100 with pounds in the tooltip. Years after the latest in
+ * force are plans in law, shaded and dashed, not outturn.
+ */
 export function FiscalDragThresholds({ card }) {
   const file = useFiscalDrag();
   const d = file.rows;
-  // Until the estimate has run, one quiet line for the whole sub-tab
+  // Until the thresholds have been run, one quiet line for the whole sub-tab
   if (fiscalPending(file)) {
     return (
       <QuietNote id={card.id} title="Fiscal drag">
@@ -715,53 +749,127 @@ export function FiscalDragThresholds({ card }) {
       </QuietNote>
     );
   }
-  if (file.status !== "ready" || !d || d.pending || !d.thresholds?.length) return fiscalWait(card, file);
+  if (file.status !== "ready" || !d || d.pending) return fiscalWait(card, file);
+  const rows = fiscalRows(d);
+  const cf = d.counterfactual_thresholds;
+  const year = cf?.tax_year ?? d.tax_year;
+  const now = rows.find((r) => r.year === year) ?? rows.findLast((r) => !r.planned);
+  const lost = valueLost(now?.personal_allowance_gbp, cf?.personal_allowance_gbp);
+  const firstPlan = rows.find((r) => r.planned);
+  const lastRow = rows.at(-1);
+  const hasPrices = rows.some((r) => r.prices != null);
   const series = [
-    { key: "personal_allowance", name: "Personal allowance", colour: SERIES_COLOURS[0] },
-    { key: "higher_rate", name: "Higher-rate threshold", colour: SERIES_COLOURS[1], dash: "6 3" },
-    { key: "earnings_index", name: "Average earnings", colour: SERIES_COLOURS[2], dash: "2 3" },
+    { key: "frozen", name: "Personal allowance and higher-rate threshold", colour: SERIES_COLOURS[0] },
+    { key: "frozen_plan", name: "Frozen in law (plan)", colour: SERIES_COLOURS[0], dash: "6 3" },
+    ...(hasPrices ? [{ key: "prices", name: "Raised with prices (CPI)", colour: SERIES_COLOURS[4], dash: "2 3" }] : []),
+    { key: "earnings_index", name: "Average earnings", colour: SERIES_COLOURS[1] },
   ];
-  const axis = fittedAxis(d.thresholds.flatMap((r) => series.map((s) => r[s.key])));
-  // The latest year's earnings average only the months published so far
-  const partial = d.thresholds.filter((r) => r.earnings_index != null && r.earnings_months != null && r.earnings_months < 12);
-  const last = d.thresholds.at(-1);
-  const gap = last?.earnings_index != null && last?.personal_allowance != null ? Math.round(last.earnings_index - last.personal_allowance) : null;
+  // An index: the axis need not start at zero, but leaves room under the frozen line at 100
+  const axis = lineAxis([95, ...rows.flatMap((r) => series.map((s) => r[s.key])).filter((v) => v != null)]);
+  const partial = d.thresholds.filter((r) => r.earnings_index != null && r.earnings_months != null && r.earnings_months > 0 && r.earnings_months < 12);
+  const lastEarn = rows.findLast((r) => r.earnings_index != null);
+  const marks = [
+    lost != null && now ? { key: "lost", x: now.year, y: now.personal_allowance, label: `${lost}% less in real terms`, colour: SERIES_COLOURS[0], place: "top" } : null,
+    lastEarn ? { key: "earn", x: lastEarn.year, y: lastEarn.earnings_index, label: `Earnings ${Math.round(lastEarn.earnings_index - 100)}% higher`, colour: SERIES_COLOURS[1], place: "top" } : null,
+  ];
+  const note = (r) =>
+    r
+      ? [
+          r.personal_allowance_gbp != null ? `Personal allowance ${wholePounds(r.personal_allowance_gbp)}, higher-rate threshold ${wholePounds(r.higher_rate_gbp)}${r.planned ? " (in law, not yet in force)" : ""}` : null,
+          r.prices_pa_gbp != null ? `Raised with prices: ${wholePounds(r.prices_pa_gbp)} and ${wholePounds(r.prices_hr_gbp)}` : null,
+          r.earnings_gbp_week != null ? `Average earnings ${ratePounds(r.earnings_gbp_week)} a week${r.earnings_months < 12 ? ` (${r.earnings_months} months)` : ""}` : null,
+        ]
+      : null;
+  const legend = series.map((s) => ({ key: s.key, label: s.name, colour: s.colour, kind: s.dash ? "dash" : "line", dash: s.dash }));
   return (
     <ChartCard
       id={card.id}
       title={card.title}
       icon={card.icon}
-      summary={d.summary ?? (gap != null ? `By ${last.year}, average earnings had risen ${gap} points more than the personal allowance since 2021-22.` : null)}
       download={{
         filename: card.id,
-        legendItems: series.map((s) => ({ label: s.name, color: s.colour, type: "line", dash: s.dash })),
+        legendItems: legend.map((s) => ({ label: s.label, color: s.colour, type: "line", dash: s.dash })),
         csv: () =>
           buildChartCsv({
             title: card.title,
-            units: "Index, 2021-22 = 100",
-            columns: [{ key: "year", label: "Year" }, ...series.map((s) => ({ key: s.key, label: s.name, decimals: 1 })), { key: "earnings_months", label: "Months of earnings data" }],
-            rows: d.thresholds,
+            units: "£ a year; earnings £ a week; indexes 2021-22 = 100",
+            columns: [
+              { key: "year", label: "Tax year" },
+              { key: "personal_allowance_gbp", label: "Personal allowance (£)", decimals: 0 },
+              { key: "higher_rate_gbp", label: "Higher-rate threshold (£)", decimals: 0 },
+              { key: "prices_pa_gbp", label: "Personal allowance raised with CPI (£)", decimals: 0 },
+              { key: "prices_hr_gbp", label: "Higher-rate threshold raised with CPI (£)", decimals: 0 },
+              { key: "earnings_gbp_week", label: "Average weekly earnings (£)", decimals: 2 },
+              { key: "personal_allowance", label: "Thresholds, index", decimals: 1 },
+              { key: "prices", label: "Raised with CPI, index", decimals: 1 },
+              { key: "earnings_index", label: "Average earnings, index", decimals: 1 },
+              { key: "earnings_months", label: "Months of earnings data" },
+              { key: "in_force", label: "In force" },
+            ],
+            rows: rows.map((r) => ({ ...r, in_force: r.planned ? "no (in law)" : "yes" })),
           }),
       }}
-      dates={{ text: `Data through ${last.year}`, series: [] }}
+      dates={{ text: `Thresholds to ${lastRow.year}${lastEarn ? `, earnings to ${lastEarn.year}` : ""}`, series: [] }}
       info={{
         shows: card.line,
-        read: ["Each line is indexed to 100 in 2021-22: a line at 120 is 20% above its 2021-22 level."],
-        caveats: [FISCAL_CAVEAT, ...partial.map((r) => `Average earnings in ${r.year}: partial year, ${r.earnings_months} ${r.earnings_months === 1 ? "month" : "months"}.`)],
-        sources: [{ label: "PolicyEngine UK", href: "https://policyengine.org/uk" }],
+        read: [
+          "Each line is indexed to 100 in 2021-22: a line at 120 is 20% above its 2021-22 level. The tooltip gives the pounds.",
+          "The personal allowance and the higher-rate threshold have both been frozen since 2021-22, so they share one line.",
+          firstPlan ? `From ${firstPlan.year} the thresholds are as frozen in law, not yet in force: shaded and dashed.` : null,
+        ].filter(Boolean),
+        how: [d.counterfactual ? `Raised with prices: ${d.counterfactual}.` : null, lost != null ? `Value lost: one less the frozen amount over the amount raised with prices, in ${year}.` : null].filter(Boolean),
+        caveats: [d.caveat, ...partial.map((r) => `Average earnings in ${r.year}: partial year, ${r.earnings_months} ${r.earnings_months === 1 ? "month" : "months"}.`)].filter(Boolean),
+        sources: [{ label: "PolicyEngine UK", href: "https://policyengine.org/uk" }, { label: "ONS, average weekly earnings (KAB9)", href: "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kab9/lms" }],
       }}
     >
-      <HistoryChart data={d.thresholds} series={series} xKey="year" xFormat={String} yFormat={(v) => String(v)} yDomain={axis.domain} yTicks={axis.ticks} legend={false} />
-      <LegendBox items={series.map((s) => ({ key: s.key, label: s.name, colour: s.colour, kind: s.dash ? "dash" : "line", dash: s.dash }))} label={`${card.title} legend`} />
+      {lost != null && (
+        <Answer value={`${lost}%`} status={{ kind: "computed", text: "Worked out from the thresholds and CPI" }}>
+          of the income tax thresholds&apos; value lost to prices by {year}: they have been frozen since {rows[0].year}
+        </Answer>
+      )}
+      {now && cf && (
+        <Part title="What it means in pounds" icon="banknote" note="a year">
+          <MoneyRows
+            years={["Frozen", "Raised with prices"]}
+            rows={[
+              { key: "pa", icon: "wallet", label: "Personal allowance", from: wholePounds(now.personal_allowance_gbp), to: wholePounds(cf.personal_allowance_gbp), change: signedPounds(cf.personal_allowance_gbp - now.personal_allowance_gbp) },
+              { key: "hr", icon: "landmark", label: "Higher-rate threshold", from: wholePounds(now.higher_rate_gbp), to: wholePounds(cf.higher_rate_gbp), change: signedPounds(cf.higher_rate_gbp - now.higher_rate_gbp) },
+            ]}
+          />
+        </Part>
+      )}
+      <Part title="Against prices and average earnings" icon="trend" note="2021-22 = 100">
+        <HistoryChart
+          data={rows}
+          series={series}
+          xKey="year"
+          xFormat={String}
+          yFormat={(v) => String(v)}
+          yDomain={axis.domain}
+          yTicks={axis.ticks}
+          legend={false}
+          marks={marks}
+          forecastRegion={firstPlan ? { from: firstPlan.year, to: lastRow.year, label: "Frozen in law" } : null}
+          tooltipNote={note}
+        />
+        <LegendBox items={legend} label={`${card.title} legend`} />
+      </Part>
     </ChartCard>
   );
 }
 
-/** Extra taxpayers under frozen thresholds against CPI-uprated ones. */
+/** Extra taxpayers under frozen thresholds against CPI-uprated ones: one quiet line until estimated. */
 export function FiscalDragCounts({ card }) {
   const file = useFiscalDrag();
   const d = file.rows;
   if (fiscalPending(file)) return null;
+  if (file.status === "ready" && d && !d.pending && !d.extra) {
+    return (
+      <QuietNote id={card.id} title={card.title}>
+        How many more people the frozen thresholds bring into income tax, and into the higher rate, will come later from PolicyEngine UK.
+      </QuietNote>
+    );
+  }
   if (file.status !== "ready" || !d || d.pending || !d.extra) return fiscalWait(card, file);
   const n = (v) => (v == null ? "—" : `${(v / 1e6).toLocaleString("en-GB", { maximumFractionDigits: 1, minimumFractionDigits: 1 })} million`);
   return (
@@ -774,7 +882,7 @@ export function FiscalDragCounts({ card }) {
         { key: "taxpayers", label: "Extra income taxpayers", value: n(d.extra.taxpayers) },
         { key: "higher", label: "Extra higher-rate taxpayers", value: n(d.extra.higher_rate_taxpayers) },
       ]}
-      dates={{ text: d.tax_year ? `Data through ${d.tax_year}` : null, series: [] }}
+      dates={{ text: d.tax_year ? `Estimate for ${d.tax_year}` : null, series: [] }}
       info={{
         shows: card.line,
         how: ["Against thresholds raised each April by the previous September's CPI since 2021-22."],

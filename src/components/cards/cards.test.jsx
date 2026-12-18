@@ -135,6 +135,61 @@ describe("household cards", () => {
     expect(document.querySelector(".card-state, .ls-card")).toBeNull();
   });
 
+  const thresholdRow = (year, earnings, months, inForce = true) => ({
+    year,
+    personal_allowance: 100,
+    higher_rate: 100,
+    earnings_index: earnings,
+    personal_allowance_gbp: 1000,
+    higher_rate_gbp: 4000,
+    earnings_gbp_week: earnings == null ? null : earnings * 5,
+    earnings_months: months,
+    in_force: inForce,
+  });
+  const partialFile = {
+    status: "partial",
+    tax_year: "2023-24",
+    thresholds: [thresholdRow("2021-22", 100, 12), thresholdRow("2022-23", 110, 12), thresholdRow("2023-24", 115, 6), thresholdRow("2024-25", null, 0, false)],
+    counterfactual_thresholds: {
+      tax_year: "2023-24",
+      personal_allowance_gbp: 1250,
+      higher_rate_gbp: 5000,
+      by_year: [
+        { year: "2021-22", personal_allowance_gbp: 1000, higher_rate_gbp: 4000 },
+        { year: "2022-23", personal_allowance_gbp: 1100, higher_rate_gbp: 4400 },
+        { year: "2023-24", personal_allowance_gbp: 1250, higher_rate_gbp: 5000 },
+      ],
+    },
+    extra: null,
+  };
+  const pair = (
+    <>
+      <FiscalDragThresholds card={{ id: "t", title: "Income tax thresholds against average earnings", line: "x" }} />
+      <FiscalDragCounts card={{ id: "f", title: "Extra taxpayers", line: "x" }} />
+    </>
+  );
+
+  it("shows the thresholds in full from a partial file, the counts as one quiet line", async () => {
+    await show(pair, { "fiscal_drag.json": partialFile });
+    // 1 - 1000 / 1250, from the fixture
+    expect(screen.getByText("20%")).toBeInTheDocument();
+    expect(screen.getByText(/lost to prices by 2023-24/)).toBeInTheDocument();
+    expect(document.querySelectorAll(".quiet-note")).toHaveLength(1);
+    expect(screen.getByText(/will come later from PolicyEngine UK/)).toBeInTheDocument();
+    expect(screen.queryByText("Not loaded")).toBeNull();
+    expect(document.querySelector(".card-state")).toBeNull();
+    // The legislated years are named as plans, not outturn
+    fireEvent.click(screen.getAllByRole("button", { name: /About this chart/ })[0]);
+    expect(screen.getByText(/From 2024-25 the thresholds are as frozen in law, not yet in force/)).toBeInTheDocument();
+  });
+
+  it("shows the counts once the estimate is ready", async () => {
+    await show(pair, { "fiscal_drag.json": { ...partialFile, status: "ready", extra: { taxpayers: 2000000, higher_rate_taxpayers: 1000000 } } });
+    expect(document.querySelector(".quiet-note")).toBeNull();
+    expect(screen.getByText("Extra income taxpayers")).toBeInTheDocument();
+    expect(screen.getByText("20%")).toBeInTheDocument();
+  });
+
   it("shows a failed fiscal drag file as an error, never coming soon", async () => {
     await show(<FiscalDragCounts card={{ id: "f", title: "Extra taxpayers", line: "Income taxpayers." }} />, { "fiscal_drag.json": FAIL });
     expect(screen.getByText("Not loaded")).toBeInTheDocument();

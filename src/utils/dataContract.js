@@ -487,14 +487,27 @@ function readTripleLock(t) {
 }
 
 /**
- * fiscal_drag.json (shape not in plan.yaml yet): { status: "pending" } until
- * the Modal job has run; then { status: "ready", tax_year, thresholds
- * [{year, personal_allowance, higher_rate, earnings_index}], extra
- * {taxpayers, higher_rate_taxpayers}, counterfactual, policyengine }.
+ * fiscal_drag.json (pipeline modal_fiscal_drag.py): { status: "pending" }
+ * before anything has run; "partial" with the thresholds and the
+ * CPI-uprated counterfactual but no population estimate (extra null);
+ * "ready" with both. { tax_year, thresholds [{year, personal_allowance,
+ * higher_rate, earnings_index, *_gbp, earnings_gbp_week, earnings_months,
+ * in_force}], counterfactual_thresholds {tax_year, personal_allowance_gbp,
+ * higher_rate_gbp, by_year [{year, september_cpi, personal_allowance_gbp,
+ * higher_rate_gbp}]}, extra {taxpayers, higher_rate_taxpayers} | null,
+ * legislated_until, policyengine }. `pending`: no thresholds to show.
  */
 export function readFiscalDrag(json) {
-  if (!json || typeof json !== "object") return { pending: true };
-  return { ...json, pending: json.status !== "ready" };
+  if (!json || typeof json !== "object") return { pending: true, status: "pending" };
+  const thresholds = asArray(json.thresholds).filter((r) => r && r.year);
+  const shown = (json.status === "ready" || json.status === "partial") && thresholds.length > 0;
+  return {
+    ...json,
+    thresholds,
+    extra: json.extra && typeof json.extra === "object" ? json.extra : null,
+    counterfactual_thresholds: json.counterfactual_thresholds ?? null,
+    pending: !shown,
+  };
 }
 
 /**
