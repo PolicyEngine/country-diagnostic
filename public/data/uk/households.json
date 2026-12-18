@@ -510,11 +510,24 @@
       }
      ]
     }
+   },
+   "explanation": {
+    "year": "2027-28",
+    "before": 424.9,
+    "start": 415.35,
+    "after_cpi": 429.88,
+    "after": 443.21,
+    "rise_percent": 4.3,
+    "cpi": 3.5,
+    "uplift": 3.1,
+    "text": "Rises 4.3%, more than the 3.5% CPI rise. Under the Universal Credit Act 2025 the 2027-28 amount starts from 2026-27's amount before its 2.3% uplift (£415.35), raised by September CPI (3.5%) to £429.88 and then by 3.1%: £443.21 a month, against £424.90 in 2026-27."
    }
   },
   "dwp_comparison": {
    "year": "2027-28",
    "source": "https://www.gov.uk/government/publications/benefit-and-pension-rates-2027-to-2028/proposed-benefit-and-pension-rates-2027-to-2028",
+   "published": "2026-11-11",
+   "checked": "2026-12-18",
    "items": [
     {
      "id": "uc_sa_single_young",
@@ -523,7 +536,10 @@
      "policyengine": 353.1701,
      "difference": -0.6999,
      "matches": false,
-     "parameter": "gov.dwp.universal_credit.standard_allowance.amount.SINGLE_YOUNG"
+     "parameter": "gov.dwp.universal_credit.standard_allowance.amount.SINGLE_YOUNG",
+     "published": true,
+     "source": "https://www.gov.uk/government/publications/benefit-and-pension-rates-2027-to-2028/proposed-benefit-and-pension-rates-2027-to-2028",
+     "published_on": "2026-11-11"
     },
     {
      "id": "uc_sa_single_old",
@@ -532,7 +548,10 @@
      "policyengine": 443.2099,
      "difference": -0.0001,
      "matches": true,
-     "parameter": "gov.dwp.universal_credit.standard_allowance.amount.SINGLE_OLD"
+     "parameter": "gov.dwp.universal_credit.standard_allowance.amount.SINGLE_OLD",
+     "published": true,
+     "source": "https://www.gov.uk/government/publications/benefit-and-pension-rates-2027-to-2028/proposed-benefit-and-pension-rates-2027-to-2028",
+     "published_on": "2026-11-11"
     },
     {
      "id": "uc_sa_couple_young",
@@ -541,7 +560,10 @@
      "policyengine": 551.1073,
      "difference": -0.0027,
      "matches": true,
-     "parameter": "gov.dwp.universal_credit.standard_allowance.amount.COUPLE_YOUNG"
+     "parameter": "gov.dwp.universal_credit.standard_allowance.amount.COUPLE_YOUNG",
+     "published": true,
+     "source": "https://www.gov.uk/government/publications/benefit-and-pension-rates-2027-to-2028/proposed-benefit-and-pension-rates-2027-to-2028",
+     "published_on": "2026-11-11"
     },
     {
      "id": "uc_sa_couple_old",
@@ -550,7 +572,10 @@
      "policyengine": 695.7112,
      "difference": 0.0012,
      "matches": true,
-     "parameter": "gov.dwp.universal_credit.standard_allowance.amount.COUPLE_OLD"
+     "parameter": "gov.dwp.universal_credit.standard_allowance.amount.COUPLE_OLD",
+     "published": true,
+     "source": "https://www.gov.uk/government/publications/benefit-and-pension-rates-2027-to-2028/proposed-benefit-and-pension-rates-2027-to-2028",
+     "published_on": "2026-11-11"
     },
     {
      "id": "uc_child_first",
@@ -559,7 +584,10 @@
      "policyengine": 364.1952,
      "difference": -0.0048,
      "matches": true,
-     "parameter": "gov.dwp.universal_credit.elements.child.first.higher_amount"
+     "parameter": "gov.dwp.universal_credit.elements.child.first.higher_amount",
+     "published": true,
+     "source": "https://www.gov.uk/government/publications/benefit-and-pension-rates-2027-to-2028/proposed-benefit-and-pension-rates-2027-to-2028",
+     "published_on": "2026-11-11"
     },
     {
      "id": "uc_child",
@@ -568,7 +596,10 @@
      "policyengine": 314.5774,
      "difference": -0.0026,
      "matches": true,
-     "parameter": "gov.dwp.universal_credit.elements.child.amount"
+     "parameter": "gov.dwp.universal_credit.elements.child.amount",
+     "published": true,
+     "source": "https://www.gov.uk/government/publications/benefit-and-pension-rates-2027-to-2028/proposed-benefit-and-pension-rates-2027-to-2028",
+     "published_on": "2026-11-11"
     },
     {
      "id": "new_state_pension",
@@ -577,7 +608,10 @@
      "policyengine": 250.7,
      "difference": 0.0,
      "matches": true,
-     "parameter": "gov.dwp.state_pension.new_state_pension.amount"
+     "parameter": "gov.dwp.state_pension.new_state_pension.amount",
+     "published": true,
+     "source": "https://www.gov.uk/government/publications/benefit-and-pension-rates-2027-to-2028/proposed-benefit-and-pension-rates-2027-to-2028",
+     "published_on": "2026-11-11"
     },
     {
      "id": "basic_state_pension",
@@ -586,7 +620,10 @@
      "policyengine": 192.1,
      "difference": 0.0,
      "matches": true,
-     "parameter": "gov.dwp.state_pension.basic_state_pension.amount"
+     "parameter": "gov.dwp.state_pension.basic_state_pension.amount",
+     "published": true,
+     "source": "https://www.gov.uk/government/publications/benefit-and-pension-rates-2027-to-2028/proposed-benefit-and-pension-rates-2027-to-2028",
+     "published_on": "2026-11-11"
     },
     {
      "id": "pc_smg_single",
@@ -594,8 +631,11 @@
      "dwp": 247.3,
      "policyengine": 247.282,
      "difference": -0.018,
-     "matches": true,
-     "parameter": "gov.dwp.pension_credit.guarantee_credit.minimum_guarantee.SINGLE"
+     "matches": false,
+     "parameter": "gov.dwp.pension_credit.guarantee_credit.minimum_guarantee.SINGLE",
+     "published": true,
+     "source": "https://www.gov.uk/government/publications/benefit-and-pension-rates-2027-to-2028/proposed-benefit-and-pension-rates-2027-to-2028",
+     "published_on": "2026-11-11"
     },
     {
      "id": "pc_smg_couple",
@@ -603,8 +643,35 @@
      "dwp": 377.4,
      "policyengine": 377.4167,
      "difference": 0.0168,
+     "matches": false,
+     "parameter": "gov.dwp.pension_credit.guarantee_credit.minimum_guarantee.COUPLE",
+     "published": true,
+     "source": "https://www.gov.uk/government/publications/benefit-and-pension-rates-2027-to-2028/proposed-benefit-and-pension-rates-2027-to-2028",
+     "published_on": "2026-11-11"
+    },
+    {
+     "id": "child_benefit_eldest",
+     "label": "Child Benefit, eldest or only child (weekly, provisional)",
+     "dwp": 28.0,
+     "policyengine": 27.9967,
+     "difference": -0.0033,
      "matches": true,
-     "parameter": "gov.dwp.pension_credit.guarantee_credit.minimum_guarantee.COUPLE"
+     "parameter": "gov.hmrc.child_benefit.amount.eldest",
+     "published": true,
+     "source": "https://www.gov.uk/government/publications/rates-and-allowances-tax-credits-child-benefit-and-guardians-allowance/tax-credits-child-benefit-and-guardians-allowance",
+     "published_on": "2026-11-10"
+    },
+    {
+     "id": "child_benefit_other",
+     "label": "Child Benefit, other children (weekly, provisional)",
+     "dwp": 18.55,
+     "policyengine": 18.5265,
+     "difference": -0.0235,
+     "matches": false,
+     "parameter": "gov.hmrc.child_benefit.amount.additional",
+     "published": true,
+     "source": "https://www.gov.uk/government/publications/rates-and-allowances-tax-credits-child-benefit-and-guardians-allowance/tax-credits-child-benefit-and-guardians-allowance",
+     "published_on": "2026-11-10"
     }
    ]
   },
@@ -633,6 +700,65 @@
      "unit": "£ a year"
     }
    },
+   "rows": [
+    {
+     "variable": "employment_income",
+     "label": "Earnings",
+     "kind": "income",
+     "2026-27": 20000.0,
+     "2027-28": 20000.0
+    },
+    {
+     "variable": "child_benefit",
+     "label": "Child Benefit",
+     "kind": "income",
+     "2026-27": 2337.4,
+     "2027-28": 2419.21
+    },
+    {
+     "variable": "universal_credit",
+     "label": "Universal Credit",
+     "kind": "income",
+     "2026-27": 17422.02,
+     "2027-28": 18120.84
+    },
+    {
+     "variable": "warm_home_discount",
+     "label": "Warm Home Discount",
+     "kind": "income",
+     "2026-27": 150.0,
+     "2027-28": 150.0
+    },
+    {
+     "variable": "household_energy_payment",
+     "label": "Household energy payment",
+     "kind": "income",
+     "2026-27": 100.0,
+     "2027-28": 0.0
+    },
+    {
+     "variable": "income_tax",
+     "label": "Income tax",
+     "kind": "deduction",
+     "2026-27": -1234.0,
+     "2027-28": -1234.0
+    },
+    {
+     "variable": "national_insurance",
+     "label": "National Insurance (employee)",
+     "kind": "deduction",
+     "2026-27": -594.4,
+     "2027-28": -594.4
+    },
+    {
+     "variable": "hbai_household_net_income",
+     "label": "Net income",
+     "kind": "total",
+     "2026-27": 38181.02,
+     "2027-28": 38861.65
+    }
+   ],
+   "rows_note": "Every amount PolicyEngine adds to or takes from the family's net income (HBAI definition, before housing costs). Council tax is not counted: PolicyEngine has no council tax band for this family, so council tax and council tax reduction are both £0.",
    "note": "Rent is capped at Universal Credit's Local Housing Allowance for Leeds, 2 bedrooms (a couple with two children under 10 who share): £775.00 a month, held at the April 2024 determination by the 2025 and 2026 Modification Orders. PolicyEngine assumes it stays frozen in 2027-28 (announced, no order made yet). The rent above the cap (£175.00 a month) is not covered.",
    "lha": {
     "brma": "Leeds",
@@ -1312,6 +1438,6 @@
    }
   }
  },
- "content_hash": "sha256:f8d21f680ebea09845245faa984f498fd81c0116b63f8981a8e7bbed499b376a",
- "generated_at": "2026-12-17T15:17:18Z"
+ "content_hash": "sha256:76a119142ceaea92a68f202332cdf8f7040769c553b70ede3303eab9f88cebad",
+ "generated_at": "2026-12-18T12:48:11Z"
 }
