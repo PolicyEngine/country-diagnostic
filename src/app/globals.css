@@ -2488,24 +2488,6 @@ svg.lucide {
   border-radius: 4px;
 }
 
-/* The card foot's one short line: "Oct 2026 · next 20 Jan" */
-.card-through-short {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 12px;
-}
-
-.card-through-part {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.card-through-part svg {
-  color: var(--pe-gray-400);
-}
-
 @media (max-width: 600px) {
   .data-table tbody th,
   .data-table tbody td {
@@ -2738,7 +2720,6 @@ svg.lucide {
   .chart-download-button,
   .dial-history,
   .disclosure-toggle,
-  .tab-release-more-button,
   .control-bar-button,
   .heatmap-group-bar,
   .heatmap-more-all,
@@ -2764,7 +2745,6 @@ svg.lucide {
   .chart-download-button::after,
   .dial-history::after,
   .disclosure-toggle::after,
-  .tab-release-more-button::after,
   .control-bar-button::after,
   .heatmap-group-bar::after,
   .heatmap-more-all::after,

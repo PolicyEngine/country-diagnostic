@@ -1,26 +1,5 @@
 /* Card states, "Data through" lines and figure cards (tokens only) */
 
-.card-through {
-  margin: 0;
-  font-size: var(--fs-caption);
-  color: var(--pe-gray-600);
-}
-
-/* A stale source: grey, never amber (PLAN.md validation.staleness) */
-.card-stale {
-  display: flex;
-  align-items: flex-start;
-  gap: 6px;
-  margin: 4px 0 0;
-  font-size: var(--fs-caption);
-  color: var(--pe-gray-600);
-}
-
-.card-stale > svg {
-  flex: none;
-  margin-top: 2px;
-}
-
 .ls-card-through {
   margin-bottom: 8px;
 }

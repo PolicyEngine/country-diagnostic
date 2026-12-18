@@ -3,7 +3,7 @@
  * status line (utils/updateStatus.js).
  */
 import { describe, expect, it } from "vitest";
-import { isUpcoming, nextReleaseFor, releaseState, tabReleaseLine } from "./releases";
+import { isUpcoming, nextReleaseFor, missingReleases, releaseState, tabReleases } from "./releases";
 import { CHECK_EXPLAINER, STALE_HOURS, formatCheck, isStale, newestData } from "./updateStatus";
 
 const TODAY = "2026-12-17";
@@ -31,10 +31,12 @@ describe("releases", () => {
     expect(nextReleaseFor({ seriesIds: ["cpi"], releases: RELEASES, registry: [], today: null })).toBeNull();
   });
 
-  it("gives a tab its next releases and its last 7 days, newest first", () => {
-    const { next, recent } = tabReleaseLine({ tab: "prices", releases: RELEASES, today: TODAY });
-    expect(next.map((r) => r.id)).toEqual(["cpi-dec", "ppi-dec"]);
-    expect(recent.map((r) => r.id)).toEqual(["ppi-nov", "cpi-nov"]);
+  it("gives a tab its next releases, and those out but missing", () => {
+    const mine = tabReleases(RELEASES, "prices");
+    expect(mine.filter((r) => r.upcoming(TODAY)).map((r) => r.release.id)).toEqual(["cpi-dec", "ppi-dec"]);
+    expect(missingReleases(RELEASES, TODAY).map((r) => r.id)).toEqual(["ppi-nov"]);
+    expect(missingReleases(RELEASES, "2026-12-18").map((r) => r.id)).toEqual(["ppi-nov", "bank-rate"]);
+    expect(missingReleases(RELEASES, null)).toEqual([]);
   });
 
   it("reads a Bank Rate decision awaiting its series as upcoming data, not overdue", () => {

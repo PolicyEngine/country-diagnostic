@@ -3,8 +3,9 @@
  * away from the page: a header with the chart's title (with its year or
  * years) and a line saying what is shown (the Options choices), the plot
  * and its legend as the chart's own builder drew them, at one scale, then
- * the PolicyEngine logo at the bottom right: no source or date line and no
- * rule above the logo in the image (the CSV keeps those facts as "#"
+ * the card's date tags ("Nov 2026", "Next 13 Jan") at the bottom left and
+ * the PolicyEngine logo at the bottom right: no source line and no
+ * rule above them in the image (the CSV keeps those facts as "#"
  * lines: the source, Data through, Updated and the download date).
  *
  * One path for every chart and the map: ChartDownloadMenu composes the
@@ -15,6 +16,7 @@
  */
 import { CHART_COLOURS } from "./chartTheme";
 import { trackerTitle } from "./country";
+import { measureTextWidth } from "./textMeasure";
 
 export const EXPORT_SOURCE = "Source: PolicyEngine, UK economy tracker";
 /** The images' source line, for the open page's tracker (EXPORT_SOURCE on the UK page). */
@@ -337,6 +339,32 @@ async function embeddedFontCss() {
   return css;
 }
 
+const TAG = { size: 13, height: 26, pad: 10, gap: 8 };
+const TAG_STYLE = {
+  data: { fill: CHART_COLOURS.highlightBand, stroke: "none" },
+  next: { fill: CHART_COLOURS.surface, stroke: CHART_COLOURS.axis },
+  missing: { fill: CHART_COLOURS.surface, stroke: CHART_COLOURS.axisTitle, dash: "3 2" },
+};
+
+/** The card's date tags as small rounded boxes, wrapped to the width. */
+function tagRow(tags, { x, y, width }) {
+  let left = x;
+  let top = y;
+  const svg = tags.map(({ kind, text }) => {
+    const style = TAG_STYLE[kind] ?? TAG_STYLE.data;
+    const w = measureTextWidth(text, { fontSize: TAG.size, fontWeight: "500" }) + TAG.pad * 2;
+    if (left > x && left + w > x + width) {
+      left = x;
+      top += TAG.height + TAG.gap;
+    }
+    const box = `<rect x="${left}" y="${top}" width="${w}" height="${TAG.height}" rx="6" fill="${style.fill}" stroke="${style.stroke}"${style.dash ? ` stroke-dasharray="${style.dash}"` : ""}/>`;
+    const words = textBlock([text], { x: left + TAG.pad, y: top + TAG.height / 2 + TAG.size * 0.36, size: TAG.size, weight: 500, fill: CHART_COLOURS.text });
+    left += w + TAG.gap;
+    return box + words;
+  });
+  return { svg: svg.join(""), height: tags.length ? top - y + TAG.height : 0 };
+}
+
 /**
  * Wrap a built export ({svg, width, height}: the plot and its legend, no
  * title or logo) in the frame: header, plot scaled to the frame's width,
@@ -345,9 +373,9 @@ async function embeddedFontCss() {
  * @param {{svg: string, width: number, height: number}|null} built
  * @param {Object|null} frame - From downloadFrame
  * @param {{logo?: {href: string, width: number, height: number}, logoHref?: string}} [options]
- *   `logoHref` is an embedded (data URL) logo, used as is
+ *   `tags` are the card's date tags, [{kind, text}], drawn at the bottom left
  */
-export async function frameSvg(built, frame, { logo } = {}) {
+export async function frameSvg(built, frame, { logo, tags = [] } = {}) {
   if (!built || !frame) return built;
   const width = FRAME_WIDTH;
   const inner = width - PAD * 2;
@@ -367,12 +395,14 @@ export async function frameSvg(built, frame, { logo } = {}) {
   }
   const plotTop = y + 20;
 
-  // Footer: the logo alone, at the bottom right (no text line, no rule)
+  // Footer: the card's date tags at the left, the logo at the bottom right
   const logoHref = logo?.href ? await logoDataUrl(logo.href) : null;
   const logoWidth = logoHref && logo.width ? logo.width * 1.25 : 0;
   const logoHeight = logoHref && logo.height ? logo.height * 1.25 : 0;
-  const footerTop = plotTop + plotHeight + (logoHeight ? 16 : 0);
-  const height = Math.ceil(footerTop + logoHeight + PAD);
+  const footerTop = plotTop + plotHeight + (logoHeight || tags.length ? 16 : 0);
+  const dateTags = tagRow(tags, { x: PAD, y: footerTop, width: inner - logoWidth - 24 });
+  const height = Math.ceil(footerTop + Math.max(logoHeight, dateTags.height) + PAD);
+  parts.push(dateTags.svg);
   if (logoHeight) {
     parts.push(
       `<image x="${width - PAD - logoWidth}" y="${footerTop}" width="${logoWidth}" height="${logoHeight}" href="${logoHref}" xlink:href="${logoHref}"/>`,

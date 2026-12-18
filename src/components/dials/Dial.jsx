@@ -516,7 +516,7 @@ export default function Dial({ spec, dial, status = "ready" }) {
         </Disclosure>
       </div>
       <div className="dial-foot">
-        <CardFoot compact dates={cardDates} />
+        <CardFoot dates={cardDates} />
       </div>
       {history && (
         <SeriesHistoryDialog

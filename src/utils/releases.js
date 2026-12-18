@@ -6,8 +6,8 @@ import { useRegistry } from "./registryContext";
 
 /**
  * Release dates, inside each part of the page (no strip of their own):
- * - a tab's opening line: its next update and any release of the last
- *   7 days, with whether it is in the tracker yet (tabReleaseLine);
+ * - a tab's first card: the tab's next releases and any that is out but
+ *   missing (tabReleases, missingReleases);
  * - a card's foot and More info: its own series' next release
  *   (nextReleaseFor).
  *
@@ -20,19 +20,11 @@ import { useRegistry } from "./registryContext";
  * first render in the browser agree, then moves to the reader's date.
  */
 
-export const RECENT_DAYS = 7;
-
 const EMPTY = { releases: [], byHand: [], notes: [], from: null, to: null, status: "off", today: null };
 export const ReleasesContext = createContext(EMPTY);
 export const useReleases = () => useContext(ReleasesContext);
 
 const isoDay = (date) => date.toISOString().slice(0, 10);
-
-function addDays(iso, days) {
-  const date = new Date(`${iso}T12:00:00Z`);
-  date.setUTCDate(date.getUTCDate() + days);
-  return isoDay(date);
-}
 
 /** The page's calendar, for every part of it. `value` replaces the file (tests). */
 export function ReleasesProvider({ children, value = null, dataThroughByTab = {} }) {
@@ -113,17 +105,23 @@ export function useNextRelease(seriesIds) {
   );
 }
 
-/**
- * A tab's release line: its upcoming releases (soonest first) and its
- * releases of the last RECENT_DAYS days (newest first).
- */
-export function tabReleaseLine({ tab, releases, today }) {
-  if (!today) return { next: [], recent: [] };
-  const mine = releases.filter((r) => releaseTabs(r).includes(tab));
-  const next = mine.filter((r) => isUpcoming(r, today));
-  const from = addDays(today, -RECENT_DAYS);
-  const recent = mine.filter((r) => !isUpcoming(r, today) && r.date >= from).reverse();
-  return { next, recent };
+/** A tab's releases, in date order, each with whether it is still to come on a day. */
+export const tabReleases = (releases, tab) =>
+  releases.filter((r) => r.tracked !== false && releaseTabs(r).includes(tab)).map((release) => ({ release, upcoming: (today) => Boolean(today) && isUpcoming(release, today) }));
+
+/** Those of `releases` that are out but whose data is not in the tracker yet. */
+export const missingReleases = (releases, today) =>
+  today ? releases.filter((r) => r.tracked !== false && r.status === "awaiting" && r.date <= today && !isUpcoming(r, today)) : [];
+
+/** The releases of any of `seriesIds` that are out but not in the tracker yet. */
+export function useMissingReleases(seriesIds) {
+  const { releases, today } = useReleases();
+  const { registry = [] } = useRegistry();
+  const key = (seriesIds ?? []).join(",");
+  return useMemo(
+    () => (key ? missingReleases(releases, today).filter((r) => feeds(r, key.split(","), registry, releases)) : []),
+    [key, releases, registry, today],
+  );
 }
 
 /**

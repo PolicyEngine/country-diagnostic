@@ -3,7 +3,7 @@ import ChartDownloadMenu from "./ChartDownloadMenu";
 import Disclosure from "./Disclosure";
 import { Info } from "lucide-react";
 import InfoSections, { hasInfo, InfoPreviewChips } from "./InfoSections";
-import CardFoot, { useCardDates } from "./cards/CardFoot";
+import CardFoot, { useCardDates, tagWords } from "./cards/CardFoot";
 import { ABOUT_THIS_CHART } from "./ChartMoreInfo";
 import { CHART_LOGO } from "../utils/chartLogo";
 import { fyDash } from "../utils/format";
@@ -83,6 +83,7 @@ export default function ChartCard({
   const titleIcon = icon ?? contextIcon;
   const fullTitle = period ? `${title}, ${period}` : title;
   const aboutText = typeof about === "string" ? fyDash(about) : "";
+  const cardDates = useCardDates(dates);
   const downloadSpec = download && {
     chartRef: plotRef,
     name: download.filename,
@@ -93,13 +94,14 @@ export default function ChartCard({
       logo: CHART_LOGO,
       // The legend is drawn outside the chart's SVG
       reservedLegendHeight: 0,
+      // The card's date tags, at the image's foot
+      tags: () => tagWords(cardDates),
     },
     csv: download.csv,
     image: download.image !== false,
     html: download.html === true,
   };
   const text = (n) => (typeof n === "string" ? fyDash(n) : n);
-  const cardDates = useCardDates(dates);
   const aboutNotes = (notes || []).filter(Boolean);
   // A card without `info`: its definition, notes and source in the same
   // shared sections as every other card
@@ -150,7 +152,7 @@ export default function ChartCard({
         {foot && <div className="ls-card-through">{foot}</div>}
         {!foot && dates && (
           <div className="ls-card-through">
-            <CardFoot compact dates={cardDates} />
+            <CardFoot dates={cardDates} />
           </div>
         )}
         {footer}

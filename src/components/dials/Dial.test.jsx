@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { act, cleanup, render, screen, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import Dial, { changeBadge, dialCsv, dialPosition, referenceTexts, shortPeriod } from "./Dial";
 import DialStrip from "./DialStrip";
 import { arcSegments, bandBaseline, windowBaseline, zChipText, zOf } from "./dialScale";
@@ -106,8 +106,8 @@ describe("a dial", () => {
     const tone = tileTone(zOf(3.6, bandBaseline(dials.prices.references)));
     expect(chip.style.background).toBe(tone.backgroundVar);
     expect(chip.style.color).toBe(tone.textVar);
-    // The foot: one short line
-    expect(card.querySelector(".dial-foot .card-through-short")).toHaveTextContent("Oct 2026");
+    // The foot: the dates as tags
+    expect(card.querySelector(".dial-foot .date-tag.is-data")).toHaveTextContent("Oct 2026");
     // Eight rows, the same in every card (subgrid)
     expect(card.children).toHaveLength(8);
   });
@@ -148,11 +148,12 @@ describe("a dial", () => {
     expect(spec("pay").subtitle).toBe("Average weekly earnings, regular pay, deflated by CPIH (ONS's headline measure)");
   });
 
-  it("says when its series is not updated on time, in its foot", () => {
+  it("says when its series is not updated on time, in its foot", async () => {
     render(<Dial spec={spec("prices")} dial={{ ...dials.prices, status: "stale", release: { last_release: "2026-11-18" } }} />);
-    const late = document.querySelector(".dial-foot .card-stale");
-    expect(late).toHaveTextContent("late");
-    expect(late).toHaveAttribute("title", "Not updated since 18 Nov 2026");
+    const late = document.querySelector(".dial-foot .is-late");
+    expect(late).toHaveTextContent("Late");
+    fireEvent.mouseEnter(late);
+    await waitFor(() => expect(screen.getByRole("tooltip")).toHaveTextContent("Not updated since 18 Nov 2026"));
   });
 
   it("pins a value off the scale and still prints it in full", () => {

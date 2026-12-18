@@ -106,10 +106,10 @@ export function chartDownloads({ chartRef, name, exportOptions = {}, csv, publis
     // changes) is drawn whole from the page, not from its first chart
     if (html || !hasChartSvg(chartRef?.current, exportOptions.svgSelector)) {
       const built = await buildHtmlSvg(chartRef?.current);
-      return frame ? frameSvg(built, frame, { logo: exportOptions.logo ?? CHART_LOGO }) : built;
+      return frame ? frameSvg(built, frame, { logo: exportOptions.logo ?? CHART_LOGO, tags: exportOptions.tags?.() }) : built;
     }
     const built = await buildChartSvg(chartRef, frame ? { ...exportOptions, logo: undefined } : exportOptions);
-    return frame ? frameSvg(built, frame, { logo: exportOptions.logo }) : built;
+    return frame ? frameSvg(built, frame, { logo: exportOptions.logo, tags: exportOptions.tags?.() }) : built;
   };
   const formats = {
     csv: (frame) =>

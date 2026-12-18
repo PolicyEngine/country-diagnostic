@@ -4,7 +4,6 @@ import SeriesCard from "./SeriesCard";
 import GroupsCard from "./GroupsCard";
 import HciGroupsCard, { groupName } from "./HciGroupsCard";
 import { BorrowingYearToDate, ForecastComparisonTable, fytdHeadline } from "./PublicFinanceCards";
-import CardFoot from "./CardFoot";
 import { RegistryContext } from "../../utils/registryContext";
 import { ExampleFamily, FiscalDragCounts, FiscalDragThresholds, TripleLockNow, UpratingHistory, UpratingNow, riseCounts } from "./HouseholdCards";
 import { FAIL, serveFixtures, stopServing } from "../../test/fixtureFetch";
@@ -38,7 +37,7 @@ describe("series cards", () => {
 
   it("marks a stale source in grey words, not colour", async () => {
     await show(<SeriesCard card={card} />);
-    expect(document.querySelector(".card-through .card-stale")).not.toBeNull();
+    expect(document.querySelector(".date-tags .is-late")).not.toBeNull();
     fireEvent.click(screen.getByRole("button", { name: /About this chart/ }));
     await settle();
     expect(screen.getAllByText(/Not updated since 15 Oct 2026/).length).toBeGreaterThan(0);
@@ -142,17 +141,6 @@ describe("riseCounts", () => {
     ];
     const c = riseCounts(history, "rise");
     expect([c.n, c.same.length, c.frozen.length, c.above.length]).toEqual([4, 1, 2, 1]);
-  });
-});
-
-describe("card foot", () => {
-  it("puts Updated beside Data through on every card", () => {
-    render(
-      <RegistryContext.Provider value={{ registry: [], updated: "14 Dec 2026", checked: null }}>
-        <CardFoot text="Data through October 2026" />
-      </RegistryContext.Provider>,
-    );
-    expect(screen.getByText("Data through October 2026 · Updated 14 Dec 2026")).toBeInTheDocument();
   });
 });
 

@@ -20,7 +20,7 @@ import { ChainedCpi, ColaHistory, ColaNow, FrozenCounts, FrozenThresholds, IrsIn
 import Placeholder from "./Placeholder";
 import { CardIconContext } from "../ChartCard";
 import { useCountry } from "../../utils/country";
-import TabReleaseLine from "./TabReleaseLine";
+import { TabDatesContext } from "../cards/CardFoot";
 
 // Card kinds that take the full width: many lines or years need the room
 // (vintages, uprating history), and a card of a few figures or a table
@@ -89,6 +89,9 @@ export const CARD_KINDS = {
   frozen_counts: FrozenCounts,
 };
 
+// Tabs whose figures are model calculations, with no release of their own
+const NO_RELEASES = new Set(["households", "methods"]);
+
 /** A card's element id from its tab and title ("prices-cpi-cpih-and-rpi"). */
 export const cardId = (section, card) =>
   card.id ??
@@ -115,12 +118,16 @@ export default function TopicContent({ section, tab = null, files = null, latest
   const cards = section.cards ?? [];
   // A sub-tab's heat map is its tab's ("Public finances", not "Overview")
   const heatMapLabel = views.find((v) => v.value === tab)?.label ?? section.label;
+  // The tab's first card carries the tab's dates
+  const datesTab = NO_RELEASES.has(tab ?? section.value) ? null : tab ?? section.value;
   const render = (card) => {
     const Card = CARD_KINDS[card.kind];
     const spec = { ...card, id: cardId(section, card), icon: card.icon ?? section.icon };
     return Card ? (
       <CardIconContext.Provider key={spec.id} value={spec.icon}>
-        <Card card={spec} />
+        <TabDatesContext.Provider value={card === cards[0] && !section.heatMap?.length ? datesTab : null}>
+          <Card card={spec} />
+        </TabDatesContext.Provider>
       </CardIconContext.Provider>
     ) : (
       <Placeholder key={spec.id} title={card.title} icon={spec.icon} line={card.line} />
@@ -128,10 +135,11 @@ export default function TopicContent({ section, tab = null, files = null, latest
   };
   return (
     <div className="results-container">
-      <TabReleaseLine tab={tab ?? section.value} />
       {section.heatMap?.length > 0 && (
         <section className="report-section charts-stack" aria-label={`${heatMapLabel}: heat map`}>
-          <HeatMap tab={section.heatMapTab ?? section.value} label={heatMapLabel} />
+          <TabDatesContext.Provider value={datesTab}>
+            <HeatMap tab={section.heatMapTab ?? section.value} label={heatMapLabel} />
+          </TabDatesContext.Provider>
         </section>
       )}
       {cardRuns(cards).map((run, i) =>

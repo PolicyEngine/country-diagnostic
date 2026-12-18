@@ -156,11 +156,11 @@ describe("the frame on every page", () => {
   });
 
   it("gives each data tab its own Data through, and none on Households", async () => {
-    await openAt("?tab=jobs", { dataThroughByTab: { prices: "November 2026", jobs: "July to September 2026" } });
-    expect(panelOf("jobs").querySelector(".tab-release-line")).toHaveTextContent("Data through July to September 2026");
+    await openAt("?tab=prices", { dataThroughByTab: { prices: "July to September 2026", jobs: "November 2026" } });
+    expect(panelOf("prices").querySelector(".date-tags.is-tab")).toHaveTextContent("Data to Jul-Sep 2026");
     cleanup();
     await openAt("?tab=households", { dataThroughByTab: { prices: "November 2026" } });
-    expect(panelOf("households").querySelector(".tab-release-line")).toBeNull();
+    expect(panelOf("households").querySelector(".date-tags.is-tab")).toBeNull();
   });
 });
 

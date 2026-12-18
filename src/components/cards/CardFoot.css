@@ -1,0 +1,150 @@
+/* A card's dates as tags (CardFoot.jsx), the same on every card and dial:
+   small rounded rectangles, unlike the pills of About this chart below */
+.date-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  min-width: 0;
+}
+
+.date-tag {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  box-sizing: border-box;
+  min-height: 24px;
+  padding: 2px 7px;
+  font-size: var(--fs-micro);
+  font-weight: 500;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-radius: 6px;
+}
+
+.date-tag > svg {
+  flex: none;
+}
+
+/* The period the data reaches */
+.date-tag.is-data {
+  color: var(--pe-gray-800);
+  background: var(--pe-teal-50);
+}
+
+.date-tag.is-data > svg {
+  color: var(--pe-teal-700);
+}
+
+/* The next release: an outline, as it opens the calendar */
+.date-tag.is-next {
+  color: var(--pe-teal-700);
+  background: var(--pe-surface);
+  border-color: var(--pe-gray-300);
+}
+
+a.date-tag.is-next:hover {
+  background: var(--pe-teal-50);
+  border-color: var(--pe-teal-600);
+}
+
+/* Out but not in the tracker, or late: grey and dashed, as in the calendar */
+.date-tag.is-missing {
+  margin: 0;
+  color: var(--pe-gray-900);
+  background: var(--pe-gray-100);
+  border: 1px dashed var(--pe-gray-600);
+}
+
+.date-tag:focus-visible,
+.date-tags-more:focus-visible,
+.date-tags-calendar:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.date-tags-more,
+.date-tags-calendar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  font: inherit;
+  font-size: var(--fs-caption);
+  color: var(--pe-gray-700);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.date-tags-more {
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+
+.date-tags-calendar {
+  margin-left: auto;
+  font-weight: 500;
+  color: var(--pe-teal-700);
+}
+
+.date-tags-calendar:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.date-tags-more-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.date-tag-phone {
+  display: none;
+}
+
+/* A phone: a tab's dates on two lines, the data and the calendar link, then what is next */
+@media (max-width: 600px) {
+  .date-tags.is-tab .date-tags-calendar {
+    order: 1;
+  }
+
+  .date-tags.is-tab .is-next,
+  .date-tags.is-tab .is-missing,
+  .date-tags.is-tab .date-tags-more {
+    order: 2;
+  }
+
+  .date-tags.is-tab::after {
+    order: 1;
+    width: 100%;
+    height: 0;
+    margin-top: -6px;
+    content: "";
+  }
+
+  .date-tag-wide {
+    display: none;
+  }
+
+  .date-tag-phone {
+    display: inline;
+  }
+}
+
+/* Touch: 44px high without moving anything */
+@media (pointer: coarse) {
+  a.date-tag::after,
+  .date-tags-more::after,
+  .date-tags-calendar::after {
+    position: absolute;
+    inset: -10px 0;
+    content: "";
+  }
+}
