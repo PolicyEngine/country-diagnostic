@@ -23,9 +23,9 @@
   right: 0;
 }
 
-.is-bare .release-next-up {
-  margin-top: 0;
-  padding-right: 96px;
+/* Room for the toggle above the next days */
+.is-bare .release-next-days {
+  margin-top: 40px;
 }
 
 .release-card h3 {
@@ -59,56 +59,45 @@
   color: var(--pe-teal-700);
 }
 
-/* "Next up": the soonest release and how far off it is */
-.release-next-up {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  margin: 12px 0 0;
-  font-size: var(--fs-small);
-  line-height: 1.5;
-  color: var(--pe-gray-700);
-}
-
-.release-next-up svg {
-  flex: none;
-  margin-top: 2.5px;
-  color: var(--pe-teal-700);
-}
-
-.release-next-up strong {
-  font-weight: 600;
-  color: var(--pe-gray-900);
-}
-
-.release-next-up button {
-  padding: 0;
-  border: 0;
-  background: none;
-  font: inherit;
-  font-weight: 500;
-  color: var(--pe-teal-700);
-  cursor: pointer;
-}
-
-.release-next-up button:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
 /* ---- The calendar: the month, and the chosen day beside it ---- */
+/* ---- The month (ReleaseCalendar.jsx MonthGrid): up to two releases a day
+   as small chips in their topic's colour, then "+n more"; today ringed,
+   weekends muted, past days faded. Topic colours are the categorical
+   series tokens and teal, never the heat maps' blue and red ---- */
+.release-chip.is-topic-prices { --topic: var(--series-3); }
+.release-chip.is-topic-jobs { --topic: var(--series-2); }
+.release-chip.is-topic-pay { --topic: var(--series-1); }
+.release-chip.is-topic-growth { --topic: var(--series-4); }
+.release-chip.is-topic-money_housing { --topic: var(--pe-teal-800); }
+.release-chip.is-topic-public_finances { --topic: var(--series-5); }
+.release-chip.is-topic-rate,
+.release-next-topic.is-topic-rate { --topic: var(--c-ink); }
+.release-chip.is-topic-other,
+.release-chip.is-topic-key { --topic: var(--pe-gray-600); }
+
+.release-next-topic.is-topic-prices { --topic: var(--series-3); }
+.release-next-topic.is-topic-jobs { --topic: var(--series-2); }
+.release-next-topic.is-topic-pay { --topic: var(--series-1); }
+.release-next-topic.is-topic-growth { --topic: var(--series-4); }
+.release-next-topic.is-topic-money_housing { --topic: var(--pe-teal-800); }
+.release-next-topic.is-topic-public_finances { --topic: var(--series-5); }
+
 .release-calendar {
   display: grid;
-  grid-template-columns: minmax(0, 8fr) minmax(0, 5fr);
-  gap: 32px;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+  gap: 24px;
   margin-top: 16px;
+}
+
+.release-month {
+  min-width: 0;
 }
 
 .release-month-head {
   display: flex;
   align-items: center;
   gap: 4px;
-  margin-bottom: 4px;
+  margin-bottom: 6px;
 }
 
 .release-month-title {
@@ -117,6 +106,29 @@
   font-size: var(--fs-body);
   font-weight: 600;
   color: var(--pe-gray-900);
+}
+
+.release-month-today {
+  height: 30px;
+  margin-right: 4px;
+  padding: 0 12px;
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  background: var(--pe-surface);
+  font: inherit;
+  font-size: var(--fs-caption);
+  font-weight: 500;
+  color: var(--pe-gray-800);
+  cursor: pointer;
+}
+
+.release-month-today:hover:not(:disabled) {
+  background: var(--pe-gray-50);
+}
+
+.release-month-today:disabled {
+  color: var(--pe-gray-400);
+  cursor: default;
 }
 
 .release-month-step {
@@ -147,47 +159,68 @@
   table-layout: fixed;
   border-collapse: separate;
   border-spacing: 0;
+  border: 1px solid var(--pe-gray-100);
+  border-radius: 10px;
+  overflow: hidden;
 }
 
 .release-grid th {
   padding: 6px 0;
   font-size: var(--fs-micro);
   font-weight: 500;
-  text-align: center;
+  text-align: left;
+  padding-left: 8px;
   color: var(--pe-gray-600);
+  background: var(--pe-gray-50);
+}
+
+.release-grid th.is-weekend {
+  color: var(--pe-gray-400);
 }
 
 .release-grid td {
   padding: 0;
   border-top: 1px solid var(--pe-gray-100);
+  vertical-align: top;
+}
+
+.release-grid td + td {
+  border-left: 1px solid var(--pe-gray-100);
 }
 
 .release-cell {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 5px;
+  align-items: stretch;
+  gap: 3px;
   box-sizing: border-box;
   width: 100%;
-  height: 64px;
-  padding: 5px 2px;
+  height: 92px;
+  padding: 5px 5px 4px;
   border: 0;
-  border-radius: 8px;
+  border-radius: 0;
   background: none;
   font: inherit;
   font-size: var(--fs-caption);
   font-variant-numeric: tabular-nums;
-  color: var(--pe-gray-600);
+  text-align: left;
+  color: var(--pe-gray-700);
   cursor: pointer;
+  overflow: hidden;
 }
 
-.release-cell.has-releases {
-  font-weight: 600;
-  color: var(--pe-gray-900);
+.release-cell.is-weekend {
+  background: var(--pe-gray-50);
+  color: var(--pe-gray-400);
+}
+
+.release-cell.is-past .release-cell-day,
+.release-cell.is-past .release-cell-marks {
+  opacity: 0.6;
 }
 
 .release-cell:hover {
-  background: var(--pe-gray-50);
+  background: var(--pe-teal-50);
 }
 
 .release-cell.is-picked {
@@ -197,7 +230,9 @@
 
 .release-cell:focus-visible,
 .release-month-step:focus-visible,
-.release-next-up button:focus-visible {
+.release-month-today:focus-visible,
+.release-next-day:focus-visible,
+.release-week-day:focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 1px;
 }
@@ -206,82 +241,120 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  align-self: flex-start;
   min-width: 22px;
   height: 22px;
   box-sizing: border-box;
   border-radius: 999px;
 }
 
-/* Today: the day's number on a dark disc */
-.release-cell.is-today .release-cell-day {
+.release-cell.has-releases .release-cell-day {
   font-weight: 600;
-  color: var(--pe-surface);
-  background: var(--c-ink);
+  color: var(--pe-gray-900);
+}
+
+/* Today: the day's number ringed in teal */
+.release-cell.is-today .release-cell-day {
+  font-weight: 700;
+  color: var(--pe-teal-800);
+  box-shadow: 0 0 0 2px var(--pe-teal-600);
 }
 
 .release-cell-marks {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
 }
 
 .release-cell-more {
+  padding-left: 4px;
   font-size: 11px;
   font-weight: 500;
   color: var(--pe-gray-600);
 }
 
-.release-mark {
-  position: relative;
+/* A release chip: solid with a tick (in the tracker), outlined (to come),
+   dashed with a grey dot (out, not in the tracker yet) */
+.release-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  height: 20px;
+  padding: 0 4px;
+  border: 1px solid var(--topic);
+  border-radius: 5px;
+  background: var(--pe-surface);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--pe-gray-900);
+}
+
+.release-chip-icon {
   display: inline-flex;
   flex: none;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  width: 22px;
-  height: 22px;
-  border: 1.5px solid var(--pe-teal-600);
-  border-radius: 6px;
-  color: var(--pe-teal-700);
-  background: var(--pe-surface);
+  color: var(--topic);
 }
 
-.release-mark-icon {
-  display: inline-flex;
+.release-chip-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.release-mark.is-held {
-  color: var(--pe-surface);
-  background: var(--pe-teal-700);
-  border-color: var(--pe-teal-700);
+.release-chip.is-held {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--topic) 14%, var(--pe-surface));
 }
 
-.release-mark.is-missing {
-  color: var(--pe-gray-900);
-  background: var(--pe-gray-200);
-  border: 1.5px dashed var(--pe-gray-700);
+.release-chip-tick {
+  flex: none;
+  margin-left: auto;
+  color: var(--topic);
 }
 
-.release-mark-tick {
-  position: absolute;
-  right: -5px;
-  bottom: -5px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 12px;
-  height: 12px;
+.release-chip.is-missing {
+  border-style: dashed;
+  border-color: var(--pe-gray-500);
+}
+
+.release-chip-dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  margin-left: auto;
   border-radius: 50%;
-  color: var(--pe-teal-700);
-  background: var(--pe-surface);
-  box-shadow: 0 0 0 1px var(--pe-teal-700);
+  background: var(--pe-gray-600);
+}
+
+/* A rate decision: a dark gavel chip, with the outcome once known */
+.release-chip.is-topic-rate {
+  font-weight: 600;
+}
+
+.release-chip.is-topic-rate.is-held {
+  background: var(--pe-gray-100);
+}
+
+.release-chip.is-sample {
+  width: 26px;
+  justify-content: center;
+}
+
+.release-chip.is-sample .release-chip-tick,
+.release-chip.is-sample .release-chip-dot {
+  margin-left: 0;
 }
 
 .release-key {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 20px;
+  gap: 6px 18px;
   margin: 12px 0 0;
   padding: 0;
   list-style: none;
@@ -292,12 +365,252 @@
 .release-key li {
   display: inline-flex;
   align-items: center;
+  gap: 6px;
+}
+
+/* ---- The next three release days, as cards above the month ---- */
+.release-next-days {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.release-next-day {
+  display: flex;
+  flex-direction: column;
   gap: 8px;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  background: var(--pe-surface);
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+}
+
+.release-next-day:hover {
+  border-color: var(--pe-teal-600);
+  background: var(--pe-teal-50);
+}
+
+.release-next-date {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  column-gap: 8px;
+}
+
+.release-next-weekday {
+  grid-column: 1 / -1;
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--pe-gray-600);
+}
+
+.release-next-date strong {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--c-ink);
+}
+
+.release-next-when {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--pe-gray-100);
+  font-size: var(--fs-micro);
+  font-weight: 500;
+  color: var(--pe-gray-700);
+}
+
+.release-next-when.is-soon {
+  background: var(--pe-teal-50);
+  color: var(--pe-teal-800);
+}
+
+.release-next-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 8px 0 0;
+  border-top: 1px solid var(--pe-gray-100);
+  list-style: none;
+}
+
+.release-next-rows > li {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 8px;
+}
+
+.release-next-time {
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--pe-gray-800);
+}
+
+.release-next-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.release-next-name {
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  color: var(--pe-gray-900);
+}
+
+.release-next-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  font-size: var(--fs-micro);
+  color: var(--pe-gray-600);
+}
+
+.release-next-topic {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-weight: 500;
+  color: var(--pe-gray-700);
+}
+
+.release-next-topic-icon {
+  display: inline-flex;
+  color: var(--topic, var(--pe-gray-600));
+}
+
+.release-next-more {
+  display: block !important;
+  font-size: var(--fs-micro);
+  color: var(--pe-gray-600);
+}
+
+/* The day panel: each release's state as a small tag */
+.release-state-tag {
+  margin-left: 8px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: var(--fs-micro);
+  font-weight: 500;
+  color: var(--pe-gray-700);
+  background: var(--pe-gray-100);
+}
+
+.release-state-tag.is-held {
+  color: var(--pe-teal-800);
+  background: var(--pe-teal-50);
+}
+
+.release-state-tag.is-next {
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--pe-gray-300);
+}
+
+.release-state-tag.is-missing {
+  box-shadow: inset 0 0 0 1px var(--pe-gray-500);
+}
+
+/* ---- A phone: the month week by week ---- */
+.release-weeks,
+.release-weeks ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.release-week + .release-week {
+  margin-top: 10px;
+}
+
+.release-week-head {
+  margin: 0 0 4px;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--pe-gray-100);
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--pe-gray-600);
+}
+
+.release-week-day {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  align-items: start;
+  gap: 8px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 4px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+}
+
+.release-week-day.is-picked {
+  background: var(--pe-teal-50);
+  box-shadow: inset 0 0 0 1.5px var(--pe-teal-600);
+}
+
+.release-week-day.is-past {
+  opacity: 0.65;
+}
+
+.release-week-date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: var(--fs-micro);
+  color: var(--pe-gray-600);
+}
+
+.release-week-date strong {
+  font-size: 1.125rem;
+  line-height: 1.2;
+  color: var(--c-ink);
+}
+
+.release-week-day.is-today .release-week-date strong {
+  padding: 0 6px;
+  border-radius: 999px;
+  box-shadow: 0 0 0 2px var(--pe-teal-600);
+}
+
+.release-week-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-width: 0;
+}
+
+.release-week-chips .release-chip {
+  height: 24px;
+  font-size: var(--fs-micro);
 }
 
 .release-agenda {
   min-width: 0;
-  padding-left: 32px;
+  padding-left: 20px;
   border-left: 1px solid var(--card-border);
 }
 
@@ -543,57 +856,10 @@
   }
 }
 
-/* A phone: each release a small dot, filled, outlined or dashed */
-@media (max-width: 600px) {
-  .release-cell {
-    height: 46px;
-    gap: 3px;
-    padding: 4px 0;
-  }
-
-  .release-cell .release-mark {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-  }
-
-  .release-cell .release-mark > * {
-    display: none;
-  }
-
-  .release-cell .release-mark.is-missing {
-    border-style: solid;
-    border-radius: 2px;
-    transform: rotate(45deg);
-  }
-
-  .release-cell-marks {
-    gap: 3px;
-    height: 11px;
-  }
-
-  .release-cell-more {
-    font-size: 10px;
-  }
-
-  .release-key .release-mark {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-  }
-
-  .release-key .release-mark > * {
-    display: none;
-  }
-
-  .release-key .release-mark.is-missing {
-    border-style: solid;
-    border-radius: 2px;
-    transform: rotate(45deg);
-  }
-
-  .release-key {
-    gap: 6px 14px;
+/* A narrow card: the next days stacked */
+@media (max-width: 760px) {
+  .release-next-days {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

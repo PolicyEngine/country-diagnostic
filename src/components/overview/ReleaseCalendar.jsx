@@ -1,15 +1,16 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowDown, ArrowUp, CalendarDays, Check, ChevronDown, ChevronLeft, ChevronRight, CircleCheck, Equal, Hourglass, List, RefreshCw, Timer } from "lucide-react";
+import { ArrowDown, ArrowUp, CalendarDays, Check, ChevronDown, ChevronLeft, ChevronRight, CircleCheck, Equal, Gavel, Hourglass, List, RefreshCw } from "lucide-react";
 import Tip from "../Tip";
 import ViewToggle from "../ViewToggle";
 import TitleIcon from "../TitleIcon";
 import { useDataFiles } from "../../hooks/useDataFile";
 import { useManifest } from "../../hooks/useManifest";
 import { useCountry } from "../../utils/country";
+import { useWidth } from "../../utils/useWidth";
 import { FILES, PARSE } from "../../utils/dataContract";
 import { OPEN_VIEW_EVENT, TabLink } from "../../utils/methodLink";
 import { useReleases } from "../../utils/releases";
-import { SHOWN, addDays, addMonths, byDay, comingNext, countdown, dayName, headlineReading, latestUpdates, monthWeeks, zonedNow } from "../../utils/releaseLists";
+import { SHOWN, addDays, addMonths, byDay, comingNext, countdown, dayName, daysUntil, headlineReading, latestUpdates, monthWeeks, zonedNow } from "../../utils/releaseLists";
 import { formatCheck } from "../../utils/updateStatus";
 import { CALENDAR_ID, anchorDay } from "./calendarLink";
 import "./ReleaseCalendar.css";
@@ -47,8 +48,19 @@ export function outcomeText(release) {
   return `${who} ${verb}${what} ${verb === "held" ? "at" : "to"} ${rateText(o.rate)}`;
 }
 
+/** A rate decision's outcome in a few words, for its chip: "Held at 4%", "Raised to 4.00–4.25%". */
+export function outcomeShort(release) {
+  const o = release?.outcome;
+  if (!o || o.rate == null || !o.decision) return null;
+  const verb = { raised: "Raised", cut: "Cut", lowered: "Cut", held: "Held" }[o.decision] ?? o.decision;
+  return `${verb} ${verb === "Held" ? "at" : "to"} ${rateText(o.rate)}`;
+}
+
+/** A central bank's rate decision (Bank Rate, the FOMC): its own chip, with the outcome once known. */
+export const isRateDecision = (release) => Boolean(release?.outcome) || /rate decision|FOMC|Monetary Policy Committee/i.test(release?.label ?? "");
+
 /** One release: its name and any marks, its publisher and time, the tabs it feeds. */
-function Release({ release, views, zone, reading = null }) {
+function Release({ release, views, zone, reading = null, showState = false }) {
   const tabs = (release.tabs ?? []).map((tab) => views.find((view) => view.value === tab)).filter(Boolean);
   const outcome = outcomeText(release);
   const OutcomeIcon = OUTCOME_ICONS[release.outcome?.decision] ?? CircleCheck;
@@ -61,7 +73,8 @@ function Release({ release, views, zone, reading = null }) {
         {release.byHand && <span className="release-tag">Date entered by hand</span>}
       </p>
       <p className="release-meta">
-        {[release.publisher, release.time ? `${release.time} ${zone.label}` : null].filter(Boolean).join(" · ")}
+        {[release.time ? `${release.time} ${zone.label}` : null, release.publisher].filter(Boolean).join(" · ")}
+        {showState && <span className={`release-state-tag is-${stateOf(release)}`}>{STATE_LABELS[stateOf(release)]}</span>}
       </p>
       {outcome && (
         <p className={`release-state is-held release-outcome is-${release.outcome.decision}`}>
@@ -150,29 +163,85 @@ const longDay = (date) => word(date, { weekday: "long", day: "numeric", month: "
 const stateOf = (release) => (release.held === undefined ? "next" : release.held ? "held" : "missing");
 const STATE_WORDS = { held: "in the tracker", missing: "out, not in the tracker yet", next: "to come" };
 
-/** One release's mark: filled with a tick (in the tracker), outlined (to come) or a dashed hourglass (out, missing). */
-function Mark({ state, icon }) {
+const STATE_LABELS = { held: "In the tracker", missing: "Out, not in the tracker yet", next: "To come" };
+
+/** A release's topic, for its chip's colour: its first tab, or "rate" for a rate decision. */
+const topicOf = (release) => (isRateDecision(release) ? "rate" : release.tabs?.[0] ?? "other");
+
+/**
+ * One release as a small chip in a day: its topic's colour and icon (a
+ * gavel for a rate decision, with the outcome once known), its short
+ * name, and its state by style: solid with a tick (in the tracker),
+ * outlined (to come), dashed with a dot (out, not in the tracker yet).
+ */
+function Chip({ release, icon }) {
+  const state = stateOf(release);
+  const rate = isRateDecision(release);
+  const text = (rate && outcomeShort(release)) || release.label;
   return (
-    <span className={`release-mark is-${state}`} aria-hidden="true">
-      {state === "missing" ? <Hourglass size={13} strokeWidth={2} /> : <TitleIcon name={icon ?? "calendar"} size={13} className="release-mark-icon" />}
-      {state === "held" && (
-        <span className="release-mark-tick">
-          <Check size={8} strokeWidth={4} />
-        </span>
-      )}
+    <span className={`release-chip is-${state} is-topic-${topicOf(release)}`} aria-hidden="true">
+      {rate ? <Gavel size={11} className="release-chip-icon" /> : <TitleIcon name={icon ?? "calendar"} size={11} className="release-chip-icon" />}
+      <span className="release-chip-text">{text}</span>
+      {state === "held" && <Check size={10} strokeWidth={3} className="release-chip-tick" />}
+      {state === "missing" && <span className="release-chip-dot" />}
     </span>
   );
 }
 
-// Marks in one day of the grid, before "+2"
-const MARKS = 3;
+/** The key's sample of a state: a blank chip in that style. */
+function Mark({ state }) {
+  return (
+    <span className={`release-chip is-${state} is-topic-key is-sample`} aria-hidden="true">
+      {state === "held" && <Check size={10} strokeWidth={3} className="release-chip-tick" />}
+      {state === "missing" && <span className="release-chip-dot" />}
+    </span>
+  );
+}
+
+// Chips in one day of the grid, before "+2 more"
+const MARKS = 2;
+
+/** A day's words for screen readers: the date, then each release and its state. */
+const dayLabel = (day, rows, today) =>
+  [day === today ? `Today, ${longDay(day)}` : longDay(day), rows.length ? rows.map((r) => `${r.label}, ${STATE_WORDS[stateOf(r)]}${outcomeShort(r) ? `, ${outcomeShort(r)}` : ""}`).join("; ") : "no releases"].join(": ");
+
+/** Whether a day falls on a Saturday or Sunday. */
+const isWeekend = (day) => [0, 6].includes(new Date(`${day}T12:00:00Z`).getUTCDay());
+
+/** The month's head: its name, Today, and the previous and next months (only those the calendar file has dates in). */
+function MonthHead({ month, months, onMonth, onToday, todayIn }) {
+  const at = months.indexOf(month);
+  const title = word(`${month}-01`, { month: "long", year: "numeric" });
+  return (
+    <div className="release-month-head">
+      <p className="release-month-title" aria-live="polite">
+        {title}
+      </p>
+      <button type="button" className="release-month-today" onClick={onToday} disabled={!todayIn}>
+        Today
+      </button>
+      <Tip content="Previous month">
+        <button type="button" className="release-month-step" aria-label="Previous month" disabled={at <= 0} onClick={() => onMonth(months[at - 1])}>
+          <ChevronLeft size={18} aria-hidden="true" />
+        </button>
+      </Tip>
+      <Tip content="Next month">
+        <button type="button" className="release-month-step" aria-label="Next month" disabled={at >= months.length - 1} onClick={() => onMonth(months[at + 1])}>
+          <ChevronRight size={18} aria-hidden="true" />
+        </button>
+      </Tip>
+    </div>
+  );
+}
 
 /**
  * The month as a grid of days (one tab stop: the arrow keys move by day and
  * week, Home and End to the week's ends, Page Up and Down by month; Enter
- * picks the day), each day's releases as their tabs' icons.
+ * picks the day). Each day shows up to two releases as chips, then "+n
+ * more"; today is ringed, weekends muted and past days faded. Hovering a
+ * day shows its releases in the panel beside the grid.
  */
-function MonthGrid({ month, months, onMonth, days, picked, onPick, today, weekStart, iconOf }) {
+function MonthGrid({ month, months, onMonth, days, picked, onPick, onHover, today, weekStart, iconOf }) {
   const [focus, setFocus] = useState(null);
   const gridRef = useRef(null);
   const wantFocus = useRef(false);
@@ -212,95 +281,165 @@ function MonthGrid({ month, months, onMonth, days, picked, onPick, today, weekSt
     event.preventDefault();
     go(to());
   };
-  const at = months.indexOf(month);
   const title = word(`${month}-01`, { month: "long", year: "numeric" });
   return (
-    <div className="release-month">
-      <div className="release-month-head">
-        <p className="release-month-title" aria-live="polite">
-          {title}
-        </p>
-        <Tip content="Previous month">
-          <button type="button" className="release-month-step" aria-label="Previous month" disabled={at <= 0} onClick={() => onMonth(months[at - 1])}>
-            <ChevronLeft size={18} aria-hidden="true" />
-          </button>
-        </Tip>
-        <Tip content="Next month">
-          <button type="button" className="release-month-step" aria-label="Next month" disabled={at >= months.length - 1} onClick={() => onMonth(months[at + 1])}>
-            <ChevronRight size={18} aria-hidden="true" />
-          </button>
-        </Tip>
-      </div>
-      <table ref={gridRef} className="release-grid" role="grid" aria-label={`Releases in ${title}`} onKeyDown={onKeyDown}>
-        <thead>
-          <tr role="row">
-            {Array.from({ length: 7 }, (_, i) => {
-              // 4 January 2026 is a Sunday
-              const day = addDays("2026-01-04", (i + weekStart) % 7);
+    <table ref={gridRef} className="release-grid" role="grid" aria-label={`Releases in ${title}`} onKeyDown={onKeyDown} onMouseLeave={() => onHover(null)}>
+      <thead>
+        <tr role="row">
+          {Array.from({ length: 7 }, (_, i) => {
+            // 4 January 2026 is a Sunday
+            const day = addDays("2026-01-04", (i + weekStart) % 7);
+            return (
+              <th key={i} role="columnheader" scope="col" abbr={word(day, { weekday: "long" })} className={isWeekend(day) ? "is-weekend" : undefined}>
+                {word(day, { weekday: "short" })}
+              </th>
+            );
+          })}
+        </tr>
+      </thead>
+      <tbody>
+        {weeks.map((week, w) => (
+          <tr key={w} role="row">
+            {week.map((day, i) => {
+              if (!day) return <td key={i} role="gridcell" className="is-blank" />;
+              const rows = days.get(day) ?? [];
+              const classes = [
+                "release-cell",
+                rows.length ? "has-releases" : null,
+                day === picked ? "is-picked" : null,
+                day === today ? "is-today" : null,
+                isWeekend(day) ? "is-weekend" : null,
+                day < today ? "is-past" : null,
+              ];
               return (
-                <th key={i} role="columnheader" scope="col" abbr={word(day, { weekday: "long" })}>
-                  {word(day, { weekday: "short" })}
-                </th>
+                <td key={i} role="gridcell" aria-selected={day === picked}>
+                  <button
+                    type="button"
+                    data-day={day}
+                    className={classes.filter(Boolean).join(" ")}
+                    tabIndex={day === active ? 0 : -1}
+                    aria-label={dayLabel(day, rows, today)}
+                    aria-current={day === today ? "date" : undefined}
+                    onMouseEnter={() => onHover(rows.length ? day : null)}
+                    onClick={() => {
+                      setFocus(day);
+                      onPick(day);
+                    }}
+                  >
+                    <span className="release-cell-day">{Number(day.slice(8))}</span>
+                    {rows.length > 0 && (
+                      <span className="release-cell-marks">
+                        {rows.slice(0, MARKS).map((r) => (
+                          <Chip key={r.id} release={r} icon={iconOf(r)} />
+                        ))}
+                        {rows.length > MARKS && <span className="release-cell-more">+{rows.length - MARKS} more</span>}
+                      </span>
+                    )}
+                  </button>
+                </td>
               );
             })}
           </tr>
-        </thead>
-        <tbody>
-          {weeks.map((week, w) => (
-            <tr key={w} role="row">
-              {week.map((day, i) => {
-                if (!day) return <td key={i} role="gridcell" className="is-blank" />;
-                const rows = days.get(day) ?? [];
-                const label = [
-                  day === today ? `Today, ${longDay(day)}` : longDay(day),
-                  rows.length ? rows.map((r) => `${r.label}, ${STATE_WORDS[stateOf(r)]}`).join("; ") : "no releases",
-                ].join(": ");
-                return (
-                  <td key={i} role="gridcell" aria-selected={day === picked}>
-                    <button
-                      type="button"
-                      data-day={day}
-                      className={["release-cell", rows.length ? "has-releases" : null, day === picked ? "is-picked" : null, day === today ? "is-today" : null].filter(Boolean).join(" ")}
-                      tabIndex={day === active ? 0 : -1}
-                      aria-label={label}
-                      aria-current={day === today ? "date" : undefined}
-                      onClick={() => {
-                        setFocus(day);
-                        onPick(day);
-                      }}
-                    >
-                      <span className="release-cell-day">{Number(day.slice(8))}</span>
-                      {rows.length > 0 && (
-                        <span className="release-cell-marks">
-                          {rows.slice(0, MARKS).map((r) => (
-                            <Mark key={r.id} state={stateOf(r)} icon={iconOf(r)} />
-                          ))}
-                          {rows.length > MARKS && <span className="release-cell-more">+{rows.length - MARKS}</span>}
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
+/** The first day of the week a day falls in. */
+const weekOf = (day, weekStart) => addDays(day, -((new Date(`${day}T12:00:00Z`).getUTCDay() - weekStart + 7) % 7));
+
+/**
+ * A phone's month: week by week, only the days with releases, each a row
+ * of its chips (no grid to squeeze). A day picks as in the grid.
+ */
+function WeekList({ month, days, picked, onPick, today, weekStart, iconOf }) {
+  const weeks = monthWeeks(month, weekStart)
+    .map((week) => week.filter((day) => day && days.has(day)))
+    .filter((week) => week.length);
+  const title = word(`${month}-01`, { month: "long", year: "numeric" });
+  if (!weeks.length) return <p className="release-empty">No releases in {title}.</p>;
+  return (
+    <ol className="release-weeks" aria-label={`Releases in ${title}, week by week`}>
+      {weeks.map((week) => (
+        <li key={week[0]} className="release-week">
+          <p className="release-week-head">Week of {word(weekOf(week[0], weekStart), { day: "numeric", month: "short" })}</p>
+          <ul>
+            {week.map((day) => {
+              const rows = days.get(day);
+              const classes = ["release-week-day", day === picked ? "is-picked" : null, day === today ? "is-today" : null, day < today ? "is-past" : null];
+              return (
+                <li key={day}>
+                  <button type="button" data-day={day} className={classes.filter(Boolean).join(" ")} aria-label={dayLabel(day, rows, today)} aria-pressed={day === picked} onClick={() => onPick(day)}>
+                    <span className="release-week-date">
+                      <strong>{word(day, { day: "numeric" })}</strong>
+                      {word(day, { weekday: "short" })}
+                    </span>
+                    <span className="release-week-chips">
+                      {rows.map((r) => (
+                        <Chip key={r.id} release={r} icon={iconOf(r)} />
+                      ))}
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+/**
+ * The next three release days, as cards above the month: the weekday and
+ * date large, how far off, and each release with its time, publisher and
+ * topic. A card picks its day.
+ */
+function NextDays({ next, today, zone, views, onPick }) {
+  const ahead = byDay(next).slice(0, 3);
+  if (!ahead.length) return null;
+  return (
+    <ol className="release-next-days" aria-label="Next release days">
+      {ahead.map((day) => {
+        const soon = daysUntil(day.date, today) <= 1;
+        return (
+          <li key={day.date}>
+            <button type="button" className="release-next-day" onClick={() => onPick(day.date)} aria-label={`${longDay(day.date)}, ${countdown(day.date, today)}: ${day.rows.map((r) => r.label).join(", ")}`}>
+              <span className="release-next-date">
+                <span className="release-next-weekday">{word(day.date, { weekday: "long" })}</span>
+                <strong>{word(day.date, { day: "numeric", month: "short" })}</strong>
+                <span className={`release-next-when${soon ? " is-soon" : ""}`}>{countdown(day.date, today)}</span>
+              </span>
+              <ul className="release-next-rows">
+                {day.rows.slice(0, 3).map((r) => {
+                  const view = views.find((v) => v.value === r.tabs?.[0]);
+                  const rate = isRateDecision(r);
+                  return (
+                    <li key={r.id}>
+                      <span className="release-next-time">{r.time ?? "—"}</span>
+                      <span className="release-next-text">
+                        <span className="release-next-name">{r.label}</span>
+                        <span className="release-next-meta">
+                          {r.publisher}
+                          {(rate || view) && (
+                            <span className={`release-next-topic is-topic-${topicOf(r)}`}>
+                              {rate ? <Gavel size={12} className="release-next-topic-icon" aria-hidden="true" /> : <TitleIcon name={view.icon} size={12} className="release-next-topic-icon" />}
+                              {rate ? outcomeShort(r) ?? "Rate decision" : view.label}
+                            </span>
+                          )}
                         </span>
-                      )}
-                    </button>
-                  </td>
-                );
-              })}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <ul className="release-key" aria-label="Key">
-        <li>
-          <Mark state="held" />
-          In the tracker
-        </li>
-        <li>
-          <Mark state="next" />
-          To come
-        </li>
-        <li>
-          <Mark state="missing" />
-          Out, not in the tracker yet
-        </li>
-      </ul>
-    </div>
+                      </span>
+                    </li>
+                  );
+                })}
+                {day.rows.length > 3 && <li className="release-next-more">+{day.rows.length - 3} more</li>}
+              </ul>
+            </button>
+          </li>
+        );
+      })}
+    </ol>
   );
 }
 
@@ -331,6 +470,10 @@ export default function ReleaseCalendar({ id = CALENDAR_ID, title = "Release cal
   const [view, setView] = useState("calendar");
   const [pickedDay, setPicked] = useState(null);
   const [shownMonth, setMonth] = useState(null);
+  const [hoverDay, setHover] = useState(null);
+  // A phone (the card under 520px wide): the month week by week, not a grid
+  const plotRef = useRef(null);
+  const phone = useWidth(plotRef, 1024) < 520;
   useEffect(() => {
     if (fixedNow) return undefined;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- the reader's clock, once the page is open
@@ -388,41 +531,50 @@ export default function ReleaseCalendar({ id = CALENDAR_ID, title = "Release cal
       setPicked(day);
       setMonth(day.slice(0, 7));
     };
-    const first = next[0];
-    const sameDay = next.filter((r) => r.date === first?.date).length - 1;
-    const agenda = days.get(picked) ?? [];
+    const shownDay = hoverDay ?? picked;
+    const agenda = days.get(shownDay) ?? [];
+    const toToday = () => pick(at.day);
     body = (
       <>
-        {first && (
-          <p className="release-next-up">
-            <Timer size={16} aria-hidden="true" />
-            <span>
-              Next up:{" "}
-              <button
-                type="button"
-                onClick={() => {
-                  setView("calendar");
-                  pick(first.date);
-                }}
-              >
-                {first.label}
-              </button>
-              {sameDay > 0 && ` and ${sameDay} more`} <strong>{countdown(first.date, at.day)}</strong>
-              {`, ${word(first.date, { weekday: "short", day: "numeric", month: "short" })}${first.time ? `, ${first.time} ${zone.label}` : ""}`}
-            </span>
-          </p>
-        )}
+        {view === "calendar" && <NextDays next={next} today={at.day} zone={zone} views={views} onPick={pick} />}
         {view === "calendar" ? (
           <div className="release-calendar">
-            <MonthGrid month={month} months={months} onMonth={setMonth} days={days} picked={picked} onPick={pick} today={at.day} weekStart={weekStart} iconOf={iconOf} />
+            <div className="release-month">
+              <MonthHead month={month} months={months} onMonth={setMonth} onToday={toToday} todayIn={months.includes(at.day.slice(0, 7))} />
+              {phone ? (
+                <WeekList month={month} days={days} picked={picked} onPick={pick} today={at.day} weekStart={weekStart} iconOf={iconOf} />
+              ) : (
+                <MonthGrid month={month} months={months} onMonth={setMonth} days={days} picked={picked} onPick={pick} onHover={setHover} today={at.day} weekStart={weekStart} iconOf={iconOf} />
+              )}
+              <ul className="release-key" aria-label="Key">
+                <li>
+                  <Mark state="held" />
+                  In the tracker
+                </li>
+                <li>
+                  <Mark state="next" />
+                  To come
+                </li>
+                <li>
+                  <Mark state="missing" />
+                  Out, not in the tracker yet
+                </li>
+                <li>
+                  <span className="release-chip is-next is-topic-rate is-sample" aria-hidden="true">
+                    <Gavel size={11} />
+                  </span>
+                  Rate decision
+                </li>
+              </ul>
+            </div>
             <section className="release-agenda" aria-label="The chosen day's releases" aria-live="polite">
               <h4>
-                {word(picked, { weekday: "long", day: "numeric", month: "long" })} <span className="release-agenda-when">{countdown(picked, at.day)}</span>
+                {word(shownDay, { weekday: "long", day: "numeric", month: "long" })} <span className="release-agenda-when">{countdown(shownDay, at.day)}</span>
               </h4>
               {agenda.length ? (
                 <ul>
                   {agenda.map((release) => (
-                    <Release key={release.id} release={release} views={views} zone={zone} reading={readingOf(release)} />
+                    <Release key={release.id} release={release} views={views} zone={zone} reading={readingOf(release)} showState />
                   ))}
                 </ul>
               ) : (
@@ -442,14 +594,14 @@ export default function ReleaseCalendar({ id = CALENDAR_ID, title = "Release cal
   const toggle = <ViewToggle views={CALENDAR_VIEWS} value={view} onChange={setView} name="release dates" />;
   if (bare) {
     return (
-      <div id={id} className="release-card is-bare" role="group" aria-label={title}>
+      <div id={id} ref={plotRef} className="release-card is-bare" role="group" aria-label={title}>
         <div className="release-bare-toggle">{toggle}</div>
         {body}
       </div>
     );
   }
   return (
-    <article id={id} className="release-card" aria-labelledby={`${id}-title`}>
+    <article id={id} ref={plotRef} className="release-card" aria-labelledby={`${id}-title`}>
       <header className="release-head">
         <h3 id={`${id}-title`}>
           <TitleIcon name="calendar" />

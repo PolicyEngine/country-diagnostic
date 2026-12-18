@@ -36,7 +36,7 @@ it("shows six of a longer list, then all of it, with times in the country's cloc
   const { next } = await lists(Array.from({ length: 8 }, (_, i) => release(i, `2026-12-${19 + i}`, "upcoming", { provisional: i === 0 })), "us");
   expect(within(next).getAllByText(/^Release \d/)).toHaveLength(6);
   expect(next).toHaveTextContent("Tomorrow");
-  expect(next).toHaveTextContent("BLS · 08:30 ET");
+  expect(next).toHaveTextContent("08:30 ET · BLS");
   expect(next).toHaveTextContent("Provisional date");
   expect(within(next).getAllByRole("link", { name: "Jobs" })[0]).toHaveAttribute("href", "?tab=jobs");
   fireEvent.click(within(next).getByRole("button", { name: "Show all 8" }));
@@ -58,7 +58,8 @@ it("calls a date provisional only while the release is still to come", async () 
 
 it("opens on the next release day, with a countdown and that day's releases", async () => {
   await setup([release(1, "2026-12-16", "in_dashboard"), release(2, "2026-12-22", "upcoming")]);
-  expect(screen.getByRole("article", { name: "Release calendar" })).toHaveTextContent("Next up: Release 2 in 4 days, Tue 22 Dec, 08:30 UK time");
+  const ahead = screen.getByRole("list", { name: "Next release days" });
+  expect(within(ahead).getAllByRole("listitem", { name: undefined })[0]).toHaveTextContent(/Tuesday22 Decin 4 days08:30Release 2BLS/);
   const agenda = screen.getByRole("region", { name: "The chosen day's releases" });
   expect(agenda).toHaveTextContent(/Tuesday,? 22 December in 4 days/);
   fireEvent.click(screen.getByRole("button", { name: /^Wednesday,? 16 December 2026: Release 1, in the tracker/ }));
@@ -110,5 +111,52 @@ describe("rate decision outcomes", () => {
     expect(outcomeText({ publisher: "Bank of England", outcome: { rate: 4, previous: 4, change: 0, decision: "held" } })).toBe("Bank Rate held at 4%");
     expect(outcomeText({ publisher: "Federal Reserve", outcome: { rate: [4, 4.25], previous: [3.75, 4], change: 0.25, decision: "raised" } })).toBe("Fed raised the target range to 4.00–4.25%");
     expect(outcomeText({ publisher: "Federal Reserve", outcome: null })).toBeNull();
+  });
+});
+
+describe("the redesigned month", () => {
+  it("shows two chips a day then +n more, rings today, mutes weekends, fades past days", async () => {
+    await setup([release(1, "2026-12-22", "upcoming"), release(2, "2026-12-22", "upcoming"), release(3, "2026-12-22", "upcoming"), release(4, "2026-12-16", "in_dashboard")]);
+    const grid = screen.getByRole("grid");
+    const busy = grid.querySelector('[data-day="2026-12-22"]');
+    expect(busy.querySelectorAll(".release-chip")).toHaveLength(2);
+    expect(busy).toHaveTextContent("+1 more");
+    expect(busy.querySelector(".release-chip.is-next.is-topic-prices")).not.toBeNull();
+    expect(grid.querySelector('[data-day="2026-12-18"]')).toHaveClass("is-today");
+    expect(grid.querySelector('[data-day="2026-12-19"]')).toHaveClass("is-weekend");
+    expect(grid.querySelector('[data-day="2026-12-16"]')).toHaveClass("is-past");
+    expect(grid.querySelector('[data-day="2026-12-16"] .release-chip.is-held .release-chip-tick')).not.toBeNull();
+  });
+
+  it("shows the three next release days as cards, and a hovered day in the panel", async () => {
+    await setup([release(1, "2026-12-21", "upcoming"), release(2, "2026-12-22", "upcoming"), release(3, "2026-12-23", "upcoming"), release(4, "2026-12-29", "upcoming")]);
+    const ahead = screen.getByRole("list", { name: "Next release days" });
+    expect(within(ahead).getAllByRole("button")).toHaveLength(3);
+    expect(ahead).toHaveTextContent("in 3 days");
+    const agenda = screen.getByRole("region", { name: "The chosen day's releases" });
+    expect(agenda).toHaveTextContent("Release 1");
+    expect(agenda).toHaveTextContent("To come");
+    fireEvent.mouseEnter(screen.getByRole("grid").querySelector('[data-day="2026-12-29"]'));
+    expect(agenda).toHaveTextContent("Release 4");
+    fireEvent.mouseLeave(screen.getByRole("grid"));
+    expect(agenda).toHaveTextContent("Release 1");
+    // A card picks its day
+    fireEvent.click(within(ahead).getAllByRole("button")[2]);
+    expect(screen.getByRole("gridcell", { selected: true })).toHaveTextContent("23");
+  });
+
+  it("gives a rate decision its own chip with the outcome, and goes back to today", async () => {
+    await setup([
+      release(1, "2026-12-17", "in_dashboard", { label: "Bank Rate decision", publisher: "Bank of England", tabs: ["money_housing"], outcome: { rate: 4, previous: 4, change: 0, decision: "held" } }),
+      release(2, "2027-01-13", "upcoming"),
+    ]);
+    // Opens on the next release day, in January; Today goes back to December
+    expect(screen.getByRole("grid")).toHaveAccessibleName("Releases in January 2027");
+    fireEvent.click(screen.getByRole("button", { name: "Today" }));
+    const chip = screen.getByRole("grid").querySelector('[data-day="2026-12-17"] .release-chip');
+    expect(chip).toHaveClass("is-topic-rate");
+    expect(chip).toHaveTextContent("Held at 4%");
+    expect(screen.getByRole("grid")).toHaveAccessibleName("Releases in December 2026");
+    expect(screen.getByRole("gridcell", { selected: true })).toHaveTextContent("18");
   });
 });
