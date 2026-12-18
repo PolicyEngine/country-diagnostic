@@ -112,7 +112,6 @@ export default async function HomePage({ params }: { params: Promise<{ country: 
       updated={manifest.updated ? formatDate(manifest.updated) : null}
       checked={manifest.checked ? formatDate(manifest.checked) : null}
       checkedAt={manifest.checked ?? null}
-      updatedAt={manifest.updated ?? null}
       dataVersion={manifest.content_hash ?? null}
       latestRelease={manifest.latest_release?.label ? { label: manifest.latest_release.label, date: manifest.latest_release.date ?? undefined } : null}
       dataThroughByTab={dataThroughByTab(manifest)}

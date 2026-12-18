@@ -108,16 +108,19 @@ describe("the header's check time", () => {
     expect(nextCheck(checks, [{ date: "2026-12-18", time: "09:30" }], { day: "2026-12-18", time: "09:40" })).toEqual({ day: "2026-12-18", time: "12:00" });
     // A 07:00 release on Tuesday: 07:05 comes before the 07:20 daily check
     expect(nextCheck(checks, [{ date: "2026-12-22", time: "07:00" }], { day: "2026-12-21", time: "08:00" })).toEqual({ day: "2026-12-22", time: "07:05" });
+    // A 07:00 release still missing at 07:25: the 07:30 slot, not tomorrow
+    expect(nextCheck(checks, [{ date: "2026-12-18", time: "07:00" }], { day: "2026-12-18", time: "07:25" })).toEqual({ day: "2026-12-18", time: "07:30" });
+    expect(nextCheck(checks, [{ date: "2026-12-18", time: "07:00" }], { day: "2026-12-18", time: "09:10" })).toEqual({ day: "2026-12-18", time: "12:00" });
     // A release already held, or on a Saturday, adds no slot
     expect(nextCheck(checks, [{ date: "2026-12-18", time: "09:30", held: true }, { date: "2026-12-19", time: "07:00" }], { day: "2026-12-18", time: "09:40" })).toEqual({ day: "2026-12-19", time: "07:20" });
     expect(slotText({ day: "2026-12-19", time: "07:20" }, "2026-12-18")).toBe("tomorrow, 07:20");
     expect(slotText({ day: "2026-12-18", time: "12:00" }, "2026-12-18")).toBe("today, 12:00");
     expect(slotText({ day: "2026-12-22", time: "07:05" }, "2026-12-18")).toBe("22 Dec, 07:05");
   });
-  it("names the newest data, with its time when the data changed that day", () => {
-    expect(newestLine({ label: "Company insolvencies", date: "2026-12-18" }, "2026-12-18T12:42:26Z", uk)).toBe("Company insolvencies, 18 Dec, 12:42 UK time");
-    expect(newestLine({ label: "Import prices", date: "2026-12-17" }, "2026-12-18T12:45:00Z", us)).toBe("Import prices, 17 Dec");
-    expect(newestLine(null, "2026-12-18T12:42:26Z", uk)).toBeNull();
+  it("names the newest data by its day (latest_release has no time)", () => {
+    expect(newestLine({ label: "Company insolvencies", date: "2026-12-18" })).toBe("Company insolvencies, 18 Dec");
+    expect(newestLine({ label: "CPI" })).toBe("CPI");
+    expect(newestLine(null)).toBeNull();
   });
   it("keeps each country's check slots in step with the data job's schedule", () => {
     const workflow = readFileSync(resolve(__dirname, "../../.github/workflows/refresh-data.yml"), "utf8");

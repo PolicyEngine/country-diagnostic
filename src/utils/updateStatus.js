@@ -93,9 +93,9 @@ const dayStart = (day) => new Date(`${day}T00:00:00Z`);
 
 /**
  * When the data job next runs, as { day, time } in the country's clock:
- * the daily check, or a weekday follow-up slot (the first at or after a
- * release due that day that the tracker does not hold yet), whichever
- * comes first after `now`.
+ * the daily check, or a weekday follow-up slot (any at or after a release
+ * due that day that the tracker does not hold yet), whichever comes first
+ * after `now`.
  *
  * @param {{daily: string, afterRelease?: string[]}} checks - The country's slots
  * @param {Array<{date: string, time?: string, held?: boolean}>} releases - The calendar's releases
@@ -111,8 +111,9 @@ export function nextCheck(checks, releases, at) {
   const weekday = (day) => ![0, 6].includes(dayStart(day).getUTCDay());
   for (const r of releases ?? []) {
     if (r.held === true || !r.date || !weekday(r.date)) continue;
-    const time = (checks.afterRelease ?? []).filter((t) => !r.time || t >= r.time).sort()[0];
-    if (time) slots.push({ day: r.date, time });
+    // Every follow-up slot that day at or after the release's time: the
+    // job keeps looking until the tracker holds it
+    for (const time of (checks.afterRelease ?? []).filter((t) => !r.time || t >= r.time)) slots.push({ day: r.date, time });
   }
   const after = slots.filter((s) => s.day > at.day || (s.day === at.day && s.time > at.time));
   after.sort((a, b) => a.day.localeCompare(b.day) || a.time.localeCompare(b.time));
@@ -133,17 +134,12 @@ export function slotText(slot, today) {
 }
 
 /**
- * The newest data's words: "Company insolvencies, 18 Dec, 12:42 UK time".
- * The time is the data's last change (manifest.updated) when that fell on
- * the release's day; otherwise the release's day only.
+ * The newest data's words: "Company insolvencies, 18 Dec". The day only:
+ * manifest.latest_release has no time, and manifest.updated moves with
+ * every check, so it is not when the release came in.
  */
-export function newestLine(latest, updatedIso, zone = null) {
+export function newestLine(latest) {
   if (!latest?.label) return null;
-  const timeZone = zone?.id ?? LONDON;
-  const updated = updatedIso ? new Date(updatedIso) : null;
-  if (updated && !Number.isNaN(updated.getTime()) && latest.date && zoneDay(updated, timeZone) === latest.date && /T\d/.test(updatedIso)) {
-    return `${latest.label}, ${formatCheck(updatedIso, { year: false, zone })} ${zone?.label ?? "UK time"}`;
-  }
   const date = formatCheck(latest.date, { time: false, year: false });
   return date ? `${latest.label}, ${date}` : latest.label;
 }

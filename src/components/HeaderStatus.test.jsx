@@ -56,9 +56,9 @@ describe("the header's status line", () => {
   });
 
   it("shows the newest data and the next check in the panel", () => {
-    render(<UpdateStatus checked="2026-12-18T12:42:00Z" updated="2026-12-18T12:42:00Z" latest={{ label: "Company insolvencies", date: "2026-12-18" }} now={new Date("2026-12-18T13:00:00Z")} />);
+    render(<UpdateStatus checked="2026-12-18T12:42:00Z" latest={{ label: "Company insolvencies", date: "2026-12-18" }} now={new Date("2026-12-18T13:00:00Z")} />);
     fireEvent.click(screen.getByRole("button", { name: "How updates work" }), { detail: 1 });
-    expect(panel()).toHaveTextContent("Last new dataCompany insolvencies, 18 Dec, 12:42 UK time");
+    expect(panel()).toHaveTextContent("Last new dataCompany insolvencies, 18 Dec");
     expect(panel()).toHaveTextContent("Next checktomorrow, 07:20 UK time");
     // Nothing on the page starts a data update
     expect(screen.queryByRole("button", { name: /refresh|update now|check now/i })).toBeNull();

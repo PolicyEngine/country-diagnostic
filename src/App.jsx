@@ -87,7 +87,6 @@ const TABS_WITHOUT_DATA_THROUGH = new Set(["overview", "households", "methods"])
  * @param {string|null} [props.updated] - When the data was last refreshed
  * @param {string|null} [props.checked] - When the data job last ran without error, as words
  * @param {string|null} [props.checkedAt] - The same, as an ISO time (the band's status line)
- * @param {string|null} [props.updatedAt] - When the data last changed, as an ISO time
  * @param {string|null} [props.dataVersion] - manifest.content_hash, to notice newer data while the page is open
  * @param {{label: string, date?: string}|null} [props.latestRelease] - The newest release the tracker holds
  * @param {Record<string, string>} [props.dataThroughByTab] - Each tab's latest
@@ -97,7 +96,7 @@ const TABS_WITHOUT_DATA_THROUGH = new Set(["overview", "households", "methods"])
  * @param {{excel?: string|null, csv?: string|null}} [props.files] - The
  *   all-data files, once published
  */
-function App({ updated = null, updatedAt = null, dataVersion = null, checked = null, checkedAt = null, latestRelease = null, dataThroughByTab = {}, registry = [], files = {} }) {
+function App({ updated = null, dataVersion = null, checked = null, checkedAt = null, latestRelease = null, dataThroughByTab = {}, registry = [], files = {} }) {
   const [overviewOpen, setOverviewOpen] = useState(false);
   const aboutTabRef = useRef(null);
   const aboutInRow = useNarrowViewport();
@@ -572,7 +571,7 @@ function App({ updated = null, updatedAt = null, dataVersion = null, checked = n
           </div>
           {/* How the tracker keeps itself up to date */}
           <div className="band-dates">
-            <UpdateStatus checked={checkedAt} updated={updatedAt} version={dataVersion} latest={latestRelease} />
+            <UpdateStatus checked={checkedAt} version={dataVersion} latest={latestRelease} />
           </div>
         </div>
 

@@ -26,12 +26,11 @@ import { zonedNow } from "../utils/releaseLists";
  *
  * @param {Object} props
  * @param {string|null} [props.checked] - manifest.checked (ISO time)
- * @param {string|null} [props.updated] - manifest.updated (ISO time): the data's last change
  * @param {string|null} [props.version] - manifest.content_hash: the data's version
  * @param {{label: string, date?: string}|null} [props.latest] - manifest.latest_release
  * @param {Date} [props.now] - For tests: the time to compare with (no clock runs)
  */
-export function UpdateStatus({ checked = null, updated = null, version = null, latest = null, now: fixedNow = null }) {
+export function UpdateStatus({ checked = null, version = null, latest = null, now: fixedNow = null }) {
   const { zone, base, checks } = useCountry();
   const { releases = [] } = useReleases();
   const [now, setNow] = useState(fixedNow);
@@ -62,7 +61,7 @@ export function UpdateStatus({ checked = null, updated = null, version = null, l
             </>
           ))}
       </span>
-      <StatusInfo when={line?.stamp ?? null} newest={newestLine(latest, updated, zone)} next={next ? `${next} ${zone.label}` : null} stale={stale} />
+      <StatusInfo when={line?.stamp ?? null} newest={newestLine(latest)} next={next ? `${next} ${zone.label}` : null} stale={stale} />
       {fresh && (
         <span className="band-new-data" role="status">
           <span className="band-new-data-text">New data is available</span>
