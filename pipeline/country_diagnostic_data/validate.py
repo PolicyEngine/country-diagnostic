@@ -58,6 +58,8 @@ def check_schema(data_dir: Path = PUBLIC_DATA) -> list[str]:
         if path.is_dir():
             continue
         rel = path.relative_to(data_dir)
+        if rel.parts[0] == "us":
+            continue  # the US files: country-diagnostic-data us-validate
         if rel.as_posix() in BINARY:
             continue
         if path.suffix != ".json":

@@ -1,0 +1,649 @@
+{
+ "dials": [
+  {
+   "id": "prices",
+   "title": "Prices",
+   "series": "pce_price",
+   "label": "PCE price index, 12-month change",
+   "subtitle": "Personal consumption expenditures price index (needle) and CPI-U (marker), change on a year earlier",
+   "unit": "percent",
+   "decimals": 1,
+   "value": 3.8446,
+   "period": "2026-10",
+   "period_label": null,
+   "period_name": "October 2026",
+   "data_through": "2026-10",
+   "data_through_label": "October 2026",
+   "previous": {
+    "value": 3.6693,
+    "period": "2026-09",
+    "period_name": "September 2026"
+   },
+   "change": {
+    "direction": "up",
+    "amount": 0.175,
+    "flat_threshold": 0.15
+   },
+   "change_text": "Up from 3.7% in September 2026",
+   "scale": {
+    "min": 0,
+    "max": 10
+   },
+   "out_of_scale": null,
+   "references": [
+    {
+     "kind": "target",
+     "value": 2.0,
+     "label": "2% goal (PCE)",
+     "source": "Federal Open Market Committee, Statement on Longer-Run Goals: 2% inflation, measured by the PCE price index"
+    },
+    {
+     "kind": "baseline_band",
+     "value": 1.5595,
+     "low": 1.1162,
+     "high": 2.0028,
+     "label": "2016-19 average ± 1 standard deviation",
+     "source": "PolicyEngine from BEA DPCERG"
+    },
+    {
+     "kind": "cbo_projection",
+     "value": 2.75,
+     "period": "2026",
+     "label": "CBO projection for 2026 (PCE prices, calendar-year average)",
+     "source": "CBO, February 2026 economic projections (US-CBO/cbo-data data/economic/economic_projections/calendar_2026-02.csv)"
+    }
+   ],
+   "sparkline": [
+    {
+     "period": "2024-11",
+     "value": 2.491
+    },
+    {
+     "period": "2024-12",
+     "value": 2.6478
+    },
+    {
+     "period": "2025-01",
+     "value": 2.6324
+    },
+    {
+     "period": "2025-02",
+     "value": 2.5748
+    },
+    {
+     "period": "2025-03",
+     "value": 2.2552
+    },
+    {
+     "period": "2025-04",
+     "value": 2.3311
+    },
+    {
+     "period": "2025-05",
+     "value": 2.4633
+    },
+    {
+     "period": "2025-06",
+     "value": 2.6121
+    },
+    {
+     "period": "2025-07",
+     "value": 2.5909
+    },
+    {
+     "period": "2025-08",
+     "value": 2.6943
+    },
+    {
+     "period": "2025-09",
+     "value": 2.783
+    },
+    {
+     "period": "2025-10",
+     "value": 2.6574
+    },
+    {
+     "period": "2025-11",
+     "value": 2.7104
+    },
+    {
+     "period": "2025-12",
+     "value": 2.7772
+    },
+    {
+     "period": "2026-01",
+     "value": 2.7284
+    },
+    {
+     "period": "2026-02",
+     "value": 2.8011
+    },
+    {
+     "period": "2026-03",
+     "value": 3.3654
+    },
+    {
+     "period": "2026-04",
+     "value": 3.5739
+    },
+    {
+     "period": "2026-05",
+     "value": 3.8233
+    },
+    {
+     "period": "2026-06",
+     "value": 3.453
+    },
+    {
+     "period": "2026-07",
+     "value": 3.3718
+    },
+    {
+     "period": "2026-08",
+     "value": 3.4552
+    },
+    {
+     "period": "2026-09",
+     "value": 3.6693
+    },
+    {
+     "period": "2026-10",
+     "value": 3.8446
+    }
+   ],
+   "status": "ok",
+   "how_it_works": {
+    "definition": "PCE price index, 12-month change. BEA, series DPCERG (NIPA Table 2.8.4, line 1). The dial shows the change on the same month a year earlier.",
+    "references": "2% goal (PCE). 2016-19 average ± 1 standard deviation. CBO projection for 2026 (PCE prices, calendar-year average).",
+    "source": "https://apps.bea.gov/national/Release/TXT/NipaDataM.txt",
+    "secondary": "PCE is the measure the Federal Reserve targets. CPI-U is better known, comes out about two weeks earlier, is not revised and drives Social Security, tax brackets and TIPS. In 2016-19 CPI-U inflation averaged 1.91% and PCE inflation 1.56%, so CPI-U tends to run a little above PCE."
+   },
+   "secondary": {
+    "series": "cpi",
+    "label": "CPI-U",
+    "value": 3.677,
+    "period": "2026-11",
+    "period_name": "November 2026",
+    "source": "BLS CUUR0000SA0, change on a year earlier"
+   },
+   "text_alternative": "PCE inflation 3.8% in October 2026, 2% goal; CPI-U inflation 3.7% in November 2026."
+  },
+  {
+   "id": "jobs",
+   "title": "Jobs",
+   "series": "unemp_rate",
+   "label": "Unemployment rate, 16+",
+   "subtitle": "Current Population Survey, seasonally adjusted; no official target",
+   "unit": "percent",
+   "decimals": 1,
+   "value": 4.0,
+   "period": "2026-11",
+   "period_label": null,
+   "period_name": "November 2026",
+   "data_through": "2026-11",
+   "data_through_label": "November 2026",
+   "previous": {
+    "value": 4.1,
+    "period": "2026-10",
+    "period_name": "October 2026"
+   },
+   "change": {
+    "direction": "little_changed",
+    "amount": -0.1,
+    "flat_threshold": 0.15
+   },
+   "change_text": "Little changed from 4.1% in October 2026",
+   "scale": {
+    "min": 2,
+    "max": 10
+   },
+   "out_of_scale": null,
+   "references": [
+    {
+     "kind": "baseline_band",
+     "value": 4.2,
+     "low": 3.7149,
+     "high": 4.6851,
+     "label": "2016-19 average ± 1 standard deviation",
+     "source": "PolicyEngine from BLS LNS14000000"
+    },
+    {
+     "kind": "cbo_projection",
+     "value": 4.56,
+     "period": "2026",
+     "label": "CBO projection for 2026 (calendar-year average)",
+     "source": "CBO, February 2026 economic projections (US-CBO/cbo-data data/economic/economic_projections/calendar_2026-02.csv)"
+    },
+    {
+     "kind": "cbo_projection",
+     "value": 4.39,
+     "period": "2026",
+     "label": "CBO noncyclical rate of unemployment, 2026",
+     "source": "CBO, February 2026 economic projections (US-CBO/cbo-data data/economic/economic_projections/calendar_2026-02.csv)"
+    }
+   ],
+   "sparkline": [
+    {
+     "period": "2024-11",
+     "value": 4.2
+    },
+    {
+     "period": "2024-12",
+     "value": 4.1
+    },
+    {
+     "period": "2025-01",
+     "value": 4.0
+    },
+    {
+     "period": "2025-02",
+     "value": 4.2
+    },
+    {
+     "period": "2025-03",
+     "value": 4.2
+    },
+    {
+     "period": "2025-04",
+     "value": 4.2
+    },
+    {
+     "period": "2025-05",
+     "value": 4.3
+    },
+    {
+     "period": "2025-06",
+     "value": 4.1
+    },
+    {
+     "period": "2025-07",
+     "value": 4.3
+    },
+    {
+     "period": "2025-08",
+     "value": 4.3
+    },
+    {
+     "period": "2025-09",
+     "value": 4.4
+    },
+    {
+     "period": "2025-11",
+     "value": 4.5
+    },
+    {
+     "period": "2025-12",
+     "value": 4.4
+    },
+    {
+     "period": "2026-01",
+     "value": 4.3
+    },
+    {
+     "period": "2026-02",
+     "value": 4.4
+    },
+    {
+     "period": "2026-03",
+     "value": 4.3
+    },
+    {
+     "period": "2026-04",
+     "value": 4.3
+    },
+    {
+     "period": "2026-05",
+     "value": 4.3
+    },
+    {
+     "period": "2026-06",
+     "value": 4.2
+    },
+    {
+     "period": "2026-07",
+     "value": 4.1
+    },
+    {
+     "period": "2026-08",
+     "value": 4.1
+    },
+    {
+     "period": "2026-09",
+     "value": 4.2
+    },
+    {
+     "period": "2026-10",
+     "value": 4.1
+    },
+    {
+     "period": "2026-11",
+     "value": 4.0
+    }
+   ],
+   "status": "ok",
+   "how_it_works": {
+    "definition": "Unemployment rate, 16+. BLS, series LNS14000000 (CPS).",
+    "references": "2016-19 average ± 1 standard deviation. CBO projection for 2026 (calendar-year average). CBO noncyclical rate of unemployment, 2026.",
+    "source": "https://api.bls.gov/publicAPI/v2/timeseries/data/"
+   }
+  },
+  {
+   "id": "pay",
+   "title": "Pay",
+   "series": "real_ahe",
+   "label": "Real average hourly earnings, all private employees (1982-84 dollars), 12-month change",
+   "subtitle": "Average hourly earnings, all private employees, deflated by CPI-U",
+   "unit": "percent",
+   "decimals": 1,
+   "value": -0.703,
+   "period": "2026-11",
+   "period_label": null,
+   "period_name": "November 2026",
+   "data_through": "2026-11",
+   "data_through_label": "November 2026",
+   "previous": {
+    "value": -0.53,
+    "period": "2026-09",
+    "period_name": "September 2026"
+   },
+   "change": {
+    "direction": "down",
+    "amount": -0.173,
+    "flat_threshold": 0.15
+   },
+   "change_text": "Down from -0.5% in September 2026",
+   "scale": {
+    "min": -4,
+    "max": 6
+   },
+   "out_of_scale": null,
+   "references": [
+    {
+     "kind": "baseline_band",
+     "value": 0.9302,
+     "low": 0.362,
+     "high": 1.4984,
+     "label": "2016-19 average ± 1 standard deviation",
+     "source": "PolicyEngine from BLS CES0500000013"
+    },
+    {
+     "kind": "zero_line",
+     "value": 0.0,
+     "label": "Zero",
+     "source": null
+    }
+   ],
+   "sparkline": [
+    {
+     "period": "2024-10",
+     "value": 1.3538
+    },
+    {
+     "period": "2024-11",
+     "value": 1.4427
+    },
+    {
+     "period": "2024-12",
+     "value": 1.1701
+    },
+    {
+     "period": "2025-01",
+     "value": 0.9883
+    },
+    {
+     "period": "2025-02",
+     "value": 1.2613
+    },
+    {
+     "period": "2025-03",
+     "value": 1.8034
+    },
+    {
+     "period": "2025-04",
+     "value": 1.6216
+    },
+    {
+     "period": "2025-05",
+     "value": 1.6158
+    },
+    {
+     "period": "2025-06",
+     "value": 1.1628
+    },
+    {
+     "period": "2025-07",
+     "value": 1.1618
+    },
+    {
+     "period": "2025-08",
+     "value": 1.0705
+    },
+    {
+     "period": "2025-09",
+     "value": 0.8014
+    },
+    {
+     "period": "2025-11",
+     "value": 1.1556
+    },
+    {
+     "period": "2025-12",
+     "value": 0.9786
+    },
+    {
+     "period": "2026-01",
+     "value": 1.2456
+    },
+    {
+     "period": "2026-02",
+     "value": 1.2456
+    },
+    {
+     "period": "2026-03",
+     "value": 0.1771
+    },
+    {
+     "period": "2026-04",
+     "value": -0.266
+    },
+    {
+     "period": "2026-05",
+     "value": -0.7951
+    },
+    {
+     "period": "2026-06",
+     "value": -0.0884
+    },
+    {
+     "period": "2026-07",
+     "value": -0.0883
+    },
+    {
+     "period": "2026-08",
+     "value": -0.2648
+    },
+    {
+     "period": "2026-09",
+     "value": -0.53
+    },
+    {
+     "period": "2026-11",
+     "value": -0.703
+    }
+   ],
+   "status": "ok",
+   "how_it_works": {
+    "definition": "Real average hourly earnings, all private employees (1982-84 dollars), 12-month change. BLS, series CES0500000013 (CES Real Earnings). The dial shows the change on the same month a year earlier.",
+    "references": "2016-19 average ± 1 standard deviation.",
+    "source": "https://api.bls.gov/publicAPI/v2/timeseries/data/"
+   }
+  },
+  {
+   "id": "growth",
+   "title": "Growth",
+   "series": "gdp_saar",
+   "label": "Real GDP, quarter on quarter at an annual rate",
+   "subtitle": "Gross domestic product, quarter on previous quarter at an annual rate",
+   "unit": "percent",
+   "decimals": 1,
+   "value": 4.3,
+   "period": "2026-Q3",
+   "period_label": null,
+   "period_name": "July to September 2026",
+   "data_through": "2026-Q3",
+   "data_through_label": "July to September 2026",
+   "previous": {
+    "value": 2.2,
+    "period": "2026-Q2",
+    "period_name": "April to June 2026"
+   },
+   "change": {
+    "direction": "up",
+    "amount": 2.1,
+    "flat_threshold": 0.15
+   },
+   "change_text": "Up from 2.2% in April to June 2026",
+   "scale": {
+    "min": -4,
+    "max": 8
+   },
+   "out_of_scale": null,
+   "references": [
+    {
+     "kind": "baseline_band",
+     "value": 2.675,
+     "low": 1.6095,
+     "high": 3.7405,
+     "label": "2016-19 average ± 1 standard deviation",
+     "source": "PolicyEngine from BEA A191RL"
+    },
+    {
+     "kind": "zero_line",
+     "value": 0.0,
+     "label": "Zero",
+     "source": null
+    },
+    {
+     "kind": "cbo_projection",
+     "value": 2.36,
+     "period": "2026",
+     "label": "CBO projection for 2026 (calendar-year growth)",
+     "source": "CBO, February 2026 economic projections (US-CBO/cbo-data data/economic/economic_projections/calendar_2026-02.csv)"
+    },
+    {
+     "kind": "cbo_projection",
+     "value": 2.21,
+     "period": "2026",
+     "label": "CBO real potential GDP growth, 2026",
+     "source": "CBO, February 2026 economic projections (US-CBO/cbo-data data/economic/economic_projections/calendar_2026-02.csv)"
+    }
+   ],
+   "sparkline": [
+    {
+     "period": "2020-Q4",
+     "value": 4.6
+    },
+    {
+     "period": "2021-Q1",
+     "value": 6.2
+    },
+    {
+     "period": "2021-Q2",
+     "value": 7.1
+    },
+    {
+     "period": "2021-Q3",
+     "value": 3.2
+    },
+    {
+     "period": "2021-Q4",
+     "value": 6.8
+    },
+    {
+     "period": "2022-Q1",
+     "value": -1.0
+    },
+    {
+     "period": "2022-Q2",
+     "value": 0.6
+    },
+    {
+     "period": "2022-Q3",
+     "value": 2.7
+    },
+    {
+     "period": "2022-Q4",
+     "value": 2.7
+    },
+    {
+     "period": "2023-Q1",
+     "value": 3.4
+    },
+    {
+     "period": "2023-Q2",
+     "value": 2.2
+    },
+    {
+     "period": "2023-Q3",
+     "value": 4.5
+    },
+    {
+     "period": "2023-Q4",
+     "value": 3.6
+    },
+    {
+     "period": "2024-Q1",
+     "value": 1.4
+    },
+    {
+     "period": "2024-Q2",
+     "value": 3.6
+    },
+    {
+     "period": "2024-Q3",
+     "value": 3.2
+    },
+    {
+     "period": "2024-Q4",
+     "value": 2.4
+    },
+    {
+     "period": "2025-Q1",
+     "value": 0.1
+    },
+    {
+     "period": "2025-Q2",
+     "value": 4.0
+    },
+    {
+     "period": "2025-Q3",
+     "value": 3.9
+    },
+    {
+     "period": "2025-Q4",
+     "value": 0.2
+    },
+    {
+     "period": "2026-Q1",
+     "value": 2.5
+    },
+    {
+     "period": "2026-Q2",
+     "value": 2.2
+    },
+    {
+     "period": "2026-Q3",
+     "value": 4.3
+    }
+   ],
+   "status": "ok",
+   "how_it_works": {
+    "definition": "Real GDP, quarter on quarter at an annual rate. BEA, series A191RL (NIPA Table 1.1.1, line 1).",
+    "references": "2016-19 average ± 1 standard deviation. CBO projection for 2026 (calendar-year growth). CBO real potential GDP growth, 2026.",
+    "source": "https://apps.bea.gov/national/Release/TXT/NipaDataQ.txt"
+   }
+  }
+ ],
+ "content_hash": "sha256:60129c5e22f295e54633fe5d4f94e727d2d7514f773ce6baa9b4c207e3b2c2f1",
+ "generated_at": "2026-12-18T08:15:19Z"
+}

@@ -1,0 +1,109 @@
+"""US all-data downloads (public/data/us/all-data.xlsx and all-data.csv.zip),
+byte-for-byte reproducible like the UK files. Series marked
+``downloads: false`` (University of Michigan, Freddie Mac: terms not read)
+are left out."""
+
+from __future__ import annotations
+
+import io
+import zipfile
+from pathlib import Path
+
+from openpyxl import Workbook
+from openpyxl.styles import Font
+
+from ..export import (
+    FIXED_ZIP_TIME,
+    META_HEADER,
+    OBS_HEADER,
+    _csv,
+    _normalise_zip,
+    _rows,
+    _write_if_different,
+)
+from ..registry import Registry
+from .paths import REPO_ROOT
+from .registry import USRegistry, in_downloads
+
+EXCLUDED_NOTE = (
+    "University of Michigan inflation expectations and Freddie Mac mortgage rates are left out: "
+    "their terms of reuse have not been confirmed (PLAN-US.md section 9). They are on the page."
+)
+README = [
+    ["US economy tracker: all data"],
+    ["PolicyEngine, https://policyengine.org/us/economy"],
+    [
+        "Values as published by each source, before the transform the page applies (see 'series')."
+    ],
+    [EXCLUDED_NOTE],
+    [
+        "Licences: see the 'licence' column. BLS, BEA, Census Bureau, FHFA and Federal Reserve Board data are "
+        "US government works (public domain). New York Fed Survey of Consumer Expectations: © FRBNY, used under "
+        "its licence, which disclaims responsibility for this analysis."
+    ],
+]
+
+
+def _subset(registry: USRegistry) -> Registry:
+    return Registry(
+        series=[s for s in registry.series if in_downloads(s)],
+        excluded=registry.excluded,
+        baseline=registry.baseline,
+    )
+
+
+def xlsx_bytes(registry: USRegistry, payloads: dict) -> bytes:
+    meta, obs = _rows(_subset(registry), payloads)
+    wb = Workbook()
+    ws = wb.active
+    ws.title = "README"
+    for line in README:
+        ws.append(line)
+    ws["A1"].font = Font(bold=True)
+    for title, header, rows in (
+        ("series", META_HEADER, meta),
+        ("observations", OBS_HEADER, obs),
+    ):
+        sheet = wb.create_sheet(title)
+        sheet.append(header)
+        for r in rows:
+            sheet.append(r)
+        for c in sheet[1]:
+            c.font = Font(bold=True)
+        sheet.freeze_panes = "A2"
+    buf = io.BytesIO()
+    wb.save(buf)
+    return _normalise_zip(buf.getvalue())
+
+
+def csv_zip_bytes(registry: USRegistry, payloads: dict) -> bytes:
+    meta, obs = _rows(_subset(registry), payloads)
+    out = io.BytesIO()
+    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
+        for name, data in (
+            (
+                "README.txt",
+                (
+                    "US economy tracker: all data (PolicyEngine).\n"
+                    + EXCLUDED_NOTE
+                    + "\n"
+                ).encode(),
+            ),
+            ("series.csv", _csv(META_HEADER, meta)),
+            ("observations.csv", _csv(OBS_HEADER, obs)),
+        ):
+            zi = zipfile.ZipInfo(name, date_time=FIXED_ZIP_TIME)
+            zi.compress_type = zipfile.ZIP_DEFLATED
+            zi.external_attr = 0o644 << 16
+            z.writestr(zi, data)
+    return out.getvalue()
+
+
+def write_all_data(registry: USRegistry, payloads: dict, out_dir: Path, report) -> None:
+    for name, data in (
+        ("all-data.xlsx", xlsx_bytes(registry, payloads)),
+        ("all-data.csv.zip", csv_zip_bytes(registry, payloads)),
+    ):
+        path = out_dir / name
+        if _write_if_different(path, data):
+            report.changed.append(str(path.relative_to(REPO_ROOT)))

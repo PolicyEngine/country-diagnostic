@@ -1,0 +1,756 @@
+{
+ "variable": "pce",
+ "label": "PCE price inflation",
+ "unit": "percent",
+ "period_type": "calendar_year",
+ "forecaster": "cbo",
+ "forecaster_label": "CBO",
+ "alternatives": [
+  {
+   "forecaster": "cbo",
+   "label": "CBO",
+   "file": "pce.json",
+   "default": true
+  },
+  {
+   "forecaster": "spf",
+   "label": "Professional forecasters",
+   "file": "pce_spf.json",
+   "default": false
+  }
+ ],
+ "outturn": [
+  {
+   "period": "1960",
+   "value": 1.64,
+   "source": "PolicyEngine from BEA DPCERG (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1961",
+   "value": 1.036,
+   "source": "PolicyEngine from BEA DPCERG (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1962",
+   "value": 1.172,
+   "source": "PolicyEngine from BEA DPCERG (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1963",
+   "value": 1.197,
+   "source": "PolicyEngine from BEA DPCERG (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1964",
+   "value": 1.448,
+   "source": "PolicyEngine from BEA DPCERG (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1965",
+   "value": 1.441,
+   "source": "PolicyEngine from BEA DPCERG (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1966",
+   "value": 2.527,
+   "source": "PolicyEngine from BEA DPCERG (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1967",
+   "value": 2.512,
+   "source": "PolicyEngine from BEA DPCERG (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1968",
+   "value": 3.913,
+   "source": "PolicyEngine from BEA DPCERG (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1969",
+   "value": 4.505,
+   "source": "PolicyEngine from BEA DPCERG (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1970",
+   "value": 4.673,
+   "source": "PolicyEngine from BEA DPCERG (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1971",
+   "value": 4.247,
+   "source": "PolicyEngine from BEA DPCERG (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1972",
+   "value": 3.413,
+   "source": "PolicyEngine from BEA DPCERG (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1973",
+   "value": 5.384,
+   "source": "PolicyEngine from BEA DPCERG (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1974",
+   "value": 10.41,
+   "source": "PolicyEngine from BEA DPCERG (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1975",
+   "value": 8.336,
+   "source": "PolicyEngine from BEA DPCERG (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1976",
+   "value": 5.485,
+   "source": "PolicyEngine from BEA DPCERG (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1977",
+   "value": 6.505,
+   "source": "PolicyEngine from BEA DPCERG (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1978",
+   "value": 6.958,
+   "source": "PolicyEngine from BEA DPCERG (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1979",
+   "value": 8.884,
+   "source": "PolicyEngine from BEA DPCERG (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1980",
+   "value": 10.769,
+   "source": "PolicyEngine from BEA DPCERG (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1981",
+   "value": 8.959,
+   "source": "PolicyEngine from BEA DPCERG (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1982",
+   "value": 5.555,
+   "source": "PolicyEngine from BEA DPCERG (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1983",
+   "value": 4.253,
+   "source": "PolicyEngine from BEA DPCERG (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1984",
+   "value": 3.777,
+   "source": "PolicyEngine from BEA DPCERG (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1985",
+   "value": 3.488,
+   "source": "PolicyEngine from BEA DPCERG (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1986",
+   "value": 2.176,
+   "source": "PolicyEngine from BEA DPCERG (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1987",
+   "value": 3.091,
+   "source": "PolicyEngine from BEA DPCERG (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1988",
+   "value": 3.908,
+   "source": "PolicyEngine from BEA DPCERG (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1989",
+   "value": 4.367,
+   "source": "PolicyEngine from BEA DPCERG (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1990",
+   "value": 4.39,
+   "source": "PolicyEngine from BEA DPCERG (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1991",
+   "value": 3.344,
+   "source": "PolicyEngine from BEA DPCERG (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1992",
+   "value": 2.666,
+   "source": "PolicyEngine from BEA DPCERG (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1993",
+   "value": 2.491,
+   "source": "PolicyEngine from BEA DPCERG (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1994",
+   "value": 2.087,
+   "source": "PolicyEngine from BEA DPCERG (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1995",
+   "value": 2.105,
+   "source": "PolicyEngine from BEA DPCERG (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1996",
+   "value": 2.139,
+   "source": "PolicyEngine from BEA DPCERG (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1997",
+   "value": 1.74,
+   "source": "PolicyEngine from BEA DPCERG (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1998",
+   "value": 0.796,
+   "source": "PolicyEngine from BEA DPCERG (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1999",
+   "value": 1.457,
+   "source": "PolicyEngine from BEA DPCERG (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2000",
+   "value": 2.529,
+   "source": "PolicyEngine from BEA DPCERG (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2001",
+   "value": 2.005,
+   "source": "PolicyEngine from BEA DPCERG (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2002",
+   "value": 1.313,
+   "source": "PolicyEngine from BEA DPCERG (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2003",
+   "value": 2.101,
+   "source": "PolicyEngine from BEA DPCERG (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2004",
+   "value": 2.482,
+   "source": "PolicyEngine from BEA DPCERG (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2005",
+   "value": 2.881,
+   "source": "PolicyEngine from BEA DPCERG (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2006",
+   "value": 2.816,
+   "source": "PolicyEngine from BEA DPCERG (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2007",
+   "value": 2.566,
+   "source": "PolicyEngine from BEA DPCERG (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2008",
+   "value": 2.959,
+   "source": "PolicyEngine from BEA DPCERG (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2009",
+   "value": -0.279,
+   "source": "PolicyEngine from BEA DPCERG (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2010",
+   "value": 1.791,
+   "source": "PolicyEngine from BEA DPCERG (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2011",
+   "value": 2.53,
+   "source": "PolicyEngine from BEA DPCERG (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2012",
+   "value": 1.865,
+   "source": "PolicyEngine from BEA DPCERG (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2013",
+   "value": 1.319,
+   "source": "PolicyEngine from BEA DPCERG (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2014",
+   "value": 1.4,
+   "source": "PolicyEngine from BEA DPCERG (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2015",
+   "value": 0.183,
+   "source": "PolicyEngine from BEA DPCERG (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2016",
+   "value": 1.013,
+   "source": "PolicyEngine from BEA DPCERG (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2017",
+   "value": 1.746,
+   "source": "PolicyEngine from BEA DPCERG (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2018",
+   "value": 2.047,
+   "source": "PolicyEngine from BEA DPCERG (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2019",
+   "value": 1.432,
+   "source": "PolicyEngine from BEA DPCERG (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2020",
+   "value": 1.118,
+   "source": "PolicyEngine from BEA DPCERG (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2021",
+   "value": 4.041,
+   "source": "PolicyEngine from BEA DPCERG (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2022",
+   "value": 6.558,
+   "source": "PolicyEngine from BEA DPCERG (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2023",
+   "value": 3.85,
+   "source": "PolicyEngine from BEA DPCERG (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2024",
+   "value": 2.62,
+   "source": "PolicyEngine from BEA DPCERG (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2025",
+   "value": 2.591,
+   "source": "PolicyEngine from BEA DPCERG (change in the annual average)",
+   "as_of": "2026-12-18"
+  }
+ ],
+ "outturn_note": "Outturn is the change in the calendar-year average PCE price index (BEA DPCERG), as BEA publishes it today; BEA revises it.",
+ "outturn_as_at_last_forecast": [],
+ "vintages": [
+  {
+   "id": "2024-02",
+   "label": "February 2024",
+   "publisher": "CBO",
+   "source": "cbo_data",
+   "values": [
+    {
+     "period": "2022",
+     "value": 6.459
+    },
+    {
+     "period": "2023",
+     "value": 3.794
+    },
+    {
+     "period": "2024",
+     "value": 2.202
+    },
+    {
+     "period": "2025",
+     "value": 2.208
+    },
+    {
+     "period": "2026",
+     "value": 2.114
+    },
+    {
+     "period": "2027",
+     "value": 2.011
+    },
+    {
+     "period": "2028",
+     "value": 1.97
+    },
+    {
+     "period": "2029",
+     "value": 1.948
+    },
+    {
+     "period": "2030",
+     "value": 1.933
+    },
+    {
+     "period": "2031",
+     "value": 1.935
+    },
+    {
+     "period": "2032",
+     "value": 1.936
+    },
+    {
+     "period": "2033",
+     "value": 1.938
+    },
+    {
+     "period": "2034",
+     "value": 1.938
+    }
+   ],
+   "base": {
+    "period": "2022",
+    "value": 6.459,
+    "source": "CBO's estimate in the same file"
+   }
+  },
+  {
+   "id": "2024-06",
+   "label": "June 2024",
+   "publisher": "CBO",
+   "source": "cbo_data",
+   "values": [
+    {
+     "period": "2023",
+     "value": 3.737
+    },
+    {
+     "period": "2024",
+     "value": 2.666
+    },
+    {
+     "period": "2025",
+     "value": 2.196
+    },
+    {
+     "period": "2026",
+     "value": 1.991
+    },
+    {
+     "period": "2027",
+     "value": 1.912
+    },
+    {
+     "period": "2028",
+     "value": 1.919
+    },
+    {
+     "period": "2029",
+     "value": 1.945
+    },
+    {
+     "period": "2030",
+     "value": 1.955
+    },
+    {
+     "period": "2031",
+     "value": 1.958
+    },
+    {
+     "period": "2032",
+     "value": 1.959
+    },
+    {
+     "period": "2033",
+     "value": 1.96
+    },
+    {
+     "period": "2034",
+     "value": 1.96
+    }
+   ],
+   "base": {
+    "period": "2023",
+    "value": 3.737,
+    "source": "CBO's estimate in the same file"
+   }
+  },
+  {
+   "id": "2025-01",
+   "label": "January 2025",
+   "publisher": "CBO",
+   "source": "cbo_data",
+   "values": [
+    {
+     "period": "2023",
+     "value": 3.772
+    },
+    {
+     "period": "2024",
+     "value": 2.496
+    },
+    {
+     "period": "2025",
+     "value": 2.191
+    },
+    {
+     "period": "2026",
+     "value": 2.12
+    },
+    {
+     "period": "2027",
+     "value": 2.025
+    },
+    {
+     "period": "2028",
+     "value": 2.0
+    },
+    {
+     "period": "2029",
+     "value": 1.983
+    },
+    {
+     "period": "2030",
+     "value": 1.972
+    },
+    {
+     "period": "2031",
+     "value": 1.966
+    },
+    {
+     "period": "2032",
+     "value": 1.962
+    },
+    {
+     "period": "2033",
+     "value": 1.96
+    },
+    {
+     "period": "2034",
+     "value": 1.958
+    },
+    {
+     "period": "2035",
+     "value": 1.957
+    }
+   ],
+   "base": {
+    "period": "2023",
+    "value": 3.772,
+    "source": "CBO's estimate in the same file"
+   }
+  },
+  {
+   "id": "2025-09",
+   "label": "September 2025",
+   "publisher": "CBO",
+   "source": "cbo_data",
+   "values": [
+    {
+     "period": "2024",
+     "value": 2.498
+    },
+    {
+     "period": "2025",
+     "value": 2.74
+    },
+    {
+     "period": "2026",
+     "value": 2.725
+    },
+    {
+     "period": "2027",
+     "value": 2.088
+    },
+    {
+     "period": "2028",
+     "value": 1.995
+    }
+   ],
+   "base": {
+    "period": "2024",
+    "value": 2.498,
+    "source": "CBO's estimate in the same file"
+   }
+  },
+  {
+   "id": "2026-02",
+   "label": "February 2026",
+   "publisher": "CBO",
+   "source": "cbo_data",
+   "values": [
+    {
+     "period": "2024",
+     "value": 2.618
+    },
+    {
+     "period": "2025",
+     "value": 2.62
+    },
+    {
+     "period": "2026",
+     "value": 2.748
+    },
+    {
+     "period": "2027",
+     "value": 2.409
+    },
+    {
+     "period": "2028",
+     "value": 2.19
+    },
+    {
+     "period": "2029",
+     "value": 2.084
+    },
+    {
+     "period": "2030",
+     "value": 2.027
+    },
+    {
+     "period": "2031",
+     "value": 1.996
+    },
+    {
+     "period": "2032",
+     "value": 1.978
+    },
+    {
+     "period": "2033",
+     "value": 1.968
+    },
+    {
+     "period": "2034",
+     "value": 1.962
+    },
+    {
+     "period": "2035",
+     "value": 1.958
+    },
+    {
+     "period": "2036",
+     "value": 1.956
+    }
+   ],
+   "base": {
+    "period": "2024",
+    "value": 2.618,
+    "source": "CBO's estimate in the same file"
+   }
+  }
+ ],
+ "latest_vintage": "2026-02",
+ "summary": {
+  "horizon": "the following calendar year",
+  "n_forecasts": 2,
+  "mean_abs_difference": 0.389,
+  "excluded_periods": [
+   "2020",
+   "2021"
+  ],
+  "since": "2024-02"
+ },
+ "reproduction_check": null,
+ "source_files": [
+  {
+   "name": "US-CBO/cbo-data data/economic/economic_projections/calendar_2024-02.csv",
+   "sha256": "8802a8ccd17ac3583d6103ef3f072c760131fa377503bb7ef35fdac89d42ee3e",
+   "publication": "CBO economic projections, February 2024"
+  },
+  {
+   "name": "US-CBO/cbo-data data/economic/economic_projections/calendar_2024-06.csv",
+   "sha256": "4e8c9b5f6600a68d477a8d5767240d7f04af2a98071471ec878de1d6c806a970",
+   "publication": "CBO economic projections, June 2024"
+  },
+  {
+   "name": "US-CBO/cbo-data data/economic/economic_projections/calendar_2025-01.csv",
+   "sha256": "dfe6699335b84dfaaca1ae92ee2671b4e1ed766cf0e7eedfc780897c1ee653e4",
+   "publication": "CBO economic projections, January 2025"
+  },
+  {
+   "name": "US-CBO/cbo-data data/economic/economic_projections/calendar_2025-09.csv",
+   "sha256": "43fc2e319349a4a8e9007f5f79ae2d1f72aebb189ca6c44794657623ca262f66",
+   "publication": "CBO economic projections, September 2025"
+  },
+  {
+   "name": "US-CBO/cbo-data data/economic/economic_projections/calendar_2026-02.csv",
+   "sha256": "6b54df40058d206247e78fadfe5ebd11e02ae29efd2f0e1a4a86b6767c9ca559",
+   "publication": "CBO economic projections, February 2026"
+  }
+ ],
+ "licence": "Public domain (17 USC 105), US-CBO/cbo-data LICENSE.md",
+ "coverage_note": "CBO's economic projections are machine-readable from February 2024 (US-CBO/cbo-data); earlier vintages sit in the supplemental data to 'CBO's Economic Forecasting Record' on cbo.gov, which blocks scripts, so the CBO lines start in 2024. The Professional forecasters toggle carries the longer history.",
+ "content_hash": "sha256:37d09038afb727f6976618946ce8fa97c8f15cda219b66203a5a02d5d1aea401",
+ "generated_at": "2026-12-18T08:15:19Z"
+}

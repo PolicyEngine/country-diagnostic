@@ -1,0 +1,1081 @@
+{
+ "product": "US economy tracker",
+ "country": "us",
+ "data_through": {
+  "prices": "November 2026",
+  "jobs": "November 2026",
+  "pay": "July to September 2026",
+  "growth": "July to September 2026",
+  "money_housing": "November 2026"
+ },
+ "data_through_period": {
+  "prices": "2026-11",
+  "jobs": "2026-11",
+  "pay": "2026-Q3",
+  "growth": "2026-Q3",
+  "money_housing": "2026-11"
+ },
+ "baseline": {
+  "default": "2016-19",
+  "windows": {
+   "2016-19": {
+    "start": "2016-01",
+    "end": "2019-12"
+   },
+   "2015-19": {
+    "start": "2015-01",
+    "end": "2019-12"
+   },
+   "2010-19": {
+    "start": "2010-01",
+    "end": "2019-12"
+   }
+  },
+  "sd_ddof": 1,
+  "min_observations": {
+   "M": 24,
+   "Q": 8
+  },
+  "clamp": 3.0
+ },
+ "policyengine": {
+  "version": "6.28.0",
+  "policyengine_us": null
+ },
+ "sources": [
+  {
+   "id": "cpi",
+   "label": "CPI-U, all items, 12-month change",
+   "publisher": "BLS",
+   "last_release": "2026-12-10",
+   "next_release": "2027-01-13",
+   "data_through": "2026-11",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "pce_price",
+   "label": "PCE price index, 12-month change",
+   "publisher": "BEA",
+   "last_release": null,
+   "next_release": "2026-12-23",
+   "data_through": "2026-10",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "cpi_sa",
+   "label": "CPI-U, all items, seasonally adjusted index",
+   "publisher": "BLS",
+   "last_release": "2026-12-10",
+   "next_release": "2027-01-13",
+   "data_through": "2026-11",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "core_pce",
+   "label": "PCE excluding food and energy, 12-month change",
+   "publisher": "BEA",
+   "last_release": null,
+   "next_release": "2026-12-23",
+   "data_through": "2026-10",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "core_cpi",
+   "label": "CPI-U excluding food and energy, 12-month change",
+   "publisher": "BLS",
+   "last_release": "2026-12-10",
+   "next_release": "2027-01-13",
+   "data_through": "2026-11",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "cpi_services_less_energy",
+   "label": "CPI-U services less energy services, 12-month change",
+   "publisher": "BLS",
+   "last_release": "2026-12-10",
+   "next_release": "2027-01-13",
+   "data_through": "2026-11",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "cpi_core_goods",
+   "label": "CPI-U commodities less food and energy, 12-month change",
+   "publisher": "BLS",
+   "last_release": "2026-12-10",
+   "next_release": "2027-01-13",
+   "data_through": "2026-11",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "cpi_shelter",
+   "label": "CPI-U shelter, 12-month change",
+   "publisher": "BLS",
+   "last_release": "2026-12-10",
+   "next_release": "2027-01-13",
+   "data_through": "2026-11",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "cpi_food_home",
+   "label": "CPI-U food at home, 12-month change",
+   "publisher": "BLS",
+   "last_release": "2026-12-10",
+   "next_release": "2027-01-13",
+   "data_through": "2026-11",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "cpi_food_away",
+   "label": "CPI-U food away from home, 12-month change",
+   "publisher": "BLS",
+   "last_release": "2026-12-10",
+   "next_release": "2027-01-13",
+   "data_through": "2026-11",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "cpi_energy",
+   "label": "CPI-U energy, 12-month change",
+   "publisher": "BLS",
+   "last_release": "2026-12-10",
+   "next_release": "2027-01-13",
+   "data_through": "2026-11",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "cpi_gasoline",
+   "label": "CPI-U gasoline (all types), 12-month change",
+   "publisher": "BLS",
+   "last_release": "2026-12-10",
+   "next_release": "2027-01-13",
+   "data_through": "2026-11",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "cpi_electricity",
+   "label": "CPI-U electricity, 12-month change",
+   "publisher": "BLS",
+   "last_release": "2026-12-10",
+   "next_release": "2027-01-13",
+   "data_through": "2026-11",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "cpi_rent",
+   "label": "CPI-U rent of primary residence, 12-month change",
+   "publisher": "BLS",
+   "last_release": "2026-12-10",
+   "next_release": "2027-01-13",
+   "data_through": "2026-11",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "cpi_medical",
+   "label": "CPI-U medical care, 12-month change",
+   "publisher": "BLS",
+   "last_release": "2026-12-10",
+   "next_release": "2027-01-13",
+   "data_through": "2026-11",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "cpi_used_cars",
+   "label": "CPI-U used cars and trucks, 12-month change",
+   "publisher": "BLS",
+   "last_release": "2026-12-10",
+   "next_release": "2027-01-13",
+   "data_through": "2026-11",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "ppi_final_demand",
+   "label": "PPI final demand (seasonally adjusted), 12-month change",
+   "publisher": "BLS",
+   "last_release": "2026-12-15",
+   "next_release": "2027-01-14",
+   "data_through": "2026-11",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "ppi_core",
+   "label": "PPI final demand less foods, energy and trade services, 12-month change",
+   "publisher": "BLS",
+   "last_release": "2026-12-15",
+   "next_release": "2027-01-14",
+   "data_through": "2026-11",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "import_prices",
+   "label": "Import price index, all commodities, 12-month change",
+   "publisher": "BLS",
+   "last_release": "2026-12-17",
+   "next_release": "2027-01-15",
+   "data_through": "2026-11",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "umich_1y",
+   "label": "Expected inflation, next 12 months (median, University of Michigan)",
+   "publisher": "University of Michigan Surveys of Consumers",
+   "last_release": null,
+   "next_release": null,
+   "data_through": "2026-11",
+   "status": "ok",
+   "error": null,
+   "in_downloads": false
+  },
+  {
+   "id": "umich_5y",
+   "label": "Expected inflation, 5 to 10 years (median, University of Michigan)",
+   "publisher": "University of Michigan Surveys of Consumers",
+   "last_release": null,
+   "next_release": null,
+   "data_through": "2026-11",
+   "status": "ok",
+   "error": null,
+   "in_downloads": false
+  },
+  {
+   "id": "sce_1y",
+   "label": "Expected inflation, 1 year ahead (median, New York Fed SCE)",
+   "publisher": "Federal Reserve Bank of New York",
+   "last_release": null,
+   "next_release": null,
+   "data_through": "2026-11",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "sce_3y",
+   "label": "Expected inflation, 3 years ahead (median, New York Fed SCE)",
+   "publisher": "Federal Reserve Bank of New York",
+   "last_release": null,
+   "next_release": null,
+   "data_through": "2026-11",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "breakeven_5y",
+   "label": "5-year breakeven inflation (Treasury minus TIPS yield, monthly average)",
+   "publisher": "PolicyEngine from Federal Reserve H.15",
+   "last_release": null,
+   "next_release": null,
+   "data_through": "2026-11",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "cpi_w",
+   "label": "CPI-W (urban wage earners), 12-month change",
+   "publisher": "BLS",
+   "last_release": "2026-12-10",
+   "next_release": "2027-01-13",
+   "data_through": "2026-11",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "c_cpi_u",
+   "label": "Chained CPI-U, 12-month change",
+   "publisher": "BLS",
+   "last_release": "2026-12-10",
+   "next_release": "2027-01-13",
+   "data_through": "2026-11",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "cpi_northeast",
+   "label": "CPI-U Northeast, 12-month change",
+   "publisher": "BLS",
+   "last_release": "2026-12-10",
+   "next_release": "2027-01-13",
+   "data_through": "2026-11",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "cpi_midwest",
+   "label": "CPI-U Midwest, 12-month change",
+   "publisher": "BLS",
+   "last_release": "2026-12-10",
+   "next_release": "2027-01-13",
+   "data_through": "2026-11",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "cpi_south",
+   "label": "CPI-U South, 12-month change",
+   "publisher": "BLS",
+   "last_release": "2026-12-10",
+   "next_release": "2027-01-13",
+   "data_through": "2026-11",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "cpi_west",
+   "label": "CPI-U West, 12-month change",
+   "publisher": "BLS",
+   "last_release": "2026-12-10",
+   "next_release": "2027-01-13",
+   "data_through": "2026-11",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "payrolls",
+   "label": "Nonfarm payroll employment, 12-month change",
+   "publisher": "BLS",
+   "last_release": "2026-12-04",
+   "next_release": "2027-01-08",
+   "data_through": "2026-11",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "epop_prime",
+   "label": "Employment-population ratio, 25-54",
+   "publisher": "BLS",
+   "last_release": "2026-12-04",
+   "next_release": "2027-01-08",
+   "data_through": "2026-11",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "unemp_rate",
+   "label": "Unemployment rate, 16+",
+   "publisher": "BLS",
+   "last_release": "2026-12-04",
+   "next_release": "2027-01-08",
+   "data_through": "2026-11",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "u6",
+   "label": "U-6: unemployed, marginally attached and part-time for economic reasons",
+   "publisher": "BLS",
+   "last_release": "2026-12-04",
+   "next_release": "2027-01-08",
+   "data_through": "2026-11",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "unemp_youth",
+   "label": "Unemployment rate, 16-24",
+   "publisher": "BLS",
+   "last_release": "2026-12-04",
+   "next_release": "2027-01-08",
+   "data_through": "2026-11",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "unemp_black",
+   "label": "Unemployment rate, Black or African American",
+   "publisher": "BLS",
+   "last_release": "2026-12-04",
+   "next_release": "2027-01-08",
+   "data_through": "2026-11",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "lt_unemp_share",
+   "label": "Unemployed 27 weeks or more, share of unemployed",
+   "publisher": "BLS",
+   "last_release": "2026-12-04",
+   "next_release": "2027-01-08",
+   "data_through": "2026-11",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "unemp_level",
+   "label": "Unemployed, 16+ (thousands)",
+   "publisher": "BLS",
+   "last_release": "2026-12-04",
+   "next_release": "2027-01-08",
+   "data_through": "2026-11",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "lfpr",
+   "label": "Labor force participation rate, 16+",
+   "publisher": "BLS",
+   "last_release": "2026-12-04",
+   "next_release": "2027-01-08",
+   "data_through": "2026-11",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "lfpr_prime",
+   "label": "Labor force participation rate, 25-54",
+   "publisher": "BLS",
+   "last_release": "2026-12-04",
+   "next_release": "2027-01-08",
+   "data_through": "2026-11",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "pter",
+   "label": "Part-time for economic reasons, 12-month change",
+   "publisher": "BLS",
+   "last_release": "2026-12-04",
+   "next_release": "2027-01-08",
+   "data_through": "2026-11",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "openings",
+   "label": "Job openings, 12-month change",
+   "publisher": "BLS",
+   "last_release": "2026-12-01",
+   "next_release": "2027-01-05",
+   "data_through": "2026-10",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "openings_rate",
+   "label": "Job openings rate",
+   "publisher": "BLS",
+   "last_release": "2026-12-01",
+   "next_release": "2027-01-05",
+   "data_through": "2026-10",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "quits_rate",
+   "label": "Quits rate",
+   "publisher": "BLS",
+   "last_release": "2026-12-01",
+   "next_release": "2027-01-05",
+   "data_through": "2026-10",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "layoffs_rate",
+   "label": "Layoffs and discharges rate",
+   "publisher": "BLS",
+   "last_release": "2026-12-01",
+   "next_release": "2027-01-05",
+   "data_through": "2026-10",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "v_u",
+   "label": "Job openings per unemployed person",
+   "publisher": "PolicyEngine from BLS",
+   "last_release": "2026-12-01",
+   "next_release": "2027-01-05",
+   "data_through": "2026-10",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "ahe",
+   "label": "Average hourly earnings, all private employees, 12-month change",
+   "publisher": "BLS",
+   "last_release": "2026-12-04",
+   "next_release": "2027-01-08",
+   "data_through": "2026-11",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "ahe_pns",
+   "label": "Average hourly earnings, production and nonsupervisory employees, 12-month change",
+   "publisher": "BLS",
+   "last_release": "2026-12-04",
+   "next_release": "2027-01-08",
+   "data_through": "2026-11",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "eci_wages",
+   "label": "Employment Cost Index, wages and salaries, private industry, 4-quarter change",
+   "publisher": "BLS",
+   "last_release": null,
+   "next_release": "2027-01-29",
+   "data_through": "2026-Q3",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "eci_comp",
+   "label": "Employment Cost Index, total compensation, civilian workers, 4-quarter change",
+   "publisher": "BLS",
+   "last_release": null,
+   "next_release": "2027-01-29",
+   "data_through": "2026-Q3",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "median_weekly",
+   "label": "Median usual weekly earnings, full-time wage and salary workers, 4-quarter change",
+   "publisher": "BLS",
+   "last_release": null,
+   "next_release": "2027-01-20",
+   "data_through": "2026-Q3",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "real_ahe",
+   "label": "Real average hourly earnings, all private employees (1982-84 dollars), 12-month change",
+   "publisher": "BLS",
+   "last_release": "2026-12-10",
+   "next_release": "2027-01-13",
+   "data_through": "2026-11",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "real_median_weekly",
+   "label": "Median usual weekly earnings, 1982-84 dollars, 4-quarter change",
+   "publisher": "BLS",
+   "last_release": null,
+   "next_release": "2027-01-20",
+   "data_through": "2026-Q3",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "productivity",
+   "label": "Nonfarm business labor productivity, quarter on quarter at an annual rate",
+   "publisher": "BLS",
+   "last_release": "2026-12-08",
+   "next_release": null,
+   "data_through": "2026-Q3",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "ulc",
+   "label": "Nonfarm business unit labor costs, quarter on quarter at an annual rate",
+   "publisher": "BLS",
+   "last_release": "2026-12-08",
+   "next_release": null,
+   "data_through": "2026-Q3",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "rdpi_pc",
+   "label": "Real disposable personal income per person (chained 2017 dollars), 12-month change",
+   "publisher": "BEA",
+   "last_release": null,
+   "next_release": "2026-12-23",
+   "data_through": "2026-10",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "saving_rate",
+   "label": "Personal saving rate",
+   "publisher": "BEA",
+   "last_release": null,
+   "next_release": "2026-12-23",
+   "data_through": "2026-10",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "min_wage_real",
+   "label": "Federal minimum wage in today's dollars",
+   "publisher": "PolicyEngine from BLS",
+   "last_release": null,
+   "next_release": null,
+   "data_through": "2026-11",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "gdp_saar",
+   "label": "Real GDP, quarter on quarter at an annual rate",
+   "publisher": "BEA",
+   "last_release": "2026-12-02",
+   "next_release": "2026-12-23",
+   "data_through": "2026-Q3",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "gdp_level",
+   "label": "Real GDP, chained 2017 dollars, 4-quarter change",
+   "publisher": "BEA",
+   "last_release": "2026-12-02",
+   "next_release": "2026-12-23",
+   "data_through": "2026-Q3",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "gdi_real",
+   "label": "Real gross domestic income, 4-quarter change",
+   "publisher": "BEA",
+   "last_release": "2026-12-02",
+   "next_release": "2026-12-23",
+   "data_through": "2026-Q3",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "gdp_pc",
+   "label": "Real GDP per person, 4-quarter change",
+   "publisher": "BEA",
+   "last_release": "2026-12-02",
+   "next_release": "2026-12-23",
+   "data_through": "2026-Q3",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "industrial_production",
+   "label": "Industrial production, total index, 3 months on the previous 3 months",
+   "publisher": "Federal Reserve Board",
+   "last_release": null,
+   "next_release": null,
+   "data_through": "2026-11",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "real_pce",
+   "label": "Real personal consumption expenditures, 3 months on the previous 3 months",
+   "publisher": "BEA",
+   "last_release": null,
+   "next_release": "2026-12-23",
+   "data_through": "2026-10",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "retail_sales",
+   "label": "Retail and food services sales (advance, seasonally adjusted), 3 months on the previous 3 months",
+   "publisher": "Census Bureau",
+   "last_release": null,
+   "next_release": null,
+   "data_through": null,
+   "status": "skipped_no_key",
+   "error": "CENSUS_API_KEY is not set: skipped without a request",
+   "in_downloads": true
+  },
+  {
+   "id": "nonres_inv",
+   "label": "Real nonresidential fixed investment, quarter on quarter at an annual rate",
+   "publisher": "BEA",
+   "last_release": "2026-12-02",
+   "next_release": "2026-12-23",
+   "data_through": "2026-Q3",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "res_inv",
+   "label": "Real residential investment, quarter on quarter at an annual rate",
+   "publisher": "BEA",
+   "last_release": "2026-12-02",
+   "next_release": "2026-12-23",
+   "data_through": "2026-Q3",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "business_apps",
+   "label": "Business applications (seasonally adjusted), 12-month change",
+   "publisher": "Census Bureau",
+   "last_release": null,
+   "next_release": "2027-01-13",
+   "data_through": "2026-11",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "business_apps_hp",
+   "label": "High-propensity business applications (seasonally adjusted), 12-month change",
+   "publisher": "Census Bureau",
+   "last_release": null,
+   "next_release": "2027-01-13",
+   "data_through": "2026-11",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "ngdp",
+   "label": "Nominal GDP (seasonally adjusted at annual rates)",
+   "publisher": "BEA",
+   "last_release": "2026-12-02",
+   "next_release": "2026-12-23",
+   "data_through": "2026-Q3",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "fed_funds",
+   "label": "Effective federal funds rate (monthly average), change on a year earlier",
+   "publisher": "Federal Reserve Board",
+   "last_release": "2026-12-09",
+   "next_release": "2027-01-27",
+   "data_through": "2026-11",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "fed_target_lower",
+   "label": "FOMC target range for the federal funds rate, lower bound (month end)",
+   "publisher": "Federal Reserve Bank of New York",
+   "last_release": "2026-12-09",
+   "next_release": "2027-01-27",
+   "data_through": "2026-12",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "fed_target_upper",
+   "label": "FOMC target range for the federal funds rate, upper bound (month end)",
+   "publisher": "Federal Reserve Bank of New York",
+   "last_release": "2026-12-09",
+   "next_release": "2027-01-27",
+   "data_through": "2026-12",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "tsy_2y",
+   "label": "2-year Treasury yield (constant maturity, monthly average), change on a year earlier",
+   "publisher": "Federal Reserve Board",
+   "last_release": null,
+   "next_release": null,
+   "data_through": "2026-11",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "tsy_10y",
+   "label": "10-year Treasury yield (constant maturity, monthly average), change on a year earlier",
+   "publisher": "Federal Reserve Board",
+   "last_release": null,
+   "next_release": null,
+   "data_through": "2026-11",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "mort_30y",
+   "label": "30-year fixed mortgage rate (monthly average of the weekly survey), change on a year earlier",
+   "publisher": "Freddie Mac",
+   "last_release": null,
+   "next_release": null,
+   "data_through": "2026-11",
+   "status": "ok",
+   "error": null,
+   "in_downloads": false
+  },
+  {
+   "id": "mort_15y",
+   "label": "15-year fixed mortgage rate (monthly average of the weekly survey)",
+   "publisher": "Freddie Mac",
+   "last_release": null,
+   "next_release": null,
+   "data_through": "2026-11",
+   "status": "ok",
+   "error": null,
+   "in_downloads": false
+  },
+  {
+   "id": "mort_delinq",
+   "label": "Delinquency rate on residential real estate loans, all banks (seasonally adjusted)",
+   "publisher": "Federal Reserve Board",
+   "last_release": null,
+   "next_release": null,
+   "data_through": "2026-Q3",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "consumer_credit",
+   "label": "Consumer credit outstanding (seasonally adjusted), 12-month change",
+   "publisher": "Federal Reserve Board",
+   "last_release": null,
+   "next_release": null,
+   "data_through": "2026-10",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "cc_rate",
+   "label": "Interest rate on credit card plans, accounts assessed interest",
+   "publisher": "Federal Reserve Board",
+   "last_release": null,
+   "next_release": null,
+   "data_through": "2026-Q3",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "bank_loans",
+   "label": "Loans and leases in bank credit, all commercial banks, 12-month change",
+   "publisher": "Federal Reserve Board",
+   "last_release": null,
+   "next_release": null,
+   "data_through": "2026-11",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "hpi",
+   "label": "FHFA house price index, purchase-only, United States (seasonally adjusted), 12-month change",
+   "publisher": "FHFA",
+   "last_release": null,
+   "next_release": null,
+   "data_through": "2026-09",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "housing_starts",
+   "label": "Housing starts, total (seasonally adjusted annual rate), 12-month change",
+   "publisher": "Census Bureau",
+   "last_release": null,
+   "next_release": null,
+   "data_through": null,
+   "status": "skipped_no_key",
+   "error": "CENSUS_API_KEY is not set: skipped without a request",
+   "in_downloads": true
+  },
+  {
+   "id": "new_home_sales",
+   "label": "New single-family home sales (seasonally adjusted annual rate), 12-month change",
+   "publisher": "Census Bureau",
+   "last_release": null,
+   "next_release": null,
+   "data_through": null,
+   "status": "skipped_no_key",
+   "error": "CENSUS_API_KEY is not set: skipped without a request",
+   "in_downloads": true
+  }
+ ],
+ "flags": [
+  {
+   "series": "core_pce",
+   "kind": "extreme_z",
+   "period": "2026-10",
+   "detail": "z = 6.3; no |z| above 6 in the previous 12 observations",
+   "acknowledged": true
+  },
+  {
+   "series": "umich_1y",
+   "kind": "jump",
+   "period": "2026-11",
+   "detail": "change -1 is more than 5 times the 2016-19 SD of changes (0.169)",
+   "acknowledged": true
+  }
+ ],
+ "vintages": {
+  "gdp": "2026-02",
+  "cpi": "2026-02",
+  "unemployment": "2026-02",
+  "pce": "2026-02",
+  "gdp_level": "2026-02",
+  "cpi_spf": "2026-11",
+  "pce_spf": "2026-11",
+  "unemployment_spf": "2026-11",
+  "gdp_spf": "2026-11",
+  "gdp_level_spf": "2026-11"
+ },
+ "households": {
+  "status": "missing"
+ },
+ "frozen_thresholds": {
+  "status": "missing"
+ },
+ "files": {
+  "excel": "all-data.xlsx",
+  "csv": "all-data.csv.zip"
+ },
+ "excluded": [
+  {
+   "plan_id": "r_cpi_e",
+   "reason": "UNVERIFIED in the plan: BLS research file; v1.1"
+  },
+  {
+   "plan_id": "claims_initial",
+   "reason": "oui.doleta.gov returned HTTP 502 to an identifying script on 18 Dec 2026 (403 on 17 Dec); left out of v1"
+  },
+  {
+   "plan_id": "atl_wgt",
+   "reason": "UNVERIFIED in the plan: Atlanta Fed file paths return 404; v1.1"
+  },
+  {
+   "plan_id": "gdpnow",
+   "reason": "UNVERIFIED in the plan: Atlanta Fed workbook path to resolve; a model nowcast, not an outturn; v1.1"
+  },
+  {
+   "plan_id": "cbo_econ_vintages",
+   "reason": "Not a series: read by us/cbo_econ.py for the forecast vintages and dial references"
+  },
+  {
+   "plan_id": "cbo_econ_history",
+   "reason": "UNVERIFIED: cbo.gov blocks scripts; hand download into data_inputs/us/cbo/ still to do"
+  },
+  {
+   "plan_id": "spf",
+   "reason": "Not a series: read by us/spf.py for the forecast vintages toggle"
+  },
+  {
+   "plan_id": "ssa_cpiw_q3",
+   "reason": "Households input: computed by us/households.py from CPI-W"
+  },
+  {
+   "plan_id": "fpg",
+   "reason": "Households input: read by us/households.py from the ASPE API"
+  },
+  {
+   "plan_id": "release_cal_census",
+   "reason": "Calendar source: us/calendar.py"
+  },
+  {
+   "plan_id": "release_cal_fomc",
+   "reason": "Calendar source: us/calendar.py"
+  },
+  {
+   "plan_id": "release_cal_bea",
+   "reason": "Calendar source: us/calendar.py"
+  },
+  {
+   "plan_id": "release_cal_bls",
+   "reason": "Calendar source: us/calendar.py (the per-release schedule pages answer an identifying User-Agent)"
+  }
+ ],
+ "timezone": "America/New_York",
+ "latest_release": {
+  "label": "Import and Export Price Indexes",
+  "publisher": "BLS",
+  "date": "2026-12-17",
+  "series": [
+   "import_prices"
+  ]
+ },
+ "next_release": {
+  "label": "Gross domestic product",
+  "publisher": "BEA",
+  "date": "2026-12-23",
+  "time": "08:30"
+ },
+ "content_hash": "sha256:360397576cfae64a58e57ad5a2c04cc215ee36fa9f3b0a32d3d45e5310788ae2",
+ "updated": "2026-12-18T08:16:54Z",
+ "checked": "2026-12-18T08:16:54Z"
+}

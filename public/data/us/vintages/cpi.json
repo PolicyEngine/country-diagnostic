@@ -1,0 +1,1032 @@
+{
+ "variable": "cpi",
+ "label": "CPI-U inflation",
+ "unit": "percent",
+ "period_type": "calendar_year",
+ "forecaster": "cbo",
+ "forecaster_label": "CBO",
+ "alternatives": [
+  {
+   "forecaster": "cbo",
+   "label": "CBO",
+   "file": "cpi.json",
+   "default": true
+  },
+  {
+   "forecaster": "spf",
+   "label": "Professional forecasters",
+   "file": "cpi_spf.json",
+   "default": false
+  }
+ ],
+ "outturn": [
+  {
+   "period": "1914",
+   "value": 1.01,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1915",
+   "value": 1.0,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1916",
+   "value": 7.921,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1917",
+   "value": 17.431,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1918",
+   "value": 17.969,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1919",
+   "value": 14.57,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1920",
+   "value": 15.607,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1921",
+   "value": -10.5,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1922",
+   "value": -6.145,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1923",
+   "value": 1.786,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1924",
+   "value": 0.0,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1925",
+   "value": 2.339,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1926",
+   "value": 1.143,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1927",
+   "value": -1.695,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1928",
+   "value": -1.724,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1929",
+   "value": 0.0,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1930",
+   "value": -2.339,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1931",
+   "value": -8.982,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1932",
+   "value": -9.868,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1933",
+   "value": -5.109,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1934",
+   "value": 3.077,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1935",
+   "value": 2.239,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1936",
+   "value": 1.46,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1937",
+   "value": 3.597,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1938",
+   "value": -2.083,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1939",
+   "value": -1.418,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1940",
+   "value": 0.719,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1941",
+   "value": 5.0,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1942",
+   "value": 10.884,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1943",
+   "value": 6.135,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1944",
+   "value": 1.734,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1945",
+   "value": 2.273,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1946",
+   "value": 8.333,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1947",
+   "value": 14.359,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1948",
+   "value": 8.072,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1949",
+   "value": -1.245,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1950",
+   "value": 1.261,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1951",
+   "value": 7.884,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1952",
+   "value": 1.923,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1953",
+   "value": 0.755,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1954",
+   "value": 0.749,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1955",
+   "value": -0.372,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1956",
+   "value": 1.493,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1957",
+   "value": 3.309,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1958",
+   "value": 2.847,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1959",
+   "value": 0.692,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1960",
+   "value": 1.718,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1961",
+   "value": 1.014,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1962",
+   "value": 1.003,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1963",
+   "value": 1.325,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1964",
+   "value": 1.307,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1965",
+   "value": 1.613,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1966",
+   "value": 2.857,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1967",
+   "value": 3.086,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1968",
+   "value": 4.192,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1969",
+   "value": 5.46,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1970",
+   "value": 5.722,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1971",
+   "value": 4.381,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1972",
+   "value": 3.21,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1973",
+   "value": 6.22,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1974",
+   "value": 11.036,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1975",
+   "value": 9.128,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1976",
+   "value": 5.762,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1977",
+   "value": 6.503,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1978",
+   "value": 7.591,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1979",
+   "value": 11.35,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1980",
+   "value": 13.499,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1981",
+   "value": 10.316,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1982",
+   "value": 6.161,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1983",
+   "value": 3.212,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1984",
+   "value": 4.317,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1985",
+   "value": 3.561,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1986",
+   "value": 1.859,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1987",
+   "value": 3.65,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1988",
+   "value": 4.137,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1989",
+   "value": 4.818,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1990",
+   "value": 5.403,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1991",
+   "value": 4.208,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1992",
+   "value": 3.01,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1993",
+   "value": 2.994,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1994",
+   "value": 2.561,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1995",
+   "value": 2.834,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1996",
+   "value": 2.953,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1997",
+   "value": 2.294,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1998",
+   "value": 1.558,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1999",
+   "value": 2.209,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2000",
+   "value": 3.361,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2001",
+   "value": 2.846,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2002",
+   "value": 1.581,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2003",
+   "value": 2.279,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2004",
+   "value": 2.663,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2005",
+   "value": 3.388,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2006",
+   "value": 3.226,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2007",
+   "value": 2.848,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2008",
+   "value": 3.84,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2009",
+   "value": -0.356,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2010",
+   "value": 1.64,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2011",
+   "value": 3.157,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2012",
+   "value": 2.069,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2013",
+   "value": 1.465,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2014",
+   "value": 1.622,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2015",
+   "value": 0.119,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2016",
+   "value": 1.262,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2017",
+   "value": 2.13,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2018",
+   "value": 2.442,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2019",
+   "value": 1.812,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2020",
+   "value": 1.234,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2021",
+   "value": 4.698,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2022",
+   "value": 8.003,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2023",
+   "value": 4.116,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2024",
+   "value": 2.949,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2025",
+   "value": 2.631,
+   "source": "PolicyEngine from BLS CUUR0000SA0 annual averages (change in the annual average)",
+   "as_of": "2026-12-18"
+  }
+ ],
+ "outturn_note": "Outturn is the change in the calendar-year average CPI-U (BLS CUUR0000SA0 annual averages). BLS does not revise the unadjusted CPI-U once published, so this is the figure each forecast was made against. BLS published a 2025 annual average despite the missing October 2025 figure.",
+ "outturn_as_at_last_forecast": [],
+ "vintages": [
+  {
+   "id": "2024-02",
+   "label": "February 2024",
+   "publisher": "CBO",
+   "source": "cbo_data",
+   "values": [
+    {
+     "period": "2022",
+     "value": 7.986
+    },
+    {
+     "period": "2023",
+     "value": 4.12
+    },
+    {
+     "period": "2024",
+     "value": 2.597
+    },
+    {
+     "period": "2025",
+     "value": 2.515
+    },
+    {
+     "period": "2026",
+     "value": 2.325
+    },
+    {
+     "period": "2027",
+     "value": 2.188
+    },
+    {
+     "period": "2028",
+     "value": 2.192
+    },
+    {
+     "period": "2029",
+     "value": 2.216
+    },
+    {
+     "period": "2030",
+     "value": 2.227
+    },
+    {
+     "period": "2031",
+     "value": 2.241
+    },
+    {
+     "period": "2032",
+     "value": 2.25
+    },
+    {
+     "period": "2033",
+     "value": 2.254
+    },
+    {
+     "period": "2034",
+     "value": 2.256
+    }
+   ],
+   "base": {
+    "period": "2022",
+    "value": 7.986,
+    "source": "CBO's estimate in the same file"
+   }
+  },
+  {
+   "id": "2024-06",
+   "label": "June 2024",
+   "publisher": "CBO",
+   "source": "cbo_data",
+   "values": [
+    {
+     "period": "2023",
+     "value": 4.128
+    },
+    {
+     "period": "2024",
+     "value": 3.193
+    },
+    {
+     "period": "2025",
+     "value": 2.43
+    },
+    {
+     "period": "2026",
+     "value": 2.232
+    },
+    {
+     "period": "2027",
+     "value": 2.155
+    },
+    {
+     "period": "2028",
+     "value": 2.17
+    },
+    {
+     "period": "2029",
+     "value": 2.202
+    },
+    {
+     "period": "2030",
+     "value": 2.225
+    },
+    {
+     "period": "2031",
+     "value": 2.236
+    },
+    {
+     "period": "2032",
+     "value": 2.242
+    },
+    {
+     "period": "2033",
+     "value": 2.245
+    },
+    {
+     "period": "2034",
+     "value": 2.248
+    }
+   ],
+   "base": {
+    "period": "2023",
+    "value": 4.128,
+    "source": "CBO's estimate in the same file"
+   }
+  },
+  {
+   "id": "2025-01",
+   "label": "January 2025",
+   "publisher": "CBO",
+   "source": "cbo_data",
+   "values": [
+    {
+     "period": "2023",
+     "value": 4.128
+    },
+    {
+     "period": "2024",
+     "value": 2.923
+    },
+    {
+     "period": "2025",
+     "value": 2.235
+    },
+    {
+     "period": "2026",
+     "value": 2.441
+    },
+    {
+     "period": "2027",
+     "value": 2.315
+    },
+    {
+     "period": "2028",
+     "value": 2.257
+    },
+    {
+     "period": "2029",
+     "value": 2.242
+    },
+    {
+     "period": "2030",
+     "value": 2.237
+    },
+    {
+     "period": "2031",
+     "value": 2.236
+    },
+    {
+     "period": "2032",
+     "value": 2.239
+    },
+    {
+     "period": "2033",
+     "value": 2.242
+    },
+    {
+     "period": "2034",
+     "value": 2.246
+    },
+    {
+     "period": "2035",
+     "value": 2.25
+    }
+   ],
+   "base": {
+    "period": "2023",
+    "value": 4.128,
+    "source": "CBO's estimate in the same file"
+   }
+  },
+  {
+   "id": "2025-09",
+   "label": "September 2025",
+   "publisher": "CBO",
+   "source": "cbo_data",
+   "values": [
+    {
+     "period": "2024",
+     "value": 2.951
+    },
+    {
+     "period": "2025",
+     "value": 2.827
+    },
+    {
+     "period": "2026",
+     "value": 2.744
+    },
+    {
+     "period": "2027",
+     "value": 2.249
+    },
+    {
+     "period": "2028",
+     "value": 2.213
+    }
+   ],
+   "base": {
+    "period": "2024",
+    "value": 2.951,
+    "source": "CBO's estimate in the same file"
+   }
+  },
+  {
+   "id": "2026-02",
+   "label": "February 2026",
+   "publisher": "CBO",
+   "source": "cbo_data",
+   "values": [
+    {
+     "period": "2024",
+     "value": 2.951
+    },
+    {
+     "period": "2025",
+     "value": 2.767
+    },
+    {
+     "period": "2026",
+     "value": 2.924
+    },
+    {
+     "period": "2027",
+     "value": 2.547
+    },
+    {
+     "period": "2028",
+     "value": 2.361
+    },
+    {
+     "period": "2029",
+     "value": 2.288
+    },
+    {
+     "period": "2030",
+     "value": 2.263
+    },
+    {
+     "period": "2031",
+     "value": 2.258
+    },
+    {
+     "period": "2032",
+     "value": 2.257
+    },
+    {
+     "period": "2033",
+     "value": 2.256
+    },
+    {
+     "period": "2034",
+     "value": 2.256
+    },
+    {
+     "period": "2035",
+     "value": 2.257
+    },
+    {
+     "period": "2036",
+     "value": 2.257
+    }
+   ],
+   "base": {
+    "period": "2024",
+    "value": 2.951,
+    "source": "CBO's estimate in the same file"
+   }
+  }
+ ],
+ "latest_vintage": "2026-02",
+ "summary": {
+  "horizon": "the following calendar year",
+  "n_forecasts": 2,
+  "mean_abs_difference": 0.158,
+  "excluded_periods": [
+   "2020",
+   "2021"
+  ],
+  "since": "2024-02"
+ },
+ "reproduction_check": null,
+ "source_files": [
+  {
+   "name": "US-CBO/cbo-data data/economic/economic_projections/calendar_2024-02.csv",
+   "sha256": "8802a8ccd17ac3583d6103ef3f072c760131fa377503bb7ef35fdac89d42ee3e",
+   "publication": "CBO economic projections, February 2024"
+  },
+  {
+   "name": "US-CBO/cbo-data data/economic/economic_projections/calendar_2024-06.csv",
+   "sha256": "4e8c9b5f6600a68d477a8d5767240d7f04af2a98071471ec878de1d6c806a970",
+   "publication": "CBO economic projections, June 2024"
+  },
+  {
+   "name": "US-CBO/cbo-data data/economic/economic_projections/calendar_2025-01.csv",
+   "sha256": "dfe6699335b84dfaaca1ae92ee2671b4e1ed766cf0e7eedfc780897c1ee653e4",
+   "publication": "CBO economic projections, January 2025"
+  },
+  {
+   "name": "US-CBO/cbo-data data/economic/economic_projections/calendar_2025-09.csv",
+   "sha256": "43fc2e319349a4a8e9007f5f79ae2d1f72aebb189ca6c44794657623ca262f66",
+   "publication": "CBO economic projections, September 2025"
+  },
+  {
+   "name": "US-CBO/cbo-data data/economic/economic_projections/calendar_2026-02.csv",
+   "sha256": "6b54df40058d206247e78fadfe5ebd11e02ae29efd2f0e1a4a86b6767c9ca559",
+   "publication": "CBO economic projections, February 2026"
+  }
+ ],
+ "licence": "Public domain (17 USC 105), US-CBO/cbo-data LICENSE.md",
+ "coverage_note": "CBO's economic projections are machine-readable from February 2024 (US-CBO/cbo-data); earlier vintages sit in the supplemental data to 'CBO's Economic Forecasting Record' on cbo.gov, which blocks scripts, so the CBO lines start in 2024. The Professional forecasters toggle carries the longer history.",
+ "content_hash": "sha256:cae66dd83805d3778bf284a552b1b7114f70a2bba922f868cee636378d8e5340",
+ "generated_at": "2026-12-18T08:15:19Z"
+}

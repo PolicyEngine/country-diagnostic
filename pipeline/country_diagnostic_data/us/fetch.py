@@ -1,0 +1,176 @@
+"""Fetch every US registry series. Returns ``{series_id: Fetched}``.
+
+One failing source fails only its own series (the build keeps the committed
+file). A series whose ``requires_key`` environment variable is not set is
+returned with status ``skipped_no_key`` and no request is made.
+
+BLS history: the build merges the fetched window into the committed
+observations (see ``build.merge_history``), so the keyless two-year window
+never shortens the history.
+"""
+
+from __future__ import annotations
+
+import os
+import traceback
+from datetime import date
+
+from ..fetch import Fetched
+from ..http import FetchError
+from . import bea, bls, census, fed, files, nyfed
+from .paths import US_DATA
+from .registry import USRegistry, required_key
+
+
+def _fail(error: Exception) -> Fetched:
+    from .http import redact
+
+    return Fetched(status="failed", error=redact(f"{type(error).__name__}: {error}"))
+
+
+def _has_history(sid: str) -> bool:
+    return (US_DATA / "series" / f"{sid}.json").exists()
+
+
+def fetch_all(
+    registry: USRegistry,
+    fetcher,
+    today: date,
+    only: set[str] | None = None,
+    notes: list[str] | None = None,
+) -> dict[str, Fetched]:
+    notes = notes if notes is not None else []
+    out: dict[str, Fetched] = {}
+    wanted = []
+    for s in registry.series:
+        if only is not None and s.id not in only:
+            continue
+        key = required_key(s)
+        if key and not (os.environ.get(key) or "").strip():
+            out[s.id] = Fetched(
+                status="skipped_no_key",
+                error=f"{key} is not set: skipped without a request",
+            )
+            continue
+        wanted.append(s)
+    by_kind: dict[str, list] = {}
+    for s in wanted:
+        by_kind.setdefault(s.source["kind"], []).append(s)
+
+    def guarded(ids, fn):
+        try:
+            fn()
+        except Exception as error:  # noqa: BLE001 - one source must not stop the run
+            for i in ids:
+                out[i] = _fail(error)
+            if not isinstance(error, FetchError):
+                traceback.print_exc()
+
+    def ok(sid, obs, extra=None):
+        if not obs:
+            out[sid] = Fetched(status="failed", error="no observations in the response")
+        else:
+            out[sid] = Fetched(observations=obs, extra=extra or {})
+
+    # BLS: one batch for every series, window by committed history
+    bls_series = by_kind.get("bls", [])
+    if bls_series:
+        ids = [s.source["series_id"] for s in bls_series]
+
+        def run_bls():
+            history = all(_has_history(s.id) for s in bls_series)
+            start, end = bls.default_window(today, history)
+            data = bls.fetch_api(fetcher, ids, start, end, notes)
+            for s in bls_series:
+                raw = data.get(s.source["series_id"])
+                if raw is None:
+                    out[s.id] = Fetched(
+                        status="failed", error="series missing from the BLS response"
+                    )
+                    continue
+                obs, annual = bls.parse_api_series(raw)
+                ok(s.id, obs, {"annual": annual, "window": [start, end]})
+
+        guarded([s.id for s in bls_series], run_bls)
+
+    # BEA flat files
+    for freq in ("M", "Q"):
+        group = [s for s in by_kind.get("bea", []) if s.source["file"] == freq]
+        if not group:
+            continue
+
+        def run_bea(group=group, freq=freq):
+            data = bea.fetch(fetcher, freq, {s.source["series_id"] for s in group})
+            for s in group:
+                ok(s.id, data.get(s.source["series_id"], []))
+
+        guarded([s.id for s in group], run_bea)
+
+    # Federal Reserve Board zips (one per release)
+    fed_series = by_kind.get("fed", [])
+    # the H.15 zip also carries the two breakeven inputs
+    extra_h15 = {"RIFLGFCY05_N.M": "M", "RIFLGFCY05_XII_N.M": "M"}
+    fed_extra: dict[str, list[dict]] = {}
+    rels = sorted(
+        {s.source["rel"] for s in fed_series}
+        | (
+            {"H15"}
+            if "breakeven_5y"
+            in {s.id for s in registry.series if only is None or s.id in only}
+            else set()
+        )
+    )
+    for rel in rels:
+        group = [s for s in fed_series if s.source["rel"] == rel]
+
+        def run_fed(rel=rel, group=group):
+            wanted_names = {
+                s.source["series_name"]: s.source.get("fed_frequency") or s.frequency
+                for s in group
+            }
+            if rel == "H15":
+                wanted_names.update(extra_h15)
+            data = fed.fetch(fetcher, rel, wanted_names)
+            for s in group:
+                ok(s.id, data.get(s.source["series_name"], []))
+            for name in extra_h15:
+                if name in data:
+                    fed_extra[name] = data[name]
+
+        guarded([s.id for s in group], run_fed)
+
+    # NY Fed EFFR target range
+    effr = by_kind.get("nyfed_effr", [])
+    if effr:
+
+        def run_effr():
+            data = nyfed.fetch_effr(fetcher, today)
+            for s in effr:
+                ok(
+                    s.id,
+                    data[s.source["bound"]],
+                    {"steps": data["steps"], "latest": data["latest"]},
+                )
+
+        guarded([s.id for s in effr], run_effr)
+
+    simple = {
+        "sce": lambda s, cache={}: cache.setdefault("x", nyfed.fetch_sce(fetcher))[
+            s.id
+        ],
+        "fhfa": lambda s: files.fetch_fhfa(fetcher),
+        "census_bfs": lambda s: files.fetch_bfs(fetcher, s.source["bfs_series"]),
+        "umich": lambda s: files.fetch_umich(fetcher, s.source["column"]),
+        "pmms": lambda s: files.fetch_pmms(fetcher, s.source["column"], today),
+        "census_api": lambda s: census.fetch(
+            fetcher, s.source["program"], s.source["category"], s.source["data_type"]
+        ),
+    }
+    for kind, fn in simple.items():
+        for s in by_kind.get(kind, []):
+            guarded([s.id], lambda s=s, fn=fn: ok(s.id, fn(s)))
+
+    # derived inputs that are not registry series
+    for name, obs in fed_extra.items():
+        out[f"_fed:{name}"] = Fetched(observations=obs)
+    return out

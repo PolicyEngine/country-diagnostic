@@ -182,6 +182,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--today")
     p.add_argument("--offline", action="store_true")
     p.set_defaults(fn=cmd_households)
+    from .us.cli import register as register_us
+
+    register_us(sub)
     args = parser.parse_args(argv)
     return args.fn(args)
 

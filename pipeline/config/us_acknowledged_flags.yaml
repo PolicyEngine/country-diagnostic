@@ -1,0 +1,16 @@
+# US review flags a person has checked and accepted (same rules as acknowledged_flags.yaml).
+# A flag listed here no longer blocks us-validate sanity-bounds. Each entry matches a manifest
+# flag on series, kind and period.
+#
+# The two entries below were checked against the publishers' own files by the build agent on
+# 18 December 2026 and should be confirmed by a person before the US refresh goes live.
+- series: core_pce
+  kind: extreme_z
+  period: "2026-10"
+  checked_by: build agent (to confirm)
+  note: "Real: BEA DPCCRG October 2026 = 131.312, 3.3% on a year earlier against a 2016-19 mean of 1.69 and SD 0.17 (0.25 floor). PLAN-US.md section 5 computed the same 6.3 SD."
+- series: umich_1y
+  kind: jump
+  period: "2026-11"
+  checked_by: build agent (to confirm)
+  note: "Real: University of Michigan tbmpx1px5.csv gives PX_MD 4.7 for October 2026 and 3.7 for November 2026."

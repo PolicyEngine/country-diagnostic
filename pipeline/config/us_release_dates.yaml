@@ -1,0 +1,51 @@
+# Hand-entered US release dates (PLAN-US.md section 11). Machine-read sources (BLS per-release
+# schedule pages, the Census economic indicator calendar, BEA's schedule page and the FOMC
+# calendar) are parsed on each run by pipeline/country_diagnostic_data/us/calendar.py.
+# Each entry: publisher, label, tabs, series, source, checked, dates (YYYY-MM-DD, time HH:MM ET
+# or null), note (shown on the page when no date is announced), maintainer_note.
+releases:
+- publisher: Social Security Administration
+  label: Social Security cost-of-living adjustment
+  tabs: [households]
+  series: [cpi_w]
+  source: https://www.ssa.gov/cola/
+  checked: "2026-12-18"
+  dates: []
+  note: "SSA announces the COLA with the September CPI each October; the 2027 COLA (3.6%) follows from the July-September 2026 CPI-W. The next announcement is due in October 2027 with September 2027 CPI."
+  maintainer_note: "ssa.gov returns 403 to scripts. Check the announcement by hand and set households.cola.announced in us_households.yaml."
+- publisher: Internal Revenue Service
+  label: Inflation adjustments for the next tax year (Revenue Procedure)
+  tabs: [households]
+  series: [c_cpi_u]
+  source: https://www.irs.gov/newsroom
+  checked: "2026-12-18"
+  dates: []
+  note: "The IRS publishes next year's inflation-adjusted amounts in a Revenue Procedure each October or November; no date is announced in advance."
+  maintainer_note: "Add the date once the IRS announces the 2028 amounts."
+- publisher: US Department of Agriculture
+  label: SNAP cost-of-living adjustments (effective 1 October)
+  tabs: [households]
+  series: []
+  source: https://www.fns.usda.gov/snap/allotment/cola
+  checked: "2026-12-18"
+  dates: []
+  note: "USDA publishes the next fiscal year's maximum allotments each August, effective 1 October."
+  maintainer_note: "Add the FY2028 notice date when USDA posts it."
+- publisher: Department of Health and Human Services
+  label: Poverty guidelines for the new year
+  tabs: [households]
+  series: [cpi]
+  source: https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines
+  checked: "2026-12-18"
+  dates: []
+  note: "HHS publishes the year's poverty guidelines in January, after the December CPI; no date is announced in advance."
+  maintainer_note: "Add the 2027 date when the Federal Register notice is scheduled."
+- publisher: Congressional Budget Office
+  label: Budget and Economic Outlook
+  tabs: [growth, prices, jobs]
+  series: []
+  source: https://www.cbo.gov/about/products/major-recurring-reports
+  checked: "2026-12-18"
+  dates: []
+  note: "No date for CBO's next Budget and Economic Outlook had been announced when last checked on 18 December 2026; it usually appears in January or February."
+  maintainer_note: "cbo.gov returns 403 to scripts. Add the date by hand when CBO announces it."

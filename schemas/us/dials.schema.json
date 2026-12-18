@@ -1,0 +1,336 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://policyengine.org/us/economy/schemas/dials.schema.json",
+  "title": "US dials",
+  "type": "object",
+  "properties": {
+    "dials": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "enum": [
+              "prices",
+              "jobs",
+              "pay",
+              "growth"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "series": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "subtitle": {
+            "type": "string"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "decimals": {
+            "type": "integer"
+          },
+          "value": {
+            "type": "number"
+          },
+          "period": {
+            "type": "string",
+            "pattern": "^\\d{4}(-(0[1-9]|1[0-2])|-Q[1-4]|-\\d{2})?$"
+          },
+          "period_label": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "period_name": {
+            "type": "string"
+          },
+          "data_through": {
+            "type": "string",
+            "pattern": "^\\d{4}(-(0[1-9]|1[0-2])|-Q[1-4]|-\\d{2})?$"
+          },
+          "data_through_label": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "previous": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "number"
+                  },
+                  "period": {
+                    "type": "string",
+                    "pattern": "^\\d{4}(-(0[1-9]|1[0-2])|-Q[1-4]|-\\d{2})?$"
+                  },
+                  "period_name": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "value",
+                  "period",
+                  "period_name"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "change": {
+            "type": "object",
+            "properties": {
+              "direction": {
+                "enum": [
+                  "up",
+                  "down",
+                  "little_changed",
+                  null
+                ]
+              },
+              "amount": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "flat_threshold": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "direction",
+              "amount",
+              "flat_threshold"
+            ],
+            "additionalProperties": false
+          },
+          "change_text": {
+            "type": "string"
+          },
+          "scale": {
+            "type": "object",
+            "properties": {
+              "min": {
+                "type": "number"
+              },
+              "max": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "min",
+              "max"
+            ],
+            "additionalProperties": false
+          },
+          "out_of_scale": {
+            "enum": [
+              "above",
+              "below",
+              null
+            ]
+          },
+          "references": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "target",
+                    "baseline_band",
+                    "cbo_projection",
+                    "fomc_projection",
+                    "zero_line"
+                  ]
+                },
+                "value": {
+                  "type": "number"
+                },
+                "low": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "high": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "period": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "label": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "kind",
+                "value",
+                "label",
+                "source"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "sparkline": {
+            "type": "array",
+            "maxItems": 24,
+            "items": {
+              "type": "object",
+              "properties": {
+                "period": {
+                  "type": "string",
+                  "pattern": "^\\d{4}(-(0[1-9]|1[0-2])|-Q[1-4]|-\\d{2})?$"
+                },
+                "value": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "period",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "status": {
+            "enum": [
+              "ok",
+              "stale",
+              "failed",
+              "skipped_no_key"
+            ]
+          },
+          "how_it_works": {
+            "type": "object",
+            "properties": {
+              "definition": {
+                "type": "string"
+              },
+              "references": {
+                "type": "string"
+              },
+              "source": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "secondary": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "definition",
+              "references",
+              "source"
+            ],
+            "additionalProperties": false
+          },
+          "text_alternative": {
+            "type": "string"
+          },
+          "secondary": {
+            "type": "object",
+            "properties": {
+              "series": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "value": {
+                "type": "number"
+              },
+              "period": {
+                "type": "string",
+                "pattern": "^\\d{4}-(0[1-9]|1[0-2]|Q[1-4])$"
+              },
+              "period_name": {
+                "type": "string"
+              },
+              "source": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "series",
+              "label",
+              "value",
+              "period",
+              "period_name",
+              "source"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "series",
+          "label",
+          "subtitle",
+          "unit",
+          "decimals",
+          "value",
+          "period",
+          "period_label",
+          "period_name",
+          "data_through",
+          "data_through_label",
+          "previous",
+          "change",
+          "change_text",
+          "scale",
+          "out_of_scale",
+          "references",
+          "sparkline",
+          "status",
+          "how_it_works"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "content_hash": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "generated_at": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+    }
+  },
+  "required": [
+    "dials",
+    "content_hash",
+    "generated_at"
+  ],
+  "additionalProperties": false
+}
