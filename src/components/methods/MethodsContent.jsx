@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { ArrowRight, Calculator, ChartColumn, Clock, Database, Download, History, LayoutGrid, RefreshCw, Ruler, Scale, SquareStack } from "lucide-react";
+import { ArrowRight, Calculator, CalendarOff, ChartColumn, Clock, Cpu, Database, Download, History, LayoutGrid, Palette, RefreshCw, Ruler, Scale, SlidersHorizontal, SquareDashed, Users } from "lucide-react";
 import { rowHasBaseline, withWindow } from "../heatmap/HeatMap";
 import LegendBox, { DeviationScale } from "../legend/LegendBox";
 import InfoTip from "../InfoTip";
@@ -16,14 +16,13 @@ import { displayLabel } from "../../utils/displayLabels";
 import { formatDate } from "../../utils/periods";
 import { OPEN_VIEW_EVENT } from "../../utils/methodLink";
 import { scrollBelowBars, smoothUnlessReduced } from "../../utils/pageScroll";
-import { IconList, MethodCard } from "./MethodsParts";
+import { MethodCard, Points } from "./MethodsParts";
 import SeriesTable from "./SeriesTable";
-import ReleasesTimeline from "./ReleasesTimeline";
+import ReleaseCalendar from "../overview/ReleaseCalendar";
 import GlossaryList, { GLOSSARY_TERMS, US_GLOSSARY_TERMS, termMatches } from "./GlossaryList";
 import {
   DEFAULT_VIEW,
   baselinesCsv,
-  chipOptions,
   glossaryCsv,
   leftOut,
   leftOutCsv,
@@ -48,6 +47,8 @@ export function allDataFiles(files, manifestFiles, base = "") {
   if (!manifestFiles || typeof manifestFiles !== "object") return {};
   return Object.fromEntries(Object.entries(manifestFiles).map(([format, name]) => [format, name ? `${base}/data/${name}` : null]));
 }
+
+const SHOWS_ICONS = { pce: ChartColumn, floor: Ruler, shutdown: CalendarOff };
 
 // The tabs with a heat map, for the baseline comparison
 const HEATMAP_TABS = ["prices", "jobs", "pay", "growth", "money_housing", "public_finances"];
@@ -193,7 +194,7 @@ function useWindowLines() {
   return { lines, loading };
 }
 
-function BaselineCompare({ lines, loading, base }) {
+function BaselineCompare({ lines, loading, base, us }) {
   return (
     <>
       <ul className="methods-windows" aria-label="Baseline windows compared">
@@ -224,19 +225,27 @@ function BaselineCompare({ lines, loading, base }) {
           </li>
         ))}
       </ul>
-      <p className="methods-line">
-        Longer windows have a wider spread, so the same value sits fewer standard deviations from its average and most shades get paler.{" "}
-        <InfoTip
-          label="Longer baseline windows"
-          content={
-            <>
-              &ldquo;Flip&rdquo; means a reading moves to the other side of the average. The 2010-19 window also takes in 2010 to 2014, when
-              unemployment, inflation, gilt yields and mortgage rates were mostly higher than in {base}, so its averages differ too.
-              &ldquo;Reset to baseline&rdquo; returns to {base} with shading on.
-            </>
-          }
-        />
-      </p>
+      <Points
+        items={[
+          {
+            key: "paler",
+            icon: Palette,
+            lead: "Mostly paler",
+            text: "Longer windows have a wider spread, so the same value sits fewer standard deviations from its average and most shades get paler.",
+          },
+          {
+            key: "flip",
+            icon: SlidersHorizontal,
+            lead: "What a flip is",
+            text: (
+              <>
+                The reading moves to the other side of the average. The 2010-19 window takes in 2010 to 2014, when {us ? "unemployment was" : "unemployment, inflation, gilt yields and mortgage rates were"} mostly higher than in {base}.{" "}
+                <InfoTip label="Back to the default" content={`"Reset to baseline" returns to ${base} with shading on.`} />
+              </>
+            ),
+          },
+        ]}
+      />
       <p className="methods-line">
         <a
           className="methods-link"
@@ -284,7 +293,7 @@ function IconStat({ icon: Icon, label, value }) {
  */
 export default function MethodsContent({ files = null, latest: latestProp = null }) {
   const { registry = [], updated, checked } = useRegistry();
-  const { releases = [], notes = [], today, status: calendarStatus } = useReleases();
+  const { releases = [], notes = [], today } = useReleases();
   const manifest = useManifest();
   const { base: dataBase, code, methods: words = null } = useCountry();
   const us = code === "us";
@@ -306,9 +315,6 @@ export default function MethodsContent({ files = null, latest: latestProp = null
   const { lines, loading } = useWindowLines();
 
   // Updates and releases
-  const [releasePublisher, setReleasePublisher] = useState("all");
-  const releaseOptions = useMemo(() => chipOptions(releases, "publisher"), [releases]);
-  const shownReleases = releasePublisher === "all" ? releases : releases.filter((r) => r.publisher === releasePublisher);
   const held = newestInTracker(releases);
   const newestEntry = registry.reduce(
     (a, b) => (b.release?.last_release && (!a || String(b.release.last_release) > String(a.release.last_release)) ? b : a),
@@ -323,10 +329,12 @@ export default function MethodsContent({ files = null, latest: latestProp = null
         : null;
 
   // What's not included, the glossary, the model
-  const left = leftOut(manifest?.excluded);
+  const left = leftOut(manifest?.excluded, words?.leftOut);
   const [glossaryQuery, setGlossaryQuery] = useState("");
   const glossaryTerms = code === "us" ? US_GLOSSARY_TERMS : GLOSSARY_TERMS;
-  const pe = manifest?.policyengine;
+  // The model's versions, from the figures that used it (as the About panel)
+  const households = useDataFile(FILES.households, PARSE.households);
+  const pe = households.rows?.policyengine ?? manifest?.policyengine;
   const versions = [pe?.version && `PolicyEngine ${pe.version}`, pe?.policyengine_uk && `PolicyEngine UK ${pe.policyengine_uk}`, pe?.policyengine_us && `PolicyEngine US ${pe.policyengine_us}`].filter(Boolean);
 
   const card = (id, props, children) => (
@@ -343,17 +351,19 @@ export default function MethodsContent({ files = null, latest: latestProp = null
           {card(
             "method-shows",
             { lead: `${us ? "US" : "UK"} official statistics, as published, each against its own ${base} average.` },
-            <IconList
+            <Points
+              label="What the tracker shows"
               items={[
-                { key: "topics", icon: Database, text: "Prices, jobs, pay and incomes, growth and spending, money and housing, and the public finances." },
-                { key: "layout", icon: LayoutGrid, text: "Each tab opens with a heat map of its measures, then a chart for each group of them." },
-                { key: "neutral", icon: Scale, text: "Figures as published: no forecasts, and no figure rated good or bad." },
+                { key: "topics", icon: Database, lead: "Official statistics", text: "Prices, jobs, pay and incomes, growth and spending, money and housing, and the public finances." },
+                { key: "layout", icon: LayoutGrid, lead: "How each tab is laid out", text: "Each tab opens with a heat map of its measures, then a chart for each group of them." },
+                { key: "neutral", icon: Scale, lead: "Figures as published", text: "No forecasts, and no figure rated good or bad." },
                 {
                   key: "households",
-                  icon: Calculator,
-                  text: words?.households ?? "The Households tab adds PolicyEngine UK calculations of benefit uprating, the triple lock and fiscal drag.",
+                  icon: Users,
+                  lead: "Households",
+                  text: words?.households ?? "PolicyEngine UK calculations of benefit uprating, the triple lock and fiscal drag.",
                 },
-                ...(words?.shows ?? []).map((text, i) => ({ key: `us-${i}`, icon: Ruler, text })),
+                ...(words?.shows ?? []).map((point) => ({ ...point, icon: SHOWS_ICONS[point.key] ?? Ruler })),
               ]}
             />,
           )}
@@ -370,17 +380,22 @@ export default function MethodsContent({ files = null, latest: latestProp = null
               <LegendBox label={spell("Colour scale")} className="methods-legend">
                 <DeviationScale label={base} />
               </LegendBox>
-              <p className="methods-line methods-neutral">
-                {spell("Neither colour is good or bad: it shows only the distance from the average.")}{" "}
-                <InfoTip
-                  label={spell("How the colours deepen")}
-                  content="Each tile's colour deepens smoothly with the distance, up to 3 standard deviations either way, and is near-white at the average. Text turns white on the deepest tiles so every value stays readable."
-                />
-              </p>
-              <IconList
+              <Points
                 items={[
-                  { key: "short", icon: Ruler, text: "Short baseline: a series that starts after 2016 uses the years it has, and is flagged." },
-                  { key: "unshaded", icon: SquareStack, text: "Not shaded: fewer than 24 monthly or 8 quarterly values before 2020." },
+                  {
+                    key: "neutral",
+                    icon: Scale,
+                    lead: spell("Neither colour is good or bad"),
+                    text: "It shows only the distance from the average.",
+                  },
+                  {
+                    key: "deepen",
+                    icon: Palette,
+                    lead: spell("How the colours deepen"),
+                    text: "Smoothly with the distance, up to 3 standard deviations either way, near-white at the average. Text turns white on the deepest tiles.",
+                  },
+                  { key: "short", icon: Ruler, lead: "Short baseline", text: "A series that starts after 2016 uses the years it has, and is flagged." },
+                  { key: "unshaded", icon: SquareDashed, lead: "Not shaded", text: "Fewer than 24 monthly or 8 quarterly values before 2020." },
                 ]}
               />
             </>,
@@ -392,7 +407,7 @@ export default function MethodsContent({ files = null, latest: latestProp = null
               lead: "Each heat map can also compare values with a 2015-19 or 2010-19 average.",
               download: { csv: () => baselinesCsv(lines.filter((l) => l.shaded > 0)) },
             },
-            <BaselineCompare lines={lines} loading={loading} base={base} />,
+            <BaselineCompare us={us} lines={lines} loading={loading} base={base} />,
           )}
 
           {card(
@@ -408,7 +423,7 @@ export default function MethodsContent({ files = null, latest: latestProp = null
             "method-calendar",
             {
               lead: words?.calendar ?? "The tracker checks every source each morning at 07:20 and again shortly after each scheduled release; new data goes live once all checks pass.",
-              download: { csv: () => releasesCsv(shownReleases, today), image: false },
+              download: { csv: () => releasesCsv(releases, today), image: false },
             },
             <>
               <div className="methods-icon-stats">
@@ -416,66 +431,50 @@ export default function MethodsContent({ files = null, latest: latestProp = null
                 <IconStat icon={Clock} label="Last update" value={updated} />
                 <IconStat icon={ChartColumn} label="Newest data" value={newest} />
               </div>
-              <ReleasesTimeline
-                releases={shownReleases}
-                total={releases.length}
-                publisherOptions={releaseOptions}
-                publisher={releasePublisher}
-                onPublisher={setReleasePublisher}
-                today={today}
-                status={calendarStatus}
-              />
-              {notes.map((n) => (
-                <p key={`${n.publisher}-${n.label}`} className="methods-line methods-note">
-                  {n.note}
-                </p>
-              ))}
+              <ReleaseCalendar id="method-release-dates" bare />
+              {notes.length > 0 && (
+                <Points
+                  label="Releases without a date"
+                  items={notes.map((n) => ({ key: `${n.publisher}-${n.label}`, icon: CalendarOff, lead: [n.publisher, n.label].filter(Boolean).join(": "), text: n.note }))}
+                />
+              )}
             </>,
           )}
 
           {card(
             "method-versions",
-            {},
-            <div className="methods-mini-cards">
-              <div className="methods-mini-card">
-                <h4>
-                  <History size={16} aria-hidden="true" />
-                  Revisions
-                </h4>
-                <ul className="methods-bullets">
-                  <li>The latest published values, revisions included.</li>
-                  {words?.revisions ? (
-                    <li>{words.revisions}</li>
+            { lead: "Which published figure the tracker uses, and the model behind the Households tab." },
+            <Points
+              label="Revisions and models"
+              items={[
+                { key: "latest", icon: RefreshCw, lead: "Revisions included", text: "The latest published values, except where a rule uses a figure as it stood." },
+                {
+                  key: "first",
+                  icon: History,
+                  lead: "Rules that use a figure as published",
+                  text:
+                    words?.revisions ??
+                    "Benefit uprating and the triple lock use September CPI as first published in October. The triple lock's earnings figure is May to July average weekly earnings growth as published in ONS's October release, the figure DWP uses.",
+                },
+                { key: "model", icon: Calculator, lead: "Model", text: words?.model ?? "The Households tab's figures come from PolicyEngine UK." },
+                {
+                  key: "versions",
+                  icon: Cpu,
+                  lead: "Model versions",
+                  text: versions.length ? (
+                    <span className="methods-version-chips">
+                      {versions.map((v) => (
+                        <span key={v} className="methods-tag">
+                          {v}
+                        </span>
+                      ))}
+                    </span>
                   ) : (
-                    <li>
-                      Except where a rule uses the first-published figure: September CPI and the triple lock&apos;s earnings figure.{" "}
-                      <InfoTip
-                        label="First-published figures"
-                        content="Benefit uprating and the triple lock use September CPI as first published in October. The triple lock's earnings input is May to July average weekly earnings growth as published in ONS's October release, the figure DWP uses."
-                      />
-                    </li>
-                  )}
-                </ul>
-              </div>
-              <div className="methods-mini-card">
-                <h4>
-                  <Calculator size={16} aria-hidden="true" />
-                  Model
-                </h4>
-                <p className="methods-line">{words?.model ?? "The Households tab's figures come from PolicyEngine UK."}</p>
-                {versions.length ? (
-                  <p className="methods-version-chips">
-                    {versions.map((v) => (
-                      <span key={v} className="methods-tag">
-                        {v}
-                      </span>
-                    ))}
-                  </p>
-                ) : (
-                  <p className="methods-line">The versions appear here once the household figures are published.</p>
-                )}
-              </div>
-            </div>,
+                    "They appear here once the household figures are published."
+                  ),
+                },
+              ]}
+            />,
           )}
 
           {card(
@@ -494,7 +493,7 @@ export default function MethodsContent({ files = null, latest: latestProp = null
 
           {card(
             "method-glossary",
-            { download: { csv: () => glossaryCsv(glossaryTerms.filter((t) => termMatches(t, glossaryQuery))) } },
+            { lead: "The terms used on the charts, A to Z.", download: { csv: () => glossaryCsv(glossaryTerms.filter((t) => termMatches(t, glossaryQuery))) } },
             <GlossaryList query={glossaryQuery} onQuery={setGlossaryQuery} terms={glossaryTerms} />,
           )}
 

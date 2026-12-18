@@ -225,16 +225,30 @@ export const US = {
   // Sources and methods: the US words where the UK's name UK bodies
   methods: {
     households:
-      "The Households tab turns the latest price data into next year's Social Security COLA, IRS and SNAP amounts, with PolicyEngine US calculations for an example family.",
+      "The latest price data becomes next year's Social Security COLA, IRS and SNAP amounts, with PolicyEngine US calculations for an example family.",
     shows: [
-      "Prices show both PCE inflation, the measure the Federal Reserve's 2% goal is defined on, and CPI-U, which comes first, is not revised and sets Social Security, tax brackets and TIPS. In 2016-19 CPI-U ran about 0.35 points above PCE.",
-      "12-month price changes are scored with a floor of 0.25 percentage points on their 2016-19 standard deviation, as the UK page does for Bank Rate: US inflation barely moved in 2016-19, so without it small moves would read as extreme.",
-      "The October-November 2025 federal shutdown means BLS never collected October 2025 data for CPI or the household survey; affected cells are marked and the 12-month change for October 2026 is left blank.",
+      {
+        key: "pce",
+        lead: "Two price measures",
+        text: "PCE inflation, the measure the Federal Reserve's 2% goal is defined on, and CPI-U, which comes first, is not revised and sets Social Security, tax brackets and TIPS. In 2016-19 CPI-U ran about 0.35 points above PCE.",
+      },
+      {
+        key: "floor",
+        lead: "A floor for price shading",
+        text: "12-month price changes are scored with a floor of 0.25 percentage points on their 2016-19 standard deviation, as the UK page does for Bank Rate: US inflation barely moved in 2016-19, so without it small moves would read as extreme.",
+      },
+      {
+        key: "shutdown",
+        lead: "The 2025 shutdown",
+        text: "The October-November 2025 federal shutdown means BLS never collected October 2025 data for CPI or the household survey; affected cells are marked and the 12-month change for October 2026 is left blank.",
+      },
     ],
     calendar:
       "The tracker checks every source each morning and again shortly after each scheduled release (BLS, BEA, the Census Bureau, the Federal Reserve and Treasury, in US Eastern time); new data goes live once all checks pass.",
+    // What the tracker leaves out whatever its manifest says
+    leftOut: ["pmi", "nowcasts"],
     revisions:
-      "Except where a rule uses a published figure as it stood: the Social Security COLA uses BLS's CPI-W, which BLS does not revise, and the IRS's amounts use chained CPI-U as published each August.",
+      "The Social Security COLA uses BLS's CPI-W, which BLS does not revise, and the IRS's amounts use chained CPI-U as published each August.",
     model: "The Households tab's example family and benefit amounts come from PolicyEngine US.",
   },
   forecaster: {

@@ -75,47 +75,41 @@ export function MethodCard({ id, icon, iconNode = null, title, lead = null, down
   );
 }
 
-/** Short points, each with its own icon: [{ key, icon: Component, text }]. */
-export function IconList({ items, className = "" }) {
+/**
+ * Short points, each with its own icon and a bold lead-in, two to a row
+ * where there is room: [{ key, icon: Component, lead, text }].
+ */
+export function Points({ items, label }) {
   return (
-    <ul className={`methods-icon-list ${className}`.trim()}>
-      {items.map(({ key, icon: Icon, text }) => (
+    <ul className="methods-points" aria-label={label}>
+      {items.map(({ key, icon: Icon, lead, text }) => (
         <li key={key}>
-          <span className="methods-icon-list-icon" aria-hidden="true">
+          <span className="methods-point-icon" aria-hidden="true">
             <Icon size={16} strokeWidth={1.75} />
           </span>
-          <span className="methods-icon-list-text">{text}</span>
+          <div className="methods-point-text">
+            <strong>{lead}</strong>
+            <div>{text}</div>
+          </div>
         </li>
       ))}
     </ul>
   );
 }
 
-/**
- * A row of filter chips, one pressed at a time: [{ value, label, count }].
- */
-export function FilterChips({ label, options, value, onChange }) {
+/** One filter as a compact menu: [{ value, label, count }]. */
+export function FilterMenu({ label, options, value, onChange }) {
   return (
-    <div className="methods-chips" role="group" aria-label={label}>
-      <span className="methods-chips-label" aria-hidden="true">
-        {label}
-      </span>
-      {options.map((option) => (
-        <button
-          key={option.value}
-          type="button"
-          className="methods-chip"
-          aria-pressed={value === option.value}
-          aria-label={`${option.label}, ${option.count}`}
-          onClick={() => onChange(option.value)}
-        >
-          {option.label}
-          <span className="methods-chip-count" aria-hidden="true">
-            {option.count}
-          </span>
-        </button>
-      ))}
-    </div>
+    <label className={`methods-menu${value === "all" ? "" : " is-set"}`}>
+      <span>{label}</span>
+      <select value={value} onChange={(event) => onChange(event.target.value)}>
+        {options.map((option) => (
+          <option key={option.value} value={option.value}>
+            {option.label} ({option.count})
+          </option>
+        ))}
+      </select>
+    </label>
   );
 }
 

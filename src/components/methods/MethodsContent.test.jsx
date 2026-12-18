@@ -1,8 +1,9 @@
+import { readFileSync, readdirSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import MethodsContent, { METHOD_SECTIONS, allDataFiles, releaseLag, windowShift } from "./MethodsContent";
 import { PHONE_QUERY } from "./MethodsParts";
-import { leftOut, publisherShort, releaseStatus, seriesRows, seriesView, sortRows, weekOf } from "./methodsData";
+import { leftOut, publisherShort, sourceCode, releaseStatus, seriesRows, seriesView, sortRows } from "./methodsData";
 import GlossaryTerm from "../methodology/GlossaryTerm";
 import { RegistryContext } from "../../utils/registryContext";
 import { ReleasesProvider } from "../../utils/releases";
@@ -151,7 +152,6 @@ describe("the methods helpers", () => {
     expect(releaseStatus(releases[0], "2026-12-17")).toBe("released");
     expect(releaseStatus({ date: "2027-01-02" }, "2026-12-17")).toBe("upcoming");
     expect(releaseStatus(releases[1], "2026-12-17")).toBe("in_dashboard");
-    expect(weekOf("2026-12-17")).toBe("2026-12-14");
   });
 
   it("lists what is left out in reader words, not the inputs of another kind", () => {
@@ -159,9 +159,32 @@ describe("the methods helpers", () => {
       { plan_id: "ofgem_cap", reason: "UNVERIFIED in the plan: no machine-readable source; v1.1" },
       { plan_id: "incorporations", reason: "Each quarterly Companies House file …" },
       { plan_id: "release_calendar", reason: "Not a series file: public/data/calendar.json" },
+      { plan_id: "something_new", reason: "UNVERIFIED: hand download into data_inputs/ still to do" },
     ]);
     expect(rows.map((r) => r.id)).toEqual(["ofgem_cap", "incorporations", "gfk", "pmi", "nowcasts"]);
-    expect(rows.map((r) => r.tag)).toEqual(["Planned v1.1", "No history", "Needs paid licence", "Needs paid licence", "Planned v2"]);
+    expect(rows.map((r) => r.tag)).toEqual(["Planned", "No history", "Needs paid licence", "Needs paid licence", "Planned"]);
+  });
+
+  it("lets no raw id or build note from either published manifest onto the page", () => {
+    const internal = /UNVERIFIED|_|\.py\b|\.json|data_inputs|pipeline|User-Agent|\bv\d|\bplan\b/i;
+    for (const country of ["uk", "us"]) {
+      const { excluded } = JSON.parse(readFileSync(`public/data/${country}/manifest.json`, "utf8"));
+      expect(excluded.length).toBeGreaterThan(0);
+      for (const row of leftOut(excluded)) expect(`${row.name} ${row.tag} ${row.reason}`).not.toMatch(internal);
+      for (const file of readdirSync(`public/data/${country}/series`)) {
+        const data = JSON.parse(readFileSync(`public/data/${country}/series/${file}`, "utf8"));
+        expect(sourceCode((data.meta ?? data).source) ?? "", file).not.toMatch(/pipeline|\.yaml|breakeven_/);
+      }
+    }
+  });
+
+  it("tells series with one short name apart by what each measures", () => {
+    const entries = readdirSync("public/data/us/series").map((file) => {
+      const data = JSON.parse(readFileSync(`public/data/us/series/${file}`, "utf8"));
+      return data.meta ?? data;
+    });
+    const shown = seriesRows(entries, { country: "us" }).map((r) => `${r.name} | ${r.label}`);
+    expect(new Set(shown).size).toBe(shown.length);
   });
 });
 
@@ -192,46 +215,47 @@ describe("the Sources and methods tab", () => {
     expect(screen.getByText(/Neither colour is good or bad/)).toBeInTheDocument();
   });
 
-  it("searches, filters and sorts the series table", async () => {
+  it("folds the series by topic, and opens what a search or filter finds", async () => {
     renderTab();
     await settle();
     const card = seriesCard();
     const table = within(card).getByRole("table", { name: /Every series/ });
-    expect(bodyRows(table)).toHaveLength(4);
-    // Grouped by tab, each group a toggle
-    expect(within(table).getByRole("button", { name: /Prices/ })).toHaveAttribute("aria-expanded", "true");
+    const prices = () => within(table).getByRole("button", { name: /Prices/ });
+    expect(bodyRows(table)).toHaveLength(0);
+    expect(prices()).toHaveAttribute("aria-expanded", "false");
+    expect(prices()).toHaveTextContent("Prices1");
+    fireEvent.click(prices());
+    expect(rowNames(table)).toEqual(["CPI"]);
+    // What it measures, under its name
+    expect(within(table).getByText("CPI, 12-month rate")).toBeInTheDocument();
 
     fireEvent.change(within(card).getByRole("searchbox", { name: "Search series" }), { target: { value: "mgsx" } });
     expect(rowNames(table)).toEqual(["Unemployment rate"]);
     fireEvent.click(within(card).getByRole("button", { name: "Clear filters" }));
-    expect(bodyRows(table)).toHaveLength(4);
+    expect(bodyRows(table)).toHaveLength(0);
 
-    const publishers = within(card).getByRole("group", { name: "Publisher" });
-    fireEvent.click(within(publishers).getByRole("button", { name: "Bank of England, 2" }));
+    fireEvent.change(within(card).getByRole("combobox", { name: "Publisher" }), { target: { value: "Bank of England" } });
     expect(rowNames(table).sort()).toEqual(["2-year fixed mortgage", "GDP per head"]);
-    fireEvent.click(within(publishers).getByRole("button", { name: "All, 4" }));
-
-    const topics = within(card).getByRole("group", { name: "Topic" });
-    fireEvent.click(within(topics).getByRole("button", { name: "Jobs, 1" }));
-    expect(rowNames(table)).toEqual(["Unemployment rate"]);
-    fireEvent.click(within(topics).getByRole("button", { name: "All, 4" }));
-
     // Sort by data through, then the other way
     const header = within(table).getByRole("columnheader", { name: /Data through/ });
     fireEvent.click(within(header).getByRole("button"));
     expect(header).toHaveAttribute("aria-sort", "ascending");
     fireEvent.click(within(header).getByRole("button"));
     expect(header).toHaveAttribute("aria-sort", "descending");
+    fireEvent.change(within(card).getByRole("combobox", { name: "Publisher" }), { target: { value: "all" } });
 
-    // A group folds away
-    fireEvent.click(within(table).getByRole("button", { name: /Prices/ }));
-    expect(bodyRows(table)).toHaveLength(3);
+    fireEvent.change(within(card).getByRole("combobox", { name: "Topic" }), { target: { value: "jobs" } });
+    expect(rowNames(table)).toEqual(["Unemployment rate"]);
+    // An open group folds away
+    fireEvent.click(within(table).getByRole("button", { name: /Jobs/ }));
+    expect(bodyRows(table)).toHaveLength(0);
   });
 
   it("shows a row's source as a button behind its chevron, never the raw URL", async () => {
     renderTab();
     await settle();
     const table = within(seriesCard()).getByRole("table");
+    for (const name of [/Prices/, /Jobs/]) fireEvent.click(within(table).getByRole("button", { name }));
     expect(within(table).getByText("MM23 D7G7")).toBeInTheDocument();
     expect(within(table).getByRole("button", { name: "Copy MM23 D7G7" })).toBeInTheDocument();
     const cpiRow = bodyRows(table).find((r) => within(r).queryByText("CPI"));
@@ -253,6 +277,7 @@ describe("the Sources and methods tab", () => {
     await settle();
     const card = seriesCard();
     expect(within(card).queryByRole("table")).not.toBeInTheDocument();
+    for (const toggle of card.querySelectorAll(".methods-group-toggle")) fireEvent.click(toggle);
     const items = within(card)
       .getAllByRole("listitem")
       .filter((li) => li.classList.contains("methods-series-card"));
@@ -262,7 +287,7 @@ describe("the Sources and methods tab", () => {
     expect(within(items[0]).getByRole("link", { name: /Open source/ })).toBeInTheDocument();
   });
 
-  it("lists releases by week with a state icon each, filtered by publisher", async () => {
+  it("shows the release calendar, with the list as its option", async () => {
     renderTab();
     await settle();
     const card = document.getElementById("method-calendar");
@@ -270,17 +295,9 @@ describe("the Sources and methods tab", () => {
     expect(within(card).getByText("Last checked")).toBeInTheDocument();
     expect(within(card).getByText("15 Dec 2026")).toBeInTheDocument();
     expect(within(card).getByText("Monthly GDP, 11 Dec 2026")).toBeInTheDocument();
-    const timeline = within(card).getByRole("list", { name: "Releases by week" });
-    const state = (label) => within(timeline).getByText(label, { selector: ".methods-release-label" }).closest("li").dataset.status;
-    expect(state("Monthly GDP")).toBe("in_dashboard");
-    expect(state("Labour market")).toBe("awaiting");
-    expect(state("CPI")).toBe("upcoming");
-    expect(state("Money and credit")).toBe("released");
-    expect(within(timeline).getAllByText("In the tracker")).toHaveLength(1);
-    expect(within(timeline).getByText("Awaiting data")).toBeInTheDocument();
-    expect(within(timeline).getByText("This week")).toBeInTheDocument();
-    fireEvent.click(within(card).getByRole("button", { name: "Bank of England, 1" }));
-    expect(within(timeline).queryByText("Monthly GDP")).not.toBeInTheDocument();
+    expect(within(card).getByRole("group", { name: "Release calendar" })).toBeInTheDocument();
+    // One heading: the section's
+    expect(within(card).getAllByRole("heading", { level: 3 })).toHaveLength(1);
     expect(within(card).getByText("No date for the next OBR forecast.")).toBeInTheDocument();
   });
 
@@ -311,9 +328,11 @@ describe("the Sources and methods tab", () => {
   it("names the model versions, what is left out and the first-published rules", async () => {
     renderTab();
     await settle();
-    expect(screen.getByText("PolicyEngine 5.0.1")).toBeInTheDocument();
-    expect(screen.getByText("PolicyEngine UK 2.40.0")).toBeInTheDocument();
-    expect(screen.getByText(/September CPI and the triple lock's earnings figure/)).toBeInTheDocument();
+    // The versions of the household figures themselves
+    const { version, policyengine_uk } = fixture("households.json").policyengine;
+    expect(screen.getByText(`PolicyEngine ${version}`)).toBeInTheDocument();
+    expect(screen.getByText(`PolicyEngine UK ${policyengine_uk}`)).toBeInTheDocument();
+    expect(screen.getByText(/use September CPI as first published in October/)).toBeInTheDocument();
     const left = document.getElementById("method-not-shown");
     expect(within(left).getByText("Ofgem energy price cap")).toBeInTheDocument();
     expect(within(left).getAllByText("Needs paid licence")).toHaveLength(2);

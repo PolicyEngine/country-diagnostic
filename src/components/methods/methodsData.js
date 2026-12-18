@@ -1,6 +1,6 @@
 /**
  * Pure helpers for the Sources and methods tab: the series table's rows,
- * filters and sort, the release timeline's weeks and states, what the
+ * filters and sort, the releases' states, what the
  * tracker leaves out, and each card's CSV.
  */
 import { buildChartCsv } from "../../utils/chartCsv";
@@ -58,10 +58,16 @@ export function publisherShort(publisher) {
 /** The publisher a series is filed under for the filter: its first part. */
 export const publisherGroup = (publisher) => publisherParts(publisher)[0] ?? "Other";
 
+// The build's own names in a source: a config file's path, the tracker's ids
+const ownNames = (text) =>
+  String(text)
+    .replace(/;?\s*categories in pipeline\/\S+/g, "")
+    .replace(/\bbreakeven_(\d+)y\b/g, "the $1-year breakeven");
+
 /** A series' source code: "MM23 D7G7", or null. */
 export function sourceCode(source) {
   const id = source?.series_id ?? source?.id ?? null;
-  return [source?.dataset, id].filter(Boolean).join(" ") || null;
+  return [source?.dataset, id].filter(Boolean).map(ownNames).join(" ") || null;
 }
 
 /** A series' source link (url or endpoint), or null. */
@@ -223,24 +229,8 @@ export function seriesCsv(rows, title = "Every series") {
 
 /* ---- Releases ---- */
 
-const iso = (date) => date.toISOString().slice(0, 10);
-
-/** The Monday of a date's week ("2026-12-14"), in UTC from the ISO day. */
-export function weekOf(day) {
-  const date = new Date(`${String(day).slice(0, 10)}T12:00:00Z`);
-  date.setUTCDate(date.getUTCDate() - ((date.getUTCDay() + 6) % 7));
-  return iso(date);
-}
-
-/** "Tue 15 Dec" */
-export function dayLabel(day) {
-  const date = new Date(`${String(day).slice(0, 10)}T12:00:00Z`);
-  const weekday = new Intl.DateTimeFormat("en-GB", { weekday: "short", timeZone: "UTC" }).format(date);
-  return `${weekday} ${formatDate(day, { year: false })}`;
-}
-
 /**
- * A release's mark on the timeline: "in_dashboard" and "awaiting" from the
+ * A release's state in the CSV: "in_dashboard" and "awaiting" from the
  * calendar; "upcoming" only from `today` on; a past release with no state
  * "released" (neutral: no claim that it is in the tracker).
  */
@@ -257,25 +247,6 @@ export const STATUS_TEXT = {
   upcoming: "Upcoming",
   released: "Released",
 };
-
-/** Releases grouped by week, oldest first: [{ week, label, current, releases }]. */
-export function releaseWeeks(releases, today) {
-  const weeks = new Map();
-  for (const r of releases) {
-    const week = weekOf(r.date);
-    if (!weeks.has(week)) weeks.set(week, []);
-    weeks.get(week).push(r);
-  }
-  const thisWeek = today ? weekOf(today) : null;
-  return [...weeks.entries()]
-    .sort(([a], [b]) => a.localeCompare(b))
-    .map(([week, list]) => ({
-      week,
-      label: `Week of ${formatDate(week)}`,
-      current: week === thisWeek,
-      releases: [...list].sort((a, b) => `${a.date} ${a.time ?? ""}`.localeCompare(`${b.date} ${b.time ?? ""}`)),
-    }));
-}
 
 /** The release list as CSV, in the order shown. */
 export function releasesCsv(releases, today, title = "Updates and releases") {
@@ -308,50 +279,46 @@ export function newestInTracker(releases) {
 
 /* ---- What's not included ---- */
 
-// Reader text for each left-out series the manifest names
+// The series a reader could miss, by the manifest's plan_id, in reader
+// words. Anything else the manifest lists (calendar sources, files read for
+// other charts) never reaches the page: an id or a build note is not shown.
 const LEFT_OUT = {
-  ofgem_cap: { name: "Ofgem energy price cap", tag: "Planned v1.1", reason: "No machine-readable source yet." },
-  nlw_bite: { name: "National Living Wage bite", tag: "Planned v1.1", reason: "Its share of median pay has no machine-readable source yet." },
-  obr_monthly_profile: { name: "OBR monthly borrowing profile", tag: "Planned v1.1", reason: "No published source was found." },
+  ofgem_cap: { name: "Ofgem energy price cap", tag: "Planned", reason: "No machine-readable source yet." },
+  nlw_bite: { name: "National Living Wage bite", tag: "Planned", reason: "Its share of median pay has no machine-readable source yet." },
+  obr_monthly_profile: { name: "OBR monthly borrowing profile", tag: "Planned", reason: "No published source was found." },
   incorporations: {
     name: "Company incorporations",
     tag: "No history",
     reason: "Each Companies House file holds only the latest 6 months, so there is no year-earlier change or 2016-19 average.",
   },
+  r_cpi_e: { name: "Consumer prices for older Americans (R-CPI-E)", tag: "Planned", reason: "A research index from BLS, not added yet." },
+  atl_wgt: { name: "Atlanta Fed Wage Growth Tracker", tag: "Planned", reason: "The Atlanta Fed's data file could not be found at its published address." },
+  gdpnow: { name: "Atlanta Fed GDPNow", tag: "Planned", reason: "An estimate of GDP before it is published, not an official figure." },
+  cbo_econ_history: {
+    name: "CBO economic projections before February 2024",
+    tag: "Planned",
+    reason: "CBO's website does not allow automated downloads of them. The charts start with the projections of February 2024.",
+  },
 };
 
-// Left out whatever the manifest says
-const ALWAYS_LEFT_OUT = [
-  { id: "gfk", name: "GfK consumer confidence", tag: "Needs paid licence", reason: "The survey's figures need a paid licence." },
-  { id: "pmi", name: "S&P Global PMIs", tag: "Needs paid licence", reason: "The purchasing managers' indices need a paid licence." },
-  {
-    id: "nowcasts",
+// Left out whatever the manifest says; a country lists its own (countries/*.js, methods.leftOut)
+const ALWAYS_LEFT_OUT = {
+  gfk: { name: "GfK consumer confidence", tag: "Needs paid licence", reason: "The survey's figures need a paid licence." },
+  pmi: { name: "S&P Global PMIs", tag: "Needs paid licence", reason: "The purchasing managers' indices need a paid licence." },
+  nowcasts: {
     name: "Nowcasts",
-    tag: "Planned v2",
+    tag: "Planned",
     reason: "No estimates of figures not yet published, such as this year's real household income or poverty by income tenth.",
   },
-];
-
-const tagFromReason = (reason) =>
-  /v1\.1/.test(reason) ? "Planned v1.1" : /licen[cs]e/i.test(reason) ? "Needs paid licence" : /history/i.test(reason) ? "No history" : "Left out";
+};
 
 /**
- * What the tracker leaves out: the manifest's excluded series (not the
- * inputs that are files of another kind), in reader words, then the paid
- * and planned sources. Without a manifest, the known four.
+ * What the tracker leaves out: the manifest's excluded series a reader
+ * could miss, in reader words, then the paid and planned sources.
  */
-export function leftOut(excluded) {
-  const list = Array.isArray(excluded) && excluded.length ? excluded : Object.keys(LEFT_OUT).map((plan_id) => ({ plan_id }));
-  const rows = list
-    .filter((e) => e?.plan_id && !/^Not a series file/i.test(String(e.reason ?? "")))
-    .map((e) => {
-      if (LEFT_OUT[e.plan_id]) return { id: e.plan_id, ...LEFT_OUT[e.plan_id] };
-      const reason = String(e.reason ?? "").replace(/^UNVERIFIED in the plan:\s*/i, "");
-      const first = reason.split(/(?<=\.)\s+|;\s*/)[0];
-      const name = e.plan_id.replace(/_/g, " ");
-      return { id: e.plan_id, name: name.charAt(0).toUpperCase() + name.slice(1), tag: tagFromReason(reason), reason: first ? `${first.charAt(0).toUpperCase()}${first.slice(1).replace(/\.?$/, ".")}` : "" };
-    });
-  return [...rows, ...ALWAYS_LEFT_OUT];
+export function leftOut(excluded, always = Object.keys(ALWAYS_LEFT_OUT)) {
+  const ids = (Array.isArray(excluded) ? excluded : []).map((e) => e?.plan_id).filter((id) => Object.hasOwn(LEFT_OUT, id));
+  return [...ids.map((id) => ({ id, ...LEFT_OUT[id] })), ...always.map((id) => ({ id, ...ALWAYS_LEFT_OUT[id] }))];
 }
 
 export function leftOutCsv(rows, title = "What's not included") {

@@ -1,33 +1,43 @@
 import { Fragment, useMemo, useState } from "react";
 import { ArrowDown, ArrowUp, ArrowUpDown, ChevronDown, ChevronRight, ExternalLink } from "lucide-react";
-import InfoTip from "../InfoTip";
+import TitleIcon from "../TitleIcon";
+import { VIEWS } from "../../utils/views";
+import { useCountry } from "../../utils/country";
+import { usSpelling } from "../../utils/values";
 import { EXTERNAL } from "../../utils/sources";
-import { CopyCode, FilterChips, PHONE_QUERY, PublisherChip, SearchField, useMediaQuery } from "./MethodsParts";
+import { CopyCode, FilterMenu, PHONE_QUERY, PublisherChip, SearchField, useMediaQuery } from "./MethodsParts";
 import { SORTS, seriesView } from "./methodsData";
 
 // The table's columns: [key, header, sort key or null]
 const COLUMNS = [
   ["name", "Series", "name"],
   ["publisher", "Publisher", "publisher"],
-  ["code", "ID", null],
+  ["code", "Source code", null],
   ["frequency", "Frequency", null],
   ["through", "Data through", "through"],
   ["next", "Next release", "next"],
 ];
 
-const tipRows = (row) => [
-  ["Definition", row.label],
-  ["Unit", row.unit],
-  ["Source", [row.publisher, row.code].filter(Boolean).join(", ")],
-  ["Shown as", row.shownAs],
-  ["Typical lag", row.lag],
-];
+/** A series' name with what it measures under it, which tells two "Energy" rows apart. */
+function SeriesName({ row }) {
+  return (
+    <span className="methods-series-name">
+      <span className="row-name-text">{row.name}</span>
+      {row.label !== row.name && <span className="methods-series-measure">{row.label}</span>}
+    </span>
+  );
+}
 
-/** The detail behind a row's chevron: lag, shown as, licence, and the source as a button. */
+/** The detail behind a row's chevron: unit, lag, shown as, licence, and the source as a button. */
 function RowDetail({ row }) {
+  const { code } = useCountry();
   return (
     <div className="methods-row-detail">
       <dl>
+        <div>
+          <dt>Unit</dt>
+          <dd>{row.unit ?? "—"}</dd>
+        </div>
         <div>
           <dt>Typical lag</dt>
           <dd>{row.lag ?? "—"}</dd>
@@ -37,7 +47,7 @@ function RowDetail({ row }) {
           <dd>{row.shownAs ?? "—"}</dd>
         </div>
         <div>
-          <dt>Licence</dt>
+          <dt>{usSpelling("Licence", code)}</dt>
           <dd>{row.licenceText ?? "—"}</dd>
         </div>
       </dl>
@@ -64,12 +74,12 @@ function SortHeader({ label, sortKey, sort, onSort }) {
 
 /**
  * Every series: search, filter by tab and publisher, sort, grouped by tab
- * with collapsible groups; each row's lag, shown as, licence and source
+ * with the groups folded until a search or filter asks for rows; each row's lag, shown as, licence and source
  * behind its chevron. A card list on a phone.
  *
  * @param {Object} props
  * @param {Array<Object>} props.rows - methodsData.seriesRows
- * @param {Object} props.view - The search, chips and sort (methodsData.DEFAULT_VIEW)
+ * @param {Object} props.view - The search, menus and sort (methodsData.DEFAULT_VIEW)
  * @param {(view: Object) => void} props.onView
  */
 export default function SeriesTable({ rows, view, onView }) {
@@ -77,7 +87,8 @@ export default function SeriesTable({ rows, view, onView }) {
   const { query, tab, publisher, sort } = view;
   const set = (patch) => onView({ ...view, ...patch });
   const [expanded, setExpanded] = useState(() => new Set());
-  const [collapsed, setCollapsed] = useState(() => new Set());
+  // The groups the reader turned the other way: open while browsing, shut while filtering
+  const [turned, setTurned] = useState(() => new Set());
 
   const { tabOptions, publisherOptions, groups, rows: shown } = useMemo(() => seriesView(rows, view), [rows, view]);
   const shownCount = shown.length;
@@ -90,14 +101,29 @@ export default function SeriesTable({ rows, view, onView }) {
       else next.add(key);
       return next;
     });
-  const filtered = query || tab !== "all" || publisher !== "all";
+  const filtered = Boolean(query || tab !== "all" || publisher !== "all");
+  const isOpen = (group) => filtered !== turned.has(group.tab);
+  const change = (patch) => {
+    setTurned(new Set());
+    set(patch);
+  };
+  const groupToggle = (group) => (
+    <button type="button" className="methods-group-toggle" aria-expanded={isOpen(group)} onClick={() => toggle(setTurned, group.tab)}>
+      <TitleIcon name={VIEWS.find((v) => v.value === group.tab)?.icon ?? "dots"} size={16} className="methods-group-icon" />
+      {group.label}
+      <span className="methods-chip-count">{group.rows.length}</span>
+      {isOpen(group) ? <ChevronDown size={16} aria-hidden="true" /> : <ChevronRight size={16} aria-hidden="true" />}
+    </button>
+  );
 
   if (!rows.length) return <p>The list of series appears here once the data job has written its files.</p>;
 
   return (
     <div className="methods-series">
       <div className="methods-toolbar">
-        <SearchField label="Search series" placeholder="Search by name, ID or publisher" value={query} onChange={(q) => set({ query: q })} />
+        <SearchField label="Search series" placeholder="Search by name, ID or publisher" value={query} onChange={(q) => change({ query: q })} />
+        <FilterMenu label="Topic" options={tabOptions} value={tab} onChange={(v) => change({ tab: v })} />
+        <FilterMenu label="Publisher" options={publisherOptions} value={publisher} onChange={(v) => change({ publisher: v })} />
         {phone && (
           <label className="methods-sort-select">
             <span>Sort by</span>
@@ -111,12 +137,10 @@ export default function SeriesTable({ rows, view, onView }) {
           </label>
         )}
       </div>
-      <FilterChips label="Topic" options={tabOptions} value={tab} onChange={(v) => set({ tab: v })} />
-      <FilterChips label="Publisher" options={publisherOptions} value={publisher} onChange={(v) => set({ publisher: v })} />
       <p className="methods-count" aria-live="polite">
         {shownCount === rows.length ? `${rows.length} series` : `${shownCount} of ${rows.length} series`}
         {filtered && (
-          <button type="button" className="methods-clear" onClick={() => set({ query: "", tab: "all", publisher: "all" })}>
+          <button type="button" className="methods-clear" onClick={() => change({ query: "", tab: "all", publisher: "all" })}>
             Clear filters
           </button>
         )}
@@ -127,19 +151,15 @@ export default function SeriesTable({ rows, view, onView }) {
         <div className="methods-series-cards">
           {groups.map((group) => (
             <section key={group.tab} aria-label={`${group.label}, ${group.rows.length} series`}>
-              <h4 className="methods-cards-group">
-                {group.label} <span className="methods-chip-count">{group.rows.length}</span>
-              </h4>
+              <h4 className="methods-cards-group">{groupToggle(group)}</h4>
+              {isOpen(group) && (
               <ul>
                 {group.rows.map((row) => {
                   const open = expanded.has(row.id);
                   const detailId = `methods-card-${row.id}`;
                   return (
                     <li key={row.id} className="methods-series-card">
-                      <div className="row-name">
-                        <span className="row-name-text">{row.name}</span>
-                        <InfoTip label={row.label} content={tipRows(row)} />
-                      </div>
+                      <SeriesName row={row} />
                       <div className="methods-series-card-meta">
                         <PublisherChip publisher={row.publisher} short={row.publisherShort} />
                         <CopyCode code={row.code} />
@@ -168,6 +188,7 @@ export default function SeriesTable({ rows, view, onView }) {
                   );
                 })}
               </ul>
+              )}
             </section>
           ))}
         </div>
@@ -190,19 +211,14 @@ export default function SeriesTable({ rows, view, onView }) {
               </tr>
             </thead>
             {groups.map((group) => {
-              const shut = collapsed.has(group.tab);
               return (
                 <tbody key={group.tab}>
                   <tr className="data-table-group">
                     <th scope="colgroup" colSpan={COLUMNS.length}>
-                      <button type="button" className="methods-group-toggle" aria-expanded={!shut} onClick={() => toggle(setCollapsed, group.tab)}>
-                        {shut ? <ChevronRight size={14} aria-hidden="true" /> : <ChevronDown size={14} aria-hidden="true" />}
-                        {group.label}
-                        <span className="methods-chip-count">{group.rows.length}</span>
-                      </button>
+                      {groupToggle(group)}
                     </th>
                   </tr>
-                  {!shut &&
+                  {isOpen(group) &&
                     group.rows.map((row) => {
                       const open = expanded.has(row.id);
                       const detailId = `methods-row-${row.id}`;
@@ -221,10 +237,7 @@ export default function SeriesTable({ rows, view, onView }) {
                                 >
                                   {open ? <ChevronDown size={14} aria-hidden="true" /> : <ChevronRight size={14} aria-hidden="true" />}
                                 </button>
-                                <span className="row-name-text" title={row.name}>
-                                  {row.name}
-                                </span>
-                                <InfoTip label={row.label} content={tipRows(row)} />
+                                <SeriesName row={row} />
                               </div>
                             </th>
                             <td className="is-text">

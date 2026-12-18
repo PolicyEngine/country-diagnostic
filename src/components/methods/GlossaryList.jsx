@@ -2,10 +2,15 @@ import { useMemo } from "react";
 import { GLOSSARY, US_GLOSSARY, glossaryAnchor } from "../methodology/glossary";
 import { SearchField } from "./MethodsParts";
 
-/** The glossary's terms, [{ key, term, meaning }], in its own order. */
-export const GLOSSARY_TERMS = Object.entries(GLOSSARY).map(([key, { term, meaning }]) => ({ key, term, meaning }));
+const inOrder = (glossary) =>
+  Object.entries(glossary)
+    .map(([key, { term, meaning }]) => ({ key, term, meaning }))
+    .sort((a, b) => a.term.localeCompare(b.term, "en", { numeric: true }));
+
+/** The glossary's terms, [{ key, term, meaning }], A to Z. */
+export const GLOSSARY_TERMS = inOrder(GLOSSARY);
 /** The US page's terms, in the same shape. */
-export const US_GLOSSARY_TERMS = Object.entries(US_GLOSSARY).map(([key, { term, meaning }]) => ({ key, term, meaning }));
+export const US_GLOSSARY_TERMS = inOrder(US_GLOSSARY);
 
 /** Whether a term matches the search text (its name or its meaning). */
 export const termMatches = (entry, query) => {

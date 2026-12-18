@@ -289,9 +289,10 @@ const CALENDAR_VIEWS = [
  * @param {Object} props
  * @param {string} [props.id] - Its id; the links go to CALENDAR_ID
  * @param {string} [props.title]
+ * @param {boolean} [props.bare] - Inside another card: no card, title or "last checked" of its own
  * @param {Date} [props.now] - For tests
  */
-export default function ReleaseCalendar({ id = CALENDAR_ID, title = "Release calendar", now: fixedNow = null }) {
+export default function ReleaseCalendar({ id = CALENDAR_ID, title = "Release calendar", bare = false, now: fixedNow = null }) {
   const { code, views, zone, weekStart = 1, overviewRows = {} } = useCountry();
   const { releases, byHand, from, to, status } = useReleases();
   const manifest = useManifest();
@@ -407,6 +408,15 @@ export default function ReleaseCalendar({ id = CALENDAR_ID, title = "Release cal
       </>
     );
   }
+  const toggle = <ViewToggle views={CALENDAR_VIEWS} value={view} onChange={setView} name="release dates" />;
+  if (bare) {
+    return (
+      <div id={id} className="release-card is-bare" role="group" aria-label={title}>
+        <div className="release-bare-toggle">{toggle}</div>
+        {body}
+      </div>
+    );
+  }
   return (
     <article id={id} className="release-card" aria-labelledby={`${id}-title`}>
       <header className="release-head">
@@ -414,7 +424,7 @@ export default function ReleaseCalendar({ id = CALENDAR_ID, title = "Release cal
           <TitleIcon name="calendar" />
           <span className="title-text">{title}</span>
         </h3>
-        <ViewToggle views={CALENDAR_VIEWS} value={view} onChange={setView} name="release dates" />
+        {toggle}
       </header>
       {body}
       {checked && (

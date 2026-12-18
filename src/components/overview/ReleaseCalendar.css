@@ -9,6 +9,25 @@
   border-radius: var(--card-radius);
 }
 
+/* Inside another card (Sources and methods): its card already */
+.release-card.is-bare {
+  position: relative;
+  margin-top: 0;
+  padding: 0;
+  border: 0;
+}
+
+.release-bare-toggle {
+  position: absolute;
+  top: -6px;
+  right: 0;
+}
+
+.is-bare .release-next-up {
+  margin-top: 0;
+  padding-right: 96px;
+}
+
 .release-card h3 {
   margin: 0;
   font-size: var(--fs-card-title);
