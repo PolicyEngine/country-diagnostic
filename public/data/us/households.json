@@ -1,0 +1,1052 @@
+{
+ "country": "us",
+ "status": "ok",
+ "status_note": null,
+ "policyengine": {
+  "version": "6.28.0",
+  "policyengine_us": "2.2.3",
+  "run": "PE_US_PYTHON"
+ },
+ "social_security": {
+  "rule": "The cost-of-living adjustment is the rise in the average CPI-W for July to September over the same quarter's average in the last year a COLA took effect, rounded to the nearest 0.1% (Social Security Act section 215(i)). Benefits rise in December and are paid at the new rate from January.",
+  "inputs": "BLS CWUR0000SA0 (CPI-W, not seasonally adjusted)",
+  "current": {
+   "year": 2027,
+   "cola_percent": 3.6,
+   "q3_average": 328.746,
+   "base_average": 317.265,
+   "base_year": 2025,
+   "state": "input_known",
+   "state_note": "Computed from BLS CPI-W by the rule. SSA's announcement page (ssa.gov) does not answer scripts, so the 'announced' state is set by hand after checking it.",
+   "in_force_from": "2027-01-01",
+   "policyengine_cola": 2.8,
+   "policyengine_note": "policyengine-us's gov.ssa.uprating for this year is a projection, not BLS's third-quarter average"
+  },
+  "next": {
+   "year": 2028,
+   "q3_year": 2027,
+   "inputs_published": [],
+   "state": "inputs_pending",
+   "latest_readings": {
+    "months": [
+     "2026-09",
+     "2026-10",
+     "2026-11"
+    ],
+    "average": 330.232,
+    "implied_cola_percent": 0.5,
+    "label": "latest readings, not the inputs"
+   },
+   "base_year": 2026,
+   "base_average": 328.746
+  },
+  "history": [
+   {
+    "year": 2012,
+    "q3_year": 2011,
+    "q3_average": 223.233,
+    "base_year": 2008,
+    "base_average": 215.495,
+    "rise_percent": 3.591,
+    "cola_percent": 3.6
+   },
+   {
+    "year": 2013,
+    "q3_year": 2012,
+    "q3_average": 226.936,
+    "base_year": 2011,
+    "base_average": 223.233,
+    "rise_percent": 1.659,
+    "cola_percent": 1.7
+   },
+   {
+    "year": 2014,
+    "q3_year": 2013,
+    "q3_average": 230.327,
+    "base_year": 2012,
+    "base_average": 226.936,
+    "rise_percent": 1.494,
+    "cola_percent": 1.5
+   },
+   {
+    "year": 2015,
+    "q3_year": 2014,
+    "q3_average": 234.242,
+    "base_year": 2013,
+    "base_average": 230.327,
+    "rise_percent": 1.7,
+    "cola_percent": 1.7
+   },
+   {
+    "year": 2016,
+    "q3_year": 2015,
+    "q3_average": 233.278,
+    "base_year": 2014,
+    "base_average": 234.242,
+    "rise_percent": -0.412,
+    "cola_percent": 0.0
+   },
+   {
+    "year": 2017,
+    "q3_year": 2016,
+    "q3_average": 235.057,
+    "base_year": 2014,
+    "base_average": 234.242,
+    "rise_percent": 0.348,
+    "cola_percent": 0.3
+   },
+   {
+    "year": 2018,
+    "q3_year": 2017,
+    "q3_average": 239.668,
+    "base_year": 2016,
+    "base_average": 235.057,
+    "rise_percent": 1.962,
+    "cola_percent": 2.0
+   },
+   {
+    "year": 2019,
+    "q3_year": 2018,
+    "q3_average": 246.352,
+    "base_year": 2017,
+    "base_average": 239.668,
+    "rise_percent": 2.789,
+    "cola_percent": 2.8
+   },
+   {
+    "year": 2020,
+    "q3_year": 2019,
+    "q3_average": 250.2,
+    "base_year": 2018,
+    "base_average": 246.352,
+    "rise_percent": 1.562,
+    "cola_percent": 1.6
+   },
+   {
+    "year": 2021,
+    "q3_year": 2020,
+    "q3_average": 253.412,
+    "base_year": 2019,
+    "base_average": 250.2,
+    "rise_percent": 1.284,
+    "cola_percent": 1.3
+   },
+   {
+    "year": 2022,
+    "q3_year": 2021,
+    "q3_average": 268.421,
+    "base_year": 2020,
+    "base_average": 253.412,
+    "rise_percent": 5.923,
+    "cola_percent": 5.9
+   },
+   {
+    "year": 2023,
+    "q3_year": 2022,
+    "q3_average": 291.901,
+    "base_year": 2021,
+    "base_average": 268.421,
+    "rise_percent": 8.747,
+    "cola_percent": 8.7
+   },
+   {
+    "year": 2024,
+    "q3_year": 2023,
+    "q3_average": 301.236,
+    "base_year": 2022,
+    "base_average": 291.901,
+    "rise_percent": 3.198,
+    "cola_percent": 3.2
+   },
+   {
+    "year": 2025,
+    "q3_year": 2024,
+    "q3_average": 308.729,
+    "base_year": 2023,
+    "base_average": 301.236,
+    "rise_percent": 2.487,
+    "cola_percent": 2.5
+   },
+   {
+    "year": 2026,
+    "q3_year": 2025,
+    "q3_average": 317.265,
+    "base_year": 2024,
+    "base_average": 308.729,
+    "rise_percent": 2.765,
+    "cola_percent": 2.8
+   },
+   {
+    "year": 2027,
+    "q3_year": 2026,
+    "q3_average": 328.746,
+    "base_year": 2025,
+    "base_average": 317.265,
+    "rise_percent": 3.619,
+    "cola_percent": 3.6
+   }
+  ],
+  "ssi": {
+   "year_before": 2026,
+   "year": 2027,
+   "rule": "SSI federal benefit rates rise by the COLA; SSA rounds the monthly rate down to the dollar.",
+   "rows": [
+    {
+     "label": "Individual, monthly",
+     "before": 994.0,
+     "after_by_rule": 1029.0,
+     "policyengine": {
+      "value": 1021.83,
+      "projected": true
+     }
+    },
+    {
+     "label": "Couple, monthly",
+     "before": 1491.0,
+     "after_by_rule": 1544.0,
+     "policyengine": {
+      "value": 1532.75,
+      "projected": true
+     }
+    }
+   ]
+  },
+  "caveat": "The Medicare Part B premium, set separately and usually deducted from benefits, can absorb part of the rise for some people."
+ },
+ "indexing": {
+  "chained_vs_cpi_u": {
+   "base": "2017 average = 100",
+   "through": "2026-11",
+   "cpi_u": 137.09,
+   "chained_cpi_u": 134.0,
+   "path": [
+    {
+     "period": "2017-01",
+     "cpi_u": 99.07,
+     "chained_cpi_u": 99.28
+    },
+    {
+     "period": "2017-02",
+     "cpi_u": 99.38,
+     "chained_cpi_u": 99.54
+    },
+    {
+     "period": "2017-03",
+     "cpi_u": 99.46,
+     "chained_cpi_u": 99.59
+    },
+    {
+     "period": "2017-04",
+     "cpi_u": 99.76,
+     "chained_cpi_u": 99.84
+    },
+    {
+     "period": "2017-05",
+     "cpi_u": 99.84,
+     "chained_cpi_u": 99.92
+    },
+    {
+     "period": "2017-06",
+     "cpi_u": 99.93,
+     "chained_cpi_u": 99.97
+    },
+    {
+     "period": "2017-07",
+     "cpi_u": 99.86,
+     "chained_cpi_u": 99.8
+    },
+    {
+     "period": "2017-08",
+     "cpi_u": 100.16,
+     "chained_cpi_u": 100.07
+    },
+    {
+     "period": "2017-09",
+     "cpi_u": 100.69,
+     "chained_cpi_u": 100.61
+    },
+    {
+     "period": "2017-10",
+     "cpi_u": 100.63,
+     "chained_cpi_u": 100.54
+    },
+    {
+     "period": "2017-11",
+     "cpi_u": 100.63,
+     "chained_cpi_u": 100.49
+    },
+    {
+     "period": "2017-12",
+     "cpi_u": 100.57,
+     "chained_cpi_u": 100.37
+    },
+    {
+     "period": "2018-01",
+     "cpi_u": 101.12,
+     "chained_cpi_u": 100.87
+    },
+    {
+     "period": "2018-02",
+     "cpi_u": 101.58,
+     "chained_cpi_u": 101.27
+    },
+    {
+     "period": "2018-03",
+     "cpi_u": 101.81,
+     "chained_cpi_u": 101.51
+    },
+    {
+     "period": "2018-04",
+     "cpi_u": 102.21,
+     "chained_cpi_u": 101.89
+    },
+    {
+     "period": "2018-05",
+     "cpi_u": 102.64,
+     "chained_cpi_u": 102.24
+    },
+    {
+     "period": "2018-06",
+     "cpi_u": 102.8,
+     "chained_cpi_u": 102.38
+    },
+    {
+     "period": "2018-07",
+     "cpi_u": 102.81,
+     "chained_cpi_u": 102.36
+    },
+    {
+     "period": "2018-08",
+     "cpi_u": 102.87,
+     "chained_cpi_u": 102.36
+    },
+    {
+     "period": "2018-09",
+     "cpi_u": 102.99,
+     "chained_cpi_u": 102.48
+    },
+    {
+     "period": "2018-10",
+     "cpi_u": 103.17,
+     "chained_cpi_u": 102.64
+    },
+    {
+     "period": "2018-11",
+     "cpi_u": 102.82,
+     "chained_cpi_u": 102.3
+    },
+    {
+     "period": "2018-12",
+     "cpi_u": 102.49,
+     "chained_cpi_u": 101.92
+    },
+    {
+     "period": "2019-01",
+     "cpi_u": 102.69,
+     "chained_cpi_u": 102.13
+    },
+    {
+     "period": "2019-02",
+     "cpi_u": 103.12,
+     "chained_cpi_u": 102.54
+    },
+    {
+     "period": "2019-03",
+     "cpi_u": 103.71,
+     "chained_cpi_u": 103.06
+    },
+    {
+     "period": "2019-04",
+     "cpi_u": 104.25,
+     "chained_cpi_u": 103.52
+    },
+    {
+     "period": "2019-05",
+     "cpi_u": 104.48,
+     "chained_cpi_u": 103.7
+    },
+    {
+     "period": "2019-06",
+     "cpi_u": 104.5,
+     "chained_cpi_u": 103.75
+    },
+    {
+     "period": "2019-07",
+     "cpi_u": 104.67,
+     "chained_cpi_u": 103.86
+    },
+    {
+     "period": "2019-08",
+     "cpi_u": 104.67,
+     "chained_cpi_u": 103.85
+    },
+    {
+     "period": "2019-09",
+     "cpi_u": 104.75,
+     "chained_cpi_u": 103.88
+    },
+    {
+     "period": "2019-10",
+     "cpi_u": 104.99,
+     "chained_cpi_u": 104.02
+    },
+    {
+     "period": "2019-11",
+     "cpi_u": 104.93,
+     "chained_cpi_u": 103.94
+    },
+    {
+     "period": "2019-12",
+     "cpi_u": 104.84,
+     "chained_cpi_u": 103.75
+    },
+    {
+     "period": "2020-01",
+     "cpi_u": 105.24,
+     "chained_cpi_u": 104.16
+    },
+    {
+     "period": "2020-02",
+     "cpi_u": 105.53,
+     "chained_cpi_u": 104.43
+    },
+    {
+     "period": "2020-03",
+     "cpi_u": 105.3,
+     "chained_cpi_u": 104.23
+    },
+    {
+     "period": "2020-04",
+     "cpi_u": 104.6,
+     "chained_cpi_u": 103.67
+    },
+    {
+     "period": "2020-05",
+     "cpi_u": 104.6,
+     "chained_cpi_u": 103.58
+    },
+    {
+     "period": "2020-06",
+     "cpi_u": 105.17,
+     "chained_cpi_u": 104.18
+    },
+    {
+     "period": "2020-07",
+     "cpi_u": 105.7,
+     "chained_cpi_u": 104.83
+    },
+    {
+     "period": "2020-08",
+     "cpi_u": 106.04,
+     "chained_cpi_u": 105.2
+    },
+    {
+     "period": "2020-09",
+     "cpi_u": 106.18,
+     "chained_cpi_u": 105.31
+    },
+    {
+     "period": "2020-10",
+     "cpi_u": 106.23,
+     "chained_cpi_u": 105.28
+    },
+    {
+     "period": "2020-11",
+     "cpi_u": 106.16,
+     "chained_cpi_u": 105.18
+    },
+    {
+     "period": "2020-12",
+     "cpi_u": 106.26,
+     "chained_cpi_u": 105.3
+    },
+    {
+     "period": "2021-01",
+     "cpi_u": 106.72,
+     "chained_cpi_u": 105.82
+    },
+    {
+     "period": "2021-02",
+     "cpi_u": 107.3,
+     "chained_cpi_u": 106.34
+    },
+    {
+     "period": "2021-03",
+     "cpi_u": 108.06,
+     "chained_cpi_u": 106.98
+    },
+    {
+     "period": "2021-04",
+     "cpi_u": 108.95,
+     "chained_cpi_u": 107.82
+    },
+    {
+     "period": "2021-05",
+     "cpi_u": 109.82,
+     "chained_cpi_u": 108.62
+    },
+    {
+     "period": "2021-06",
+     "cpi_u": 110.84,
+     "chained_cpi_u": 109.54
+    },
+    {
+     "period": "2021-07",
+     "cpi_u": 111.38,
+     "chained_cpi_u": 110.1
+    },
+    {
+     "period": "2021-08",
+     "cpi_u": 111.61,
+     "chained_cpi_u": 110.26
+    },
+    {
+     "period": "2021-09",
+     "cpi_u": 111.91,
+     "chained_cpi_u": 110.57
+    },
+    {
+     "period": "2021-10",
+     "cpi_u": 112.84,
+     "chained_cpi_u": 111.4
+    },
+    {
+     "period": "2021-11",
+     "cpi_u": 113.39,
+     "chained_cpi_u": 111.87
+    },
+    {
+     "period": "2021-12",
+     "cpi_u": 113.74,
+     "chained_cpi_u": 112.15
+    },
+    {
+     "period": "2022-01",
+     "cpi_u": 114.7,
+     "chained_cpi_u": 113.05
+    },
+    {
+     "period": "2022-02",
+     "cpi_u": 115.75,
+     "chained_cpi_u": 114.08
+    },
+    {
+     "period": "2022-03",
+     "cpi_u": 117.29,
+     "chained_cpi_u": 115.68
+    },
+    {
+     "period": "2022-04",
+     "cpi_u": 117.95,
+     "chained_cpi_u": 116.36
+    },
+    {
+     "period": "2022-05",
+     "cpi_u": 119.25,
+     "chained_cpi_u": 117.68
+    },
+    {
+     "period": "2022-06",
+     "cpi_u": 120.88,
+     "chained_cpi_u": 119.07
+    },
+    {
+     "period": "2022-07",
+     "cpi_u": 120.87,
+     "chained_cpi_u": 119.03
+    },
+    {
+     "period": "2022-08",
+     "cpi_u": 120.83,
+     "chained_cpi_u": 118.95
+    },
+    {
+     "period": "2022-09",
+     "cpi_u": 121.09,
+     "chained_cpi_u": 119.28
+    },
+    {
+     "period": "2022-10",
+     "cpi_u": 121.58,
+     "chained_cpi_u": 119.83
+    },
+    {
+     "period": "2022-11",
+     "cpi_u": 121.46,
+     "chained_cpi_u": 119.75
+    },
+    {
+     "period": "2022-12",
+     "cpi_u": 121.08,
+     "chained_cpi_u": 119.38
+    },
+    {
+     "period": "2023-01",
+     "cpi_u": 122.05,
+     "chained_cpi_u": 120.31
+    },
+    {
+     "period": "2023-02",
+     "cpi_u": 122.73,
+     "chained_cpi_u": 120.88
+    },
+    {
+     "period": "2023-03",
+     "cpi_u": 123.14,
+     "chained_cpi_u": 121.19
+    },
+    {
+     "period": "2023-04",
+     "cpi_u": 123.76,
+     "chained_cpi_u": 121.82
+    },
+    {
+     "period": "2023-05",
+     "cpi_u": 124.07,
+     "chained_cpi_u": 122.11
+    },
+    {
+     "period": "2023-06",
+     "cpi_u": 124.47,
+     "chained_cpi_u": 122.49
+    },
+    {
+     "period": "2023-07",
+     "cpi_u": 124.71,
+     "chained_cpi_u": 122.6
+    },
+    {
+     "period": "2023-08",
+     "cpi_u": 125.26,
+     "chained_cpi_u": 123.08
+    },
+    {
+     "period": "2023-09",
+     "cpi_u": 125.57,
+     "chained_cpi_u": 123.34
+    },
+    {
+     "period": "2023-10",
+     "cpi_u": 125.52,
+     "chained_cpi_u": 123.29
+    },
+    {
+     "period": "2023-11",
+     "cpi_u": 125.27,
+     "chained_cpi_u": 122.95
+    },
+    {
+     "period": "2023-12",
+     "cpi_u": 125.14,
+     "chained_cpi_u": 122.79
+    },
+    {
+     "period": "2024-01",
+     "cpi_u": 125.82,
+     "chained_cpi_u": 123.46
+    },
+    {
+     "period": "2024-02",
+     "cpi_u": 126.6,
+     "chained_cpi_u": 124.21
+    },
+    {
+     "period": "2024-03",
+     "cpi_u": 127.42,
+     "chained_cpi_u": 125.0
+    },
+    {
+     "period": "2024-04",
+     "cpi_u": 127.92,
+     "chained_cpi_u": 125.45
+    },
+    {
+     "period": "2024-05",
+     "cpi_u": 128.13,
+     "chained_cpi_u": 125.64
+    },
+    {
+     "period": "2024-06",
+     "cpi_u": 128.17,
+     "chained_cpi_u": 125.67
+    },
+    {
+     "period": "2024-07",
+     "cpi_u": 128.32,
+     "chained_cpi_u": 125.72
+    },
+    {
+     "period": "2024-08",
+     "cpi_u": 128.43,
+     "chained_cpi_u": 125.76
+    },
+    {
+     "period": "2024-09",
+     "cpi_u": 128.63,
+     "chained_cpi_u": 125.94
+    },
+    {
+     "period": "2024-10",
+     "cpi_u": 128.78,
+     "chained_cpi_u": 126.12
+    },
+    {
+     "period": "2024-11",
+     "cpi_u": 128.71,
+     "chained_cpi_u": 126.0
+    },
+    {
+     "period": "2024-12",
+     "cpi_u": 128.76,
+     "chained_cpi_u": 126.02
+    },
+    {
+     "period": "2025-01",
+     "cpi_u": 129.6,
+     "chained_cpi_u": 126.85
+    },
+    {
+     "period": "2025-02",
+     "cpi_u": 130.17,
+     "chained_cpi_u": 127.4
+    },
+    {
+     "period": "2025-03",
+     "cpi_u": 130.47,
+     "chained_cpi_u": 127.68
+    },
+    {
+     "period": "2025-04",
+     "cpi_u": 130.87,
+     "chained_cpi_u": 128.08
+    },
+    {
+     "period": "2025-05",
+     "cpi_u": 131.15,
+     "chained_cpi_u": 128.33
+    },
+    {
+     "period": "2025-06",
+     "cpi_u": 131.59,
+     "chained_cpi_u": 128.74
+    },
+    {
+     "period": "2025-07",
+     "cpi_u": 131.79,
+     "chained_cpi_u": 128.94
+    },
+    {
+     "period": "2025-08",
+     "cpi_u": 132.17,
+     "chained_cpi_u": 129.35
+    },
+    {
+     "period": "2025-09",
+     "cpi_u": 132.51,
+     "chained_cpi_u": 129.73
+    },
+    {
+     "period": "2025-11",
+     "cpi_u": 132.23,
+     "chained_cpi_u": 129.42
+    },
+    {
+     "period": "2025-12",
+     "cpi_u": 132.2,
+     "chained_cpi_u": 129.33
+    },
+    {
+     "period": "2026-01",
+     "cpi_u": 132.69,
+     "chained_cpi_u": 129.79
+    },
+    {
+     "period": "2026-02",
+     "cpi_u": 133.32,
+     "chained_cpi_u": 130.4
+    },
+    {
+     "period": "2026-03",
+     "cpi_u": 134.72,
+     "chained_cpi_u": 131.79
+    },
+    {
+     "period": "2026-04",
+     "cpi_u": 135.86,
+     "chained_cpi_u": 132.86
+    },
+    {
+     "period": "2026-05",
+     "cpi_u": 136.72,
+     "chained_cpi_u": 133.65
+    },
+    {
+     "period": "2026-06",
+     "cpi_u": 136.24,
+     "chained_cpi_u": 133.22
+    },
+    {
+     "period": "2026-07",
+     "cpi_u": 136.23,
+     "chained_cpi_u": 133.21
+    },
+    {
+     "period": "2026-08",
+     "cpi_u": 136.66,
+     "chained_cpi_u": 133.62
+    },
+    {
+     "period": "2026-09",
+     "cpi_u": 137.46,
+     "chained_cpi_u": 134.36
+    },
+    {
+     "period": "2026-10",
+     "cpi_u": 137.69,
+     "chained_cpi_u": 134.57
+    },
+    {
+     "period": "2026-11",
+     "cpi_u": 137.09,
+     "chained_cpi_u": 134.0
+    }
+   ],
+   "note": "Since the 2017 tax law, the IRS raises tax amounts with chained CPI-U, which grows more slowly than CPI-U. Chained CPI-U figures for the latest 10-12 months are preliminary."
+  },
+  "poverty_guidelines": {
+   "year": 2026,
+   "region": "48 contiguous states and DC",
+   "rows": [
+    {
+     "household_size": 1,
+     "amount": 15960
+    },
+    {
+     "household_size": 2,
+     "amount": 21640
+    },
+    {
+     "household_size": 3,
+     "amount": 27320
+    },
+    {
+     "household_size": 4,
+     "amount": 33000
+    },
+    {
+     "household_size": 5,
+     "amount": 38680
+    },
+    {
+     "household_size": 6,
+     "amount": 44360
+    },
+    {
+     "household_size": 7,
+     "amount": 50040
+    },
+    {
+     "household_size": 8,
+     "amount": 55720
+    }
+   ],
+   "source": "HHS ASPE poverty guidelines API",
+   "errors": [],
+   "next_year_projection": {
+    "year": 2027,
+    "state": "inputs_pending",
+    "rule": "HHS raises the guidelines by the change in calendar-year average CPI-U.",
+    "note": "Computed once December CPI is published (January)."
+   }
+  },
+  "snap": {
+   "unit": "dollars a month, 48 states and DC",
+   "fiscal_years": [
+    "2026",
+    "2027"
+   ],
+   "rows": [
+    {
+     "household_size": 1,
+     "fy2026": {
+      "value": 298.0,
+      "projected": false
+     },
+     "fy2027": {
+      "value": 308.52,
+      "projected": true
+     }
+    },
+    {
+     "household_size": 2,
+     "fy2026": {
+      "value": 546.0,
+      "projected": false
+     },
+     "fy2027": {
+      "value": 565.28,
+      "projected": true
+     }
+    },
+    {
+     "household_size": 3,
+     "fy2026": {
+      "value": 785.0,
+      "projected": false
+     },
+     "fy2027": {
+      "value": 812.72,
+      "projected": true
+     }
+    },
+    {
+     "household_size": 4,
+     "fy2026": {
+      "value": 994.0,
+      "projected": false
+     },
+     "fy2027": {
+      "value": 1029.1,
+      "projected": true
+     }
+    },
+    {
+     "household_size": 5,
+     "fy2026": {
+      "value": 1183.0,
+      "projected": false
+     },
+     "fy2027": {
+      "value": 1224.78,
+      "projected": true
+     }
+    },
+    {
+     "household_size": 6,
+     "fy2026": {
+      "value": 1421.0,
+      "projected": false
+     },
+     "fy2027": {
+      "value": 1471.18,
+      "projected": true
+     }
+    },
+    {
+     "household_size": 7,
+     "fy2026": {
+      "value": 1571.0,
+      "projected": false
+     },
+     "fy2027": {
+      "value": 1626.48,
+      "projected": true
+     }
+    },
+    {
+     "household_size": 8,
+     "fy2026": {
+      "value": 1789.0,
+      "projected": false
+     },
+     "fy2027": {
+      "value": 1852.18,
+      "projected": true
+     }
+    }
+   ],
+   "rule": "USDA resets the maximum allotments each 1 October from the cost of the Thrifty Food Plan in June.",
+   "note": "Amounts marked projected are policyengine-us's uprated values, not USDA's published figures."
+  },
+  "irs": {
+   "years": [
+    "2026",
+    "2027"
+   ],
+   "rows": [
+    {
+     "label": "Standard deduction, single",
+     "2026": 16100.0,
+     "2027": 16550.0
+    },
+    {
+     "label": "Standard deduction, married filing jointly",
+     "2026": 32200.0,
+     "2027": 33150.0
+    },
+    {
+     "label": "Child tax credit, per child",
+     "2026": 2200.0,
+     "2027": 2300.0
+    },
+    {
+     "label": "EITC maximum, three or more children",
+     "2026": 8231.0,
+     "2027": 8476.0
+    }
+   ],
+   "rule": "Amounts rise with chained CPI-U over the 12 months to 31 August of the previous year (26 USC 1(f)); the IRS publishes a Revenue Procedure each October or November.",
+   "note": "Values held in policyengine-us. Check 2027 values against the IRS Revenue Procedure before quoting them as published."
+  }
+ },
+ "example_family": {
+  "label": "Married couple, children aged 5 and 8, one earner on $30,000, renting for $1,200 a month in Columbus, Ohio",
+  "years": [
+   "2026",
+   "2027"
+  ],
+  "rows": [
+   {
+    "variable": "employment_income",
+    "label": "Earnings",
+    "2026": 30000.0,
+    "2027": 30000.0
+   },
+   {
+    "variable": "income_tax",
+    "label": "Federal income tax (after credits)",
+    "2026": -10716.0,
+    "2027": -11134.0
+   },
+   {
+    "variable": "eitc",
+    "label": "Earned income tax credit",
+    "2026": 7316.0,
+    "2027": 7534.0
+   },
+   {
+    "variable": "ctc",
+    "label": "Child tax credit",
+    "2026": 4400.0,
+    "2027": 4600.0
+   },
+   {
+    "variable": "employee_payroll_tax",
+    "label": "Payroll tax (employee)",
+    "2026": 2295.0,
+    "2027": 2295.0
+   },
+   {
+    "variable": "state_income_tax",
+    "label": "Ohio income tax",
+    "2026": 0.0,
+    "2027": 0.0
+   },
+   {
+    "variable": "snap",
+    "label": "SNAP",
+    "2026": 6762.0,
+    "2027": 7123.0
+   },
+   {
+    "variable": "household_net_income",
+    "label": "Net income",
+    "2026": 47468.0,
+    "2027": 48288.0
+   }
+  ],
+  "note": "PolicyEngine calculation with policyengine-us; negative federal income tax means refundable credits exceed tax. Health coverage (Medicaid) is not counted in net income here."
+ },
+ "content_hash": "sha256:23380ae3813060e13b02336769ce42454ea914718b35258c661d54a20cc325e1",
+ "generated_at": "2026-12-18T08:24:44Z"
+}

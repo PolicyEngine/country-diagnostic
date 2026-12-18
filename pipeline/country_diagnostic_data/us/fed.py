@@ -38,13 +38,17 @@ def parse_xml(stream, wanted: dict[str, str]) -> dict[str, list[dict]]:
             if current:
                 status = el.attrib.get("OBS_STATUS")
                 raw = el.attrib.get("OBS_VALUE")
-                if status != "ND" and raw not in (None, "-9999", ""):
+                try:
+                    value = float(raw) if status != "ND" else None
+                except (TypeError, ValueError):
+                    value = None  # "ND" (no data) and similar markers
+                if value is not None and value != -9999:
                     out[current].append(
                         {
                             "period": _period(
                                 el.attrib["TIME_PERIOD"], wanted[current]
                             ),
-                            "value": float(raw),
+                            "value": value,
                             "label": None,
                         }
                     )

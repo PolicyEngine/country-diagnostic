@@ -4,7 +4,7 @@ the UK ones on public/data/us:
 schema         every file validates against schemas/us/*.schema.json
 sanity-bounds  hard bounds (post-2010 values), unacknowledged review flags,
                an upcoming BLS CPI and jobs release in the calendar, the
-               Social Security COLA rule against policyengine-us
+               COLA rule against the COLAs SSA paid 2012-2026
 stale-data     no series moves backwards against the base ref; a series
                stale today says so in its file (strict on a data change)
 """
@@ -37,6 +37,24 @@ BINARY = {"all-data.xlsx", "all-data.csv.zip"}
 # files other modules write into public/data/us (the public-finances / CBO module)
 FOREIGN_PREFIXES = ("cbo", "forecast_comparison", "public_finances")
 HARD_BOUNDS_FROM = "2010"
+# COLAs SSA announced (ssa.gov/oact/cola/colaseries.html), payable from January of the year
+PUBLISHED_COLAS = {
+    2012: 3.6,
+    2013: 1.7,
+    2014: 1.5,
+    2015: 1.7,
+    2016: 0.0,
+    2017: 0.3,
+    2018: 2.0,
+    2019: 2.8,
+    2020: 1.6,
+    2021: 1.3,
+    2022: 5.9,
+    2023: 8.7,
+    2024: 3.2,
+    2025: 2.5,
+    2026: 2.8,
+}
 
 
 def _load(path: Path):
@@ -132,13 +150,13 @@ def check_sanity(data_dir: Path = US_DATA, today: date | None = None) -> list[st
         if st.startswith("failed"):
             errors.append(f"calendar.json: {name} calendar {st}")
     hh = _load(data_dir / "households.json")
-    if hh and hh.get("status") == "ok":
-        cola = hh["social_security"]["current"]
-        pe = cola.get("policyengine_cola")
-        if pe is not None and abs(pe - cola["cola_percent"]) > 0.05:
-            errors.append(
-                f"COLA: rule gives {cola['cola_percent']}% but policyengine-us has {pe}%"
-            )
+    if hh:
+        for h in hh["social_security"]["history"]:
+            known = PUBLISHED_COLAS.get(h["year"])
+            if known is not None and abs(known - h["cola_percent"]) > 1e-9:
+                errors.append(
+                    f"COLA {h['year']}: the rule gives {h['cola_percent']}% but SSA paid {known}%"
+                )
     return errors
 
 

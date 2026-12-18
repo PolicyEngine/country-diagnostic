@@ -1,0 +1,149 @@
+{
+ "country": "us",
+ "status": "ok",
+ "prices": {
+  "measure": "CPI-U (BLS CUUR0000SA0)",
+  "latest": "average of 2025-12 to 2026-11",
+  "latest_average": 332.316,
+  "set_year_basis": "calendar-year average of the year each amount was set"
+ },
+ "thresholds": [
+  {
+   "id": "ss_benefit_tax_1984",
+   "label": "Social Security benefits become taxable (first tier, up to 50%)",
+   "law": "26 USC 86 (1983 amendments)",
+   "set_year": 1984,
+   "amounts": [
+    {
+     "filing": "single",
+     "nominal": 25000,
+     "real_value_in_set_year_dollars": 7816.36,
+     "if_indexed_to_cpi_u": 79960.46,
+     "policyengine_2027": 25000.0
+    },
+    {
+     "filing": "joint",
+     "nominal": 32000,
+     "real_value_in_set_year_dollars": 10004.95,
+     "if_indexed_to_cpi_u": 102349.39,
+     "policyengine_2027": 32000.0
+    }
+   ],
+   "real_loss_percent": 68.7,
+   "cpi_u_set_year": 103.9
+  },
+  {
+   "id": "ss_benefit_tax_1994",
+   "label": "Social Security benefits taxable up to 85% (second tier)",
+   "law": "26 USC 86 (Omnibus Budget Reconciliation Act of 1993)",
+   "set_year": 1994,
+   "amounts": [
+    {
+     "filing": "single",
+     "nominal": 34000,
+     "real_value_in_set_year_dollars": 15162.69,
+     "if_indexed_to_cpi_u": 76239.76,
+     "policyengine_2027": 34000.0
+    },
+    {
+     "filing": "joint",
+     "nominal": 44000,
+     "real_value_in_set_year_dollars": 19622.31,
+     "if_indexed_to_cpi_u": 98663.22,
+     "policyengine_2027": 44000.0
+    }
+   ],
+   "real_loss_percent": 55.4,
+   "cpi_u_set_year": 148.2
+  },
+  {
+   "id": "niit",
+   "label": "Net investment income tax (3.8%)",
+   "law": "26 USC 1411",
+   "set_year": 2013,
+   "amounts": [
+    {
+     "filing": "single",
+     "nominal": 200000,
+     "real_value_in_set_year_dollars": 140202.24,
+     "if_indexed_to_cpi_u": 285302.15,
+     "policyengine_2027": 200000.0
+    },
+    {
+     "filing": "joint",
+     "nominal": 250000,
+     "real_value_in_set_year_dollars": 175252.8,
+     "if_indexed_to_cpi_u": 356627.69,
+     "policyengine_2027": 250000.0
+    }
+   ],
+   "real_loss_percent": 29.9,
+   "cpi_u_set_year": 232.957
+  },
+  {
+   "id": "additional_medicare",
+   "label": "Additional Medicare tax (0.9%)",
+   "law": "26 USC 3101(b)(2)",
+   "set_year": 2013,
+   "amounts": [
+    {
+     "filing": "single",
+     "nominal": 200000,
+     "real_value_in_set_year_dollars": 140202.24,
+     "if_indexed_to_cpi_u": 285302.15,
+     "policyengine_2027": 200000.0
+    },
+    {
+     "filing": "joint",
+     "nominal": 250000,
+     "real_value_in_set_year_dollars": 175252.8,
+     "if_indexed_to_cpi_u": 356627.69,
+     "policyengine_2027": 250000.0
+    }
+   ],
+   "real_loss_percent": 29.9,
+   "cpi_u_set_year": 232.957
+  },
+  {
+   "id": "capital_loss_limit",
+   "label": "Capital losses deductible against ordinary income",
+   "law": "26 USC 1211(b)",
+   "set_year": 1978,
+   "amounts": [
+    {
+     "filing": "all",
+     "nominal": 3000,
+     "real_value_in_set_year_dollars": 588.6,
+     "if_indexed_to_cpi_u": 15290.6,
+     "policyengine_2027": 3000.0
+    }
+   ],
+   "real_loss_percent": 80.4,
+   "cpi_u_set_year": 65.2
+  },
+  {
+   "id": "federal_minimum_wage",
+   "label": "Federal minimum wage (per hour)",
+   "law": "29 USC 206 (Fair Minimum Wage Act of 2007); in force 24 July 2009",
+   "set_year": 2009,
+   "amounts": [
+    {
+     "filing": "all",
+     "nominal": 7.25,
+     "real_value_in_set_year_dollars": 4.68,
+     "if_indexed_to_cpi_u": 11.23,
+     "policyengine_2027": 7.25
+    }
+   ],
+   "real_loss_percent": 35.4,
+   "cpi_u_set_year": 214.537
+  }
+ ],
+ "counts": {
+  "status": "pending",
+  "counterfactual": "each threshold rises with CPI-U from the year it was set (decided 17 December 2026)",
+  "note": "Extra tax units paying tax on Social Security benefits and the net investment income tax need a policyengine-us microsimulation on populace_us_2024; not run yet."
+ },
+ "content_hash": "sha256:0c9047dc3baac33a214cbcdcab89eb5d9f06d269965bdb39c5c3a8e6f8e58236",
+ "generated_at": "2026-12-18T08:24:44Z"
+}
