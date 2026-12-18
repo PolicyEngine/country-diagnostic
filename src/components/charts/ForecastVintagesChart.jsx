@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useState } from "react";
 import { CartesianGrid, Customized, Line, LineChart, ResponsiveContainer, XAxis, YAxis } from "recharts";
 import ChartCard from "../ChartCard";
 import ControlBar from "../ControlBar";
@@ -99,15 +99,102 @@ export function vintagesAxis(rows, keys, fiscal, { zero = false } = {}) {
  */
 export const levelAxis = (values) => lineAxis(values);
 
-/** The periods where a line runs off a clipped scale, and which way. */
+/**
+ * The periods where a line runs off a clipped scale, and which way, with
+ * the value its label gives: the outturn's where that is off the scale,
+ * else the furthest off of the other lines (`key` says whose).
+ */
 export function clippedPoints(rows, keys, [lo, hi]) {
   const marks = [];
   for (const r of rows) {
-    const vals = keys.map((k) => r[k]).filter((v) => v != null && Number.isFinite(v));
-    if (vals.some((v) => v > hi)) marks.push({ period: r.period, dir: "up", outturn: r.outturn != null && r.outturn > hi ? r.outturn : null });
-    if (vals.some((v) => v < lo)) marks.push({ period: r.period, dir: "down", outturn: r.outturn != null && r.outturn < lo ? r.outturn : null });
+    const off = keys.filter((k) => r[k] != null && Number.isFinite(r[k]));
+    for (const dir of ["up", "down"]) {
+      const beyond = off.filter((k) => (dir === "up" ? r[k] > hi : r[k] < lo));
+      if (!beyond.length) continue;
+      const outturn = beyond.includes("outturn") ? r.outturn : null;
+      const key = outturn != null ? "outturn" : beyond.reduce((a, b) => ((dir === "up" ? r[b] > r[a] : r[b] < r[a]) ? b : a));
+      marks.push({ period: r.period, dir, outturn, key, value: r[key] });
+    }
   }
   return marks;
+}
+
+/** "A", "A and B", "A, B and C". */
+const listWords = (items) => (items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`);
+
+/**
+ * A clipped point's label at the plot's edge, from the data: the outturn's
+ * value ("2020-21: £311bn"), else the furthest-off forecast's, named
+ * ("2021-22: £250bn, March 2021 forecast").
+ *
+ * @param {{period: string, key: string, value: number}} mark
+ * @param {{fmt: (v: number) => string, periodLabel: (p: string) => string, lineLabel?: (key: string) => string|null}} words
+ */
+export function clipLabel(mark, { fmt, periodLabel, lineLabel = () => null }) {
+  const head = `${periodLabel(mark.period)}: ${fmt(mark.value)}`;
+  if (mark.key === "outturn") return head;
+  const whose = mark.key === "soFar" ? "so far" : lineLabel(mark.key);
+  return whose ? `${head}, ${whose}` : head;
+}
+
+/**
+ * The one line beside the "in full" button: which years are cut, at what,
+ * and why ("Pandemic year 2020-21 cut at £200bn so the rest stays readable").
+ * Built from the clipped points and the axis, so it follows the data.
+ *
+ * @param {Array<{period: string, dir: "up"|"down"}>} marks
+ * @param {[number, number]} domain
+ * @param {{fmt: (v: number) => string, periodLabel: (p: string) => string}} words
+ * @returns {string|null}
+ */
+export function clipNote(marks, [lo, hi], { fmt, periodLabel }) {
+  if (!marks?.length) return null;
+  const periods = [...new Set(marks.map((m) => String(m.period)))];
+  const pandemic = new Set([...PANDEMIC.calendar, ...PANDEMIC.fiscal]);
+  const lead = periods.every((p) => pandemic.has(p)) ? `Pandemic year${periods.length > 1 ? "s" : ""} ` : "";
+  const up = marks.some((m) => m.dir === "up");
+  const down = marks.some((m) => m.dir === "down");
+  const at = up && down ? `${fmt(lo)} and ${fmt(hi)}` : up ? fmt(hi) : fmt(lo);
+  return `${lead}${listWords(periods.map(periodLabel))} cut at ${at} so the rest stays readable`;
+}
+
+// A clip label's text: 11px, about 6.2px a character
+const LABEL_CHAR = 6.2;
+const LABEL_GAP = 10;
+const LABEL_ROW = 14;
+
+/**
+ * Where each clipped point's label goes on its edge: beside its triangle,
+ * left of it for all but the last of several (so neighbours point apart),
+ * flipped or slid to stay inside the plot, and moved a row in from the edge
+ * where it would touch the axis break, a triangle or a label already placed.
+ *
+ * @param {Array<{x: number, dir: "up"|"down", text: string}>} items
+ * @param {{left: number, right: number, reserve?: number}} plot - `reserve`: px kept clear at the left on the first row (the axis break)
+ * @returns {Array<{x: number, row: number}>} each label's left end and row, in the items' order
+ */
+export function layoutClipLabels(items, { left, right, reserve = 0 }) {
+  const out = new Array(items.length);
+  for (const dir of ["up", "down"]) {
+    const onEdge = items.map((item, i) => ({ ...item, i })).filter((item) => item.dir === dir).sort((a, b) => a.x - b.x);
+    // The break and the triangles sit on the first row
+    const placed = [...(reserve ? [{ x0: left, x1: left + reserve, row: 0 }] : []), ...onEdge.map((item) => ({ x0: item.x - 7, x1: item.x + 7, row: 0, own: item.i }))];
+    onEdge.forEach((item, n) => {
+      const w = item.text.length * LABEL_CHAR;
+      let anchor = onEdge.length > 1 && n === onEdge.length - 1 ? "start" : "end";
+      if (anchor === "end" && item.x - LABEL_GAP - w < left) anchor = "start";
+      else if (anchor === "start" && item.x + LABEL_GAP + w > right) anchor = "end";
+      const x0 = Math.max(left + 2, Math.min(right - w - 2, anchor === "end" ? item.x - LABEL_GAP - w : item.x + LABEL_GAP));
+      const x1 = x0 + w;
+      let row = 0;
+      // (its own triangle only where the label was slid over it)
+      const pad = (p) => (p.own === item.i ? 0 : 4);
+      while (placed.some((p) => p.row === row && x0 < p.x1 + pad(p) && p.x0 < x1 + pad(p))) row += 1;
+      placed.push({ x0, x1, row });
+      out[item.i] = { x: x0, row };
+    });
+  }
+  return out;
 }
 
 /** "2009-10" -> "09-10": a financial year's short label on a crowded axis. */
@@ -139,36 +226,89 @@ export function yearTicks(periods, plotWidth, fiscal) {
   return { ticks: ticks.length >= 2 ? ticks : [periods[0], periods.at(-1)], short: fiscal };
 }
 
+// How far in from the edge a clipped line fades out, in px
+const FADE = 56;
+// The axis break: a zigzag this wide and tall, its teeth this far apart
+const BREAK_W = 16;
+const BREAK_H = 3.5;
+const BREAK_GAP = 4;
+
+/** One zigzag's points across the axis from (x, y), `w` wide. */
+const zigPoints = (x, y, w) => [
+  [x, y],
+  [x + w / 4, y - BREAK_H],
+  [x + (3 * w) / 4, y + BREAK_H],
+  [x + w, y],
+];
+const pathOf = (points) => points.map(([px, py], i) => `${i ? "L" : "M"}${px},${py}`).join(" ");
+
 /**
- * Triangles on the plot's edge where a line runs off a clipped scale, and
- * the outturn's value beside it, level with it and clear of the spike, when
- * that is the line off ("2020-21: £311bn"), kept inside the plot.
+ * What a clipped scale draws (decoration only; the note and tooltips say
+ * it in words): a zigzag break at the cut end of the y axis; each clipped
+ * line fading into that edge (the surface colour over the lines, from clear
+ * to solid, only around the clipped years so the other years' lines are
+ * untouched); and at each clipped year a triangle on the edge with the
+ * value from the data beside it ("2020-21: £311bn"), kept inside the plot.
  */
 function ClipMarks({ xAxisMap, offset, marks, label }) {
+  const uid = useId().replace(/[^A-Za-z0-9_-]/g, "");
   const xAxis = xAxisMap && Object.values(xAxisMap)[0];
   if (!xAxis?.scale || !offset) return null;
   const band = xAxis.scale.bandwidth ? xAxis.scale.bandwidth() / 2 : 0;
+  const domain = xAxis.scale.domain?.() ?? [];
+  const step = xAxis.scale.step ? xAxis.scale.step() : offset.width / Math.max(1, domain.length - 1);
+  const left = offset.left;
+  const right = offset.left + offset.width;
+  const edgeOf = (dir) => (dir === "up" ? offset.top : offset.top + offset.height);
+  const items = marks
+    .map((m) => ({ ...m, x: xAxis.scale(m.period) + band, text: label(m) }))
+    .filter((m) => Number.isFinite(m.x));
+  const layout = layoutClipLabels(items, { left, right, reserve: BREAK_W + 2 });
+  const edges = ["up", "down"].filter((dir) => items.some((m) => m.dir === dir));
+  const surface = CHART_COLOURS.surface;
   return (
     <g className="vintages-clip-marks" aria-hidden="true">
-      {marks.map((m) => {
-        const x = xAxis.scale(m.period) + band;
-        if (!Number.isFinite(x)) return null;
+      <defs>
+        {edges.map((dir) => (
+          <linearGradient key={dir} id={`${uid}-fade-${dir}`} x1="0" y1={dir === "up" ? "0" : "1"} x2="0" y2={dir === "up" ? "1" : "0"}>
+            <stop offset="0" stopColor={surface} stopOpacity={1} />
+            <stop offset="0.45" stopColor={surface} stopOpacity={0.8} />
+            <stop offset="1" stopColor={surface} stopOpacity={0} />
+          </linearGradient>
+        ))}
+      </defs>
+      {items.map((m) => {
+        const x0 = Math.max(left, m.x - step * 0.85);
+        const x1 = Math.min(right, m.x + step * 0.85);
+        const y = m.dir === "up" ? edgeOf("up") : edgeOf("down") - FADE;
+        return <rect key={`fade-${m.period}-${m.dir}`} className="vintages-clip-fade" x={x0} y={y} width={Math.max(0, x1 - x0)} height={FADE} fill={`url(#${uid}-fade-${m.dir})`} />;
+      })}
+      {edges.map((dir) => {
+        const y = edgeOf(dir);
+        const top = zigPoints(left + 1, y - BREAK_GAP / 2, BREAK_W);
+        const bottom = zigPoints(left + 1, y + BREAK_GAP / 2, BREAK_W);
+        // Two zigzags with the surface between: the axis broken at the cut
+        return (
+          <g key={`break-${dir}`} className="vintages-axis-break">
+            <path d={`${pathOf([...top, ...[...bottom].reverse()])} Z`} fill={surface} stroke="none" />
+            <path d={pathOf(top)} fill="none" stroke={CHART_COLOURS.ink} strokeWidth={1.25} strokeLinejoin="round" />
+            <path d={pathOf(bottom)} fill="none" stroke={CHART_COLOURS.ink} strokeWidth={1.25} strokeLinejoin="round" />
+          </g>
+        );
+      })}
+      {items.map((m, i) => {
         const up = m.dir === "up";
-        const y = up ? offset.top : offset.top + offset.height;
+        const y = edgeOf(m.dir);
         const tip = up ? y - 1 : y + 1;
         const base = up ? y + 8 : y - 8;
-        // The value sits beside its triangle on the edge, on the side away
-        // from the spike's neighbours: left of it, unless that leaves the plot
-        const anchor = x - offset.left < 110 ? "start" : "end";
-        const textX = anchor === "start" ? x + 10 : x - 10;
+        const { x: textX, row } = layout[i];
+        const textY = up ? y + 8 + row * LABEL_ROW : y - 2 - row * LABEL_ROW;
         return (
           <g key={`${m.period}-${m.dir}`}>
-            <path d={`M${x - 6},${base} L${x + 6},${base} L${x},${tip} Z`} fill={CHART_COLOURS.ink} />
-            {m.outturn != null && (
-              <text x={textX} y={up ? y + 8 : y - 2} textAnchor={anchor} fontSize={11} fill={CHART_COLOURS.ink} stroke={CHART_COLOURS.surface} strokeWidth={3} paintOrder="stroke">
-                {label(m)}
-              </text>
-            )}
+            <path d={`M${m.x - 6},${base} L${m.x + 6},${base} L${m.x},${tip} Z`} fill={CHART_COLOURS.ink} />
+            <text x={textX} y={textY} textAnchor="start" fontSize={11} fill={CHART_COLOURS.ink} stroke={surface} strokeWidth={3} paintOrder="stroke">
+              {m.text}
+            </text>
           </g>
         );
       })}
@@ -379,7 +519,14 @@ function VintagesView({ card, file, level, switches, soFarSeries, forecaster: ch
   const periodLabel = (p) => (fiscal ? String(p) : usFiscal ? `FY${p}` : formatPeriod(p));
   const x = yearTicks(periods, Math.max(0, width - yWidth - MARGIN.right - 16), fiscal);
   const lastOutturn = [...(data.outturn ?? [])].filter((o) => o.value != null).at(-1);
-  const clipLabel = (m) => `${periodLabel(m.period)}: ${formatValue(m.outturn, unit, { decimals: moneyUnit ? 0 : 1 })}`;
+  // The clipped years' labels and note, in the data's own figures ("2020-21: £311bn")
+  const clipWords = { fmt: (v) => formatValue(v, unit, { decimals: moneyUnit ? 0 : 1 }), periodLabel, lineLabel: (key) => {
+      const line = shown.find((v) => v.id === key);
+      return line?.label ? `${line.label} forecast` : null;
+    },
+  };
+  const markLabel = (m) => clipLabel(m, clipWords);
+  const note = clipped ? clipNote(marks, axis.domain, { fmt: tickFmt, periodLabel }) : null;
 
   // Where the lines start: the forecaster's own estimate, or today's
   const from = new Set([...starts.values()].map((s) => s.from));
@@ -450,9 +597,12 @@ function VintagesView({ card, file, level, switches, soFarSeries, forecaster: ch
           {switches}
           <VintageSlider vintages={shown} value={selected.id} onChange={setPicked} />
           {clips && view === "chart" && (
-            <button type="button" className="vintages-full-toggle" aria-pressed={inFull} onClick={() => setInFull((was) => !was)}>
-              Show {pandemicWords} in full
-            </button>
+            <span className="vintages-clip">
+              <button type="button" className="vintages-full-toggle" aria-pressed={inFull} onClick={() => setInFull((was) => !was)}>
+                Show {pandemicWords} in full
+              </button>
+              {note && <span className="vintages-clip-note">{note}</span>}
+            </span>
           )}
         </ControlBar>
       }
@@ -465,7 +615,7 @@ function VintagesView({ card, file, level, switches, soFarSeries, forecaster: ch
           soFar ? markedItem({ kind: "hollow", colour: CHART_COLOURS.ink }, `Hollow point: ${soFar.label}.`) : null,
           markedItem({ kind: "line", colour: CHART_COLOURS.brand }, `Teal line: the latest forecast, ${latest.label}. Grey dashed lines: earlier forecasts; the slider highlights one.`),
           startWords,
-          clipped ? `The scale leaves out the extremes of ${pandemicWords}: a triangle on the edge marks a line that runs off it.` : null,
+          clipped ? `The scale leaves out the extremes of ${pandemicWords}: a zigzag on the axis marks the cut, and a triangle on the edge, with its value beside it, marks each line that runs off it. The tooltip gives every value in full.` : null,
         ].filter(Boolean),
         how: [
           vintagesMethod(file.rows, { range, level: Boolean(level), forecaster }),
@@ -596,7 +746,7 @@ function VintagesView({ card, file, level, switches, soFarSeries, forecaster: ch
                 />
               )}
               <Line {...LINE_STYLE} dataKey="outturn" name="Outturn" stroke={CHART_COLOURS.ink} activeDot={ACTIVE_DOT} connectNulls={false} />
-              {marks.length > 0 && <Customized component={<ClipMarks marks={marks} label={clipLabel} />} />}
+              {marks.length > 0 && <Customized component={<ClipMarks marks={marks} label={markLabel} />} />}
               {unitTitle && <Customized component={<ChartUnitLabel text={unitTitle} horizontal />} />}
             </LineChart>
           </ResponsiveContainer>

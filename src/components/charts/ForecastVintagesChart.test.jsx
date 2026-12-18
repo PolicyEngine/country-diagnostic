@@ -3,7 +3,7 @@ import { cloneElement } from "react";
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import ForecastVintagesChart, { CHOSEN_DASH, EARLIER_DASH, clippedPoints, levelAxis, outturnSubtitle, shortFiscal, vintagesAxis, yearTicks } from "./ForecastVintagesChart";
+import ForecastVintagesChart, { CHOSEN_DASH, EARLIER_DASH, clipLabel, clipNote, clippedPoints, layoutClipLabels, levelAxis, outturnSubtitle, shortFiscal, vintagesAxis, yearTicks } from "./ForecastVintagesChart";
 import { ReleasesProvider } from "../../utils/releases";
 import { readVintages } from "../../utils/dataContract";
 import { vintageRows, vintagesInRange } from "../../utils/vintages";
@@ -331,5 +331,66 @@ describe("the borrowing chart as drawn", () => {
     const ticks = [...document.querySelectorAll(".recharts-yAxis .recharts-cartesian-axis-tick-value")].map((t) => t.textContent);
     for (const tick of ticks) expect(tick).toMatch(/^−?£\d+bn$/);
     expect(screen.getByRole("button", { name: "Show 2020-21 and 2021-22 in full" })).toBeInTheDocument();
+  });
+
+  it("says beside the button which years are cut and at what, from the data, and drops it in full", async () => {
+    serveFixtures({ "vintages/psnb.json": publicFile("vintages/psnb.json") });
+    render(<ForecastVintagesChart card={{ ...card, id: "pf-vintages", title: "Forecast vintages: borrowing", variable: "psnb", measure: "borrowing" }} />);
+    await settle();
+    const psnb = readVintages(publicFile("vintages/psnb.json"));
+    const top = [...document.querySelectorAll(".recharts-yAxis .recharts-cartesian-axis-tick-value")].map((t) => t.textContent).at(-1);
+    const outturn = psnb.outturn.find((o) => o.period === "2020-21").value;
+    // The years named are those with a line off the scale (a forecast of 2021-22 runs off too)
+    const cut = [...new Set([...document.querySelectorAll(".vintages-clip-marks text")].map((t) => t.textContent.split(":")[0]))];
+    expect(cut[0]).toBe("2020-21");
+    const years = cut.length > 1 ? `years ${cut.slice(0, -1).join(", ")} and ${cut.at(-1)}` : `year ${cut[0]}`;
+    expect(document.querySelector(".vintages-clip-note")).toHaveTextContent(`Pandemic ${years} cut at ${top} so the rest stays readable`);
+    expect([...document.querySelectorAll(".vintages-clip-marks text")].map((t) => t.textContent)).toContain(`2020-21: £${Math.round(outturn)}bn`);
+    // Decoration only: the break, fades and labels are hidden from screen readers
+    expect(document.querySelector(".vintages-clip-marks")).toHaveAttribute("aria-hidden", "true");
+    expect(document.querySelectorAll(".vintages-axis-break")).toHaveLength(1);
+    expect(document.querySelectorAll(".vintages-clip-fade").length).toBeGreaterThan(0);
+    fireEvent.click(screen.getByRole("button", { name: "Show 2020-21 and 2021-22 in full" }));
+    expect(document.querySelector(".vintages-clip-note")).toBeNull();
+    expect(document.querySelector(".vintages-clip-marks")).toBeNull();
+  });
+});
+
+describe("the clipped years' labels and note", () => {
+  const uk = { fmt: (v) => `£${Math.round(v)}bn`, periodLabel: String, lineLabel: (key) => (key === "v1" ? "March 2021 forecast" : null) };
+  const us = { fmt: (v) => `$${Math.round(v).toLocaleString("en-US")}bn`, periodLabel: (p) => `FY${p}` };
+
+  it("labels every clipped point with its value: the outturn's, else the furthest-off forecast's, named", () => {
+    const rows = [
+      { period: "2019-20", outturn: 58, v1: 60, v2: 55 },
+      { period: "2020-21", outturn: 311, v1: 250, v2: 220 },
+      { period: "2021-22", outturn: 116, v1: 260, v2: 230 },
+    ];
+    const marks = clippedPoints(rows, ["outturn", "v1", "v2"], [-50, 200]);
+    expect(marks.map((m) => clipLabel(m, uk))).toEqual(["2020-21: £311bn", "2021-22: £260bn, March 2021 forecast"]);
+  });
+
+  it("names the years cut and the cap, one year or several, either edge", () => {
+    expect(clipNote([{ period: "2020-21", dir: "up" }], [-50, 200], uk)).toBe("Pandemic year 2020-21 cut at £200bn so the rest stays readable");
+    expect(clipNote([{ period: "2020", dir: "up" }, { period: "2021", dir: "up" }], [-500, 2500], us)).toBe("Pandemic years FY2020 and FY2021 cut at $2,500bn so the rest stays readable");
+    const pct = { fmt: (v) => `${v}%`, periodLabel: String };
+    expect(clipNote([{ period: "2020", dir: "down" }, { period: "2021", dir: "up" }], [-5, 10], pct)).toBe("Pandemic years 2020 and 2021 cut at -5% and 10% so the rest stays readable");
+    expect(clipNote([], [0, 1], pct)).toBeNull();
+  });
+
+  it("points neighbouring labels apart and keeps them inside the plot and off each other", () => {
+    const text = "FY2020: $3,100bn";
+    const w = text.length * 6.2;
+    // Two years side by side: the first left of its triangle, the last right of it
+    const [first, last] = layoutClipLabels([{ x: 400, dir: "up", text }, { x: 420, dir: "up", text }], { left: 50, right: 800 });
+    expect(first).toEqual({ x: 400 - 10 - w, row: 0 });
+    expect(last).toEqual({ x: 430, row: 0 });
+    // Near the plot's left edge a label turns to the right, clear of the axis break
+    expect(layoutClipLabels([{ x: 60, dir: "up", text }], { left: 50, right: 800 })[0]).toEqual({ x: 70, row: 0 });
+    expect(layoutClipLabels([{ x: 200, dir: "up", text }], { left: 50, right: 800, reserve: 200 })[0].row).toBe(1);
+    // Too long for either side: slid inside the plot, a row in, off the triangles
+    const long = layoutClipLabels([{ x: 280, dir: "up", text: "2020-21: £311bn" }, { x: 300, dir: "up", text: "2021-22: £234bn, March 2021 forecast" }], { left: 50, right: 330 });
+    expect(long[1].x + "2021-22: £234bn, March 2021 forecast".length * 6.2).toBeLessThanOrEqual(330);
+    expect(long[1].row).toBe(1);
   });
 });
