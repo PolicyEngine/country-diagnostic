@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import subprocess
 import sys
 from datetime import date, datetime, timezone
@@ -254,6 +255,53 @@ def _calendar_mean(values: dict[str, float], year: int) -> tuple[float | None, i
     return (sum(vs) / len(vs), len(vs)) if vs else (None, 0)
 
 
+FR_SEARCH = (
+    "https://www.federalregister.gov/api/v1/documents.json"
+    "?conditions%5Bterm%5D=%22Annual+Update+of+the+HHS+Poverty+Guidelines%22"
+    "&conditions%5Bagencies%5D%5B%5D=health-and-human-services-department"
+    "&conditions%5Btype%5D%5B%5D=NOTICE"
+    "&conditions%5Bpublication_date%5D%5Byear%5D={year}"
+    "&fields%5B%5D=document_number&fields%5B%5D=raw_text_url"
+    "&fields%5B%5D=html_url&order=newest&per_page=5"
+)
+
+
+def _why(error: Exception) -> str:
+    """The error with its HTTP status or first bytes, not just its type."""
+    text = str(error).split(" for http")[0]
+    return f"{type(error).__name__} ({text[:80]})" if text else type(error).__name__
+
+
+def parse_fr_guidelines(text: str, year: int) -> list[dict]:
+    """The 48-states-and-DC table of HHS's annual Federal Register notice:
+    lines ``1....  $15,960`` to ``8....  55,720``."""
+    start = text.find(f"{year} Poverty Guidelines for the 48 Contiguous States")
+    if start < 0:
+        return []
+    block = text[start : text.find("For families/households with more", start)]
+    rows = []
+    for size, amount in re.findall(r"^\s*([1-8])\.{3,}\s*\$?\s*([\d,]+)", block, re.M):
+        rows.append(
+            {"household_size": int(size), "amount": int(amount.replace(",", ""))}
+        )
+    return rows if [r["household_size"] for r in rows] == list(range(1, 9)) else []
+
+
+def fr_guidelines(fetcher: USFetcher, year: int) -> tuple[list[dict], str]:
+    """The same table from the Federal Register notice (federalregister.gov),
+    used when the ASPE API cannot be reached: from GitHub's runners every
+    ASPE request fails at once (no retries, so a 4xx or a non-JSON page, not
+    a timeout or 429), while the API answers from other networks."""
+    hits = fetcher.get_json(FR_SEARCH.format(year=year), max_age=7 * 86400)["results"]
+    for doc in hits:
+        rows = parse_fr_guidelines(
+            fetcher.get_text(doc["raw_text_url"], max_age=30 * 86400), year
+        )
+        if rows:
+            return rows, f"Federal Register notice {doc['document_number']}"
+    raise FetchError(f"no {year} notice with the 48-states table")
+
+
 def poverty_guidelines(fetcher: USFetcher, year: int) -> dict:
     rows, errors = [], []
     for size in range(1, 9):
@@ -263,12 +311,22 @@ def poverty_guidelines(fetcher: USFetcher, year: int) -> dict:
             ]
             rows.append({"household_size": size, "amount": int(d["income"])})
         except Exception as error:  # noqa: BLE001
-            errors.append(f"size {size}: {type(error).__name__}")
+            errors.append(f"size {size}: {_why(error)}")
+            break  # blocked or down: the notice below has all eight sizes
+    source = "HHS ASPE poverty guidelines API"
+    if errors:
+        print(f"HHS ASPE poverty guidelines API failed: {'; '.join(errors)}")
+        try:
+            rows, notice = fr_guidelines(fetcher, year)
+            source = f"HHS poverty guidelines, {notice}"
+            errors = []
+        except Exception as error:  # noqa: BLE001
+            errors.append(f"Federal Register: {_why(error)}")
     return {
         "year": year,
         "region": "48 contiguous states and DC",
         "rows": rows,
-        "source": "HHS ASPE poverty guidelines API",
+        "source": source,
         "errors": errors,
     }
 

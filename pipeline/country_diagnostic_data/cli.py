@@ -137,6 +137,9 @@ def cmd_households(args) -> int:
     from . import households
 
     households.build(today=_today(args.today), offline=args.offline)
+    from .modal_fiscal_drag import write_partial
+
+    write_partial(_today(args.today))  # the part of fiscal drag that needs no Modal
     return 0
 
 

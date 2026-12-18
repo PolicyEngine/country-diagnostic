@@ -15,6 +15,7 @@
     "status": {
       "enum": [
         "pending",
+        "partial",
         "ready"
       ]
     },
@@ -64,6 +65,10 @@
           },
           "earnings_months": {
             "type": "integer"
+          },
+          "in_force": {
+            "type": "boolean",
+            "description": "false for a later year whose value is legislated but not yet in force"
           }
         },
         "required": [
@@ -145,7 +150,59 @@
       "additionalProperties": false
     },
     "counterfactual_thresholds": {
-      "type": "object"
+      "type": "object",
+      "properties": {
+        "tax_year": {
+          "type": "string"
+        },
+        "personal_allowance_gbp": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "higher_rate_gbp": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "by_year": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "year",
+              "september_cpi",
+              "personal_allowance_gbp",
+              "higher_rate_gbp"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "year": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}$"
+              },
+              "september_cpi": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "personal_allowance_gbp": {
+                "type": "number"
+              },
+              "higher_rate_gbp": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      },
+      "required": [
+        "personal_allowance_gbp",
+        "higher_rate_gbp"
+      ]
     },
     "counterfactual": {
       "type": "string"
@@ -195,6 +252,14 @@
           "type": "null"
         }
       ]
+    },
+    "legislated_until": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}$"
+    },
+    "content_hash": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
     }
   },
   "additionalProperties": false,
@@ -238,5 +303,30 @@
         "type": "object"
       }
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "partial"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "counterfactual_thresholds",
+          "legislated_until"
+        ],
+        "properties": {
+          "thresholds": {
+            "minItems": 1
+          },
+          "extra": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  ]
 }

@@ -37,6 +37,13 @@ Run (after go-ahead)::
     uv run --extra fiscal-drag modal run pipeline/country_diagnostic_data/modal_fiscal_drag.py
 
 ``pending_payload`` writes the placeholder the page reads until then.
+
+Without Modal (``write_partial``, run by ``country-diagnostic-data
+households`` on every UK refresh): ``thresholds`` and
+``counterfactual_thresholds`` need only policyengine-uk's parameters, CPI and
+KAB9, so they are written with ``"status": "partial"`` and ``"extra": null``.
+The Modal job later merges its result into the file (``merge``), and a
+partial run never drops ``extra`` or ``counts`` once they are there.
 """
 
 from __future__ import annotations
@@ -116,6 +123,147 @@ def threshold_rows(
             }
         )
     return rows
+
+
+THRESHOLD_FILES = {
+    "personal_allowance": "parameters/gov/hmrc/income_tax/allowances/personal_allowance/amount.yaml",
+    "basic_band": "parameters/gov/hmrc/income_tax/rates/uk.yaml",
+}
+COUNTERFACTUAL = "Personal allowance and basic-rate band raised each April by the previous September's CPI from 2021-22, rounded up to £10 (Income Tax Act 2007 s.57)"
+
+
+def legislated_until() -> int:
+    """The last tax year policyengine-uk holds a legislated value for (later
+    years are its own indexation projections): the latest date in the
+    personal allowance's parameter file."""
+    import re
+    from importlib.resources import files
+
+    text = (
+        files("policyengine_uk") / THRESHOLD_FILES["personal_allowance"]
+    ).read_text()
+    return max(int(y) for y in re.findall(r"^\s+(\d{4})-\d{2}-\d{2}:", text, re.M))
+
+
+def counterfactual_rows(
+    pa_base: float, band_base: float, september_cpi: dict[str, float], last: int
+) -> list[dict]:
+    """CPI-uprated thresholds each year from 2021-22 while September CPI is
+    known (September of year Y-1 sets April of year Y)."""
+    rows, pa, band = [], pa_base, band_base
+    for year in range(FIRST_YEAR, last + 1):
+        if year > FIRST_YEAR:
+            cpi = september_cpi.get(str(year - 1))
+            if cpi is None:
+                break
+            pa, band = cpi_uprated(pa, [cpi]), cpi_uprated(band, [cpi])
+        rows.append(
+            {
+                "year": fiscal_label(year),
+                "september_cpi": september_cpi.get(str(year - 1))
+                if year > FIRST_YEAR
+                else None,
+                "personal_allowance_gbp": pa,
+                "higher_rate_gbp": pa + band,
+            }
+        )
+    return rows
+
+
+def partial_payload(
+    pa: dict[int, float],
+    band: dict[int, float],
+    september_cpi: dict[str, float],
+    kab9: list[dict],
+    tax_year: int,
+    versions: dict | None = None,
+) -> dict:
+    """Everything but the population counts. ``pa``/``band``: legislated
+    values by April year, 2021 to the last legislated year."""
+    years = sorted(pa)
+    hrt = {y: pa[y] + band[y] for y in years}
+    rows = threshold_rows(pa, hrt, earnings_by_year(kab9, years))
+    for row in rows:
+        row["in_force"] = int(row["year"][:4]) <= tax_year
+    cf = counterfactual_rows(pa[FIRST_YEAR], band[FIRST_YEAR], september_cpi, years[-1])
+    now = next((r for r in cf if r["year"] == fiscal_label(tax_year)), None)
+    return {
+        "status": "partial",
+        "note": "Thresholds and the CPI-uprated counterfactual only; the population estimate (extra taxpayers) needs the Modal job, not run yet.",
+        "tax_year": fiscal_label(tax_year),
+        "thresholds": rows,
+        "legislated_until": fiscal_label(years[-1]),
+        "extra": None,
+        "counterfactual_thresholds": {
+            "tax_year": fiscal_label(tax_year),
+            "personal_allowance_gbp": now["personal_allowance_gbp"] if now else None,
+            "higher_rate_gbp": now["higher_rate_gbp"] if now else None,
+            "by_year": cf,
+        },
+        "counterfactual": COUNTERFACTUAL,
+        "caveat": "Thresholds as legislated (policyengine-uk parameters). Scottish income tax bands differ.",
+        "dataset": None,
+        "policyengine": versions,
+    }
+
+
+def merge(existing: dict | None, new: dict) -> dict:
+    """``new`` over ``existing``, except that a partial run keeps a Modal
+    result's status, extra, counts and dataset."""
+    existing = existing or {}
+    if new.get("status") == "partial" and existing.get("status") == "ready":
+        keep = ("status", "note", "extra", "counts", "dataset", "caveat")
+        return {**existing, **new, **{k: existing[k] for k in keep if k in existing}}
+    out = {**existing, **new}
+    if new.get("status") == "ready":
+        out.pop("note", None)
+        # the Modal rows stop at the tax year; the partial ones run on to
+        # the last legislated year and carry the counterfactual by year
+        if len(existing.get("thresholds") or []) > len(new.get("thresholds") or []):
+            out["thresholds"] = existing["thresholds"]
+        out["counterfactual_thresholds"] = {
+            **(existing.get("counterfactual_thresholds") or {}),
+            **(new.get("counterfactual_thresholds") or {}),
+        }
+    return out
+
+
+def write_partial(today, out: Path = OUT) -> dict:
+    """Thresholds and counterfactual from policyengine-uk's parameters and
+    the committed CPI and KAB9 series, merged into ``out``."""
+    import importlib.metadata as md
+
+    from policyengine_uk import CountryTaxBenefitSystem
+
+    from .build import Report, write_if_changed
+
+    it = CountryTaxBenefitSystem().parameters.gov.hmrc.income_tax
+    last = legislated_until()
+    years = range(FIRST_YEAR, last + 1)
+    pa = {
+        y: float(it.allowances.personal_allowance.amount(f"{y}-04-30")) for y in years
+    }
+    band = {y: float(it.rates.uk.brackets[1].threshold(f"{y}-04-30")) for y in years}
+    data = out.parent / "series"
+    cpi = json.loads((data / "cpi.json").read_text())["observations"]
+    sept = {
+        o["period"][:4]: (o.get("first_published") or o["value"])
+        for o in cpi
+        if o["period"].endswith("-09") and o["value"] is not None
+    }
+    kab9 = json.loads((data / "awe_total_level.json").read_text())["observations"]
+    tax_year = today.year if (today.month, today.day) >= (4, 6) else today.year - 1
+    versions = {
+        "version": md.version("policyengine"),
+        "policyengine_uk": md.version("policyengine-uk"),
+    }
+    existing = json.loads(out.read_text()) if out.exists() else None
+    payload = merge(existing, partial_payload(pa, band, sept, kab9, tax_year, versions))
+    payload.pop("content_hash", None)
+    payload.pop("generated_at", None)
+    stamp = {"generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+    write_if_changed(out, payload, Report(), stamp)
+    return payload
 
 
 def pending_payload() -> dict:
@@ -246,5 +394,8 @@ if modal is not None:
         now = datetime.now()
         year = tax_year or (now.year if now.month >= 4 else now.year - 1)
         result = run.remote(sept, kab9, year)
+        existing = json.loads(OUT.read_text()) if OUT.exists() else None
+        result = merge(existing, result)
+        result.pop("content_hash", None)
         OUT.write_text(json.dumps(result, indent=1) + "\n")
         print(f"wrote {OUT}")
