@@ -1,0 +1,2126 @@
+{
+ "variable": "pce",
+ "label": "PCE price inflation",
+ "unit": "percent",
+ "period_type": "calendar_year_q4_on_q4",
+ "forecaster": "spf",
+ "forecaster_label": "Professional forecasters",
+ "alternatives": [
+  {
+   "forecaster": "cbo",
+   "label": "CBO",
+   "file": "pce.json",
+   "default": true
+  },
+  {
+   "forecaster": "spf",
+   "label": "Professional forecasters",
+   "file": "pce_spf.json",
+   "default": false
+  }
+ ],
+ "outturn": [
+  {
+   "period": "1960",
+   "value": 1.477,
+   "source": "PolicyEngine from BEA DPCERG (fourth-quarter average on the year before)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1961",
+   "value": 0.644,
+   "source": "PolicyEngine from BEA DPCERG (fourth-quarter average on the year before)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1962",
+   "value": 1.368,
+   "source": "PolicyEngine from BEA DPCERG (fourth-quarter average on the year before)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1963",
+   "value": 1.303,
+   "source": "PolicyEngine from BEA DPCERG (fourth-quarter average on the year before)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1964",
+   "value": 1.355,
+   "source": "PolicyEngine from BEA DPCERG (fourth-quarter average on the year before)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1965",
+   "value": 1.516,
+   "source": "PolicyEngine from BEA DPCERG (fourth-quarter average on the year before)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1966",
+   "value": 3.162,
+   "source": "PolicyEngine from BEA DPCERG (fourth-quarter average on the year before)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1967",
+   "value": 2.578,
+   "source": "PolicyEngine from BEA DPCERG (fourth-quarter average on the year before)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1968",
+   "value": 4.295,
+   "source": "PolicyEngine from BEA DPCERG (fourth-quarter average on the year before)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1969",
+   "value": 4.705,
+   "source": "PolicyEngine from BEA DPCERG (fourth-quarter average on the year before)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1970",
+   "value": 4.613,
+   "source": "PolicyEngine from BEA DPCERG (fourth-quarter average on the year before)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1971",
+   "value": 3.738,
+   "source": "PolicyEngine from BEA DPCERG (fourth-quarter average on the year before)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1972",
+   "value": 3.368,
+   "source": "PolicyEngine from BEA DPCERG (fourth-quarter average on the year before)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1973",
+   "value": 7.179,
+   "source": "PolicyEngine from BEA DPCERG (fourth-quarter average on the year before)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1974",
+   "value": 11.511,
+   "source": "PolicyEngine from BEA DPCERG (fourth-quarter average on the year before)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1975",
+   "value": 6.826,
+   "source": "PolicyEngine from BEA DPCERG (fourth-quarter average on the year before)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1976",
+   "value": 5.13,
+   "source": "PolicyEngine from BEA DPCERG (fourth-quarter average on the year before)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1977",
+   "value": 6.599,
+   "source": "PolicyEngine from BEA DPCERG (fourth-quarter average on the year before)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1978",
+   "value": 7.542,
+   "source": "PolicyEngine from BEA DPCERG (fourth-quarter average on the year before)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1979",
+   "value": 9.862,
+   "source": "PolicyEngine from BEA DPCERG (fourth-quarter average on the year before)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1980",
+   "value": 10.662,
+   "source": "PolicyEngine from BEA DPCERG (fourth-quarter average on the year before)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1981",
+   "value": 7.66,
+   "source": "PolicyEngine from BEA DPCERG (fourth-quarter average on the year before)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1982",
+   "value": 5.006,
+   "source": "PolicyEngine from BEA DPCERG (fourth-quarter average on the year before)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1983",
+   "value": 3.765,
+   "source": "PolicyEngine from BEA DPCERG (fourth-quarter average on the year before)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1984",
+   "value": 3.482,
+   "source": "PolicyEngine from BEA DPCERG (fourth-quarter average on the year before)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1985",
+   "value": 3.516,
+   "source": "PolicyEngine from BEA DPCERG (fourth-quarter average on the year before)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1986",
+   "value": 1.747,
+   "source": "PolicyEngine from BEA DPCERG (fourth-quarter average on the year before)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1987",
+   "value": 3.776,
+   "source": "PolicyEngine from BEA DPCERG (fourth-quarter average on the year before)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1988",
+   "value": 4.202,
+   "source": "PolicyEngine from BEA DPCERG (fourth-quarter average on the year before)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1989",
+   "value": 3.927,
+   "source": "PolicyEngine from BEA DPCERG (fourth-quarter average on the year before)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1990",
+   "value": 5.042,
+   "source": "PolicyEngine from BEA DPCERG (fourth-quarter average on the year before)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1991",
+   "value": 2.5,
+   "source": "PolicyEngine from BEA DPCERG (fourth-quarter average on the year before)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1992",
+   "value": 2.654,
+   "source": "PolicyEngine from BEA DPCERG (fourth-quarter average on the year before)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1993",
+   "value": 2.297,
+   "source": "PolicyEngine from BEA DPCERG (fourth-quarter average on the year before)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1994",
+   "value": 2.12,
+   "source": "PolicyEngine from BEA DPCERG (fourth-quarter average on the year before)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1995",
+   "value": 1.933,
+   "source": "PolicyEngine from BEA DPCERG (fourth-quarter average on the year before)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1996",
+   "value": 2.353,
+   "source": "PolicyEngine from BEA DPCERG (fourth-quarter average on the year before)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1997",
+   "value": 1.276,
+   "source": "PolicyEngine from BEA DPCERG (fourth-quarter average on the year before)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1998",
+   "value": 0.763,
+   "source": "PolicyEngine from BEA DPCERG (fourth-quarter average on the year before)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1999",
+   "value": 1.936,
+   "source": "PolicyEngine from BEA DPCERG (fourth-quarter average on the year before)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2000",
+   "value": 2.522,
+   "source": "PolicyEngine from BEA DPCERG (fourth-quarter average on the year before)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2001",
+   "value": 1.305,
+   "source": "PolicyEngine from BEA DPCERG (fourth-quarter average on the year before)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2002",
+   "value": 1.941,
+   "source": "PolicyEngine from BEA DPCERG (fourth-quarter average on the year before)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2003",
+   "value": 2.029,
+   "source": "PolicyEngine from BEA DPCERG (fourth-quarter average on the year before)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2004",
+   "value": 2.82,
+   "source": "PolicyEngine from BEA DPCERG (fourth-quarter average on the year before)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2005",
+   "value": 3.124,
+   "source": "PolicyEngine from BEA DPCERG (fourth-quarter average on the year before)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2006",
+   "value": 1.963,
+   "source": "PolicyEngine from BEA DPCERG (fourth-quarter average on the year before)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2007",
+   "value": 3.387,
+   "source": "PolicyEngine from BEA DPCERG (fourth-quarter average on the year before)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2008",
+   "value": 1.239,
+   "source": "PolicyEngine from BEA DPCERG (fourth-quarter average on the year before)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2009",
+   "value": 1.182,
+   "source": "PolicyEngine from BEA DPCERG (fourth-quarter average on the year before)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2010",
+   "value": 1.381,
+   "source": "PolicyEngine from BEA DPCERG (fourth-quarter average on the year before)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2011",
+   "value": 2.64,
+   "source": "PolicyEngine from BEA DPCERG (fourth-quarter average on the year before)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2012",
+   "value": 1.767,
+   "source": "PolicyEngine from BEA DPCERG (fourth-quarter average on the year before)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2013",
+   "value": 1.187,
+   "source": "PolicyEngine from BEA DPCERG (fourth-quarter average on the year before)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2014",
+   "value": 1.05,
+   "source": "PolicyEngine from BEA DPCERG (fourth-quarter average on the year before)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2015",
+   "value": 0.232,
+   "source": "PolicyEngine from BEA DPCERG (fourth-quarter average on the year before)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2016",
+   "value": 1.494,
+   "source": "PolicyEngine from BEA DPCERG (fourth-quarter average on the year before)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2017",
+   "value": 1.747,
+   "source": "PolicyEngine from BEA DPCERG (fourth-quarter average on the year before)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2018",
+   "value": 1.953,
+   "source": "PolicyEngine from BEA DPCERG (fourth-quarter average on the year before)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2019",
+   "value": 1.404,
+   "source": "PolicyEngine from BEA DPCERG (fourth-quarter average on the year before)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2020",
+   "value": 1.236,
+   "source": "PolicyEngine from BEA DPCERG (fourth-quarter average on the year before)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2021",
+   "value": 5.731,
+   "source": "PolicyEngine from BEA DPCERG (fourth-quarter average on the year before)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2022",
+   "value": 6.065,
+   "source": "PolicyEngine from BEA DPCERG (fourth-quarter average on the year before)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2023",
+   "value": 2.95,
+   "source": "PolicyEngine from BEA DPCERG (fourth-quarter average on the year before)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2024",
+   "value": 2.515,
+   "source": "PolicyEngine from BEA DPCERG (fourth-quarter average on the year before)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2025",
+   "value": 2.715,
+   "source": "PolicyEngine from BEA DPCERG (fourth-quarter average on the year before)",
+   "as_of": "2026-12-18"
+  }
+ ],
+ "outturn_note": "Outturn is PCE price inflation, fourth quarter on fourth quarter (BEA DPCERG quarterly averages), the definition SPF forecasters use.",
+ "outturn_as_at_last_forecast": [],
+ "vintages": [
+  {
+   "id": "2007-02",
+   "label": "2007 Q1 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2007",
+     "value": 2.1
+    },
+    {
+     "period": "2008",
+     "value": 2.035
+    },
+    {
+     "period": "2009",
+     "value": 2.03
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2007-05",
+   "label": "2007 Q2 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2007",
+     "value": 2.7009
+    },
+    {
+     "period": "2008",
+     "value": 2.2
+    },
+    {
+     "period": "2009",
+     "value": 2.15
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2007-08",
+   "label": "2007 Q3 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2007",
+     "value": 2.9
+    },
+    {
+     "period": "2008",
+     "value": 2.0
+    },
+    {
+     "period": "2009",
+     "value": 2.1
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2007-11",
+   "label": "2007 Q4 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2007",
+     "value": 3.0
+    },
+    {
+     "period": "2008",
+     "value": 2.15
+    },
+    {
+     "period": "2009",
+     "value": 2.1
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2008-02",
+   "label": "2008 Q1 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2008",
+     "value": 2.5
+    },
+    {
+     "period": "2009",
+     "value": 2.2464
+    },
+    {
+     "period": "2010",
+     "value": 2.2
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2008-05",
+   "label": "2008 Q2 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2008",
+     "value": 2.9772
+    },
+    {
+     "period": "2009",
+     "value": 2.2
+    },
+    {
+     "period": "2010",
+     "value": 2.2
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2008-08",
+   "label": "2008 Q3 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2008",
+     "value": 3.7
+    },
+    {
+     "period": "2009",
+     "value": 2.1
+    },
+    {
+     "period": "2010",
+     "value": 2.2
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2008-11",
+   "label": "2008 Q4 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2008",
+     "value": 2.8
+    },
+    {
+     "period": "2009",
+     "value": 1.7656
+    },
+    {
+     "period": "2010",
+     "value": 2.1527
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2009-02",
+   "label": "2009 Q1 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2009",
+     "value": 0.19
+    },
+    {
+     "period": "2010",
+     "value": 1.8
+    },
+    {
+     "period": "2011",
+     "value": 1.95
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2009-05",
+   "label": "2009 Q2 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2009",
+     "value": 0.61
+    },
+    {
+     "period": "2010",
+     "value": 1.697
+    },
+    {
+     "period": "2011",
+     "value": 1.95
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2009-08",
+   "label": "2009 Q3 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2009",
+     "value": 0.8507
+    },
+    {
+     "period": "2010",
+     "value": 1.707
+    },
+    {
+     "period": "2011",
+     "value": 2.0166
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2009-11",
+   "label": "2009 Q4 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2009",
+     "value": 1.0757
+    },
+    {
+     "period": "2010",
+     "value": 1.3
+    },
+    {
+     "period": "2011",
+     "value": 1.8
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2010-02",
+   "label": "2010 Q1 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2010",
+     "value": 1.4
+    },
+    {
+     "period": "2011",
+     "value": 1.75
+    },
+    {
+     "period": "2012",
+     "value": 1.95
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2010-05",
+   "label": "2010 Q2 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2010",
+     "value": 1.4122
+    },
+    {
+     "period": "2011",
+     "value": 1.775
+    },
+    {
+     "period": "2012",
+     "value": 2.0
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2010-08",
+   "label": "2010 Q3 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2010",
+     "value": 1.2
+    },
+    {
+     "period": "2011",
+     "value": 1.6615
+    },
+    {
+     "period": "2012",
+     "value": 1.8
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2010-11",
+   "label": "2010 Q4 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2010",
+     "value": 1.1634
+    },
+    {
+     "period": "2011",
+     "value": 1.4068
+    },
+    {
+     "period": "2012",
+     "value": 1.75
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2011-02",
+   "label": "2011 Q1 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2011",
+     "value": 1.6
+    },
+    {
+     "period": "2012",
+     "value": 1.78
+    },
+    {
+     "period": "2013",
+     "value": 1.9
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2011-05",
+   "label": "2011 Q2 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2011",
+     "value": 2.6
+    },
+    {
+     "period": "2012",
+     "value": 1.9
+    },
+    {
+     "period": "2013",
+     "value": 2.05
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2011-08",
+   "label": "2011 Q3 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2011",
+     "value": 2.5
+    },
+    {
+     "period": "2012",
+     "value": 1.8
+    },
+    {
+     "period": "2013",
+     "value": 2.0
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2011-11",
+   "label": "2011 Q4 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2011",
+     "value": 2.8049
+    },
+    {
+     "period": "2012",
+     "value": 1.7
+    },
+    {
+     "period": "2013",
+     "value": 1.9965
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2012-02",
+   "label": "2012 Q1 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2012",
+     "value": 1.85
+    },
+    {
+     "period": "2013",
+     "value": 2.0
+    },
+    {
+     "period": "2014",
+     "value": 2.1
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2012-05",
+   "label": "2012 Q2 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2012",
+     "value": 2.1
+    },
+    {
+     "period": "2013",
+     "value": 2.0
+    },
+    {
+     "period": "2014",
+     "value": 2.1814
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2012-08",
+   "label": "2012 Q3 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2012",
+     "value": 1.7139
+    },
+    {
+     "period": "2013",
+     "value": 2.0234
+    },
+    {
+     "period": "2014",
+     "value": 2.2
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2012-11",
+   "label": "2012 Q4 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2012",
+     "value": 1.7397
+    },
+    {
+     "period": "2013",
+     "value": 2.0136
+    },
+    {
+     "period": "2014",
+     "value": 2.1514
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2013-02",
+   "label": "2013 Q1 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2013",
+     "value": 1.7617
+    },
+    {
+     "period": "2014",
+     "value": 2.0445
+    },
+    {
+     "period": "2015",
+     "value": 2.0
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2013-05",
+   "label": "2013 Q2 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2013",
+     "value": 1.435
+    },
+    {
+     "period": "2014",
+     "value": 2.0
+    },
+    {
+     "period": "2015",
+     "value": 2.0234
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2013-08",
+   "label": "2013 Q3 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2013",
+     "value": 1.2239
+    },
+    {
+     "period": "2014",
+     "value": 1.8
+    },
+    {
+     "period": "2015",
+     "value": 1.95
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2013-11",
+   "label": "2013 Q4 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2013",
+     "value": 1.094
+    },
+    {
+     "period": "2014",
+     "value": 1.885
+    },
+    {
+     "period": "2015",
+     "value": 1.8942
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2014-02",
+   "label": "2014 Q1 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2014",
+     "value": 1.6
+    },
+    {
+     "period": "2015",
+     "value": 1.8
+    },
+    {
+     "period": "2016",
+     "value": 2.0
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2014-05",
+   "label": "2014 Q2 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2014",
+     "value": 1.6
+    },
+    {
+     "period": "2015",
+     "value": 1.9
+    },
+    {
+     "period": "2016",
+     "value": 1.9308
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2014-08",
+   "label": "2014 Q3 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2014",
+     "value": 1.8313
+    },
+    {
+     "period": "2015",
+     "value": 1.959
+    },
+    {
+     "period": "2016",
+     "value": 1.95
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2014-11",
+   "label": "2014 Q4 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2014",
+     "value": 1.5246
+    },
+    {
+     "period": "2015",
+     "value": 1.7874
+    },
+    {
+     "period": "2016",
+     "value": 1.9
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2015-02",
+   "label": "2015 Q1 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2015",
+     "value": 1.05
+    },
+    {
+     "period": "2016",
+     "value": 1.9184
+    },
+    {
+     "period": "2017",
+     "value": 2.05
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2015-05",
+   "label": "2015 Q2 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2015",
+     "value": 0.8
+    },
+    {
+     "period": "2016",
+     "value": 1.9
+    },
+    {
+     "period": "2017",
+     "value": 1.9416
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2015-08",
+   "label": "2015 Q3 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2015",
+     "value": 0.8
+    },
+    {
+     "period": "2016",
+     "value": 1.8127
+    },
+    {
+     "period": "2017",
+     "value": 1.9462
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2015-11",
+   "label": "2015 Q4 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2015",
+     "value": 0.6
+    },
+    {
+     "period": "2016",
+     "value": 1.7731
+    },
+    {
+     "period": "2017",
+     "value": 1.9
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2016-02",
+   "label": "2016 Q1 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2016",
+     "value": 1.325
+    },
+    {
+     "period": "2017",
+     "value": 1.8775
+    },
+    {
+     "period": "2018",
+     "value": 2.0
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2016-05",
+   "label": "2016 Q2 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2016",
+     "value": 1.399
+    },
+    {
+     "period": "2017",
+     "value": 1.9
+    },
+    {
+     "period": "2018",
+     "value": 2.0088
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2016-08",
+   "label": "2016 Q3 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2016",
+     "value": 1.3848
+    },
+    {
+     "period": "2017",
+     "value": 1.9145
+    },
+    {
+     "period": "2018",
+     "value": 2.0172
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2016-11",
+   "label": "2016 Q4 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2016",
+     "value": 1.4
+    },
+    {
+     "period": "2017",
+     "value": 1.8699
+    },
+    {
+     "period": "2018",
+     "value": 2.0
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2017-02",
+   "label": "2017 Q1 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2017",
+     "value": 2.0
+    },
+    {
+     "period": "2018",
+     "value": 2.0464
+    },
+    {
+     "period": "2019",
+     "value": 2.0225
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2017-05",
+   "label": "2017 Q2 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2017",
+     "value": 1.823
+    },
+    {
+     "period": "2018",
+     "value": 2.0178
+    },
+    {
+     "period": "2019",
+     "value": 2.0075
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2017-08",
+   "label": "2017 Q3 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2017",
+     "value": 1.5
+    },
+    {
+     "period": "2018",
+     "value": 1.9
+    },
+    {
+     "period": "2019",
+     "value": 1.9856
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2017-11",
+   "label": "2017 Q4 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2017",
+     "value": 1.5
+    },
+    {
+     "period": "2018",
+     "value": 1.8199
+    },
+    {
+     "period": "2019",
+     "value": 2.0
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2018-02",
+   "label": "2018 Q1 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2018",
+     "value": 1.875
+    },
+    {
+     "period": "2019",
+     "value": 1.9742
+    },
+    {
+     "period": "2020",
+     "value": 2.0
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2018-05",
+   "label": "2018 Q2 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2018",
+     "value": 2.1213
+    },
+    {
+     "period": "2019",
+     "value": 2.1
+    },
+    {
+     "period": "2020",
+     "value": 2.1
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2018-08",
+   "label": "2018 Q3 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2018",
+     "value": 2.085
+    },
+    {
+     "period": "2019",
+     "value": 2.0503
+    },
+    {
+     "period": "2020",
+     "value": 2.105
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2018-11",
+   "label": "2018 Q4 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2018",
+     "value": 2.0563
+    },
+    {
+     "period": "2019",
+     "value": 2.1217
+    },
+    {
+     "period": "2020",
+     "value": 2.1075
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2019-02",
+   "label": "2019 Q1 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2019",
+     "value": 1.925
+    },
+    {
+     "period": "2020",
+     "value": 2.0
+    },
+    {
+     "period": "2021",
+     "value": 2.0733
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2019-05",
+   "label": "2019 Q2 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2019",
+     "value": 1.6903
+    },
+    {
+     "period": "2020",
+     "value": 1.9142
+    },
+    {
+     "period": "2021",
+     "value": 2.0
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2019-08",
+   "label": "2019 Q3 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2019",
+     "value": 1.5752
+    },
+    {
+     "period": "2020",
+     "value": 1.875
+    },
+    {
+     "period": "2021",
+     "value": 1.9643
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2019-11",
+   "label": "2019 Q4 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2019",
+     "value": 1.4725
+    },
+    {
+     "period": "2020",
+     "value": 1.9132
+    },
+    {
+     "period": "2021",
+     "value": 1.9729
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2020-02",
+   "label": "2020 Q1 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2020",
+     "value": 1.85
+    },
+    {
+     "period": "2021",
+     "value": 1.9913
+    },
+    {
+     "period": "2022",
+     "value": 2.0
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2020-05",
+   "label": "2020 Q2 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2020",
+     "value": 0.7547
+    },
+    {
+     "period": "2021",
+     "value": 1.7
+    },
+    {
+     "period": "2022",
+     "value": 1.8129
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2020-08",
+   "label": "2020 Q3 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2020",
+     "value": 0.6245
+    },
+    {
+     "period": "2021",
+     "value": 1.6254
+    },
+    {
+     "period": "2022",
+     "value": 1.7362
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2020-11",
+   "label": "2020 Q4 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2020",
+     "value": 1.2767
+    },
+    {
+     "period": "2021",
+     "value": 1.89
+    },
+    {
+     "period": "2022",
+     "value": 1.8
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2021-02",
+   "label": "2021 Q1 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2021",
+     "value": 1.9625
+    },
+    {
+     "period": "2022",
+     "value": 1.9429
+    },
+    {
+     "period": "2023",
+     "value": 1.9951
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2021-05",
+   "label": "2021 Q2 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2021",
+     "value": 2.765
+    },
+    {
+     "period": "2022",
+     "value": 2.1821
+    },
+    {
+     "period": "2023",
+     "value": 2.205
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2021-08",
+   "label": "2021 Q3 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2021",
+     "value": 4.1
+    },
+    {
+     "period": "2022",
+     "value": 2.166
+    },
+    {
+     "period": "2023",
+     "value": 2.3
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2021-11",
+   "label": "2021 Q4 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2021",
+     "value": 4.8883
+    },
+    {
+     "period": "2022",
+     "value": 2.4135
+    },
+    {
+     "period": "2023",
+     "value": 2.2
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2022-02",
+   "label": "2022 Q1 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2022",
+     "value": 3.1442
+    },
+    {
+     "period": "2023",
+     "value": 2.2
+    },
+    {
+     "period": "2024",
+     "value": 2.2
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2022-05",
+   "label": "2022 Q2 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2022",
+     "value": 4.9854
+    },
+    {
+     "period": "2023",
+     "value": 2.5326
+    },
+    {
+     "period": "2024",
+     "value": 2.2
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2022-08",
+   "label": "2022 Q3 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2022",
+     "value": 5.7545
+    },
+    {
+     "period": "2023",
+     "value": 2.7545
+    },
+    {
+     "period": "2024",
+     "value": 2.2875
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2022-11",
+   "label": "2022 Q4 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2022",
+     "value": 5.8945
+    },
+    {
+     "period": "2023",
+     "value": 2.9038
+    },
+    {
+     "period": "2024",
+     "value": 2.2766
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2023-02",
+   "label": "2023 Q1 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2023",
+     "value": 2.8246
+    },
+    {
+     "period": "2024",
+     "value": 2.2388
+    },
+    {
+     "period": "2025",
+     "value": 2.1757
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2023-05",
+   "label": "2023 Q2 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2023",
+     "value": 3.3724
+    },
+    {
+     "period": "2024",
+     "value": 2.4
+    },
+    {
+     "period": "2025",
+     "value": 2.1117
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2023-08",
+   "label": "2023 Q3 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2023",
+     "value": 3.0123
+    },
+    {
+     "period": "2024",
+     "value": 2.4328
+    },
+    {
+     "period": "2025",
+     "value": 2.1617
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2023-11",
+   "label": "2023 Q4 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2023",
+     "value": 3.1115
+    },
+    {
+     "period": "2024",
+     "value": 2.4
+    },
+    {
+     "period": "2025",
+     "value": 2.1256
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2024-02",
+   "label": "2024 Q1 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2024",
+     "value": 2.0948
+    },
+    {
+     "period": "2025",
+     "value": 2.0007
+    },
+    {
+     "period": "2026",
+     "value": 2.0101
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2024-05",
+   "label": "2024 Q2 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2024",
+     "value": 2.7742
+    },
+    {
+     "period": "2025",
+     "value": 2.2
+    },
+    {
+     "period": "2026",
+     "value": 2.1
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2024-08",
+   "label": "2024 Q3 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2024",
+     "value": 2.5511
+    },
+    {
+     "period": "2025",
+     "value": 2.1
+    },
+    {
+     "period": "2026",
+     "value": 2.1
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2024-11",
+   "label": "2024 Q4 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2024",
+     "value": 2.3651
+    },
+    {
+     "period": "2025",
+     "value": 2.1615
+    },
+    {
+     "period": "2026",
+     "value": 2.1
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2025-02",
+   "label": "2025 Q1 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2025",
+     "value": 2.4333
+    },
+    {
+     "period": "2026",
+     "value": 2.3
+    },
+    {
+     "period": "2027",
+     "value": 2.0
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2025-05",
+   "label": "2025 Q2 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2025",
+     "value": 3.1995
+    },
+    {
+     "period": "2026",
+     "value": 2.4993
+    },
+    {
+     "period": "2027",
+     "value": 2.1
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2025-08",
+   "label": "2025 Q3 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2025",
+     "value": 2.8867
+    },
+    {
+     "period": "2026",
+     "value": 2.4
+    },
+    {
+     "period": "2027",
+     "value": 2.086
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2025-11",
+   "label": "2025 Q4 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2025",
+     "value": 2.8
+    },
+    {
+     "period": "2026",
+     "value": 2.6125
+    },
+    {
+     "period": "2027",
+     "value": 2.238
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2026-02",
+   "label": "2026 Q1 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2026",
+     "value": 2.682
+    },
+    {
+     "period": "2027",
+     "value": 2.3
+    },
+    {
+     "period": "2028",
+     "value": 2.162
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2026-05",
+   "label": "2026 Q2 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2026",
+     "value": 3.6
+    },
+    {
+     "period": "2027",
+     "value": 2.3173
+    },
+    {
+     "period": "2028",
+     "value": 2.1719
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2026-08",
+   "label": "2026 Q3 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2026",
+     "value": 3.6067
+    },
+    {
+     "period": "2027",
+     "value": 2.3
+    },
+    {
+     "period": "2028",
+     "value": 2.1239
+    }
+   ],
+   "base": null
+  },
+  {
+   "id": "2026-11",
+   "label": "2026 Q4 survey",
+   "publisher": "Survey of Professional Forecasters",
+   "source": "spf",
+   "values": [
+    {
+     "period": "2026",
+     "value": 3.6741
+    },
+    {
+     "period": "2027",
+     "value": 2.3707
+    },
+    {
+     "period": "2028",
+     "value": 2.1637
+    }
+   ],
+   "base": null
+  }
+ ],
+ "latest_vintage": "2026-11",
+ "summary": {
+  "horizon": "the following calendar year",
+  "n_forecasts": 52,
+  "mean_abs_difference": 0.817,
+  "excluded_periods": [
+   "2020",
+   "2021"
+  ],
+  "since": "2010-02"
+ },
+ "reproduction_check": null,
+ "source_files": [
+  {
+   "name": "medianLevel.xlsx (Philadelphia Fed SPF)",
+   "sha256": "400b5f34fc6c749031f929c6809115e773ece6cc4afa9d479b097585892f593e",
+   "publication": "Survey of Professional Forecasters, median forecasts"
+  }
+ ],
+ "licence": "Federal Reserve Bank of Philadelphia; terms of use not read (shown on the page, not in the all-data downloads)",
+ "content_hash": "sha256:67e5f108b136b35ca6147919740cca015d002815d641f7885d3d30c2203e2726",
+ "generated_at": "2026-12-18T08:15:19Z"
+}

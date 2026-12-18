@@ -104,19 +104,20 @@ def check_schema(
 def check_us_schema(
     data_dir: Path = US_PUBLIC_DATA, validators: dict | None = None
 ) -> list[str]:
-    """The US files (public/data/us) against their schemas."""
+    """The US public-finances files (public/data/us) against their schemas."""
     errors = []
     validators = {} if validators is None else validators
     for path in sorted(data_dir.rglob("*")):
         if path.is_dir():
             continue
         rel = path.relative_to(data_dir)
-        name = US_SCHEMA_FOR.get(rel.as_posix()) or (
-            DIR_SCHEMA.get(rel.parts[0]) if len(rel.parts) == 2 else None
-        )
-        if path.suffix != ".json" or name is None:
-            errors.append(f"{rel}: no schema for this file")
+        # Only the public-finances files: every other US file belongs to
+        # country-diagnostic-data us-validate (schemas/us)
+        if rel.as_posix() not in US_SCHEMA_FOR and not (
+            rel.parts[0] == "vintages" and rel.stem.startswith("deficit")
+        ):
             continue
+        name = US_SCHEMA_FOR.get(rel.as_posix()) or "vintages"
         v = validators.setdefault(name, _schema(name))
         for e in sorted(
             v.iter_errors(json.loads(path.read_text())),

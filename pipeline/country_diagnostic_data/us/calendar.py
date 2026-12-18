@@ -1,0 +1,449 @@
+"""US release calendar (PLAN-US.md section 11), in Eastern time.
+
+Sources, each parsed on every run (a failing source is reported in
+``source_status`` and the run goes on):
+
+- BLS: the per-release schedule pages (``www.bls.gov/schedule/news_release/
+  <code>.htm``), which answer a script that identifies itself and already
+  list the next year's dates. (``bls.ics`` also answers, but ends with the
+  current year.)
+- Census: the economic indicator calendar list view; each row's hidden id
+  ``AYYYYMMDDHHMM`` encodes the date and time.
+- BEA: the full schedule page. It gives month and day but no year and shows
+  only the current year, so its rows are dated in the current year and the
+  next year's releases appear once BEA posts them.
+- FOMC: the meeting calendar; the statement comes at 2:00 pm on the
+  meeting's last day, and meetings marked * carry projections.
+- Hand-entered: ``pipeline/config/us/release_dates.yaml`` (SSA, IRS, USDA,
+  HHS, CBO), with a note when no date is announced.
+"""
+
+from __future__ import annotations
+
+import html
+import re
+from datetime import date, datetime, time, timedelta, timezone
+from zoneinfo import ZoneInfo
+
+import yaml
+
+from .paths import US_RELEASE_DATES_FILE
+
+ET = ZoneInfo("America/New_York")
+PAST_DAYS = 21
+AHEAD_DAYS = 45
+MONTHS = [
+    "January", "February", "March", "April", "May", "June", "July",
+    "August", "September", "October", "November", "December",
+]  # fmt: skip
+
+BLS_PAGE = "https://www.bls.gov/schedule/news_release/{code}.htm"
+BLS_RELEASES = [
+    {"code": "cpi", "label": "Consumer Price Index", "tabs": ["prices", "households"], "series": ["cpi", "cpi_sa", "core_cpi", "cpi_services_less_energy", "cpi_core_goods", "cpi_shelter", "cpi_food_home", "cpi_food_away", "cpi_energy", "cpi_gasoline", "cpi_electricity", "cpi_rent", "cpi_medical", "cpi_used_cars", "cpi_w", "c_cpi_u", "cpi_northeast", "cpi_midwest", "cpi_south", "cpi_west"]},
+    {"code": "realer", "label": "Real Earnings", "tabs": ["pay"], "series": ["real_ahe"]},
+    {"code": "empsit", "label": "Employment Situation", "tabs": ["jobs", "pay"], "series": ["payrolls", "epop_prime", "unemp_rate", "u6", "unemp_youth", "unemp_black", "lt_unemp_share", "unemp_level", "lfpr", "lfpr_prime", "pter", "ahe", "ahe_pns"]},
+    {"code": "jolts", "label": "Job Openings and Labor Turnover Survey", "tabs": ["jobs"], "series": ["openings", "openings_rate", "quits_rate", "layoffs_rate", "v_u"]},
+    {"code": "ppi", "label": "Producer Price Index", "tabs": ["prices"], "series": ["ppi_final_demand", "ppi_core"]},
+    {"code": "ximpim", "label": "Import and Export Price Indexes", "tabs": ["prices"], "series": ["import_prices"]},
+    {"code": "eci", "label": "Employment Cost Index", "tabs": ["pay"], "series": ["eci_wages", "eci_comp"]},
+    {"code": "prod2", "label": "Productivity and Costs", "tabs": ["pay"], "series": ["productivity", "ulc"]},
+    {"code": "wkyeng", "label": "Usual Weekly Earnings", "tabs": ["pay"], "series": ["median_weekly", "real_median_weekly"]},
+]  # fmt: skip
+
+CENSUS_PAGE = "https://www.census.gov/economic-indicators/calendar-listview.html"
+CENSUS_RELEASES = {
+    "Advance Monthly Sales for Retail and Food Services": {"label": "Retail sales", "tabs": ["growth"], "series": ["retail_sales"]},
+    "New Residential Construction": {"label": "Housing starts", "tabs": ["money_housing"], "series": ["housing_starts"]},
+    "New Residential Sales": {"label": "New home sales", "tabs": ["money_housing"], "series": ["new_home_sales"]},
+    "Business Formation Statistics": {"label": "Business formation", "tabs": ["growth"], "series": ["business_apps", "business_apps_hp"]},
+}  # fmt: skip
+KEYED = {"retail_sales", "housing_starts", "new_home_sales"}
+
+BEA_PAGE = "https://www.bea.gov/news/schedule/full"
+BEA_RELEASES = [
+    {"match": "Personal Income and Outlays", "label": "Personal income and outlays", "tabs": ["prices", "pay", "growth"], "series": ["pce_price", "core_pce", "rdpi_pc", "saving_rate", "real_pce"]},
+    {"match": "GDP", "label": "Gross domestic product", "tabs": ["growth"], "series": ["gdp_saar", "gdp_level", "gdi_real", "gdp_pc", "nonres_inv", "res_inv", "ngdp"]},
+    {"match": "Gross Domestic Product", "label": "Gross domestic product", "tabs": ["growth"], "series": ["gdp_saar", "gdp_level", "gdi_real", "gdp_pc", "nonres_inv", "res_inv", "ngdp"]},
+]  # fmt: skip
+
+FOMC_PAGE = "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+FOMC_SERIES = ["fed_target_lower", "fed_target_upper", "fed_funds"]
+
+
+def _slug(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+
+
+def release_id(r: dict) -> str:
+    return f"{_slug(r['publisher'])}-{_slug(r['label'])}-{r['date']}"
+
+
+def _clean(text: str) -> str:
+    return re.sub(r"\s+", " ", html.unescape(text)).strip()
+
+
+def _hhmm(text: str) -> str | None:
+    m = re.match(r"(\d{1,2}):(\d{2})\s*([AP]M)", text.strip(), re.I)
+    if not m:
+        return None
+    h = int(m.group(1)) % 12 + (12 if m.group(3).upper() == "PM" else 0)
+    return f"{h:02d}:{m.group(2)}"
+
+
+def _release(
+    publisher, label, title, d, t, tabs, series, source, provisional=False
+) -> dict:
+    r = {
+        "date": d,
+        "time": t,
+        "label": label,
+        "title": title,
+        "publisher": publisher,
+        "tabs": tabs,
+        "series": series,
+        "provisional": provisional,
+        "source": source,
+    }
+    r["id"] = release_id(r)
+    return r
+
+
+def parse_bls_page(text: str, spec: dict) -> list[dict]:
+    out = []
+    for ref, when, at in re.findall(
+        r"<tr[^>]*>\s*<td>([^<]+)</td>\s*<td>([^<]+)</td>\s*<td>([^<]+)</td>", text
+    ):
+        try:
+            d = datetime.strptime(when.strip().replace(".", ""), "%b %d, %Y").date()
+        except ValueError:
+            try:
+                d = datetime.strptime(when.strip(), "%B %d, %Y").date()
+            except ValueError:
+                continue
+        out.append(
+            _release(
+                "BLS",
+                spec["label"],
+                f"{spec['label']}: {_clean(ref)}",
+                d.isoformat(),
+                _hhmm(at),
+                spec["tabs"],
+                spec["series"],
+                BLS_PAGE.format(code=spec["code"]),
+            )
+        )
+    return out
+
+
+def parse_census(text: str) -> list[dict]:
+    out = []
+    for row in re.findall(r"<tr[^>]*>(.*?)</tr>", text, re.S):
+        link = re.search(r"<a[^>]*>([^<]+)</a>", row)
+        stamp = re.search(r"A(\d{12})", row)
+        cells = [_clean(c) for c in re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)]
+        if not link or not stamp:
+            continue
+        name = _clean(link.group(1))
+        spec = next((v for k, v in CENSUS_RELEASES.items() if name.startswith(k)), None)
+        if spec is None:
+            continue
+        s = stamp.group(1)
+        ref = cells[3] if len(cells) > 3 else ""
+        out.append(
+            _release(
+                "Census Bureau",
+                spec["label"],
+                f"{name}: {re.sub(r'<[^>]+>', '', ref)}".strip(": "),
+                f"{s[:4]}-{s[4:6]}-{s[6:8]}",
+                f"{s[8:10]}:{s[10:12]}",
+                spec["tabs"],
+                spec["series"],
+                CENSUS_PAGE,
+            )
+        )
+    return out
+
+
+def parse_bea(text: str, year: int) -> list[dict]:
+    out = []
+    rows = re.findall(
+        r'release-date">([^<]+)</div>\s*<small[^>]*>([^<]+)</small>.*?release-title[^>]*>([^<]+)<',
+        text,
+        re.S,
+    )
+    for day, at, title in rows:
+        title = _clean(title)
+        spec = next((b for b in BEA_RELEASES if title.startswith(b["match"])), None)
+        if spec is None:
+            continue
+        try:
+            d = datetime.strptime(f"{_clean(day)} {year}", "%B %d %Y").date()
+        except ValueError:
+            continue
+        out.append(
+            _release(
+                "BEA",
+                spec["label"],
+                title,
+                d.isoformat(),
+                _hhmm(at),
+                spec["tabs"],
+                spec["series"],
+                BEA_PAGE,
+            )
+        )
+    return out
+
+
+def parse_fomc(text: str) -> list[dict]:
+    heads = sorted(
+        (m.start(), int(m.group(1)))
+        for m in re.finditer(r"(\d{4}) FOMC Meetings", text)
+    )
+    out = []
+    for i, (start, year) in enumerate(heads):
+        end = heads[i + 1][0] if i + 1 < len(heads) else len(text)
+        section = text[start:end]
+        for month, days in re.findall(
+            r"fomc-meeting__month[^>]*><strong>([^<]+)</strong>.*?fomc-meeting__date[^>]*>([^<]+)<",
+            section,
+            re.S,
+        ):
+            days = _clean(days)
+            m = re.match(r"(\d{1,2})(?:-(\d{1,2}))?(\*)?$", days)
+            if not m:
+                continue  # notation votes and unscheduled meetings
+            last_month = month.split("/")[-1].strip()
+            names = [n for n in MONTHS if n.startswith(last_month[:3])]
+            if not names:
+                continue
+            day = int(m.group(2) or m.group(1))
+            d = date(year, MONTHS.index(names[0]) + 1, day)
+            sep = bool(m.group(3))
+            out.append(
+                _release(
+                    "Federal Reserve",
+                    "FOMC statement" + (" and projections" if sep else ""),
+                    f"FOMC meeting, {month} {days.rstrip('*')} {year}"
+                    + (" (with the Summary of Economic Projections)" if sep else ""),
+                    d.isoformat(),
+                    "14:00",
+                    ["money_housing"],
+                    FOMC_SERIES,
+                    FOMC_PAGE,
+                )
+            )
+    return out
+
+
+def hand_entered(path=US_RELEASE_DATES_FILE) -> tuple[list[dict], list[dict]]:
+    cfg = yaml.safe_load(path.read_text()) or {}
+    releases, notes = [], []
+    for item in cfg.get("releases", []):
+        dates = item.get("dates") or []
+        for d in dates:
+            when = d["date"] if isinstance(d, dict) else d
+            at = d.get("time") if isinstance(d, dict) else None
+            releases.append(
+                _release(
+                    item["publisher"],
+                    item["label"],
+                    item["label"],
+                    str(when),
+                    at,
+                    item["tabs"],
+                    item["series"],
+                    item["source"],
+                )
+            )
+        notes.append(
+            {
+                "publisher": item["publisher"],
+                "label": item["label"],
+                "source": item["source"],
+                "checked": str(item["checked"]),
+                "next_date": None,
+                "dates_in_window": 0,
+                "note": item.get("note"),
+                "maintainer_note": item.get("maintainer_note"),
+            }
+        )
+    return releases, notes
+
+
+def build_calendar(fetcher, today: date, previous: dict | None = None) -> dict:
+    start, end = today - timedelta(days=PAST_DAYS), today + timedelta(days=AHEAD_DAYS)
+    status: dict[str, str] = {}
+    releases: list[dict] = []
+
+    def take(name: str, fn):
+        try:
+            got = fn()
+            releases.extend(got)
+            status[name] = "ok" if got else "no releases found"
+        except Exception as error:  # noqa: BLE001 - one calendar must not stop the run
+            status[name] = f"failed: {type(error).__name__}: {str(error)[:160]}"
+
+    def bls_all():
+        out = []
+        for spec in BLS_RELEASES:
+            out += parse_bls_page(
+                fetcher.get_text(BLS_PAGE.format(code=spec["code"]), max_age=24 * 3600),
+                spec,
+            )
+        return out
+
+    take("bls", bls_all)
+    take(
+        "census", lambda: parse_census(fetcher.get_text(CENSUS_PAGE, max_age=24 * 3600))
+    )
+    take(
+        "bea",
+        lambda: parse_bea(fetcher.get_text(BEA_PAGE, max_age=24 * 3600), today.year),
+    )
+    take("fomc", lambda: parse_fomc(fetcher.get_text(FOMC_PAGE, max_age=24 * 3600)))
+    hand, hand_notes = hand_entered()
+    releases.extend(hand)
+    # a failed source keeps its releases from the previous calendar
+    for name, st in status.items():
+        if st.startswith("failed") and previous:
+            pub = {
+                "bls": "BLS",
+                "census": "Census Bureau",
+                "bea": "BEA",
+                "fomc": "Federal Reserve",
+            }[name]
+            releases.extend(
+                r for r in previous.get("releases", []) if r["publisher"] == pub
+            )
+    for r in releases:
+        if (
+            r["publisher"] == "Census Bureau"
+            and set(r["series"]) <= KEYED
+            and r["series"]
+        ):
+            r["tracked"] = False
+            r["note"] = "Not tracked (no Census API key)"
+    unique = {}
+    for r in releases:
+        if start.isoformat() <= r["date"] <= end.isoformat():
+            unique[r["id"]] = r
+    for n in hand_notes:
+        n["dates_in_window"] = sum(
+            1 for r in unique.values() if r["label"] == n["label"]
+        )
+    if not any(
+        r["publisher"] == "BEA" and r["date"] > today.isoformat()
+        for r in unique.values()
+    ):
+        status["bea_note"] = (
+            "BEA's schedule page lists only the current year; next year's dates appear when BEA posts them."
+        )
+    return {
+        "today": today.isoformat(),
+        "from": start.isoformat(),
+        "to": end.isoformat(),
+        "timezone": "America/New_York",
+        "source_status": status,
+        "hand_entered": hand_notes,
+        "releases": sorted(
+            unique.values(), key=lambda r: (r["date"], r["time"] or "99", r["id"])
+        ),
+    }
+
+
+def release_datetime(r: dict) -> datetime:
+    d = date.fromisoformat(r["date"])
+    hh, mm = (int(x) for x in (r.get("time") or "23:59").split(":"))
+    return datetime.combine(d, time(hh, mm), ET)
+
+
+def _stamp(when: datetime) -> str:
+    return when.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def series_releases(calendar: dict | None, today: date) -> dict[str, dict]:
+    """{series id: {last_release, next_release}} from the calendar."""
+    out: dict[str, dict] = {}
+    for r in sorted((calendar or {}).get("releases", []), key=lambda r: r["date"]):
+        for sid in r.get("series") or []:
+            cur = out.setdefault(sid, {"last_release": None, "next_release": None})
+            if r["date"] <= today.isoformat():
+                cur["last_release"] = r["date"]
+            elif cur["next_release"] is None:
+                cur["next_release"] = r["date"]
+    return out
+
+
+def _reflected(r: dict, payloads: dict) -> tuple[str, datetime | None] | None:
+    released_at = release_datetime(r)
+    for sid in r.get("series") or []:
+        p = payloads.get(sid) or {}
+        fetched = p.get("fetched_at")
+        changed = (
+            datetime.fromisoformat(fetched.replace("Z", "+00:00")) if fetched else None
+        )
+        if changed and changed >= released_at:
+            return f"{sid}: data changed after the release ({_stamp(changed)})", changed
+        if r["publisher"] == "Federal Reserve":
+            through = p.get("data_through") or ""
+            if through >= r["date"][:7]:
+                return f"{sid}: data through {through}", None
+    return None
+
+
+def assign_status(
+    calendar: dict, payloads: dict, now: datetime, previous: dict | None = None
+) -> dict:
+    """upcoming | in_dashboard | awaiting, as for the UK. Releases not tracked
+    (no key) and hand-entered ones carry no 24-hour alert."""
+    before = {r["id"]: r for r in (previous or {}).get("releases") or [] if r.get("id")}
+    for r in calendar["releases"]:
+        tracked = r.get("tracked", True) and bool(r.get("series"))
+        r["alert_after_hours"] = 24 if tracked else None
+        if release_datetime(r) > now:
+            r.update(status="upcoming", reflected_at=None, reflected_by=None)
+            continue
+        if not tracked:
+            r.update(status="not_tracked", reflected_at=None, reflected_by=None)
+            continue
+        found = _reflected(r, payloads)
+        old = before.get(r["id"]) or {}
+        if found or old.get("status") == "in_dashboard":
+            how, when = found or (old.get("reflected_by"), None)
+            kept = old.get("status") == "in_dashboard" and old.get("reflected_at")
+            r.update(
+                status="in_dashboard",
+                reflected_at=kept or _stamp(when or now),
+                reflected_by=how,
+            )
+        else:
+            r.update(status="awaiting", reflected_at=None, reflected_by=None)
+    return calendar
+
+
+def latest_and_next(calendar: dict | None) -> tuple[dict | None, dict | None]:
+    releases = (calendar or {}).get("releases") or []
+    done = [r for r in releases if r.get("status") == "in_dashboard"]
+    ahead = [r for r in releases if r.get("status") == "upcoming"]
+    latest = max(done, key=release_datetime, default=None)
+    nxt = min(ahead, key=release_datetime, default=None)
+    return (
+        {k: latest[k] for k in ("label", "publisher", "date", "series")}
+        if latest
+        else None,
+        {k: nxt[k] for k in ("label", "publisher", "date", "time")} if nxt else None,
+    )
+
+
+def awaiting_overdue(calendar: dict | None, now: datetime) -> list[dict]:
+    out = []
+    for r in (calendar or {}).get("releases") or []:
+        hours = r.get("alert_after_hours")
+        if (
+            r.get("status") not in ("in_dashboard", "not_tracked")
+            and hours is not None
+            and release_datetime(r) + timedelta(hours=hours) < now
+        ):
+            out.append(r)
+    return out

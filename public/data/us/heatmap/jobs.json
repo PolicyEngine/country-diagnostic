@@ -1,0 +1,2522 @@
+{
+ "tab": "jobs",
+ "label": "Jobs",
+ "baseline": {
+  "start": "2016-01",
+  "end": "2019-12",
+  "window": "2016-19",
+  "sd_ddof": 1,
+  "min_observations": {
+   "M": 24,
+   "Q": 8
+  },
+  "clamp": 3.0
+ },
+ "baseline_windows": {
+  "2016-19": {
+   "start": "2016-01",
+   "end": "2019-12"
+  },
+  "2015-19": {
+   "start": "2015-01",
+   "end": "2019-12"
+  },
+  "2010-19": {
+   "start": "2010-01",
+   "end": "2019-12"
+  }
+ },
+ "columns": [
+  "2025-12",
+  "2026-01",
+  "2026-02",
+  "2026-03",
+  "2026-04",
+  "2026-05",
+  "2026-06",
+  "2026-07",
+  "2026-08",
+  "2026-09",
+  "2026-10",
+  "2026-11"
+ ],
+ "groups": [
+  {
+   "id": "employment",
+   "label": "Employment",
+   "rows": [
+    {
+     "series": "payrolls",
+     "label": "Nonfarm payroll employment, 12-month change",
+     "short_label": "Payrolls",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "pct_change_12m",
+     "transform_label": "Percentage change on a year earlier",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-11",
+      "label": null,
+      "name": "November 2026",
+      "column": "2026-11",
+      "value": 0.4796,
+      "z": -5.44
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 1.5681,
+      "sd": 0.1814,
+      "n": 48,
+      "short": false,
+      "sd_floor": 0.2
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 1.5681,
+       "sd": 0.1814,
+       "n": 48,
+       "short": false,
+       "sd_floor": 0.2,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 1.669,
+       "sd": 0.2642,
+       "n": 60,
+       "short": false,
+       "sd_floor": 0.2,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 1.4062,
+       "sd": 0.8557,
+       "n": 120,
+       "short": false,
+       "sd_floor": 0.2,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-12-04",
+      "next_release": "2027-01-08"
+     },
+     "data_through": "2026-11",
+     "data_through_label": "November 2026",
+     "source": {
+      "publisher": "BLS",
+      "dataset": "CES",
+      "series_id": "CES0000000001"
+     },
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": null,
+       "value": 0.0733,
+       "z": -7.47
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": 0.2047,
+       "z": -6.82
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": 0.0796,
+       "z": -7.44
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": 0.1724,
+       "z": -6.98
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": 0.1975,
+       "z": -6.85
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": 0.229,
+       "z": -6.7
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": 0.2612,
+       "z": -6.53
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": 0.2145,
+       "z": -6.77
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": 0.3761,
+       "z": -5.96
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": 0.3299,
+       "z": -6.19
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": null,
+       "value": 0.5094,
+       "z": -5.29
+      },
+      {
+       "period": "2026-11",
+       "source_period": "2026-11",
+       "label": null,
+       "value": 0.4796,
+       "z": -5.44
+      }
+     ]
+    },
+    {
+     "series": "epop_prime",
+     "label": "Employment-population ratio, 25-54",
+     "short_label": "Prime-age employment",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-11",
+      "label": null,
+      "name": "November 2026",
+      "column": "2026-11",
+      "value": 80.7,
+      "z": 2.17
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 78.9667,
+      "sd": 0.7982,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 78.9667,
+       "sd": 0.7982,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 78.62,
+       "sd": 0.9995,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 77.1642,
+       "sd": 1.6808,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-12-04",
+      "next_release": "2027-01-08"
+     },
+     "data_through": "2026-11",
+     "data_through_label": "November 2026",
+     "source": {
+      "publisher": "BLS",
+      "dataset": "CPS",
+      "series_id": "LNS12300060"
+     },
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": null,
+       "value": 80.7,
+       "z": 2.17
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": 80.8,
+       "z": 2.3
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": 80.7,
+       "z": 2.17
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": 80.7,
+       "z": 2.17
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": 80.7,
+       "z": 2.17
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": 80.8,
+       "z": 2.3
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": 80.2,
+       "z": 1.55
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": 80.4,
+       "z": 1.8
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": 80.4,
+       "z": 1.8
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": 80.7,
+       "z": 2.17
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": null,
+       "value": 80.7,
+       "z": 2.17
+      },
+      {
+       "period": "2026-11",
+       "source_period": "2026-11",
+       "label": null,
+       "value": 80.7,
+       "z": 2.17
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "unemployment",
+   "label": "Unemployment",
+   "rows": [
+    {
+     "series": "unemp_rate",
+     "label": "Unemployment rate, 16+",
+     "short_label": "Unemployment",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-11",
+      "label": null,
+      "name": "November 2026",
+      "column": "2026-11",
+      "value": 4.0,
+      "z": -0.41
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 4.2,
+      "sd": 0.4851,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 4.2,
+       "sd": 0.4851,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 4.415,
+       "sd": 0.6219,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 6.2208,
+       "sd": 2.0614,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-12-04",
+      "next_release": "2027-01-08"
+     },
+     "data_through": "2026-11",
+     "data_through_label": "November 2026",
+     "source": {
+      "publisher": "BLS",
+      "dataset": "CPS",
+      "series_id": "LNS14000000"
+     },
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": null,
+       "value": 4.4,
+       "z": 0.41
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": 4.3,
+       "z": 0.21
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": 4.4,
+       "z": 0.41
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": 4.3,
+       "z": 0.21
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": 4.3,
+       "z": 0.21
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": 4.3,
+       "z": 0.21
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": 4.2,
+       "z": 0.0
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": 4.1,
+       "z": -0.21
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": 4.1,
+       "z": -0.21
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": 4.2,
+       "z": 0.0
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": null,
+       "value": 4.1,
+       "z": -0.21
+      },
+      {
+       "period": "2026-11",
+       "source_period": "2026-11",
+       "label": null,
+       "value": 4.0,
+       "z": -0.41
+      }
+     ]
+    },
+    {
+     "series": "u6",
+     "label": "U-6: unemployed, marginally attached and part-time for economic reasons",
+     "short_label": "U-6",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-11",
+      "label": null,
+      "name": "November 2026",
+      "column": "2026-11",
+      "value": 7.5,
+      "z": -0.77
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 8.2542,
+      "sd": 0.9804,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 8.2542,
+       "sd": 0.9804,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 8.6933,
+       "sd": 1.2626,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 11.665,
+       "sd": 3.3359,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-12-04",
+      "next_release": "2027-01-08"
+     },
+     "data_through": "2026-11",
+     "data_through_label": "November 2026",
+     "source": {
+      "publisher": "BLS",
+      "dataset": "CPS",
+      "series_id": "LNS13327709"
+     },
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": null,
+       "value": 8.4,
+       "z": 0.15
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": 8.1,
+       "z": -0.16
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": 7.9,
+       "z": -0.36
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": 8.0,
+       "z": -0.26
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": 8.2,
+       "z": -0.06
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": 8.1,
+       "z": -0.16
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": 7.9,
+       "z": -0.36
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": 7.9,
+       "z": -0.36
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": 7.7,
+       "z": -0.57
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": 7.6,
+       "z": -0.67
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": null,
+       "value": 7.9,
+       "z": -0.36
+      },
+      {
+       "period": "2026-11",
+       "source_period": "2026-11",
+       "label": null,
+       "value": 7.5,
+       "z": -0.77
+      }
+     ]
+    },
+    {
+     "series": "unemp_youth",
+     "label": "Unemployment rate, 16-24",
+     "short_label": "Youth unemployment",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-11",
+      "label": null,
+      "name": "November 2026",
+      "column": "2026-11",
+      "value": 9.3,
+      "z": 0.15
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 9.1667,
+      "sd": 0.8804,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 9.1667,
+       "sd": 0.8804,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 9.6567,
+       "sd": 1.2813,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 12.9142,
+       "sd": 3.6328,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-12-04",
+      "next_release": "2027-01-08"
+     },
+     "data_through": "2026-11",
+     "data_through_label": "November 2026",
+     "source": {
+      "publisher": "BLS",
+      "dataset": "CPS",
+      "series_id": "LNS14024887"
+     },
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": null,
+       "value": 10.4,
+       "z": 1.4
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": 8.9,
+       "z": -0.3
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": 9.5,
+       "z": 0.38
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": 8.5,
+       "z": -0.76
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": 9.5,
+       "z": 0.38
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": 9.4,
+       "z": 0.26
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": 9.2,
+       "z": 0.04
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": 8.5,
+       "z": -0.76
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": 9.1,
+       "z": -0.08
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": 9.9,
+       "z": 0.83
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": null,
+       "value": 9.3,
+       "z": 0.15
+      },
+      {
+       "period": "2026-11",
+       "source_period": "2026-11",
+       "label": null,
+       "value": 9.3,
+       "z": 0.15
+      }
+     ]
+    },
+    {
+     "series": "unemp_black",
+     "label": "Unemployment rate, Black or African American",
+     "short_label": "Black unemployment",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-11",
+      "label": null,
+      "name": "November 2026",
+      "column": "2026-11",
+      "value": 6.4,
+      "z": -0.69
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 7.1104,
+      "sd": 1.0263,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 7.1104,
+       "sd": 1.0263,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 7.6,
+       "sd": 1.3675,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 10.8017,
+       "sd": 3.5939,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-12-04",
+      "next_release": "2027-01-08"
+     },
+     "data_through": "2026-11",
+     "data_through_label": "November 2026",
+     "source": {
+      "publisher": "BLS",
+      "dataset": "CPS",
+      "series_id": "LNS14000006"
+     },
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": null,
+       "value": 7.5,
+       "z": 0.38
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": 7.3,
+       "z": 0.18
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": 7.7,
+       "z": 0.57
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": 7.1,
+       "z": -0.01
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": 7.3,
+       "z": 0.18
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": 6.6,
+       "z": -0.5
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": 6.6,
+       "z": -0.5
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": 6.3,
+       "z": -0.79
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": 6.0,
+       "z": -1.08
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": 7.0,
+       "z": -0.11
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": null,
+       "value": 6.6,
+       "z": -0.5
+      },
+      {
+       "period": "2026-11",
+       "source_period": "2026-11",
+       "label": null,
+       "value": 6.4,
+       "z": -0.69
+      }
+     ]
+    },
+    {
+     "series": "lt_unemp_share",
+     "label": "Unemployed 27 weeks or more, share of unemployed",
+     "short_label": "Long-term unemployed",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-11",
+      "label": null,
+      "name": "November 2026",
+      "column": "2026-11",
+      "value": 28.0,
+      "z": 2.19
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 23.1354,
+      "sd": 2.2198,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 23.1354,
+       "sd": 2.2198,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 24.0967,
+       "sd": 2.899,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 31.9742,
+       "sd": 8.6767,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-12-04",
+      "next_release": "2027-01-08"
+     },
+     "data_through": "2026-11",
+     "data_through_label": "November 2026",
+     "source": {
+      "publisher": "BLS",
+      "dataset": "CPS",
+      "series_id": "LNS13025703"
+     },
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": null,
+       "value": 26.0,
+       "z": 1.29
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": 24.7,
+       "z": 0.7
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": 25.3,
+       "z": 0.98
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": 25.4,
+       "z": 1.02
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": 25.3,
+       "z": 0.98
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": 27.5,
+       "z": 1.97
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": 27.3,
+       "z": 1.88
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": 25.5,
+       "z": 1.07
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": 27.0,
+       "z": 1.74
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": 27.1,
+       "z": 1.79
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": null,
+       "value": 27.6,
+       "z": 2.01
+      },
+      {
+       "period": "2026-11",
+       "source_period": "2026-11",
+       "label": null,
+       "value": 28.0,
+       "z": 2.19
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "participation",
+   "label": "Participation",
+   "rows": [
+    {
+     "series": "lfpr",
+     "label": "Labor force participation rate, 16+",
+     "short_label": "Participation",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-11",
+      "label": null,
+      "name": "November 2026",
+      "column": "2026-11",
+      "value": 61.8,
+      "z": -6.48
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 62.9083,
+      "sd": 0.1711,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 62.9083,
+       "sd": 0.1711,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 62.8583,
+       "sd": 0.1951,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 63.295,
+       "sd": 0.656,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-12-04",
+      "next_release": "2027-01-08"
+     },
+     "data_through": "2026-11",
+     "data_through_label": "November 2026",
+     "source": {
+      "publisher": "BLS",
+      "dataset": "CPS",
+      "series_id": "LNS11300000"
+     },
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": null,
+       "value": 62.4,
+       "z": -2.97
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": 62.1,
+       "z": -4.72
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": 62.0,
+       "z": -5.31
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": 61.9,
+       "z": -5.89
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": 61.8,
+       "z": -6.48
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": 61.8,
+       "z": -6.48
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": 61.5,
+       "z": -8.23
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": 61.4,
+       "z": -8.82
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": 61.6,
+       "z": -7.65
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": 61.8,
+       "z": -6.48
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": null,
+       "value": 61.9,
+       "z": -5.89
+      },
+      {
+       "period": "2026-11",
+       "source_period": "2026-11",
+       "label": null,
+       "value": 61.8,
+       "z": -6.48
+      }
+     ]
+    },
+    {
+     "series": "lfpr_prime",
+     "label": "Labor force participation rate, 25-54",
+     "short_label": "Prime-age participation",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-11",
+      "label": null,
+      "name": "November 2026",
+      "column": "2026-11",
+      "value": 83.5,
+      "z": 3.33
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 81.8792,
+      "sd": 0.4868,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 81.8792,
+       "sd": 0.4868,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 81.675,
+       "sd": 0.6019,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 81.5475,
+       "sd": 0.5549,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-12-04",
+      "next_release": "2027-01-08"
+     },
+     "data_through": "2026-11",
+     "data_through_label": "November 2026",
+     "source": {
+      "publisher": "BLS",
+      "dataset": "CPS",
+      "series_id": "LNS11300060"
+     },
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": null,
+       "value": 83.8,
+       "z": 3.95
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": 84.0,
+       "z": 4.36
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": 83.9,
+       "z": 4.15
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": 83.8,
+       "z": 3.95
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": 83.8,
+       "z": 3.95
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": 83.9,
+       "z": 4.15
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": 83.3,
+       "z": 2.92
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": 83.4,
+       "z": 3.12
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": 83.4,
+       "z": 3.12
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": 83.7,
+       "z": 3.74
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": null,
+       "value": 83.7,
+       "z": 3.74
+      },
+      {
+       "period": "2026-11",
+       "source_period": "2026-11",
+       "label": null,
+       "value": 83.5,
+       "z": 3.33
+      }
+     ]
+    },
+    {
+     "series": "pter",
+     "label": "Part-time for economic reasons, 12-month change",
+     "short_label": "Involuntary part-time",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "pct_change_12m",
+     "transform_label": "Percentage change on a year earlier",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-11",
+      "label": null,
+      "name": "November 2026",
+      "column": "2026-11",
+      "value": -18.7899,
+      "z": -2.06
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": -8.7181,
+      "sd": 4.8861,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": -8.7181,
+       "sd": 4.8861,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": -9.3049,
+       "sd": 4.7081,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": -6.6793,
+       "sd": 5.1251,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [
+      "No October 2025 figure (federal shutdown): BLS did not collect it, so the 12-month change for October 2026 cannot be computed."
+     ],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-12-04",
+      "next_release": "2027-01-08"
+     },
+     "data_through": "2026-11",
+     "data_through_label": "November 2026",
+     "source": {
+      "publisher": "BLS",
+      "dataset": "CPS",
+      "series_id": "LNS12032194"
+     },
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": null,
+       "value": 22.4719,
+       "z": 6.38
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": 8.8209,
+       "z": 3.59
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": -10.7049,
+       "z": -0.41
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": -5.743,
+       "z": 0.61
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": 5.4631,
+       "z": 2.9
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": 3.9144,
+       "z": 2.59
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": 4.6501,
+       "z": 2.74
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": 2.4525,
+       "z": 2.29
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": -7.6761,
+       "z": 0.21
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": -2.0244,
+       "z": 1.37
+      },
+      {
+       "period": "2026-10",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-11",
+       "source_period": "2026-11",
+       "label": null,
+       "value": -18.7899,
+       "z": -2.06
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tightness",
+   "label": "Tightness",
+   "rows": [
+    {
+     "series": "openings",
+     "label": "Job openings, 12-month change",
+     "short_label": "Job openings",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "pct_change_12m",
+     "transform_label": "Percentage change on a year earlier",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-10",
+      "label": null,
+      "name": "October 2026",
+      "column": "2026-10",
+      "value": 7.9358,
+      "z": 0.14
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 6.7933,
+      "sd": 7.9623,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 6.7933,
+       "sd": 7.9623,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 8.8377,
+       "sd": 8.9226,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 11.5166,
+       "sd": 9.7219,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-12-01",
+      "next_release": "2027-01-05"
+     },
+     "data_through": "2026-10",
+     "data_through_label": "October 2026",
+     "source": {
+      "publisher": "BLS",
+      "dataset": "JOLTS",
+      "series_id": "JTS000000000000000JOL"
+     },
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": null,
+       "value": -10.2125,
+       "z": -2.14
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": -2.5703,
+       "z": -1.18
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": -4.4187,
+       "z": -1.41
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": -0.935,
+       "z": -0.97
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": 6.8611,
+       "z": 0.01
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": 3.1053,
+       "z": -0.46
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": -0.3054,
+       "z": -0.89
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": 3.4702,
+       "z": -0.42
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": 3.9168,
+       "z": -0.36
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": 4.9658,
+       "z": -0.23
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": null,
+       "value": 7.9358,
+       "z": 0.14
+      },
+      {
+       "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    },
+    {
+     "series": "openings_rate",
+     "label": "Job openings rate",
+     "short_label": "Openings rate",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-10",
+      "label": null,
+      "name": "October 2026",
+      "column": "2026-10",
+      "value": 4.6,
+      "z": 1.06
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 4.2458,
+      "sd": 0.3332,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 4.2458,
+       "sd": 0.3332,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 4.1517,
+       "sd": 0.3582,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 3.4542,
+       "sd": 0.7958,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-12-01",
+      "next_release": "2027-01-05"
+     },
+     "data_through": "2026-10",
+     "data_through_label": "October 2026",
+     "source": {
+      "publisher": "BLS",
+      "dataset": "JOLTS",
+      "series_id": "JTS000000000000000JOR"
+     },
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": null,
+       "value": 4.0,
+       "z": -0.74
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": 4.4,
+       "z": 0.46
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": 4.2,
+       "z": -0.14
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": 4.2,
+       "z": -0.14
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": 4.6,
+       "z": 1.06
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": 4.5,
+       "z": 0.76
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": 4.3,
+       "z": 0.16
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": 4.4,
+       "z": 0.46
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": 4.3,
+       "z": 0.16
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": 4.5,
+       "z": 0.76
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": null,
+       "value": 4.6,
+       "z": 1.06
+      },
+      {
+       "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    },
+    {
+     "series": "quits_rate",
+     "label": "Quits rate",
+     "short_label": "Quits rate",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-10",
+      "label": null,
+      "name": "October 2026",
+      "column": "2026-10",
+      "value": 2.1,
+      "z": -0.97
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 2.2042,
+      "sd": 0.1071,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 2.2042,
+       "sd": 0.1071,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 2.1567,
+       "sd": 0.1382,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 1.8733,
+       "sd": 0.3209,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-12-01",
+      "next_release": "2027-01-05"
+     },
+     "data_through": "2026-10",
+     "data_through_label": "October 2026",
+     "source": {
+      "publisher": "BLS",
+      "dataset": "JOLTS",
+      "series_id": "JTS000000000000000QUR"
+     },
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": null,
+       "value": 2.0,
+       "z": -1.91
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": 2.0,
+       "z": -1.91
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": 1.9,
+       "z": -2.84
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": 2.0,
+       "z": -1.91
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": 1.9,
+       "z": -2.84
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": 2.0,
+       "z": -1.91
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": 2.0,
+       "z": -1.91
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": 1.9,
+       "z": -2.84
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": 1.9,
+       "z": -2.84
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": 2.2,
+       "z": -0.04
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": null,
+       "value": 2.1,
+       "z": -0.97
+      },
+      {
+       "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    },
+    {
+     "series": "layoffs_rate",
+     "label": "Layoffs and discharges rate",
+     "short_label": "Layoffs rate",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-10",
+      "label": null,
+      "name": "October 2026",
+      "column": "2026-10",
+      "value": 1.0,
+      "z": -3.83
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 1.2188,
+      "sd": 0.0571,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 1.2188,
+       "sd": 0.0571,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 1.23,
+       "sd": 0.0646,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 1.2875,
+       "sd": 0.1009,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-12-01",
+      "next_release": "2027-01-05"
+     },
+     "data_through": "2026-10",
+     "data_through_label": "October 2026",
+     "source": {
+      "publisher": "BLS",
+      "dataset": "JOLTS",
+      "series_id": "JTS000000000000000LDR"
+     },
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": null,
+       "value": 1.1,
+       "z": -2.08
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": 1.0,
+       "z": -3.83
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": 1.1,
+       "z": -2.08
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": 1.2,
+       "z": -0.33
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": 1.0,
+       "z": -3.83
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": 1.1,
+       "z": -2.08
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": 1.1,
+       "z": -2.08
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": 1.1,
+       "z": -2.08
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": 1.1,
+       "z": -2.08
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": 1.0,
+       "z": -3.83
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": null,
+       "value": 1.0,
+       "z": -3.83
+      },
+      {
+       "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    },
+    {
+     "series": "v_u",
+     "label": "Job openings per unemployed person",
+     "short_label": "Openings per unemployed",
+     "unit": "ratio",
+     "decimals": 2,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-10",
+      "label": null,
+      "name": "October 2026",
+      "column": "2026-10",
+      "value": 1.0949,
+      "z": 0.56
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 0.9886,
+      "sd": 0.1882,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 0.9886,
+       "sd": 0.1882,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 0.9254,
+       "sd": 0.212,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 0.6241,
+       "sd": 0.3458,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-12-01",
+      "next_release": "2027-01-05"
+     },
+     "data_through": "2026-10",
+     "data_through_label": "October 2026",
+     "source": {
+      "publisher": "PolicyEngine from BLS",
+      "dataset": "JOLTS and CPS",
+      "series_id": "JTS000000000000000JOL / LNS13000000"
+     },
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": null,
+       "value": 0.873,
+       "z": -0.61
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": 0.9826,
+       "z": -0.03
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": 0.9143,
+       "z": -0.39
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": 0.9514,
+       "z": -0.2
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": 1.0288,
+       "z": 0.21
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": 1.0315,
+       "z": 0.23
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": 1.0124,
+       "z": 0.13
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": 1.0606,
+       "z": 0.38
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": 1.0226,
+       "z": 0.18
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": 1.0585,
+       "z": 0.37
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": null,
+       "value": 1.0949,
+       "z": 0.56
+      },
+      {
+       "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "omitted_groups": [],
+ "not_yet_available": [],
+ "data_through": "November 2026",
+ "data_through_period": "2026-11",
+ "content_hash": "sha256:919ff57589f4590f1c82111d622f7b3c476ee69ce341854686ae74aaf17f47e6",
+ "generated_at": "2026-12-18T08:16:54Z"
+}

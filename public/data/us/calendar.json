@@ -1,0 +1,656 @@
+{
+ "today": "2026-12-18",
+ "from": "2026-11-27",
+ "to": "2027-02-01",
+ "timezone": "America/New_York",
+ "source_status": {
+  "bls": "ok",
+  "census": "ok",
+  "bea": "ok",
+  "fomc": "ok"
+ },
+ "hand_entered": [
+  {
+   "publisher": "Social Security Administration",
+   "label": "Social Security cost-of-living adjustment",
+   "source": "https://www.ssa.gov/cola/",
+   "checked": "2026-12-18",
+   "next_date": null,
+   "dates_in_window": 0,
+   "note": "SSA announces the COLA with the September CPI each October; the 2027 COLA (3.6%) follows from the July-September 2026 CPI-W. The next announcement is due in October 2027 with September 2027 CPI.",
+   "maintainer_note": "ssa.gov returns 403 to scripts. Check the announcement by hand and record it in this file once checked."
+  },
+  {
+   "publisher": "Internal Revenue Service",
+   "label": "Inflation adjustments for the next tax year (Revenue Procedure)",
+   "source": "https://www.irs.gov/newsroom",
+   "checked": "2026-12-18",
+   "next_date": null,
+   "dates_in_window": 0,
+   "note": "The IRS publishes next year's inflation-adjusted amounts in a Revenue Procedure each October or November; no date is announced in advance.",
+   "maintainer_note": "Add the date once the IRS announces the 2028 amounts."
+  },
+  {
+   "publisher": "US Department of Agriculture",
+   "label": "SNAP cost-of-living adjustments (effective 1 October)",
+   "source": "https://www.fns.usda.gov/snap/allotment/cola",
+   "checked": "2026-12-18",
+   "next_date": null,
+   "dates_in_window": 0,
+   "note": "USDA publishes the next fiscal year's maximum allotments each August, effective 1 October.",
+   "maintainer_note": "Add the FY2028 notice date when USDA posts it."
+  },
+  {
+   "publisher": "Department of Health and Human Services",
+   "label": "Poverty guidelines for the new year",
+   "source": "https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines",
+   "checked": "2026-12-18",
+   "next_date": null,
+   "dates_in_window": 0,
+   "note": "HHS publishes the year's poverty guidelines in January, after the December CPI; no date is announced in advance.",
+   "maintainer_note": "Add the 2027 date when the Federal Register notice is scheduled."
+  },
+  {
+   "publisher": "Congressional Budget Office",
+   "label": "Budget and Economic Outlook",
+   "source": "https://www.cbo.gov/about/products/major-recurring-reports",
+   "checked": "2026-12-18",
+   "next_date": null,
+   "dates_in_window": 0,
+   "note": "No date for CBO's next Budget and Economic Outlook had been announced when last checked on 18 December 2026; it usually appears in January or February.",
+   "maintainer_note": "cbo.gov returns 403 to scripts. Add the date by hand when CBO announces it."
+  }
+ ],
+ "releases": [
+  {
+   "date": "2026-12-01",
+   "time": "10:00",
+   "label": "Job Openings and Labor Turnover Survey",
+   "title": "Job Openings and Labor Turnover Survey: October 2026",
+   "publisher": "BLS",
+   "tabs": [
+    "jobs"
+   ],
+   "series": [
+    "openings",
+    "openings_rate",
+    "quits_rate",
+    "layoffs_rate",
+    "v_u"
+   ],
+   "provisional": false,
+   "source": "https://www.bls.gov/schedule/news_release/jolts.htm",
+   "id": "bls-job-openings-and-labor-turnover-survey-2026-12-01",
+   "alert_after_hours": 24,
+   "status": "in_dashboard",
+   "reflected_at": "2026-12-18T08:15:19Z",
+   "reflected_by": "openings: data changed after the release (2026-12-18T08:15:19Z)"
+  },
+  {
+   "date": "2026-12-02",
+   "time": "08:30",
+   "label": "Gross domestic product",
+   "title": "GDP by County and Personal Income by County, 2025",
+   "publisher": "BEA",
+   "tabs": [
+    "growth"
+   ],
+   "series": [
+    "gdp_saar",
+    "gdp_level",
+    "gdi_real",
+    "gdp_pc",
+    "nonres_inv",
+    "res_inv",
+    "ngdp"
+   ],
+   "provisional": false,
+   "source": "https://www.bea.gov/news/schedule/full",
+   "id": "bea-gross-domestic-product-2026-12-02",
+   "alert_after_hours": 24,
+   "status": "in_dashboard",
+   "reflected_at": "2026-12-18T08:15:19Z",
+   "reflected_by": "gdp_saar: data changed after the release (2026-12-18T08:15:19Z)"
+  },
+  {
+   "date": "2026-12-04",
+   "time": "08:30",
+   "label": "Employment Situation",
+   "title": "Employment Situation: November 2026",
+   "publisher": "BLS",
+   "tabs": [
+    "jobs",
+    "pay"
+   ],
+   "series": [
+    "payrolls",
+    "epop_prime",
+    "unemp_rate",
+    "u6",
+    "unemp_youth",
+    "unemp_black",
+    "lt_unemp_share",
+    "unemp_level",
+    "lfpr",
+    "lfpr_prime",
+    "pter",
+    "ahe",
+    "ahe_pns"
+   ],
+   "provisional": false,
+   "source": "https://www.bls.gov/schedule/news_release/empsit.htm",
+   "id": "bls-employment-situation-2026-12-04",
+   "alert_after_hours": 24,
+   "status": "in_dashboard",
+   "reflected_at": "2026-12-18T08:15:19Z",
+   "reflected_by": "payrolls: data changed after the release (2026-12-18T08:15:19Z)"
+  },
+  {
+   "date": "2026-12-08",
+   "time": "08:30",
+   "label": "Productivity and Costs",
+   "title": "Productivity and Costs: Third Quarter 2026 (R)",
+   "publisher": "BLS",
+   "tabs": [
+    "pay"
+   ],
+   "series": [
+    "productivity",
+    "ulc"
+   ],
+   "provisional": false,
+   "source": "https://www.bls.gov/schedule/news_release/prod2.htm",
+   "id": "bls-productivity-and-costs-2026-12-08",
+   "alert_after_hours": 24,
+   "status": "in_dashboard",
+   "reflected_at": "2026-12-18T08:15:19Z",
+   "reflected_by": "productivity: data changed after the release (2026-12-18T08:15:19Z)"
+  },
+  {
+   "date": "2026-12-09",
+   "time": "14:00",
+   "label": "FOMC statement and projections",
+   "title": "FOMC meeting, December 8-9 2026 (with the Summary of Economic Projections)",
+   "publisher": "Federal Reserve",
+   "tabs": [
+    "money_housing"
+   ],
+   "series": [
+    "fed_target_lower",
+    "fed_target_upper",
+    "fed_funds"
+   ],
+   "provisional": false,
+   "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+   "id": "federal-reserve-fomc-statement-and-projections-2026-12-09",
+   "alert_after_hours": 24,
+   "status": "in_dashboard",
+   "reflected_at": "2026-12-18T08:15:19Z",
+   "reflected_by": "fed_target_lower: data changed after the release (2026-12-18T08:15:19Z)"
+  },
+  {
+   "date": "2026-12-10",
+   "time": "08:30",
+   "label": "Consumer Price Index",
+   "title": "Consumer Price Index: November 2026",
+   "publisher": "BLS",
+   "tabs": [
+    "prices",
+    "households"
+   ],
+   "series": [
+    "cpi",
+    "cpi_sa",
+    "core_cpi",
+    "cpi_services_less_energy",
+    "cpi_core_goods",
+    "cpi_shelter",
+    "cpi_food_home",
+    "cpi_food_away",
+    "cpi_energy",
+    "cpi_gasoline",
+    "cpi_electricity",
+    "cpi_rent",
+    "cpi_medical",
+    "cpi_used_cars",
+    "cpi_w",
+    "c_cpi_u",
+    "cpi_northeast",
+    "cpi_midwest",
+    "cpi_south",
+    "cpi_west"
+   ],
+   "provisional": false,
+   "source": "https://www.bls.gov/schedule/news_release/cpi.htm",
+   "id": "bls-consumer-price-index-2026-12-10",
+   "alert_after_hours": 24,
+   "status": "in_dashboard",
+   "reflected_at": "2026-12-18T08:15:19Z",
+   "reflected_by": "cpi: data changed after the release (2026-12-18T08:15:19Z)"
+  },
+  {
+   "date": "2026-12-10",
+   "time": "08:30",
+   "label": "Real Earnings",
+   "title": "Real Earnings: November 2026",
+   "publisher": "BLS",
+   "tabs": [
+    "pay"
+   ],
+   "series": [
+    "real_ahe"
+   ],
+   "provisional": false,
+   "source": "https://www.bls.gov/schedule/news_release/realer.htm",
+   "id": "bls-real-earnings-2026-12-10",
+   "alert_after_hours": 24,
+   "status": "in_dashboard",
+   "reflected_at": "2026-12-18T08:15:19Z",
+   "reflected_by": "real_ahe: data changed after the release (2026-12-18T08:15:19Z)"
+  },
+  {
+   "date": "2026-12-15",
+   "time": "08:30",
+   "label": "Producer Price Index",
+   "title": "Producer Price Index: November 2026",
+   "publisher": "BLS",
+   "tabs": [
+    "prices"
+   ],
+   "series": [
+    "ppi_final_demand",
+    "ppi_core"
+   ],
+   "provisional": false,
+   "source": "https://www.bls.gov/schedule/news_release/ppi.htm",
+   "id": "bls-producer-price-index-2026-12-15",
+   "alert_after_hours": 24,
+   "status": "in_dashboard",
+   "reflected_at": "2026-12-18T08:15:19Z",
+   "reflected_by": "ppi_final_demand: data changed after the release (2026-12-18T08:15:19Z)"
+  },
+  {
+   "date": "2026-12-17",
+   "time": "08:30",
+   "label": "Import and Export Price Indexes",
+   "title": "Import and Export Price Indexes: November 2026",
+   "publisher": "BLS",
+   "tabs": [
+    "prices"
+   ],
+   "series": [
+    "import_prices"
+   ],
+   "provisional": false,
+   "source": "https://www.bls.gov/schedule/news_release/ximpim.htm",
+   "id": "bls-import-and-export-price-indexes-2026-12-17",
+   "alert_after_hours": 24,
+   "status": "in_dashboard",
+   "reflected_at": "2026-12-18T08:15:19Z",
+   "reflected_by": "import_prices: data changed after the release (2026-12-18T08:15:19Z)"
+  },
+  {
+   "date": "2026-12-23",
+   "time": "08:30",
+   "label": "Gross domestic product",
+   "title": "GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026",
+   "publisher": "BEA",
+   "tabs": [
+    "growth"
+   ],
+   "series": [
+    "gdp_saar",
+    "gdp_level",
+    "gdi_real",
+    "gdp_pc",
+    "nonres_inv",
+    "res_inv",
+    "ngdp"
+   ],
+   "provisional": false,
+   "source": "https://www.bea.gov/news/schedule/full",
+   "id": "bea-gross-domestic-product-2026-12-23",
+   "alert_after_hours": 24,
+   "status": "upcoming",
+   "reflected_at": null,
+   "reflected_by": null
+  },
+  {
+   "date": "2026-12-23",
+   "time": "08:30",
+   "label": "Personal income and outlays",
+   "title": "Personal Income and Outlays, November 2026",
+   "publisher": "BEA",
+   "tabs": [
+    "prices",
+    "pay",
+    "growth"
+   ],
+   "series": [
+    "pce_price",
+    "core_pce",
+    "rdpi_pc",
+    "saving_rate",
+    "real_pce"
+   ],
+   "provisional": false,
+   "source": "https://www.bea.gov/news/schedule/full",
+   "id": "bea-personal-income-and-outlays-2026-12-23",
+   "alert_after_hours": 24,
+   "status": "upcoming",
+   "reflected_at": null,
+   "reflected_by": null
+  },
+  {
+   "date": "2027-01-05",
+   "time": "10:00",
+   "label": "Job Openings and Labor Turnover Survey",
+   "title": "Job Openings and Labor Turnover Survey: November 2026",
+   "publisher": "BLS",
+   "tabs": [
+    "jobs"
+   ],
+   "series": [
+    "openings",
+    "openings_rate",
+    "quits_rate",
+    "layoffs_rate",
+    "v_u"
+   ],
+   "provisional": false,
+   "source": "https://www.bls.gov/schedule/news_release/jolts.htm",
+   "id": "bls-job-openings-and-labor-turnover-survey-2027-01-05",
+   "alert_after_hours": 24,
+   "status": "upcoming",
+   "reflected_at": null,
+   "reflected_by": null
+  },
+  {
+   "date": "2027-01-08",
+   "time": "08:30",
+   "label": "Employment Situation",
+   "title": "Employment Situation: December 2026",
+   "publisher": "BLS",
+   "tabs": [
+    "jobs",
+    "pay"
+   ],
+   "series": [
+    "payrolls",
+    "epop_prime",
+    "unemp_rate",
+    "u6",
+    "unemp_youth",
+    "unemp_black",
+    "lt_unemp_share",
+    "unemp_level",
+    "lfpr",
+    "lfpr_prime",
+    "pter",
+    "ahe",
+    "ahe_pns"
+   ],
+   "provisional": false,
+   "source": "https://www.bls.gov/schedule/news_release/empsit.htm",
+   "id": "bls-employment-situation-2027-01-08",
+   "alert_after_hours": 24,
+   "status": "upcoming",
+   "reflected_at": null,
+   "reflected_by": null
+  },
+  {
+   "date": "2027-01-13",
+   "time": "08:30",
+   "label": "Consumer Price Index",
+   "title": "Consumer Price Index: December 2026",
+   "publisher": "BLS",
+   "tabs": [
+    "prices",
+    "households"
+   ],
+   "series": [
+    "cpi",
+    "cpi_sa",
+    "core_cpi",
+    "cpi_services_less_energy",
+    "cpi_core_goods",
+    "cpi_shelter",
+    "cpi_food_home",
+    "cpi_food_away",
+    "cpi_energy",
+    "cpi_gasoline",
+    "cpi_electricity",
+    "cpi_rent",
+    "cpi_medical",
+    "cpi_used_cars",
+    "cpi_w",
+    "c_cpi_u",
+    "cpi_northeast",
+    "cpi_midwest",
+    "cpi_south",
+    "cpi_west"
+   ],
+   "provisional": false,
+   "source": "https://www.bls.gov/schedule/news_release/cpi.htm",
+   "id": "bls-consumer-price-index-2027-01-13",
+   "alert_after_hours": 24,
+   "status": "upcoming",
+   "reflected_at": null,
+   "reflected_by": null
+  },
+  {
+   "date": "2027-01-13",
+   "time": "08:30",
+   "label": "Real Earnings",
+   "title": "Real Earnings: December 2026",
+   "publisher": "BLS",
+   "tabs": [
+    "pay"
+   ],
+   "series": [
+    "real_ahe"
+   ],
+   "provisional": false,
+   "source": "https://www.bls.gov/schedule/news_release/realer.htm",
+   "id": "bls-real-earnings-2027-01-13",
+   "alert_after_hours": 24,
+   "status": "upcoming",
+   "reflected_at": null,
+   "reflected_by": null
+  },
+  {
+   "date": "2027-01-13",
+   "time": "10:00",
+   "label": "Business formation",
+   "title": "Business Formation Statistics: December 2026",
+   "publisher": "Census Bureau",
+   "tabs": [
+    "growth"
+   ],
+   "series": [
+    "business_apps",
+    "business_apps_hp"
+   ],
+   "provisional": false,
+   "source": "https://www.census.gov/economic-indicators/calendar-listview.html",
+   "id": "census-bureau-business-formation-2027-01-13",
+   "alert_after_hours": 24,
+   "status": "upcoming",
+   "reflected_at": null,
+   "reflected_by": null
+  },
+  {
+   "date": "2027-01-14",
+   "time": "08:30",
+   "label": "Producer Price Index",
+   "title": "Producer Price Index: December 2026",
+   "publisher": "BLS",
+   "tabs": [
+    "prices"
+   ],
+   "series": [
+    "ppi_final_demand",
+    "ppi_core"
+   ],
+   "provisional": false,
+   "source": "https://www.bls.gov/schedule/news_release/ppi.htm",
+   "id": "bls-producer-price-index-2027-01-14",
+   "alert_after_hours": 24,
+   "status": "upcoming",
+   "reflected_at": null,
+   "reflected_by": null
+  },
+  {
+   "date": "2027-01-15",
+   "time": "08:30",
+   "label": "Import and Export Price Indexes",
+   "title": "Import and Export Price Indexes: December 2026",
+   "publisher": "BLS",
+   "tabs": [
+    "prices"
+   ],
+   "series": [
+    "import_prices"
+   ],
+   "provisional": false,
+   "source": "https://www.bls.gov/schedule/news_release/ximpim.htm",
+   "id": "bls-import-and-export-price-indexes-2027-01-15",
+   "alert_after_hours": 24,
+   "status": "upcoming",
+   "reflected_at": null,
+   "reflected_by": null
+  },
+  {
+   "date": "2027-01-15",
+   "time": "08:30",
+   "label": "Retail sales",
+   "title": "Advance Monthly Sales for Retail and Food Services: December 2026",
+   "publisher": "Census Bureau",
+   "tabs": [
+    "growth"
+   ],
+   "series": [
+    "retail_sales"
+   ],
+   "provisional": false,
+   "source": "https://www.census.gov/economic-indicators/calendar-listview.html",
+   "id": "census-bureau-retail-sales-2027-01-15",
+   "tracked": false,
+   "note": "Not tracked (no Census API key)",
+   "alert_after_hours": null,
+   "status": "upcoming",
+   "reflected_at": null,
+   "reflected_by": null
+  },
+  {
+   "date": "2027-01-20",
+   "time": "08:30",
+   "label": "Housing starts",
+   "title": "New Residential Construction (Building Permits, Housing Starts, and Housing Completions): December 2026",
+   "publisher": "Census Bureau",
+   "tabs": [
+    "money_housing"
+   ],
+   "series": [
+    "housing_starts"
+   ],
+   "provisional": false,
+   "source": "https://www.census.gov/economic-indicators/calendar-listview.html",
+   "id": "census-bureau-housing-starts-2027-01-20",
+   "tracked": false,
+   "note": "Not tracked (no Census API key)",
+   "alert_after_hours": null,
+   "status": "upcoming",
+   "reflected_at": null,
+   "reflected_by": null
+  },
+  {
+   "date": "2027-01-20",
+   "time": "10:00",
+   "label": "Usual Weekly Earnings",
+   "title": "Usual Weekly Earnings: Fourth Quarter 2026",
+   "publisher": "BLS",
+   "tabs": [
+    "pay"
+   ],
+   "series": [
+    "median_weekly",
+    "real_median_weekly"
+   ],
+   "provisional": false,
+   "source": "https://www.bls.gov/schedule/news_release/wkyeng.htm",
+   "id": "bls-usual-weekly-earnings-2027-01-20",
+   "alert_after_hours": 24,
+   "status": "upcoming",
+   "reflected_at": null,
+   "reflected_by": null
+  },
+  {
+   "date": "2027-01-27",
+   "time": "10:00",
+   "label": "New home sales",
+   "title": "New Residential Sales: December 2026",
+   "publisher": "Census Bureau",
+   "tabs": [
+    "money_housing"
+   ],
+   "series": [
+    "new_home_sales"
+   ],
+   "provisional": false,
+   "source": "https://www.census.gov/economic-indicators/calendar-listview.html",
+   "id": "census-bureau-new-home-sales-2027-01-27",
+   "tracked": false,
+   "note": "Not tracked (no Census API key)",
+   "alert_after_hours": null,
+   "status": "upcoming",
+   "reflected_at": null,
+   "reflected_by": null
+  },
+  {
+   "date": "2027-01-27",
+   "time": "14:00",
+   "label": "FOMC statement",
+   "title": "FOMC meeting, January 26-27 2027",
+   "publisher": "Federal Reserve",
+   "tabs": [
+    "money_housing"
+   ],
+   "series": [
+    "fed_target_lower",
+    "fed_target_upper",
+    "fed_funds"
+   ],
+   "provisional": false,
+   "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+   "id": "federal-reserve-fomc-statement-2027-01-27",
+   "alert_after_hours": 24,
+   "status": "upcoming",
+   "reflected_at": null,
+   "reflected_by": null
+  },
+  {
+   "date": "2027-01-29",
+   "time": "08:30",
+   "label": "Employment Cost Index",
+   "title": "Employment Cost Index: Fourth Quarter 2026",
+   "publisher": "BLS",
+   "tabs": [
+    "pay"
+   ],
+   "series": [
+    "eci_wages",
+    "eci_comp"
+   ],
+   "provisional": false,
+   "source": "https://www.bls.gov/schedule/news_release/eci.htm",
+   "id": "bls-employment-cost-index-2027-01-29",
+   "alert_after_hours": 24,
+   "status": "upcoming",
+   "reflected_at": null,
+   "reflected_by": null
+  }
+ ],
+ "content_hash": "sha256:c78b4ef72d477b0ef8d426cbf5e9d7b0348cacc65f36d170ca93413dc66608a8",
+ "generated_at": "2026-12-18T08:47:14Z"
+}

@@ -1,0 +1,1557 @@
+{
+ "tab": "money_housing",
+ "label": "Money and housing",
+ "baseline": {
+  "start": "2016-01",
+  "end": "2019-12",
+  "window": "2016-19",
+  "sd_ddof": 1,
+  "min_observations": {
+   "M": 24,
+   "Q": 8
+  },
+  "clamp": 3.0
+ },
+ "baseline_windows": {
+  "2016-19": {
+   "start": "2016-01",
+   "end": "2019-12"
+  },
+  "2015-19": {
+   "start": "2015-01",
+   "end": "2019-12"
+  },
+  "2010-19": {
+   "start": "2010-01",
+   "end": "2019-12"
+  }
+ },
+ "columns": [
+  "2025-12",
+  "2026-01",
+  "2026-02",
+  "2026-03",
+  "2026-04",
+  "2026-05",
+  "2026-06",
+  "2026-07",
+  "2026-08",
+  "2026-09",
+  "2026-10",
+  "2026-11"
+ ],
+ "groups": [
+  {
+   "id": "rates",
+   "label": "Rates",
+   "rows": [
+    {
+     "series": "fed_funds",
+     "label": "Effective federal funds rate (monthly average), change on a year earlier",
+     "short_label": "Fed funds rate",
+     "unit": "percent",
+     "decimals": 2,
+     "transform": "change_12m",
+     "transform_label": "Change on a year earlier",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-11",
+      "label": null,
+      "name": "November 2026",
+      "column": "2026-11",
+      "value": 0.0,
+      "z": -1.3
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 0.5065,
+      "sd": 0.3903,
+      "n": 48,
+      "short": false,
+      "sd_floor": 0.25
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 0.5065,
+       "sd": 0.3903,
+       "n": 48,
+       "short": false,
+       "sd_floor": 0.25,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 0.4138,
+       "sd": 0.3955,
+       "n": 60,
+       "short": false,
+       "sd_floor": 0.25,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 0.1998,
+       "sd": 0.3546,
+       "n": 120,
+       "short": false,
+       "sd_floor": 0.25,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-12-09",
+      "next_release": "2027-01-27"
+     },
+     "data_through": "2026-11",
+     "data_through_label": "November 2026",
+     "source": {
+      "publisher": "Federal Reserve Board",
+      "dataset": "H.15 Selected Interest Rates",
+      "series_id": "RIFSPFF_N.M"
+     },
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": null,
+       "value": -0.76,
+       "z": -3.24
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": -0.69,
+       "z": -3.07
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": -0.69,
+       "z": -3.07
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": -0.69,
+       "z": -3.07
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": -0.69,
+       "z": -3.07
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": -0.7,
+       "z": -3.09
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": -0.7,
+       "z": -3.09
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": -0.7,
+       "z": -3.09
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": -0.7,
+       "z": -3.09
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": -0.47,
+       "z": -2.5
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": null,
+       "value": -0.21,
+       "z": -1.84
+      },
+      {
+       "period": "2026-11",
+       "source_period": "2026-11",
+       "label": null,
+       "value": 0.0,
+       "z": -1.3
+      }
+     ]
+    },
+    {
+     "series": "tsy_2y",
+     "label": "2-year Treasury yield (constant maturity, monthly average), change on a year earlier",
+     "short_label": "2-year Treasury",
+     "unit": "percent",
+     "decimals": 2,
+     "transform": "change_12m",
+     "transform_label": "Change on a year earlier",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-11",
+      "label": null,
+      "name": "November 2026",
+      "column": "2026-11",
+      "value": 1.13,
+      "z": 1.14
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 0.321,
+      "sd": 0.7073,
+      "n": 48,
+      "short": false,
+      "sd_floor": 0.25
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 0.321,
+       "sd": 0.7073,
+       "n": 48,
+       "short": false,
+       "sd_floor": 0.25,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 0.3015,
+       "sd": 0.6333,
+       "n": 60,
+       "short": false,
+       "sd_floor": 0.25,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 0.1013,
+       "sd": 0.5142,
+       "n": 120,
+       "short": false,
+       "sd_floor": 0.25,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": null,
+      "next_release": null
+     },
+     "data_through": "2026-11",
+     "data_through_label": "November 2026",
+     "source": {
+      "publisher": "Federal Reserve Board",
+      "dataset": "H.15 Selected Interest Rates",
+      "series_id": "RIFLGFCY02_N.M"
+     },
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": null,
+       "value": -0.73,
+       "z": -1.49
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": -0.73,
+       "z": -1.49
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": -0.74,
+       "z": -1.5
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": -0.26,
+       "z": -0.82
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": 0.02,
+       "z": -0.43
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": 0.08,
+       "z": -0.34
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": 0.22,
+       "z": -0.14
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": 0.34,
+       "z": 0.03
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": 0.52,
+       "z": 0.28
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": 1.08,
+       "z": 1.07
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": null,
+       "value": 1.22,
+       "z": 1.27
+      },
+      {
+       "period": "2026-11",
+       "source_period": "2026-11",
+       "label": null,
+       "value": 1.13,
+       "z": 1.14
+      }
+     ]
+    },
+    {
+     "series": "tsy_10y",
+     "label": "10-year Treasury yield (constant maturity, monthly average), change on a year earlier",
+     "short_label": "10-year Treasury",
+     "unit": "percent",
+     "decimals": 2,
+     "transform": "change_12m",
+     "transform_label": "Change on a year earlier",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-11",
+      "label": null,
+      "name": "November 2026",
+      "column": "2026-11",
+      "value": 0.88,
+      "z": 1.34
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 0.0021,
+      "sd": 0.6564,
+      "n": 48,
+      "short": false,
+      "sd_floor": 0.25
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 0.0021,
+       "sd": 0.6564,
+       "n": 48,
+       "short": false,
+       "sd_floor": 0.25,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": -0.0793,
+       "sd": 0.6231,
+       "n": 60,
+       "short": false,
+       "sd_floor": 0.25,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": -0.1113,
+       "sd": 0.7031,
+       "n": 120,
+       "short": false,
+       "sd_floor": 0.25,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": null,
+      "next_release": null
+     },
+     "data_through": "2026-11",
+     "data_through_label": "November 2026",
+     "source": {
+      "publisher": "Federal Reserve Board",
+      "dataset": "H.15 Selected Interest Rates",
+      "series_id": "RIFLGFCY10_N.M"
+     },
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": null,
+       "value": -0.25,
+       "z": -0.38
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": -0.42,
+       "z": -0.64
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": -0.32,
+       "z": -0.49
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": -0.03,
+       "z": -0.05
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": 0.04,
+       "z": 0.06
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": 0.06,
+       "z": 0.09
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": 0.09,
+       "z": 0.13
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": 0.21,
+       "z": 0.32
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": 0.42,
+       "z": 0.64
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": 0.87,
+       "z": 1.32
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": null,
+       "value": 1.07,
+       "z": 1.63
+      },
+      {
+       "period": "2026-11",
+       "source_period": "2026-11",
+       "label": null,
+       "value": 0.88,
+       "z": 1.34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mortgages",
+   "label": "Mortgages",
+   "rows": [
+    {
+     "series": "mort_30y",
+     "label": "30-year fixed mortgage rate (monthly average of the weekly survey), change on a year earlier",
+     "short_label": "30-year mortgage",
+     "unit": "percent",
+     "decimals": 2,
+     "transform": "change_12m",
+     "transform_label": "Change on a year earlier",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-11",
+      "label": "4 weekly readings",
+      "name": "November 2026",
+      "column": "2026-11",
+      "value": 0.9575,
+      "z": 1.65
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 0.0212,
+      "sd": 0.5663,
+      "n": 48,
+      "short": false,
+      "sd_floor": 0.25
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 0.0212,
+       "sd": 0.5663,
+       "n": 48,
+       "short": false,
+       "sd_floor": 0.25,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": -0.0478,
+       "sd": 0.537,
+       "n": 60,
+       "short": false,
+       "sd_floor": 0.25,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": -0.1108,
+       "sd": 0.5646,
+       "n": 120,
+       "short": false,
+       "sd_floor": 0.25,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": null,
+      "next_release": null
+     },
+     "data_through": "2026-11",
+     "data_through_label": "November 2026",
+     "source": {
+      "publisher": "Freddie Mac",
+      "dataset": "Primary Mortgage Market Survey",
+      "series_id": "30-yr FRM"
+     },
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": "5 weekly readings",
+       "value": -0.525,
+       "z": -0.96
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": "4 weekly readings",
+       "value": -0.8555,
+       "z": -1.55
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": "4 weekly readings",
+       "value": -0.795,
+       "z": -1.44
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": "4 weekly readings",
+       "value": -0.4725,
+       "z": -0.87
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": "5 weekly readings",
+       "value": -0.393,
+       "z": -0.73
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": "4 weekly readings",
+       "value": -0.3735,
+       "z": -0.7
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": "4 weekly readings",
+       "value": -0.3275,
+       "z": -0.62
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": "5 weekly readings",
+       "value": -0.178,
+       "z": -0.35
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": "4 weekly readings",
+       "value": 0.08,
+       "z": 0.1
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": "4 weekly readings",
+       "value": 0.51,
+       "z": 0.86
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": "5 weekly readings",
+       "value": 1.074,
+       "z": 1.86
+      },
+      {
+       "period": "2026-11",
+       "source_period": "2026-11",
+       "label": "4 weekly readings",
+       "value": 0.9575,
+       "z": 1.65
+      }
+     ]
+    },
+    {
+     "series": "mort_delinq",
+     "label": "Delinquency rate on residential real estate loans, all banks (seasonally adjusted)",
+     "short_label": "Mortgage delinquency",
+     "unit": "percent",
+     "decimals": 2,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "Q",
+     "period_convention": "quarter",
+     "coloured": true,
+     "latest": {
+      "period": "2026-Q3",
+      "label": null,
+      "name": "July to September 2026",
+      "column": "2026-09",
+      "value": 1.81,
+      "z": -2.13
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 3.4544,
+      "sd": 0.7704,
+      "n": 16,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 3.4544,
+       "sd": 0.7704,
+       "n": 16,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 3.8915,
+       "sd": 1.1443,
+       "n": 20,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 6.7265,
+       "sd": 3.1434,
+       "n": 40,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": null,
+      "next_release": null
+     },
+     "data_through": "2026-Q3",
+     "data_through_label": "July to September 2026",
+     "source": {
+      "publisher": "Federal Reserve Board",
+      "dataset": "Charge-off and delinquency rates on loans and leases at commercial banks",
+      "series_id": "STFBQDSS%STFBAILSS_XEOP_XDO_MA.Q"
+     },
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-Q4",
+       "label": null,
+       "value": 1.8,
+       "z": -2.15
+      },
+      {
+       "period": "2026-01",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-02",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-Q1",
+       "label": null,
+       "value": 1.88,
+       "z": -2.04
+      },
+      {
+       "period": "2026-04",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-05",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-Q2",
+       "label": null,
+       "value": 1.85,
+       "z": -2.08
+      },
+      {
+       "period": "2026-07",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-08",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-Q3",
+       "label": null,
+       "value": 1.81,
+       "z": -2.13
+      },
+      {
+       "period": "2026-10",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "credit",
+   "label": "Credit",
+   "rows": [
+    {
+     "series": "consumer_credit",
+     "label": "Consumer credit outstanding (seasonally adjusted), 12-month change",
+     "short_label": "Consumer credit",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "pct_change_12m",
+     "transform_label": "Percentage change on a year earlier",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-10",
+      "label": null,
+      "name": "October 2026",
+      "column": "2026-10",
+      "value": 2.8452,
+      "z": -1.67
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 4.6943,
+      "sd": 1.1085,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 4.6943,
+       "sd": 1.1085,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 5.0243,
+       "sd": 1.291,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 4.7312,
+       "sd": 2.7004,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": null,
+      "next_release": null
+     },
+     "data_through": "2026-10",
+     "data_through_label": "October 2026",
+     "source": {
+      "publisher": "Federal Reserve Board",
+      "dataset": "G.19 Consumer Credit",
+      "series_id": "DTCTL.M"
+     },
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": null,
+       "value": 3.0639,
+       "z": -1.47
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": 2.9794,
+       "z": -1.55
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": 3.0849,
+       "z": -1.45
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": 2.1815,
+       "z": -2.27
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": 2.272,
+       "z": -2.19
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": 2.1319,
+       "z": -2.31
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": 2.5229,
+       "z": -1.96
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": 2.55,
+       "z": -1.93
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": 2.6386,
+       "z": -1.85
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": 2.8841,
+       "z": -1.63
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": null,
+       "value": 2.8452,
+       "z": -1.67
+      },
+      {
+       "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    },
+    {
+     "series": "cc_rate",
+     "label": "Interest rate on credit card plans, accounts assessed interest",
+     "short_label": "Credit card rate",
+     "unit": "percent",
+     "decimals": 2,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "Q",
+     "period_convention": "quarter",
+     "coloured": true,
+     "latest": {
+      "period": "2026-Q3",
+      "label": null,
+      "name": "July to September 2026",
+      "column": "2026-09",
+      "value": 22.36,
+      "z": 4.92
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 15.2531,
+      "sd": 1.4452,
+      "n": 16,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 15.2531,
+       "sd": 1.4452,
+       "n": 16,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 14.935,
+       "sd": 1.4427,
+       "n": 20,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 14.111,
+       "sd": 1.3684,
+       "n": 40,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": null,
+      "next_release": null
+     },
+     "data_through": "2026-Q3",
+     "data_through_label": "July to September 2026",
+     "source": {
+      "publisher": "Federal Reserve Board",
+      "dataset": "G.19 Consumer Credit",
+      "series_id": "RIFSPBCICCI_N.M"
+     },
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-Q4",
+       "label": null,
+       "value": 22.3,
+       "z": 4.88
+      },
+      {
+       "period": "2026-01",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-02",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-Q1",
+       "label": null,
+       "value": 21.52,
+       "z": 4.34
+      },
+      {
+       "period": "2026-04",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-05",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-Q2",
+       "label": null,
+       "value": 22.15,
+       "z": 4.77
+      },
+      {
+       "period": "2026-07",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-08",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-Q3",
+       "label": null,
+       "value": 22.36,
+       "z": 4.92
+      },
+      {
+       "period": "2026-10",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    },
+    {
+     "series": "bank_loans",
+     "label": "Loans and leases in bank credit, all commercial banks, 12-month change",
+     "short_label": "Bank lending",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "pct_change_12m",
+     "transform_label": "Percentage change on a year earlier",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-11",
+      "label": null,
+      "name": "November 2026",
+      "column": "2026-11",
+      "value": 7.7951,
+      "z": 1.56
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 5.4566,
+      "sd": 1.4961,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 5.4566,
+       "sd": 1.4961,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 5.9252,
+       "sd": 1.6406,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 3.9518,
+       "sd": 3.3028,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": null,
+      "next_release": null
+     },
+     "data_through": "2026-11",
+     "data_through_label": "November 2026",
+     "source": {
+      "publisher": "Federal Reserve Board",
+      "dataset": "H.8 Assets and Liabilities of Commercial Banks",
+      "series_id": "B1020NCBAM"
+     },
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": null,
+       "value": 5.6822,
+       "z": 0.15
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": 6.2639,
+       "z": 0.54
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": 6.7823,
+       "z": 0.89
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": 7.0276,
+       "z": 1.05
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": 7.2791,
+       "z": 1.22
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": 7.4163,
+       "z": 1.31
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": 7.4497,
+       "z": 1.33
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": 7.1741,
+       "z": 1.15
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": 7.4902,
+       "z": 1.36
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": 7.736,
+       "z": 1.52
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": null,
+       "value": 7.8902,
+       "z": 1.63
+      },
+      {
+       "period": "2026-11",
+       "source_period": "2026-11",
+       "label": null,
+       "value": 7.7951,
+       "z": 1.56
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "housing",
+   "label": "Housing",
+   "rows": [
+    {
+     "series": "hpi",
+     "label": "FHFA house price index, purchase-only, United States (seasonally adjusted), 12-month change",
+     "short_label": "House prices",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "pct_change_12m",
+     "transform_label": "Percentage change on a year earlier",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-09",
+      "label": null,
+      "name": "September 2026",
+      "column": "2026-09",
+      "value": 2.5213,
+      "z": -5.59
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 5.7218,
+      "sd": 0.5724,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 5.7218,
+       "sd": 0.5724,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 5.6051,
+       "sd": 0.5794,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 3.5449,
+       "sd": 3.822,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": null,
+      "next_release": null
+     },
+     "data_through": "2026-09",
+     "data_through_label": "September 2026",
+     "source": {
+      "publisher": "FHFA",
+      "dataset": "HPI master file",
+      "series_id": "traditional, purchase-only, monthly, USA"
+     },
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": null,
+       "value": 2.1033,
+       "z": -6.32
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": 2.0094,
+       "z": -6.49
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": 1.9548,
+       "z": -6.58
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": 2.0283,
+       "z": -6.45
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": 2.0645,
+       "z": -6.39
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": 2.414,
+       "z": -5.78
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": 2.3895,
+       "z": -5.82
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": 2.6011,
+       "z": -5.45
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": 2.3876,
+       "z": -5.82
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": 2.5213,
+       "z": -5.59
+      },
+      {
+       "period": "2026-10",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "omitted_groups": [],
+ "not_yet_available": [
+  {
+   "series": "housing_starts",
+   "label": "Housing starts, total (seasonally adjusted annual rate), 12-month change",
+   "short_label": "Housing starts",
+   "group": "Housing",
+   "reason": "Not yet available: needs the free CENSUS_API_KEY (no request is made without it)"
+  },
+  {
+   "series": "new_home_sales",
+   "label": "New single-family home sales (seasonally adjusted annual rate), 12-month change",
+   "short_label": "New home sales",
+   "group": "Housing",
+   "reason": "Not yet available: needs the free CENSUS_API_KEY (no request is made without it)"
+  }
+ ],
+ "data_through": "November 2026",
+ "data_through_period": "2026-11",
+ "content_hash": "sha256:43e37fe073ad8f8ab7a0ecf278dbe534e6a21cddd592d1a58f7e441fb81ec52e",
+ "generated_at": "2026-12-18T08:33:34Z"
+}

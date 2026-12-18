@@ -1,0 +1,474 @@
+{
+ "variable": "unemployment",
+ "label": "Unemployment rate (16 and over)",
+ "unit": "percent",
+ "period_type": "calendar_year",
+ "forecaster": "cbo",
+ "forecaster_label": "CBO",
+ "alternatives": [
+  {
+   "forecaster": "cbo",
+   "label": "CBO",
+   "file": "unemployment.json",
+   "default": true
+  },
+  {
+   "forecaster": "spf",
+   "label": "Professional forecasters",
+   "file": "unemployment_spf.json",
+   "default": false
+  }
+ ],
+ "outturn": [
+  {
+   "period": "2007",
+   "value": 4.617,
+   "source": "PolicyEngine from BLS LNS14000000 (mean of the months)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2008",
+   "value": 5.8,
+   "source": "PolicyEngine from BLS LNS14000000 (mean of the months)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2009",
+   "value": 9.283,
+   "source": "PolicyEngine from BLS LNS14000000 (mean of the months)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2010",
+   "value": 9.608,
+   "source": "PolicyEngine from BLS LNS14000000 (mean of the months)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2011",
+   "value": 8.933,
+   "source": "PolicyEngine from BLS LNS14000000 (mean of the months)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2012",
+   "value": 8.075,
+   "source": "PolicyEngine from BLS LNS14000000 (mean of the months)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2013",
+   "value": 7.358,
+   "source": "PolicyEngine from BLS LNS14000000 (mean of the months)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2014",
+   "value": 6.158,
+   "source": "PolicyEngine from BLS LNS14000000 (mean of the months)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2015",
+   "value": 5.275,
+   "source": "PolicyEngine from BLS LNS14000000 (mean of the months)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2016",
+   "value": 4.875,
+   "source": "PolicyEngine from BLS LNS14000000 (mean of the months)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2017",
+   "value": 4.358,
+   "source": "PolicyEngine from BLS LNS14000000 (mean of the months)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2018",
+   "value": 3.892,
+   "source": "PolicyEngine from BLS LNS14000000 (mean of the months)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2019",
+   "value": 3.675,
+   "source": "PolicyEngine from BLS LNS14000000 (mean of the months)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2020",
+   "value": 8.1,
+   "source": "PolicyEngine from BLS LNS14000000 (mean of the months)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2021",
+   "value": 5.35,
+   "source": "PolicyEngine from BLS LNS14000000 (mean of the months)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2022",
+   "value": 3.65,
+   "source": "PolicyEngine from BLS LNS14000000 (mean of the months)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2023",
+   "value": 3.625,
+   "source": "PolicyEngine from BLS LNS14000000 (mean of the months)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2024",
+   "value": 4.025,
+   "source": "PolicyEngine from BLS LNS14000000 (mean of the months)",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2025",
+   "value": 4.264,
+   "source": "PolicyEngine from BLS LNS14000000 (mean of the months) (11 months: no October 2025 figure)",
+   "as_of": "2026-12-18"
+  }
+ ],
+ "outturn_note": "Outturn is the calendar-year average of the monthly unemployment rate (BLS LNS14000000, Current Population Survey). 2025 averages 11 months: BLS did not collect October 2025 (federal shutdown).",
+ "outturn_as_at_last_forecast": [],
+ "vintages": [
+  {
+   "id": "2024-02",
+   "label": "February 2024",
+   "publisher": "CBO",
+   "source": "cbo_data",
+   "values": [
+    {
+     "period": "2022",
+     "value": 3.641
+    },
+    {
+     "period": "2023",
+     "value": 3.666
+    },
+    {
+     "period": "2024",
+     "value": 4.175
+    },
+    {
+     "period": "2025",
+     "value": 4.385
+    },
+    {
+     "period": "2026",
+     "value": 4.348
+    },
+    {
+     "period": "2027",
+     "value": 4.377
+    },
+    {
+     "period": "2028",
+     "value": 4.411
+    },
+    {
+     "period": "2029",
+     "value": 4.465
+    },
+    {
+     "period": "2030",
+     "value": 4.504
+    },
+    {
+     "period": "2031",
+     "value": 4.51
+    },
+    {
+     "period": "2032",
+     "value": 4.494
+    },
+    {
+     "period": "2033",
+     "value": 4.475
+    },
+    {
+     "period": "2034",
+     "value": 4.453
+    }
+   ],
+   "base": {
+    "period": "2022",
+    "value": 3.641,
+    "source": "CBO's estimate in the same file"
+   }
+  },
+  {
+   "id": "2024-06",
+   "label": "June 2024",
+   "publisher": "CBO",
+   "source": "cbo_data",
+   "values": [
+    {
+     "period": "2023",
+     "value": 3.625
+    },
+    {
+     "period": "2024",
+     "value": 3.882
+    },
+    {
+     "period": "2025",
+     "value": 3.973
+    },
+    {
+     "period": "2026",
+     "value": 4.158
+    },
+    {
+     "period": "2027",
+     "value": 4.322
+    },
+    {
+     "period": "2028",
+     "value": 4.426
+    },
+    {
+     "period": "2029",
+     "value": 4.472
+    },
+    {
+     "period": "2030",
+     "value": 4.484
+    },
+    {
+     "period": "2031",
+     "value": 4.479
+    },
+    {
+     "period": "2032",
+     "value": 4.469
+    },
+    {
+     "period": "2033",
+     "value": 4.451
+    },
+    {
+     "period": "2034",
+     "value": 4.43
+    }
+   ],
+   "base": {
+    "period": "2023",
+    "value": 3.625,
+    "source": "CBO's estimate in the same file"
+   }
+  },
+  {
+   "id": "2025-01",
+   "label": "January 2025",
+   "publisher": "CBO",
+   "source": "cbo_data",
+   "values": [
+    {
+     "period": "2023",
+     "value": 3.625
+    },
+    {
+     "period": "2024",
+     "value": 4.046
+    },
+    {
+     "period": "2025",
+     "value": 4.277
+    },
+    {
+     "period": "2026",
+     "value": 4.364
+    },
+    {
+     "period": "2027",
+     "value": 4.393
+    },
+    {
+     "period": "2028",
+     "value": 4.404
+    },
+    {
+     "period": "2029",
+     "value": 4.385
+    },
+    {
+     "period": "2030",
+     "value": 4.376
+    },
+    {
+     "period": "2031",
+     "value": 4.37
+    },
+    {
+     "period": "2032",
+     "value": 4.362
+    },
+    {
+     "period": "2033",
+     "value": 4.349
+    },
+    {
+     "period": "2034",
+     "value": 4.334
+    },
+    {
+     "period": "2035",
+     "value": 4.319
+    }
+   ],
+   "base": {
+    "period": "2023",
+    "value": 3.625,
+    "source": "CBO's estimate in the same file"
+   }
+  },
+  {
+   "id": "2025-09",
+   "label": "September 2025",
+   "publisher": "CBO",
+   "source": "cbo_data",
+   "values": [
+    {
+     "period": "2024",
+     "value": 4.033
+    },
+    {
+     "period": "2025",
+     "value": 4.287
+    },
+    {
+     "period": "2026",
+     "value": 4.392
+    },
+    {
+     "period": "2027",
+     "value": 4.35
+    },
+    {
+     "period": "2028",
+     "value": 4.426
+    }
+   ],
+   "base": {
+    "period": "2024",
+    "value": 4.033,
+    "source": "CBO's estimate in the same file"
+   }
+  },
+  {
+   "id": "2026-02",
+   "label": "February 2026",
+   "publisher": "CBO",
+   "source": "cbo_data",
+   "values": [
+    {
+     "period": "2024",
+     "value": 4.033
+    },
+    {
+     "period": "2025",
+     "value": 4.274
+    },
+    {
+     "period": "2026",
+     "value": 4.556
+    },
+    {
+     "period": "2027",
+     "value": 4.535
+    },
+    {
+     "period": "2028",
+     "value": 4.478
+    },
+    {
+     "period": "2029",
+     "value": 4.387
+    },
+    {
+     "period": "2030",
+     "value": 4.302
+    },
+    {
+     "period": "2031",
+     "value": 4.276
+    },
+    {
+     "period": "2032",
+     "value": 4.255
+    },
+    {
+     "period": "2033",
+     "value": 4.235
+    },
+    {
+     "period": "2034",
+     "value": 4.214
+    },
+    {
+     "period": "2035",
+     "value": 4.193
+    },
+    {
+     "period": "2036",
+     "value": 4.171
+    }
+   ],
+   "base": {
+    "period": "2024",
+    "value": 4.033,
+    "source": "CBO's estimate in the same file"
+   }
+  }
+ ],
+ "latest_vintage": "2026-02",
+ "summary": {
+  "horizon": "the following calendar year",
+  "n_forecasts": 2,
+  "mean_abs_difference": 0.206,
+  "excluded_periods": [
+   "2020",
+   "2021"
+  ],
+  "since": "2024-02"
+ },
+ "reproduction_check": null,
+ "source_files": [
+  {
+   "name": "US-CBO/cbo-data data/economic/economic_projections/calendar_2024-02.csv",
+   "sha256": "8802a8ccd17ac3583d6103ef3f072c760131fa377503bb7ef35fdac89d42ee3e",
+   "publication": "CBO economic projections, February 2024"
+  },
+  {
+   "name": "US-CBO/cbo-data data/economic/economic_projections/calendar_2024-06.csv",
+   "sha256": "4e8c9b5f6600a68d477a8d5767240d7f04af2a98071471ec878de1d6c806a970",
+   "publication": "CBO economic projections, June 2024"
+  },
+  {
+   "name": "US-CBO/cbo-data data/economic/economic_projections/calendar_2025-01.csv",
+   "sha256": "dfe6699335b84dfaaca1ae92ee2671b4e1ed766cf0e7eedfc780897c1ee653e4",
+   "publication": "CBO economic projections, January 2025"
+  },
+  {
+   "name": "US-CBO/cbo-data data/economic/economic_projections/calendar_2025-09.csv",
+   "sha256": "43fc2e319349a4a8e9007f5f79ae2d1f72aebb189ca6c44794657623ca262f66",
+   "publication": "CBO economic projections, September 2025"
+  },
+  {
+   "name": "US-CBO/cbo-data data/economic/economic_projections/calendar_2026-02.csv",
+   "sha256": "6b54df40058d206247e78fadfe5ebd11e02ae29efd2f0e1a4a86b6767c9ca559",
+   "publication": "CBO economic projections, February 2026"
+  }
+ ],
+ "licence": "Public domain (17 USC 105), US-CBO/cbo-data LICENSE.md",
+ "coverage_note": "CBO's economic projections are machine-readable from February 2024 (US-CBO/cbo-data); earlier vintages sit in the supplemental data to 'CBO's Economic Forecasting Record' on cbo.gov, which blocks scripts, so the CBO lines start in 2024. The Professional forecasters toggle carries the longer history.",
+ "content_hash": "sha256:cb233d20fbc0628148efff51a555c060f6b8704442b42701081f8880f332811b",
+ "generated_at": "2026-12-18T08:15:19Z"
+}

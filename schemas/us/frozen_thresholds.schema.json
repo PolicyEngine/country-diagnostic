@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://policyengine.org/us/economy/schemas/frozen_thresholds.schema.json",
+  "title": "US frozen thresholds (the fiscal drag counterpart)",
+  "type": "object",
+  "required": ["country", "status", "prices", "thresholds", "counts", "content_hash"],
+  "additionalProperties": false,
+  "properties": {
+    "country": {"const": "us"},
+    "status": {"enum": ["ok", "pending"]},
+    "prices": {"type": "object", "required": ["measure", "latest", "latest_average", "set_year_basis"], "additionalProperties": false, "properties": {"measure": {"type": "string"}, "latest": {"type": "string"}, "latest_average": {"type": "number"}, "set_year_basis": {"type": "string"}}},
+    "thresholds": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "law", "set_year", "amounts", "real_loss_percent", "cpi_u_set_year"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z0-9_]+$"}, "label": {"type": "string"}, "law": {"type": "string"},
+          "set_year": {"type": "integer", "minimum": 1913}, "real_loss_percent": {"type": "number", "minimum": 0, "maximum": 100}, "cpi_u_set_year": {"type": "number"},
+          "amounts": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["filing", "nominal", "real_value_in_set_year_dollars", "if_indexed_to_cpi_u", "policyengine_2027"], "additionalProperties": false, "properties": {"filing": {"enum": ["single", "joint", "all"]}, "nominal": {"type": "number"}, "real_value_in_set_year_dollars": {"type": "number"}, "if_indexed_to_cpi_u": {"type": "number"}, "policyengine_2027": {"type": ["number", "null"]}}}}
+        }
+      }
+    },
+    "counts": {"type": "object", "required": ["status", "counterfactual", "note"], "properties": {"status": {"enum": ["pending", "ok"]}, "counterfactual": {"type": "string"}, "note": {"type": "string"}}},
+    "content_hash": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "generated_at": {"type": "string"}
+  }
+}

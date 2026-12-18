@@ -1,0 +1,956 @@
+{
+ "variable": "gdp_level",
+ "label": "Real GDP, level (implied from each forecast's growth rates)",
+ "unit": "usd_bn",
+ "period_type": "calendar_year",
+ "forecaster": "cbo",
+ "forecaster_label": "CBO",
+ "alternatives": [
+  {
+   "forecaster": "cbo",
+   "label": "CBO",
+   "file": "gdp_level.json",
+   "default": true
+  },
+  {
+   "forecaster": "spf",
+   "label": "Professional forecasters",
+   "file": "gdp_level_spf.json",
+   "default": false
+  }
+ ],
+ "outturn": [
+  {
+   "period": "1947",
+   "value": 2184.614,
+   "index": 10.546,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1948",
+   "value": 2274.626,
+   "index": 10.98,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1949",
+   "value": 2261.928,
+   "index": 10.919,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1950",
+   "value": 2458.532,
+   "index": 11.868,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1951",
+   "value": 2656.32,
+   "index": 12.823,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1952",
+   "value": 2764.803,
+   "index": 13.346,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1953",
+   "value": 2894.412,
+   "index": 13.972,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1954",
+   "value": 2877.708,
+   "index": 13.891,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1955",
+   "value": 3083.026,
+   "index": 14.883,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1956",
+   "value": 3148.765,
+   "index": 15.2,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1957",
+   "value": 3215.065,
+   "index": 15.52,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1958",
+   "value": 3191.216,
+   "index": 15.405,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1959",
+   "value": 3412.421,
+   "index": 16.473,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1960",
+   "value": 3500.273,
+   "index": 16.897,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1961",
+   "value": 3590.066,
+   "index": 17.33,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1962",
+   "value": 3810.123,
+   "index": 18.392,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1963",
+   "value": 3976.142,
+   "index": 19.194,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1964",
+   "value": 4205.277,
+   "index": 20.3,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1965",
+   "value": 4478.555,
+   "index": 21.619,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1966",
+   "value": 4773.931,
+   "index": 23.045,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1967",
+   "value": 4904.864,
+   "index": 23.677,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1968",
+   "value": 5145.914,
+   "index": 24.841,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1969",
+   "value": 5306.595,
+   "index": 25.616,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1970",
+   "value": 5316.391,
+   "index": 25.664,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1971",
+   "value": 5491.445,
+   "index": 26.509,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1972",
+   "value": 5780.048,
+   "index": 27.902,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1973",
+   "value": 6106.37,
+   "index": 29.477,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1974",
+   "value": 6073.363,
+   "index": 29.318,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1975",
+   "value": 6060.875,
+   "index": 29.257,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1976",
+   "value": 6387.436,
+   "index": 30.834,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1977",
+   "value": 6682.805,
+   "index": 32.26,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1978",
+   "value": 7052.711,
+   "index": 34.045,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1979",
+   "value": 7275.999,
+   "index": 35.123,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1980",
+   "value": 7257.316,
+   "index": 35.033,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1981",
+   "value": 7441.485,
+   "index": 35.922,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1982",
+   "value": 7307.314,
+   "index": 35.274,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1983",
+   "value": 7642.266,
+   "index": 36.891,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1984",
+   "value": 8195.295,
+   "index": 39.561,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1985",
+   "value": 8537.004,
+   "index": 41.21,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1986",
+   "value": 8832.611,
+   "index": 42.637,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1987",
+   "value": 9137.745,
+   "index": 44.11,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1988",
+   "value": 9519.427,
+   "index": 45.953,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1989",
+   "value": 9869.003,
+   "index": 47.64,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1990",
+   "value": 10055.129,
+   "index": 48.539,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1991",
+   "value": 10044.237,
+   "index": 48.486,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1992",
+   "value": 10398.046,
+   "index": 50.194,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1993",
+   "value": 10684.179,
+   "index": 51.575,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1994",
+   "value": 11114.646,
+   "index": 53.653,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1995",
+   "value": 11413.012,
+   "index": 55.094,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1996",
+   "value": 11843.599,
+   "index": 57.172,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1997",
+   "value": 12370.299,
+   "index": 59.715,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1998",
+   "value": 12924.876,
+   "index": 62.392,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "1999",
+   "value": 13543.774,
+   "index": 65.379,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2000",
+   "value": 14096.033,
+   "index": 68.045,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2001",
+   "value": 14230.726,
+   "index": 68.695,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2002",
+   "value": 14472.711,
+   "index": 69.864,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2003",
+   "value": 14877.312,
+   "index": 71.817,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2004",
+   "value": 15449.757,
+   "index": 74.58,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2005",
+   "value": 15987.958,
+   "index": 77.178,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2006",
+   "value": 16433.147,
+   "index": 79.327,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2007",
+   "value": 16762.446,
+   "index": 80.917,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2008",
+   "value": 16781.485,
+   "index": 81.009,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2009",
+   "value": 16349.111,
+   "index": 78.921,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2010",
+   "value": 16789.75,
+   "index": 81.049,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2011",
+   "value": 17052.411,
+   "index": 82.316,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2012",
+   "value": 17442.759,
+   "index": 84.201,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2013",
+   "value": 17812.167,
+   "index": 85.984,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2014",
+   "value": 18261.714,
+   "index": 88.154,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2015",
+   "value": 18799.622,
+   "index": 90.751,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2016",
+   "value": 19141.672,
+   "index": 92.402,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2017",
+   "value": 19612.103,
+   "index": 94.673,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2018",
+   "value": 20193.895,
+   "index": 97.481,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2019",
+   "value": 20715.672,
+   "index": 100.0,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2020",
+   "value": 20284.5,
+   "index": 97.919,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2021",
+   "value": 21556.002,
+   "index": 104.056,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2022",
+   "value": 22079.726,
+   "index": 106.585,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2023",
+   "value": 22724.135,
+   "index": 109.695,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2024",
+   "value": 23394.892,
+   "index": 112.933,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  },
+  {
+   "period": "2025",
+   "value": 23943.305,
+   "index": 115.581,
+   "source": "BEA A191RX (mean of the four quarters), $ billion, chained 2017 dollars",
+   "as_of": "2026-12-18"
+  }
+ ],
+ "outturn_note": "Outturn is real GDP (BEA A191RX, mean of the four quarters at annual rates), $ billion in chained 2017 dollars and as an index with 2019 = 100.",
+ "outturn_as_at_last_forecast": [],
+ "vintages": [
+  {
+   "id": "2024-02",
+   "label": "February 2024",
+   "publisher": "CBO",
+   "source": "cbo_data",
+   "anchor_year": "2022",
+   "values": [
+    {
+     "period": "2022",
+     "value": 22079.726,
+     "index": 106.585
+    },
+    {
+     "period": "2023",
+     "value": 22612.289,
+     "index": 109.155
+    },
+    {
+     "period": "2024",
+     "value": 23023.833,
+     "index": 111.142
+    },
+    {
+     "period": "2025",
+     "value": 23477.632,
+     "index": 113.333
+    },
+    {
+     "period": "2026",
+     "value": 23999.775,
+     "index": 115.853
+    },
+    {
+     "period": "2027",
+     "value": 24516.01,
+     "index": 118.345
+    },
+    {
+     "period": "2028",
+     "value": 25030.356,
+     "index": 120.828
+    },
+    {
+     "period": "2029",
+     "value": 25547.733,
+     "index": 123.326
+    },
+    {
+     "period": "2030",
+     "value": 26061.498,
+     "index": 125.806
+    },
+    {
+     "period": "2031",
+     "value": 26571.522,
+     "index": 128.268
+    },
+    {
+     "period": "2032",
+     "value": 27079.569,
+     "index": 130.72
+    },
+    {
+     "period": "2033",
+     "value": 27584.874,
+     "index": 133.159
+    },
+    {
+     "period": "2034",
+     "value": 28086.367,
+     "index": 135.58
+    }
+   ]
+  },
+  {
+   "id": "2024-06",
+   "label": "June 2024",
+   "publisher": "CBO",
+   "source": "cbo_data",
+   "anchor_year": "2023",
+   "values": [
+    {
+     "period": "2023",
+     "value": 22724.135,
+     "index": 109.695
+    },
+    {
+     "period": "2024",
+     "value": 23312.69,
+     "index": 112.536
+    },
+    {
+     "period": "2025",
+     "value": 23792.232,
+     "index": 114.851
+    },
+    {
+     "period": "2026",
+     "value": 24228.82,
+     "index": 116.959
+    },
+    {
+     "period": "2027",
+     "value": 24651.612,
+     "index": 119.0
+    },
+    {
+     "period": "2028",
+     "value": 25077.099,
+     "index": 121.054
+    },
+    {
+     "period": "2029",
+     "value": 25532.499,
+     "index": 123.252
+    },
+    {
+     "period": "2030",
+     "value": 26003.319,
+     "index": 125.525
+    },
+    {
+     "period": "2031",
+     "value": 26479.179,
+     "index": 127.822
+    },
+    {
+     "period": "2032",
+     "value": 26957.129,
+     "index": 130.129
+    },
+    {
+     "period": "2033",
+     "value": 27435.348,
+     "index": 132.438
+    },
+    {
+     "period": "2034",
+     "value": 27913.821,
+     "index": 134.747
+    }
+   ]
+  },
+  {
+   "id": "2025-01",
+   "label": "January 2025",
+   "publisher": "CBO",
+   "source": "cbo_data",
+   "anchor_year": "2023",
+   "values": [
+    {
+     "period": "2023",
+     "value": 22724.135,
+     "index": 109.695
+    },
+    {
+     "period": "2024",
+     "value": 23345.413,
+     "index": 112.694
+    },
+    {
+     "period": "2025",
+     "value": 23841.269,
+     "index": 115.088
+    },
+    {
+     "period": "2026",
+     "value": 24276.849,
+     "index": 117.191
+    },
+    {
+     "period": "2027",
+     "value": 24704.85,
+     "index": 119.257
+    },
+    {
+     "period": "2028",
+     "value": 25135.703,
+     "index": 121.337
+    },
+    {
+     "period": "2029",
+     "value": 25584.627,
+     "index": 123.504
+    },
+    {
+     "period": "2030",
+     "value": 26050.523,
+     "index": 125.753
+    },
+    {
+     "period": "2031",
+     "value": 26525.163,
+     "index": 128.044
+    },
+    {
+     "period": "2032",
+     "value": 27013.757,
+     "index": 130.403
+    },
+    {
+     "period": "2033",
+     "value": 27507.028,
+     "index": 132.784
+    },
+    {
+     "period": "2034",
+     "value": 28001.329,
+     "index": 135.17
+    },
+    {
+     "period": "2035",
+     "value": 28494.152,
+     "index": 137.549
+    }
+   ]
+  },
+  {
+   "id": "2025-09",
+   "label": "September 2025",
+   "publisher": "CBO",
+   "source": "cbo_data",
+   "anchor_year": "2024",
+   "values": [
+    {
+     "period": "2024",
+     "value": 23394.892,
+     "index": 112.933
+    },
+    {
+     "period": "2025",
+     "value": 23801.729,
+     "index": 114.897
+    },
+    {
+     "period": "2026",
+     "value": 24285.856,
+     "index": 117.234
+    },
+    {
+     "period": "2027",
+     "value": 24755.788,
+     "index": 119.503
+    },
+    {
+     "period": "2028",
+     "value": 25195.203,
+     "index": 121.624
+    }
+   ]
+  },
+  {
+   "id": "2026-02",
+   "label": "February 2026",
+   "publisher": "CBO",
+   "source": "cbo_data",
+   "anchor_year": "2024",
+   "values": [
+    {
+     "period": "2024",
+     "value": 23394.892,
+     "index": 112.933
+    },
+    {
+     "period": "2025",
+     "value": 23867.469,
+     "index": 115.215
+    },
+    {
+     "period": "2026",
+     "value": 24431.696,
+     "index": 117.938
+    },
+    {
+     "period": "2027",
+     "value": 24886.37,
+     "index": 120.133
+    },
+    {
+     "period": "2028",
+     "value": 25335.569,
+     "index": 122.301
+    },
+    {
+     "period": "2029",
+     "value": 25779.954,
+     "index": 124.447
+    },
+    {
+     "period": "2030",
+     "value": 26239.611,
+     "index": 126.666
+    },
+    {
+     "period": "2031",
+     "value": 26705.627,
+     "index": 128.915
+    },
+    {
+     "period": "2032",
+     "value": 27175.646,
+     "index": 131.184
+    },
+    {
+     "period": "2033",
+     "value": 27655.839,
+     "index": 133.502
+    },
+    {
+     "period": "2034",
+     "value": 28145.071,
+     "index": 135.864
+    },
+    {
+     "period": "2035",
+     "value": 28643.802,
+     "index": 138.271
+    },
+    {
+     "period": "2036",
+     "value": 29149.651,
+     "index": 140.713
+    }
+   ]
+  }
+ ],
+ "latest_vintage": "2026-02",
+ "summary": {
+  "horizon": "the following calendar year",
+  "n_forecasts": 2,
+  "mean_abs_difference": 1.489,
+  "excluded_periods": [
+   "2020",
+   "2021"
+  ],
+  "since": "2024-02",
+  "difference_unit": "index points (2019 = 100)"
+ },
+ "reproduction_check": null,
+ "source_files": [
+  {
+   "name": "US-CBO/cbo-data data/economic/economic_projections/calendar_2024-02.csv",
+   "sha256": "8802a8ccd17ac3583d6103ef3f072c760131fa377503bb7ef35fdac89d42ee3e",
+   "publication": "CBO economic projections, February 2024"
+  },
+  {
+   "name": "US-CBO/cbo-data data/economic/economic_projections/calendar_2024-06.csv",
+   "sha256": "4e8c9b5f6600a68d477a8d5767240d7f04af2a98071471ec878de1d6c806a970",
+   "publication": "CBO economic projections, June 2024"
+  },
+  {
+   "name": "US-CBO/cbo-data data/economic/economic_projections/calendar_2025-01.csv",
+   "sha256": "dfe6699335b84dfaaca1ae92ee2671b4e1ed766cf0e7eedfc780897c1ee653e4",
+   "publication": "CBO economic projections, January 2025"
+  },
+  {
+   "name": "US-CBO/cbo-data data/economic/economic_projections/calendar_2025-09.csv",
+   "sha256": "43fc2e319349a4a8e9007f5f79ae2d1f72aebb189ca6c44794657623ca262f66",
+   "publication": "CBO economic projections, September 2025"
+  },
+  {
+   "name": "US-CBO/cbo-data data/economic/economic_projections/calendar_2026-02.csv",
+   "sha256": "6b54df40058d206247e78fadfe5ebd11e02ae29efd2f0e1a4a86b6767c9ca559",
+   "publication": "CBO economic projections, February 2026"
+  }
+ ],
+ "licence": "Public domain (17 USC 105), US-CBO/cbo-data LICENSE.md",
+ "unit_label": "$ billion, chained 2017 dollars",
+ "index_unit": "index, 2019 = 100",
+ "index_base": "2019",
+ "default_view": true,
+ "growth_file": "gdp.json",
+ "method_note": "Implied level path: each CBO vintage's calendar-year growth rates applied to today's BEA estimate of real GDP in the year before its first projected year. CBO projected against data since revised, so a path shows the growth each vintage expected, not the level it expected.",
+ "coverage_note": "CBO's economic projections are machine-readable from February 2024 (US-CBO/cbo-data); earlier vintages sit in the supplemental data to 'CBO's Economic Forecasting Record' on cbo.gov, which blocks scripts, so the CBO lines start in 2024. The Professional forecasters toggle carries the longer history.",
+ "content_hash": "sha256:91261809b1306e08e9965fa2badc38f14d3c0d79b74ce492d57b37670f16762c",
+ "generated_at": "2026-12-18T08:15:19Z"
+}
