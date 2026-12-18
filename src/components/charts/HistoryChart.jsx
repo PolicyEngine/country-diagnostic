@@ -457,6 +457,10 @@ export function HistoryChart({
   marks = [],
   // [upper, lower]: two drawn lines' keys, the gap between them shaded
   fillBetween = null,
+  // One of a card's stacked panels: the plot alone at this height (the card
+  // draws the rows and the key), its x labels hidden where `hideXAxis`
+  panelHeight = null,
+  hideXAxis = false,
 }) {
   const narrow = useNarrowViewport();
   const country = useCountry();
@@ -500,170 +504,181 @@ export function HistoryChart({
       ? { ticks: spacedTicks(xTickValues, width - yWidth - MARGIN.right), tickFormatter: xTickFormat, interval: 0 }
       : xTicksFor({ width, data, xKey, yAxisWidth: yWidth, fiscal: xFormat === fyLabel, xFormat, base: baseYear });
 
-  return (
-    <ChartRows plotRef={ref} legendItems={lineLegendItems(visible)} height={plotHeight(narrow)} legend={legend} keyContent={keyContent}>
-      <ResponsiveContainer width="100%" height="100%">
-        <LineChart data={bridged.rows} margin={title ? MARGIN : { ...MARGIN, top: BARE_TOP_MARGIN }}>
-          <CartesianGrid {...GRID_PROPS} />
-          <XAxis
-            dataKey={xKey}
-            tick={TICK_STYLE}
-            axisLine={AXIS_LINE}
-            tickLine={false}
-            height={X_AXIS_HEIGHT + (xLabel ? X_TITLE_HEIGHT : 0)}
-            label={xLabel ? { value: xLabel, position: "insideBottom", offset: 4, style: AXIS_TITLE_STYLE } : undefined}
-            // The first year clear of the y axis's 0 label
-            padding={{ left: 12, right: 4 }}
-            tickMargin={6}
-            {...xTicks}
-          />
-          <YAxis
-            domain={yDomain}
-            ticks={yTicks}
-            tickFormatter={yTickFormat}
-            tick={TICK_STYLE}
-            axisLine={false}
-            tickLine={false}
-            width={yWidth}
-            allowDecimals
-          />
-          <Tooltip
-            {...TOOLTIP_PROPS}
-            // The lines' hover bands (onLineHover) are not series to list
-            content={(props) => (
-              <ChartTooltip
-                {...props}
-                payload={props.payload?.filter(
-                  (p) => p.type !== "none" && !(forecastOf.has(p.dataKey) && p.payload?.[forecastOf.get(p.dataKey)] != null),
-                )}
-                format={tooltipFormat}
-                labelFormat={xFormat}
-                grouped={false}
-                showPlus={showPlus}
-                labelNote={gapSet.has(props.label) ? gapNote(props.label, country) : null}
-              />
-            )}
-          />
-          {shaded && (
-            <ReferenceArea
-              x1={band[0]}
-              x2={band[1]}
-              fill={CHART_COLOURS.highlightBand}
-              fillOpacity={0.7}
-              stroke="none"
-              ifOverflow="extendDomain"
-              label={
-                highlightLabel
-                  ? { value: highlightLabel, position: "insideTopLeft", offset: 6, fill: CHART_COLOURS.tick, fontSize: 12 }
-                  : undefined
-              }
+  const plot = (
+    <ResponsiveContainer width="100%" height="100%">
+      <LineChart data={bridged.rows} margin={title ? MARGIN : { ...MARGIN, top: BARE_TOP_MARGIN }}>
+        <CartesianGrid {...GRID_PROPS} />
+        <XAxis
+          dataKey={xKey}
+          tick={TICK_STYLE}
+          axisLine={AXIS_LINE}
+          tickLine={false}
+          height={X_AXIS_HEIGHT + (xLabel ? X_TITLE_HEIGHT : 0)}
+          label={xLabel ? { value: xLabel, position: "insideBottom", offset: 4, style: AXIS_TITLE_STYLE } : undefined}
+          // The first year clear of the y axis's 0 label
+          padding={{ left: 12, right: 4 }}
+          tickMargin={6}
+          {...xTicks}
+          {...(hideXAxis ? { tick: false, height: 6 } : {})}
+        />
+        <YAxis
+          domain={yDomain}
+          ticks={yTicks}
+          tickFormatter={yTickFormat}
+          tick={TICK_STYLE}
+          axisLine={false}
+          tickLine={false}
+          width={yWidth}
+          allowDecimals
+        />
+        <Tooltip
+          {...TOOLTIP_PROPS}
+          // The lines' hover bands (onLineHover) are not series to list
+          content={(props) => (
+            <ChartTooltip
+              {...props}
+              payload={props.payload?.filter(
+                (p) => p.type !== "none" && !(forecastOf.has(p.dataKey) && p.payload?.[forecastOf.get(p.dataKey)] != null),
+              )}
+              format={tooltipFormat}
+              labelFormat={xFormat}
+              grouped={false}
+              showPlus={showPlus}
+              labelNote={gapSet.has(props.label) ? gapNote(props.label, country) : null}
             />
           )}
-          {referenceLines.map((line) => (
-            <ReferenceLine
-              key={`ref-${line.y}`}
-              y={line.y}
-              stroke={CHART_COLOURS.reference}
-              strokeDasharray="4 4"
-              strokeWidth={1.5}
-              ifOverflow="extendDomain"
-              label={{ value: line.label, position: "insideTopRight", fill: CHART_COLOURS.obrText, fontSize: 12 }}
-            />
-          ))}
-          {forecastRegion && data.some((d) => d[xKey] === forecastRegion.from) && (
-            <ReferenceArea
-              x1={forecastRegion.from}
-              x2={forecastRegion.to}
-              fill={CHART_COLOURS.mutedFill}
-              fillOpacity={0.8}
-              stroke="none"
-              label={forecastRegion.label && { value: forecastRegion.label, position: forecastRegion.position ?? "insideTopLeft", offset: 6, fill: CHART_COLOURS.obrText, fontSize: 12, fontWeight: 600 }}
-            />
-          )}
-          {/* The focused line drawn last, over the others */}
-          {[...visible.filter((s) => groupOf(s) !== focusKey), ...visible.filter((s) => groupOf(s) === focusKey)].map((s) => (
+        />
+        {shaded && (
+          <ReferenceArea
+            x1={band[0]}
+            x2={band[1]}
+            fill={CHART_COLOURS.highlightBand}
+            fillOpacity={0.7}
+            stroke="none"
+            ifOverflow="extendDomain"
+            label={
+              highlightLabel
+                ? { value: highlightLabel, position: "insideTopLeft", offset: 6, fill: CHART_COLOURS.tick, fontSize: 12 }
+                : undefined
+            }
+          />
+        )}
+        {referenceLines.map((line) => (
+          <ReferenceLine
+            key={`ref-${line.y}`}
+            y={line.y}
+            stroke={CHART_COLOURS.reference}
+            strokeDasharray="4 4"
+            strokeWidth={1.5}
+            ifOverflow="extendDomain"
+            label={{ value: line.label, position: "insideTopRight", fill: CHART_COLOURS.obrText, fontSize: 12 }}
+          />
+        ))}
+        {forecastRegion && data.some((d) => d[xKey] === forecastRegion.from) && (
+          <ReferenceArea
+            x1={forecastRegion.from}
+            x2={forecastRegion.to}
+            fill={CHART_COLOURS.mutedFill}
+            fillOpacity={0.8}
+            stroke="none"
+            label={forecastRegion.label && { value: forecastRegion.label, position: forecastRegion.position ?? "insideTopLeft", offset: 6, fill: CHART_COLOURS.obrText, fontSize: 12, fontWeight: 600 }}
+          />
+        )}
+        {/* The focused line drawn last, over the others */}
+        {[...visible.filter((s) => groupOf(s) !== focusKey), ...visible.filter((s) => groupOf(s) === focusKey)].map((s) => (
+          <Line
+            key={s.key}
+            {...LINE_STYLE}
+            dataKey={s.key}
+            name={s.name}
+            stroke={s.colour}
+            strokeWidth={focusKey === groupOf(s) ? (s.width ?? LINE_WIDTH) + 1 : s.width ?? LINE_WIDTH}
+            strokeOpacity={(focusKey && focusKey !== groupOf(s) ? 0.2 : 1) * (s.opacity ?? 1)}
+            strokeDasharray={dashOf(s)}
+            // No point markers; a line with one value keeps its dot, so it shows
+            dot={singles.has(s.key) ? { r: 3.5, fill: s.colour, stroke: s.colour } : false}
+            activeDot={ACTIVE_DOT}
+            // A quarterly line among monthly ones has a value every third
+            // row: it joins across the months between
+            connectNulls={Boolean(s.connect)}
+            isAnimationActive={false}
+          />
+        ))}
+        {/* Each break joined by a thin dotted line in its line's colour: no value drawn */}
+        {bridged.bridges.map((b) => {
+          const s = visible.find((line) => line.key === b.of);
+          return (
             <Line
-              key={s.key}
-              {...LINE_STYLE}
-              dataKey={s.key}
-              name={s.name}
+              key={b.key}
+              type="linear"
+              dataKey={b.key}
               stroke={s.colour}
-              strokeWidth={focusKey === groupOf(s) ? (s.width ?? LINE_WIDTH) + 1 : s.width ?? LINE_WIDTH}
-              strokeOpacity={(focusKey && focusKey !== groupOf(s) ? 0.2 : 1) * (s.opacity ?? 1)}
-              strokeDasharray={dashOf(s)}
-              // No point markers; a line with one value keeps its dot, so it shows
-              dot={singles.has(s.key) ? { r: 3.5, fill: s.colour, stroke: s.colour } : false}
-              activeDot={ACTIVE_DOT}
-              // A quarterly line among monthly ones has a value every third
-              // row: it joins across the months between
+              strokeWidth={1.5}
+              strokeOpacity={(focusKey && focusKey !== groupOf(s) ? 0.2 : 0.6) * (s.opacity ?? 1)}
+              strokeDasharray="2 3"
+              dot={false}
+              activeDot={false}
+              tooltipType="none"
+              legendType="none"
+              connectNulls
+              isAnimationActive={false}
+              className="chart-gap-bridge"
+            />
+          );
+        })}
+        {gapText && (
+          <ReferenceLine x={gapAt} stroke="none" ifOverflow="hidden" label={<GapLabel text={gapText} place={gapSide} plotRight={width ? width - MARGIN.right : null} />} />
+        )}
+        {bridged.periods.slice(0, -1).map((p) => (
+          <ReferenceLine key={`gap-${p}`} x={p} stroke="none" ifOverflow="hidden" label={<GapTick place={gapSide === "top" ? "bottom" : "top"} />} />
+        ))}
+        {fillBetween && <Customized component={<GapShade keys={fillBetween} />} />}
+        {marks.filter(Boolean).map((m) => (
+          <ReferenceDot
+            key={`mark-${m.key}`}
+            x={m.x}
+            y={m.y}
+            r={5}
+            fill={m.colour}
+            stroke={CHART_COLOURS.surface}
+            strokeWidth={2}
+            ifOverflow="extendDomain"
+            shape={m.shape === "diamond" ? <DiamondMark /> : undefined}
+            label={<MarkLabel mark={m} />}
+          />
+        ))}
+        {onLineHover &&
+          visible.map((s) => (
+            <Line
+              key={`${s.key}-hit`}
+              type="linear"
+              dataKey={s.key}
+              stroke="transparent"
+              strokeWidth={14}
+              dot={false}
+              activeDot={false}
+              tooltipType="none"
+              legendType="none"
               connectNulls={Boolean(s.connect)}
               isAnimationActive={false}
+              onMouseEnter={() => onLineHover(groupOf(s))}
+              onMouseLeave={() => onLineHover(null)}
             />
           ))}
-          {/* Each break joined by a thin dotted line in its line's colour: no value drawn */}
-          {bridged.bridges.map((b) => {
-            const s = visible.find((line) => line.key === b.of);
-            return (
-              <Line
-                key={b.key}
-                type="linear"
-                dataKey={b.key}
-                stroke={s.colour}
-                strokeWidth={1.5}
-                strokeOpacity={(focusKey && focusKey !== groupOf(s) ? 0.2 : 0.6) * (s.opacity ?? 1)}
-                strokeDasharray="2 3"
-                dot={false}
-                activeDot={false}
-                tooltipType="none"
-                legendType="none"
-                connectNulls
-                isAnimationActive={false}
-                className="chart-gap-bridge"
-              />
-            );
-          })}
-          {gapText && (
-            <ReferenceLine x={gapAt} stroke="none" ifOverflow="hidden" label={<GapLabel text={gapText} place={gapSide} plotRight={width ? width - MARGIN.right : null} />} />
-          )}
-          {bridged.periods.slice(0, -1).map((p) => (
-            <ReferenceLine key={`gap-${p}`} x={p} stroke="none" ifOverflow="hidden" label={<GapTick place={gapSide === "top" ? "bottom" : "top"} />} />
-          ))}
-          {fillBetween && <Customized component={<GapShade keys={fillBetween} />} />}
-          {marks.filter(Boolean).map((m) => (
-            <ReferenceDot
-              key={`mark-${m.key}`}
-              x={m.x}
-              y={m.y}
-              r={5}
-              fill={m.colour}
-              stroke={CHART_COLOURS.surface}
-              strokeWidth={2}
-              ifOverflow="extendDomain"
-              shape={m.shape === "diamond" ? <DiamondMark /> : undefined}
-              label={<MarkLabel mark={m} />}
-            />
-          ))}
-          {onLineHover &&
-            visible.map((s) => (
-              <Line
-                key={`${s.key}-hit`}
-                type="linear"
-                dataKey={s.key}
-                stroke="transparent"
-                strokeWidth={14}
-                dot={false}
-                activeDot={false}
-                tooltipType="none"
-                legendType="none"
-                connectNulls={Boolean(s.connect)}
-                isAnimationActive={false}
-                onMouseEnter={() => onLineHover(groupOf(s))}
-                onMouseLeave={() => onLineHover(null)}
-              />
-            ))}
-          {title && <Customized component={<ChartUnitLabel text={title} horizontal />} />}
-        </LineChart>
-      </ResponsiveContainer>
+        {title && <Customized component={<ChartUnitLabel text={title} horizontal />} />}
+      </LineChart>
+    </ResponsiveContainer>
+  );
+  if (panelHeight) {
+    return (
+      <div className="ls-panel" ref={ref} style={{ height: panelHeight }}>
+        {plot}
+      </div>
+    );
+  }
+  return (
+    <ChartRows plotRef={ref} legendItems={lineLegendItems(visible)} height={plotHeight(narrow)} legend={legend} keyContent={keyContent}>
+      {plot}
     </ChartRows>
   );
 }

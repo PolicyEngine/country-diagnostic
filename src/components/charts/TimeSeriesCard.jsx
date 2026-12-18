@@ -1,6 +1,6 @@
 import { useState } from "react";
 import ChartCard from "../ChartCard";
-import { HistoryChart, lineAxis, lineLegendItems } from "./HistoryChart";
+import { ChartRows, HistoryChart, lineAxis, lineLegendItems } from "./HistoryChart";
 import SeriesToggle from "../SeriesToggle";
 import ViewToggle from "../ViewToggle";
 import { buildChartCsv } from "../../utils/chartCsv";
@@ -77,6 +77,9 @@ export default function TimeSeriesCard({
   csvDecimals = 4,
   // Lines under the CSV's rows (why a period has no value)
   csvNotes = [],
+  // Lines of different units in stacked panels on one time axis:
+  // [{ keys, label, yFormat, valueFormat }], each with its own labelled y axis
+  panels = null,
 }) {
   const narrow = useNarrowViewport();
   const [view, setView] = useState("chart");
@@ -90,6 +93,8 @@ export default function TimeSeriesCard({
   const visible = styled.filter((s) => shown.includes(s.key));
   // The full name in the chart's tooltip and the table; the short one on the chip
   const lines = visible.map((s) => ({ key: s.key, name: s.title ?? s.label, colour: s.colour, dash: s.dash, connect: s.connect }));
+  // Each line's values in its own unit (a panel's), else the card's
+  const formatOf = (key) => panels?.find((p) => p.keys.includes(key))?.valueFormat ?? valueFormat;
   const csv = () =>
     buildChartCsv({
       title,
@@ -145,7 +150,7 @@ export default function TimeSeriesCard({
                 <tr key={row[xKey]}>
                   <td>{xFormat(row[xKey])}</td>
                   {lines.map((l) => (
-                    <td key={l.key}>{row[l.key] == null ? "–" : valueFormat(row[l.key])}</td>
+                    <td key={l.key}>{row[l.key] == null ? "–" : formatOf(l.key)(row[l.key])}</td>
                   ))}
                 </tr>
               ))}
@@ -157,6 +162,44 @@ export default function TimeSeriesCard({
     );
   }
 
+  const legendAll = lineLegendItems(visible.map((s) => ({ key: s.key, name: s.label, colour: s.colour, dash: s.dash })));
+  if (panels) {
+    const heights = panels.map((_, i) => (narrow ? 150 : 180) + (i === panels.length - 1 ? 30 : 0));
+    return (
+      <ChartCard {...common} download={{ filename: id, legendItems: legendAll, csv }}>
+        <ChartRows height={heights.reduce((a, b) => a + b, 0)} legend={false} keyContent={chips}>
+          <div className="ls-panels">
+            {panels.map((p, i) => {
+              const own = lines.filter((l) => p.keys.includes(l.key));
+              const axis = lineAxis(rows.flatMap((r) => own.map((l) => r[l.key])).filter((v) => v != null), { zero: p.zero });
+              return (
+                <HistoryChart
+                  key={p.keys.join("-")}
+                  data={rows}
+                  series={own.length ? own : [{ ...lines[0], hidden: true }]}
+                  xKey={xKey}
+                  xFormat={xFormat}
+                  yFormat={p.yFormat ?? yFormat}
+                  tooltipFormat={p.valueFormat ?? valueFormat}
+                  yLabel={p.label}
+                  yDomain={axis.domain}
+                  yTicks={axis.ticks}
+                  legend={false}
+                  focusKey={hovered}
+                  monthAxis={monthAxis}
+                  highlight={highlight}
+                  highlightLabel={i === 0 ? highlightLabel : null}
+                  referenceLines={i === 0 ? referenceLines : []}
+                  panelHeight={heights[i]}
+                  hideXAxis={i < panels.length - 1}
+                />
+              );
+            })}
+          </div>
+        </ChartRows>
+      </ChartCard>
+    );
+  }
   const values = [...rows.flatMap((r) => lines.map((l) => r[l.key])), ...referenceLines.map((l) => l.y)].filter((v) => v != null);
   const axis = lineAxis(values, { zero: zeroAxis });
   const legendItems = lineLegendItems(visible.map((s) => ({ key: s.key, name: s.label, colour: s.colour, dash: s.dash })));

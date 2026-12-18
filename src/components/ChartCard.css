@@ -644,3 +644,15 @@
 .ls-year-panel-value {
   text-align: right;
 }
+
+/* A card's stacked panels (TimeSeriesCard `panels`): one time axis at the foot */
+.ls-panels {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.ls-panel {
+  position: relative;
+  flex: none;
+}

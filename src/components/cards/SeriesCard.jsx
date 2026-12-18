@@ -160,6 +160,23 @@ export default function SeriesCard({ card }) {
   const stale = seriesList.filter((s) => manifest?.sources?.[s.id]?.status === "stale").map((s) => ({ series: s, source: manifest.sources[s.id] }));
   const periodText = rows.length ? `${formatPeriod(rows[0].period, { short: true })} to ${formatPeriod(rows.at(-1).period, { short: true })}` : "";
 
+  // Lines in different units or on different scales: a panel each (card.panels)
+  const panels =
+    view.value === "main" && card.panels
+      ? card.panels
+          .map((p) => {
+            const own = seriesList.find((sl) => p.series.includes(sl.id));
+            if (!own) return null;
+            return {
+              keys: p.series,
+              label: p.label,
+              yFormat: (v) => tickValue(v, own.unit),
+              valueFormat: (v) => formatValue(v, own.unit, { decimals: own.decimals }),
+            };
+          })
+          .filter(Boolean)
+      : null;
+
   const controls = (
     <ControlBar
       name={card.title}
@@ -196,6 +213,7 @@ export default function SeriesCard({ card }) {
       controls={controls}
       dates={{ text: dataThroughText(seriesList), stale, series: seriesList.map((s) => s.id) }}
       csvNotes={breakNotes}
+      panels={panels}
       info={{
         shows: card.line,
         read: [
