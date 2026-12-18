@@ -157,7 +157,7 @@ export function SizeAxis({ sizes, value, onChange, label = "People in the househ
     event.currentTarget.querySelector(`[data-size="${next}"]`)?.focus();
   };
   return (
-    <div className="size-axis" data-export="skip">
+    <div className="size-axis">
       <span className="size-axis-options" role="radiogroup" aria-labelledby={labelId} onKeyDown={move} style={{ "--size-count": sizes.length }}>
         {sizes.map((n) => (
           <button key={n} type="button" role="radio" data-size={n} aria-checked={n === value} tabIndex={n === value ? 0 : -1} onClick={() => onChange(n)}>
@@ -237,7 +237,7 @@ const SHADES = 5;
 
 /**
  * What a total is made of, as one zero-based bar: the amounts received
- * side by side, the amounts paid hatched over their end, and the total
+ * side by side, the amounts paid faded over their end, and the total
  * marked where they leave it; a key under it with each amount.
  *
  * @param {Object} props

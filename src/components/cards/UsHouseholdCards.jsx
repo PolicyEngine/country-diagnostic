@@ -548,19 +548,16 @@ export function SnapAndPoverty({ card }) {
       }}
     >
       {view === "table" ? (
-        <>
-          <Table
-            rows={rows}
-            caption={card.title}
-            columns={[
-              { key: "size", label: "People", text: true },
-              { key: "a", label: `SNAP FY${fyA}, a month`, format: (v) => dollars(v) },
-              { key: "b", label: `SNAP FY${fyB}, a month`, format: (v, r) => `${dollars(v)}${r.projected ? "*" : ""}` },
-              { key: "pg", label: `Poverty guideline ${pg?.year ?? ""}, a year`, format: (v) => dollars(v) },
-            ]}
-          />
-          {anyProjected && <p className="hci-note">* Projected by policyengine-us.</p>}
-        </>
+        <Table
+          rows={rows}
+          caption={card.title}
+          columns={[
+            { key: "size", label: "People", text: true },
+            { key: "a", label: `SNAP FY${fyA}, a month`, format: (v) => dollars(v) },
+            { key: "b", label: `SNAP FY${fyB}, a month`, format: (v, r) => `${dollars(v)}${r.projected ? " (projected)" : ""}` },
+            { key: "pg", label: `Poverty guideline ${pg?.year ?? ""}, a year`, format: (v) => dollars(v) },
+          ]}
+        />
       ) : (
         <div className="chart-plot figure-card-plot">
           {snap?.rows?.length > 0 && (
@@ -751,7 +748,7 @@ export function UsExampleFamily({ card }) {
         shows: `What one example family pays and gets this year and next: ${fam.label}.`,
         read: [
           `The first bars are the lines whose amount changes from ${years[0]} to ${years[1]}, each starting where the last ended, from zero; the last bar is their total, the change in net income. Both are on one scale from zero, so nothing is cut off.`,
-          `The single bar is the family's ${years[1]} net income: what it receives side by side, what it pays hatched over the end, and net income marked where the two leave it.`,
+          `The single bar is the family's ${years[1]} net income: what it receives side by side, what it pays faded over the end, and net income marked where the two leave it.`,
           "The table has every line in both years, including those that are $0 or do not change. Amounts the family receives are positive and amounts it pays are negative, so the lines add up to net income. The indented credits are already counted in the line above them.",
         ],
         how: ["PolicyEngine US calculates each amount for the family under each year's rules, with the same earnings both years, so the change is the rules' alone. Amounts are $ a year, rounded to whole dollars."],
@@ -794,7 +791,7 @@ function pricesThrough(latest) {
   return end ? `Data through ${formatPeriod(end[1])}` : null;
 }
 
-/** A dollar amount to 3 significant figures, for "about": 15,290.6 → 15,300; 11.23 → 11.2. */
+/** A dollar amount to 3 significant figures, for "about": 12,345.6 → 12,300; 9.876 → 9.88. */
 export const threeFigures = (v) => (v == null || !Number.isFinite(v) ? v : Number(v.toPrecision(3)));
 
 const FILINGS = [
@@ -894,7 +891,7 @@ export function FrozenThresholds({ card }) {
             {lead.name[0].toLowerCase() + lead.name.slice(1)}, unchanged since {lead.since}. Had the amount kept up with prices, it would be {about(first.indexed, first)}
           </Answer>
           <FrozenBars
-            headings={{ name: "Limit", law: "By law", kept: "Had it kept up with prices", lost: "Value left (filled) and lost", lostShort: "Lost" }}
+            headings={{ name: hasFilings ? `Limit; amounts for ${filing === "joint" ? "married couples filing jointly" : "single filers"} where they differ` : "Limit", law: "By law", kept: "Had it kept up with prices", lost: "Value left (filled) and lost", lostShort: "Lost" }}
             groups={[
               {
                 key: "tax",

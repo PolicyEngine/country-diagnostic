@@ -1,4 +1,4 @@
-/** The US Households cards, from figures made up for the test: statuses and "about" follow the data's fields. */
+/** The US Households cards, from the published files (public/data/us): statuses, "about" and the date tags follow the data's fields. */
 import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it } from "vitest";
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
