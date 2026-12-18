@@ -2,7 +2,7 @@
 import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it } from "vitest";
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
-import { agencyShort, ColaNow, cpiWPoints, familySteps, FrozenCounts, FrozenThresholds, IrsIndexing, SnapAndPoverty, UsExampleFamily } from "../UsHouseholdCards";
+import { agencyShort, ColaNow, cpiWPoints, familySteps, FrozenCounts, FrozenThresholds, IrsIndexing, SnapAndPoverty, threeFigures, UsExampleFamily } from "../UsHouseholdCards";
 import { addsUp, familyFacts, usFamilyRows } from "./householdData";
 import { serveFixtures, stopServing } from "../../../test/fixtureFetch";
 
@@ -204,25 +204,56 @@ describe("the US example family", () => {
 });
 
 describe("amounts the law fixed in dollars", () => {
-  const t = (id, label, set_year, loss) => ({ id, label, set_year, real_loss_percent: loss, amounts: [{ filing: "all", nominal: 100, if_indexed_to_cpi_u: 300 }] });
-  const frozen = {
-    thresholds: [t("niit", "Net investment income tax (3.8%)", 2013, 30), t("capital_loss_limit", "Capital losses", 1978, 80), t("federal_minimum_wage", "Federal minimum wage (per hour)", 2009, 35)],
-    counts: { status: "pending", counterfactual: "internal (decided 17 December 2026)" },
-    prices: { latest: "average of 2025-12 to 2026-11" },
-  };
-  it("puts the most eroded first, the wage apart, and no internal wording or empty card", async () => {
+  const FROZEN = JSON.parse(readFileSync("public/data/us/frozen_thresholds.json", "utf8"));
+  const byId = (id) => FROZEN.thresholds.find((t) => t.id === id);
+  const sorted = (list) => [...list].sort((x, y) => y.real_loss_percent - x.real_loss_percent);
+  const tax = sorted(FROZEN.thresholds.filter((t) => t.id !== "federal_minimum_wage"));
+  const lostText = (t) => `${Math.round(t.real_loss_percent)}% lost`;
+
+  it("rounds to 3 significant figures", () => {
+    for (const t of FROZEN.thresholds)
+      for (const x of t.amounts) {
+        const r = threeFigures(x.if_indexed_to_cpi_u);
+        expect(Math.abs(r - x.if_indexed_to_cpi_u) / x.if_indexed_to_cpi_u).toBeLessThan(0.005);
+        expect(String(r).replace(/[-.]|0+$/g, "").replace(/^0+/, "").length).toBeLessThanOrEqual(3);
+      }
+  });
+
+  it("draws one bar per limit, the full bar kept up and the filled part left, the most eroded first and the wage apart, with no internal wording or empty card", async () => {
     await show(
       <>
         <FrozenThresholds card={card} />
         <FrozenCounts card={{ ...card, id: "n" }} />
       </>,
       {},
-      frozen,
+      FROZEN,
     );
-    expect(document.querySelector(".answer")).toHaveTextContent("unchanged since 1978. Had the amount kept up with prices, it would be about $300");
-    const lists = [...document.querySelectorAll(".frozen-rows")];
-    expect(lists.map((l) => [...l.children].map((li) => li.querySelector(".frozen-loss").textContent))).toEqual([["80% lost", "30% lost"], ["35% lost"]]);
+    const lead = tax[0].amounts[0];
+    expect(document.querySelector(".answer")).toHaveTextContent(`unchanged since ${tax[0].set_year}. Had the amount kept up with prices, it would be about ${usd(threeFigures(lead.if_indexed_to_cpi_u))}`);
+    const groups = [...document.querySelectorAll(".frozen-bars-group")];
+    expect(groups.map((g) => [...g.querySelectorAll("li .frozen-bars-lost")].map((n) => n.textContent))).toEqual([tax.map(lostText), [lostText(byId("federal_minimum_wage"))]]);
+    // Column headings once
+    expect(document.querySelectorAll(".frozen-bars-row.is-head")).toHaveLength(1);
+    const fills = [...document.querySelectorAll(".frozen-bars-fill")].map((f) => parseFloat(f.style.width));
+    expect(fills[0]).toBeCloseTo(100 - tax[0].real_loss_percent, 5);
     expect(document.querySelectorAll(".ls-card, .card-state")).toHaveLength(1);
     expect(document.body.textContent).not.toMatch(/counterfactual|decided|internal/);
+    // The prices' last month, read as "Data through Nov 2026", not "Data through Prices through ..."
+    const tag = document.querySelector(".date-tag.is-data");
+    expect(tag).toHaveTextContent(/^Data through \w{3} \d{4}$/);
+  });
+
+  it("switches between single and joint amounts, keeping exact values for the table", async () => {
+    await show(<FrozenThresholds card={card} />, {}, FROZEN);
+    const niit = byId("niit");
+    const [single, joint] = ["single", "joint"].map((f) => niit.amounts.find((x) => x.filing === f));
+    const row = () => [...document.querySelectorAll("li.frozen-bars-row")].find((li) => li.textContent.startsWith("Net investment income tax"));
+    expect(row()).toHaveTextContent(`${usd(single.nominal)}`);
+    expect(row()).toHaveTextContent(`about ${usd(threeFigures(single.if_indexed_to_cpi_u))}`);
+    fireEvent.click(screen.getByRole("radio", { name: "Joint" }));
+    expect(row()).toHaveTextContent(`By law: ${usd(joint.nominal)}`);
+    expect(row()).toHaveTextContent(`about ${usd(threeFigures(joint.if_indexed_to_cpi_u))}`);
+    fireEvent.click(screen.getByRole("radio", { name: "Show as table" }));
+    expect(screen.getByRole("table")).toHaveTextContent(usd(joint.if_indexed_to_cpi_u));
   });
 });

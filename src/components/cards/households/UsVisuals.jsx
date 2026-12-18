@@ -284,6 +284,59 @@ export function AddsUpBar({ parts, total, money, label }) {
   );
 }
 
+/**
+ * Amounts the law fixed in dollars, one bar each: the full bar is what the
+ * amount would be had it kept up with prices, the filled part what the law
+ * still sets (the value left). The columns are named once, above the
+ * first group; every group shares them.
+ *
+ * @param {Object} props
+ * @param {Array<{key: string, title?: React.ReactNode, rows: Array<{key: string, icon?: string, name: string, since: React.ReactNode, law: string, kept: string, left: number, lostText: string}>}>} props.groups
+ * @param {{name: string, law: string, kept: string, lost: string, lostShort?: string}} props.headings - `lostShort` on a phone
+ */
+export function FrozenBars({ groups, headings }) {
+  return (
+    <div className="frozen-bars">
+      <div className="frozen-bars-row is-head" aria-hidden="true">
+        <span className="frozen-bars-name">{headings.name}</span>
+        <span className="frozen-bars-law">{headings.law}</span>
+        <span className="frozen-bars-kept">{headings.kept}</span>
+        <span className="frozen-bars-lost">
+          <span className="frozen-bars-wide">{headings.lost}</span>
+          <span className="frozen-bars-narrow">{headings.lostShort ?? headings.lost}</span>
+        </span>
+      </div>
+      {groups.map((g) => (
+        <section key={g.key} className="frozen-bars-group">
+          {g.title}
+          <ul>
+            {g.rows.map((r) => (
+              <li key={r.key} className="frozen-bars-row">
+                {r.icon && <TitleIcon name={r.icon} size={16} className="frozen-bars-icon" />}
+                <span className="frozen-bars-name">
+                  {r.name} <span className="frozen-bars-since">since {r.since}</span>
+                </span>
+                <span className="frozen-bars-law">
+                  <span className="policy-sr-only">{headings.law}: </span>
+                  {r.law}
+                </span>
+                <span className="frozen-bars-kept">
+                  <span className="policy-sr-only">{headings.kept}: </span>
+                  {r.kept}
+                </span>
+                <span className="frozen-bars-track" aria-hidden="true">
+                  <span className="frozen-bars-fill" style={{ width: `${Math.max(0, Math.min(100, r.left))}%` }} />
+                </span>
+                <span className="frozen-bars-lost">{r.lostText}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  );
+}
+
 const STRIP_HEIGHT = 132;
 const index = (v) => v.toFixed(1);
 

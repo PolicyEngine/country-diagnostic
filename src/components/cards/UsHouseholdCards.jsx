@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Bar, BarChart, CartesianGrid, Cell, ReferenceLine, ResponsiveContainer, XAxis, YAxis } from "recharts";
 import ChartCard from "../ChartCard";
 import ViewToggle from "../ViewToggle";
+import { Segmented } from "../ControlBar";
 import LegendBox from "../legend/LegendBox";
 import { ChartRows, HistoryChart, lineAxis } from "../charts/HistoryChart";
 import { Tooltip } from "../ViewportTooltip";
@@ -9,8 +10,8 @@ import { TOOLTIP_PROPS } from "../ChartTooltip";
 import CardState from "./CardState";
 import FigureCard from "./FigureCard";
 import TitleIcon from "../TitleIcon";
-import { Answer, Breakdown, MoneyRows, Part, StatusTag, Steps } from "./households/Answer";
-import { AddsUpBar, ChangeBars, DataTag, NotKnownYet, PairedBars, QuarterLine, SizeAxis, SizeColumns, SwatchKey, Waterfall } from "./households/UsVisuals";
+import { Answer, Breakdown, Part, StatusTag, Steps } from "./households/Answer";
+import { AddsUpBar, ChangeBars, DataTag, FrozenBars, NotKnownYet, PairedBars, QuarterLine, SizeAxis, SizeColumns, SwatchKey, Waterfall } from "./households/UsVisuals";
 import { FamilyFacts } from "./households/HouseholdVisuals";
 import { familyFacts, frozenRows, usFamilyRows } from "./households/householdData";
 import { listText } from "./hci/hciData";
@@ -787,17 +788,26 @@ export function UsExampleFamily({ card }) {
   );
 }
 
-/** "average of 2025-12 to 2026-11" → "Prices through November 2026 (12-month average)". */
+/** "average of 2025-12 to 2026-11" → "Data through November 2026": the prices' last month. */
 function pricesThrough(latest) {
   const end = String(latest ?? "").match(/(\d{4}-\d{2})\s*$/);
-  return end ? `Prices through ${formatPeriod(end[1])} (12-month average)` : `Prices through ${latest ?? ""}`;
+  return end ? `Data through ${formatPeriod(end[1])}` : null;
 }
+
+/** A dollar amount to 3 significant figures, for "about": 15,290.6 → 15,300; 11.23 → 11.2. */
+export const threeFigures = (v) => (v == null || !Number.isFinite(v) ? v : Number(v.toPrecision(3)));
+
+const FILINGS = [
+  { value: "single", label: "Single" },
+  { value: "joint", label: "Joint" },
+];
 
 /** Each amount the law fixed in dollars: what it is, what it would be had it risen with CPI-U, and the value lost. */
 export function FrozenThresholds({ card }) {
   const file = useFrozen();
   const d = file.rows;
   const [view, setView] = useState("chart");
+  const [filing, setFiling] = useState("single");
   if (!d?.thresholds?.length) return wait(card, file);
   const rows = d.thresholds.flatMap((t) =>
     t.amounts.map((x) => ({
@@ -816,6 +826,15 @@ export function FrozenThresholds({ card }) {
   const lead = tax[0] ?? wage[0];
   const first = lead.amounts[0];
   const money = (v, r) => dollars(v, r.nominal < 100 ? 2 : 0);
+  const about = (v, r) => `about ${money(threeFigures(v), r)}`;
+  const byFiling = (r) => r.amounts.find((x) => x.filing === filing) ?? r.amounts.find((x) => x.filing === "all") ?? r.amounts[0];
+  const hasFilings = d.thresholds.some((t) => t.amounts.some((x) => x.filing === "single" || x.filing === "joint"));
+  const barRows = (list) =>
+    list.map((r) => {
+      const x = byFiling(r);
+      return { key: r.id, icon: r.icon, name: r.name, since: r.since, law: money(x.nominal, x), kept: about(x.indexed, x), left: 100 - r.loss, lostText: `${pct(r.loss, 0)} lost` };
+    });
+  const through = pricesThrough(d.prices?.latest);
   const csv = () =>
     buildChartCsv({
       title: card.title,
@@ -836,12 +855,22 @@ export function FrozenThresholds({ card }) {
       id={card.id}
       title={card.title}
       icon={card.icon}
+      summary="The law sets these amounts in dollars and does not raise them with prices. As prices rise, each is worth less, so a tax threshold reaches people whose incomes have only kept up with prices."
       viewToggle={<ViewToggle value={view} onChange={setView} name={card.title} />}
+      controls={
+        view === "chart" && hasFilings ? (
+          <Segmented group={{ label: "Filing", value: filing, onChange: setFiling, options: FILINGS }} inSummary={false} />
+        ) : null
+      }
       download={{ filename: card.id, csv }}
-      dates={{ text: pricesThrough(d.prices?.latest), series: ["cpi"] }}
+      dates={{ text: through, series: ["cpi"] }}
       info={{
         shows: card.line,
-        read: ["Each bar is the share of an amount's value that price rises have taken since it was set. A tax threshold that stays fixed applies to more people as incomes rise with prices, without any change in the law."],
+        read: [
+          "Each bar's full length is what the amount would be had it risen with prices since it was set; the filled part is the amount the law still sets, the value left. A tax threshold that stays fixed applies to more people as incomes rise with prices, without any change in the law.",
+          hasFilings ? "Single and Joint switch the amounts for single filers and married couples filing jointly; the share lost is the same for both. An amount with one figure for everyone shows under either." : null,
+          "The amounts had they kept up are rounded to 3 significant figures, so they read “about”; the table and the CSV have them exact.",
+        ],
         how: [`Prices: ${d.prices?.measure}, ${d.prices?.latest} against the ${d.prices?.set_year_basis}.`, "The minimum wage is not a tax threshold, but it is the other large dollar amount the law leaves fixed, so it is shown for comparison."],
         caveats: ["Most federal tax amounts rise with chained CPI-U each year; these do not.", d.counts?.status !== "ok" ? "How many more people these fixed amounts reach is not estimated yet." : null],
         sources: [{ label: "BLS, CPI-U (CUUR0000SA0)", href: "https://www.bls.gov/cpi/" }, { label: "US Code, title 26 (Internal Revenue Code)", href: "https://www.law.cornell.edu/uscode/text/26" }],
@@ -862,48 +891,41 @@ export function FrozenThresholds({ card }) {
       ) : (
         <div className="chart-plot figure-card-plot">
           <Answer value={money(first.nominal, first)}>
-            {lead.name[0].toLowerCase() + lead.name.slice(1)}, unchanged since {lead.since}. Had the amount kept up with prices, it would be about {money(first.indexed, first)}
+            {lead.name[0].toLowerCase() + lead.name.slice(1)}, unchanged since {lead.since}. Had the amount kept up with prices, it would be {about(first.indexed, first)}
           </Answer>
-          <Part title="Tax amounts fixed in dollars" icon="calculator" note="share of their value lost to inflation">
-            <FrozenList rows={tax} money={money} />
-          </Part>
-          {wage.length > 0 && (
-            <Part title="Also fixed in dollars" icon="briefcase" note="not a tax amount">
-              <FrozenList rows={wage} money={money} />
-            </Part>
-          )}
+          <FrozenBars
+            headings={{ name: "Limit", law: "By law", kept: "Had it kept up with prices", lost: "Value left (filled) and lost", lostShort: "Lost" }}
+            groups={[
+              {
+                key: "tax",
+                title: (
+                  <h4 className="answer-part-title">
+                    <TitleIcon name="calculator" size={15} className="answer-part-icon" />
+                    Tax amounts fixed in dollars
+                  </h4>
+                ),
+                rows: barRows(tax),
+              },
+              ...(wage.length
+                ? [
+                    {
+                      key: "wage",
+                      title: (
+                        <h4 className="answer-part-title">
+                          <TitleIcon name="briefcase" size={15} className="answer-part-icon" />
+                          Also fixed in dollars
+                          <span className="answer-part-note">not a tax amount</span>
+                        </h4>
+                      ),
+                      rows: barRows(wage),
+                    },
+                  ]
+                : []),
+            ]}
+          />
         </div>
       )}
     </ChartCard>
-  );
-}
-
-/** Rows of frozen amounts: the law's figure, the figure prices would make it, and the share lost as a bar. */
-function FrozenList({ rows, money }) {
-  const filing = { single: "Single", joint: "Joint" };
-  return (
-    <ul className="frozen-rows">
-      {rows.map((r) => (
-        <li key={r.id}>
-          <TitleIcon name={r.icon} size={18} className="money-rows-icon" />
-          <span className="frozen-name">
-            {r.name} <span className="frozen-since">since {r.since}</span>
-            {r.amounts.map((x) => (
-              <span key={x.filing} className="frozen-amounts">
-                {filing[x.filing] ? `${filing[x.filing]}: ` : ""}
-                <strong>{money(x.nominal, x)}</strong> by law, about <strong>{money(x.indexed, x)}</strong> had it kept up
-              </span>
-            ))}
-          </span>
-          <span className="frozen-mark">
-            <span className="frozen-track" aria-hidden="true">
-              <span className="frozen-fill" style={{ width: `${r.loss}%` }} />
-            </span>
-            <span className="frozen-loss">{pct(r.loss, 0)} lost</span>
-          </span>
-        </li>
-      ))}
-    </ul>
   );
 }
 
