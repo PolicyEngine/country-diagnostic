@@ -5,6 +5,7 @@ import TitleIcon from "../TitleIcon";
 import InfoTip from "../InfoTip";
 import ChartDownloadMenu from "../ChartDownloadMenu";
 import { TileTrend } from "../KpiTile";
+import { fillPeriods } from "../../utils/gaps";
 import CardFoot, { useCardDates } from "../cards/CardFoot";
 import SeriesHistoryDialog from "../cards/SeriesHistoryDialog";
 import { useManifest } from "../../hooks/useManifest";
@@ -288,7 +289,8 @@ export default function Dial({ spec, dial, status = "ready" }) {
   const [nx, ny] = point(t, R - TRACK / 2 - 5);
   const offset = windowOffset(dial);
   const sparkLabel = (p) => (offset == null ? formatPeriod(p, { short: true }) : windowLabel(p, offset) ?? formatPeriod(p, { short: true }));
-  const sparkRows = (dial.sparkline ?? []).filter((p) => p.value != null).map((p) => ({ label: sparkLabel(p.period), value: p.value }));
+  // Every period between the first and last, a missing one kept as a break
+  const sparkRows = fillPeriods((dial.sparkline ?? []).filter((p) => p.value != null)).map((p) => ({ label: sparkLabel(p.period), value: p.value ?? null }));
   const label = baselineLabel(DEFAULT_BASELINE);
   const source = sourceWords(dial);
   // A definition in the file of its own (not "<label>. <source>")

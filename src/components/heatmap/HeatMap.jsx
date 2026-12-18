@@ -244,7 +244,12 @@ export function direction(row) {
 
 const DIRECTION_ICON = { up: ArrowUpRight, down: ArrowDownRight, flat: ArrowRight };
 
-/** A row's last-12-months line, as SVG points in a w × h box, and its last point. */
+/**
+ * A row's last-12-months line, as SVG points in a w × h box: `points` the
+ * whole line, `runs` its unbroken stretches and `bridges` the dotted
+ * joins over a month with no value (the US October 2025 gap), and its
+ * last point.
+ */
 export function sparkPoints(values, w = 64, h = 20, pad = 3) {
   const shown = values.map((v, i) => ({ v, i })).filter((p) => p.v != null && Number.isFinite(Number(p.v)));
   if (shown.length < 2) return null;
@@ -253,9 +258,19 @@ export function sparkPoints(values, w = 64, h = 20, pad = 3) {
   const span = hi - lo || 1;
   const x = (i) => pad + (i * (w - 2 * pad)) / Math.max(1, values.length - 1);
   const y = (v) => h - pad - ((v - lo) * (h - 2 * pad)) / span;
-  const points = shown.map((p) => `${x(p.i).toFixed(1)},${y(p.v).toFixed(1)}`).join(" ");
+  const xy = (p) => `${x(p.i).toFixed(1)},${y(p.v).toFixed(1)}`;
+  const points = shown.map(xy).join(" ");
+  const runs = [[shown[0]]];
+  const bridges = [];
+  for (let k = 1; k < shown.length; k += 1) {
+    if (shown[k].i - shown[k - 1].i > 1) {
+      bridges.push(`${xy(shown[k - 1])} ${xy(shown[k])}`);
+      runs.push([]);
+    }
+    runs.at(-1).push(shown[k]);
+  }
   const last = shown.at(-1);
-  return { points, last: [x(last.i), y(last.v)] };
+  return { points, runs: runs.map((r) => r.map(xy).join(" ")), bridges, last: [x(last.i), y(last.v)] };
 }
 
 /**
@@ -842,8 +857,10 @@ export default function HeatMap({ tab, label, subject = label, picked = null }) 
                 {d.spark && (
                   <span className="heatmap-spark-button">
                     <svg className="heatmap-spark" viewBox="0 0 64 20" width={room.phone ? 36 : 50} height="18" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-                      <polyline points={d.spark.points} />
-                      <circle cx={d.spark.last[0]} cy={d.spark.last[1]} r="2.2" />
+                      {d.spark.runs.map((pts) => (pts.includes(" ") ? <polyline key={pts} points={pts} /> : <circle key={pts} cx={pts.split(",")[0]} cy={pts.split(",")[1]} r="1" />))}
+                      {d.spark.bridges.map((pts) => (
+                        <polyline key={pts} points={pts} className="is-gap" />
+                      ))}
                     </svg>
                   </span>
                 )}

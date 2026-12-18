@@ -254,7 +254,7 @@
   color: var(--pe-gray-600);
 }
 
-/* The last 12 months as a line, a dot on the latest */
+/* The last 12 months as a line */
 .heatmap-spark {
   display: block;
   margin: 0 auto;
@@ -292,6 +292,14 @@
   stroke-linecap: round;
 }
 
+/* A month with no value: the two sides joined by a light dotted line */
+.heatmap-spark polyline.is-gap {
+  stroke-width: 1;
+  stroke-dasharray: 1.5 2;
+  opacity: 0.6;
+}
+
+/* A lone month between breaks */
 .heatmap-spark circle {
   fill: var(--pe-teal-600);
 }

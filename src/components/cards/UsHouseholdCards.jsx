@@ -18,6 +18,8 @@ import useElementWidth from "../../hooks/useElementWidth";
 import { buildChartCsv } from "../../utils/chartCsv";
 import { AXIS_LINE, CHART_COLOURS, GRID_PROPS, SERIES_COLOURS, TICK_STYLE, axisWidth, fittedAxis, useNarrowViewport } from "../../utils/chartTheme";
 import { formatPeriod } from "../../utils/periods";
+import { useCountry } from "../../utils/country";
+import { fillPeriods, gapCaveats, withBridges } from "../../utils/gaps";
 import { formatValue } from "../../utils/values";
 import "./cards.css";
 
@@ -512,6 +514,7 @@ const PRELIMINARY_MONTHS = 12;
 /** Chained CPI-U against CPI-U since 2017 (2017 = 100): how much more slowly the IRS's amounts now rise. */
 export function ChainedCpi({ card }) {
   const file = useHouseholds();
+  const country = useCountry();
   const c = file.rows?.indexing?.chained_vs_cpi_u;
   if (!c?.path?.length) return wait(card, file);
   const series = [
@@ -539,7 +542,8 @@ export function ChainedCpi({ card }) {
             title: card.title,
             units: `Index, ${c.base}`,
             columns: [{ key: "period", label: "Month" }, ...series.map((s) => ({ key: s.key, label: s.name, decimals: 2 }))],
-            rows: c.path,
+            rows: fillPeriods(c.path),
+            notes: gapCaveats(withBridges(fillPeriods(c.path), [{ key: "cpi_u" }]).periods, country),
           }),
       }}
       dates={{ text: `Data through ${formatPeriod(c.through)}`, series: ["cpi", "c_cpi_u"] }}
@@ -547,12 +551,12 @@ export function ChainedCpi({ card }) {
         shows: card.line,
         read: [`Both indices are set to 100 for the ${c.base.replace(" = 100", "")}.`],
         how: [c.note],
-        caveats: ["Chained CPI-U is first published as an estimate and revised for about a year; CPI-U is not revised."],
+        caveats: ["Chained CPI-U is first published as an estimate and revised for about a year; CPI-U is not revised.", ...gapCaveats(withBridges(fillPeriods(c.path), [{ key: "cpi_u" }]).periods, country)],
         sources: [{ label: "BLS, CPI-U (CUUR0000SA0) and chained CPI-U (SUUR0000SA0)", href: "https://www.bls.gov/cpi/" }],
       }}
     >
       <HistoryChart
-        data={c.path}
+        data={fillPeriods(c.path)}
         series={series}
         xKey="period"
         xFormat={(p) => formatPeriod(p, { short: true })}

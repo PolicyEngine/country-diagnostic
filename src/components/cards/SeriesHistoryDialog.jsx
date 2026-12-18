@@ -21,6 +21,7 @@ import { dataThroughText, seriesHeadline, staleList } from "../../utils/headline
 import { observationLabel, periodOrdinal } from "../../utils/periods";
 import { changeTag, changeUnit, formatValue, unitWords, usSpelling } from "../../utils/values";
 import { useCountry } from "../../utils/country";
+import { fillPeriods, gapCaveats, gapLabel, gapNote, withBridges } from "../../utils/gaps";
 import { DIALS } from "../../utils/views";
 import { chipStyle, shortPeriod, windowBaseline, zChipText, zOf } from "../dials/dialScale";
 import "./SeriesHistoryDialog.css";
@@ -146,7 +147,8 @@ const sdText = (z) => {
  * @param {() => void} props.onClose
  */
 export default function SeriesHistoryDialog({ seriesId, title, icon = null, baseline = null, target = null, onClose }) {
-  const { code: countryCode } = useCountry();
+  const country = useCountry();
+  const countryCode = country.code;
   const [range, setRange] = useState(DEFAULT_RANGE);
   const [view, setView] = useState("chart");
   const plotRef = useRef(null);
@@ -186,7 +188,10 @@ export default function SeriesHistoryDialog({ seriesId, title, icon = null, base
   const chip = zChipText(z, { signed: true });
   const headline = series ? seriesHeadline({ name: title, observations: points, unit, decimals, flatThreshold: series.flat_threshold }) : null;
   const shown = pointsInRange(points, range);
-  const rows = shown.map((p) => ({ x: periodOrdinal(p.period), period: p.period, value: p.value }));
+  // Every month (or quarter) in the range: a missing one is a break, joined by a dotted line
+  const bridged = withBridges(fillPeriods(shown.map((p) => ({ period: p.period, value: p.value }))), [{ key: "value" }]);
+  const rows = bridged.rows.map((r) => ({ ...r, x: periodOrdinal(r.period) }));
+  const gaps = { periods: bridged.periods, bridges: bridged.bridges.map((b) => b.key), label: gapLabel(bridged.periods, country), short: gapLabel(bridged.periods, country, { short: true }), note: (p) => gapNote(p, country) };
   const latestPeriod = latest ? shortPeriod(observationLabel(latest)) : null;
   // The dial's icon for a dial's series, else a line (a heat-map row's
   // topic icon, if HeatMap passes it)
@@ -221,7 +226,8 @@ export default function SeriesHistoryDialog({ seriesId, title, icon = null, base
         { key: "high", label: `${label} average plus 1 SD`, decimals: 4 },
         ...(line ? [{ key: "target", label: line.label, decimals: 4 }] : []),
       ],
-      rows: shown.map((p) => ({
+      notes: gapCaveats(bridged.periods, country),
+      rows: bridged.rows.map((p) => ({
         period: p.period,
         value: p.value,
         z: zOf(p.value, base),
@@ -247,7 +253,7 @@ export default function SeriesHistoryDialog({ seriesId, title, icon = null, base
       transformed ? usSpelling(TRANSFORM_WORDS[series.transform], countryCode) ?? series.transform_label ?? null : null,
       base ? "The average and the sample standard deviation are taken over January 2016 to December 2019." : null,
     ].filter(Boolean),
-    caveats: [series.period_convention === "middle_month_of_rolling_quarter" ? "ONS dates a 3-month window by its middle month; the chart and table use ONS's dates." : null].filter(Boolean),
+    caveats: [...gapCaveats(bridged.periods, country), series.period_convention === "middle_month_of_rolling_quarter" ? "ONS dates a 3-month window by its middle month; the chart and table use ONS's dates." : null].filter(Boolean),
     sources: [sourceEntry(series)],
   };
 
@@ -329,6 +335,7 @@ export default function SeriesHistoryDialog({ seriesId, title, icon = null, base
                     label={plotLabel}
                     baseline={DEFAULT_BASELINE}
                     baselineText={label}
+                    gaps={gaps}
                     animate={!reduced}
                   />
                 ) : (
@@ -343,10 +350,10 @@ export default function SeriesHistoryDialog({ seriesId, title, icon = null, base
                         </tr>
                       </thead>
                       <tbody>
-                        {[...shown].reverse().map((p) => (
+                        {[...bridged.rows].reverse().map((p) => (
                           <tr key={p.period}>
-                            <td className="is-text">{observationLabel(p)}</td>
-                            <td>{fmt(p.value)}</td>
+                            <td className="is-text">{observationLabel(shown.find((o) => o.period === p.period) ?? p)}</td>
+                            <td>{p.value == null ? <span title={gapNote(p.period, country)}>–</span> : fmt(p.value)}</td>
                             <td>{sdText(zOf(p.value, base))}</td>
                           </tr>
                         ))}

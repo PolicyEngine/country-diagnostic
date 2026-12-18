@@ -2,7 +2,7 @@ import { CartesianGrid, Line, LineChart, ReferenceArea, ReferenceDot, ReferenceL
 import ChartTooltip, { TOOLTIP_PROPS } from "../ChartTooltip";
 import MonthYearTick, { MONTH_YEAR_HEIGHT } from "../charts/MonthYearTick";
 import useElementWidth from "../../hooks/useElementWidth";
-import { AXIS_LINE, CHART_COLOURS, GRID_PROPS, REFERENCE_DASH, TICK_STYLE, axisWidth, useViewportMatch } from "../../utils/chartTheme";
+import { AXIS_LINE, CHART_COLOURS, GRID_PROPS, REFERENCE_DASH, TICK_STYLE, axisWidth, tickTextWidth, useViewportMatch } from "../../utils/chartTheme";
 import { tileTone } from "../../utils/deviation";
 import { formatPeriod, monthFromOrdinal, periodOrdinal } from "../../utils/periods";
 import { formatValue } from "../../utils/values";
@@ -104,6 +104,20 @@ function LatestLabel({ viewBox, text }) {
   );
 }
 
+/** The dialog's one label over its breaks: in the room above the plot, clear of the lines and the baseline's label. */
+function DialogGapLabel({ viewBox, text, right }) {
+  if (!viewBox) return null;
+  const y = viewBox.y - 7;
+  return (
+    <g className="chart-gap-label">
+      <line x1={viewBox.x} x2={viewBox.x} y1={y - 9} y2={viewBox.y + 6} stroke={CHART_COLOURS.tick} strokeDasharray="2 2" />
+      <text x={right ? viewBox.x - 5 : viewBox.x + 5} y={y} textAnchor={right ? "end" : "start"} fontSize={12} fill={CHART_COLOURS.obrText}>
+        {text}
+      </text>
+    </g>
+  );
+}
+
 /**
  * The history dialog's chart: the series as straight segments in brand
  * teal, the 2016-19 years shaded and labelled "2016-19 baseline", the
@@ -126,7 +140,7 @@ function LatestLabel({ viewBox, text }) {
  * @param {string} props.baselineText - "2016-19"
  * @param {boolean} [props.animate]
  */
-export default function SeriesHistoryDialogChart({ rows, unit, decimals, base, target, latestZ, latestPeriod, name, label, baseline, baselineText, animate = true }) {
+export default function SeriesHistoryDialogChart({ rows, unit, decimals, base, target, latestZ, latestPeriod, name, label, baseline, baselineText, animate = true, gaps = null }) {
   const [ref, measured] = useElementWidth();
   const phone = useViewportMatch("(max-width: 600px)");
   // jsdom measures nothing: lay out at a usual dialog width
@@ -146,7 +160,13 @@ export default function SeriesHistoryDialogChart({ rows, unit, decimals, base, t
   const tickPeriods = x.ticks.map(monthFromOrdinal);
   const bandFrom = Math.max(first, periodOrdinal(baseline.start));
   const bandTo = Math.min(last, periodOrdinal(baseline.end));
-  const latest = rows.at(-1);
+  const latest = rows.findLast((r) => r.value != null);
+  // Breaks (gaps): a tooltip note by x, and the one label at the latest
+  const gapAt = new Map((gaps?.periods ?? []).map((p) => [periodOrdinal(p), p]));
+  const lastGap = gaps?.periods?.length ? periodOrdinal(gaps.periods.at(-1)) : null;
+  const gapRight = lastGap != null && last - lastGap < (last - first) * 0.4;
+  // The short words where the full ones would run past the plot's left half
+  const gapText = gaps?.label && tickTextWidth(gaps.label, 12) > plotWidth * 0.5 ? gaps.short : gaps?.label;
   const tone = tileTone(latestZ);
 
   return (
@@ -194,7 +214,15 @@ export default function SeriesHistoryDialogChart({ rows, unit, decimals, base, t
           allowDataOverflow
         />
         <Tooltip
-          content={<ChartTooltip format={(v) => fmt(v)} labelFormat={(v) => formatPeriod(monthFromOrdinal(v))} />}
+          content={(props) => (
+            <ChartTooltip
+              {...props}
+              payload={props.payload?.filter((p) => p.dataKey === "value")}
+              format={(v) => fmt(v)}
+              labelFormat={(v) => formatPeriod(gapAt.get(v) ?? rows.find((r) => r.x === v)?.period ?? monthFromOrdinal(v))}
+              labelNote={gapAt.has(props.label) ? gaps.note(gapAt.get(props.label)) : null}
+            />
+          )}
           {...TOOLTIP_PROPS}
         />
         <Line
@@ -208,6 +236,10 @@ export default function SeriesHistoryDialogChart({ rows, unit, decimals, base, t
           isAnimationActive={animate}
           className="history-line"
         />
+        {(gaps?.bridges ?? []).map((key) => (
+          <Line key={key} type="linear" dataKey={key} stroke={CHART_COLOURS.brand} strokeOpacity={0.6} strokeWidth={1.5} strokeDasharray="2 3" dot={false} activeDot={false} connectNulls isAnimationActive={false} className="chart-gap-bridge" />
+        ))}
+        {gaps?.label && <ReferenceLine x={lastGap} stroke="none" ifOverflow="hidden" label={<DialogGapLabel text={gapText} right={gapRight} />} />}
         {latest && (
           <ReferenceDot
             x={latest.x}

@@ -22,6 +22,9 @@ import {
   tickTextWidth,
 } from "../../utils/chartTheme";
 import { fyLabel } from "../../utils/format";
+import { useCountry } from "../../utils/country";
+import { gapLabel, gapNote, withBridges } from "../../utils/gaps";
+import { periodKind } from "../../utils/periods";
 
 // The year a thinned fiscal axis always labels, if any (the baseYear prop);
 // with none it counts from the first year
@@ -345,6 +348,56 @@ function MarkLabel({ viewBox, mark }) {
 }
 
 /**
+ * The one label over a chart's breaks ("No Oct 2025 data: government
+ * shutdown"), at the latest break: at the plot's top or foot (gapPlace),
+ * running away from the nearer side.
+ */
+function GapLabel({ viewBox, text, place, plotRight }) {
+  if (!viewBox) return null;
+  const x = viewBox.x;
+  const end = (plotRight ?? x + 300) - x < 260;
+  const y = place === "bottom" ? viewBox.y + viewBox.height - 8 : viewBox.y + 14;
+  return (
+    <g className="chart-gap-label">
+      <line x1={x} x2={x} y1={y - 10} y2={y + 2} stroke={CHART_COLOURS.tick} strokeWidth={1} strokeDasharray="2 2" />
+      <text x={end ? x - 6 : x + 6} y={y} textAnchor={end ? "end" : "start"} fontSize={12} fill={CHART_COLOURS.obrText} stroke={CHART_COLOURS.surface} strokeWidth={4} paintOrder="stroke">
+        {text}
+      </text>
+    </g>
+  );
+}
+
+/** A small dotted mark over an earlier break, where the one label is elsewhere. */
+function GapTick({ viewBox, place }) {
+  if (!viewBox) return null;
+  const y = place === "bottom" ? viewBox.y + viewBox.height - 18 : viewBox.y + 4;
+  return <line x1={viewBox.x} x2={viewBox.x} y1={y} y2={y + 12} stroke={CHART_COLOURS.tick} strokeWidth={1} strokeDasharray="2 2" />;
+}
+
+/**
+ * Where a break's label goes: along the plot's top, or its foot, whichever
+ * the lines leave clear over the label's own width (it runs left from the
+ * break near the right edge, right from it otherwise). `taken`: values of
+ * reference lines and labelled marks, which count double.
+ */
+export function gapPlace({ rows }, period, xKey, lines, domain, text, plotWidth, taken = []) {
+  const i = rows.findIndex((r) => r[xKey] === period);
+  if (!Array.isArray(domain) || i < 0) return "top";
+  const per = plotWidth > 0 ? plotWidth / Math.max(1, rows.length) : 8;
+  const span = Math.ceil((tickTextWidth(text, 12) + 12) / per);
+  const leftward = plotWidth > 0 ? plotWidth - i * per < 260 : true;
+  const near = rows
+    .slice(leftward ? Math.max(0, i - span) : i, leftward ? i + 2 : i + span + 1)
+    .flatMap((r) => lines.map((s) => r[s.key]))
+    .filter((v) => v != null && Number.isFinite(v));
+  near.push(...taken, ...taken);
+  const range = domain[1] - domain[0] || 1;
+  const topHits = near.filter((v) => v > domain[1] - range * 0.12).length;
+  const footHits = near.filter((v) => v < domain[0] + range * 0.12).length;
+  return footHits < topHits ? "bottom" : "top";
+}
+
+/**
  * Line chart in the dashboard's chart theme: light horizontal grid, the
  * unit in the ticks (or an index's base above the plot), straight
  * segments between the points, the shared tooltip, and one LegendBox in
@@ -405,8 +458,14 @@ export function HistoryChart({
   fillBetween = null,
 }) {
   const narrow = useNarrowViewport();
+  const country = useCountry();
   const [ref, width] = useElementWidth();
   const visible = series.filter((s) => !s.hidden);
+  // Breaks in a monthly or quarterly line: joined by a dotted line, one label
+  const periodic = ["month", "quarter"].includes(periodKind(data[0]?.[xKey]));
+  const bridged = periodic ? withBridges(data, visible, xKey) : { rows: data, bridges: [], periods: [] };
+  const gapAt = bridged.periods.at(-1);
+  const gapSet = new Set(bridged.periods);
   // A forecast line's focus is its outturn line's; `group` joins other
   // lines of one series (two forecasts of it) without forecastOf's tooltip rule
   const groupOf = (s) => s.group ?? s.forecastOf ?? s.key;
@@ -424,6 +483,12 @@ export function HistoryChart({
   const yTickFormat = wholeTicks(yTicks, yFormat);
   const yWidth = tickWidth(yTicks, yTickFormat);
   const title = unitTitle(yLabel, yTicks, yTickFormat);
+  // A narrow plot takes the short words; the tooltip and caveats keep the reason
+  const gapPlot = Math.max(0, width - yWidth - MARGIN.right);
+  const fullGap = gapLabel(bridged.periods, country);
+  const gapText = fullGap && gapPlot && tickTextWidth(fullGap, 12) > gapPlot * 0.6 ? gapLabel(bridged.periods, country, { short: true }) : fullGap;
+  const taken = [...referenceLines.map((line) => line.y), ...marks.filter(Boolean).map((m) => m.y)];
+  const gapSide = gapText ? gapPlace(bridged, gapAt, xKey, visible, yDomain, gapText, gapPlot, taken) : null;
   const months = monthAxis ? monthAxisTicks(data.map((d) => d[xKey]), Math.max(0, width - yWidth - MARGIN.right - 16)) : null;
   const xTicks = months
     ? months.twoLevel
@@ -436,7 +501,7 @@ export function HistoryChart({
   return (
     <ChartRows plotRef={ref} legendItems={lineLegendItems(visible)} height={plotHeight(narrow)} legend={legend} keyContent={keyContent}>
       <ResponsiveContainer width="100%" height="100%">
-        <LineChart data={data} margin={title ? MARGIN : { ...MARGIN, top: BARE_TOP_MARGIN }}>
+        <LineChart data={bridged.rows} margin={title ? MARGIN : { ...MARGIN, top: BARE_TOP_MARGIN }}>
           <CartesianGrid {...GRID_PROPS} />
           <XAxis
             dataKey={xKey}
@@ -473,6 +538,7 @@ export function HistoryChart({
                 labelFormat={xFormat}
                 grouped={false}
                 showPlus={showPlus}
+                labelNote={gapSet.has(props.label) ? gapNote(props.label, country) : null}
               />
             )}
           />
@@ -530,6 +596,34 @@ export function HistoryChart({
               connectNulls={Boolean(s.connect)}
               isAnimationActive={false}
             />
+          ))}
+          {/* Each break joined by a thin dotted line in its line's colour: no value drawn */}
+          {bridged.bridges.map((b) => {
+            const s = visible.find((line) => line.key === b.of);
+            return (
+              <Line
+                key={b.key}
+                type="linear"
+                dataKey={b.key}
+                stroke={s.colour}
+                strokeWidth={1.5}
+                strokeOpacity={(focusKey && focusKey !== groupOf(s) ? 0.2 : 0.6) * (s.opacity ?? 1)}
+                strokeDasharray="2 3"
+                dot={false}
+                activeDot={false}
+                tooltipType="none"
+                legendType="none"
+                connectNulls
+                isAnimationActive={false}
+                className="chart-gap-bridge"
+              />
+            );
+          })}
+          {gapText && (
+            <ReferenceLine x={gapAt} stroke="none" ifOverflow="hidden" label={<GapLabel text={gapText} place={gapSide} plotRight={width ? width - MARGIN.right : null} />} />
+          )}
+          {bridged.periods.slice(0, -1).map((p) => (
+            <ReferenceLine key={`gap-${p}`} x={p} stroke="none" ifOverflow="hidden" label={<GapTick place={gapSide === "top" ? "bottom" : "top"} />} />
           ))}
           {fillBetween && <Customized component={<GapShade keys={fillBetween} />} />}
           {marks.filter(Boolean).map((m) => (

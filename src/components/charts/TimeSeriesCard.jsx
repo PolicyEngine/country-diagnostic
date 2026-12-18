@@ -76,6 +76,8 @@ export default function TimeSeriesCard({
   referenceLines = [],
   // Number of decimals in the CSV
   csvDecimals = 4,
+  // Lines under the CSV's rows (why a period has no value)
+  csvNotes = [],
 }) {
   const narrow = useNarrowViewport();
   const [view, setView] = useState("chart");
@@ -97,7 +99,7 @@ export default function TimeSeriesCard({
       licence,
       columns: [{ key: xKey, label: "Period" }, ...visible.map((s) => ({ key: s.key, label: s.title ?? s.label, decimals: csvDecimals }))],
       rows,
-      notes: [],
+      notes: csvNotes,
     });
   const chips =
     styled.length > 1 ? (

@@ -37,14 +37,27 @@ export function trendRange(values, minSpan = 1) {
 export function TileTrend({ rows, name, format, seriesLabel, highlight, dashed = false, minSpan = 1 }) {
   const [ref, width] = useElementWidth();
   const [active, setActive] = useState(null);
+  // A row with no value (a break) keeps its place: the line stops there and
+  // a dotted line joins the two sides
   const points = rows.filter((r) => r.value != null);
   if (points.length < 2) return null;
   const [lo, hi] = trendRange(points.map((p) => p.value), minSpan);
   const w = Math.max(width || 0, 120);
-  const x = (i) => PAD_X + (i / (points.length - 1)) * (w - 2 * PAD_X);
+  const slot = new Map(rows.map((r, i) => [r, i]));
+  const x = (i) => PAD_X + (slot.get(points[i]) / (rows.length - 1)) * (w - 2 * PAD_X);
   const y = (v) => PAD_TOP + ((hi - v) / (hi - lo)) * (H - PAD_TOP - PAD_BOTTOM);
-  const line = points.map((p, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(p.value).toFixed(1)}`).join("");
-  const area = `${line}L${x(points.length - 1).toFixed(1)},${H}L${x(0).toFixed(1)},${H}Z`;
+  const runs = [[0]];
+  const bridges = [];
+  for (let i = 1; i < points.length; i += 1) {
+    if (slot.get(points[i]) - slot.get(points[i - 1]) > 1) {
+      bridges.push(`M${x(i - 1).toFixed(1)},${y(points[i - 1].value).toFixed(1)}L${x(i).toFixed(1)},${y(points[i].value).toFixed(1)}`);
+      runs.push([]);
+    }
+    runs.at(-1).push(i);
+  }
+  const path = (run) => run.map((i, k) => `${k ? "L" : "M"}${x(i).toFixed(1)},${y(points[i].value).toFixed(1)}`).join("");
+  const line = runs.map(path).join("");
+  const area = runs.filter((run) => run.length > 1).map((run) => `${path(run)}L${x(run.at(-1)).toFixed(1)},${H}L${x(run[0]).toFixed(1)},${H}Z`).join("");
   const last = points.length - 1;
   const hero = points.findIndex((p) => p.label === highlight);
 
@@ -81,6 +94,9 @@ export function TileTrend({ rows, name, format, seriesLabel, highlight, dashed =
         <svg width={w} height={H} aria-hidden="true">
           <path className="tile-trend-area" d={area} />
           <path className={`tile-trend-line${dashed ? " is-dashed" : ""}`} d={line} />
+          {bridges.map((d) => (
+            <path key={d} className="tile-trend-line is-gap" d={d} />
+          ))}
           {points.map((p, i) => (
             <circle key={p.label} className="tile-trend-dot" cx={x(i)} cy={y(p.value)} r={1.8} />
           ))}

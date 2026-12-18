@@ -35,8 +35,11 @@ function ChartTooltip({
   showPlus = false,
   showZero = false,
   note,
+  // A line under the label even when the point has no values (a break: "No data…")
+  labelNote = null,
 }) {
-  if (!active || !payload?.length) return null;
+  if (!active || (!payload?.length && !labelNote)) return null;
+  payload = payload ?? [];
   const singleRows = single
     ? [
         {
@@ -67,6 +70,7 @@ function ChartTooltip({
   return (
     <div className="chart-tooltip">
       <p className="chart-tooltip-label">{labelFormat(label)}</p>
+      {labelNote && <p className="chart-tooltip-note">{labelNote}</p>}
       <div className="chart-tooltip-section">
         {rows.map((row) => (
           <div key={row.key} className="chart-tooltip-row">

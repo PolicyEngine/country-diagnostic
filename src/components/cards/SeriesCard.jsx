@@ -9,6 +9,7 @@ import { applyTransform } from "../../utils/transforms";
 import { formatPeriod, periodKind, periodOrdinal } from "../../utils/periods";
 import { formatValue, unitWords, usSpelling } from "../../utils/values";
 import { useCountry } from "../../utils/country";
+import { fillPeriods, gapCaveats, withBridges } from "../../utils/gaps";
 import { CHART_COLOURS } from "../../utils/chartTheme";
 import { dataThroughText, seriesHeadline } from "../../utils/headline";
 import { DEFAULT_BASELINE, baselineLabel } from "../../utils/deviation";
@@ -100,7 +101,8 @@ export function shortHeadline(text) {
  * @param {Object} props.card - The card's spec from views.js
  */
 export default function SeriesCard({ card }) {
-  const { code: countryCode } = useCountry();
+  const country = useCountry();
+  const countryCode = country.code;
   const [range, setRange] = useState("5y");
   const [show, setShow] = useState("main");
   const views = [
@@ -131,10 +133,13 @@ export default function SeriesCard({ card }) {
 
   const first = seriesList[0];
   const unit = first.unit;
-  const all = mergeRows(seriesList);
+  const mixed = new Set(seriesList.map((s) => periodKind(s.observations.find((o) => o.value != null)?.period))).size > 1;
+  // Every month (or quarter) in the range, a missing one kept as a break
+  const all = mixed ? mergeRows(seriesList) : fillPeriods(mergeRows(seriesList));
   const rows = rowsInRange(all, range);
   const monthly = rows.length && periodKind(rows[0].period) === "month";
-  const mixed = new Set(seriesList.map((s) => periodKind(s.observations.find((o) => o.value != null)?.period))).size > 1;
+  const breaks = mixed ? [] : withBridges(rows, seriesList.map((s) => ({ key: s.id }))).periods;
+  const breakNotes = gapCaveats(breaks, country);
   const fmt = (v) => formatValue(v, unit, { decimals: first.decimals });
   const baseline = DEFAULT_BASELINE;
   const band = monthly
@@ -191,6 +196,7 @@ export default function SeriesCard({ card }) {
       referenceLines={view.value === "main" && card.target ? [{ y: card.target.value, label: card.target.label }] : []}
       controls={controls}
       dates={{ text: dataThroughText(seriesList), stale, series: seriesList.map((s) => s.id) }}
+      csvNotes={breakNotes}
       info={{
         shows: card.line,
         read: [
@@ -202,6 +208,7 @@ export default function SeriesCard({ card }) {
         definitions: labelled.filter((s) => s.full && s.full !== s.short).map((s) => ({ term: s.short, meaning: s.full })),
         caveats: [
           card.subtitle,
+          ...breakNotes,
           seriesList.some((s) => s.period_convention === "middle_month_of_rolling_quarter")
             ? "ONS dates a 3-month window by its middle month; the chart and table use ONS's dates."
             : null,
