@@ -15,6 +15,7 @@ import { FILES, PARSE, asIndex } from "../../utils/dataContract";
 import { buildChartCsv } from "../../utils/chartCsv";
 import { AXIS_LINE, CHART_COLOURS, GRID_PROPS, TICK_STYLE, tickDecimals, useNarrowViewport } from "../../utils/chartTheme";
 import { useReleases } from "../../utils/releases";
+import { useCountry } from "../../utils/country";
 import {
   OUTTURN_SERIES,
   SO_FAR_SERIES,
@@ -33,6 +34,9 @@ import { formatPeriod } from "../../utils/periods";
 import "./ForecastVintagesChart.css";
 
 // Room for the index's base above the plot; none for a unit the ticks carry
+/** Whether a unit is money (£ or $ billion): its axis starts at zero, its values have no decimals. */
+const isMoney = (unit) => unit === "gbp_bn" || unit === "usd_bn";
+
 const MARGIN = { top: UNIT_LABEL_TOP_MARGIN, right: 24, left: 0, bottom: 0 };
 const BARE_MARGIN = { ...MARGIN, top: 14 };
 
@@ -289,8 +293,11 @@ function VintagesView({ card, file, level, switches, soFarSeries }) {
   const narrow = useNarrowViewport();
   const [plotRef, width] = useElementWidth();
   const { notes } = useReleases();
+  // The forecaster (OBR or CBO) and its words, from the page's country
+  const { forecaster } = useCountry();
+  const ranges = useMemo(() => VINTAGE_RANGES.map((r) => (r.value === "all" ? { ...r, description: forecaster.rangeAllDescription } : r)), [forecaster]);
   const data = useMemo(() => (level === "index" ? asIndex(file.rows) : file.rows), [file.rows, level]);
-  const shown = useMemo(() => (data ? vintagesInRange(data.vintages, range) : []), [data, range]);
+  const shown = useMemo(() => (data ? vintagesInRange(data.vintages, range, forecaster) : []), [data, range, forecaster]);
   const soFar = useMemo(() => {
     const raw = yearSoFar(file.rows, soFarSeries);
     return level === "index" ? soFarAsIndex(raw, file.rows) : raw;
@@ -303,6 +310,9 @@ function VintagesView({ card, file, level, switches, soFarSeries }) {
   }
 
   const fiscal = data.period_type === "fiscal_year";
+  // US federal fiscal years, plotted as the year they end in, labelled FY2026
+  const usFiscal = data.period_type === "fiscal_year_us";
+  const moneyUnit = isMoney(data.unit);
   const unit = data.unit;
   const variable = file.rows?.variable ?? card.variable;
   const soFarSource = soFar ? soFarSeries?.source ?? null : null;
@@ -311,26 +321,28 @@ function VintagesView({ card, file, level, switches, soFarSeries }) {
   const selected = shown.find((v) => v.id === picked) ?? latest;
   const focus = hovered ?? selected.id;
   const keys = ["outturn", "soFar", ...shown.map((v) => v.id)];
-  const scale = vintagesAxis(rows, keys, fiscal, { zero: unit === "gbp_bn" && !level });
+  const scale = vintagesAxis(rows, keys, fiscal, { zero: moneyUnit && !level });
   // A level runs smoothly through 2020: only growth needs the clip, and a
   // level's axis is fitted to its values, not drawn from zero
   const clips = scale.clips && !level;
   const clipped = clips && !inFull;
   const axis = level ? levelAxis(rows.flatMap((r) => keys.map((k) => r[k]))) : clipped ? scale.trimmed : scale.full;
   const marks = clipped ? clippedPoints(rows, keys, axis.domain) : [];
-  const pandemicWords = fiscal ? "2020-21 and 2021-22" : "2020 and 2021";
+  const pandemicWords = fiscal ? "2020-21 and 2021-22" : usFiscal ? "FY2020 and FY2021" : "2020 and 2021";
   // The unit in the ticks ("2%", "£50bn"), no decimals where every tick is whole
   const tickFmt = (v) => formatValue(v, unit, { decimals: tickDecimals(axis.ticks) });
   const yWidth = tickWidth(axis.ticks, tickFmt);
-  const headline = level ? levelHeadline(data, { measure: card.levelMeasure ?? card.measure, range }) : vintagesHeadline(data, { measure: headlineNoun(card), range });
+  const headline = level
+    ? levelHeadline(data, { measure: card.levelMeasure ?? card.measure, range, forecaster })
+    : vintagesHeadline(data, { measure: headlineNoun(card), range, forecaster });
   // Only an index needs a title above the plot: its base
   const unitTitle = level === "index" ? `Index, ${data.index_base ?? "2019"} = 100` : null;
   const csvUnits = level === "index" ? `Index, ${data.index_base ?? "2019"} = 100` : level === "gbp" ? data.unit_label ?? "£ billion" : unitWords(unit) || unit;
   const periods = rows.map((r) => r.period);
-  const periodLabel = (p) => (fiscal ? String(p) : formatPeriod(p));
+  const periodLabel = (p) => (fiscal ? String(p) : usFiscal ? `FY${p}` : formatPeriod(p));
   const x = yearTicks(periods, Math.max(0, width - yWidth - MARGIN.right - 16), fiscal);
   const lastOutturn = [...(data.outturn ?? [])].filter((o) => o.value != null).at(-1);
-  const clipLabel = (m) => `${periodLabel(m.period)}: ${formatValue(m.outturn, unit, { decimals: unit === "gbp_bn" ? 0 : 1 })}`;
+  const clipLabel = (m) => `${periodLabel(m.period)}: ${formatValue(m.outturn, unit, { decimals: moneyUnit ? 0 : 1 })}`;
 
   // Where the lines start: the forecaster's own estimate, or today's
   const from = new Set([...starts.values()].map((s) => s.from));
@@ -341,7 +353,7 @@ function VintagesView({ card, file, level, switches, soFarSeries }) {
       : from.has("base")
         ? "Lines start from the forecaster's own estimate of the year before each forecast."
         : "Lines start from today's estimate of the year before each forecast.";
-  const obrNote = (notes ?? []).find((n) => /budget responsibility|\bOBR\b/i.test(`${n.publisher ?? ""} ${n.label ?? ""}`))?.note ?? null;
+  const obrNote = forecaster.short === "OBR" ? (notes ?? []).find((n) => /budget responsibility|\bOBR\b/i.test(`${n.publisher ?? ""} ${n.label ?? ""}`))?.note ?? null : null;
   const soFarWords = soFar ? `${soFar.label}: ${SO_FAR_HOW[variable] ?? "the months so far"}.` : null;
   // The outturn note, less the method it repeats (a level file's)
   const outturnNote = data.method_note ? outturnSubtitle(data, card.measure).replace(data.method_note, "").trim() : outturnSubtitle(data, card.measure);
@@ -351,13 +363,13 @@ function VintagesView({ card, file, level, switches, soFarSeries }) {
     buildChartCsv({
       title: `${card.title}${level === "index" ? ", index" : level === "gbp" ? ", £ billion" : ""}`,
       units: csvUnits,
-      source: `Office for Budget Responsibility (forecasts); ONS (outturn)${soFarSource?.series_id ? `; ONS ${soFarSource.series_id} (year so far)` : ""}`,
-      licence: data.licence ?? LICENCE,
+      source: `${forecaster.csvSource}${soFarSource?.series_id ? `; ONS ${soFarSource.series_id} (year so far)` : ""}`,
+      licence: data.licence ?? forecaster.licence ?? LICENCE,
       columns: [{ key: "vintage", label: "Forecast" }, ...periods.map((p) => ({ key: p, label: p, decimals: 2 }))],
       rows: [
         { vintage: "Outturn (latest estimate)", ...Object.fromEntries(rows.map((r) => [r.period, r.outturn])) },
         ...(soFar ? [{ vintage: soFar.label, [soFar.period]: soFar.value }] : []),
-        ...shown.map((v) => ({ vintage: `${v.label} (${v.publisher ?? "OBR"})`, ...Object.fromEntries(rows.map((r) => [r.period, r[v.id]])) })),
+        ...shown.map((v) => ({ vintage: `${v.label} (${v.publisher ?? forecaster.short})`, ...Object.fromEntries(rows.map((r) => [r.period, r[v.id]])) })),
       ],
       notes: [startWords, soFarWords, outturnSubtitle(data, card.measure)].filter(Boolean),
     });
@@ -394,7 +406,7 @@ function VintagesView({ card, file, level, switches, soFarSeries }) {
                 setRange(value);
                 setPicked(null);
               },
-              options: VINTAGE_RANGES,
+              options: ranges,
             },
           ]}
         >
@@ -419,16 +431,16 @@ function VintagesView({ card, file, level, switches, soFarSeries }) {
           clipped ? `The scale leaves out the extremes of ${pandemicWords}: a triangle on the edge marks a line that runs off it.` : null,
         ].filter(Boolean),
         how: [
-          vintagesMethod(file.rows, { range, level: Boolean(level) }),
+          vintagesMethod(file.rows, { range, level: Boolean(level), forecaster }),
           level ? data.method_note ?? "Each line applies that forecast's growth rates to today's estimate of GDP in the year before it." : null,
           soFarWords,
-          range === "all" ? "Forecasts before June 2010 are HM Treasury's; the OBR has forecast since June 2010." : null,
+          range === "all" ? forecaster.allRangeNote : null,
         ].filter(Boolean),
         caveats: [level === "gbp" && data.unit_label ? `In ${data.unit_label}: the OBR's own level tables use a different price base, so the £ billion lines differ from them by that base; the index does not.` : null].filter(Boolean),
         sources: [
           {
-            label: "Office for Budget Responsibility, historical official forecasts database and Economic and fiscal outlook tables (Open Government Licence v3)",
-            href: "https://obr.uk/data/",
+            label: forecaster.sourceLabel,
+            href: forecaster.sourceHref,
             note: obrNote ?? undefined,
           },
           { label: "Outturn", note: outturnNote },

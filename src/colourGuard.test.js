@@ -98,7 +98,9 @@ describe("colour guard", () => {
 
   // The heat map's faded blue and red mean below and above the 2016-19
   // average and nothing else: only the deviation tokens hold them, and only
-  // the heat map and its scale use those tokens. No other red or blue-grey
+  // the heat map and its scale use those tokens (and the US revision heat
+  // map, CboBaselineChanges: lower and higher than CBO's previous baseline,
+  // the same "below / above, not good or bad"). No other red or blue-grey
   // of their hue sits in the token files
   it("keeps the deviation blue and red to the heat map", () => {
     const src = resolve(__dirname);
@@ -106,7 +108,7 @@ describe("colour guard", () => {
       readdirSync(dir, { withFileTypes: true }).flatMap((entry) =>
         entry.isDirectory() ? walk(join(dir, entry.name)) : /\.(jsx?|tsx?|css)$/.test(entry.name) ? [join(dir, entry.name)] : [],
       );
-    const allowed = /(app\/globals\.css|utils\/chartTheme\.js|utils\/deviation(\.test)?\.js|components\/heatmap\/|components\/legend\/|components\/dials\/|components\/cards\/(SeriesHistoryDialog|HciGroupsCard|hci\/)|colourGuard)/;
+    const allowed = /(app\/globals\.css|utils\/chartTheme\.js|utils\/deviation(\.test)?\.js|components\/heatmap\/|components\/legend\/|components\/dials\/|components\/cards\/(SeriesHistoryDialog|HciGroupsCard|CboBaselineChanges|hci\/)|colourGuard)/;
     const uses = walk(src)
       .filter((file) => !allowed.test(file))
       .flatMap((file) =>

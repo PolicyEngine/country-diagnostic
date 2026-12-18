@@ -22,6 +22,8 @@ export const FILES = {
   fiscalDrag: "fiscal_drag.json",
   obrComparison: "obr_comparison.json",
   hciGroups: "hci_groups.json",
+  // US: what changed between CBO's last two baselines
+  cboBaselineChanges: "cbo_baseline_changes.json",
   series: (id) => `series/${id}.json`,
   heatmap: (tab) => `heatmap/${tab}.json`,
   vintages: (variable) => `vintages/${variable}.json`,
@@ -481,6 +483,32 @@ export function readHciGroups(json) {
 
 // Stable parse functions for useDataFile (one per reader)
 const json = (read) => (text) => read(JSON.parse(text));
+/**
+ * cbo_baseline_changes.json (schemas/cbo_baseline_changes.schema.json):
+ * old and new baselines {id, label}, groups [{id, label}], series [{id,
+ * group, label, unit, period_type, note, old, new, change}], the
+ * convention and revision checks, source, credit, licence. Series with no
+ * revision are dropped.
+ */
+export function readCboBaselineChanges(json) {
+  if (!json || typeof json !== "object" || !json.old || !json.new) return null;
+  const points = (list) => asArray(list).filter((p) => p && p.period != null).map((p) => ({ ...p, period: String(p.period), value: num(p.value) }));
+  return {
+    ...json,
+    groups: asArray(json.groups),
+    series: asArray(json.series)
+      .map((s) => ({
+        ...s,
+        old: points(s.old),
+        new: points(s.new),
+        change: asArray(s.change).map((c) => ({ period: String(c.period), abs: num(c.abs), pct: num(c.pct) })),
+      }))
+      .filter((s) => s.change.length > 0),
+    credit: json.credit ?? { text: "Based on the CBO baseline tracker by Max Ghenis and Pavel Makarchuk", url: "https://cbo-baseline-tracker.vercel.app" },
+    source: json.source ?? { repo: "US-CBO/cbo-data", commit: "", url: "https://github.com/US-CBO/cbo-data" },
+  };
+}
+
 export const PARSE = {
   series: json(readSeries),
   heatmap: json(readHeatmap),
@@ -492,4 +520,5 @@ export const PARSE = {
   fiscalDrag: json(readFiscalDrag),
   obrComparison: json(readObrComparison),
   hciGroups: json(readHciGroups),
+  cboBaselineChanges: json(readCboBaselineChanges),
 };

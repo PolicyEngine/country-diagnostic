@@ -14,18 +14,22 @@ export const VINTAGE_RANGES = [
   { value: "all", label: "All", description: "Includes Treasury forecasts before 2010" },
 ];
 
-// The OBR's first forecast (June 2010 Budget)
-const OBR_START = "2010-06";
+// The UK's forecaster, the default (countries/uk.js `forecaster`): the
+// OBR's first forecast was the June 2010 Budget; the Treasury's before it
+const UK_FORECASTER = { short: "OBR", start: "2010-06", otherPublisher: "HM Treasury" };
+
+/** What a forecaster's outputs are called: the OBR's "forecasts", CBO's "projections". */
+const nounOf = (forecaster) => forecaster.noun ?? "forecasts";
 
 /** A vintage's publication as a running month count, from its id ("2010-06"). */
 const publishedOrdinal = (vintage) => periodOrdinal(String(vintage.id).slice(0, 7));
 
 /** The vintages a range shows, oldest first. */
-export function vintagesInRange(vintages = [], range = "since2010") {
+export function vintagesInRange(vintages = [], range = "since2010", forecaster = UK_FORECASTER) {
   const sorted = [...vintages].sort((a, b) => publishedOrdinal(a) - publishedOrdinal(b));
   if (range === "all") return sorted;
-  const obr = sorted.filter((v) => String(v.id) >= OBR_START && v.publisher !== "HM Treasury");
-  return range === "last10" ? obr.slice(-10) : obr;
+  const own = sorted.filter((v) => String(v.id) >= forecaster.start && (!forecaster.otherPublisher || v.publisher !== forecaster.otherPublisher));
+  return range === "last10" ? own.slice(-10) : own;
 }
 
 /** The year a vintage's forecast period starts in: "2027" → 2027, "2027-28" → 2027. */
@@ -39,6 +43,9 @@ const startYear = (period) => Number(String(period).slice(0, 4));
 export function followingPeriodStart(vintage, periodType) {
   const [y, m] = String(vintage.id).split("-").map(Number);
   if (periodType === "fiscal_year") return (m >= 4 ? y : y - 1) + 1;
+  // US federal fiscal years run October to September and are named by the
+  // year they end in: a February 2026 baseline's following year is FY2027
+  if (periodType === "fiscal_year_us") return (m >= 10 ? y + 1 : y) + 1;
   return y + 1;
 }
 
@@ -49,11 +56,11 @@ export function followingPeriodStart(vintage, periodType) {
  *
  * @returns {{count: number, meanAbs: number|null, rows: Array<{vintage, period, forecast, outturn, difference}>}}
  */
-export function forecastDifferences(file, { range = "since2010", exclude = [2020, 2021] } = {}) {
+export function forecastDifferences(file, { range = "since2010", exclude = [2020, 2021], forecaster = UK_FORECASTER } = {}) {
   if (!file) return { count: 0, meanAbs: null, rows: [] };
   const outturn = new Map((file.outturn ?? []).filter((o) => o.value != null).map((o) => [startYear(o.period), o]));
   const rows = [];
-  for (const vintage of vintagesInRange(file.vintages, range)) {
+  for (const vintage of vintagesInRange(file.vintages, range, forecaster)) {
     const target = followingPeriodStart(vintage, file.period_type);
     if (exclude.includes(target)) continue;
     const forecast = (vintage.values ?? []).find((v) => startYear(v.period) === target && v.value != null);
@@ -72,14 +79,16 @@ const periodOf = (year, fiscal) => (fiscal ? `${year}-${String(year + 1).slice(-
 export function gapWords(mean, unit) {
   if (unit === "percent" || unit === "pp") return `${mean.toFixed(1)} points`;
   if (unit === "gbp_bn") return `£${Math.round(mean)}bn`;
+  if (unit === "usd_bn") return `$${Math.round(mean).toLocaleString("en-US")}bn`;
   return mean.toFixed(1);
 }
 
 /** The headline's subject and period: who forecast, and since when. */
-function headlineFrame(rows, count, range) {
+function headlineFrame(rows, count, range, forecaster = UK_FORECASTER) {
   const firstYear = String(rows[0].vintage.id).slice(0, 4);
-  if (range === "last10") return { lead: `The last ${count} OBR forecasts of next year's`, verb: "were off by", tail: "on average" };
-  const who = range === "all" ? "Official forecasts" : "OBR forecasts";
+  const own = `${forecaster.short} ${nounOf(forecaster)}`;
+  if (range === "last10") return { lead: `The last ${count} ${own} of next year's`, verb: "were off by", tail: "on average" };
+  const who = range === "all" && forecaster.otherPublisher ? "Official forecasts" : own;
   return { lead: `${who} of next year's`, verb: "have been off by", tail: `on average since ${firstYear}` };
 }
 
@@ -92,10 +101,10 @@ function headlineFrame(rows, count, range) {
  * @param {Object} file - A vintages file
  * @param {{measure: string, range?: string}} options - The measure in words ("unemployment")
  */
-export function vintagesHeadline(file, { measure, range = "since2010" } = {}) {
-  const { count, meanAbs, rows } = forecastDifferences(file, { range });
+export function vintagesHeadline(file, { measure, range = "since2010", forecaster = UK_FORECASTER } = {}) {
+  const { count, meanAbs, rows } = forecastDifferences(file, { range, forecaster });
   if (!count) return null;
-  const { lead, verb, tail } = headlineFrame(rows, count, range);
+  const { lead, verb, tail } = headlineFrame(rows, count, range, forecaster);
   return `${lead} ${measure} ${verb} ${gapWords(meanAbs, file.unit)} ${tail}.`;
 }
 
@@ -105,12 +114,12 @@ export function vintagesHeadline(file, { measure, range = "since2010" } = {}) {
  * estimate, on average. "OBR forecasts of next year's real GDP level have
  * been off by 1.0% on average since 2010."
  */
-export function levelHeadline(file, { measure, range = "since2010" } = {}) {
-  const { rows } = forecastDifferences(file, { range });
+export function levelHeadline(file, { measure, range = "since2010", forecaster = UK_FORECASTER } = {}) {
+  const { rows } = forecastDifferences(file, { range, forecaster });
   const kept = rows.filter((r) => r.outturn);
   if (!kept.length) return null;
   const mean = kept.reduce((sum, r) => sum + Math.abs(r.forecast / r.outturn - 1) * 100, 0) / kept.length;
-  const { lead, verb, tail } = headlineFrame(kept, kept.length, range);
+  const { lead, verb, tail } = headlineFrame(kept, kept.length, range, forecaster);
   return `${lead} ${measure} level ${verb} ${mean.toFixed(1)}% ${tail}.`;
 }
 
@@ -120,13 +129,14 @@ export function levelHeadline(file, { measure, range = "since2010" } = {}) {
  * 2010 for the next calendar year and the latest estimate for that year,
  * leaving out 2020 and 2021."
  */
-export function vintagesMethod(file, { range = "since2010", level = false } = {}) {
-  const { count, rows } = forecastDifferences(file, { range });
+export function vintagesMethod(file, { range = "since2010", level = false, forecaster = UK_FORECASTER } = {}) {
+  const { count, rows } = forecastDifferences(file, { range, forecaster });
   if (!count) return null;
-  const who = range === "all" ? "forecasts" : "OBR forecasts";
+  const who = range === "all" && forecaster.otherPublisher ? nounOf(forecaster) : `${forecaster.short} ${nounOf(forecaster)}`;
   const which = range === "last10" ? `the last ${count} ${who}` : `the ${count} ${who} since ${rows[0].vintage.label}`;
-  const year = file.period_type === "fiscal_year" ? "financial year" : "calendar year";
-  const excluded = file.period_type === "fiscal_year" ? "2020-21 and 2021-22" : "2020 and 2021";
+  const usFiscal = file.period_type === "fiscal_year_us";
+  const year = file.period_type === "fiscal_year" ? "financial year" : usFiscal ? "fiscal year" : "calendar year";
+  const excluded = file.period_type === "fiscal_year" ? "2020-21 and 2021-22" : usFiscal ? "FY2020 and FY2021" : "2020 and 2021";
   const gap = level ? "the gap, as a share of the latest estimate," : "the gap";
   return `The headline is the average size of ${gap} between each of ${which} for the next ${year} and the latest estimate for that year, leaving out ${excluded}.`;
 }

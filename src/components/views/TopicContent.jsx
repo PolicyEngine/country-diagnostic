@@ -14,6 +14,9 @@ import {
   UpratingNow,
 } from "../cards/HouseholdCards";
 import MethodsContent from "../methods/MethodsContent";
+import UsMethodsContent from "../methods/UsMethodsContent";
+import CboBaselineChanges from "../cards/CboBaselineChanges";
+import { useCountry } from "../../utils/country";
 import Placeholder from "./Placeholder";
 import { CardIconContext } from "../ChartCard";
 import TabReleaseLine from "./TabReleaseLine";
@@ -31,6 +34,7 @@ export const FULL_WIDTH_KINDS = new Set([
   "fytd_forecast",
   "forecast_table",
   "fiscal_drag_counts",
+  "cbo_baseline_changes",
 ]);
 
 /**
@@ -64,6 +68,7 @@ export const CARD_KINDS = {
   triple_lock_history: TripleLockHistory,
   fiscal_drag_thresholds: FiscalDragThresholds,
   fiscal_drag_counts: FiscalDragCounts,
+  cbo_baseline_changes: CboBaselineChanges,
 };
 
 /** A card's element id from its tab and title ("prices-cpi-cpih-and-rpi"). */
@@ -87,7 +92,8 @@ export const cardId = (section, card) =>
  * @param {Object|null} [props.latest] - manifest.latest_release (Sources and methods)
  */
 export default function TopicContent({ section, tab = null, files = null, latest = null }) {
-  if (section.value === "methods") return <MethodsContent files={files} latest={latest} />;
+  const { code } = useCountry();
+  if (section.value === "methods") return code === "us" ? <UsMethodsContent /> : <MethodsContent files={files} latest={latest} />;
   const cards = section.cards ?? [];
   const render = (card) => {
     const Card = CARD_KINDS[card.kind];

@@ -22,6 +22,8 @@ const UNIT_ALIASES = {
   gbp: "gbp",
   "£": "gbp",
   gbp_m: "gbp_m",
+  usd_bn: "usd_bn",
+  "$bn": "usd_bn",
   thousands: "thousands",
   count: "count",
   index: "index",
@@ -60,6 +62,8 @@ export function formatValue(value, unit, { decimals, plus = false } = {}) {
       return signed(`£${abs}bn`, v, plus);
     case "gbp_m":
       return signed(`£${abs}m`, v, plus);
+    case "usd_bn":
+      return signed(`$${abs}bn`, v, plus);
     case "gbp":
       return signed(`£${abs}`, v, plus);
     case "thousands":
@@ -78,6 +82,7 @@ export function unitWords(unit) {
       pp: "percentage points",
       gbp_bn: "£ billion",
       gbp_m: "£ million",
+      usd_bn: "$ billion",
       gbp: "£",
       thousands: "thousand",
       index: "index points",

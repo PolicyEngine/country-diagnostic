@@ -1,0 +1,33 @@
+/* The US Sources and methods tab (UsMethodsContent.jsx): plain cards of text */
+.us-methods {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.us-methods-card h3 {
+  margin: 0 0 8px;
+  font-size: var(--fs-body);
+  font-weight: 600;
+  color: var(--c-ink);
+}
+
+.us-methods-card p,
+.us-methods-card li {
+  font-size: var(--fs-body);
+  line-height: 1.55;
+  color: var(--pe-gray-700);
+}
+
+.us-methods-card ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.us-methods-card li + li {
+  margin-top: 6px;
+}
+
+.us-methods-card a {
+  color: var(--pe-teal-700);
+}
