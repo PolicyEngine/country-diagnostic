@@ -249,6 +249,153 @@
   color: var(--pe-gray-600);
 }
 
+/* Household sizes: panels of columns over one size axis */
+.size-panel {
+  margin-top: 8px;
+}
+
+.size-panel + .size-panel {
+  padding-top: 12px;
+  border-top: 1px solid var(--pe-gray-200);
+}
+
+.size-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin: 0 0 4px;
+}
+
+.size-panel-head .answer-part-title {
+  margin: 0;
+}
+
+.size-readout {
+  margin: 0 0 8px;
+  font-size: var(--fs-small);
+  line-height: 1.4;
+  color: var(--pe-gray-800);
+}
+
+.size-readout strong {
+  font-size: 20px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--pe-teal-700);
+}
+
+.size-cols,
+.size-axis-options {
+  display: grid;
+  grid-template-columns: repeat(var(--size-count), minmax(0, 1fr));
+  column-gap: 6px;
+}
+
+.size-cols {
+  height: 120px;
+  border-bottom: 1px solid var(--c-axis);
+}
+
+.size-panel.is-short .size-cols {
+  height: 72px;
+}
+
+.size-col {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2px;
+  padding: 6px 4px 0;
+  border-radius: 4px 4px 0 0;
+  cursor: pointer;
+}
+
+.size-col.is-chosen {
+  background: var(--c-highlight-band);
+}
+
+.size-bar {
+  flex: 1;
+  max-width: 18px;
+  border-radius: 2px 2px 0 0;
+  background: var(--c-after);
+}
+
+.size-bar.is-before {
+  background: var(--c-before);
+}
+
+.size-bar.is-guideline {
+  max-width: 26px;
+  background: var(--c-highlight);
+}
+
+.size-axis {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.size-axis-options button {
+  box-sizing: border-box;
+  height: 32px;
+  padding: 0;
+  font: inherit;
+  font-size: var(--fs-small);
+  font-variant-numeric: tabular-nums;
+  color: var(--pe-gray-800);
+  background: var(--pe-surface);
+  border: 1px solid var(--pe-gray-300);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.size-axis-options button[aria-checked="true"] {
+  font-weight: 600;
+  color: var(--pe-teal-700);
+  background: var(--pe-teal-50);
+  border-color: var(--pe-teal-600);
+}
+
+.size-axis-options button:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.size-axis-label {
+  font-size: var(--fs-caption);
+  text-align: center;
+  color: var(--pe-gray-600);
+}
+
+.swatch-key {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: var(--fs-caption);
+  color: var(--pe-gray-700);
+}
+
+.swatch-key-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.swatch-key-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--c-after);
+}
+
+.swatch-key-swatch.is-before {
+  background: var(--c-before);
+}
+
 /* The slim line a figure is worked out from */
 .quarter-line {
   width: 100%;

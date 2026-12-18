@@ -10,7 +10,7 @@ import CardState from "./CardState";
 import FigureCard from "./FigureCard";
 import TitleIcon from "../TitleIcon";
 import { Answer, Breakdown, MoneyRows, Part, StatusTag, Steps } from "./households/Answer";
-import { ChangeBars, DataTag, NotKnownYet, PairedBars, QuarterLine } from "./households/UsVisuals";
+import { ChangeBars, DataTag, NotKnownYet, PairedBars, QuarterLine, SizeAxis, SizeColumns, SwatchKey } from "./households/UsVisuals";
 import { FamilyFacts } from "./households/HouseholdVisuals";
 import { familyFacts, frozenRows, usFamilyRows } from "./households/householdData";
 import { listText } from "./hci/hciData";
@@ -464,31 +464,18 @@ export function IrsIndexing({ card }) {
 const PEOPLE_DEFAULT = 4;
 const peopleText = (n) => `${n} ${n === 1 ? "person" : "people"}`;
 
-/** One household size from those the data has, as a row of buttons. */
-function SizePicker({ sizes, value, onChange }) {
-  const move = (event) => {
-    const step = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[event.key];
-    if (!step) return;
-    event.preventDefault();
-    const next = sizes[(sizes.indexOf(value) + step + sizes.length) % sizes.length];
-    onChange(next);
-    event.currentTarget.querySelector(`[data-size="${next}"]`)?.focus();
-  };
-  return (
-    <div className="size-picker" data-export="skip">
-      <span id="household-size-label">People in the household</span>
-      <span className="size-picker-options" role="radiogroup" aria-labelledby="household-size-label" onKeyDown={move}>
-        {sizes.map((n) => (
-          <button key={n} type="button" role="radio" data-size={n} aria-checked={n === value} tabIndex={n === value ? 0 : -1} onClick={() => onChange(n)}>
-            {n}
-          </button>
-        ))}
-      </span>
-    </div>
-  );
-}
+/**
+ * "Pennsylvania Department of Human Services, SNAP maximum ..." ->
+ * "Pennsylvania DHS": the publisher before the first comma, a department's
+ * name as its initials.
+ */
+export const agencyShort = (source) =>
+  String(source ?? "")
+    .split(",")[0]
+    .replace(/Department of ((?:[A-Z][a-z]+\s?)+)/, (_, words) => `D${words.trim().split(/\s+/).map((w) => w[0]).join("")}`)
+    .trim();
 
-/** SNAP maximum allotments and the HHS poverty guidelines, for a chosen household size. */
+/** SNAP maximum allotments over household sizes, and the HHS poverty guidelines on the same sizes, one size chosen. */
 export function SnapAndPoverty({ card }) {
   const file = useHouseholds();
   const [view, setView] = useState("chart");
@@ -508,6 +495,9 @@ export function SnapAndPoverty({ card }) {
   });
   const row = rows.find((r) => r.size === chosen) ?? rows[0];
   const anyProjected = rows.some((r) => r.projected);
+  const published = rows.find((r) => r.published && r.source);
+  const dateText = [snap?.rows?.length ? `SNAP for fiscal year ${fyB}` : null, pg?.year ? `poverty guideline for ${pg.year}` : null].filter(Boolean).join(", ");
+  const snapTag = row.projected ? { kind: "projected", text: "Projected" } : row.published ? { kind: "done", text: row.source ? `Published (${agencyShort(row.source)})` : "Published", href: row.href } : null;
   const csv = () =>
     buildChartCsv({
       title: card.title,
@@ -528,16 +518,32 @@ export function SnapAndPoverty({ card }) {
       icon={card.icon}
       viewToggle={<ViewToggle value={view} onChange={setView} name={card.title} />}
       download={{ filename: card.id, csv }}
-      dates={{ text: `Data through FY${fyB} and ${pg?.year ?? ""}`, series: [] }}
+      dates={{ text: dateText, series: [] }}
+      foot={<DataTag text={dateText} />}
       info={{
         shows: card.line,
+        read: [
+          `Each group of bars is one household size: SNAP's maximum a month in fiscal year ${fyA} (grey) and ${fyB} (teal), and below it the ${pg?.year ?? ""} poverty guideline a year, each from zero on its own scale. The chosen size is shaded.`,
+          "The poverty guideline is a year's income before tax; many programs set their income limits as a share of it.",
+        ],
         how: [snap?.rule, pg?.next_year_projection?.rule, pg?.next_year_projection?.note ? `${pg.next_year_projection.year}: ${pg.next_year_projection.note}` : null],
         caveats: [
           anyProjected ? "Projected SNAP amounts are policyengine-us's; USDA's published figure may differ." : null,
           snap?.note,
           `Poverty guidelines for the ${pg?.region ?? "48 contiguous states and DC"}; Alaska and Hawaii have their own.`,
         ],
-        sources: [...(row.source ? [{ label: row.source, href: row.href }] : []), peSource(file.rows), { label: pg?.source ?? "HHS ASPE poverty guidelines", href: "https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines" }],
+        sources: [
+          ...(published
+            ? [
+                {
+                  label: `${published.source}. These are USDA's national maximums for the 48 states and DC, as a state agency lists them for every household size; the tracker reads them there because USDA's own pages cannot be read automatically.`,
+                  href: published.href,
+                },
+              ]
+            : []),
+          peSource(file.rows),
+          { label: pg?.source ?? "HHS ASPE poverty guidelines", href: "https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines" },
+        ],
       }}
     >
       {view === "table" ? (
@@ -556,20 +562,64 @@ export function SnapAndPoverty({ card }) {
         </>
       ) : (
         <div className="chart-plot figure-card-plot">
-          <SizePicker sizes={sizes} value={row.size} onChange={setChosen} />
-          {row.b != null && (
-            <Part title="SNAP maximum" icon="cart" note={`a month, ${peopleText(row.size)}`}>
-              <Answer value={dollars(row.b)} status={row.projected ? { kind: "projected", text: "Projected" } : row.published ? { kind: "done", text: "Published amount", href: row.href } : null}>
-                a month in FY{fyB}
-                {row.a != null && `, ${signedDollars(Math.round(row.b) - Math.round(row.a))} on FY${fyA}'s ${dollars(row.a)}`}
-              </Answer>
-            </Part>
+          {snap?.rows?.length > 0 && (
+            <section className="size-panel">
+              <div className="size-panel-head">
+                <h4 className="answer-part-title">
+                  <TitleIcon name="cart" size={15} className="answer-part-icon" />
+                  SNAP maximum
+                  <span className="answer-part-note">$ a month</span>
+                </h4>
+                {snapTag && (
+                  <StatusTag kind={snapTag.kind} href={snapTag.href}>
+                    {snapTag.text}
+                  </StatusTag>
+                )}
+              </div>
+              <p className="size-readout">
+                {peopleText(row.size)}: <strong>{dollars(row.b)}</strong> a month in FY{fyB}
+                {row.a != null && row.b != null && `, ${signedDollars(Math.round(row.b) - Math.round(row.a))} on FY${fyA}'s ${dollars(row.a)}`}
+              </p>
+              <SizeColumns
+                sizes={sizes}
+                chosen={row.size}
+                onChoose={setChosen}
+                label={`SNAP maximum a month by household size, fiscal years ${fyA} and ${fyB}`}
+                series={[
+                  { key: "a", kind: "before", values: new Map(rows.map((r) => [r.size, r.a])) },
+                  { key: "b", kind: "after", values: new Map(rows.map((r) => [r.size, r.b])) },
+                ]}
+              />
+              <SwatchKey
+                items={[
+                  { key: "a", kind: "before", label: `FY${fyA}` },
+                  { key: "b", kind: "after", label: `FY${fyB}` },
+                ]}
+              />
+            </section>
           )}
-          {row.pg != null && (
-            <Part title={`${pg.year} poverty guideline`} icon="scale" note={`a year, ${peopleText(row.size)}`}>
-              <Answer value={dollars(row.pg)}>a year of income, before tax. Many programs set their limits as a share of it</Answer>
-            </Part>
+          {pg?.rows?.length > 0 && (
+            <section className="size-panel is-short">
+              <div className="size-panel-head">
+                <h4 className="answer-part-title">
+                  <TitleIcon name="scale" size={15} className="answer-part-icon" />
+                  {pg.year} poverty guideline
+                  <span className="answer-part-note">$ a year of income, before tax</span>
+                </h4>
+              </div>
+              <p className="size-readout">
+                {peopleText(row.size)}: <strong>{dollars(row.pg)}</strong> a year
+              </p>
+              <SizeColumns
+                sizes={sizes}
+                chosen={row.size}
+                onChoose={setChosen}
+                label={`Poverty guideline a year by household size, ${pg.year}`}
+                series={[{ key: "pg", kind: "guideline", values: new Map(rows.map((r) => [r.size, r.pg])) }]}
+              />
+            </section>
           )}
+          <SizeAxis sizes={sizes} value={row.size} onChange={setChosen} />
         </div>
       )}
     </ChartCard>

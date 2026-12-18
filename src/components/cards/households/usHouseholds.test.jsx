@@ -2,7 +2,7 @@
 import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it } from "vitest";
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
-import { ColaNow, cpiWPoints, FrozenCounts, FrozenThresholds, IrsIndexing, SnapAndPoverty, UsExampleFamily } from "../UsHouseholdCards";
+import { agencyShort, ColaNow, cpiWPoints, FrozenCounts, FrozenThresholds, IrsIndexing, SnapAndPoverty, UsExampleFamily } from "../UsHouseholdCards";
 import { addsUp, familyFacts, usFamilyRows } from "./householdData";
 import { serveFixtures, stopServing } from "../../../test/fixtureFetch";
 
@@ -102,17 +102,41 @@ describe("tax amounts and SNAP", () => {
     expect(screen.getByText("PolicyEngine values")).toBeInTheDocument();
   });
 
-  it("shows one household size at a time, four people first, and marks a projection per row", async () => {
-    const snap = { fiscal_years: ["2030", "2031"], rows: [1, 4].map((n) => ({ household_size: n, fy2030: { value: 100 * n }, fy2031: { value: 110 * n, projected: n === 4 } })) };
-    const poverty_guidelines = { year: 2030, rows: [1, 4].map((n) => ({ household_size: n, amount: 5000 * n })) };
-    await show(<SnapAndPoverty card={card} />, { indexing: { snap, poverty_guidelines } });
-    expect(document.body).toHaveTextContent("$440 a month in FY2031, +$40 on FY2030's $400");
+  it("draws SNAP for every size in one chart and the poverty guideline in its own panel on the same sizes, four people first", async () => {
+    const snap = HH.indexing.snap;
+    const pg = HH.indexing.poverty_guidelines;
+    const [fyA, fyB] = snap.fiscal_years.map(String);
+    const four = snap.rows.find((r) => r.household_size === 4);
+    const one = snap.rows.find((r) => r.household_size === 1);
+    await show(<SnapAndPoverty card={card} />, HH);
+    const [snapCols, pgCols] = document.querySelectorAll(".size-cols");
+    expect(snapCols.querySelectorAll(".size-col")).toHaveLength(snap.rows.length);
+    expect(snapCols.querySelectorAll(".size-bar")).toHaveLength(snap.rows.length * 2);
+    expect(pgCols.querySelectorAll(".size-bar")).toHaveLength(pg.rows.length);
+    // Each panel on its own scale, from zero: the largest is the full height
+    expect(Math.max(...[...pgCols.querySelectorAll(".size-bar")].map((b) => parseFloat(b.style.height)))).toBe(100);
+    expect(document.querySelector(".is-chosen")).toHaveAttribute("data-size", "4");
+    const [snapRead, pgRead] = document.querySelectorAll(".size-readout");
+    expect(snapRead).toHaveTextContent(`4 people: ${usd(four[`fy${fyB}`].value)} a month in FY${fyB}, ${plusUsd(four[`fy${fyB}`].value - four[`fy${fyA}`].value)} on FY${fyA}'s ${usd(four[`fy${fyA}`].value)}`);
+    expect(pgRead).toHaveTextContent(`4 people: ${usd(pg.rows.find((r) => r.household_size === 4).amount)} a year`);
+    expect(screen.getByRole("link", { name: /Published \(Pennsylvania DHS\)/ })).toHaveAttribute("href", four[`fy${fyB}`].source_url);
+    expect(document.querySelector(".date-tag")).toHaveTextContent(new RegExp(`^SNAP for fiscal year ${fyB}, poverty guideline for ${pg.year}$`));
+    fireEvent.click(screen.getByRole("radio", { name: "1" }));
+    expect(document.querySelector(".size-readout")).toHaveTextContent(`1 person: ${usd(one[`fy${fyB}`].value)} a month`);
+    expect(document.querySelectorAll(".is-chosen")).toHaveLength(2);
+    fireEvent.click(screen.getByRole("radio", { name: "Show as table" }));
+    expect(within(screen.getByRole("table")).getAllByRole("row")).toHaveLength(snap.rows.length + 1);
+  });
+
+  it("marks a projected amount per size", async () => {
+    const snap = HH.indexing.snap;
+    const fyB = `fy${snap.fiscal_years[1]}`;
+    const rows = snap.rows.map((r) => (r.household_size === 4 ? { ...r, [fyB]: { value: r[fyB].value, projected: true } } : r));
+    await show(<SnapAndPoverty card={card} />, { ...HH, indexing: { ...HH.indexing, snap: { ...snap, rows } } });
     expect(screen.getByText("Projected")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("radio", { name: "1" }));
-    expect(document.body).toHaveTextContent("$110 a month in FY2031");
     expect(screen.queryByText("Projected")).toBeNull();
-    fireEvent.click(screen.getByRole("radio", { name: "Show as table" }));
-    expect(within(screen.getByRole("table")).getAllByRole("row")).toHaveLength(3);
+    expect(agencyShort(snap.rows[0][fyB].source)).toBe("Pennsylvania DHS");
   });
 });
 

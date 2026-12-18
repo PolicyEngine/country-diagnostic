@@ -116,6 +116,76 @@ export function ChangeBars({ rows }) {
   );
 }
 
+/**
+ * Column bars over household sizes, one group per size, the chosen size
+ * on a band; every panel drawn with it shares the same columns, so the
+ * sizes line up down the card. Zero-based, scaled to the panel's largest.
+ *
+ * @param {Object} props
+ * @param {number[]} props.sizes
+ * @param {number} props.chosen
+ * @param {(size: number) => void} props.onChoose
+ * @param {Array<{key: string, kind: string, values: Map<number, number|null>}>} props.series - Bars in each group, left to right
+ * @param {string} props.label - The panel's text equivalent
+ */
+export function SizeColumns({ sizes, chosen, onChoose, series, label }) {
+  const max = Math.max(1, ...series.flatMap((s) => sizes.map((n) => s.values.get(n) ?? 0)));
+  return (
+    <div className="size-cols" role="img" aria-label={label} style={{ "--size-count": sizes.length }}>
+      {sizes.map((n) => (
+        // A mouse shortcut: the size buttons under the panels are the control
+        <span key={n} className={`size-col${n === chosen ? " is-chosen" : ""}`} data-size={n} onClick={() => onChoose(n)}>
+          {series.map((s) => {
+            const v = s.values.get(n);
+            return <span key={s.key} className={`size-bar is-${s.kind}`} style={{ height: `${v == null ? 0 : (v / max) * 100}%` }} />;
+          })}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+/** The household sizes as the panels' shared axis: one button each, in the columns' places. */
+export function SizeAxis({ sizes, value, onChange, label = "People in the household" }) {
+  const labelId = "household-size-label";
+  const move = (event) => {
+    const step = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[event.key];
+    if (!step) return;
+    event.preventDefault();
+    const next = sizes[(sizes.indexOf(value) + step + sizes.length) % sizes.length];
+    onChange(next);
+    event.currentTarget.querySelector(`[data-size="${next}"]`)?.focus();
+  };
+  return (
+    <div className="size-axis" data-export="skip">
+      <span className="size-axis-options" role="radiogroup" aria-labelledby={labelId} onKeyDown={move} style={{ "--size-count": sizes.length }}>
+        {sizes.map((n) => (
+          <button key={n} type="button" role="radio" data-size={n} aria-checked={n === value} tabIndex={n === value ? 0 : -1} onClick={() => onChange(n)}>
+            {n}
+          </button>
+        ))}
+      </span>
+      <span id={labelId} className="size-axis-label">
+        {label}
+      </span>
+    </div>
+  );
+}
+
+/** A small key: a swatch and its words each. */
+export function SwatchKey({ items }) {
+  return (
+    <span className="swatch-key">
+      {items.map((i) => (
+        <span key={i.key} className="swatch-key-item">
+          <span className={`swatch-key-swatch is-${i.kind}`} aria-hidden="true" />
+          {i.label}
+        </span>
+      ))}
+    </span>
+  );
+}
+
 const STRIP_HEIGHT = 132;
 const index = (v) => v.toFixed(1);
 
