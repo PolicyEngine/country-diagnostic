@@ -1,0 +1,1462 @@
+{
+ "id": "mts_deficit",
+ "country": "us",
+ "label": "Federal deficit, monthly (positive = deficit)",
+ "short_label": "Monthly deficit",
+ "unit": "usd_bn",
+ "decimals": 1,
+ "frequency": "M",
+ "period_convention": "point",
+ "tab": "public_finances",
+ "group": null,
+ "source": {
+  "publisher": "Treasury, Bureau of the Fiscal Service",
+  "dataset": "Monthly Treasury Statement, Table 1",
+  "series_id": "current_month_dfct_sur_amt",
+  "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/mts/mts_table_1",
+  "licence": "US government work, public domain"
+ },
+ "release": {
+  "last_release": "2026-12-10",
+  "next_release": "2027-01-13"
+ },
+ "typical_lag": "8th business day of the next month, 2 pm ET",
+ "transform": "level",
+ "transform_label": "As published",
+ "transformed_unit": "usd_bn",
+ "observations": [
+  {
+   "period": "2013-10",
+   "value": 90.586195,
+   "label": null
+  },
+  {
+   "period": "2013-11",
+   "value": 135.226334,
+   "label": null
+  },
+  {
+   "period": "2013-12",
+   "value": -53.220391,
+   "label": null
+  },
+  {
+   "period": "2014-01",
+   "value": 10.249775,
+   "label": null
+  },
+  {
+   "period": "2014-02",
+   "value": 193.531519,
+   "label": null
+  },
+  {
+   "period": "2014-03",
+   "value": 36.894795,
+   "label": null
+  },
+  {
+   "period": "2014-04",
+   "value": -106.853327,
+   "label": null
+  },
+  {
+   "period": "2014-05",
+   "value": 129.970895,
+   "label": null
+  },
+  {
+   "period": "2014-06",
+   "value": -70.518724,
+   "label": null
+  },
+  {
+   "period": "2014-07",
+   "value": 94.620551,
+   "label": null
+  },
+  {
+   "period": "2014-08",
+   "value": 128.676751,
+   "label": null
+  },
+  {
+   "period": "2014-09",
+   "value": -105.803436,
+   "label": null
+  },
+  {
+   "period": "2014-10",
+   "value": 121.712917,
+   "label": null
+  },
+  {
+   "period": "2014-11",
+   "value": 56.817998,
+   "label": null
+  },
+  {
+   "period": "2014-12",
+   "value": -1.864365,
+   "label": null
+  },
+  {
+   "period": "2015-01",
+   "value": 17.54625,
+   "label": null
+  },
+  {
+   "period": "2015-02",
+   "value": 192.358382,
+   "label": null
+  },
+  {
+   "period": "2015-03",
+   "value": 52.917836,
+   "label": null
+  },
+  {
+   "period": "2015-04",
+   "value": -156.709215,
+   "label": null
+  },
+  {
+   "period": "2015-05",
+   "value": 84.06782,
+   "label": null
+  },
+  {
+   "period": "2015-06",
+   "value": -50.486504,
+   "label": null
+  },
+  {
+   "period": "2015-07",
+   "value": 149.186766,
+   "label": null
+  },
+  {
+   "period": "2015-08",
+   "value": 64.411505,
+   "label": null
+  },
+  {
+   "period": "2015-09",
+   "value": -90.870599,
+   "label": null
+  },
+  {
+   "period": "2015-10",
+   "value": 136.558037,
+   "label": null
+  },
+  {
+   "period": "2015-11",
+   "value": 62.869459,
+   "label": null
+  },
+  {
+   "period": "2015-12",
+   "value": 14.443944,
+   "label": null
+  },
+  {
+   "period": "2016-01",
+   "value": -55.163283,
+   "label": null
+  },
+  {
+   "period": "2016-02",
+   "value": 192.610002,
+   "label": null
+  },
+  {
+   "period": "2016-03",
+   "value": 108.042731,
+   "label": null
+  },
+  {
+   "period": "2016-04",
+   "value": -106.455327,
+   "label": null
+  },
+  {
+   "period": "2016-05",
+   "value": 52.507412,
+   "label": null
+  },
+  {
+   "period": "2016-06",
+   "value": -6.25199,
+   "label": null
+  },
+  {
+   "period": "2016-07",
+   "value": 112.819023,
+   "label": null
+  },
+  {
+   "period": "2016-08",
+   "value": 107.111576,
+   "label": null
+  },
+  {
+   "period": "2016-09",
+   "value": -33.445254,
+   "label": null
+  },
+  {
+   "period": "2016-10",
+   "value": 45.830539,
+   "label": null
+  },
+  {
+   "period": "2016-11",
+   "value": 136.668574,
+   "label": null
+  },
+  {
+   "period": "2016-12",
+   "value": 27.336624,
+   "label": null
+  },
+  {
+   "period": "2017-01",
+   "value": -51.257135,
+   "label": null
+  },
+  {
+   "period": "2017-02",
+   "value": 192.044438,
+   "label": null
+  },
+  {
+   "period": "2017-03",
+   "value": 176.23254,
+   "label": null
+  },
+  {
+   "period": "2017-04",
+   "value": -182.428036,
+   "label": null
+  },
+  {
+   "period": "2017-05",
+   "value": 88.422708,
+   "label": null
+  },
+  {
+   "period": "2017-06",
+   "value": 90.233191,
+   "label": null
+  },
+  {
+   "period": "2017-07",
+   "value": 42.939378,
+   "label": null
+  },
+  {
+   "period": "2017-08",
+   "value": 107.688777,
+   "label": null
+  },
+  {
+   "period": "2017-09",
+   "value": -7.885536,
+   "label": null
+  },
+  {
+   "period": "2017-10",
+   "value": 63.214018,
+   "label": null
+  },
+  {
+   "period": "2017-11",
+   "value": 138.547438,
+   "label": null
+  },
+  {
+   "period": "2017-12",
+   "value": 23.192357,
+   "label": null
+  },
+  {
+   "period": "2018-01",
+   "value": -49.236839,
+   "label": null
+  },
+  {
+   "period": "2018-02",
+   "value": 215.239384,
+   "label": null
+  },
+  {
+   "period": "2018-03",
+   "value": 208.743828,
+   "label": null
+  },
+  {
+   "period": "2018-04",
+   "value": -214.255114,
+   "label": null
+  },
+  {
+   "period": "2018-05",
+   "value": 146.796443,
+   "label": null
+  },
+  {
+   "period": "2018-06",
+   "value": 74.85799,
+   "label": null
+  },
+  {
+   "period": "2018-07",
+   "value": 76.86523,
+   "label": null
+  },
+  {
+   "period": "2018-08",
+   "value": 214.147526,
+   "label": null
+  },
+  {
+   "period": "2018-09",
+   "value": -119.116142,
+   "label": null
+  },
+  {
+   "period": "2018-10",
+   "value": 100.491143,
+   "label": null
+  },
+  {
+   "period": "2018-11",
+   "value": 204.902597,
+   "label": null
+  },
+  {
+   "period": "2018-12",
+   "value": 13.539359,
+   "label": null
+  },
+  {
+   "period": "2019-01",
+   "value": -8.680906,
+   "label": null
+  },
+  {
+   "period": "2019-02",
+   "value": 233.977275,
+   "label": null
+  },
+  {
+   "period": "2019-03",
+   "value": 146.944766,
+   "label": null
+  },
+  {
+   "period": "2019-04",
+   "value": -160.304156,
+   "label": null
+  },
+  {
+   "period": "2019-05",
+   "value": 207.768392,
+   "label": null
+  },
+  {
+   "period": "2019-06",
+   "value": 8.477397,
+   "label": null
+  },
+  {
+   "period": "2019-07",
+   "value": 119.695469,
+   "label": null
+  },
+  {
+   "period": "2019-08",
+   "value": 200.344349,
+   "label": null
+  },
+  {
+   "period": "2019-09",
+   "value": -82.768095,
+   "label": null
+  },
+  {
+   "period": "2019-10",
+   "value": 134.467379,
+   "label": null
+  },
+  {
+   "period": "2019-11",
+   "value": 208.838294,
+   "label": null
+  },
+  {
+   "period": "2019-12",
+   "value": 13.285876,
+   "label": null
+  },
+  {
+   "period": "2020-01",
+   "value": 32.594957,
+   "label": null
+  },
+  {
+   "period": "2020-02",
+   "value": 235.278366,
+   "label": null
+  },
+  {
+   "period": "2020-03",
+   "value": 118.987832,
+   "label": null
+  },
+  {
+   "period": "2020-04",
+   "value": 738.02218,
+   "label": null
+  },
+  {
+   "period": "2020-05",
+   "value": 398.753868,
+   "label": null
+  },
+  {
+   "period": "2020-06",
+   "value": 864.074068,
+   "label": null
+  },
+  {
+   "period": "2020-07",
+   "value": 62.991726,
+   "label": null
+  },
+  {
+   "period": "2020-08",
+   "value": 200.012143,
+   "label": null
+  },
+  {
+   "period": "2020-09",
+   "value": 124.610555,
+   "label": null
+  },
+  {
+   "period": "2020-10",
+   "value": 284.070537,
+   "label": null
+  },
+  {
+   "period": "2020-11",
+   "value": 145.266264,
+   "label": null
+  },
+  {
+   "period": "2020-12",
+   "value": 143.562284,
+   "label": null
+  },
+  {
+   "period": "2021-01",
+   "value": 162.832489,
+   "label": null
+  },
+  {
+   "period": "2021-02",
+   "value": 310.921941,
+   "label": null
+  },
+  {
+   "period": "2021-03",
+   "value": 659.602711,
+   "label": null
+  },
+  {
+   "period": "2021-04",
+   "value": 225.579468,
+   "label": null
+  },
+  {
+   "period": "2021-05",
+   "value": 131.953219,
+   "label": null
+  },
+  {
+   "period": "2021-06",
+   "value": 174.16055,
+   "label": null
+  },
+  {
+   "period": "2021-07",
+   "value": 302.050488,
+   "label": null
+  },
+  {
+   "period": "2021-08",
+   "value": 170.634584,
+   "label": null
+  },
+  {
+   "period": "2021-09",
+   "value": 64.940344,
+   "label": null
+  },
+  {
+   "period": "2021-10",
+   "value": 165.055323,
+   "label": null
+  },
+  {
+   "period": "2021-11",
+   "value": 191.335004,
+   "label": null
+  },
+  {
+   "period": "2021-12",
+   "value": 21.302989,
+   "label": null
+  },
+  {
+   "period": "2022-01",
+   "value": -118.698858,
+   "label": null
+  },
+  {
+   "period": "2022-02",
+   "value": 216.589752,
+   "label": null
+  },
+  {
+   "period": "2022-03",
+   "value": 192.63367,
+   "label": null
+  },
+  {
+   "period": "2022-04",
+   "value": -308.215061,
+   "label": null
+  },
+  {
+   "period": "2022-05",
+   "value": 66.222514,
+   "label": null
+  },
+  {
+   "period": "2022-06",
+   "value": 88.841513,
+   "label": null
+  },
+  {
+   "period": "2022-07",
+   "value": 211.05176,
+   "label": null
+  },
+  {
+   "period": "2022-08",
+   "value": 219.596241,
+   "label": null
+  },
+  {
+   "period": "2022-09",
+   "value": 429.766184,
+   "label": null
+  },
+  {
+   "period": "2022-10",
+   "value": 87.874164,
+   "label": null
+  },
+  {
+   "period": "2022-11",
+   "value": 248.534881,
+   "label": null
+  },
+  {
+   "period": "2022-12",
+   "value": 85.000737,
+   "label": null
+  },
+  {
+   "period": "2023-01",
+   "value": 38.783772,
+   "label": null
+  },
+  {
+   "period": "2023-02",
+   "value": 262.433843,
+   "label": null
+  },
+  {
+   "period": "2023-03",
+   "value": 378.435015,
+   "label": null
+  },
+  {
+   "period": "2023-04",
+   "value": -176.18079,
+   "label": null
+  },
+  {
+   "period": "2023-05",
+   "value": 240.34824,
+   "label": null
+  },
+  {
+   "period": "2023-06",
+   "value": 227.768413,
+   "label": null
+  },
+  {
+   "period": "2023-07",
+   "value": 220.782097,
+   "label": null
+  },
+  {
+   "period": "2023-08",
+   "value": -89.255573,
+   "label": null
+  },
+  {
+   "period": "2023-09",
+   "value": 170.714938,
+   "label": null
+  },
+  {
+   "period": "2023-10",
+   "value": 66.563551,
+   "label": null
+  },
+  {
+   "period": "2023-11",
+   "value": 314.012002,
+   "label": null
+  },
+  {
+   "period": "2023-12",
+   "value": 129.354115,
+   "label": null
+  },
+  {
+   "period": "2024-01",
+   "value": 21.930353,
+   "label": null
+  },
+  {
+   "period": "2024-02",
+   "value": 296.274652,
+   "label": null
+  },
+  {
+   "period": "2024-03",
+   "value": 236.555953,
+   "label": null
+  },
+  {
+   "period": "2024-04",
+   "value": -209.529307,
+   "label": null
+  },
+  {
+   "period": "2024-05",
+   "value": 347.130894,
+   "label": null
+  },
+  {
+   "period": "2024-06",
+   "value": 70.965292,
+   "label": null
+  },
+  {
+   "period": "2024-07",
+   "value": 243.741087,
+   "label": null
+  },
+  {
+   "period": "2024-08",
+   "value": 380.080405,
+   "label": null
+  },
+  {
+   "period": "2024-09",
+   "value": -80.288798,
+   "label": null
+  },
+  {
+   "period": "2024-10",
+   "value": 257.450037,
+   "label": null
+  },
+  {
+   "period": "2024-11",
+   "value": 366.762835,
+   "label": null
+  },
+  {
+   "period": "2024-12",
+   "value": 86.731619,
+   "label": null
+  },
+  {
+   "period": "2025-01",
+   "value": 128.640207,
+   "label": null
+  },
+  {
+   "period": "2025-02",
+   "value": 307.017197,
+   "label": null
+  },
+  {
+   "period": "2025-03",
+   "value": 160.528321,
+   "label": null
+  },
+  {
+   "period": "2025-04",
+   "value": -258.399949,
+   "label": null
+  },
+  {
+   "period": "2025-05",
+   "value": 315.651741,
+   "label": null
+  },
+  {
+   "period": "2025-06",
+   "value": -27.00965,
+   "label": null
+  },
+  {
+   "period": "2025-07",
+   "value": 291.14266,
+   "label": null
+  },
+  {
+   "period": "2025-08",
+   "value": 344.791892,
+   "label": null
+  },
+  {
+   "period": "2025-09",
+   "value": -197.937721,
+   "label": null
+  },
+  {
+   "period": "2025-10",
+   "value": 284.332744,
+   "label": null
+  },
+  {
+   "period": "2025-11",
+   "value": 173.277175,
+   "label": null
+  },
+  {
+   "period": "2025-12",
+   "value": 144.752111,
+   "label": null
+  },
+  {
+   "period": "2026-01",
+   "value": 94.615162,
+   "label": null
+  },
+  {
+   "period": "2026-02",
+   "value": 307.501433,
+   "label": null
+  },
+  {
+   "period": "2026-03",
+   "value": 164.100314,
+   "label": null
+  },
+  {
+   "period": "2026-04",
+   "value": -215.024135,
+   "label": null
+  },
+  {
+   "period": "2026-05",
+   "value": 292.648257,
+   "label": null
+  },
+  {
+   "period": "2026-06",
+   "value": 120.305276,
+   "label": null
+  },
+  {
+   "period": "2026-07",
+   "value": 432.285728,
+   "label": null
+  },
+  {
+   "period": "2026-08",
+   "value": 166.778812,
+   "label": null
+  },
+  {
+   "period": "2026-09",
+   "value": 22.752895,
+   "label": null
+  },
+  {
+   "period": "2026-10",
+   "value": 404.063548,
+   "label": null
+  },
+  {
+   "period": "2026-11",
+   "value": 182.577698,
+   "label": null
+  }
+ ],
+ "transformed": [
+  {
+   "period": "2013-10",
+   "value": 90.5862
+  },
+  {
+   "period": "2013-11",
+   "value": 135.2263
+  },
+  {
+   "period": "2013-12",
+   "value": -53.2204
+  },
+  {
+   "period": "2014-01",
+   "value": 10.2498
+  },
+  {
+   "period": "2014-02",
+   "value": 193.5315
+  },
+  {
+   "period": "2014-03",
+   "value": 36.8948
+  },
+  {
+   "period": "2014-04",
+   "value": -106.8533
+  },
+  {
+   "period": "2014-05",
+   "value": 129.9709
+  },
+  {
+   "period": "2014-06",
+   "value": -70.5187
+  },
+  {
+   "period": "2014-07",
+   "value": 94.6206
+  },
+  {
+   "period": "2014-08",
+   "value": 128.6768
+  },
+  {
+   "period": "2014-09",
+   "value": -105.8034
+  },
+  {
+   "period": "2014-10",
+   "value": 121.7129
+  },
+  {
+   "period": "2014-11",
+   "value": 56.818
+  },
+  {
+   "period": "2014-12",
+   "value": -1.8644
+  },
+  {
+   "period": "2015-01",
+   "value": 17.5463
+  },
+  {
+   "period": "2015-02",
+   "value": 192.3584
+  },
+  {
+   "period": "2015-03",
+   "value": 52.9178
+  },
+  {
+   "period": "2015-04",
+   "value": -156.7092
+  },
+  {
+   "period": "2015-05",
+   "value": 84.0678
+  },
+  {
+   "period": "2015-06",
+   "value": -50.4865
+  },
+  {
+   "period": "2015-07",
+   "value": 149.1868
+  },
+  {
+   "period": "2015-08",
+   "value": 64.4115
+  },
+  {
+   "period": "2015-09",
+   "value": -90.8706
+  },
+  {
+   "period": "2015-10",
+   "value": 136.558
+  },
+  {
+   "period": "2015-11",
+   "value": 62.8695
+  },
+  {
+   "period": "2015-12",
+   "value": 14.4439
+  },
+  {
+   "period": "2016-01",
+   "value": -55.1633
+  },
+  {
+   "period": "2016-02",
+   "value": 192.61
+  },
+  {
+   "period": "2016-03",
+   "value": 108.0427
+  },
+  {
+   "period": "2016-04",
+   "value": -106.4553
+  },
+  {
+   "period": "2016-05",
+   "value": 52.5074
+  },
+  {
+   "period": "2016-06",
+   "value": -6.252
+  },
+  {
+   "period": "2016-07",
+   "value": 112.819
+  },
+  {
+   "period": "2016-08",
+   "value": 107.1116
+  },
+  {
+   "period": "2016-09",
+   "value": -33.4453
+  },
+  {
+   "period": "2016-10",
+   "value": 45.8305
+  },
+  {
+   "period": "2016-11",
+   "value": 136.6686
+  },
+  {
+   "period": "2016-12",
+   "value": 27.3366
+  },
+  {
+   "period": "2017-01",
+   "value": -51.2571
+  },
+  {
+   "period": "2017-02",
+   "value": 192.0444
+  },
+  {
+   "period": "2017-03",
+   "value": 176.2325
+  },
+  {
+   "period": "2017-04",
+   "value": -182.428
+  },
+  {
+   "period": "2017-05",
+   "value": 88.4227
+  },
+  {
+   "period": "2017-06",
+   "value": 90.2332
+  },
+  {
+   "period": "2017-07",
+   "value": 42.9394
+  },
+  {
+   "period": "2017-08",
+   "value": 107.6888
+  },
+  {
+   "period": "2017-09",
+   "value": -7.8855
+  },
+  {
+   "period": "2017-10",
+   "value": 63.214
+  },
+  {
+   "period": "2017-11",
+   "value": 138.5474
+  },
+  {
+   "period": "2017-12",
+   "value": 23.1924
+  },
+  {
+   "period": "2018-01",
+   "value": -49.2368
+  },
+  {
+   "period": "2018-02",
+   "value": 215.2394
+  },
+  {
+   "period": "2018-03",
+   "value": 208.7438
+  },
+  {
+   "period": "2018-04",
+   "value": -214.2551
+  },
+  {
+   "period": "2018-05",
+   "value": 146.7964
+  },
+  {
+   "period": "2018-06",
+   "value": 74.858
+  },
+  {
+   "period": "2018-07",
+   "value": 76.8652
+  },
+  {
+   "period": "2018-08",
+   "value": 214.1475
+  },
+  {
+   "period": "2018-09",
+   "value": -119.1161
+  },
+  {
+   "period": "2018-10",
+   "value": 100.4911
+  },
+  {
+   "period": "2018-11",
+   "value": 204.9026
+  },
+  {
+   "period": "2018-12",
+   "value": 13.5394
+  },
+  {
+   "period": "2019-01",
+   "value": -8.6809
+  },
+  {
+   "period": "2019-02",
+   "value": 233.9773
+  },
+  {
+   "period": "2019-03",
+   "value": 146.9448
+  },
+  {
+   "period": "2019-04",
+   "value": -160.3042
+  },
+  {
+   "period": "2019-05",
+   "value": 207.7684
+  },
+  {
+   "period": "2019-06",
+   "value": 8.4774
+  },
+  {
+   "period": "2019-07",
+   "value": 119.6955
+  },
+  {
+   "period": "2019-08",
+   "value": 200.3443
+  },
+  {
+   "period": "2019-09",
+   "value": -82.7681
+  },
+  {
+   "period": "2019-10",
+   "value": 134.4674
+  },
+  {
+   "period": "2019-11",
+   "value": 208.8383
+  },
+  {
+   "period": "2019-12",
+   "value": 13.2859
+  },
+  {
+   "period": "2020-01",
+   "value": 32.595
+  },
+  {
+   "period": "2020-02",
+   "value": 235.2784
+  },
+  {
+   "period": "2020-03",
+   "value": 118.9878
+  },
+  {
+   "period": "2020-04",
+   "value": 738.0222
+  },
+  {
+   "period": "2020-05",
+   "value": 398.7539
+  },
+  {
+   "period": "2020-06",
+   "value": 864.0741
+  },
+  {
+   "period": "2020-07",
+   "value": 62.9917
+  },
+  {
+   "period": "2020-08",
+   "value": 200.0121
+  },
+  {
+   "period": "2020-09",
+   "value": 124.6106
+  },
+  {
+   "period": "2020-10",
+   "value": 284.0705
+  },
+  {
+   "period": "2020-11",
+   "value": 145.2663
+  },
+  {
+   "period": "2020-12",
+   "value": 143.5623
+  },
+  {
+   "period": "2021-01",
+   "value": 162.8325
+  },
+  {
+   "period": "2021-02",
+   "value": 310.9219
+  },
+  {
+   "period": "2021-03",
+   "value": 659.6027
+  },
+  {
+   "period": "2021-04",
+   "value": 225.5795
+  },
+  {
+   "period": "2021-05",
+   "value": 131.9532
+  },
+  {
+   "period": "2021-06",
+   "value": 174.1606
+  },
+  {
+   "period": "2021-07",
+   "value": 302.0505
+  },
+  {
+   "period": "2021-08",
+   "value": 170.6346
+  },
+  {
+   "period": "2021-09",
+   "value": 64.9403
+  },
+  {
+   "period": "2021-10",
+   "value": 165.0553
+  },
+  {
+   "period": "2021-11",
+   "value": 191.335
+  },
+  {
+   "period": "2021-12",
+   "value": 21.303
+  },
+  {
+   "period": "2022-01",
+   "value": -118.6989
+  },
+  {
+   "period": "2022-02",
+   "value": 216.5898
+  },
+  {
+   "period": "2022-03",
+   "value": 192.6337
+  },
+  {
+   "period": "2022-04",
+   "value": -308.2151
+  },
+  {
+   "period": "2022-05",
+   "value": 66.2225
+  },
+  {
+   "period": "2022-06",
+   "value": 88.8415
+  },
+  {
+   "period": "2022-07",
+   "value": 211.0518
+  },
+  {
+   "period": "2022-08",
+   "value": 219.5962
+  },
+  {
+   "period": "2022-09",
+   "value": 429.7662
+  },
+  {
+   "period": "2022-10",
+   "value": 87.8742
+  },
+  {
+   "period": "2022-11",
+   "value": 248.5349
+  },
+  {
+   "period": "2022-12",
+   "value": 85.0007
+  },
+  {
+   "period": "2023-01",
+   "value": 38.7838
+  },
+  {
+   "period": "2023-02",
+   "value": 262.4338
+  },
+  {
+   "period": "2023-03",
+   "value": 378.435
+  },
+  {
+   "period": "2023-04",
+   "value": -176.1808
+  },
+  {
+   "period": "2023-05",
+   "value": 240.3482
+  },
+  {
+   "period": "2023-06",
+   "value": 227.7684
+  },
+  {
+   "period": "2023-07",
+   "value": 220.7821
+  },
+  {
+   "period": "2023-08",
+   "value": -89.2556
+  },
+  {
+   "period": "2023-09",
+   "value": 170.7149
+  },
+  {
+   "period": "2023-10",
+   "value": 66.5636
+  },
+  {
+   "period": "2023-11",
+   "value": 314.012
+  },
+  {
+   "period": "2023-12",
+   "value": 129.3541
+  },
+  {
+   "period": "2024-01",
+   "value": 21.9304
+  },
+  {
+   "period": "2024-02",
+   "value": 296.2747
+  },
+  {
+   "period": "2024-03",
+   "value": 236.556
+  },
+  {
+   "period": "2024-04",
+   "value": -209.5293
+  },
+  {
+   "period": "2024-05",
+   "value": 347.1309
+  },
+  {
+   "period": "2024-06",
+   "value": 70.9653
+  },
+  {
+   "period": "2024-07",
+   "value": 243.7411
+  },
+  {
+   "period": "2024-08",
+   "value": 380.0804
+  },
+  {
+   "period": "2024-09",
+   "value": -80.2888
+  },
+  {
+   "period": "2024-10",
+   "value": 257.45
+  },
+  {
+   "period": "2024-11",
+   "value": 366.7628
+  },
+  {
+   "period": "2024-12",
+   "value": 86.7316
+  },
+  {
+   "period": "2025-01",
+   "value": 128.6402
+  },
+  {
+   "period": "2025-02",
+   "value": 307.0172
+  },
+  {
+   "period": "2025-03",
+   "value": 160.5283
+  },
+  {
+   "period": "2025-04",
+   "value": -258.3999
+  },
+  {
+   "period": "2025-05",
+   "value": 315.6517
+  },
+  {
+   "period": "2025-06",
+   "value": -27.0097
+  },
+  {
+   "period": "2025-07",
+   "value": 291.1427
+  },
+  {
+   "period": "2025-08",
+   "value": 344.7919
+  },
+  {
+   "period": "2025-09",
+   "value": -197.9377
+  },
+  {
+   "period": "2025-10",
+   "value": 284.3327
+  },
+  {
+   "period": "2025-11",
+   "value": 173.2772
+  },
+  {
+   "period": "2025-12",
+   "value": 144.7521
+  },
+  {
+   "period": "2026-01",
+   "value": 94.6152
+  },
+  {
+   "period": "2026-02",
+   "value": 307.5014
+  },
+  {
+   "period": "2026-03",
+   "value": 164.1003
+  },
+  {
+   "period": "2026-04",
+   "value": -215.0241
+  },
+  {
+   "period": "2026-05",
+   "value": 292.6483
+  },
+  {
+   "period": "2026-06",
+   "value": 120.3053
+  },
+  {
+   "period": "2026-07",
+   "value": 432.2857
+  },
+  {
+   "period": "2026-08",
+   "value": 166.7788
+  },
+  {
+   "period": "2026-09",
+   "value": 22.7529
+  },
+  {
+   "period": "2026-10",
+   "value": 404.0635
+  },
+  {
+   "period": "2026-11",
+   "value": 182.5777
+  }
+ ],
+ "data_through": "2026-11",
+ "data_through_label": "November 2026",
+ "status": "ok",
+ "status_note": null,
+ "notes": [
+  "From the Monthly Treasury Statement, Table 1; each month is taken from the latest statement that lists it. The API starts with the March 2015 statement, so the history starts in October 2013"
+ ],
+ "content_hash": "sha256:582396e7a6c06a40139ad385eee437128ccb4415302504c0e5b812f466293d5a",
+ "fetched_at": "2026-12-18T09:00:57Z"
+}

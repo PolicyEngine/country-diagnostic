@@ -7,7 +7,8 @@
   "bls": "ok",
   "census": "ok",
   "bea": "ok",
-  "fomc": "ok"
+  "fomc": "ok",
+  "treasury": "ok"
  },
  "hand_entered": [
   {
@@ -249,6 +250,34 @@
    "reflected_by": "real_ahe: data changed after the release (2026-12-18T08:15:19Z)"
   },
   {
+   "date": "2026-12-10",
+   "time": "14:00",
+   "label": "Monthly Treasury Statement",
+   "title": "Monthly Treasury Statement: November 2026",
+   "publisher": "Treasury",
+   "tabs": [
+    "public_finances"
+   ],
+   "series": [
+    "mts_deficit",
+    "mts_receipts",
+    "mts_outlays",
+    "mts_net_interest",
+    "mts_customs",
+    "deficit_12m_pct_gdp",
+    "receipts_12m_pct_gdp",
+    "interest_12m_pct_gdp",
+    "customs_12m"
+   ],
+   "provisional": true,
+   "source": "https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/",
+   "id": "treasury-monthly-treasury-statement-2026-12-10",
+   "alert_after_hours": 24,
+   "status": "in_dashboard",
+   "reflected_at": "2026-12-18T09:00:57Z",
+   "reflected_by": "mts_deficit: data changed after the release (2026-12-18T09:00:57Z)"
+  },
+  {
    "date": "2026-12-15",
    "time": "08:30",
    "label": "Producer Price Index",
@@ -480,6 +509,34 @@
    "reflected_by": null
   },
   {
+   "date": "2027-01-13",
+   "time": "14:00",
+   "label": "Monthly Treasury Statement",
+   "title": "Monthly Treasury Statement: December 2026",
+   "publisher": "Treasury",
+   "tabs": [
+    "public_finances"
+   ],
+   "series": [
+    "mts_deficit",
+    "mts_receipts",
+    "mts_outlays",
+    "mts_net_interest",
+    "mts_customs",
+    "deficit_12m_pct_gdp",
+    "receipts_12m_pct_gdp",
+    "interest_12m_pct_gdp",
+    "customs_12m"
+   ],
+   "provisional": true,
+   "source": "https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/",
+   "id": "treasury-monthly-treasury-statement-2027-01-13",
+   "alert_after_hours": 24,
+   "status": "upcoming",
+   "reflected_at": null,
+   "reflected_by": null
+  },
+  {
    "date": "2027-01-14",
    "time": "08:30",
    "label": "Producer Price Index",
@@ -651,6 +708,6 @@
    "reflected_by": null
   }
  ],
- "content_hash": "sha256:c78b4ef72d477b0ef8d426cbf5e9d7b0348cacc65f36d170ca93413dc66608a8",
- "generated_at": "2026-12-18T08:47:14Z"
+ "content_hash": "sha256:9a2894498f68e70141af0a5b192d433ff56542b927962d11b2eb32db056217c8",
+ "generated_at": "2026-12-18T09:00:57Z"
 }

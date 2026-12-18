@@ -6,14 +6,16 @@
   "jobs": "November 2026",
   "pay": "July to September 2026",
   "growth": "July to September 2026",
-  "money_housing": "November 2026"
+  "money_housing": "November 2026",
+  "public_finances": "November 2026"
  },
  "data_through_period": {
   "prices": "2026-11",
   "jobs": "2026-11",
   "pay": "2026-Q3",
   "growth": "2026-Q3",
-  "money_housing": "2026-11"
+  "money_housing": "2026-11",
+  "public_finances": "2026-11"
  },
  "baseline": {
   "default": "2016-19",
@@ -814,6 +816,127 @@
    "in_downloads": true
   },
   {
+   "id": "mts_deficit",
+   "label": "Federal deficit, monthly (positive = deficit)",
+   "publisher": "Treasury, Bureau of the Fiscal Service",
+   "last_release": "2026-12-10",
+   "next_release": "2027-01-13",
+   "data_through": "2026-11",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "mts_receipts",
+   "label": "Federal receipts, monthly",
+   "publisher": "Treasury, Bureau of the Fiscal Service",
+   "last_release": "2026-12-10",
+   "next_release": "2027-01-13",
+   "data_through": "2026-11",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "mts_outlays",
+   "label": "Federal outlays, monthly",
+   "publisher": "Treasury, Bureau of the Fiscal Service",
+   "last_release": "2026-12-10",
+   "next_release": "2027-01-13",
+   "data_through": "2026-11",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "mts_net_interest",
+   "label": "Net interest outlays (budget function 900), monthly",
+   "publisher": "Treasury, Bureau of the Fiscal Service",
+   "last_release": "2026-12-10",
+   "next_release": "2027-01-13",
+   "data_through": "2026-11",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "mts_customs",
+   "label": "Customs duties, monthly",
+   "publisher": "Treasury, Bureau of the Fiscal Service",
+   "last_release": "2026-12-10",
+   "next_release": "2027-01-13",
+   "data_through": "2026-11",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "debt_public",
+   "label": "Debt held by the public, month end",
+   "publisher": "Treasury, Bureau of the Fiscal Service",
+   "last_release": null,
+   "next_release": null,
+   "data_through": "2026-11",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "deficit_12m_pct_gdp",
+   "label": "Federal deficit over the last 12 months, % of GDP",
+   "publisher": "PolicyEngine from Treasury (MTS) and BEA",
+   "last_release": "2026-12-10",
+   "next_release": "2027-01-13",
+   "data_through": "2026-11",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "debt_pct_gdp",
+   "label": "Debt held by the public, % of GDP",
+   "publisher": "PolicyEngine from Treasury (MSPD) and BEA",
+   "last_release": null,
+   "next_release": null,
+   "data_through": "2026-11",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "interest_12m_pct_gdp",
+   "label": "Net interest outlays over the last 12 months, % of GDP",
+   "publisher": "PolicyEngine from Treasury (MTS) and BEA",
+   "last_release": "2026-12-10",
+   "next_release": "2027-01-13",
+   "data_through": "2026-11",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "receipts_12m_pct_gdp",
+   "label": "Federal receipts over the last 12 months, % of GDP",
+   "publisher": "PolicyEngine from Treasury (MTS) and BEA",
+   "last_release": "2026-12-10",
+   "next_release": "2027-01-13",
+   "data_through": "2026-11",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "customs_12m",
+   "label": "Customs duties over the last 12 months, change on a year earlier",
+   "publisher": "PolicyEngine from Treasury (MTS)",
+   "last_release": "2026-12-10",
+   "next_release": "2027-01-13",
+   "data_through": "2026-11",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
    "id": "fed_funds",
    "label": "Effective federal funds rate (monthly average), change on a year earlier",
    "publisher": "Federal Reserve Board",
@@ -1075,8 +1198,8 @@
   "date": "2026-12-23",
   "time": "08:30"
  },
- "content_hash": "sha256:c7fbce24071f6a6b2af6a1e033b324c40d4cbaae372b4c795072b1bb6becd2d9",
- "updated": "2026-12-18T08:33:34Z",
+ "content_hash": "sha256:a9b2f6a467a47447233dace9174f4904ffe55e7b9acf637ee74406e897f5cd21",
+ "updated": "2026-12-18T09:01:17Z",
  "checked": "2026-12-18T08:16:54Z",
  "public_finances": {
   "sources": [

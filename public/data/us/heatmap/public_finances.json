@@ -1,0 +1,917 @@
+{
+ "tab": "public_finances",
+ "label": "Public finances",
+ "baseline": {
+  "start": "2016-01",
+  "end": "2019-12",
+  "window": "2016-19",
+  "sd_ddof": 1,
+  "min_observations": {
+   "M": 24,
+   "Q": 8
+  },
+  "clamp": 3.0
+ },
+ "baseline_windows": {
+  "2016-19": {
+   "start": "2016-01",
+   "end": "2019-12"
+  },
+  "2015-19": {
+   "start": "2015-01",
+   "end": "2019-12"
+  },
+  "2010-19": {
+   "start": "2010-01",
+   "end": "2019-12"
+  }
+ },
+ "columns": [
+  "2025-12",
+  "2026-01",
+  "2026-02",
+  "2026-03",
+  "2026-04",
+  "2026-05",
+  "2026-06",
+  "2026-07",
+  "2026-08",
+  "2026-09",
+  "2026-10",
+  "2026-11"
+ ],
+ "groups": [
+  {
+   "id": "deficit",
+   "label": "Deficit",
+   "rows": [
+    {
+     "series": "deficit_12m_pct_gdp",
+     "label": "Federal deficit over the last 12 months, % of GDP",
+     "short_label": "Deficit (12 months)",
+     "unit": "percent_of_gdp",
+     "decimals": 1,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-11",
+      "label": null,
+      "name": "November 2026",
+      "column": "2026-11",
+      "value": 6.5661,
+      "z": 4.1
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 3.6003,
+      "sd": 0.7226,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 3.6003,
+       "sd": 0.7226,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 3.3919,
+       "sd": 0.7738,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 3.3508,
+       "sd": 0.7669,
+       "n": 64,
+       "short": true,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": [
+        "Short baseline: 2014-19"
+       ]
+      }
+     },
+     "flags": [
+      "Nominal GDP is published to 2026 Q3; from October 2026 the ratio uses the latest 12-month GDP (the mean of the four quarters to 2026 Q3)."
+     ],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-12-10",
+      "next_release": "2027-01-13"
+     },
+     "data_through": "2026-11",
+     "data_through_label": "November 2026",
+     "source": {
+      "publisher": "PolicyEngine from Treasury (MTS) and BEA",
+      "dataset": "MTS Table 1 and NIPA Table 1.1.5",
+      "series_id": "12-month sum of current_month_dfct_sur_amt / mean of four quarters of A191RC"
+     },
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": null,
+       "value": 5.4009,
+       "z": 2.49
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": 5.2173,
+       "z": 2.24
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": 5.2189,
+       "z": 2.24
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": 5.2303,
+       "z": 2.26
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": 5.2873,
+       "z": 2.33
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": 5.2149,
+       "z": 2.23
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": 5.6785,
+       "z": 2.88
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": 6.0336,
+       "z": 3.37
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": 5.4815,
+       "z": 2.6
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": 6.1659,
+       "z": 3.55
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": null,
+       "value": 6.5372,
+       "z": 4.06
+      },
+      {
+       "period": "2026-11",
+       "source_period": "2026-11",
+       "label": null,
+       "value": 6.5661,
+       "z": 4.1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "debt",
+   "label": "Debt",
+   "rows": [
+    {
+     "series": "debt_pct_gdp",
+     "label": "Debt held by the public, % of GDP",
+     "short_label": "Debt held by the public",
+     "unit": "percent_of_gdp",
+     "decimals": 1,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-11",
+      "label": null,
+      "name": "November 2026",
+      "column": "2026-11",
+      "value": 102.5932,
+      "z": 18.9
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 76.319,
+      "sd": 1.3905,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 76.319,
+       "sd": 1.3905,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 75.6274,
+       "sd": 1.9108,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 71.5432,
+       "sd": 5.8849,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [
+      "Nominal GDP is published to 2026 Q3; from October 2026 the ratio uses the latest 12-month GDP (the mean of the four quarters to 2026 Q3)."
+     ],
+     "status": "ok",
+     "release": {
+      "last_release": null,
+      "next_release": null
+     },
+     "data_through": "2026-11",
+     "data_through_label": "November 2026",
+     "source": {
+      "publisher": "PolicyEngine from Treasury (MSPD) and BEA",
+      "dataset": "MSPD Table 1 and NIPA Table 1.1.5",
+      "series_id": "month-end debt held by the public / mean of four quarters of A191RC"
+     },
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": null,
+       "value": 99.9528,
+       "z": 17.0
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": 98.7993,
+       "z": 16.17
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": 99.6552,
+       "z": 16.78
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": 100.4356,
+       "z": 17.34
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": 98.409,
+       "z": 15.89
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": 99.1733,
+       "z": 16.44
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": 99.6955,
+       "z": 16.81
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": 99.3762,
+       "z": 16.58
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": 100.5209,
+       "z": 17.41
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": 100.552,
+       "z": 17.43
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": null,
+       "value": 101.5239,
+       "z": 18.13
+      },
+      {
+       "period": "2026-11",
+       "source_period": "2026-11",
+       "label": null,
+       "value": 102.5932,
+       "z": 18.9
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "interest",
+   "label": "Interest",
+   "rows": [
+    {
+     "series": "interest_12m_pct_gdp",
+     "label": "Net interest outlays over the last 12 months, % of GDP",
+     "short_label": "Net interest (12 months)",
+     "unit": "percent_of_gdp",
+     "decimals": 2,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-11",
+      "label": null,
+      "name": "November 2026",
+      "column": "2026-11",
+      "value": 3.3592,
+      "z": 11.25
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 1.4783,
+      "sd": 0.1672,
+      "n": 47,
+      "short": true,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 1.4783,
+       "sd": 0.1672,
+       "n": 47,
+       "short": true,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": [
+        "Short baseline: 2016-19"
+       ]
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 1.4783,
+       "sd": 0.1672,
+       "n": 47,
+       "short": true,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": [
+        "Short baseline: 2016-19"
+       ]
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 1.4783,
+       "sd": 0.1672,
+       "n": 47,
+       "short": true,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": [
+        "Short baseline: 2016-19"
+       ]
+      }
+     },
+     "flags": [
+      "Short baseline: 2016-19",
+      "Nominal GDP is published to 2026 Q3; from October 2026 the ratio uses the latest 12-month GDP (the mean of the four quarters to 2026 Q3)."
+     ],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-12-10",
+      "next_release": "2027-01-13"
+     },
+     "data_through": "2026-11",
+     "data_through_label": "November 2026",
+     "source": {
+      "publisher": "PolicyEngine from Treasury (MTS) and BEA",
+      "dataset": "MTS Table 9 and NIPA Table 1.1.5",
+      "series_id": "12-month sum of Net Interest / mean of four quarters of A191RC"
+     },
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": null,
+       "value": 3.2384,
+       "z": 10.53
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": 3.1781,
+       "z": 10.17
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": 3.1924,
+       "z": 10.25
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": 3.1971,
+       "z": 10.28
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": 3.1711,
+       "z": 10.12
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": 3.237,
+       "z": 10.52
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": 3.3004,
+       "z": 10.9
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": 3.2901,
+       "z": 10.84
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": 3.2681,
+       "z": 10.7
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": 3.2616,
+       "z": 10.67
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": null,
+       "value": 3.2994,
+       "z": 10.89
+      },
+      {
+       "period": "2026-11",
+       "source_period": "2026-11",
+       "label": null,
+       "value": 3.3592,
+       "z": 11.25
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "receipts",
+   "label": "Receipts",
+   "rows": [
+    {
+     "series": "receipts_12m_pct_gdp",
+     "label": "Federal receipts over the last 12 months, % of GDP",
+     "short_label": "Receipts (12 months)",
+     "unit": "percent_of_gdp",
+     "decimals": 1,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-11",
+      "label": null,
+      "name": "November 2026",
+      "column": "2026-11",
+      "value": 16.7116,
+      "z": -0.2
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 16.8358,
+      "sd": 0.6285,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 16.8358,
+       "sd": 0.6285,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 17.0068,
+       "sd": 0.6629,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 17.0284,
+       "sd": 0.6479,
+       "n": 64,
+       "short": true,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": [
+        "Short baseline: 2014-19"
+       ]
+      }
+     },
+     "flags": [
+      "Nominal GDP is published to 2026 Q3; from October 2026 the ratio uses the latest 12-month GDP (the mean of the four quarters to 2026 Q3)."
+     ],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-12-10",
+      "next_release": "2027-01-13"
+     },
+     "data_through": "2026-11",
+     "data_through_label": "November 2026",
+     "source": {
+      "publisher": "PolicyEngine from Treasury (MTS) and BEA",
+      "dataset": "MTS Table 1 and NIPA Table 1.1.5",
+      "series_id": "12-month sum of current_month_gross_rcpt_amt / mean of four quarters of A191RC"
+     },
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": null,
+       "value": 17.4213,
+       "z": 0.93
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": 17.3293,
+       "z": 0.79
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": 17.3827,
+       "z": 0.87
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": 17.4377,
+       "z": 0.96
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": 17.1322,
+       "z": 0.47
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": 17.0198,
+       "z": 0.29
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": 16.9232,
+       "z": 0.14
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": 16.6632,
+       "z": -0.27
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": 16.712,
+       "z": -0.2
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": 16.7561,
+       "z": -0.13
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": null,
+       "value": 16.6462,
+       "z": -0.3
+      },
+      {
+       "period": "2026-11",
+       "source_period": "2026-11",
+       "label": null,
+       "value": 16.7116,
+       "z": -0.2
+      }
+     ]
+    },
+    {
+     "series": "customs_12m",
+     "label": "Customs duties over the last 12 months, change on a year earlier",
+     "short_label": "Customs duties (12 months)",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "pct_change_12m",
+     "transform_label": "Percentage change on a year earlier",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-11",
+      "label": null,
+      "name": "November 2026",
+      "column": "2026-11",
+      "value": -38.1685,
+      "z": -2.28
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 26.6036,
+      "sd": 28.3571,
+      "n": 35,
+      "short": true,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 26.6036,
+       "sd": 28.3571,
+       "n": 35,
+       "short": true,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": [
+        "Short baseline: 2017-19"
+       ]
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 26.6036,
+       "sd": 28.3571,
+       "n": 35,
+       "short": true,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": [
+        "Short baseline: 2017-19"
+       ]
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 26.6036,
+       "sd": 28.3571,
+       "n": 35,
+       "short": true,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": [
+        "Short baseline: 2017-19"
+       ]
+      }
+     },
+     "flags": [
+      "Short baseline: 2017-19"
+     ],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-12-10",
+      "next_release": "2027-01-13"
+     },
+     "data_through": "2026-11",
+     "data_through_label": "November 2026",
+     "source": {
+      "publisher": "PolicyEngine from Treasury (MTS)",
+      "dataset": "MTS Table 9",
+      "series_id": "12-month sum of Customs Duties"
+     },
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": null,
+       "value": 234.5844,
+       "z": 7.33
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": 256.5288,
+       "z": 8.11
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": 275.8862,
+       "z": 8.79
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": 283.2179,
+       "z": 9.05
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": 251.7354,
+       "z": 7.94
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": 176.7608,
+       "z": 5.3
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": 93.0258,
+       "z": 2.34
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": 42.4489,
+       "z": 0.56
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": 14.2328,
+       "z": -0.44
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": -11.1087,
+       "z": -1.33
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": null,
+       "value": -26.4202,
+       "z": -1.87
+      },
+      {
+       "period": "2026-11",
+       "source_period": "2026-11",
+       "label": null,
+       "value": -38.1685,
+       "z": -2.28
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "omitted_groups": [],
+ "not_yet_available": [],
+ "data_through": "November 2026",
+ "data_through_period": "2026-11",
+ "content_hash": "sha256:3cc651d9e7a4afc08960c3fc7cd06c7e68b5f112d571aa9b85c479c393d1ba5a",
+ "generated_at": "2026-12-18T09:01:17Z"
+}
