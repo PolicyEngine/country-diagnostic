@@ -123,11 +123,12 @@ export default function HciGroupsCard({ card }) {
   const cpiObs = cpiFile.rows?.observations?.find((o) => o.period === data.period) ?? null;
   const cpi = cpiObs?.value ?? null;
   const refs = [
-    all != null && { key: "all", label: "All households", value: measure === "diff" ? 0 : all, text: rateFmt(all) },
-    cpi != null && { key: "cpi", label: "CPI", value: measure === "diff" ? Math.round((cpi - (all ?? 0)) * 10) / 10 : cpi, text: rateFmt(cpi) },
+    all != null && { key: "all", label: "All households", short: "All", value: measure === "diff" ? 0 : all, text: rateFmt(all) },
+    cpi != null && { key: "cpi", label: "CPI", short: "CPI", value: measure === "diff" ? Math.round((cpi - (all ?? 0)) * 10) / 10 : cpi, text: rateFmt(cpi) },
   ].filter(Boolean);
   const key = measure === "diff" ? "diff" : "value";
-  const axis = niceAxis([...rows.map((r) => r[key]), ...refs.map((r) => r.value)]);
+  // Little room at the ends: the values are in a column of their own
+  const axis = niceAxis([...rows.map((r) => r[key]), ...refs.map((r) => r.value)], { pad: 0.15 });
   const summary = hciHeadline(rows, period, rateFmt);
   const isDefault = showText === HCI_DEFAULTS.show && view === HCI_DEFAULTS.view && measure === HCI_DEFAULTS.measure;
   const reset = () => {

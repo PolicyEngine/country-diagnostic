@@ -66,7 +66,7 @@ describe("series cards", () => {
     });
     const index = screen.getByRole("group", { name: "Price index" });
     expect(index).toHaveTextContent("Chained");
-    expect(index).toHaveTextContent(/Gap0\.2 pts$/);
+    expect(index.querySelector(".hci-dots-gap")).toHaveTextContent("Gap0.2 pts");
     expect(index).not.toHaveTextContent("West");
     expect(screen.getByRole("group", { name: "Census region" })).toHaveTextContent("West");
   });

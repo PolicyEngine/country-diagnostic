@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import HciGroupsCard from "../HciGroupsCard";
 import { groupInfo, groupRows, hciCsv, hciHeadline, niceAxis, readSections, shownRows } from "./hciData";
-import { serveFixtures, stopServing } from "../../../test/fixtureFetch";
+import { fixture, serveFixtures, stopServing } from "../../../test/fixtureFetch";
 
 const settle = async () => {
   for (let i = 0; i < 4; i += 1) await act(() => new Promise((resolve) => setTimeout(resolve, 0)));
@@ -44,6 +44,7 @@ describe("HCI data helpers", () => {
     expect(groupInfo("Income Decile 1").label).toBe("Lowest-income tenth");
     expect(groupInfo("Income Decile 10").label).toBe("Highest-income tenth");
     expect(groupInfo("Income Decile 2").label).toBe("2nd income tenth");
+    expect([1, 2, 3, 10].map((n) => groupInfo(`Income Decile ${n}`).short)).toEqual(["Lowest", "2nd", "3rd", "Highest"]);
     expect(groupInfo("Social and other renter").label).toBe("Social renters");
     expect(groupInfo("Mortgagor and other owner occupier").label).toBe("Mortgagors");
     expect(groupInfo("Outright owner occupier").label).toBe("Outright owners");
@@ -99,7 +100,7 @@ describe("Household Costs Indices card", () => {
   it("heads the card with a computed sentence and plain group names", async () => {
     await show();
     expect(screen.getByText("Household costs rose 4.1% for the lowest-income tenth and 3.6% for the highest in the year to September 2026.")).toBeInTheDocument();
-    for (const name of ["Lowest-income tenth", "Highest-income tenth", "Social renters", "Mortgagors", "Outright owners", "Private renters", "Retired", "Not retired", "With children", "Without children"]) {
+    for (const name of ["Lowest", "Highest", "Social renters", "Mortgagors", "Outright owners", "Private renters", "Retired", "Not retired", "With children", "Without children"]) {
       expect(screen.getByText(name, { selector: ".row-name-text" })).toBeInTheDocument();
     }
     expect(document.body.textContent).not.toMatch(/social and other renter/i);
@@ -108,13 +109,21 @@ describe("Household Costs Indices card", () => {
   it("draws sections, reference lines for all households and CPI, and a provisional badge", async () => {
     await show();
     for (const label of ["Income tenth", "Housing", "Retirement", "Children"]) expect(screen.getByRole("group", { name: label })).toBeInTheDocument();
-    // CPI from the cpi series' same month (September 2026: 3.5%)
-    // Labelled over each column of panels
-    expect(screen.getAllByText("CPI 3.5%")).toHaveLength(2);
-    expect(screen.getAllByText("All households 3.9%")).toHaveLength(2);
+    // Each panel labels its reference lines once, short, at the lines:
+    // all households from the groups file, CPI from the cpi series' same month
+    const data = fixture("hci_groups.json");
+    const all = data.groups.find((g) => g.group === "All Households").value;
+    const cpi = fixture("series/cpi.json").observations.find((o) => o.period === data.period).value;
+    expect(screen.getAllByText(`CPI ${cpi.toFixed(1)}%`)).toHaveLength(4);
+    expect(screen.getAllByText(`All ${all.toFixed(1)}%`)).toHaveLength(4);
+    for (const label of document.querySelectorAll(".hci-dots-ref-label")) expect(label.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
+    // Each panel has its own axis under it
+    expect(document.querySelectorAll(".hci-dots-section > .hci-dots-axis")).toHaveLength(4);
     // The income tenths are joined; the other panels give the gap in points
     expect(screen.getByRole("group", { name: "Income tenth" }).querySelector(".hci-dots-join")).not.toBeNull();
-    expect(screen.getByRole("group", { name: "Retirement" })).toHaveTextContent(/Gap0\.2 pts$/);
+    const retirement = ["Retired", "Non-Retired"].map((n) => data.groups.find((g) => g.group === n).value);
+    const gap = (Math.max(...retirement) - Math.min(...retirement)).toFixed(1);
+    expect(screen.getByRole("group", { name: "Retirement" }).querySelector(".hci-dots-gap")).toHaveTextContent(`Gap${gap} pts`);
     expect(screen.getByLabelText("Provisional")).toHaveTextContent("P");
     // Highest and lowest marked (the three tied at 4.1% all marked)
     expect(document.querySelectorAll(".hci-dots-row.is-highest")).toHaveLength(3);
@@ -164,17 +173,41 @@ describe("Household Costs Indices card", () => {
     expect(within(legend).queryByText("Lowest-income tenth")).toBeNull();
   });
 
-  it("marks no group highest or lowest when all shown are level, and puts a value away from the all-households line", async () => {
+  it("marks no group highest or lowest when all shown are level, and says there is no gap", async () => {
     window.history.replaceState({}, "", "/economy-tracker/uk?tab=prices&hci-show=children");
     await show();
-    // With and without children are both 3.9%
+    // With and without children have the same rate in the fixture
+    const data = fixture("hci_groups.json");
+    const [withKids, without] = ["With Children", "Without Children"].map((n) => data.groups.find((g) => g.group === n).value);
+    expect(withKids.toFixed(1)).toBe(without.toFixed(1));
     expect(document.querySelector(".hci-dots-row.is-highest, .hci-dots-row.is-lowest")).toBeNull();
-    window.history.replaceState({}, "", "/economy-tracker/uk?tab=prices");
-    cleanup();
+    const gap = screen.getByRole("group", { name: "Children" }).querySelector(".hci-dots-gap");
+    expect(gap).toHaveTextContent("GapNo gap");
+    expect(gap.querySelector(".hci-dots-gap-line")).toBeNull();
+  });
+
+  it("labels the income tenths Lowest to Highest, each value in a column of its own", async () => {
+    window.history.replaceState({}, "", "/economy-tracker/uk?tab=prices&hci-show=income");
     await show();
-    // The highest-income tenth (3.6%) sits left of all households (3.9%): its value is on the left
-    expect(document.querySelector('[data-group="decile_10"] .hci-dots-value')).toHaveClass("is-left");
-    expect(document.querySelector('[data-group="decile_1"] .hci-dots-value')).not.toHaveClass("is-left");
+    const names = [...screen.getByRole("group", { name: "Income tenth" }).querySelectorAll(".row-name-text")].map((e) => e.textContent);
+    expect(names).toEqual(["Lowest", "2nd", "3rd", "4th", "5th", "6th", "7th", "8th", "9th", "Highest"]);
+    // A screen reader still hears the whole name
+    const lowest = document.querySelector('[data-group="decile_1"]');
+    expect(lowest.getAttribute("aria-label")).toMatch(/^Lowest-income tenth: /);
+    // The value sits beside the track, not on it
+    expect(lowest.querySelector(".hci-dots-track .hci-dots-value")).toBeNull();
+    const value = fixture("hci_groups.json").groups.find((g) => g.group === "Income Decile 1").value;
+    expect(lowest.querySelector(":scope > .hci-dots-value")).toHaveTextContent(`${value.toFixed(1)}%`);
+  });
+
+  it("gives the housing, retirement and children rows an icon of their own, hidden from screen readers", async () => {
+    await show();
+    const icons = ["mortgagor", "outright_owner", "private_renter", "social_renter", "retired", "not_retired", "with_children", "without_children"].map(
+      (k) => document.querySelector(`[data-group="${k}"] .hci-dots-row-icon`),
+    );
+    for (const icon of icons) expect(icon).toHaveAttribute("aria-hidden", "true");
+    expect(new Set(icons.map((i) => i.innerHTML)).size).toBe(icons.length);
+    expect(document.querySelector('[data-group="decile_1"] .hci-dots-row-icon')).toBeNull();
   });
 
   it("follows the selection in the table view", async () => {

@@ -108,10 +108,14 @@
 
 /* Household Costs Indices: the grouped dot chart (hci/HciDotPlot.jsx).
    A name column and a plot column; the plot's grid, reference lines and
-   dots are placed in % of the plot column, so it fits any width */
+   dots are placed in % of the plot column (the track), so it fits any
+   width. Each panel has its reference labels over its rows and its own
+   axis under them */
 .hci-dots {
   --hci-name: 148px;
   --hci-gap: 12px;
+  /* The values' column, to the right of the dots: wide enough for "· highest" */
+  --hci-value: 112px;
   position: relative;
   display: grid;
   gap: 20px 40px;
@@ -122,6 +126,8 @@
 }
 
 .hci-dots-column {
+  display: grid;
+  gap: 16px;
   min-width: 0;
 }
 
@@ -136,25 +142,20 @@
   }
 }
 
-.hci-dots-head,
+.hci-dots-refrow,
 .hci-dots-axis,
 .hci-dots-row {
   display: grid;
-  grid-template-columns: var(--hci-name) minmax(0, 1fr);
+  grid-template-columns: var(--hci-name) minmax(0, 1fr) var(--hci-value);
   column-gap: var(--hci-gap);
   align-items: center;
 }
 
-.hci-dots-head {
-  min-height: 40px;
-  align-items: end;
-  padding-bottom: 4px;
-}
-
 .hci-dots-period {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 6px;
+  margin: 0 0 8px;
   font-size: 12px;
   color: var(--pe-gray-600);
 }
@@ -169,37 +170,28 @@
   margin: 0 18px 0 6px;
 }
 
-.hci-dots-refs {
-  height: 36px;
-}
-
+/* A reference line's label, once, beside its own line: its key next to
+   the line and the words running away from it */
 .hci-dots-ref-label {
   position: absolute;
-  bottom: 0;
-  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 18px;
   font-size: 12px;
   font-weight: 500;
+  line-height: 1;
   white-space: nowrap;
+  font-variant-numeric: tabular-nums;
   color: var(--pe-gray-700);
 }
 
-.hci-dots-ref-label.is-level-1 {
-  bottom: 17px;
+.hci-dots-ref-label.is-left {
+  flex-direction: row-reverse;
 }
 
-/* A narrow chart stacks the two labels whatever their distance */
-@media (max-width: 899px) {
-  .hci-dots-ref-label + .hci-dots-ref-label {
-    bottom: 17px;
-  }
-}
-
-.hci-dots-ref-label.is-start {
-  transform: translateX(-12px);
-}
-
-.hci-dots-ref-label.is-end {
-  transform: translateX(calc(-100% + 12px));
+.hci-dots-ref-key {
+  color: var(--pe-gray-500);
 }
 
 .hci-dots-body {
@@ -208,7 +200,7 @@
 
 .hci-dots-guides {
   position: absolute;
-  inset: 0 18px 0 calc(var(--hci-name) + var(--hci-gap) + 6px);
+  inset: 0 calc(var(--hci-value) + var(--hci-gap) + 18px) 0 calc(var(--hci-name) + var(--hci-gap) + 6px);
   pointer-events: none;
 }
 
@@ -231,7 +223,6 @@
 
 /* A panel per kind of group: a rule and a heading with its icon */
 .hci-dots-section {
-  padding-bottom: 8px;
   border-top: 1px solid var(--pe-gray-200);
 }
 
@@ -239,15 +230,28 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  margin: 8px 0 4px;
+  margin: 8px 0 2px;
   font-size: var(--fs-caption);
   font-weight: 600;
   color: var(--pe-gray-800);
 }
 
-.hci-dots-section-icon {
+.hci-dots-section-icon,
+.hci-dots-row-icon {
   display: inline-flex;
+  flex: none;
   color: var(--pe-teal-700);
+}
+
+.hci-dots-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.hci-dots-row-icon {
+  color: var(--pe-gray-500);
 }
 
 /* The income tenths joined, lowest income first */
@@ -276,9 +280,6 @@
 }
 
 .hci-dots-gap-value {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
   font-weight: 500;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
@@ -323,20 +324,10 @@
 }
 
 .hci-dots-value {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  padding: 0 2px;
   font-size: 12px;
-  line-height: 1.3;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
   color: var(--pe-gray-700);
-  background: var(--c-surface);
-}
-
-.hci-dots-row:hover .hci-dots-value {
-  background: var(--pe-gray-50);
 }
 
 .hci-dots-row.is-highest .hci-dots-value,
@@ -350,24 +341,29 @@
   color: var(--pe-gray-600);
 }
 
+/* The panel's own axis, directly under its rows */
 .hci-dots-axis {
-  padding-top: 6px;
+  height: 22px;
+  margin-bottom: 4px;
   border-top: 1px solid var(--pe-gray-200);
 }
 
 .hci-dots-tick {
   position: absolute;
-  top: 0;
+  top: 4px;
   transform: translateX(-50%);
   font-size: 12px;
   white-space: nowrap;
+  font-variant-numeric: tabular-nums;
   color: var(--pe-gray-600);
 }
 
-@media (max-width: 640px) {
+/* A narrow plot (a phone, a half-width card): the values alone, no marks */
+@container (max-width: 559px) {
   .hci-dots {
-    --hci-name: 132px;
+    --hci-name: 116px;
     --hci-gap: 8px;
+    --hci-value: 54px;
   }
 
   .hci-dots-name .row-name-text {

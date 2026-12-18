@@ -96,7 +96,7 @@ export default function GroupsCard({ card }) {
     diff: base ? Math.round((Math.round(r.value * 10) - Math.round(base.value * 10))) / 10 || 0 : null,
   }));
   const grouped = sections.map((x) => ({ ...x, rows: plotRows.filter((r) => r.section === x.key) })).filter((x) => x.rows.length);
-  const axis = niceAxis(rows.map((r) => r.value));
+  const axis = niceAxis(rows.map((r) => r.value), { pad: 0.15 });
   const legendItems = base
     ? [
         { key: "above", label: `Above ${base.group}`, colour: dotColour(0.3), kind: "dot" },
