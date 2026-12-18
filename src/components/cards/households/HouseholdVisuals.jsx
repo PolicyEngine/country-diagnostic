@@ -65,30 +65,38 @@ export function RentCap({ rent, cap, uncovered, area, category, tip }) {
 }
 
 /**
- * The triple lock's three inputs as short bars, the one that set the rise
- * in teal and named, the others grey.
+ * The triple lock's three inputs as bars on one scale from zero, the one
+ * that set the rise in teal and named, the others grey, and the floor as
+ * a dashed reference line across them.
  *
- * @param {{inputs: Array<{key: string, label: string, when?: string|null, value: number|null}>, setBy: string|null, fmt: (v: number) => string}} props
+ * @param {{inputs: Array<{key: string, label: string, when?: string|null, value: number|null}>, setBy: string|null, fmt: (v: number) => string, floor?: number|null}} props
  */
-export function InputBars({ inputs, setBy, fmt }) {
-  const max = Math.max(...inputs.map((i) => i.value ?? 0), 0.1);
+export function InputBars({ inputs, setBy, fmt, floor = null }) {
+  const values = inputs.map((i) => i.value ?? 0);
+  const lo = Math.min(0, ...values);
+  const span = Math.max(0.1, ...values, floor ?? 0) - lo;
+  const at = (v) => ((v - lo) / span) * 100;
   return (
     <ul className="input-bars">
-      {inputs.map((i) => (
-        <li key={i.key} className={i.key === setBy ? "is-deciding" : undefined}>
-          <span className="input-bars-name">
-            {i.label}
-            {i.when && <span className="input-bars-when">{i.when}</span>}
-          </span>
-          <span className="input-bars-track" aria-hidden="true">
-            <span className="input-bars-fill" style={{ width: `${((i.value ?? 0) / max) * 100}%` }} />
-          </span>
-          <span className="input-bars-value">
-            {fmt(i.value)}
-            {i.key === setBy && <span className="input-bars-tag">Sets the rise</span>}
-          </span>
-        </li>
-      ))}
+      {inputs.map((i) => {
+        const v = i.value ?? 0;
+        return (
+          <li key={i.key} className={i.key === setBy ? "is-deciding" : undefined}>
+            <span className="input-bars-name">
+              {i.label}
+              {i.when && <span className="input-bars-when">{i.when}</span>}
+            </span>
+            <span className="input-bars-track" aria-hidden="true">
+              <span className="input-bars-fill" style={{ left: `${at(Math.min(0, v))}%`, width: `${Math.max(0, (Math.abs(v) / span) * 100)}%` }} />
+              {floor != null && <span className="input-bars-floor" style={{ left: `${at(floor)}%` }} />}
+            </span>
+            <span className="input-bars-value">
+              {fmt(i.value)}
+              {i.key === setBy && <span className="input-bars-tag">Sets the rise</span>}
+            </span>
+          </li>
+        );
+      })}
     </ul>
   );
 }

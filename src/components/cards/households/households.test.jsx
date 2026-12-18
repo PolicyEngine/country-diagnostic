@@ -184,15 +184,41 @@ describe("example family", () => {
 });
 
 describe("triple lock cards", () => {
-  it("shows the rise, the new weekly rate and the input that set it", async () => {
+  it("shows the rise beside the weekly rates, a year's worth of each, and the inputs on one scale", async () => {
     await show(<TripleLockNow card={{ id: "t", title: "This April's State Pension rise", line: "x" }} />);
-    expect(document.querySelector(".answer")).toHaveTextContent(/^3\.9% rise in the State Pension from April 2027, set by earnings growth/);
-    expect(document.querySelector(".money-rows")).toHaveTextContent(/£241\.30.*£250\.70.*\+£9\.40/);
-    const deciding = document.querySelector(".input-bars li.is-deciding");
-    expect(deciding).toHaveTextContent(/Earnings growth.*May to July 2026.*3\.9%.*Sets the rise/);
-    expect(document.querySelector(".next-strip")).toHaveTextContent("April 2028Not known yetIt depends on earnings growth for May to July 2027 and the CPI rate for September 2027, both out in October 2027.");
+    const c = FIXTURE.triple_lock.current;
+    const april = Number(c.april);
+    const lead = document.querySelector(".cola-lead");
+    expect(lead).toHaveTextContent(`${c.rise.toFixed(1)}%The State Pension rises from April ${april}, set by earnings growth.Announced`);
+    expect(lead.querySelector(".us-not-known")).toHaveTextContent(
+      `April ${april + 1}: not known yet. It depends on earnings growth for May to July ${april} and the CPI rate for September ${april}, both out in October ${april}.`,
+    );
+    const [newRate, basicRate] = document.querySelectorAll(".cola-money .paired-bars > li");
+    const from = c.new_state_pension_before;
+    const to = c.new_state_pension_after_dwp;
+    expect(newRate).toHaveTextContent(`Full new State Pension+${ratePounds(Math.round((to - from) * 100) / 100)} a week`);
+    expect(newRate).toHaveTextContent(`${april - 1}${ratePounds(from)}${april}${ratePounds(to)}`);
+    // A year's worth, said to be 52 times the weekly rate
+    expect(newRate.querySelector(".paired-bars-foot")).toHaveTextContent(`A year: ${ratePounds(from * 52)} → ${ratePounds(to * 52)}`);
+    expect(newRate.querySelector(".paired-bars-foot")).toHaveTextContent("(52 × the weekly rate)");
+    // The basic State Pension, as the file has it for both years
+    const basic = [april - 1, april].map((y) => FIXTURE.triple_lock.history.find((h) => Number(h.april) === y).basic_state_pension);
+    expect(basicRate).toHaveTextContent(`Full basic State Pension`);
+    expect(basicRate).toHaveTextContent(`${april - 1}${ratePounds(basic[0])}${april}${ratePounds(basic[1])}`);
+    const deciding = document.querySelector(".cola-how .input-bars li.is-deciding");
+    expect(deciding).toHaveTextContent(/Earnings growth.*May to July 2026.*Sets the rise/);
+    expect(document.querySelectorAll(".input-bars li")).toHaveLength(3);
+    expect(document.querySelectorAll(".input-bars-floor")).toHaveLength(3);
     // DWP uses the earnings figure as published in October, with September CPI
     expect(document.body.textContent).not.toMatch(/Earnings out September|published in September/);
+  });
+
+  it("leaves the basic State Pension out where the file does not have it", async () => {
+    const raw = structuredClone(FIXTURE);
+    for (const h of raw.triple_lock.history) delete h.basic_state_pension;
+    await show(<TripleLockNow card={{ id: "t", title: "This April's State Pension rise", line: "x" }} />, { "households.json": raw });
+    expect(document.querySelectorAll(".cola-money .paired-bars > li")).toHaveLength(1);
+    expect(document.body.textContent).not.toMatch(/basic State Pension\+/);
   });
 
   it("heads the history with how often each input set the rise", async () => {

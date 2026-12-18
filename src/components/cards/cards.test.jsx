@@ -110,7 +110,7 @@ describe("household cards", () => {
 
   it("names the triple lock input that set the rise", async () => {
     await show(<TripleLockNow card={{ id: "t", title: "This April's State Pension rise", line: "x" }} />);
-    expect(document.querySelector(".answer")).toHaveTextContent(/^3\.9% rise in the State Pension from April 2027, set by earnings growth/);
+    expect(document.querySelector(".cola-lead")).toHaveTextContent(/^3\.9%The State Pension rises from April 2027, set by earnings growth\./);
     expect(document.querySelector(".input-bars li.is-deciding")).toHaveTextContent(/Earnings growth/);
   });
 

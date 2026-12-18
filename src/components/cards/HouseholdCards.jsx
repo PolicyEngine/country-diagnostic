@@ -8,7 +8,7 @@ import { Tooltip } from "../ViewportTooltip";
 import { TOOLTIP_PROPS } from "../ChartTooltip";
 import CardState from "./CardState";
 import FigureCard from "./FigureCard";
-import { Answer, Breakdown, MoneyRows, NextStrip, Part, QuietNote, StatusTag, Steps } from "./households/Answer";
+import { Answer, Breakdown, MoneyRows, Part, QuietNote, StatusTag, Steps } from "./households/Answer";
 import { NotKnownYet, PairedBars } from "./households/UsVisuals";
 import TitleIcon from "../TitleIcon";
 import { FamilyFacts, InputBars, RentCap } from "./households/HouseholdVisuals";
@@ -466,24 +466,44 @@ export function ExampleFamily({ card }) {
   );
 }
 
-/** This April's State Pension rise under the triple lock (PLAN.md section 7b). */
+// A year of State Pension: the weekly rate times 52, as the card says
+const WEEKS = 52;
+
+/**
+ * This April's State Pension rise under the triple lock (PLAN.md section
+ * 7b): the rise and its status beside the full weekly rates before and
+ * after (a year's worth under each), then the three inputs on one scale,
+ * and when the April after it will be known.
+ */
 export function TripleLockNow({ card }) {
   const file = useHouseholds();
   const t = file.rows?.triple_lock;
   if (!t?.rise && t?.rise !== 0) return wait(card, file);
   const april = aprilText(t.april, "April");
-  const setBy = { earnings: "earnings growth", cpi: "September CPI", floor: "the 2.5% floor" }[t.set_by] ?? t.set_by;
+  const year = /^\d{4}$/.test(String(t.april ?? "")) ? Number(t.april) : null;
+  const floorText = t.floor != null ? `the ${pct(t.floor)} floor` : "the floor";
+  const setBy = { earnings: "earnings growth", cpi: "September CPI", floor: floorText }[t.set_by] ?? t.set_by;
   const inputs = [
     { key: "earnings", label: "Earnings growth", value: t.earnings?.value, when: t.earnings ? t.earnings.label ?? observationLabel(t.earnings) : null },
     { key: "cpi", label: "September CPI", value: t.cpi?.value, when: t.cpi ? observationLabel(t.cpi) : null },
-    { key: "floor", label: "Floor", value: t.floor ?? 2.5, when: null },
+    { key: "floor", label: "Floor", value: t.floor, when: null },
   ];
   const next = t.next;
   const nextYear = /^\d{4}$/.test(String(next?.april ?? "")) ? Number(next.april) : null;
+  const status = statusOf(t.state, t.source);
+  const nextStatus = statusOf(next?.state) ?? STATUS.inputs_pending;
+  // The basic State Pension's full rate, only where the file has it for both years
+  const rowOf = (y) => (t.history ?? []).find((h) => Number(h.year) === y);
+  const basic = year && rowOf(year - 1)?.basic_weekly != null && rowOf(year)?.basic_weekly != null ? { from: rowOf(year - 1).basic_weekly, to: rowOf(year).basic_weekly } : null;
+  const rates = [
+    t.weekly ? { key: "new", icon: "armchair", label: "Full new State Pension", ...t.weekly } : null,
+    basic ? { key: "basic", icon: "armchair", label: "Full basic State Pension", ...basic } : null,
+  ].filter((r) => r && r.from != null && r.to != null);
+  const years = year ? [String(year - 1), String(year)] : ["Before", "After"];
   const csv = () =>
     buildChartCsv({
       title: card.title,
-      units: "Per cent; £ a week",
+      units: "Per cent; £ a week; £ a year (52 × the weekly rate)",
       columns: [
         { key: "label", label: "Figure" },
         { key: "when", label: "Period" },
@@ -492,7 +512,12 @@ export function TripleLockNow({ card }) {
       rows: [
         { label: `Rise from ${april}`, value: t.rise },
         ...inputs.map((i) => ({ label: i.key === t.set_by ? `${i.label} (sets the rise)` : i.label, when: i.when ?? "", value: i.value })),
-        ...(t.weekly ? [{ label: "Full new State Pension, £ a week, before", value: t.weekly.from }, { label: "Full new State Pension, £ a week, after", value: t.weekly.to }] : []),
+        ...rates.flatMap((r) => [
+          { label: `${r.label}, £ a week, ${years[0]}`, value: r.from },
+          { label: `${r.label}, £ a week, ${years[1]}`, value: r.to },
+          { label: `${r.label}, £ a year (52 × the weekly rate), ${years[0]}`, value: r.from * WEEKS },
+          { label: `${r.label}, £ a year (52 × the weekly rate), ${years[1]}`, value: r.to * WEEKS },
+        ]),
       ],
     });
   return (
@@ -504,9 +529,12 @@ export function TripleLockNow({ card }) {
       dates={{ text: t.cpi?.period ? `Data through ${formatPeriod(t.cpi.period)}` : null, series: [] }}
       info={{
         shows: "This April's rise in the new and basic State Pension, and the three inputs of the triple lock.",
-        read: ["The input in teal set the rise: the highest of the three."],
+        read: [
+          rates.length ? `Each pair of bars is a full weekly rate in ${years[0]} (grey) and ${years[1]} (teal), from zero on one scale. A year is 52 × the weekly rate.` : null,
+          `The three inputs are bars on one scale from zero; the dashed line marks the floor. The input in teal set the rise: the highest of the three.`,
+        ],
         how: [
-          "The State Pension rises each April by the highest of earnings growth, September CPI and 2.5%.",
+          `The State Pension rises each April by the highest of earnings growth, September CPI and ${t.floor != null ? pct(t.floor) : "the floor"}.`,
           "Earnings: average weekly earnings growth, total pay, 3-month average on a year earlier, for May to July, as published in ONS's October release. DWP uses these figures.",
           "CPI: the 12-month rate for September, as first published in October.",
           nextYear && next.projected != null
@@ -517,27 +545,62 @@ export function TripleLockNow({ card }) {
         sources: [{ label: "DWP, benefit and pension rates", href: t.source ?? DWP_RATES.href }, PE_SOURCE(file.rows)],
       }}
     >
-      <Answer value={pct(t.rise)} status={statusOf(t.state, t.source)}>
-        rise in the State Pension from {april}, set by {setBy}
-      </Answer>
-      <Part title="How it's worked out" icon="calculator" note="the highest of three">
-        <InputBars inputs={inputs} setBy={t.set_by} fmt={pct} />
-      </Part>
-      {t.weekly && (
-        <Part title="What it means in pounds" icon="banknote" note="a week">
-          <MoneyRows
-            years={/^\d{4}$/.test(String(t.april)) ? [String(Number(t.april) - 1), String(t.april)] : ["Now", "Then"]}
-            rows={[{ key: "new", icon: "armchair", label: "Full new State Pension", from: ratePounds(t.weekly.from), to: ratePounds(t.weekly.to), change: ratePence(t.weekly.to - t.weekly.from) }]}
-          />
-        </Part>
-      )}
-      {next && (
-        <NextStrip title={aprilText(next.april, "The April after")} status={statusOf(next.state) ?? STATUS.inputs_pending}>
-          {nextYear
-            ? `It depends on earnings growth for May to July ${nextYear - 1} and the CPI rate for September ${nextYear - 1}, both out in October ${nextYear - 1}.`
-            : "Its inputs are not out yet."}
-        </NextStrip>
-      )}
+      <div className="cola-grid">
+        <div className="cola-lead">
+          <span className="answer-value">{pct(t.rise)}</span>
+          <p className="cola-lead-text">
+            The State Pension rises from {april}, set by {setBy}.
+          </p>
+          {status && (
+            <StatusTag kind={status.kind} href={status.href}>
+              {status.text}
+            </StatusTag>
+          )}
+          {next && (
+            <NotKnownYet title={`${aprilText(next.april, "The April after")}: ${nextStatus.text.toLowerCase()}.`}>
+              {nextYear
+                ? `It depends on earnings growth for May to July ${nextYear - 1} and the CPI rate for September ${nextYear - 1}, both out in October ${nextYear - 1}.`
+                : "Its inputs are not out yet."}
+            </NotKnownYet>
+          )}
+        </div>
+        {rates.length > 0 && (
+          <section className="cola-money">
+            <h4 className="answer-part-title">
+              <TitleIcon name="banknote" size={15} className="answer-part-icon" />
+              What it means in pounds
+              <span className="answer-part-note">a week</span>
+            </h4>
+            <PairedBars
+              years={years}
+              rows={rates.map((r) => ({
+                key: r.key,
+                icon: r.icon,
+                label: r.label,
+                from: r.from,
+                to: r.to,
+                fromText: ratePounds(r.from),
+                toText: ratePounds(r.to),
+                changeText: ratePence(r.to - r.from),
+                unit: "a week",
+                foot: (
+                  <>
+                    A year: {ratePounds(r.from * WEEKS)} → <strong>{ratePounds(r.to * WEEKS)}</strong>, {ratePence(r.to * WEEKS - r.from * WEEKS)} <span className="us-nowrap">(52 × the weekly rate)</span>
+                  </>
+                ),
+              }))}
+            />
+          </section>
+        )}
+        <section className="answer-part cola-how">
+          <h4 className="answer-part-title">
+            <TitleIcon name="calculator" size={15} className="answer-part-icon" />
+            How it&apos;s worked out
+            <span className="answer-part-note">the highest of three</span>
+          </h4>
+          <InputBars inputs={inputs} setBy={t.set_by} fmt={pct} floor={t.floor} />
+        </section>
+      </div>
     </FigureCard>
   );
 }
