@@ -24,6 +24,8 @@ export const UK = {
   dials: DIALS,
   defaultView: DEFAULT_VIEW,
   // The clock its release dates and checks are told in
+  // The release calendar's weeks start on Monday
+  weekStart: 1,
   zone: { id: "Europe/London", label: "UK time" },
   // Overview's heat map: each tab's headline rows (heatmap/<tab>.json series)
   overviewRows: {

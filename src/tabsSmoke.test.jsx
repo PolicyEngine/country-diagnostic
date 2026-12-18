@@ -135,7 +135,7 @@ describe("the frame on every page", () => {
     fireEvent.click(screen.getByRole("button", { name: "How updates work" }));
     const more = screen.getByRole("group", { name: "How updates work" });
     expect(more).toHaveTextContent(/Last check.*\d{2}:\d{2} UK time.*Newest data.*CPI, 16 Dec 2026/);
-    expect(within(more).getByRole("link", { name: "Latest updates" })).toHaveAttribute("href", "?tab=overview#latest-updates");
+    expect(within(more).getByRole("link", { name: "Release calendar" })).toHaveAttribute("href", "?tab=overview#release-calendar");
     fireEvent.keyDown(document, { key: "Escape" });
     expect(screen.queryByRole("group", { name: "How updates work" })).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "About this tracker" }));
@@ -180,22 +180,22 @@ describe("every tab and sub-tab from its address", () => {
           .getAllByRole("heading", { level: 3 })
           .map((heading) => heading.textContent);
         if (section.heatMap) {
-          expect(titles[0]).toBe("Heat map");
+          expect(titles[0]).toBe(`${view.label} against 2016-19`);
           // Prices has a heat-map fixture: its grid; the others are not published
           // The fixtures hold the prices and money and housing heat maps; the others wait quietly
-          const withGrid = { prices: "Prices: heat map", money_housing: "Money and housing: heat map" };
+          const withGrid = { prices: "Prices against 2016-19: heat map", money_housing: "Money and housing against 2016-19: heat map" };
           if (withGrid[section.value]) expect(within(scope).getByRole("grid", { name: withGrid[section.value] })).toBeInTheDocument();
           else expect(within(scope).queryByRole("grid")).toBeNull();
         } else {
-          expect(titles).not.toContain("Heat map");
+          expect(titles.filter((t) => / against 2016-19$/.test(t) && t !== "Headline measures against 2016-19")).toEqual([]);
         }
         for (const card of section.cards) expect(titles).toContain(card.title);
         // The dials are Overview's alone
         expect([...document.querySelectorAll(".dial-card")].filter((card) => !card.closest("[hidden]"))).toHaveLength(view.value === "overview" ? 4 : 0);
         if (view.value === "overview") {
-          expect(titles).toEqual(expect.arrayContaining(["Headline measures", "Coming next", "Latest updates"]));
+          expect(titles).toEqual(expect.arrayContaining(["Headline measures against 2016-19", "Release calendar"]));
           // Each tab's rows under a link to it (the fixtures hold two heat maps)
-          const grid = within(scope).getByRole("grid");
+          const grid = within(scope).getByRole("grid", { name: /^Headline measures/ });
           expect(within(grid).getByRole("link", { name: "Prices: open the tab" })).toHaveAttribute("href", "?tab=prices");
           expect(within(scope).getByRole("link", { name: "See prices: open the tab" })).toHaveAttribute("href", "?tab=prices");
         }

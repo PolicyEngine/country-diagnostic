@@ -2,13 +2,14 @@ import { useEffect, useId, useRef, useState } from "react";
 import { useCountry } from "../utils/country";
 import { ArrowRight, ClockAlert, Download, Info, RefreshCw } from "lucide-react";
 import { TabLink } from "../utils/methodLink";
+import { CALENDAR_ID } from "./overview/calendarLink";
 import { CHECK_EXPLAINER, formatCheck, isStale, newestData } from "../utils/updateStatus";
 
 /**
  * The title band's status line: "Checked daily · 18 Dec 2026", the day the
  * tracker last checked its sources. The info button opens a small panel
  * with the rest: how the checks run, the check's time and the newest data,
- * with a link to Overview's Latest updates. A last check more than two
+ * with a link to Overview's release calendar. A last check more than two
  * days old reads "Last checked 14 Dec 2026". The age is worked out after
  * the page opens (the page itself is built once), so the static HTML
  * always shows the plain line.
@@ -108,8 +109,8 @@ function StatusInfo({ when, zone, newest, stale }) {
               </div>
             )}
           </dl>
-          <TabLink tab="overview" anchor="latest-updates" className="band-status-link" onOpen={() => setOpen(false)}>
-            Latest updates
+          <TabLink tab="overview" anchor={CALENDAR_ID} className="band-status-link" onOpen={() => setOpen(false)}>
+            Release calendar
             <ArrowRight size={14} aria-hidden="true" />
           </TabLink>
         </div>

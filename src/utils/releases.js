@@ -22,7 +22,7 @@ import { useRegistry } from "./registryContext";
 
 export const RECENT_DAYS = 7;
 
-const EMPTY = { releases: [], byHand: [], notes: [], status: "off", today: null };
+const EMPTY = { releases: [], byHand: [], notes: [], from: null, to: null, status: "off", today: null };
 export const ReleasesContext = createContext(EMPTY);
 export const useReleases = () => useContext(ReleasesContext);
 
@@ -51,6 +51,8 @@ export function ReleasesProvider({ children, value = null, dataThroughByTab = {}
       releases: rows.releases ?? [],
       byHand: rows.byHand ?? [],
       notes: rows.notes ?? [],
+      from: rows.from ?? null,
+      to: rows.to ?? null,
       status: file.status,
       today: today ?? rows.today ?? null,
       dataThroughByTab,

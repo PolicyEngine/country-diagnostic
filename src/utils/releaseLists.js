@@ -3,7 +3,7 @@ import { displayLabel } from "./displayLabels";
 import { formatPeriod, shortThrough } from "./periods";
 
 /**
- * Overview's two release lists: what comes next and what is new, worked
+ * Overview's release calendar and lists: what comes next and what is new, worked
  * out from the release calendar and the reader's clock, told in the
  * country's own time (`zone`: { id: "Europe/London", label: "UK time" }).
  */
@@ -83,10 +83,44 @@ export function byDay(rows) {
   return days;
 }
 
+/** Whole days from `today` to `date`. */
+export const daysUntil = (date, today) => Math.round((Date.parse(`${date}T12:00:00Z`) - Date.parse(`${today}T12:00:00Z`)) / 86400000);
+
+/** "today", "tomorrow", "in 4 days", "yesterday", "3 days ago". */
+export function countdown(date, today) {
+  const days = daysUntil(date, today);
+  if (days === 0) return "today";
+  if (days === 1) return "tomorrow";
+  if (days === -1) return "yesterday";
+  return days > 0 ? `in ${days} days` : `${-days} days ago`;
+}
+
+/** An ISO day moved by a number of days. */
+export function addDays(iso, days) {
+  const date = new Date(`${iso}T12:00:00Z`);
+  date.setUTCDate(date.getUTCDate() + days);
+  return date.toISOString().slice(0, 10);
+}
+
+/** An ISO month ("2026-12") moved by a number of months. */
+export function addMonths(month, n) {
+  const [y, m] = month.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1 + n, 1)).toISOString().slice(0, 7);
+}
+
+/** A month's weeks: rows of seven ISO days, null outside the month, from `weekStart` (0 Sunday, 1 Monday). */
+export function monthWeeks(month, weekStart = 1) {
+  const first = `${month}-01`;
+  const lead = (new Date(`${first}T12:00:00Z`).getUTCDay() - weekStart + 7) % 7;
+  const cells = Array(lead).fill(null);
+  for (let day = first; day.startsWith(month); day = addDays(day, 1)) cells.push(day);
+  while (cells.length % 7) cells.push(null);
+  return Array.from({ length: cells.length / 7 }, (_, i) => cells.slice(i * 7, i * 7 + 7));
+}
+
 /** "Today", "Tomorrow", "Yesterday", or null. */
 export function dayName(date, today) {
-  const days = Math.round((Date.parse(`${date}T12:00:00Z`) - Date.parse(`${today}T12:00:00Z`)) / 86400000);
-  return { 0: "Today", 1: "Tomorrow", [-1]: "Yesterday" }[days] ?? null;
+  return { 0: "Today", 1: "Tomorrow", [-1]: "Yesterday" }[daysUntil(date, today)] ?? null;
 }
 
 // What a growth rate is measured against; a rate's own change is no headline

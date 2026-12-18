@@ -295,6 +295,9 @@ export function readCalendar(json) {
   return {
     releases,
     notes,
+    // The days the calendar covers
+    from: json?.from ?? null,
+    to: json?.to ?? null,
     onsStatus: Array.isArray(json) ? null : json?.ons_status ?? null,
     // The day the calendar was built ("from" is three weeks earlier)
     today: Array.isArray(json) ? null : json?.today ?? null,

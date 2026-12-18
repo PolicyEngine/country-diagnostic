@@ -1,0 +1,597 @@
+/* Overview's release calendar (ReleaseCalendar.jsx): a month of days with
+   the chosen day's releases beside it, or two plain lists of days */
+.release-card {
+  min-width: 0;
+  margin-top: var(--card-gap);
+  padding: var(--card-padding);
+  background: var(--pe-surface);
+  border: 1px solid var(--card-border);
+  border-radius: var(--card-radius);
+}
+
+.release-card h3 {
+  margin: 0;
+  font-size: var(--fs-card-title);
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--c-ink);
+}
+
+.release-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.release-card h4 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--pe-gray-900);
+}
+
+.release-list-icon {
+  display: inline-flex;
+  color: var(--pe-teal-700);
+}
+
+/* "Next up": the soonest release and how far off it is */
+.release-next-up {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 12px 0 0;
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  color: var(--pe-gray-700);
+}
+
+.release-next-up svg {
+  flex: none;
+  margin-top: 2.5px;
+  color: var(--pe-teal-700);
+}
+
+.release-next-up strong {
+  font-weight: 600;
+  color: var(--pe-gray-900);
+}
+
+.release-next-up button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 500;
+  color: var(--pe-teal-700);
+  cursor: pointer;
+}
+
+.release-next-up button:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---- The calendar: the month, and the chosen day beside it ---- */
+.release-calendar {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 5fr);
+  gap: 32px;
+  margin-top: 16px;
+}
+
+.release-month-head {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 4px;
+}
+
+.release-month-title {
+  flex: 1;
+  margin: 0;
+  font-size: var(--fs-body);
+  font-weight: 600;
+  color: var(--pe-gray-900);
+}
+
+.release-month-step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--pe-gray-700);
+  cursor: pointer;
+}
+
+.release-month-step:hover:not(:disabled) {
+  background: var(--pe-gray-100);
+}
+
+.release-month-step:disabled {
+  color: var(--pe-gray-300);
+  cursor: default;
+}
+
+.release-grid {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.release-grid th {
+  padding: 6px 0;
+  font-size: var(--fs-micro);
+  font-weight: 500;
+  text-align: center;
+  color: var(--pe-gray-600);
+}
+
+.release-grid td {
+  padding: 0;
+  border-top: 1px solid var(--pe-gray-100);
+}
+
+.release-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  box-sizing: border-box;
+  width: 100%;
+  height: 64px;
+  padding: 5px 2px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  font: inherit;
+  font-size: var(--fs-caption);
+  font-variant-numeric: tabular-nums;
+  color: var(--pe-gray-600);
+  cursor: pointer;
+}
+
+.release-cell.has-releases {
+  font-weight: 600;
+  color: var(--pe-gray-900);
+}
+
+.release-cell:hover {
+  background: var(--pe-gray-50);
+}
+
+.release-cell.is-picked {
+  background: var(--pe-teal-50);
+  box-shadow: inset 0 0 0 1.5px var(--pe-teal-600);
+}
+
+.release-cell:focus-visible,
+.release-month-step:focus-visible,
+.release-next-up button:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 1px;
+}
+
+.release-cell-day {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  box-sizing: border-box;
+  border-radius: 999px;
+}
+
+/* Today: the day's number on a dark disc */
+.release-cell.is-today .release-cell-day {
+  font-weight: 600;
+  color: var(--pe-surface);
+  background: var(--c-ink);
+}
+
+.release-cell-marks {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.release-cell-more {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--pe-gray-600);
+}
+
+.release-mark {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid var(--pe-teal-600);
+  border-radius: 6px;
+  color: var(--pe-teal-700);
+  background: var(--pe-surface);
+}
+
+.release-mark-icon {
+  display: inline-flex;
+}
+
+.release-mark.is-held {
+  color: var(--pe-surface);
+  background: var(--pe-teal-700);
+  border-color: var(--pe-teal-700);
+}
+
+.release-mark.is-missing {
+  color: var(--pe-gray-900);
+  background: var(--pe-gray-200);
+  border: 1.5px dashed var(--pe-gray-700);
+}
+
+.release-mark-tick {
+  position: absolute;
+  right: -5px;
+  bottom: -5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  color: var(--pe-teal-700);
+  background: var(--pe-surface);
+  box-shadow: 0 0 0 1px var(--pe-teal-700);
+}
+
+.release-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-micro);
+  color: var(--pe-gray-600);
+}
+
+.release-key li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.release-agenda {
+  min-width: 0;
+  padding-left: 32px;
+  border-left: 1px solid var(--card-border);
+}
+
+.release-agenda h4 {
+  display: block;
+  padding: 6px 0 12px;
+  font-size: var(--fs-body);
+}
+
+.release-agenda-when {
+  margin-left: 6px;
+  font-size: var(--fs-caption);
+  font-weight: 400;
+  color: var(--pe-gray-600);
+}
+
+.release-agenda ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.release-agenda .release {
+  padding: 12px 0;
+  border-top: 1px solid var(--pe-gray-100);
+}
+
+/* ---- The lists ---- */
+.release-lists {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 48px;
+  align-items: start;
+  margin-top: 20px;
+}
+
+.release-checked,
+.release-state {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 0;
+  font-size: var(--fs-caption);
+  line-height: 1.45;
+  color: var(--pe-gray-600);
+}
+
+.release-checked {
+  margin-top: 16px;
+}
+
+.release-checked svg,
+.release-state svg {
+  flex: none;
+  margin-top: 2.5px;
+  color: var(--pe-gray-500);
+}
+
+.release-state.is-held svg {
+  color: var(--band-teal);
+}
+
+.release-state strong {
+  font-weight: 600;
+  color: var(--pe-gray-900);
+}
+
+.release-days,
+.release-days ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.release-day {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 16px;
+  padding: 16px 0;
+}
+
+.release-day + .release-day {
+  border-top: 1px solid var(--pe-gray-100);
+}
+
+.release-days > .release-day:last-child {
+  padding-bottom: 0;
+}
+
+.release-date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  align-self: start;
+  padding: 6px 0;
+  font-size: var(--fs-micro);
+  line-height: 1.3;
+  color: var(--pe-gray-600);
+  background: var(--pe-teal-50);
+  border-radius: 8px;
+}
+
+.release-date strong {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  color: var(--pe-teal-700);
+}
+
+.release-day-body ul {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.release-day-name {
+  margin: 0 0 6px;
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--pe-gray-600);
+}
+
+.release-day-name.is-today {
+  color: var(--pe-teal-700);
+}
+
+.release {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.release-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 8px;
+  margin: 0;
+  font-size: var(--fs-small);
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--pe-gray-900);
+}
+
+.release-tag {
+  padding: 1px 6px;
+  font-size: var(--fs-micro);
+  font-weight: 400;
+  color: var(--pe-gray-600);
+  background: var(--pe-gray-100);
+  border-radius: 4px;
+}
+
+.release-meta {
+  margin: 0;
+  font-size: var(--fs-caption);
+  line-height: 1.4;
+  color: var(--pe-gray-600);
+}
+
+.release-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0;
+}
+
+.release-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-caption);
+  line-height: 1.5;
+  color: var(--pe-teal-700);
+  text-decoration: none;
+  border-radius: 4px;
+}
+
+.release-tab:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.release-tab:focus-visible,
+.release-all:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.release-tab-icon {
+  display: inline-flex;
+}
+
+.release-empty {
+  margin: 16px 0 0;
+  font-size: var(--fs-small);
+  color: var(--pe-gray-600);
+}
+
+.release-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  margin: 16px 0 0 64px;
+  padding: 0;
+  font: inherit;
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--pe-teal-700);
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-radius: 6px;
+}
+
+.release-all svg {
+  transition: transform var(--motion-fast) ease;
+}
+
+.release-all.is-open svg {
+  transform: rotate(180deg);
+}
+
+@media (max-width: 899px) {
+  .release-calendar,
+  .release-lists {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .release-calendar {
+    gap: 16px;
+  }
+
+  .release-agenda {
+    padding: 8px 0 0;
+    border-top: 1px solid var(--card-border);
+    border-left: 0;
+  }
+}
+
+/* A phone: each release a small dot, filled, outlined or dashed */
+@media (max-width: 600px) {
+  .release-cell {
+    height: 46px;
+    gap: 3px;
+    padding: 4px 0;
+  }
+
+  .release-cell .release-mark {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+  }
+
+  .release-cell .release-mark > * {
+    display: none;
+  }
+
+  .release-cell .release-mark.is-missing {
+    border-style: solid;
+    border-radius: 2px;
+    transform: rotate(45deg);
+  }
+
+  .release-cell-marks {
+    gap: 3px;
+    height: 11px;
+  }
+
+  .release-cell-more {
+    font-size: 10px;
+  }
+
+  .release-key .release-mark {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+  }
+
+  .release-key .release-mark > * {
+    display: none;
+  }
+
+  .release-key .release-mark.is-missing {
+    border-style: solid;
+    border-radius: 2px;
+    transform: rotate(45deg);
+  }
+
+  .release-key {
+    gap: 6px 14px;
+  }
+}
+
+/* Touch: 44px high without moving anything */
+@media (pointer: coarse) {
+  .release-tab::after {
+    position: absolute;
+    inset: -12px -8px;
+    content: "";
+  }
+
+  .release-tabs {
+    gap: 20px 16px;
+    padding: 8px 0;
+  }
+
+  .release-all {
+    min-height: 44px;
+  }
+}

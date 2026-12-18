@@ -15,16 +15,17 @@ const VIEWS = [
  * never in an Options pill.
  *
  * @param {Object} props
- * @param {"chart"|"table"} props.value
- * @param {(value: "chart"|"table") => void} props.onChange
+ * @param {string} props.value - "chart" or "table"
+ * @param {(value: string) => void} props.onChange
+ * @param {Array<{value: string, label: string, Icon: Function}>} [props.views] - Another pair (calendar or list)
  * @param {string} [props.name] - What is shown, for the group's name
  */
-export default function ViewToggle({ value, onChange, name = "this card" }) {
+export default function ViewToggle({ value, onChange, views = VIEWS, name = "this card" }) {
   const { containerRef: thumbContainer, itemRef: thumbItem, ready: thumbReady, thumbStyle } = useSegmentThumb(value);
   const move = (event) => {
     if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(event.key)) return;
     event.preventDefault();
-    const next = value === "chart" ? "table" : "chart";
+    const next = views.find((v) => v.value !== value).value;
     onChange(next);
     requestAnimationFrame(() => event.currentTarget?.querySelector(`[data-value="${next}"]`)?.focus());
   };
@@ -37,7 +38,7 @@ export default function ViewToggle({ value, onChange, name = "this card" }) {
       onKeyDown={move}
     >
       <span className={`segment-thumb${thumbReady ? " is-ready" : ""}`} style={thumbStyle} aria-hidden="true" />
-      {VIEWS.map(({ value: v, label, Icon }) => {
+      {views.map(({ value: v, label, Icon }) => {
         const checked = v === value;
         return (
           <Tip key={v} content={label}>

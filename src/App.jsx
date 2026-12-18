@@ -22,6 +22,9 @@ import { UK } from "./countries/uk";
 import CountryTitle from "./components/CountryTitle";
 import { createBandIntent, createSiteNavIntent, isProgrammaticScroll, LANDSCAPE_PHONE_QUERY, isTouchOnly, pointerWantsSiteNav, SITE_NAV_DWELL_MS, landAt, scrollBelowBars, scrollTopFor, settleHeadings } from "./utils/pageScroll";
 
+/** The element a #hash means (a calendar link may name a day, which the calendar reads). */
+const anchorTarget = (id) => document.getElementById(id) ?? document.getElementById(id.replace(/-\d{4}-\d{2}-\d{2}$/, ""));
+
 /** The dashboard's working title, in the band and the page title. */
 export const TITLE = "UK economy tracker";
 
@@ -364,7 +367,7 @@ function App({ updated = null, checked = null, checkedAt = null, latestRelease =
       // The views load their data after mounting: give them a moment
       timer = window.setTimeout(() => {
         const id = decodeURIComponent(window.location.hash.slice(1));
-        const target = id ? document.getElementById(id) : null;
+        const target = id ? anchorTarget(id) : null;
         if (target) scrollBelowBars(target);
         else settleHeadings();
       }, 600);
@@ -506,7 +509,7 @@ function App({ updated = null, checked = null, checkedAt = null, latestRelease =
       // The view mounts after the switch: look for the target for up to 3 seconds
       let tries = 0;
       const find = () => {
-        const target = document.getElementById(anchor);
+        const target = anchorTarget(anchor);
         if (!target) {
           if ((tries += 1) < 30) setTimeout(find, 100);
           return;
