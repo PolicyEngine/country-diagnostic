@@ -68,6 +68,36 @@
   border-left: 1px solid var(--pe-gray-200);
 }
 
+/* The hero above, the tiles across the full width below (no empty column) */
+.uk-split.is-stacked {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.uk-split.is-stacked > .uk-side {
+  padding: 16px 0 0;
+  border-top: 1px solid var(--pe-gray-200);
+  border-left: none;
+}
+
+.uk-hero.is-row {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 24px;
+}
+
+.uk-hero-text {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  flex: 1 1 320px;
+}
+
+.uk-hero-text .uk-hero-line {
+  max-width: 60ch;
+}
+
 .uk-side-title {
   display: flex;
   align-items: center;
@@ -94,6 +124,33 @@
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+/* Wide screens: the small tiles across one row, as many columns as tiles
+   (MoneyTiles sets --uk-small-tiles), so no empty column is left after them */
+@media (min-width: 1024px) {
+  .uk-split.is-stacked .uk-tiles {
+    grid-template-columns: repeat(var(--uk-small-tiles, 4), minmax(0, 1fr));
+  }
+
+  /* The wide tile: its amounts on the left, the staircase beside them */
+  .uk-split.is-stacked .uk-tile.is-wide {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 520px);
+    grid-auto-rows: min-content;
+    column-gap: 32px;
+    row-gap: 4px;
+  }
+
+  .uk-split.is-stacked .uk-tile.is-wide > p {
+    grid-column: 1;
+  }
+
+  .uk-split.is-stacked .uk-tile.is-wide > .uk-stair {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    margin: 0;
+  }
 }
 
 .uk-tile {

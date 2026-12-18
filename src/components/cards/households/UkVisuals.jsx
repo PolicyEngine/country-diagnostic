@@ -31,8 +31,10 @@ export function NextChip({ title, detail }) {
  * @param {{tiles: Array<{key: string, icon: string, label: string, unit: string, to: string, from?: string|null, change?: string|null, tag?: string|null, children?: React.ReactNode}>, years: [string, string]}} props
  */
 export function MoneyTiles({ tiles, years }) {
+  // The small tiles share one row on a wide screen (no empty column after them)
+  const small = tiles.filter((t) => !t.children).length;
   return (
-    <ul className="uk-tiles">
+    <ul className="uk-tiles" style={small ? { "--uk-small-tiles": small } : undefined}>
       {tiles.map((t) => (
         <li key={t.key} className={`uk-tile${t.children ? " is-wide" : ""}`}>
           <p className="uk-tile-label">

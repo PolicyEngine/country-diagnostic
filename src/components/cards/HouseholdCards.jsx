@@ -211,22 +211,24 @@ export function UpratingNow({ card }) {
         ],
       }}
     >
-      <div className="uk-split">
-        <div className="uk-hero">
+      <div className="uk-split is-stacked">
+        <div className="uk-hero is-row">
           <span className="answer-value">{pct(rise)}</span>
-          <p className="uk-hero-line">
-            <ShoppingCart size={15} aria-hidden="true" />
-            <span>
-              Most working-age and disability benefits rise from {april}, set by CPI inflation for {cpiWhen}.
-            </span>
-          </p>
-          <div className="uk-hero-chips">
-            {status && (
-              <StatusTag kind={status.kind} href={status.href}>
-                {status.text}
-              </StatusTag>
-            )}
-            {year && <NextChip title={`April ${year + 1}: not known yet`} detail={`It depends on the CPI rate for September ${year}, out in October ${year}.`} />}
+          <div className="uk-hero-text">
+            <p className="uk-hero-line">
+              <ShoppingCart size={15} aria-hidden="true" />
+              <span>
+                Most working-age and disability benefits rise from {april}, set by CPI inflation for {cpiWhen}.
+              </span>
+            </p>
+            <div className="uk-hero-chips">
+              {status && (
+                <StatusTag kind={status.kind} href={status.href}>
+                  {status.text}
+                </StatusTag>
+              )}
+              {year && <NextChip title={`April ${year + 1}: not known yet`} detail={`It depends on the CPI rate for September ${year}, out in October ${year}.`} />}
+            </div>
           </div>
         </div>
         {tiles.length > 0 && (
@@ -550,7 +552,7 @@ export function ExampleFamily({ card }) {
               uncovered={lha.uncovered}
               area={lha.area}
               category={lha.category}
-              tip={lha.caveat ? "Local Housing Allowance rates have been frozen since April 2025; PolicyEngine assumes they stay frozen in 2027-28. See About this chart." : null}
+              tip={lha.caveat?.text ?? null}
             />
           )}
         </div>
