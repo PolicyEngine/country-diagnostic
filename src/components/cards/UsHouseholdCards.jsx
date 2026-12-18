@@ -13,7 +13,7 @@ import TitleIcon from "../TitleIcon";
 import { Answer, Breakdown, Part, StatusTag, Steps } from "./households/Answer";
 import { AddsUpBar, ChangeBars, DataTag, FrozenBars, NotKnownYet, PairedBars, QuarterLine, SizeAxis, SizeColumns, SwatchKey, Waterfall } from "./households/UsVisuals";
 import { FamilyFacts } from "./households/HouseholdVisuals";
-import { familyFacts, frozenRows, usFamilyRows } from "./households/householdData";
+import { familyFacts, familySteps, frozenRows, usFamilyRows } from "./households/householdData";
 import { listText } from "./hci/hciData";
 import useDataFile from "../../hooks/useDataFile";
 import useElementWidth from "../../hooks/useElementWidth";
@@ -700,13 +700,8 @@ export function ChainedCpi({ card }) {
   );
 }
 
-/**
- * The steps from one year's net income to the next: the family's lines
- * (not the credits inside the federal tax, nor the total) whose whole-dollar
- * amount changes, in their order.
- */
-export const familySteps = (rows) =>
-  rows.filter((r) => !r.of && !r.total && Math.round(r.to) - Math.round(r.from) !== 0).map((r) => ({ key: r.key, icon: r.icon, label: r.label, change: Math.round(r.to) - Math.round(r.from) }));
+// The steps from one year's net income to the next, shared with the UK family
+export { familySteps } from "./households/householdData";
 
 /** The Columbus family's net income this year and next: the change, the lines that make it, and what next year's adds up from. */
 export function UsExampleFamily({ card }) {

@@ -9,10 +9,10 @@ import { TOOLTIP_PROPS } from "../ChartTooltip";
 import CardState from "./CardState";
 import FigureCard from "./FigureCard";
 import { Answer, Breakdown, MoneyRows, Part, QuietNote, StatusTag, Steps } from "./households/Answer";
-import { NotKnownYet, PairedBars } from "./households/UsVisuals";
+import { AddsUpBar, NotKnownYet, PairedBars, Waterfall } from "./households/UsVisuals";
 import TitleIcon from "../TitleIcon";
 import { FamilyFacts, InputBars, RentCap } from "./households/HouseholdVisuals";
-import { change, familyFacts, frozenRuns, ratePounds, signedPounds, suspendedInputs, ucUplift, ukFamilyRows, upratingSentence, wholePounds, yearsText } from "./households/householdData";
+import { change, familyFacts, familySteps, frozenRuns, ratePounds, signedPounds, suspendedInputs, ucUplift, ukFamilyRows, upratingSentence, wholePounds, yearsText } from "./households/householdData";
 import useDataFile from "../../hooks/useDataFile";
 import useElementWidth from "../../hooks/useElementWidth";
 import { FILES, PARSE } from "../../utils/dataContract";
@@ -386,18 +386,23 @@ function UpratingBars({ history, series, axis, runs }) {
 }
 
 /**
- * The example family's amounts this year and next (PLAN.md section 7a):
- * the change in one sentence, the family in short facts, a comparison
- * table in whole pounds, and their rent against the housing cap.
+ * The example family's net income this year and next (PLAN.md section
+ * 7a), as the US family's card: the change first, the lines that make it
+ * as a waterfall, what next year's net income adds up from, and their rent
+ * against the housing cap; every line, £0 ones too, in the table.
  */
 export function ExampleFamily({ card }) {
   const file = useHouseholds();
+  const [view, setView] = useState("chart");
   const family = file.rows?.benefit_uprating?.example_family;
-  if (!family?.rows?.length) return wait(card, file);
+  const rows = family?.rows?.length || family?.lines?.length ? ukFamilyRows(family) : [];
+  if (!rows.length) return wait(card, file);
   const years = family.years ?? ["This year", "Next year"];
-  const net = family.rows.find((r) => /net income/i.test(r.item));
+  const net = rows.at(-1);
+  const netChange = Math.round(net.to) - Math.round(net.from);
+  const steps = familySteps(rows);
+  const parts = rows.filter((r) => !r.of && !r.total && Math.round(r.to) !== 0).map((r) => ({ key: r.key, label: r.label, value: Math.round(r.to) }));
   const lha = family.lha;
-  const rows = ukFamilyRows(family);
   const facts = familyFacts(family.description, { area: lha?.area });
   const csv = () =>
     buildChartCsv({
@@ -422,21 +427,25 @@ export function ExampleFamily({ card }) {
       id={card.id}
       title={card.title}
       icon={card.icon}
+      viewToggle={<ViewToggle value={view} onChange={setView} name={card.title} />}
       download={{ filename: card.id, csv }}
       dates={{ text: years.length ? `Data through ${years.at(-1)} rates` : null, series: [] }}
       info={{
-        shows: "What one example family gets in Universal Credit and Child Benefit, and its net income, this year and next.",
-        read: ["Amounts the family receives are positive and amounts it pays are negative, so the lines add up to net income. The indented lines make up the Universal Credit above them."],
+        shows: "What one example family gets and pays, and its net income, this year and next.",
+        read: [
+          steps.length
+            ? `The first bars are the amounts that change from ${years[0]} to ${years[1]}, each starting where the last ended; the last bar is their total, the change in net income. All are on one scale from zero, with no break, so nothing is cut off.`
+            : null,
+          `The single bar is the family's ${years[1]} net income: what it receives side by side, what it pays faded over the end, and net income marked where the two leave it. It starts at zero, with no break.`,
+          "The table has every amount in both years, including those that are £0 or do not change. Amounts the family receives are positive and amounts it pays are negative, so the lines add up to net income. The indented lines make up the Universal Credit above them.",
+        ],
         how: [
           family.rows_note,
-          "PolicyEngine UK calculates each amount for the family under each year's rules. Amounts are £ a year, rounded to whole pounds.",
+          "PolicyEngine UK calculates each amount for the family under each year's rules, with the same earnings both years. Amounts are £ a year, rounded to whole pounds.",
           "Change: next year's amount minus this year's, in pounds and per cent.",
           lha?.cap != null ? "Universal Credit's housing element pays rent up to the Local Housing Allowance cap for the area and household size; rent above it is not covered." : null,
         ],
-        caveats: [
-          lha?.caveat?.text ?? family.note,
-          "The family is an example; other families' changes differ.",
-        ],
+        caveats: [lha?.caveat?.text ?? family.note, "The family is an example; other families' changes differ."],
         sources: [
           PE_SOURCE(file.rows),
           ...(lha?.source ? [{ label: "DWP, Universal Credit Local Housing Allowance rates", href: lha.source }] : []),
@@ -444,25 +453,41 @@ export function ExampleFamily({ card }) {
         ],
       }}
     >
-      <div className="chart-plot family-plot">
-        <FamilyFacts facts={facts} />
-        {net?.values?.every((v) => v != null) && (
-          <Answer value={signedPounds(net.values[1] - net.values[0])}>
-            a year in net income: {wholePounds(net.values[0])} in {years[0]}, {wholePounds(net.values[1])} in {years[1]}
+      {view === "table" ? (
+        <div className="chart-plot family-plot">
+          <Breakdown rows={rows} years={years} money={wholeSigned} signed={signedPounds} unit="£ a year" />
+        </div>
+      ) : (
+        <div className="chart-plot family-plot">
+          <FamilyFacts facts={facts} />
+          <Answer value={signedPounds(netChange)}>
+            a year in net income: {wholePounds(net.from)} in {years[0]}, {wholePounds(net.to)} in {years[1]}
           </Answer>
-        )}
-        {rows.length > 0 && <Breakdown rows={rows} years={years} money={wholeSigned} signed={signedPounds} unit="£ a year" />}
-        {lha?.cap != null && lha?.rent != null && (
-          <RentCap
-            rent={lha.rent}
-            cap={lha.cap}
-            uncovered={lha.uncovered}
-            area={lha.area}
-            category={lha.category}
-            tip={lha.caveat ? "Local Housing Allowance rates have been frozen since April 2025; PolicyEngine assumes they stay frozen in 2027-28. See About this chart." : null}
-          />
-        )}
-      </div>
+          {steps.length > 0 && (
+            <Part title="What changes" icon="bars" note={`£ a year, ${years[1]} against ${years[0]}`}>
+              <Waterfall steps={steps} total={{ label: net.label, change: netChange }} signed={signedPounds} />
+            </Part>
+          )}
+          <Part title={`How ${years[1]}'s net income adds up`} icon="wallet" note="£ a year">
+            <AddsUpBar
+              parts={parts}
+              total={{ label: net.label, value: Math.round(net.to) }}
+              money={wholePounds}
+              label={`${years[1]}: ${parts.map((p) => `${p.label} ${signedPounds(p.value)}`).join(", ")}; ${net.label.toLowerCase()} ${wholePounds(net.to)}`}
+            />
+          </Part>
+          {lha?.cap != null && lha?.rent != null && (
+            <RentCap
+              rent={lha.rent}
+              cap={lha.cap}
+              uncovered={lha.uncovered}
+              area={lha.area}
+              category={lha.category}
+              tip={lha.caveat ? "Local Housing Allowance rates have been frozen since April 2025; PolicyEngine assumes they stay frozen in 2027-28. See About this chart." : null}
+            />
+          )}
+        </div>
+      )}
     </ChartCard>
   );
 }

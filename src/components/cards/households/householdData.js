@@ -184,6 +184,14 @@ function withOther(lines, net, other) {
   return [...lines, ...missing, net];
 }
 
+/**
+ * The steps from one year's net income to the next: a family's lines (not
+ * the parts nested in one, nor the total) whose whole-unit amount changes,
+ * in their order.
+ */
+export const familySteps = (rows) =>
+  rows.filter((r) => !r.of && !r.total && Math.round(r.to) - Math.round(r.from) !== 0).map((r) => ({ key: r.key, icon: r.icon, label: r.label, change: Math.round(r.to) - Math.round(r.from) }));
+
 /** Whether a family's lines (not the parts nested under them) add up to its net income in both years, within a unit. */
 export function addsUp(rows) {
   const net = rows.find((r) => r.total);

@@ -166,13 +166,39 @@ describe("example family", () => {
     expect(within(facts).getByText("Leeds")).toBeInTheDocument();
   });
 
-  it("compares the two years in whole pounds with a signed change, without the cap row", async () => {
+  it("draws the lines that change as a waterfall to the net change, then what next year's net income adds up from", async () => {
     await show(<ExampleFamily card={card} />);
+    const fam = FIXTURE.benefit_uprating.example_family;
+    const [a, b] = Object.keys(fam.years);
+    const lines = fam.rows.filter((r) => r.kind !== "total");
+    const total = fam.rows.find((r) => r.kind === "total");
+    const changed = lines.filter((r) => Math.round(r[b]) - Math.round(r[a]) !== 0);
+    const steps = [...document.querySelectorAll(".waterfall > li:not(.is-total)")];
+    expect(steps.map((li) => li.querySelector(".waterfall-name").textContent)).toEqual(changed.map((r) => r.label));
+    expect(steps.map((li) => li.querySelector(".waterfall-value").textContent)).toEqual(changed.map((r) => signedPounds(Math.round(r[b]) - Math.round(r[a]))));
+    const net = Math.round(total[b]) - Math.round(total[a]);
+    expect(document.querySelector(".waterfall > li.is-total")).toHaveTextContent(`${total.label}${signedPounds(net)}`);
+    // The steps add up to the change in net income
+    expect(changed.reduce((sum, r) => sum + Math.round(r[b]) - Math.round(r[a]), 0)).toBe(net);
+    // Every amount next year that is not £0, received and paid, and the total
+    const key = document.querySelector(".adds-up-key");
+    for (const r of lines.filter((x) => Math.round(x[b]) !== 0)) expect(key).toHaveTextContent(`${r.label} ${r[b] < 0 ? "−" : ""}${wholePounds(Math.abs(r[b]))}`);
+    expect(key).toHaveTextContent(`${total.label} ${wholePounds(total[b])}`);
+    // No table on the card face
+    expect(screen.queryByRole("table")).toBeNull();
+  });
+
+  it("keeps every line, £0 ones too, in the table view, in whole pounds and without the cap row", async () => {
+    await show(<ExampleFamily card={card} />);
+    fireEvent.click(screen.getByRole("radio", { name: /table/i }));
+    await settle();
+    const fam = FIXTURE.benefit_uprating.example_family;
+    const [a, b] = Object.keys(fam.years);
     const table = screen.getByRole("table");
-    const net = within(table).getByRole("row", { name: /Net income/ });
-    expect(within(net).getByText("£38,181")).toBeInTheDocument();
-    expect(within(net).getByText("£38,862")).toBeInTheDocument();
-    expect(within(net).getByText("+£681")).toBeInTheDocument();
+    for (const r of fam.rows) {
+      const row = within(table).getByRole("row", { name: new RegExp(r.label.replace(/[()]/g, "\\$&")) });
+      expect(within(row).getAllByText(signedPounds(Math.round(r[b]) - Math.round(r[a]))).length).toBeGreaterThan(0);
+    }
     expect(within(table).getByRole("rowheader", { name: /Housing element/ })).toBeInTheDocument();
     expect(within(table).queryByText(/Local Housing Allowance cap/)).toBeNull();
     expect(table.textContent).not.toMatch(/\.\d\d/);
