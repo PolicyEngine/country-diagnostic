@@ -209,9 +209,10 @@ export function PensionTicket({ icon, label, from, to, change, yearFrom, yearTo,
         <ArrowRight size={16} aria-hidden="true" className="uk-ticket-arrow" />
         <span className="uk-ticket-to">
           <span className="uk-ticket-year">{years[1]}</span>
-          {to}
+          <span>
+            {to} <span className="uk-tile-unit">a week</span>
+          </span>
         </span>
-        <span className="uk-tile-unit">a week</span>
       </p>
       <p className="uk-ticket-year-line">
         {yearFrom} → {yearTo} a year
