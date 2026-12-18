@@ -122,7 +122,7 @@ describe("the heat map", () => {
     fireEvent.click(screen.getByRole("button", { name: /About this chart/ }));
     await settle();
     expect(screen.getByText(/^Colour shows distance from the 2016-19 average, not good or bad/)).toBeInTheDocument();
-    expect(screen.getByText("z = (value − 2016-19 average) ÷ 2016-19 standard deviation")).toBeInTheDocument();
+    expect(screen.getByText((_, el) => el?.tagName === "P" && el.textContent === "z = (value − 2016-19 average) ÷ 2016-19 standard deviation")).toBeInTheDocument();
     expect(screen.getByText("Quarterly values sit under the quarter's last month")).toBeInTheDocument();
     expect(screen.getByText("Colour = distance from the average, not good or bad")).toBeInTheDocument();
     expect(screen.getByText("Data through October 2026")).toBeInTheDocument();

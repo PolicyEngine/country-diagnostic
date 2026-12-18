@@ -16,11 +16,6 @@
   color: var(--pe-gray-500);
   text-overflow: ellipsis;
   white-space: nowrap;
-  transition: opacity var(--pe-transition-fast, 150ms ease);
-}
-
-.disclosure.is-open .disclosure-preview {
-  opacity: 0.6;
 }
 
 .disclosure-toggle:focus-visible {

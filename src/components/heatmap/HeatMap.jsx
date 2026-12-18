@@ -5,6 +5,7 @@ import CardState from "../cards/CardState";
 import SeriesHistoryDialog from "../cards/SeriesHistoryDialog";
 import { VIEW_BY_KEY } from "../../utils/views";
 import InfoTip from "../InfoTip";
+import { markedItem } from "../InfoSections";
 import TitleIcon from "../TitleIcon";
 import { TabLink } from "../../utils/methodLink";
 import LegendBox, { DeviationScale } from "../legend/LegendBox";
@@ -873,15 +874,20 @@ export default function HeatMap({ tab, label, title = "Heat map", picked = null 
         info={{
           shows: `Each measure's latest value, its ${bLabel} average and its last ${columns.length} months, shaded by how far each value sits from that average.`,
           read: [
-            `Colour shows distance from the ${bLabel} average, not good or bad: blue below it, red above it, deeper further away.`,
-            "P marks a provisional figure, which the publisher may revise.",
-            "A dashed tile and a crossed circle mark a row with no pre-2020 baseline: it is not coloured.",
-            "The arrow by the latest value shows its move since the reading before.",
+            markedItem(<span className="heatmap-mark-scale" style={{ "--legend-bar": legendGradient() }} />, `Colour shows distance from the ${bLabel} average, not good or bad: blue below it, red above it, deeper further away.`),
+            markedItem(<span className="row-badge">P</span>, "P marks a provisional figure, which the publisher may revise."),
+            markedItem(
+              <span className="heatmap-mark-uncoloured">
+                <NoBaselineMark size={11} />
+              </span>,
+              "A dashed tile and a crossed circle mark a row with no pre-2020 baseline: it is not coloured.",
+            ),
+            markedItem(<ArrowUpRight size={14} strokeWidth={2} />, "The arrow by the latest value shows its move since the reading before."),
           ],
           formula: (
             <div className="heatmap-formula">
               <p>
-                z = (value − {bLabel} average) ÷ {bLabel} standard deviation
+                <i>z</i> = (value − {bLabel} average) ÷ {bLabel} standard deviation
               </p>
               <DeviationScale label={bLabel} compact />
             </div>

@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import ControlBar from "../ControlBar";
+import { markedItem } from "../InfoSections";
 import TimeSeriesCard from "../charts/TimeSeriesCard";
 import CardState from "./CardState";
 import { useDataFiles } from "../../hooks/useDataFile";
@@ -8,6 +9,7 @@ import { applyTransform } from "../../utils/transforms";
 import { formatPeriod, periodKind, periodOrdinal } from "../../utils/periods";
 import { formatValue, unitWords, usSpelling } from "../../utils/values";
 import { useCountry } from "../../utils/country";
+import { CHART_COLOURS } from "../../utils/chartTheme";
 import { dataThroughText, seriesHeadline } from "../../utils/headline";
 import { DEFAULT_BASELINE, baselineLabel } from "../../utils/deviation";
 import { useManifest } from "../../hooks/useManifest";
@@ -193,8 +195,8 @@ export default function SeriesCard({ card }) {
         shows: card.line,
         read: [
           labelled.length > 1 ? "Each chip under the chart shows or hides its line." : null,
-          `The shaded years are the ${baselineLabel(baseline)} average period the heat map compares against.`,
-          card.target ? `The dashed line marks the ${card.target.label}.` : null,
+          markedItem({ kind: "band", colour: CHART_COLOURS.highlight }, `The shaded years are the ${baselineLabel(baseline)} average period the heat map compares against.`),
+          card.target ? markedItem({ kind: "dash", colour: CHART_COLOURS.reference }, `The dashed line marks the ${card.target.label}.`) : null,
         ].filter(Boolean),
         how: seriesList.filter((s) => s.transformedBy).map((s) => `${displayLabel(s)}: ${usSpelling(TRANSFORM_WORDS[s.transformedBy], countryCode)}`),
         definitions: labelled.filter((s) => s.full && s.full !== s.short).map((s) => ({ term: s.short, meaning: s.full })),

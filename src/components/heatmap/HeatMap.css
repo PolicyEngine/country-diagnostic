@@ -458,6 +458,24 @@
   margin-top: 2px;
 }
 
+/* About this chart's marks, as the grid draws them */
+.heatmap-mark-scale {
+  width: 20px;
+  height: 8px;
+  background: var(--legend-bar);
+  border-radius: 999px;
+}
+
+.heatmap-mark-uncoloured {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 18px;
+  border: 1px dashed var(--pe-gray-400);
+  border-radius: 4px;
+}
+
 /* About this chart's formula block: the formula, then the scale */
 .heatmap-formula {
   display: flex;

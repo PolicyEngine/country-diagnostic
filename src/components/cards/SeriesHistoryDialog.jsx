@@ -3,6 +3,7 @@ import { X } from "lucide-react";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from "@policyengine/ui-kit/primitives";
 import { AboutThisChart, withDates } from "../ChartCard";
 import ChartDownloadMenu from "../ChartDownloadMenu";
+import { markedItem } from "../InfoSections";
 import ViewToggle from "../ViewToggle";
 import TitleIcon from "../TitleIcon";
 import LegendBox from "../legend/LegendBox";
@@ -233,12 +234,12 @@ export default function SeriesHistoryDialog({ seriesId, title, icon = null, base
   const info = series && {
     shows: `${series.label}: every published value in the chosen range, against the ${label} average.`,
     read: [
-      "The teal line joins each published value with straight segments.",
-      `The shaded years are the ${label} baseline.`,
-      base ? `The dashed line is the ${label} average; the faint band is one standard deviation either side of it.` : `This series has too few values in ${label} for an average.`,
-      line ? `The dark line is the ${line.label}.` : null,
+      markedItem({ kind: "line", colour: CHART_COLOURS.brand }, "The teal line joins each published value with straight segments."),
+      markedItem({ kind: "band", colour: CHART_COLOURS.highlight }, `The shaded years are the ${label} baseline.`),
+      base ? markedItem({ kind: "dash", colour: CHART_COLOURS.reference, dash: REFERENCE_DASH }, `The dashed line is the ${label} average; the faint band is one standard deviation either side of it.`) : `This series has too few values in ${label} for an average.`,
+      line ? markedItem({ kind: "line", colour: CHART_COLOURS.ink }, `The dark line is the ${line.label}.`) : null,
       base
-        ? `The dot on the latest value and the chip above the chart are coloured by distance from the ${label} average: blue below it, red above it, deeper further away. The colours show distance, not good or bad.`
+        ? markedItem({ kind: "dot", colour: CHART_COLOURS.ink }, `The dot on the latest value and the chip above the chart are coloured by distance from the ${label} average: blue below it, red above it, deeper further away. The colours show distance, not good or bad.`)
         : null,
     ].filter(Boolean),
     how: [

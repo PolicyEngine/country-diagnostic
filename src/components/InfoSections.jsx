@@ -4,6 +4,7 @@ import { GLOSSARY, glossaryAnchor } from "./methodology/glossary";
 import { MethodLink } from "../utils/methodLink";
 import { useCountry } from "../utils/country";
 import { usSpelling } from "../utils/values";
+import { Swatch } from "./legend/LegendBox";
 import "./InfoSections.css";
 
 /**
@@ -41,6 +42,15 @@ export const nestedItem = (lead, items, className) => ({ nested: true, lead, ite
 
 const isNested = (item) => Boolean(item && typeof item === "object" && !isValidElement(item) && item.nested);
 
+/**
+ * A point led by the mark it explains, in place of a bullet: an element
+ * (the "P" badge, an arrow) or a legend swatch ({ kind, colour, dash },
+ * LegendBox's) drawn as the chart draws it.
+ */
+export const markedItem = (mark, text) => (text ? { marked: true, mark, text } : null);
+
+const isMarked = (item) => Boolean(item && typeof item === "object" && !isValidElement(item) && item.marked);
+
 const clean = (items) => (items || []).filter((item) => item !== null && item !== undefined && item !== false && item !== "");
 
 /** The parts of an info object that have content. */
@@ -63,7 +73,7 @@ export function infoParts(info = {}) {
 
 /** The parts' own sentences in the page's spelling (`usSpelling`); elements as given. */
 const spelled = (parts, code) => {
-  const word = (text) => usSpelling(text, code);
+  const word = (item) => (isMarked(item) ? { ...item, text: usSpelling(item.text, code) } : usSpelling(item, code));
   return { ...parts, shows: word(parts.shows), read: parts.read.map(word), how: parts.how.map(word), caveats: parts.caveats.map(word), sources: parts.sources.map((s) => ({ ...s, note: word(s.note) })) };
 };
 
@@ -135,12 +145,21 @@ function Section({ icon: Icon, title, tone = "", children }) {
   );
 }
 
-/** A list's bullets, a nested point's sub-points as bullets under its lead. */
+/** A list's points, each led by a bullet or its own mark; a nested point's sub-points under its lead. */
 const Bullets = ({ items, className = "" }) => (
   <ul className={`info-list ${className}`.trim()}>
     {items.map((item, index) => (
-      <li key={typeof item === "string" ? item : index}>
-        <Point item={item} />
+      <li key={typeof item === "string" ? item : index} className={isMarked(item) ? "is-marked" : undefined}>
+        {isMarked(item) ? (
+          <>
+            <span className="info-mark" aria-hidden="true">
+              {isValidElement(item.mark) ? item.mark : <Swatch item={item.mark} />}
+            </span>
+            {item.text}
+          </>
+        ) : (
+          <Point item={item} />
+        )}
       </li>
     ))}
   </ul>
@@ -166,7 +185,7 @@ function Point({ item }) {
 
 /** Bullets for two or more separate points; one point is a plain sentence (a nested one: its lead over bullets). */
 const Items = ({ items, className = "" }) =>
-  items.length > 1 ? (
+  items.length > 1 || isMarked(items[0]) ? (
     <Bullets items={items} className={className} />
   ) : (
     <div className={`info-text ${className}`.trim()}>
@@ -177,8 +196,9 @@ const Items = ({ items, className = "" }) =>
 /**
  * The open "About this chart": What it shows, How it's calculated,
  * Definitions, Caveats and Source, each with its icon and heading, in that
- * order, and only those with content. Every section looks the same (Caveats
- * too, bar its icon); bullets only where a section has two or more items;
+ * order, and only those with content. Each is a row: its heading on the
+ * left and its text on the right (a narrow card: the text under its
+ * heading), so no section leaves a hole. Bullets only where a section has two or more items;
  * definitions as compact "term — meaning" rows. The Methodology links (the card's
  * section and its shared terms) close it as one "More in Methodology" line.
  *
@@ -188,6 +208,7 @@ export default function InfoSections({ info }) {
   const { code } = useCountry();
   const p = spelled(infoParts(info), code);
   return (
+    <div className="info-panel">
     <div className="info-sections">
       {p.lead && (
         <Section icon={History} title={p.lead.title}>
@@ -201,13 +222,13 @@ export default function InfoSections({ info }) {
       )}
       {p.read.length > 0 && (
         <Section icon={BookOpenCheck} title="How to read this">
-          <Bullets items={p.read} />
+          <Items items={p.read} />
         </Section>
       )}
       {(p.how.length > 0 || p.formula) && (
         <Section icon={Calculator} title="How it's calculated">
           {p.formula && <div className="info-formula">{p.formula}</div>}
-          {p.how.length > 0 && <Bullets items={p.how} />}
+          {p.how.length > 0 && <Items items={p.how} />}
         </Section>
       )}
       {p.own.length > 0 && (
@@ -230,7 +251,7 @@ export default function InfoSections({ info }) {
       )}
       {p.caveats.length > 0 && (
         <Section icon={TriangleAlert} title="Caveats" tone="muted">
-          <Bullets items={p.caveats} className="info-caveats" />
+          <Items items={p.caveats} className="info-caveats" />
         </Section>
       )}
       {p.sources.length > 0 && (
@@ -305,6 +326,7 @@ export default function InfoSections({ info }) {
           <span aria-hidden="true">→</span>
         </p>
       )}
+    </div>
     </div>
   );
 }

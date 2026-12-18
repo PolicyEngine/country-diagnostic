@@ -74,13 +74,14 @@ function Disclosure({
         className="disclosure-toggle"
         aria-expanded={open}
         aria-controls={contentId}
-        aria-describedby={preview ? previewId : undefined}
+        aria-describedby={preview && !open ? previewId : undefined}
         onClick={() => setOpen((value) => !value)}
       >
         {icon && <span className="disclosure-icon" aria-hidden="true">{icon}</span>}
         <span className="disclosure-label">
           <span className="disclosure-title">{title}</span>
-          {preview && (
+          {/* Once open the sections are there to read: no second list of them */}
+          {preview && !open && (
             <span id={previewId} className="disclosure-preview" aria-hidden="true">
               {preview}
             </span>

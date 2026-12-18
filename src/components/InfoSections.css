@@ -1,35 +1,52 @@
-/* A card's "About this chart" (InfoSections): short sections, each an
-   icon and heading over bullets, in a fixed order. Compact text: 0.9rem,
-   line-height 1.5. */
+/* A card's "About this chart" (InfoSections): one row per section, its
+   heading on the left and its text on the right, between hairlines. In a
+   narrow card the text sits under its heading. Either way every line of
+   text starts at one left edge, and the marks hang in the gutter before it. */
+.info-panel {
+  container-type: inline-size;
+}
+
 .info-sections {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 16px 24px;
-  padding: 16px 20px;
+  --info-gutter: 32px;
+  display: flex;
+  flex-direction: column;
   font-size: var(--fs-small);
   line-height: 1.5;
   color: var(--pe-gray-700);
-  background: var(--pe-gray-50);
-  border: 1px solid var(--card-border);
-  border-radius: 12px;
 }
 
 .info-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px 16px;
   min-width: 0;
+  padding: 12px 0;
+}
+
+.info-section + .info-section,
+.info-method {
+  border-top: 1px solid var(--pe-gray-100);
+}
+
+.info-sections > :first-child {
+  padding-top: 0;
+}
+
+.info-sections > :last-child {
+  padding-bottom: 0;
 }
 
 .info-heading {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin: 0 0 6px;
+  margin: 0;
   font-size: var(--fs-small);
   font-weight: 500;
-  line-height: 1.4;
+  line-height: 1.5;
   color: var(--pe-gray-900);
 }
 
-/* The section's icon in a small tinted square; Caveats in grey */
 .info-heading-icon {
   display: inline-flex;
   flex: none;
@@ -37,23 +54,33 @@
   justify-content: center;
   width: 24px;
   height: 24px;
-  border-radius: 6px;
   color: var(--pe-teal-700);
-  background: var(--pe-teal-50);
 }
 
 .info-heading-icon svg {
-  width: 14px;
-  height: 14px;
+  width: 16px;
+  height: 16px;
 }
 
 .info-section.is-muted .info-heading-icon {
   color: var(--pe-gray-600);
-  background: var(--pe-gray-100);
 }
 
 .info-body {
   min-width: 0;
+  max-width: 84ch;
+  padding-left: var(--info-gutter);
+}
+
+@container (min-width: 720px) {
+  .info-section {
+    grid-template-columns: 176px minmax(0, 1fr);
+  }
+
+  .info-heading {
+    align-self: start;
+    margin: -1.5px 0;
+  }
 }
 
 /* The closed row's section names, as small chips */
@@ -74,23 +101,21 @@
   white-space: nowrap;
 }
 
-/* A formula, set apart: "z = (value − average) ÷ SD" */
+/* A formula: "z = (value − average) ÷ SD", in ink */
 .info-formula {
-  margin: 0 0 8px;
-  padding: 6px 10px;
-  font-size: var(--fs-small);
   font-variant-numeric: tabular-nums;
   color: var(--pe-gray-900);
-  background: var(--pe-surface);
-  border: 1px solid var(--card-border);
-  border-radius: 8px;
 }
 
-/* Dates: an icon list */
+.info-body > .info-formula + * {
+  margin-top: 8px;
+}
+
+/* Dates: one row, each with its icon */
 .info-dates {
   display: flex;
-  flex-direction: column;
-  gap: 4px;
+  flex-wrap: wrap;
+  gap: 4px 20px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -99,7 +124,7 @@
 .info-dates li {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 
 .info-dates svg {
@@ -130,10 +155,10 @@
   border-radius: 4px;
 }
 
+/* A phone: the closed row is its title alone */
 @media (max-width: 600px) {
-  .info-sections {
-    grid-template-columns: minmax(0, 1fr);
-    padding: 14px 14px;
+  .info-chips {
+    display: none;
   }
 }
 
@@ -143,30 +168,55 @@
 
 .info-list {
   margin: 0;
-  padding-left: 16px;
-  list-style: disc;
+  padding: 0;
+  list-style: none;
 }
 
 .info-list li {
-  padding-left: 2px;
+  position: relative;
 }
 
 .info-list li + li {
-  margin-top: 2px;
+  margin-top: 4px;
 }
 
-.info-list li::marker {
-  color: var(--pe-gray-400);
+/* Bullets and marks hang in the gutter, centred on the heading's icon */
+.info-list li::before {
+  position: absolute;
+  top: 0.75em;
+  left: calc(12px - var(--info-gutter));
+  width: 4px;
+  height: 4px;
+  margin: -2px 0 0 -2px;
+  content: "";
+  background: var(--pe-gray-400);
+  border-radius: 50%;
 }
 
-/* A point's own points (the policies with no effect): open circles, close under their lead */
+.info-list li.is-marked::before {
+  display: none;
+}
+
+.info-mark {
+  position: absolute;
+  top: 0;
+  left: calc(0px - var(--info-gutter));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 1.5em;
+  color: var(--pe-gray-600);
+}
+
+/* A point's own points (the policies with no effect): set in, under their lead */
 .info-list.info-sublist {
   margin-top: 2px;
-  list-style: circle;
+  padding-left: 16px;
 }
 
-.info-text > div > .info-list.info-sublist {
-  list-style: disc;
+.info-list.info-sublist li::before {
+  left: -10px;
 }
 
 /* Definitions: compact rows, the term in semibold, a dash, then its meaning */
@@ -201,8 +251,8 @@
 
 /* "More in Methodology:" the card's section and its shared terms, last */
 .info-method {
-  grid-column: 1 / -1;
   margin: 0;
+  padding: 12px 0 0 var(--info-gutter);
   font-weight: 500;
 }
 

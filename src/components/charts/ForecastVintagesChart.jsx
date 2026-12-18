@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { CartesianGrid, Customized, Line, LineChart, ResponsiveContainer, XAxis, YAxis } from "recharts";
 import ChartCard from "../ChartCard";
 import ControlBar from "../ControlBar";
+import { markedItem } from "../InfoSections";
 import ViewToggle from "../ViewToggle";
 import CardState from "../cards/CardState";
 import VintageSlider from "./VintageSlider";
@@ -460,9 +461,9 @@ function VintagesView({ card, file, level, switches, soFarSeries, forecaster: ch
       info={{
         shows: `${card.line} Each dashed line is one forecast; the latest, ${latest.label}, is in teal.`,
         read: [
-          "Dark line: the outturn, today's estimate for each year.",
-          soFar ? `Hollow point: ${soFar.label}.` : null,
-          `Teal line: the latest forecast, ${latest.label}. Grey dashed lines: earlier forecasts; the slider highlights one.`,
+          markedItem({ kind: "line", colour: CHART_COLOURS.ink }, "Dark line: the outturn, today's estimate for each year."),
+          soFar ? markedItem({ kind: "hollow", colour: CHART_COLOURS.ink }, `Hollow point: ${soFar.label}.`) : null,
+          markedItem({ kind: "line", colour: CHART_COLOURS.brand }, `Teal line: the latest forecast, ${latest.label}. Grey dashed lines: earlier forecasts; the slider highlights one.`),
           startWords,
           clipped ? `The scale leaves out the extremes of ${pandemicWords}: a triangle on the edge marks a line that runs off it.` : null,
         ].filter(Boolean),

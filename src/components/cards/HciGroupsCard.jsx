@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import ChartCard from "../ChartCard";
 import ControlBar from "../ControlBar";
+import { markedItem } from "../InfoSections";
 import ViewToggle from "../ViewToggle";
 import InfoTip from "../InfoTip";
 import LegendBox from "../legend/LegendBox";
@@ -213,7 +214,7 @@ export default function HciGroupsCard({ card }) {
           view === "time" ? `The shaded years are the ${baselineLabel()} average period the heat maps compare against.` : "Each dot is a group's rate; its stem runs from the all-households line.",
           view === "time" ? null : "A dot is light red above all households and light blue below. The colour marks distance only, not good or bad.",
           view === "time" ? null : "The two vertical lines mark all households and CPI for the same month. The highest and lowest groups shown are marked.",
-          provisional ? "“P” marks provisional figures, which ONS may revise." : null,
+          provisional ? markedItem(<span className="row-badge">P</span>, "“P” marks provisional figures, which ONS may revise.") : null,
         ],
         how: [
           "Difference from all households: the group's rate minus all households' rate, in percentage points.",
