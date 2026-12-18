@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Bar, BarChart, CartesianGrid, Cell, ReferenceLine, ResponsiveContainer, XAxis, YAxis } from "recharts";
 import ChartCard from "../ChartCard";
 import ViewToggle from "../ViewToggle";
+import { Segmented } from "../ControlBar";
 import LegendBox from "../legend/LegendBox";
 import { ChartRows, HistoryChart, lineAxis } from "../charts/HistoryChart";
 import { Tooltip } from "../ViewportTooltip";
@@ -9,7 +10,8 @@ import { TOOLTIP_PROPS } from "../ChartTooltip";
 import CardState from "./CardState";
 import FigureCard from "./FigureCard";
 import TitleIcon from "../TitleIcon";
-import { Answer, Breakdown, MoneyRows, NextStrip, Part, Steps } from "./households/Answer";
+import { Answer, Breakdown, Part, StatusTag, Steps } from "./households/Answer";
+import { AddsUpBar, ChangeBars, DataTag, FrozenBars, NotKnownYet, PairedBars, QuarterLine, SizeAxis, SizeColumns, SwatchKey, Waterfall } from "./households/UsVisuals";
 import { FamilyFacts } from "./households/HouseholdVisuals";
 import { familyFacts, frozenRows, usFamilyRows } from "./households/householdData";
 import { listText } from "./hci/hciData";
@@ -118,13 +120,28 @@ export const ssiRows = (rows = []) =>
     return { key: r.label, icon, label, from, to, change: to - from, about: r.published !== true, source: r.source ?? null, href: r.source_url ?? null };
   });
 
+/** "2025-07" to "2025-09" as the months of a July-September quarter. */
+const quarter = (year) => ({ from: `${year}-07`, to: `${year}-09` });
+
 /**
- * The cost-of-living adjustment for next January: the rise, the two CPI-W
- * averages it is worked out from, what it means for SSI's maximum payments,
- * and when the one after it will be known.
+ * The CPI-W months the strip draws: from January of the COLA's base year
+ * to the latest, gaps kept as gaps.
+ */
+export function cpiWPoints(series, baseYear) {
+  const obs = (series?.observations ?? []).filter((o) => o.period >= `${baseYear}-01` && o.value != null);
+  return obs.length ? fillPeriods(obs.map((o) => ({ period: o.period, value: o.value }))) : [];
+}
+
+const useCpiW = () => useDataFile("series/cpi_w.json", parseJson);
+
+/**
+ * The cost-of-living adjustment for next January: the rise and its status
+ * beside what it means for SSI's maximum payments, then the CPI-W months
+ * it is worked out from, and when the one after it will be known.
  */
 export function ColaNow({ card }) {
   const file = useHouseholds();
+  const cpiW = useCpiW();
   const ss = file.rows?.social_security;
   const now = ss?.current;
   if (!now?.cola_percent && now?.cola_percent !== 0) return wait(card, file);
@@ -134,6 +151,8 @@ export function ColaNow({ card }) {
   // SSA's own notice, where the data gives it
   const announced = ssi.find((r) => r.source && !r.about);
   const status = COLA_STATUS[now.state];
+  const points = cpiWPoints(cpiW.rows, now.base_year);
+  const quarters = [now.base_year, now.year - 1].map((y) => ({ key: String(y), ...quarter(y), label: `Jul-Sep ${y}` }));
   const csv = () =>
     buildChartCsv({
       title: card.title,
@@ -161,6 +180,10 @@ export function ColaNow({ card }) {
       dates={{ text: `Data through September ${now.year - 1}`, series: [] }}
       info={{
         shows: "The cost-of-living adjustment (COLA) to Social Security and SSI benefits for next January, its two inputs and the SSI payments it sets.",
+        read: [
+          ssi.length ? `Each pair of bars is SSI's maximum federal payment a month in ${ss.ssi.year_before} (grey) and ${ss.ssi.year} (teal), from zero on one scale.` : null,
+          points.length ? "The line is CPI-W each month; the shaded months are the two July-September quarters the COLA compares." : null,
+        ],
         how: [
           ss.rule,
           now.state_note,
@@ -176,31 +199,66 @@ export function ColaNow({ card }) {
         sources: [...(announced ? [{ label: announced.source, href: announced.href }] : []), BLS_CPIW, SSA_COLA, peSource(file.rows)],
       }}
     >
-      <Answer value={pct(now.cola_percent)} status={status && { ...status, href: now.state === "announced" ? now.source_url ?? announced?.href : undefined }}>
-        Social Security and SSI payments rise from January {now.year}
-      </Answer>
-      <Part title="How it's worked out" icon="calculator" note="average CPI-W, the price index for wage earners">
-        <Steps
-          steps={[
-            { key: "base", icon: "calendar", label: `July to September ${now.base_year}`, value: now.base_average.toFixed(3) },
-            { key: "q3", icon: "calendar", label: `July to September ${now.year - 1}`, value: now.q3_average.toFixed(3) },
-            { key: "cola", icon: "trend", label: "Rise, to the nearest 0.1%", value: formatValue(now.cola_percent, "percent", { plus: true }), result: true },
-          ]}
-        />
-      </Part>
-      {ssi.length > 0 && (
-        <Part title="What it means in dollars" icon="banknote" note="SSI maximum federal payment, a month">
-          <MoneyRows
-            years={[ss.ssi.year_before, ss.ssi.year]}
-            rows={ssi.map((r) => ({ ...r, from: dollars(r.from), to: `${r.about ? "about " : ""}${dollars(r.to)}`, change: `${r.about ? "about " : ""}${signedDollars(r.change)} a month` }))}
+      <div className="cola-grid">
+        <div className="cola-lead">
+          <span className="answer-value">{pct(now.cola_percent)}</span>
+          <p className="cola-lead-text">Social Security and SSI payments rise from January {now.year}.</p>
+          {status && (
+            <StatusTag kind={status.kind} href={now.state === "announced" ? now.source_url ?? announced?.href : undefined}>
+              {status.text}
+            </StatusTag>
+          )}
+          {next && (
+            <NotKnownYet title={`January ${next.year}: ${(COLA_STATUS[next.state] ?? COLA_STATUS.inputs_pending).text.toLowerCase()}.`}>
+              It depends on CPI-W for July to September {next.q3_year}; the last of the three comes out in October {next.q3_year}.
+            </NotKnownYet>
+          )}
+        </div>
+        {ssi.length > 0 && (
+          <section className="cola-money">
+            <h4 className="answer-part-title">
+              <TitleIcon name="banknote" size={15} className="answer-part-icon" />
+              What it means in dollars
+              <span className="answer-part-note">SSI maximum federal payment, a month</span>
+            </h4>
+            <PairedBars
+              years={[String(ss.ssi.year_before), String(ss.ssi.year)]}
+              rows={ssi.map((r) => ({
+                key: r.key,
+                icon: r.icon,
+                label: r.label,
+                from: r.from,
+                to: r.to,
+                fromText: dollars(r.from),
+                toText: `${r.about ? "about " : ""}${dollars(r.to)}`,
+                changeText: `${r.about ? "about " : ""}${signedDollars(r.change)}`,
+                unit: "a month",
+              }))}
+            />
+          </section>
+        )}
+        <section className="answer-part cola-how">
+          <h4 className="answer-part-title">
+            <TitleIcon name="calculator" size={15} className="answer-part-icon" />
+            How it&apos;s worked out
+            <span className="answer-part-note">average CPI-W, the price index for wage earners, in the two shaded quarters</span>
+          </h4>
+          {points.length > 0 && (
+            <QuarterLine
+              points={points}
+              quarters={quarters}
+              label={`CPI-W each month from January ${now.base_year} to ${formatPeriod(points.at(-1).period)}, with July to September ${now.base_year} and ${now.year - 1} shaded`}
+            />
+          )}
+          <Steps
+            steps={[
+              { key: "base", icon: "calendar", label: `July to September ${now.base_year}`, value: now.base_average.toFixed(3) },
+              { key: "q3", icon: "calendar", label: `July to September ${now.year - 1}`, value: now.q3_average.toFixed(3) },
+              { key: "cola", icon: "trend", label: "Rise, to the nearest 0.1%", value: formatValue(now.cola_percent, "percent", { plus: true }), result: true },
+            ]}
           />
-        </Part>
-      )}
-      {next && (
-        <NextStrip title={`January ${next.year}`} status={COLA_STATUS[next.state] ?? COLA_STATUS.inputs_pending}>
-          It depends on CPI-W for July to September {next.q3_year}. The last of the three comes out in October {next.q3_year}.
-        </NextStrip>
-      )}
+        </section>
+      </div>
     </FigureCard>
   );
 }
@@ -342,7 +400,6 @@ export function IrsIndexing({ card }) {
   if (!irs?.rows?.length) return wait(card, file);
   const [a, b] = irs.years;
   const rows = irs.rows.map((r) => ({ ...r, change: r[b] - r[a], pct: r[a] ? ((r[b] - r[a]) / r[a]) * 100 : null }));
-  const sd = rows.find((r) => /standard deduction, single/i.test(r.label)) ?? rows[0];
   // The data says whether next year's amounts are the IRS's own
   const status = irs.published === true ? { kind: "done", text: "Published by the IRS", href: irs.source_url } : { kind: "projected", text: "PolicyEngine values" };
   const csv = () =>
@@ -364,31 +421,42 @@ export function IrsIndexing({ card }) {
       title={card.title}
       icon={card.icon}
       download={{ filename: card.id, csv }}
-      dates={{ text: `Data through ${b} amounts`, series: [] }}
+      dates={{ text: `Amounts for ${b}`, series: [] }}
+      foot={<DataTag text={`Amounts for ${b}`} />}
       info={{
         shows: card.line,
+        read: [`Each bar is an amount's change from ${a} to ${b} in percent, from zero on one scale; its two amounts are beside it.`],
         how: [irs.rule],
         caveats: [irs.note],
         sources: [{ label: irs.source ?? "IRS, inflation adjustments (Revenue Procedures)", href: irs.source_url ?? "https://www.irs.gov/newsroom" }, peSource(file.rows)],
       }}
     >
       <div className="chart-plot figure-card-plot">
-        <Answer value={dollars(sd[b])} status={status}>
-          {sd.label.toLowerCase()}, in {b}: {signedDollars(sd.change)} on {a}
-        </Answer>
-        <Part title="Each amount" icon="receipt" note="$ a year">
-          <MoneyRows
-            years={[a, b]}
-            rows={rows.map((r) => ({
-              key: r.label,
-              icon: IRS_ICONS.find(([pattern]) => pattern.test(r.label))?.[1] ?? "receipt",
-              label: r.label,
-              from: dollars(r[a]),
-              to: dollars(r[b]),
-              change: `${signedDollars(r.change)}${r.pct == null ? "" : ` · ${formatValue(r.pct, "percent", { plus: true })}`}`,
-            }))}
-          />
-        </Part>
+        <p className="us-status-line">
+          <span>
+            Change from {a} to {b}, $ a year
+          </span>
+          <StatusTag kind={status.kind} href={status.href}>
+            {status.text}
+          </StatusTag>
+        </p>
+        <ChangeBars
+          rows={rows.map((r) => ({
+            key: r.label,
+            icon: IRS_ICONS.find(([pattern]) => pattern.test(r.label))?.[1] ?? "receipt",
+            label: r.label,
+            sub: (
+              <>
+                <span className="us-nowrap">
+                  {a} {dollars(r[a])} → {b} <strong>{dollars(r[b])}</strong>
+                </span>{" "}
+                <span className="us-nowrap">· {signedDollars(r.change)}</span>
+              </>
+            ),
+            pct: r.pct,
+            pctText: r.pct == null ? "—" : formatValue(r.pct, "percent", { plus: true }),
+          }))}
+        />
       </div>
     </ChartCard>
   );
@@ -397,31 +465,18 @@ export function IrsIndexing({ card }) {
 const PEOPLE_DEFAULT = 4;
 const peopleText = (n) => `${n} ${n === 1 ? "person" : "people"}`;
 
-/** One household size from those the data has, as a row of buttons. */
-function SizePicker({ sizes, value, onChange }) {
-  const move = (event) => {
-    const step = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[event.key];
-    if (!step) return;
-    event.preventDefault();
-    const next = sizes[(sizes.indexOf(value) + step + sizes.length) % sizes.length];
-    onChange(next);
-    event.currentTarget.querySelector(`[data-size="${next}"]`)?.focus();
-  };
-  return (
-    <div className="size-picker" data-export="skip">
-      <span id="household-size-label">People in the household</span>
-      <span className="size-picker-options" role="radiogroup" aria-labelledby="household-size-label" onKeyDown={move}>
-        {sizes.map((n) => (
-          <button key={n} type="button" role="radio" data-size={n} aria-checked={n === value} tabIndex={n === value ? 0 : -1} onClick={() => onChange(n)}>
-            {n}
-          </button>
-        ))}
-      </span>
-    </div>
-  );
-}
+/**
+ * "Pennsylvania Department of Human Services, SNAP maximum ..." ->
+ * "Pennsylvania DHS": the publisher before the first comma, a department's
+ * name as its initials.
+ */
+export const agencyShort = (source) =>
+  String(source ?? "")
+    .split(",")[0]
+    .replace(/Department of ((?:[A-Z][a-z]+\s?)+)/, (_, words) => `D${words.trim().split(/\s+/).map((w) => w[0]).join("")}`)
+    .trim();
 
-/** SNAP maximum allotments and the HHS poverty guidelines, for a chosen household size. */
+/** SNAP maximum allotments over household sizes, and the HHS poverty guidelines on the same sizes, one size chosen. */
 export function SnapAndPoverty({ card }) {
   const file = useHouseholds();
   const [view, setView] = useState("chart");
@@ -441,6 +496,9 @@ export function SnapAndPoverty({ card }) {
   });
   const row = rows.find((r) => r.size === chosen) ?? rows[0];
   const anyProjected = rows.some((r) => r.projected);
+  const published = rows.find((r) => r.published && r.source);
+  const dateText = [snap?.rows?.length ? `SNAP for fiscal year ${fyB}` : null, pg?.year ? `poverty guideline for ${pg.year}` : null].filter(Boolean).join(", ");
+  const snapTag = row.projected ? { kind: "projected", text: "Projected" } : row.published ? { kind: "done", text: row.source ? `Published (${agencyShort(row.source)})` : "Published", href: row.href } : null;
   const csv = () =>
     buildChartCsv({
       title: card.title,
@@ -461,48 +519,105 @@ export function SnapAndPoverty({ card }) {
       icon={card.icon}
       viewToggle={<ViewToggle value={view} onChange={setView} name={card.title} />}
       download={{ filename: card.id, csv }}
-      dates={{ text: `Data through FY${fyB} and ${pg?.year ?? ""}`, series: [] }}
+      dates={{ text: dateText, series: [] }}
+      foot={<DataTag text={dateText} />}
       info={{
         shows: card.line,
+        read: [
+          `Each group of bars is one household size: SNAP's maximum a month in fiscal year ${fyA} (grey) and ${fyB} (teal), and below it the ${pg?.year ?? ""} poverty guideline a year, each from zero on its own scale. The chosen size is shaded.`,
+          "The poverty guideline is a year's income before tax; many programs set their income limits as a share of it.",
+        ],
         how: [snap?.rule, pg?.next_year_projection?.rule, pg?.next_year_projection?.note ? `${pg.next_year_projection.year}: ${pg.next_year_projection.note}` : null],
         caveats: [
           anyProjected ? "Projected SNAP amounts are policyengine-us's; USDA's published figure may differ." : null,
           snap?.note,
           `Poverty guidelines for the ${pg?.region ?? "48 contiguous states and DC"}; Alaska and Hawaii have their own.`,
         ],
-        sources: [...(row.source ? [{ label: row.source, href: row.href }] : []), peSource(file.rows), { label: pg?.source ?? "HHS ASPE poverty guidelines", href: "https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines" }],
+        sources: [
+          ...(published
+            ? [
+                {
+                  label: `${published.source}. These are USDA's national maximums for the 48 states and DC, as a state agency lists them for every household size; the tracker reads them there because USDA's own pages cannot be read automatically.`,
+                  href: published.href,
+                },
+              ]
+            : []),
+          peSource(file.rows),
+          { label: pg?.source ?? "HHS ASPE poverty guidelines", href: "https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines" },
+        ],
       }}
     >
       {view === "table" ? (
-        <>
-          <Table
-            rows={rows}
-            caption={card.title}
-            columns={[
-              { key: "size", label: "People", text: true },
-              { key: "a", label: `SNAP FY${fyA}, a month`, format: (v) => dollars(v) },
-              { key: "b", label: `SNAP FY${fyB}, a month`, format: (v, r) => `${dollars(v)}${r.projected ? "*" : ""}` },
-              { key: "pg", label: `Poverty guideline ${pg?.year ?? ""}, a year`, format: (v) => dollars(v) },
-            ]}
-          />
-          {anyProjected && <p className="hci-note">* Projected by policyengine-us.</p>}
-        </>
+        <Table
+          rows={rows}
+          caption={card.title}
+          columns={[
+            { key: "size", label: "People", text: true },
+            { key: "a", label: `SNAP FY${fyA}, a month`, format: (v) => dollars(v) },
+            { key: "b", label: `SNAP FY${fyB}, a month`, format: (v, r) => `${dollars(v)}${r.projected ? " (projected)" : ""}` },
+            { key: "pg", label: `Poverty guideline ${pg?.year ?? ""}, a year`, format: (v) => dollars(v) },
+          ]}
+        />
       ) : (
         <div className="chart-plot figure-card-plot">
-          <SizePicker sizes={sizes} value={row.size} onChange={setChosen} />
-          {row.b != null && (
-            <Part title="SNAP maximum" icon="cart" note={`a month, ${peopleText(row.size)}`}>
-              <Answer value={dollars(row.b)} status={row.projected ? { kind: "projected", text: "Projected" } : row.published ? { kind: "done", text: "Published amount", href: row.href } : null}>
-                a month in FY{fyB}
-                {row.a != null && `, ${signedDollars(Math.round(row.b) - Math.round(row.a))} on FY${fyA}'s ${dollars(row.a)}`}
-              </Answer>
-            </Part>
+          {snap?.rows?.length > 0 && (
+            <section className="size-panel">
+              <div className="size-panel-head">
+                <h4 className="answer-part-title">
+                  <TitleIcon name="cart" size={15} className="answer-part-icon" />
+                  SNAP maximum
+                  <span className="answer-part-note">$ a month</span>
+                </h4>
+                {snapTag && (
+                  <StatusTag kind={snapTag.kind} href={snapTag.href}>
+                    {snapTag.text}
+                  </StatusTag>
+                )}
+              </div>
+              <p className="size-readout">
+                {peopleText(row.size)}: <strong>{dollars(row.b)}</strong> a month in FY{fyB}
+                {row.a != null && row.b != null && `, ${signedDollars(Math.round(row.b) - Math.round(row.a))} on FY${fyA}'s ${dollars(row.a)}`}
+              </p>
+              <SizeColumns
+                sizes={sizes}
+                chosen={row.size}
+                onChoose={setChosen}
+                label={`SNAP maximum a month by household size, fiscal years ${fyA} and ${fyB}`}
+                series={[
+                  { key: "a", kind: "before", values: new Map(rows.map((r) => [r.size, r.a])) },
+                  { key: "b", kind: "after", values: new Map(rows.map((r) => [r.size, r.b])) },
+                ]}
+              />
+              <SwatchKey
+                items={[
+                  { key: "a", kind: "before", label: `FY${fyA}` },
+                  { key: "b", kind: "after", label: `FY${fyB}` },
+                ]}
+              />
+            </section>
           )}
-          {row.pg != null && (
-            <Part title={`${pg.year} poverty guideline`} icon="scale" note={`a year, ${peopleText(row.size)}`}>
-              <Answer value={dollars(row.pg)}>a year of income, before tax. Many programs set their limits as a share of it</Answer>
-            </Part>
+          {pg?.rows?.length > 0 && (
+            <section className="size-panel is-short">
+              <div className="size-panel-head">
+                <h4 className="answer-part-title">
+                  <TitleIcon name="scale" size={15} className="answer-part-icon" />
+                  {pg.year} poverty guideline
+                  <span className="answer-part-note">$ a year of income, before tax</span>
+                </h4>
+              </div>
+              <p className="size-readout">
+                {peopleText(row.size)}: <strong>{dollars(row.pg)}</strong> a year
+              </p>
+              <SizeColumns
+                sizes={sizes}
+                chosen={row.size}
+                onChoose={setChosen}
+                label={`Poverty guideline a year by household size, ${pg.year}`}
+                series={[{ key: "pg", kind: "guideline", values: new Map(rows.map((r) => [r.size, r.pg])) }]}
+              />
+            </section>
           )}
+          <SizeAxis sizes={sizes} value={row.size} onChange={setChosen} />
         </div>
       )}
     </ChartCard>
@@ -585,14 +700,27 @@ export function ChainedCpi({ card }) {
   );
 }
 
-/** The Columbus family's net income this year and next, line by line, from policyengine-us. */
+/**
+ * The steps from one year's net income to the next: the family's lines
+ * (not the credits inside the federal tax, nor the total) whose whole-dollar
+ * amount changes, in their order.
+ */
+export const familySteps = (rows) =>
+  rows.filter((r) => !r.of && !r.total && Math.round(r.to) - Math.round(r.from) !== 0).map((r) => ({ key: r.key, icon: r.icon, label: r.label, change: Math.round(r.to) - Math.round(r.from) }));
+
+/** The Columbus family's net income this year and next: the change, the lines that make it, and what next year's adds up from. */
 export function UsExampleFamily({ card }) {
   const file = useHouseholds();
+  const [view, setView] = useState("chart");
   const fam = file.rows?.example_family;
   const rows = fam?.rows?.length ? usFamilyRows(fam) : [];
   if (!rows.length) return wait(card, file);
   const years = fam.years.map(String);
   const net = rows.at(-1);
+  const netChange = Math.round(net.to) - Math.round(net.from);
+  const steps = familySteps(rows);
+  const parts = rows.filter((r) => !r.of && !r.total && Math.round(r.to) !== 0).map((r) => ({ key: r.key, label: r.label, value: Math.round(r.to) }));
+  const dateText = `Rules for ${years[0]} and ${years[1]}`;
   const csv = () =>
     buildChartCsv({
       title: card.title,
@@ -612,38 +740,71 @@ export function UsExampleFamily({ card }) {
       id={card.id}
       title={card.title}
       icon={card.icon}
+      viewToggle={<ViewToggle value={view} onChange={setView} name={card.title} />}
       download={{ filename: card.id, csv }}
-      dates={{ text: `Data through ${years[1]} rules`, series: [] }}
+      dates={{ text: dateText, series: [] }}
+      foot={<DataTag text={dateText} />}
       info={{
         shows: `What one example family pays and gets this year and next: ${fam.label}.`,
-        read: ["Amounts the family receives are positive and amounts it pays are negative, so the lines add up to net income. The indented credits are already counted in the line above them."],
+        read: [
+          `The first bars are the lines whose amount changes from ${years[0]} to ${years[1]}, each starting where the last ended, from zero; the last bar is their total, the change in net income. Both are on one scale from zero, so nothing is cut off.`,
+          `The single bar is the family's ${years[1]} net income: what it receives side by side, what it pays faded over the end, and net income marked where the two leave it.`,
+          "The table has every line in both years, including those that are $0 or do not change. Amounts the family receives are positive and amounts it pays are negative, so the lines add up to net income. The indented credits are already counted in the line above them.",
+        ],
         how: ["PolicyEngine US calculates each amount for the family under each year's rules, with the same earnings both years, so the change is the rules' alone. Amounts are $ a year, rounded to whole dollars."],
         caveats: [fam.note, "The family is an example; other families' changes differ."],
         sources: [peSource(file.rows)],
       }}
     >
-      <div className="chart-plot family-plot">
-        <FamilyFacts facts={familyFacts(fam.label)} />
-        <Answer value={signedDollars(net.to - net.from)}>
-          a year in net income: {dollars(net.from)} in {years[0]}, {dollars(net.to)} in {years[1]}
-        </Answer>
-        <Breakdown rows={rows} years={years} money={(v) => dollars(Math.round(v))} signed={signedDollars} unit="$ a year" />
-      </div>
+      {view === "table" ? (
+        <div className="chart-plot">
+          <Breakdown rows={rows} years={years} money={(v) => dollars(Math.round(v))} signed={signedDollars} unit="$ a year" />
+        </div>
+      ) : (
+        <div className="chart-plot family-plot">
+          <FamilyFacts facts={familyFacts(fam.label)} />
+          <Answer value={signedDollars(netChange)}>
+            a year in net income: {dollars(net.from)} in {years[0]}, {dollars(net.to)} in {years[1]}
+          </Answer>
+          {steps.length > 0 && (
+            <Part title="What changes" icon="bars" note={`$ a year, ${years[1]} against ${years[0]}`}>
+              <Waterfall steps={steps} total={{ label: "Net income", change: netChange }} signed={signedDollars} />
+            </Part>
+          )}
+          <Part title={`How ${years[1]}'s net income adds up`} icon="wallet" note="$ a year">
+            <AddsUpBar
+              parts={parts}
+              total={{ label: "Net income", value: Math.round(net.to) }}
+              money={dollars}
+              label={`${years[1]}: ${parts.map((p) => `${p.label} ${signedDollars(p.value)}`).join(", ")}; net income ${dollars(net.to)}`}
+            />
+          </Part>
+        </div>
+      )}
     </ChartCard>
   );
 }
 
-/** "average of 2025-12 to 2026-11" → "Prices through November 2026 (12-month average)". */
+/** "average of 2025-12 to 2026-11" → "Data through November 2026": the prices' last month. */
 function pricesThrough(latest) {
   const end = String(latest ?? "").match(/(\d{4}-\d{2})\s*$/);
-  return end ? `Prices through ${formatPeriod(end[1])} (12-month average)` : `Prices through ${latest ?? ""}`;
+  return end ? `Data through ${formatPeriod(end[1])}` : null;
 }
+
+/** A dollar amount to 3 significant figures, for "about": 12,345.6 → 12,300; 9.876 → 9.88. */
+export const threeFigures = (v) => (v == null || !Number.isFinite(v) ? v : Number(v.toPrecision(3)));
+
+const FILINGS = [
+  { value: "single", label: "Single" },
+  { value: "joint", label: "Joint" },
+];
 
 /** Each amount the law fixed in dollars: what it is, what it would be had it risen with CPI-U, and the value lost. */
 export function FrozenThresholds({ card }) {
   const file = useFrozen();
   const d = file.rows;
   const [view, setView] = useState("chart");
+  const [filing, setFiling] = useState("single");
   if (!d?.thresholds?.length) return wait(card, file);
   const rows = d.thresholds.flatMap((t) =>
     t.amounts.map((x) => ({
@@ -662,6 +823,15 @@ export function FrozenThresholds({ card }) {
   const lead = tax[0] ?? wage[0];
   const first = lead.amounts[0];
   const money = (v, r) => dollars(v, r.nominal < 100 ? 2 : 0);
+  const about = (v, r) => `about ${money(threeFigures(v), r)}`;
+  const byFiling = (r) => r.amounts.find((x) => x.filing === filing) ?? r.amounts.find((x) => x.filing === "all") ?? r.amounts[0];
+  const hasFilings = d.thresholds.some((t) => t.amounts.some((x) => x.filing === "single" || x.filing === "joint"));
+  const barRows = (list) =>
+    list.map((r) => {
+      const x = byFiling(r);
+      return { key: r.id, icon: r.icon, name: r.name, since: r.since, law: money(x.nominal, x), kept: about(x.indexed, x), left: 100 - r.loss, lostText: `${pct(r.loss, 0)} lost` };
+    });
+  const through = pricesThrough(d.prices?.latest);
   const csv = () =>
     buildChartCsv({
       title: card.title,
@@ -682,12 +852,22 @@ export function FrozenThresholds({ card }) {
       id={card.id}
       title={card.title}
       icon={card.icon}
+      summary="The law sets these amounts in dollars and does not raise them with prices. As prices rise, each is worth less, so a tax threshold reaches people whose incomes have only kept up with prices."
       viewToggle={<ViewToggle value={view} onChange={setView} name={card.title} />}
+      controls={
+        view === "chart" && hasFilings ? (
+          <Segmented group={{ label: "Filing", value: filing, onChange: setFiling, options: FILINGS }} inSummary={false} />
+        ) : null
+      }
       download={{ filename: card.id, csv }}
-      dates={{ text: pricesThrough(d.prices?.latest), series: ["cpi"] }}
+      dates={{ text: through, series: ["cpi"] }}
       info={{
         shows: card.line,
-        read: ["Each bar is the share of an amount's value that price rises have taken since it was set. A tax threshold that stays fixed applies to more people as incomes rise with prices, without any change in the law."],
+        read: [
+          "Each bar's full length is what the amount would be had it risen with prices since it was set; the filled part is the amount the law still sets, the value left. A tax threshold that stays fixed applies to more people as incomes rise with prices, without any change in the law.",
+          hasFilings ? "Single and Joint switch the amounts for single filers and married couples filing jointly; the share lost is the same for both. An amount with one figure for everyone shows under either." : null,
+          "The amounts had they kept up are rounded to 3 significant figures, so they read “about”; the table and the CSV have them exact.",
+        ],
         how: [`Prices: ${d.prices?.measure}, ${d.prices?.latest} against the ${d.prices?.set_year_basis}.`, "The minimum wage is not a tax threshold, but it is the other large dollar amount the law leaves fixed, so it is shown for comparison."],
         caveats: ["Most federal tax amounts rise with chained CPI-U each year; these do not.", d.counts?.status !== "ok" ? "How many more people these fixed amounts reach is not estimated yet." : null],
         sources: [{ label: "BLS, CPI-U (CUUR0000SA0)", href: "https://www.bls.gov/cpi/" }, { label: "US Code, title 26 (Internal Revenue Code)", href: "https://www.law.cornell.edu/uscode/text/26" }],
@@ -708,48 +888,41 @@ export function FrozenThresholds({ card }) {
       ) : (
         <div className="chart-plot figure-card-plot">
           <Answer value={money(first.nominal, first)}>
-            {lead.name[0].toLowerCase() + lead.name.slice(1)}, unchanged since {lead.since}. Had the amount kept up with prices, it would be about {money(first.indexed, first)}
+            {lead.name[0].toLowerCase() + lead.name.slice(1)}, unchanged since {lead.since}. Had the amount kept up with prices, it would be {about(first.indexed, first)}
           </Answer>
-          <Part title="Tax amounts fixed in dollars" icon="calculator" note="share of their value lost to inflation">
-            <FrozenList rows={tax} money={money} />
-          </Part>
-          {wage.length > 0 && (
-            <Part title="Also fixed in dollars" icon="briefcase" note="not a tax amount">
-              <FrozenList rows={wage} money={money} />
-            </Part>
-          )}
+          <FrozenBars
+            headings={{ name: hasFilings ? `Limit; amounts for ${filing === "joint" ? "married couples filing jointly" : "single filers"} where they differ` : "Limit", law: "By law", kept: "Had it kept up with prices", lost: "Value left (filled) and lost", lostShort: "Lost" }}
+            groups={[
+              {
+                key: "tax",
+                title: (
+                  <h4 className="answer-part-title">
+                    <TitleIcon name="calculator" size={15} className="answer-part-icon" />
+                    Tax amounts fixed in dollars
+                  </h4>
+                ),
+                rows: barRows(tax),
+              },
+              ...(wage.length
+                ? [
+                    {
+                      key: "wage",
+                      title: (
+                        <h4 className="answer-part-title">
+                          <TitleIcon name="briefcase" size={15} className="answer-part-icon" />
+                          Also fixed in dollars
+                          <span className="answer-part-note">not a tax amount</span>
+                        </h4>
+                      ),
+                      rows: barRows(wage),
+                    },
+                  ]
+                : []),
+            ]}
+          />
         </div>
       )}
     </ChartCard>
-  );
-}
-
-/** Rows of frozen amounts: the law's figure, the figure prices would make it, and the share lost as a bar. */
-function FrozenList({ rows, money }) {
-  const filing = { single: "Single", joint: "Joint" };
-  return (
-    <ul className="frozen-rows">
-      {rows.map((r) => (
-        <li key={r.id}>
-          <TitleIcon name={r.icon} size={18} className="money-rows-icon" />
-          <span className="frozen-name">
-            {r.name} <span className="frozen-since">since {r.since}</span>
-            {r.amounts.map((x) => (
-              <span key={x.filing} className="frozen-amounts">
-                {filing[x.filing] ? `${filing[x.filing]}: ` : ""}
-                <strong>{money(x.nominal, x)}</strong> by law, about <strong>{money(x.indexed, x)}</strong> had it kept up
-              </span>
-            ))}
-          </span>
-          <span className="frozen-mark">
-            <span className="frozen-track" aria-hidden="true">
-              <span className="frozen-fill" style={{ width: `${r.loss}%` }} />
-            </span>
-            <span className="frozen-loss">{pct(r.loss, 0)} lost</span>
-          </span>
-        </li>
-      ))}
-    </ul>
   );
 }
 

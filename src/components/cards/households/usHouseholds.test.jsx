@@ -1,8 +1,8 @@
-/** The US Households cards, from figures made up for the test: statuses and "about" follow the data's fields. */
+/** The US Households cards, from the published files (public/data/us): statuses, "about" and the date tags follow the data's fields. */
 import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it } from "vitest";
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
-import { ColaNow, FrozenCounts, FrozenThresholds, IrsIndexing, SnapAndPoverty, UsExampleFamily } from "../UsHouseholdCards";
+import { agencyShort, ColaNow, cpiWPoints, familySteps, FrozenCounts, FrozenThresholds, IrsIndexing, SnapAndPoverty, threeFigures, UsExampleFamily } from "../UsHouseholdCards";
 import { addsUp, familyFacts, usFamilyRows } from "./householdData";
 import { serveFixtures, stopServing } from "../../../test/fixtureFetch";
 
@@ -21,56 +21,122 @@ afterEach(() => {
   stopServing();
 });
 
-const cola = (state, published) => ({
+// The published files, so no amount is written here
+const HH = JSON.parse(readFileSync("public/data/us/households.json", "utf8"));
+const CPI_W = JSON.parse(readFileSync("public/data/us/series/cpi_w.json", "utf8"));
+const usd = (v) => `$${Math.round(v).toLocaleString("en-US")}`;
+const plusUsd = (v) => `+${usd(v)}`;
+
+const withCola = (state, published) => ({
+  ...HH,
   social_security: {
-    current: { year: 2031, cola_percent: 2.5, q3_average: 205, base_average: 200, base_year: 2029, state },
-    next: { year: 2032, q3_year: 2031, state: "inputs_pending", latest_readings: { months: ["2030-09", "2030-10"], implied_cola_percent: 0.4 } },
-    ssi: { year_before: 2030, year: 2031, rows: [{ label: "Individual, monthly", before: 1000, after_approx: 1025.4, published, source: "Notice", source_url: "https://example.org/notice" }] },
+    ...HH.social_security,
+    current: { ...HH.social_security.current, state },
+    ssi: { ...HH.social_security.ssi, rows: HH.social_security.ssi.rows.map((r) => ({ ...r, published })) },
   },
 });
 
 describe("next January's COLA", () => {
-  it("says announced only when the data does, and links the notice", async () => {
-    await show(<ColaNow card={card} />, cola("announced", true));
-    expect(document.querySelector(".answer")).toHaveTextContent(/^2\.5% Social Security and SSI payments rise from January 2031/);
-    expect(screen.getByRole("link", { name: /Announced by SSA/ })).toHaveAttribute("href", "https://example.org/notice");
-    const row = document.querySelector(".money-rows");
-    expect(row).toHaveTextContent(/One person.*\$1,000.*\$1,025.*\+\$25 a month/);
-    expect(row).not.toHaveTextContent("about");
+  const ss = HH.social_security;
+  const [single, couple] = ss.ssi.rows;
+
+  it("leads with the rise and its status, links SSA's notice, and pairs the SSI amounts", async () => {
+    await show(<ColaNow card={card} />, withCola("announced", true));
+    expect(document.querySelector(".cola-lead")).toHaveTextContent(`${ss.current.cola_percent.toFixed(1)}%Social Security and SSI payments rise from January ${ss.current.year}.`);
+    expect(screen.getByRole("link", { name: /Announced by SSA/ })).toHaveAttribute("href", ss.current.source_url ?? single.source_url);
+    const panels = [...document.querySelectorAll(".paired-bars > li")];
+    expect(panels).toHaveLength(2);
+    expect(panels[0]).toHaveTextContent(`One person${plusUsd(single.after_approx - single.before)} a month${ss.ssi.year_before}${usd(single.before)}${ss.ssi.year}${usd(single.after_approx)}`);
+    expect(panels[1]).toHaveTextContent(`A couple${plusUsd(couple.after_approx - couple.before)} a month`);
+    expect(document.querySelector(".paired-bars")).not.toHaveTextContent("about");
+    // Zero-based, one scale: the couple's new amount is the full bar
+    const fills = [...document.querySelectorAll(".paired-bars-fill")].map((f) => parseFloat(f.style.width));
+    expect(fills.at(-1)).toBe(100);
+    expect(fills[0]).toBeCloseTo((single.before / couple.after_approx) * 100, 5);
   });
 
-  it("marks a worked-out rise and its approximate amounts, and keeps the part-year reading off the card", async () => {
-    await show(<ColaNow card={card} />, cola("input_known", undefined));
+  it("marks a worked-out rise and its approximate amounts, says what is not known yet, and keeps the part-year reading off the card", async () => {
+    await show(<ColaNow card={card} />, withCola("input_known", undefined));
     expect(screen.getByText("Set by published CPI-W")).toBeInTheDocument();
     expect(screen.queryByText(/Announced/)).toBeNull();
-    expect(document.querySelector(".money-rows")).toHaveTextContent(/about \$1,025.*about \+\$25 a month/);
-    expect(document.querySelector(".next-strip")).toHaveTextContent("January 2032Not known yet");
-    expect(document.body.textContent).not.toContain("0.4%");
+    expect(document.querySelector(".paired-bars")).toHaveTextContent(`about ${plusUsd(single.after_approx - single.before)} a month`);
+    expect(document.querySelector(".us-not-known")).toHaveTextContent(`January ${ss.next.year}: not known yet. It depends on CPI-W for July to September ${ss.next.q3_year}`);
+    expect(document.querySelector(".cola-lead").textContent).not.toContain(`${ss.next.latest_readings.implied_cola_percent}%`);
+    expect(document.querySelector(".next-strip")).toBeNull();
+  });
+
+  it("works out the two quarters from the CPI-W file, and keeps the averages when it is missing", async () => {
+    const points = cpiWPoints(CPI_W, ss.current.base_year);
+    const mean = (y) => points.filter((p) => p.period >= `${y}-07` && p.period <= `${y}-09`).reduce((sum, p) => sum + p.value, 0) / 3;
+    expect(mean(ss.current.base_year)).toBeCloseTo(ss.current.base_average, 3);
+    expect(mean(ss.current.year - 1)).toBeCloseTo(ss.current.q3_average, 3);
+    expect(points[0].period).toBe(`${ss.current.base_year}-01`);
+    serveFixtures({ "households.json": HH, "series/cpi_w.json": CPI_W });
+    render(<ColaNow card={card} />);
+    await settle();
+    expect(screen.getByRole("img", { name: /CPI-W each month/ })).toBeInTheDocument();
+    cleanup();
+    await show(<ColaNow card={card} />, HH);
+    expect(screen.queryByRole("img", { name: /CPI-W each month/ })).toBeNull();
+    expect(document.querySelector(".steps")).toHaveTextContent(`${ss.current.base_average.toFixed(3)}`);
   });
 });
 
 describe("tax amounts and SNAP", () => {
-  const irs = { years: ["2030", "2031"], rows: [{ label: "Standard deduction, single", 2030: 1000, 2031: 1050 }] };
-  it("names the IRS only for published amounts", async () => {
-    await show(<IrsIndexing card={card} />, { indexing: { irs } });
-    expect(screen.getByText("PolicyEngine values")).toBeInTheDocument();
-    expect(screen.getByText("+$50 · +5.0%")).toBeInTheDocument();
+  const irs = HH.indexing.irs;
+  const [a, b] = irs.years;
+  const pctOf = (r) => `+${(((r[b] - r[a]) / r[a]) * 100).toFixed(1)}%`;
+
+  it("compares every amount's % change on one scale, with no headline repeating a row, and names the IRS only for published amounts", async () => {
+    await show(<IrsIndexing card={card} />, HH);
+    expect(document.querySelector(".answer")).toBeNull();
+    const items = [...document.querySelectorAll(".change-bars > li")];
+    expect(items).toHaveLength(irs.rows.length);
+    irs.rows.forEach((r, i) => expect(items[i]).toHaveTextContent(`${r.label}${a} ${usd(r[a])} → ${b} ${usd(r[b])} · ${plusUsd(r[b] - r[a])}${pctOf(r)}`));
+    const widths = [...document.querySelectorAll(".change-bars-fill")].map((f) => parseFloat(f.style.width));
+    expect(Math.max(...widths)).toBe(100);
+    expect(screen.getByRole("link", { name: /Published by the IRS/ })).toHaveAttribute("href", irs.source_url);
+    expect(document.querySelector(".date-tag")).toHaveTextContent(new RegExp(`^Amounts for ${b}$`));
     cleanup();
-    await show(<IrsIndexing card={card} />, { indexing: { irs: { ...irs, published: true, source_url: "https://example.org/irs" } } });
-    expect(screen.getByRole("link", { name: /Published by the IRS/ })).toHaveAttribute("href", "https://example.org/irs");
+    await show(<IrsIndexing card={card} />, { ...HH, indexing: { ...HH.indexing, irs: { ...irs, published: false } } });
+    expect(screen.getByText("PolicyEngine values")).toBeInTheDocument();
   });
 
-  it("shows one household size at a time, four people first, and marks a projection per row", async () => {
-    const snap = { fiscal_years: ["2030", "2031"], rows: [1, 4].map((n) => ({ household_size: n, fy2030: { value: 100 * n }, fy2031: { value: 110 * n, projected: n === 4 } })) };
-    const poverty_guidelines = { year: 2030, rows: [1, 4].map((n) => ({ household_size: n, amount: 5000 * n })) };
-    await show(<SnapAndPoverty card={card} />, { indexing: { snap, poverty_guidelines } });
-    expect(document.body).toHaveTextContent("$440 a month in FY2031, +$40 on FY2030's $400");
+  it("draws SNAP for every size in one chart and the poverty guideline in its own panel on the same sizes, four people first", async () => {
+    const snap = HH.indexing.snap;
+    const pg = HH.indexing.poverty_guidelines;
+    const [fyA, fyB] = snap.fiscal_years.map(String);
+    const four = snap.rows.find((r) => r.household_size === 4);
+    const one = snap.rows.find((r) => r.household_size === 1);
+    await show(<SnapAndPoverty card={card} />, HH);
+    const [snapCols, pgCols] = document.querySelectorAll(".size-cols");
+    expect(snapCols.querySelectorAll(".size-col")).toHaveLength(snap.rows.length);
+    expect(snapCols.querySelectorAll(".size-bar")).toHaveLength(snap.rows.length * 2);
+    expect(pgCols.querySelectorAll(".size-bar")).toHaveLength(pg.rows.length);
+    // Each panel on its own scale, from zero: the largest is the full height
+    expect(Math.max(...[...pgCols.querySelectorAll(".size-bar")].map((b) => parseFloat(b.style.height)))).toBe(100);
+    expect(document.querySelector(".is-chosen")).toHaveAttribute("data-size", "4");
+    const [snapRead, pgRead] = document.querySelectorAll(".size-readout");
+    expect(snapRead).toHaveTextContent(`4 people: ${usd(four[`fy${fyB}`].value)} a month in FY${fyB}, ${plusUsd(four[`fy${fyB}`].value - four[`fy${fyA}`].value)} on FY${fyA}'s ${usd(four[`fy${fyA}`].value)}`);
+    expect(pgRead).toHaveTextContent(`4 people: ${usd(pg.rows.find((r) => r.household_size === 4).amount)} a year`);
+    expect(screen.getByRole("link", { name: /Published \(Pennsylvania DHS\)/ })).toHaveAttribute("href", four[`fy${fyB}`].source_url);
+    expect(document.querySelector(".date-tag")).toHaveTextContent(new RegExp(`^SNAP for fiscal year ${fyB}, poverty guideline for ${pg.year}$`));
+    fireEvent.click(screen.getByRole("radio", { name: "1" }));
+    expect(document.querySelector(".size-readout")).toHaveTextContent(`1 person: ${usd(one[`fy${fyB}`].value)} a month`);
+    expect(document.querySelectorAll(".is-chosen")).toHaveLength(2);
+    fireEvent.click(screen.getByRole("radio", { name: "Show as table" }));
+    expect(within(screen.getByRole("table")).getAllByRole("row")).toHaveLength(snap.rows.length + 1);
+  });
+
+  it("marks a projected amount per size", async () => {
+    const snap = HH.indexing.snap;
+    const fyB = `fy${snap.fiscal_years[1]}`;
+    const rows = snap.rows.map((r) => (r.household_size === 4 ? { ...r, [fyB]: { value: r[fyB].value, projected: true } } : r));
+    await show(<SnapAndPoverty card={card} />, { ...HH, indexing: { ...HH.indexing, snap: { ...snap, rows } } });
     expect(screen.getByText("Projected")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("radio", { name: "1" }));
-    expect(document.body).toHaveTextContent("$110 a month in FY2031");
     expect(screen.queryByText("Projected")).toBeNull();
-    fireEvent.click(screen.getByRole("radio", { name: "Show as table" }));
-    expect(within(screen.getByRole("table")).getAllByRole("row")).toHaveLength(3);
+    expect(agencyShort(snap.rows[0][fyB].source)).toBe("Pennsylvania DHS");
   });
 });
 
@@ -107,33 +173,87 @@ describe("the US example family", () => {
     expect(addsUp(usFamilyRows(fam()))).toBe(false);
   });
 
-  it("leads with the change and the family in icons", async () => {
-    await show(<UsExampleFamily card={card} />, { example_family: fam() });
-    expect(document.querySelector(".answer")).toHaveTextContent("+$600 a year in net income: $38,700 in 2030, $39,300 in 2031");
+  it("leads with the net change, steps to it through the lines that change, shows next year adding up, and keeps every line for the table", async () => {
+    const f = HH.example_family;
+    const [a, b] = f.years;
+    const net = f.rows.find((r) => r.variable === "household_net_income");
+    const change = Math.round(net[b]) - Math.round(net[a]);
+    const rows = usFamilyRows(f);
+    const steps = familySteps(rows);
+    // The steps add up to the change, with no credit counted twice
+    expect(Math.abs(steps.reduce((sum, s) => sum + s.change, 0) - change)).toBeLessThanOrEqual(1);
+    expect(steps.some((s) => ["eitc", "ctc"].includes(s.key))).toBe(false);
+    await show(<UsExampleFamily card={card} />, HH);
+    expect(document.querySelector(".answer")).toHaveTextContent(`${plusUsd(change)} a year in net income: ${usd(net[a])} in ${a}, ${usd(net[b])} in ${b}`);
+    const items = [...document.querySelectorAll(".waterfall > li")];
+    expect(items).toHaveLength(steps.length + 1);
+    expect(items.at(-1)).toHaveTextContent(`Net income${plusUsd(change)}`);
+    // From zero: the total's bar starts at the left edge when nothing goes below zero
+    expect(items.at(-1).querySelector(".waterfall-bar").style.left).toBe("0%");
+    expect(document.querySelector(".adds-up-key")).toHaveTextContent(`Net income ${usd(net[b])}`);
+    expect(document.querySelector(".date-tag")).toHaveTextContent(new RegExp(`^Rules for ${a} and ${b}$`));
+    expect(screen.queryByRole("table")).toBeNull();
+    fireEvent.click(screen.getByRole("radio", { name: "Show as table" }));
+    expect(within(screen.getByRole("table")).getAllByRole("row")).toHaveLength(rows.length + 1);
+    expect(screen.getByRole("table")).toHaveTextContent("Ohio income tax");
+  });
+
+  it("reads the family in icons", () => {
     expect(familyFacts(fam().label).map((f) => f.text)).toEqual(["Married couple", "Children aged 5 and 8", "One earner, $30,000 a year", "Rent, $1,200 a month", "Columbus, Ohio"]);
   });
 });
 
 describe("amounts the law fixed in dollars", () => {
-  const t = (id, label, set_year, loss) => ({ id, label, set_year, real_loss_percent: loss, amounts: [{ filing: "all", nominal: 100, if_indexed_to_cpi_u: 300 }] });
-  const frozen = {
-    thresholds: [t("niit", "Net investment income tax (3.8%)", 2013, 30), t("capital_loss_limit", "Capital losses", 1978, 80), t("federal_minimum_wage", "Federal minimum wage (per hour)", 2009, 35)],
-    counts: { status: "pending", counterfactual: "internal (decided 17 December 2026)" },
-    prices: { latest: "average of 2025-12 to 2026-11" },
-  };
-  it("puts the most eroded first, the wage apart, and no internal wording or empty card", async () => {
+  const FROZEN = JSON.parse(readFileSync("public/data/us/frozen_thresholds.json", "utf8"));
+  const byId = (id) => FROZEN.thresholds.find((t) => t.id === id);
+  const sorted = (list) => [...list].sort((x, y) => y.real_loss_percent - x.real_loss_percent);
+  const tax = sorted(FROZEN.thresholds.filter((t) => t.id !== "federal_minimum_wage"));
+  const lostText = (t) => `${Math.round(t.real_loss_percent)}% lost`;
+
+  it("rounds to 3 significant figures", () => {
+    for (const t of FROZEN.thresholds)
+      for (const x of t.amounts) {
+        const r = threeFigures(x.if_indexed_to_cpi_u);
+        expect(Math.abs(r - x.if_indexed_to_cpi_u) / x.if_indexed_to_cpi_u).toBeLessThan(0.005);
+        expect(String(r).replace(/[-.]|0+$/g, "").replace(/^0+/, "").length).toBeLessThanOrEqual(3);
+      }
+  });
+
+  it("draws one bar per limit, the full bar kept up and the filled part left, the most eroded first and the wage apart, with no internal wording or empty card", async () => {
     await show(
       <>
         <FrozenThresholds card={card} />
         <FrozenCounts card={{ ...card, id: "n" }} />
       </>,
       {},
-      frozen,
+      FROZEN,
     );
-    expect(document.querySelector(".answer")).toHaveTextContent("unchanged since 1978. Had the amount kept up with prices, it would be about $300");
-    const lists = [...document.querySelectorAll(".frozen-rows")];
-    expect(lists.map((l) => [...l.children].map((li) => li.querySelector(".frozen-loss").textContent))).toEqual([["80% lost", "30% lost"], ["35% lost"]]);
+    const lead = tax[0].amounts[0];
+    expect(document.querySelector(".answer")).toHaveTextContent(`unchanged since ${tax[0].set_year}. Had the amount kept up with prices, it would be about ${usd(threeFigures(lead.if_indexed_to_cpi_u))}`);
+    const groups = [...document.querySelectorAll(".frozen-bars-group")];
+    expect(groups.map((g) => [...g.querySelectorAll("li .frozen-bars-lost")].map((n) => n.textContent))).toEqual([tax.map(lostText), [lostText(byId("federal_minimum_wage"))]]);
+    // Column headings once
+    expect(document.querySelectorAll(".frozen-bars-row.is-head")).toHaveLength(1);
+    const fills = [...document.querySelectorAll(".frozen-bars-fill")].map((f) => parseFloat(f.style.width));
+    expect(fills[0]).toBeCloseTo(100 - tax[0].real_loss_percent, 5);
     expect(document.querySelectorAll(".ls-card, .card-state")).toHaveLength(1);
     expect(document.body.textContent).not.toMatch(/counterfactual|decided|internal/);
+    // The prices' last month, read as "Data through Nov 2026", not "Data through Prices through ..."
+    const tag = document.querySelector(".date-tag.is-data");
+    expect(tag).toHaveTextContent(/^Data through \w{3} \d{4}$/);
+  });
+
+  it("switches between single and joint amounts, keeping exact values for the table", async () => {
+    await show(<FrozenThresholds card={card} />, {}, FROZEN);
+    const niit = byId("niit");
+    const [single, joint] = ["single", "joint"].map((f) => niit.amounts.find((x) => x.filing === f));
+    const row = () => [...document.querySelectorAll("li.frozen-bars-row")].find((li) => li.textContent.startsWith("Net investment income tax"));
+    expect(row()).toHaveTextContent(`${usd(single.nominal)}`);
+    expect(row()).toHaveTextContent(`about ${usd(threeFigures(single.if_indexed_to_cpi_u))}`);
+    fireEvent.click(screen.getByRole("radio", { name: "Joint" }));
+    expect(row()).toHaveTextContent(`By law: ${usd(joint.nominal)}`);
+    expect(row()).toHaveTextContent(`about ${usd(threeFigures(joint.if_indexed_to_cpi_u))}`);
+    fireEvent.click(screen.getByRole("radio", { name: "Show as table" }));
+    expect(screen.getByRole("table")).toHaveTextContent(usd(joint.if_indexed_to_cpi_u));
   });
 });
