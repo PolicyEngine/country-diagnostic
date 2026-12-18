@@ -60,3 +60,66 @@ def test_pending_and_ready_payloads_match_the_schema_and_the_page():
     )
     broken = dict(ready, thresholds=[])
     assert list(SCHEMA.iter_errors(broken))
+
+
+def _partial():
+    years = range(2021, 2031)
+    kab9 = json.loads((PUBLIC_DATA / "series" / "awe_total_level.json").read_text())[
+        "observations"
+    ]
+    sept = {"2021": 3.1, "2022": 10.1, "2023": 6.7, "2024": 1.7, "2025": 3.8}
+    return fd.partial_payload(
+        {y: 12570.0 for y in years}, {y: 37700.0 for y in years}, sept, kab9, 2026
+    )
+
+
+def test_partial_payload_without_modal():
+    """Thresholds frozen at £12,570 and £50,270 (gov.uk income tax rates,
+    2021-22 to 2026-27); the counterfactual uses September CPI only."""
+    p = _partial()
+    assert list(SCHEMA.iter_errors(p)) == []
+    assert p["status"] == "partial" and p["extra"] is None
+    assert [r["year"] for r in p["thresholds"]][::9] == ["2021-22", "2030-31"]
+    assert {r["higher_rate_gbp"] for r in p["thresholds"]} == {50270.0}
+    assert [r["in_force"] for r in p["thresholds"]].count(True) == 6
+    cf = p["counterfactual_thresholds"]
+    # 12570 -> 12960 (3.1%) -> 14270 (10.1%) -> 15230 -> 15490 -> 16080
+    assert cf["personal_allowance_gbp"] == 16080
+    assert cf["higher_rate_gbp"] == 64300
+    assert cf["by_year"][-1]["year"] == "2026-27"  # no September 2026 CPI given
+    assert list(
+        SCHEMA.iter_errors(
+            dict(p, extra={"taxpayers": 1.0, "higher_rate_taxpayers": 1.0})
+        )
+    )
+
+
+def test_merge_keeps_modal_result_and_partial_fields():
+    partial = _partial()
+    ready = {
+        "status": "ready",
+        "tax_year": "2026-27",
+        "thresholds": partial["thresholds"][:6],
+        "extra": {"taxpayers": 1.0, "higher_rate_taxpayers": 2.0},
+        "counts": {},
+        "counterfactual_thresholds": {
+            "personal_allowance_gbp": 16080,
+            "higher_rate_gbp": 64300,
+        },
+        "dataset": "certified default",
+    }
+    after_modal = fd.merge(partial, ready)
+    assert after_modal["extra"] == ready["extra"] and "note" not in after_modal
+    assert len(after_modal["thresholds"]) == 10
+    assert after_modal["counterfactual_thresholds"]["by_year"]
+    again = fd.merge(after_modal, _partial())  # next daily UK build
+    assert again["status"] == "ready" and again["extra"] == ready["extra"]
+    assert again["counts"] == {} and again["dataset"] == "certified default"
+
+
+def test_committed_file_is_consistent():
+    from country_diagnostic_data.validate import fiscal_drag_errors
+
+    committed = json.loads((PUBLIC_DATA / "fiscal_drag.json").read_text())
+    assert list(SCHEMA.iter_errors(committed)) == []
+    assert fiscal_drag_errors() == []

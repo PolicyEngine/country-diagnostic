@@ -216,6 +216,7 @@ def check_sanity(data_dir: Path = PUBLIC_DATA, obr_dir: Path = OBR_INPUTS) -> li
         from .households import family_errors
 
         errors += family_errors(hh["benefit_uprating"].get("example_family"))
+    errors += fiscal_drag_errors(data_dir)
     for vpath in sorted((data_dir / "vintages").glob("*.json")):
         check = (_load(vpath) or {}).get("reproduction_check")
         if check and not check["passed"]:
@@ -444,3 +445,38 @@ def _ref_exists(ref: str | None) -> bool:
         return True
     except subprocess.CalledProcessError:
         return False
+
+
+def fiscal_drag_errors(data_dir: Path = PUBLIC_DATA) -> list[str]:
+    """fiscal_drag.json thresholds: indices match the £ values, years run on
+    without a gap, and the CPI-uprated counterfactual is never below the
+    legislated threshold."""
+    fd = _load(data_dir / "fiscal_drag.json") or {}
+    rows = fd.get("thresholds") or []
+    if not rows:
+        return []
+    out = []
+    base = rows[0]
+    years = [int(r["year"][:4]) for r in rows]
+    if years != list(range(years[0], years[0] + len(years))):
+        out.append(f"fiscal_drag.json: threshold years have a gap ({years})")
+    for r in rows:
+        for key, gbp in (
+            ("personal_allowance", "personal_allowance_gbp"),
+            ("higher_rate", "higher_rate_gbp"),
+        ):
+            if abs(r[key] - r[gbp] / base[gbp] * 100) > 0.01:
+                out.append(
+                    f"fiscal_drag.json {r['year']}: {key} index does not match £{r[gbp]:,.0f}"
+                )
+    legislated = {r["year"]: r for r in rows}
+    for c in (fd.get("counterfactual_thresholds") or {}).get("by_year") or []:
+        r = legislated.get(c["year"])
+        if r and (
+            c["personal_allowance_gbp"] < r["personal_allowance_gbp"]
+            or c["higher_rate_gbp"] < r["higher_rate_gbp"]
+        ):
+            out.append(
+                f"fiscal_drag.json {c['year']}: CPI-uprated threshold below the legislated one"
+            )
+    return out
