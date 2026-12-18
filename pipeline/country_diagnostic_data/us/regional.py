@@ -193,9 +193,7 @@ def parse_umich(text: str, column: str) -> list[dict]:
 
 
 def parse_spf_long(rows: list[list], var: str) -> list[dict]:
-    """One value per survey, dated at the survey's middle month (as spf.py)."""
-    from .spf import SURVEY_MONTH
-
+    """One value per quarterly survey."""
     header = [str(h).strip() for h in rows[0]]
     j = header.index(var)
     out = []
@@ -207,7 +205,7 @@ def parse_spf_long(rows: list[list], var: str) -> list[dict]:
             {
                 "period": f"{int(y)}-Q{int(q)}",
                 "value": v,
-                "label": f"survey of {int(y)}-{SURVEY_MONTH[int(q)]}",
+                "label": None,
             }
         )
     return _sorted(out)

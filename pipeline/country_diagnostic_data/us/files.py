@@ -119,7 +119,7 @@ def parse_pmms(rows: list[list], column: str, today: date) -> list[dict]:
         {
             "period": m,
             "value": round(sum(v) / len(v), 4),
-            "label": f"{len(v)} weekly readings",
+            "label": None,
         }
         for m, v in sorted(by_month.items())
         if m < current

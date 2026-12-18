@@ -26,7 +26,7 @@ from datetime import date
 from pathlib import Path
 
 from .. import periods
-from ..build import Report, _r, write_if_changed
+from ..build import Report, _r, read_json, write_if_changed
 from . import bls, cbo_econ, spf
 
 INDEX_BASE = "2019"
@@ -314,8 +314,14 @@ OUTTURN_NOTES = {
 }
 
 
+def _known_cbo(out_dir: Path) -> list[str]:
+    """The CBO vintages the committed files hold."""
+    held = read_json(out_dir / "vintages" / "gdp.json") or {}
+    return [v["id"] for v in held.get("vintages", []) if v.get("publisher") == "CBO"]
+
+
 def build_cbo(fetcher, outs: dict, out_dir: Path, now: str, report: Report) -> dict:
-    ids = cbo_econ.list_vintages(fetcher)
+    ids = cbo_econ.list_vintages(fetcher, _known_cbo(out_dir))
     vints = [cbo_econ.fetch_vintage(fetcher, v) for v in ids]
     files = [
         {
@@ -637,8 +643,8 @@ def cpi_flat(fetcher) -> dict:
     }
 
 
-def cbo_latest(fetcher) -> dict | None:
-    ids = cbo_econ.list_vintages(fetcher)
+def cbo_latest(fetcher, out_dir: Path) -> dict | None:
+    ids = cbo_econ.list_vintages(fetcher, _known_cbo(out_dir))
     if not ids:
         return None
     v = cbo_econ.fetch_vintage(fetcher, ids[-1])
@@ -659,5 +665,8 @@ def build_vintages(
     try:
         summary.update(build_spf(fetcher, payloads, outs, out_dir, now, report))
     except Exception as error:  # noqa: BLE001 - the toggle must not block the CBO default
-        report.errors.append(f"SPF vintages: {type(error).__name__}: {error}")
+        report.statuses["SPF forecasts"] = {
+            "status": "failed",
+            "error": f"{type(error).__name__}: {error}",
+        }
     return summary

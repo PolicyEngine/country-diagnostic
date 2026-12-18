@@ -38,7 +38,7 @@ def parse_effr(data: dict) -> dict:
         {
             "period": m,
             "value": v["lower"],
-            "label": f"{v['lower']:.2f}-{v['upper']:.2f}%",
+            "label": None,
         }
         for m, v in sorted(month_end.items())
     ]
@@ -46,7 +46,7 @@ def parse_effr(data: dict) -> dict:
         {
             "period": m,
             "value": v["upper"],
-            "label": f"{v['lower']:.2f}-{v['upper']:.2f}%",
+            "label": None,
         }
         for m, v in sorted(month_end.items())
     ]

@@ -15,6 +15,8 @@ import hashlib
 import io
 import re
 
+from ..http import FetchError
+
 REPO = "US-CBO/cbo-data"
 DIR = "data/economic/economic_projections"
 LIST = f"https://api.github.com/repos/{REPO}/contents/{DIR}"
@@ -26,8 +28,17 @@ MONTHS = [
 ]  # fmt: skip
 
 
-def list_vintages(fetcher) -> list[str]:
-    items = fetcher.get_json(LIST, max_age=12 * 3600)
+def list_vintages(fetcher, known: list[str] | None = None) -> list[str]:
+    """The published vintages, from GitHub's API. The API refuses callers
+    that share a busy address (GitHub's own runners do): the vintages already
+    in the dashboard (``known``) are used then, so a new one waits for a run
+    that gets an answer."""
+    try:
+        items = fetcher.get_json(LIST, max_age=12 * 3600)
+    except FetchError:
+        if known:
+            return sorted(known)
+        raise
     names = [i["name"] for i in items if FILE.match(i.get("name", ""))]
     return sorted(f"{m.group(1)}-{m.group(2)}" for m in map(FILE.match, names))
 

@@ -20,7 +20,8 @@ from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
 from ..build import Report, _r, read_json, write_if_changed
-from . import bls
+from ..http import FetchError
+from . import bls, published
 from .http import USFetcher
 from .paths import US_DATA
 
@@ -177,10 +178,16 @@ def _cola_tracker(
         "base_average": latest["base_average"],
         "base_year": latest["base_year"],
         "state": "input_known",
-        "state_note": "Computed from BLS CPI-W by the rule. SSA's announcement page (ssa.gov) does not answer scripts, so the 'announced' state is set by hand after checking it.",
+        "state_note": "Computed from BLS CPI-W by the rule. SSA has not been recorded as announcing it yet.",
         "in_force_from": f"{latest['year']}-01-01",
         "policyengine_cola": None,
     }
+    ssa = (published.load().get("ssa") or {}).get(latest["year"])
+    if ssa and abs(ssa["cola_percent"] - latest["cola_percent"]) < 1e-9:
+        current["state"] = "announced"
+        current["state_note"] = (
+            f"Computed from BLS CPI-W by the rule; SSA has published the same figure ({ssa['source']})."
+        )
     if today >= date(latest["year"], 1, 1):
         current["state"] = "in_force"
     if (
@@ -285,13 +292,28 @@ def build(
     fetcher = USFetcher(offline=offline)
     pe, how = policyengine_values()
     versions = (pe or {}).get("versions", {})
-    cw = bls.fetch_flat(fetcher, "cw", "1.AllItems", {"CWUR0000SA0"})["CWUR0000SA0"][0]
+    try:
+        cw = bls.fetch_flat(fetcher, "cw", "1.AllItems", {"CWUR0000SA0"})[
+            "CWUR0000SA0"
+        ][0]
+        flat = bls.fetch_flat(fetcher, "cu", "1.AllItems", {"CUUR0000SA0"})
+        cpiu_flat = flat["CUUR0000SA0"][1]
+    except (FetchError, KeyError) as error:
+        # every figure here starts from these prices: keep the committed files
+        if not all(
+            (out_dir / n).exists()
+            for n in ("households.json", "frozen_thresholds.json")
+        ):
+            raise
+        why = f"BLS CPI files: {type(error).__name__}: {error}"
+        report.statuses["Households tab"] = {"status": "failed", "error": why}
+        print(f"STALE Households tab (the committed files are kept): {why}")
+        return report
     cpiw = {o["period"]: o["value"] for o in cw if o["value"] is not None}
     cpiw.update(_series("cpi_w"))  # the API series carries the newest month first
     cpiu = _series("cpi")
     ccpi = _series("c_cpi_u")
-    flat = bls.fetch_flat(fetcher, "cu", "1.AllItems", {"CUUR0000SA0"})
-    cpiu_annual = {y: v for y, v in flat["CUUR0000SA0"][1].items() if v is not None}
+    cpiu_annual = {y: v for y, v in cpiu_flat.items() if v is not None}
 
     history = cola_history(cpiw)
     tracker = _cola_tracker(cpiw, history, pe, today)
@@ -303,9 +325,10 @@ def build(
         ssi = {
             "year_before": y - 1,
             "year": y,
-            "rule": "SSI federal benefit rates rise by the COLA. SSA applies it to the unrounded annual amount and rounds down, so the approximate figure can differ from SSA's by a dollar.",
+            "rule": "SSI federal benefit rates rise by the COLA. SSA applies it to the unrounded annual amount and rounds down. Where SSA has published the new rates, the card shows those; otherwise it shows this year's rate times the COLA, which can differ from SSA's by a dollar.",
             "rows": [
                 {
+                    "key": key,
                     "label": lab,
                     "before": p[key].get(str(y - 1)),
                     "after_approx": round(p[key][str(y - 1)] * (1 + cola / 100), 2)
@@ -358,6 +381,15 @@ def build(
             fetcher, today.year if today.month > 1 else today.year - 1
         ),
     }
+    guidelines = indexing["poverty_guidelines"]
+    if guidelines["errors"]:
+        why = f"HHS poverty guidelines: {'; '.join(guidelines['errors'])}"
+        report.statuses["Poverty guidelines"] = {"status": "failed", "error": why}
+        kept = (read_json(out_dir / "households.json") or {}).get("indexing") or {}
+        kept = kept.get("poverty_guidelines") or {}
+        if len(kept.get("rows") or []) > len(guidelines["rows"]):
+            print(f"STALE Poverty guidelines (the committed rows are kept): {why}")
+            indexing["poverty_guidelines"] = kept
     pg_year = indexing["poverty_guidelines"]["year"]
     cu_prev, n_prev = _calendar_mean(cpiu, pg_year - 1)
     pg_base = cpiu_annual.get(str(pg_year - 1))
@@ -380,7 +412,10 @@ def build(
                 {
                     "household_size": int(n),
                     **{
-                        f"fy{fy}": _amount(pe["snap_max_allotment"][fy][n])
+                        f"fy{fy}": {
+                            **_amount(pe["snap_max_allotment"][fy][n]),
+                            "policyengine": round(pe["snap_max_allotment"][fy][n], 2),
+                        }
                         for fy in pe["snap_max_allotment"]
                     },
                 }
@@ -390,12 +425,18 @@ def build(
                 )
             ],
             "rule": "USDA resets the maximum allotments each 1 October from the cost of the Thrifty Food Plan in June.",
-            "note": "Amounts marked projected are policyengine-us's uprated values, not USDA's published figures.",
+            "note": None,  # published.apply
         }
+        irs_years = sorted(p["standard_deduction_single"])
         indexing["irs"] = {
-            "years": ["2026", "2027"],
+            "years": irs_years,
             "rows": [
-                {"label": lab, **{y: p[key].get(y) for y in ("2026", "2027")}}
+                {
+                    "key": key,
+                    "label": lab,
+                    **p[key],
+                    "policyengine": p[key][irs_years[-1]],
+                }
                 for key, lab in (
                     ("standard_deduction_single", "Standard deduction, single"),
                     (
@@ -407,7 +448,7 @@ def build(
                 )
             ],
             "rule": "Amounts rise with chained CPI-U over the 12 months to 31 August of the previous year (26 USC 1(f)); the IRS publishes a Revenue Procedure each October or November.",
-            "note": "Values held in policyengine-us. Check 2027 values against the IRS Revenue Procedure before quoting them as published.",
+            "note": None,  # published.apply
         }
         fam = pe["family"]
         example_family = {
@@ -421,7 +462,10 @@ def build(
                 }
                 for v in fam["variables"]
             ],
-            "note": "PolicyEngine calculation with policyengine-us; negative federal income tax means refundable credits exceed tax. Health coverage (Medicaid) is not counted in net income here.",
+            "totals": {
+                y: {k: _r(v, 2) for k, v in t.items()} for y, t in fam["totals"].items()
+            },
+            "note": "PolicyEngine calculation with policyengine-us; negative federal income tax means refundable credits exceed tax. The earned income tax credit and the child tax credit are already counted in the federal income tax line. Health coverage (Medicaid) is not counted in net income here.",
         }
         status = "ok"
     else:
@@ -467,6 +511,11 @@ def build(
             "policyengine-us not available: kept the previous policyengine parts",
             file=sys.stderr,
         )
+    published.apply(
+        payload["indexing"]["irs"],
+        payload["indexing"]["snap"],
+        payload["social_security"]["ssi"],
+    )
     write_if_changed(
         out_dir / "households.json", payload, report, {"generated_at": now}
     )

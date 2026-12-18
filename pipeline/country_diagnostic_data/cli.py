@@ -42,13 +42,21 @@ def cmd_fetch(args) -> int:
 
 def cmd_build_us(args) -> int:
     """The US files (public/data/us) from CBO's repos at pinned commits."""
+    from .paths import US_PUBLIC_DATA
     from .sources.cbo import CboDataError
+    from .us.cli import add_stale
     from .us_build import build_us
 
     fetcher = Fetcher(max_age=args.max_age, offline=args.offline)
     try:
         report = build_us(fetcher)
     except CboDataError as error:
+        # Nothing was written. In the refresh workflow (--summary) the committed
+        # files stay and the run goes on; anywhere else it is an error.
+        if args.summary and (US_PUBLIC_DATA / "cbo_baseline_changes.json").exists():
+            print("STALE CBO files (the committed ones are kept):", error)
+            add_stale(args.summary, {"CBO budget files": str(error)})
+            return 0
         print("ERROR", error)
         return 1
     print(f"{len(report.changed)} file(s) changed")
@@ -140,8 +148,8 @@ def cmd_refresh_commit(args) -> int:
     from . import refresh
 
     paths = refresh.changed_paths()
-    kind = refresh.kind(paths)
-    msg = refresh.message(paths, _today(args.today).isoformat())
+    kind = refresh.kind(paths, args.country)
+    msg = refresh.message(paths, _today(args.today).isoformat(), args.country)
     print(f"kind={kind}")
     print(f"message={msg}")
     out = os.environ.get("GITHUB_OUTPUT")
@@ -201,6 +209,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     p.set_defaults(fn=cmd_validate)
     p = sub.add_parser("refresh-commit")
+    p.add_argument("--country", choices=["uk", "us"], default="uk")
     p.add_argument("--today")
     p.set_defaults(fn=cmd_refresh_commit)
     p = sub.add_parser("households")

@@ -7,7 +7,11 @@ name: Refresh data
 # integration redeploys on the push. No pull request, no GitHub App
 # (decision of 2026-12-17, PLAN.md section 15).
 #
-# When it runs (UK times; each slot has one cron for GMT and one for BST,
+# One workflow for both countries (PLAN-US.md section 11). Each firing is for
+# one country, which the gate reads from its cron line; a run by hand picks
+# uk, us or both. A run fetches, checks and commits that country's data only.
+#
+# When the UK runs (UK times; each slot has one cron for GMT and one for BST,
 # and the gate drops the firing that is out of season or not needed):
 # - every day at 07:20: the daily check;
 # - weekdays at 07:05, 07:30, 09:00 and 12:00 (after ONS 07:00 releases)
@@ -15,6 +19,12 @@ name: Refresh data
 #   Bank of England and gov.uk): only if public/data/uk/calendar.json lists a
 #   release today, at or before now, that the dashboard does not hold yet;
 # - by hand (workflow_dispatch): always.
+#
+# When the US runs (US Eastern; the same rules, with
+# public/data/us/calendar.json and the gate's clock in New York):
+# - every day at 06:40: the daily check;
+# - weekdays at 08:45 (8:30 releases from BLS, BEA and Census), 10:20 (10:00
+#   releases: JOLTS, Census) and 14:20 (2 pm: FOMC, Treasury).
 #
 # If any check fails (including a |z| > 6 reading not yet acknowledged,
 # which sanity-bounds reports), nothing is pushed and the "Data refresh
@@ -25,6 +35,10 @@ name: Refresh data
 # manifest.checked moves on every successful run, but a run whose only
 # change is that stamp (and release statuses) commits only when it is the
 # first of the day: at most one quiet "Data check" commit a day.
+#
+# The US has its own issues ("US data refresh blocked" and so on), so neither
+# country's run touches the other's. A US source that fails keeps its
+# committed data and is listed in "US stale data sources"; it blocks nothing.
 #
 # Pushes made with GITHUB_TOKEN do not start other workflows, so CI does
 # not run again on these commits; the checks below are the same ones.
@@ -39,8 +53,21 @@ on:
     - cron: "0 9,10 * * 1-5"   # 10:00
     - cron: "0 11,12 * * 1-5"  # 12:00
     - cron: "0 12,13 * * 1-5"  # 13:00
+    # US (times in US Eastern)
+    - cron: "40 10,11 * * *"    # 06:40 daily check
+    - cron: "45 12,13 * * 1-5"  # 08:45
+    - cron: "20 14,15 * * 1-5"  # 10:20
+    - cron: "20 18,19 * * 1-5"  # 14:20
   workflow_dispatch:
+    inputs:
+      country:
+        description: Country to refresh
+        type: choice
+        options: [uk, us, both]
+        default: uk
 
+# One group for both countries, gate included: two runs never push at once,
+# and a gate never decides from files that a running refresh is about to change.
 concurrency:
   group: data-refresh
   cancel-in-progress: false
@@ -55,7 +82,7 @@ jobs:
     timeout-minutes: 5
     outputs:
       run: ${{ steps.due.outputs.run }}
-      first_of_day: ${{ steps.due.outputs.first_of_day }}
+      matrix: ${{ steps.due.outputs.matrix }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -64,22 +91,34 @@ jobs:
             pipeline/country_diagnostic_data
             public/data/uk/calendar.json
             public/data/uk/manifest.json
+            public/data/us/calendar.json
+            public/data/us/manifest.json
           sparse-checkout-cone-mode: false
       - name: Is a refresh due?
         id: due
         env:
           SCHEDULE: ${{ github.event.schedule }}
+          COUNTRY: ${{ inputs.country }}
         run: PYTHONPATH=pipeline python3 -m country_diagnostic_data.due
 
   refresh:
     needs: gate
     if: needs.gate.outputs.run == 'true'
+    name: refresh (${{ matrix.country }})
+    # One job per country due: one, or with "both" the UK and then the US,
+    # each from the main the one before it left
+    strategy:
+      matrix:
+        include: ${{ fromJSON(needs.gate.outputs.matrix) }}
+      max-parallel: 1
+      fail-fast: false
     runs-on: ubuntu-latest
     timeout-minutes: 60
     permissions:
       contents: write   # commit to main
       issues: write     # the issues below
     env:
+      COUNTRY: ${{ matrix.country }}
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
@@ -100,9 +139,25 @@ jobs:
           bun install --frozen-lockfile
 
       - name: Fetch and build
+        if: matrix.country == 'uk'
         run: uv run country-diagnostic-data build --summary "$RUNNER_TEMP/summary.json"
 
+      # us-build first: it writes the manifest that the CBO build adds its
+      # block to, and the series that the Households tab reads. The only step
+      # with the keys and the contact address; it works without any of them.
+      - name: Fetch and build (US)
+        if: matrix.country == 'us'
+        env:
+          CENSUS_API_KEY: ${{ secrets.CENSUS_API_KEY }}
+          BLS_API_KEY: ${{ secrets.BLS_API_KEY }}
+          CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
+        run: |
+          uv run country-diagnostic-data us-build --summary "$RUNNER_TEMP/summary.json"
+          uv run country-diagnostic-data build --country us --summary "$RUNNER_TEMP/summary.json"
+          uv run country-diagnostic-data us-households --summary "$RUNNER_TEMP/summary.json"
+
       - name: Households (benefit uprating, triple lock)
+        if: matrix.country == 'uk'
         run: uv run country-diagnostic-data households
 
       - name: Checks
@@ -115,7 +170,14 @@ jobs:
           # schema, sanity-bounds (bounds, |z| > 6, review flags) and stale-data.
           # Releases not yet in the dashboard are listed in the report apart
           # from the blocking failures, so they do not stop the push.
-          uv run country-diagnostic-data validate --check schema --check sanity-bounds --check stale-data \
+          if [ "$COUNTRY" = us ]; then
+            # the CBO files have their schemas with the UK's
+            check cbo-schema uv run country-diagnostic-data validate --check schema
+            validate=us-validate
+          else
+            validate=validate
+          fi
+          uv run country-diagnostic-data "$validate" --check schema --check sanity-bounds --check stale-data \
             --strict --base-ref HEAD --report "$RUNNER_TEMP/validate.json" || true
           if [ ! -s "$RUNNER_TEMP/validate.json" ]; then
             failed+=("validate (no report)")
@@ -143,13 +205,13 @@ jobs:
       - name: What changed
         id: change
         if: steps.checks.outputs.blocked == 'false'
-        run: uv run country-diagnostic-data refresh-commit
+        run: uv run country-diagnostic-data refresh-commit --country "$COUNTRY"
 
       - name: Commit to main and push
         if: >-
           steps.checks.outputs.blocked == 'false' &&
           (steps.change.outputs.kind == 'data' ||
-           (steps.change.outputs.kind == 'checked' && needs.gate.outputs.first_of_day == 'true'))
+           (steps.change.outputs.kind == 'checked' && matrix.first_of_day))
         env:
           MESSAGE: ${{ steps.change.outputs.message }}
         run: |
@@ -179,9 +241,10 @@ jobs:
         run: |
           report="$RUNNER_TEMP/validate.json"
           [ -s "$report" ] || exit 0
-          title="Data not updated after release"
-          issue=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number')
-          lines=$(jq -r '.awaiting_releases[] | "- \(.publisher) \(.label), \(.date)\(if .time then " " + .time else "" end) UK: \(.series | join(", ")) (\(.source))"' "$report")
+          title="Data not updated after release"; zone=UK
+          if [ "$COUNTRY" = us ]; then title="US data not updated after release"; zone=ET; fi
+          issue=$(gh issue list --state open --search "in:title \"$title\"" --json number,title --jq "map(select(.title == \"$title\"))[0].number")
+          lines=$(jq -r --arg zone "$zone" '.awaiting_releases[] | "- \(.publisher) \(.label), \(.date)\(if .time then " " + .time else "" end) \($zone): \(.series | join(", ")) (\(.source))"' "$report")
           if [ -n "$lines" ]; then
             body=$(printf 'Released more than 24 hours ago and not yet in the dashboard (run %s):\n\n%s\n' "$RUN_URL" "$lines")
             if [ -z "$issue" ]; then
@@ -199,17 +262,20 @@ jobs:
           [ -s "$RUNNER_TEMP/summary.json" ] || exit 0
           stale=$(jq -r '.stale_sources | to_entries | map("- `\(.key)`: \(.value)") | join("\n")' "$RUNNER_TEMP/summary.json")
           [ -n "$stale" ] || exit 0
+          title="Stale data sources"
+          if [ "$COUNTRY" = us ]; then title="US stale data sources"; fi
           body=$(printf 'Sources not updated when expected (run %s):\n\n%s\n' "$RUN_URL" "$stale")
-          issue=$(gh issue list --state open --search 'in:title "Stale data sources"' --json number --jq '.[0].number')
-          if [ -z "$issue" ]; then gh issue create --title "Stale data sources" --body "$body"; else gh issue comment "$issue" --body "$body"; fi
+          issue=$(gh issue list --state open --search "in:title \"$title\"" --json number,title --jq "map(select(.title == \"$title\"))[0].number")
+          if [ -z "$issue" ]; then gh issue create --title "$title" --body "$body"; else gh issue comment "$issue" --body "$body"; fi
 
       - name: Data refresh blocked
         if: failure() || steps.checks.outputs.blocked == 'true'
         run: |
-          title="Data refresh blocked"
+          title="Data refresh blocked"; what="The data refresh"
+          if [ "$COUNTRY" = us ]; then title="US data refresh blocked"; what="The US data refresh"; fi
           failed=$(cat "$RUNNER_TEMP/failed.md" 2>/dev/null || echo "- a step failed outside the checks (fetch, build, households, commit or push): see the run log")
-          body=$(printf 'The data refresh did not push (run %s). Failed:\n\n%s\n' "$RUN_URL" "$failed")
-          issue=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number')
+          body=$(printf '%s did not push (run %s). Failed:\n\n%s\n' "$what" "$RUN_URL" "$failed")
+          issue=$(gh issue list --state open --search "in:title \"$title\"" --json number,title --jq "map(select(.title == \"$title\"))[0].number")
           if [ -z "$issue" ]; then
             gh issue create --title "$title" --assignee vahid-ahmadi --body "$body"
           else
@@ -220,5 +286,7 @@ jobs:
       - name: Close "Data refresh blocked"
         if: success() && steps.checks.outputs.blocked == 'false'
         run: |
-          issue=$(gh issue list --state open --search 'in:title "Data refresh blocked"' --json number --jq '.[0].number')
+          title="Data refresh blocked"
+          if [ "$COUNTRY" = us ]; then title="US data refresh blocked"; fi
+          issue=$(gh issue list --state open --search "in:title \"$title\"" --json number,title --jq "map(select(.title == \"$title\"))[0].number")
           [ -z "$issue" ] || gh issue close "$issue" --comment "The refresh passed every check again (run $RUN_URL)."

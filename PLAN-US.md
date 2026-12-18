@@ -402,7 +402,7 @@ Most federal tax amounts rise with inflation. A few are fixed in dollars, so the
 - **`CONTACT_EMAIL`** (repo variable, not a secret: it is a public PolicyEngine address that Vahid sets in the repo settings).
   - Every request to every source, UK and US, sends `PolicyEngine country-diagnostic (+https://policyengine.org; <address>)` as its User-Agent.
   - No address is written into code, configuration or this plan.
-  - Without the variable, the User-Agent omits the contact, and the BLS release calendar falls back to dates entered by hand.
+  - Without the variable, the User-Agent omits the contact. On 18 December 2026 every source, BLS's release pages and flat files included, answered this Mac without it. GitHub's runners have not been tried.
   - BLS asks automated clients to identify themselves, so the contact may unlock www.bls.gov (the release calendar and research series such as R-CPI-E). Step 2.2 checks this. The Labor Department's claims file sits behind Akamai and may still refuse.
 - **`BLS_API_KEY`** (optional repo secret).
   - **With it:** BLS v2, one request a run for all 47 series, 20 years, plus series metadata.
@@ -415,7 +415,7 @@ Most federal tax amounts rise with inflation. A few are fixed in dollars, so the
 - v1, no key: 25 queries a day, 25 series and 10 years per query;
 - v2, free key: 500 queries a day, 50 series and 20 years per query.
 
-I could not re-read BLS's own page (403). The registry has 47 BLS series. Firings with no release due stop at the gate before fetching anything. On a normal day the US runs two to four times. The worst case is seven runs: on a late-release day each of the three release slots fires in both UTC hours, and the daily check runs too. Manual runs come on top. That gives at most:
+I could not re-read BLS's own page (403). The registry had 47 BLS series when this was written; section 11 ("Load") has the figures for the 118 it has now. Firings with no release due stop at the gate before fetching anything. On a normal day the US runs two to four times. The worst case is seven runs: on a late-release day each of the three release slots fires in both UTC hours, and the daily check runs too. Manual runs come on top. That gives at most:
 
 - **v2 key:** 1 query a run, 7 a day;
 - **No key, last two years:** 2 a run, 14 a day, under the limit of 25;
@@ -606,6 +606,8 @@ The heat map scores receipts, outlays, the deficit and interest as rolling 12-mo
 
 ### How the data updates (decided by Vahid, 17 December 2026)
 
+*Built on 18 December 2026 (branch `us-refresh`). This section describes the built version.*
+
 **The US uses the UK's mechanism, in the same workflow.** That workflow is `refresh-data.yml`, under PLAN.md decision 7 of 17 December 2026. It runs in two jobs.
 
 1. **The gate.** `pipeline/country_diagnostic_data/due.py` uses the standard library only. For each scheduled firing, it decides whether a refresh is due.
@@ -617,13 +619,13 @@ On failure:
 - A release still missing 24 hours after it came out opens "Data not updated after release".
 - A run whose only change is the "checked" stamp commits only if it is the first run of the day.
 
-Both countries share the concurrency group `data-refresh`, so two runs never push at once.
+Both countries share the concurrency group `data-refresh`, so two runs never push at once. The gate is inside the group too, so it never decides from files that a running refresh is about to change.
 
 **Cron.** GitHub runs cron in UTC. Following the UK, each local run time has one cron entry that lists both UTC hours, one for winter and one for summer. The gate drops the firing that is out of season or not needed. US Eastern time is UTC−5 from early November to mid-March and UTC−4 otherwise. Minutes avoid :00, when GitHub delays schedules most.
 
 | US run (ET) | Catches | Cron (UTC) |
 |---|---|---|
-| 06:40 every day (daily check) | A full US fetch once a day: late or unscheduled releases, revisions, and the daily and weekly sources (H.15, H.8, Debt to the Penny, Freddie Mac, jobless claims). These enter as completed-month values and are not tracked releases. The exception is the FOMC target range, a dated step updated by the 14:20 run on a decision day | `40 10,11 * * *` |
+| 06:40 every day (daily check) | A full US fetch once a day: late or unscheduled releases, revisions, and the daily and weekly sources (H.15, H.8, Debt to the Penny, Freddie Mac, jobless claims). These enter as completed-month values and are not tracked releases. The FOMC target range comes from the New York Fed's daily effective-rate file, so a change shows once the first rate under the new range is published, one or two business days after the decision | `40 10,11 * * *` |
 | 08:45 weekdays | 8:30 releases from BLS, BEA and Census | `45 12,13 * * 1-5` |
 | 10:20 weekdays | JOLTS and Census at 10:00, Michigan, FHFA, industrial production | `20 14,15 * * 1-5` |
 | 14:20 weekdays | Monthly Treasury Statement and FOMC statement (2:00 pm), SCE. G.19 (3:00 pm) is caught by the second firing at 15:20 in summer, or by the next morning's daily check in winter | `20 18,19 * * 1-5` |
@@ -635,12 +637,29 @@ The eight UK entries stay as they are: `20 6,7 * * *` (the daily check), and `5 
 - **Slot table.** `due.py` maps each cron string to a country, a time zone and a kind (daily or release). The UK rows reproduce today's logic, so the UK's gate tests keep passing.
 - **Per-country files.** Release slots read `public/data/<country>/calendar.json`. Times in that file are in its own time zone: Europe/London for the UK (the default when none is given) and America/New_York for the US. The "first of the day" rule reads that country's manifest and uses its local date.
 - **Manual runs** gain a country choice (uk, us or both). The default is uk.
-- **Every step** gets `--country` from the gate: build, households and validate.
+- **One job per country.** The gate returns the list of countries due. The refresh job runs once for each: one for a scheduled run, or the UK and then the US for a manual run with "both". The second starts from the `main` that the first left.
+- **US commands.** A US run calls `us-build`, then `build --country us` (CBO's files), then `us-households`, and checks with `us-validate`. `us-build` comes first because it writes the manifest that the CBO build adds its `public_finances` block to. Only `refresh-commit` takes `--country`.
 - **Secrets and variables** reach only the fetch step: `CENSUS_API_KEY` and `BLS_API_KEY` (secrets), and `CONTACT_EMAIL` (a variable).
 - **Unchanged lines:** `git add public/data` and the data-only check (nothing outside `public/data/` may change) already cover `public/data/us/`.
 - **Commits and issues:**
-  - US commits say "Data update (US)". The UK message is unchanged.
-  - The US opens its own issues: "US data refresh blocked" and "US data not updated after release". The UK titles are unchanged, so one country's failure never hides the other's.
+  - US commits say "Data update (US): …", or "Data check (US) <date>: no new data". The UK message is unchanged.
+  - The US opens its own issues: "US data refresh blocked" and "US data not updated after release", and "US stale data sources". The UK titles are unchanged. Issues are matched on their whole title, because a search for "Data refresh blocked" also finds the US one.
+- **What counts as new US data.** A US file whose values are the same as on `main` is not new data, even if its run stamp or its release dates moved. Such a run commits only as the first of the day. A source that starts or stops failing does count, so the page can say so.
+- **Releases that are not tracked** never start a run or raise the 24-hour alert: retail sales while `CENSUS_API_KEY` is missing, and the dates entered by hand. Business formation is tracked, because its file needs no key. BEA's "GDP by county" and "by state" releases are left out of the calendar: they move no national series.
+
+**What a failed source does.** It blocks nothing. Its series keep their committed values with the status `failed` ("Latest fetch failed; showing the last values fetched" on the page), and the run lists them in "US stale data sources". The same holds for:
+
+- **CBO and SPF forecasts:** the committed forecast files and the dials' CBO markers stay. If GitHub's API refuses to list CBO's files, the run uses the forecasts already held.
+- **A release calendar:** its releases stay from the last calendar, and the check warns instead of failing.
+- **The Households tab's BLS price files, and the poverty guidelines:** the committed file or rows stay. GitHub's runners have no `policyengine-us`, so every run there keeps the committed PolicyEngine amounts. Someone refreshes them by hand with `PE_US_PYTHON` set.
+
+**Published amounts.** `pipeline/config/us/published_amounts.yaml` holds the figures the IRS, SSA and USDA have published, read by hand, each with its source. They win over `policyengine-us` on every run, with or without the model, and `us-validate` warns where the two differ. An amount not listed falls back to the model and is marked as not published. SNAP's source is Pennsylvania's agency, because USDA's pages refuse scripts. The example family's rows must add up to its net income, so a benefit missing from the list fails the check.
+
+The family and the model's amounts come from `policyengine-us` 2.238.11, the first version used here that has the published 2027 amounts, under `policyengine` 6.28.3. That release pins `policyengine-us` 2.2.3, so the pair is installed by hand (`pipeline/README.md`).
+
+An observation's `label` is a period's name or empty, never a note: the page prints it as the period. Notes go in the series' `notes`.
+
+A release counts as "in the dashboard" only when the observations changed after it came out, so a failed fetch never marks one as held. `us-validate` stops the push if a series, a heat-map row, a dial, a forecast file or a Households table loses data it had on `main`.
 
 **What one country's failure does to the other:**
 
@@ -648,7 +667,7 @@ The eight UK entries stay as they are: `20 6,7 * * *` (the daily check), and `5 
 - One deployment builds both pages, so a commit for either country redeploys both. If a build fails, the previous production deployment stays live. The checks run before every push, so bad data should not reach a build.
 - GitHub keeps only one waiting run per concurrency group and cancels an older waiting run when a newer one queues. The UK and US slots are spaced so that three runs rarely meet. A cancelled release run is retried at the next slot, or flagged by the 24-hour alert.
 
-**Load.** On a normal day the gate lets two to four US runs through, and seven at most on a late-release day, plus any manual runs. That is at most 7 BLS queries a day with a key, or 14 without one (section 9). BEA's flat files total about 72 MB a run, so the fetcher asks for them only if they changed since the last run.
+**Load.** The registry now has 118 BLS series, so each run makes 5 BLS queries without a key, or 3 with one. On a normal day the gate lets one to four US runs through: 5 to 20 queries, under the keyless limit of 25. On a late-release day it can let seven through: 35 queries without a key, over the limit, or 21 with one, far under 500. BLS counts keyless queries by network address, and GitHub's runners share theirs, so the quota can run out sooner. When it does, the series already answered are kept (the headline ones are asked for first) and the rest show their last values. BEA's two flat files (about 72 MB) are downloaded on every run: the runners keep no cache.
 
 ## 12. Build order after the UK pass lands
 

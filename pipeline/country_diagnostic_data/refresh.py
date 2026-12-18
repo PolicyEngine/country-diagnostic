@@ -2,11 +2,14 @@
 
 ``kind``: "data" when any data file under public/data changed; "checked" when
 only manifest.json and calendar.json changed (the daily "checked" stamp and
-release statuses); "none" when nothing changed.
+release statuses); "none" when nothing changed. For the US, "checked" also
+covers files whose values are the same as before and only their stamps or
+release dates moved (``_us_quiet``).
 
 ``message``: "Data refresh: CPI October 2026 → November 2026; Labour market
 …", one entry per release topic (or series, for sources without a release
 calendar) whose latest period moved, read from the series files against HEAD.
+US commits say "Data update (US): …" and "Data check (US) <date>: …".
 """
 
 from __future__ import annotations
@@ -16,11 +19,21 @@ import subprocess
 
 from . import registry as reg
 from .calendar import GOVUK_TOPICS, ONS_TOPICS, series_for
-from .paths import PUBLIC_DATA, REPO_ROOT
+from .paths import PUBLIC_DATA, REPO_ROOT, US_PUBLIC_DATA
 
 DATA_PREFIX = "public/data/"
 UK_PREFIX = "public/data/uk/"
 STAMP_FILES = {"public/data/uk/manifest.json", "public/data/uk/calendar.json"}
+US_PREFIX = "public/data/us/"
+US_STAMP_FILES = {f"{US_PREFIX}manifest.json", f"{US_PREFIX}calendar.json"}
+# Written from the series files, so they hold no change of their own
+US_DERIVED_FILES = {f"{US_PREFIX}all-data.xlsx", f"{US_PREFIX}all-data.csv.zip"}
+# Keys that move without the data moving: run stamps, the dates of a series'
+# last and next release, and the wording of a fetch error
+US_QUIET_KEYS = {
+    "as_of", "checked", "content_hash", "fetched_at", "generated_at", "release",
+    "status_note", "updated",
+}  # fmt: skip
 
 
 def _git(*args: str) -> str:
@@ -42,9 +55,30 @@ def changed_paths() -> list[str]:
     return sorted(set(out))
 
 
-def kind(paths: list[str]) -> str:
+def _us_quiet(rel: str) -> bool:
+    """Whether a changed US file says nothing new: a stamp file, a download
+    made from the series files, or a JSON file equal to HEAD's apart from
+    ``US_QUIET_KEYS``."""
+    if rel in US_STAMP_FILES or rel in US_DERIVED_FILES:
+        return True
+    path = REPO_ROOT / rel
+    old = _at_head(rel)
+    if not rel.startswith(US_PREFIX) or old is None or not path.exists():
+        return False
+
+    def strip(x):
+        if isinstance(x, dict):
+            return {k: strip(v) for k, v in x.items() if k not in US_QUIET_KEYS}
+        return [strip(v) for v in x] if isinstance(x, list) else x
+
+    return strip(old) == strip(json.loads(path.read_text()))
+
+
+def kind(paths: list[str], country: str = "uk") -> str:
     if not paths:
         return "none"
+    if country == "us":
+        return "checked" if all(_us_quiet(p) for p in paths) else "data"
     if set(paths) <= STAMP_FILES:
         return "checked"
     return "data"
@@ -57,8 +91,12 @@ def _at_head(rel: str) -> dict | None:
         return None
 
 
-def topic_of() -> dict[str, str]:
+def topic_of(country: str = "uk") -> dict[str, str]:
     """series id -> the release label it belongs to."""
+    if country == "us":
+        from .us.calendar import series_labels
+
+        return series_labels()
     r = reg.load()
     out: dict[str, str] = {}
     for topic in ONS_TOPICS + GOVUK_TOPICS:
@@ -68,17 +106,28 @@ def topic_of() -> dict[str, str]:
     return out
 
 
-def moves(paths: list[str]) -> list[tuple[str, str, str]]:
+def _registry(country: str):
+    if country == "us":
+        from .us.registry import load
+
+        return load()
+    return reg.load()
+
+
+def moves(paths: list[str], country: str = "uk") -> list[tuple[str, str, str]]:
     """(label, old period, new period) for each topic whose series moved on,
     taking the first moved series of each topic."""
-    topics = topic_of()
-    r = reg.load()
+    topics = topic_of(country)
+    r = _registry(country)
+    prefix, data_dir = (
+        (US_PREFIX, US_PUBLIC_DATA) if country == "us" else (UK_PREFIX, PUBLIC_DATA)
+    )
     seen: dict[str, tuple[str, str, str]] = {}
     for s in r.series:
-        rel = f"{UK_PREFIX}series/{s.id}.json"
+        rel = f"{prefix}series/{s.id}.json"
         if rel not in paths:
             continue
-        new = json.loads((PUBLIC_DATA / "series" / f"{s.id}.json").read_text())
+        new = json.loads((data_dir / "series" / f"{s.id}.json").read_text())
         old = _at_head(rel) or {}
         if new.get("data_through") == old.get("data_through"):
             continue
@@ -104,22 +153,39 @@ def _span(old: str, new: str) -> str:
     return f"{old} → {new}"
 
 
-def message(paths: list[str], today: str) -> str:
-    k = kind(paths)
+def _us_revised(rel: str) -> bool:
+    """Whether a US series file's observations differ from HEAD's (a file
+    can also change because its source failed or recovered)."""
+    old = _at_head(rel) or {}
+    new = json.loads((REPO_ROOT / rel).read_text())
+    return old.get("observations") != new.get("observations")
+
+
+def message(paths: list[str], today: str, country: str = "uk") -> str:
+    k = kind(paths, country)
+    us = country == "us"
+    start = "Data update (US)" if us else "Data refresh"
     if k == "none":
         return ""
     if k == "checked":
-        return f"Data check {today}: no new data"
-    moved = moves(paths)
+        return f"Data check {'(US) ' if us else ''}{today}: no new data"
+    moved = moves(paths, country)
     if not moved:
-        series = [p for p in paths if p.startswith(f"{DATA_PREFIX}series/")]
+        prefix = US_PREFIX if us else UK_PREFIX
+        series = [p for p in paths if p.startswith(f"{prefix}series/")]
+        if us:
+            series = [p for p in series if not _us_quiet(p)]
+            revised = [p for p in series if _us_revised(p)]
+            if series and not revised:
+                return f"{start}: source status of {len(series)} series"
+            series = revised
         return (
-            f"Data refresh: revisions to {len(series)} series"
+            f"{start}: revisions to {len(series)} series"
             if series
-            else "Data refresh: derived files updated"
+            else f"{start}: derived files updated"
         )
     parts = [f"{label} {_span(old, new)}" for label, old, new in moved]
     head = "; ".join(parts[:4]) + (
         f"; and {len(parts) - 4} more" if len(parts) > 4 else ""
     )
-    return f"Data refresh: {head}"
+    return f"{start}: {head}"

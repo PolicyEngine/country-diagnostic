@@ -3,10 +3,14 @@ the UK ones on public/data/us:
 
 schema         every file validates against schemas/us/*.schema.json
 sanity-bounds  hard bounds (post-2010 values), unacknowledged review flags,
-               an upcoming BLS CPI and jobs release in the calendar, the
-               COLA rule against the COLAs SSA paid 2012-2026
-stale-data     no series moves backwards against the base ref; a series
-               stale today says so in its file (strict on a data change)
+               an upcoming BLS CPI and jobs release in the calendar (a
+               warning if that calendar could not be read this run), the
+               COLA rule against the COLAs SSA published, the example
+               family's rows against its net income; a warning where a
+               published amount and policyengine-us differ
+stale-data     no series moves backwards against the base ref, and no file
+               loses data it had there (``check_lost``); a series stale
+               today says so in its file (strict on a data change)
 """
 
 from __future__ import annotations
@@ -20,6 +24,7 @@ from jsonschema import Draft202012Validator
 
 from .. import periods
 from ..build import staleness
+from . import published
 from .paths import REPO_ROOT, US_DATA, US_SCHEMAS_DIR
 from .registry import load
 
@@ -143,21 +148,34 @@ def check_sanity(data_dir: Path = US_DATA, today: date | None = None) -> list[st
         for x in cal.get("releases", [])
         if x["publisher"] == "BLS" and x["date"] >= today.isoformat()
     }
-    for need in ("Consumer Price Index", "Employment Situation"):
-        if need not in ahead:
-            errors.append(f"calendar.json: no upcoming BLS {need} release")
-    for name, st in (cal.get("source_status") or {}).items():
-        if st.startswith("failed"):
-            errors.append(f"calendar.json: {name} calendar {st}")
+    # a calendar that could not be read is a warning (calendar_warnings): its
+    # releases are kept, and the daily run still brings in the data
+    if not (cal.get("source_status") or {}).get("bls", "").startswith("failed"):
+        for need in ("Consumer Price Index", "Employment Situation"):
+            if need not in ahead:
+                errors.append(f"calendar.json: no upcoming BLS {need} release")
     hh = _load(data_dir / "households.json")
     if hh:
+        errors += published.family_errors(hh.get("example_family"))
+        colas = PUBLISHED_COLAS | {
+            y: e["cola_percent"] for y, e in (published.load().get("ssa") or {}).items()
+        }
         for h in hh["social_security"]["history"]:
-            known = PUBLISHED_COLAS.get(h["year"])
+            known = colas.get(h["year"])
             if known is not None and abs(known - h["cola_percent"]) > 1e-9:
                 errors.append(
-                    f"COLA {h['year']}: the rule gives {h['cola_percent']}% but SSA paid {known}%"
+                    f"COLA {h['year']}: the rule gives {h['cola_percent']}% but SSA's is {known}%"
                 )
     return errors
+
+
+def calendar_warnings(data_dir: Path = US_DATA) -> list[str]:
+    cal = _load(data_dir / "calendar.json") or {}
+    return [
+        f"calendar.json: {name} calendar {st}"
+        for name, st in (cal.get("source_status") or {}).items()
+        if st.startswith("failed")
+    ]
 
 
 def _git(*args: str) -> str:
@@ -190,6 +208,93 @@ def touches_data(base_ref: str | None) -> bool:
     changed = _git("diff", "--name-only", merge_base).splitlines()
     changed += _git("ls-files", "--others", "--exclude-standard", PREFIX).splitlines()
     return any(p.startswith(PREFIX) for p in changed)
+
+
+MAX_LOST_SHARE = 0.02  # of a series' observations, before it counts as lost
+
+
+def _values(payload: dict | None) -> int:
+    return sum(o["value"] is not None for o in (payload or {}).get("observations", []))
+
+
+def _rows(tab: dict | None) -> dict[str, int]:
+    """{series id: cells with a value} of a heat map."""
+    return {
+        r["series"]: sum(c["value"] is not None for c in r["cells"])
+        for g in (tab or {}).get("groups", [])
+        for r in g["rows"]
+    }
+
+
+def check_lost(base_ref: str, data_dir: Path = US_DATA) -> list[str]:
+    """Data on ``base_ref`` that is gone now: a series file, part of a
+    series' history, a heat-map row or its values, a dial, forecast
+    vintages, or a section of the Households tab. A failed source must keep
+    what was committed; this catches a build that did not."""
+
+    def old(rel: str) -> dict | None:
+        return _at_ref(base_ref, PREFIX + rel)
+
+    errors = []
+    r = load()
+    ids = {s.id for s in r.series}
+    for s in r.series:
+        rel = f"series/{s.id}.json"
+        before = _values(old(rel))
+        now = _values(_load(data_dir / rel))
+        if now < before * (1 - MAX_LOST_SHARE):
+            errors.append(f"{s.id}: {before} observations on {base_ref}, {now} now")
+    for tab in r.heatmap_tabs:
+        before, now = (
+            old(f"heatmap/{tab}.json"),
+            _load(data_dir / f"heatmap/{tab}.json"),
+        )
+        rows = _rows(now)
+        lost = [
+            sid
+            for sid, cells in _rows(before).items()
+            if sid in ids and cells and not rows.get(sid)
+        ]
+        if lost:
+            errors.append(f"heatmap {tab}: no values now for {', '.join(lost)}")
+    before, now = (
+        {d["id"] for d in (x or {}).get("dials", [])}
+        for x in (old("dials.json"), _load(data_dir / "dials.json"))
+    )
+    errors += [f"dials.json: the {d} dial is gone" for d in sorted(before - now)]
+    for name in _git("ls-tree", "--name-only", base_ref, PREFIX + "vintages/").split():
+        rel = name.removeprefix(PREFIX)
+        before, now = old(rel) or {}, _load(data_dir / rel) or {}
+        for key in ("vintages", "outturn"):
+            if len(now.get(key) or []) < len(before.get(key) or []):
+                errors.append(f"{rel}: fewer {key} than on {base_ref}")
+
+    before, now = (
+        old("households.json") or {},
+        _load(data_dir / "households.json") or {},
+    )
+    for at in (
+        ("example_family", "rows"),
+        ("social_security", "history"),
+        ("social_security", "ssi", "rows"),
+        ("indexing", "chained_vs_cpi_u", "path"),
+        ("indexing", "poverty_guidelines", "rows"),
+        ("indexing", "snap", "rows"),
+        ("indexing", "irs", "rows"),
+    ):
+        a, b = before, now
+        for key in at:
+            a, b = (a or {}).get(key), (b or {}).get(key)
+        if len(b or []) < len(a or []):
+            errors.append(
+                f"households.json: {'/'.join(at)} has {len(b or [])} rows, {len(a)} on {base_ref}"
+            )
+    name = "frozen_thresholds.json"
+    if len((_load(data_dir / name) or {}).get("thresholds") or []) < len(
+        (old(name) or {}).get("thresholds") or []
+    ):
+        errors.append(f"{name}: fewer thresholds than on {base_ref}")
+    return errors
 
 
 def check_stale(
@@ -244,10 +349,14 @@ def run(
             errors = check_schema()
         elif check == "sanity-bounds":
             errors = check_sanity(today=today)
+            warnings = calendar_warnings()
+            warnings += published.differences(_load(US_DATA / "households.json") or {})
         elif check == "stale-data":
             ref = base_ref if _ref_exists(base_ref) else None
             hard = touches_data(ref) if strict is None else strict
             errors, warnings = check_stale(today, ref, strict=hard)
+            if ref:
+                (errors if hard else warnings).extend(check_lost(ref))
             overdue = awaiting_overdue(_load(US_DATA / "calendar.json"), now)
             if strict:
                 awaiting = overdue

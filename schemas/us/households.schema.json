@@ -39,7 +39,7 @@
           "additionalProperties": false
         },
         "history": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["year", "q3_year", "q3_average", "base_year", "base_average", "rise_percent", "cola_percent"], "properties": {"year": {"type": "integer"}, "q3_year": {"type": "integer"}, "q3_average": {"type": "number"}, "base_year": {"type": "integer"}, "base_average": {"type": "number"}, "rise_percent": {"type": "number"}, "cola_percent": {"type": "number", "minimum": 0}}, "additionalProperties": false}},
-        "ssi": {"oneOf": [{"type": "null"}, {"type": "object", "required": ["year_before", "year", "rule", "rows"], "properties": {"year_before": {"type": "integer"}, "year": {"type": "integer"}, "rule": {"type": "string"}, "rows": {"type": "array", "items": {"type": "object", "required": ["label", "before", "after_approx", "policyengine"], "properties": {"label": {"type": "string"}, "before": {"type": ["number", "null"]}, "after_approx": {"type": ["number", "null"]}, "policyengine": {"$ref": "#/$defs/amount"}}, "additionalProperties": false}}}, "additionalProperties": false}]}
+        "ssi": {"oneOf": [{"type": "null"}, {"type": "object", "required": ["year_before", "year", "rule", "rows"], "properties": {"year_before": {"type": "integer"}, "year": {"type": "integer"}, "rule": {"type": "string"}, "rows": {"type": "array", "items": {"type": "object", "required": ["key", "label", "before", "after_approx", "policyengine", "published", "source", "source_url"], "properties": {"key": {"type": "string"}, "published": {"type": "boolean"}, "source": {"type": ["string", "null"]}, "source_url": {"type": ["string", "null"]}, "label": {"type": "string"}, "before": {"type": ["number", "null"]}, "after_approx": {"type": ["number", "null"]}, "policyengine": {"$ref": "#/$defs/amount"}}, "additionalProperties": false}}}, "additionalProperties": false}]}
       }
     },
     "indexing": {
@@ -50,10 +50,10 @@
         "chained_vs_cpi_u": {"type": ["object", "null"], "required": ["base", "through", "cpi_u", "chained_cpi_u", "path", "note"]},
         "poverty_guidelines": {"type": "object", "required": ["year", "region", "rows", "source", "errors", "next_year_projection"], "properties": {"rows": {"type": "array", "items": {"type": "object", "required": ["household_size", "amount"], "properties": {"household_size": {"type": "integer", "minimum": 1, "maximum": 8}, "amount": {"type": "integer", "minimum": 5000, "maximum": 200000}}, "additionalProperties": false}}}},
         "snap": {"type": ["object", "null"], "required": ["unit", "fiscal_years", "rows", "rule", "note"]},
-        "irs": {"type": ["object", "null"], "required": ["years", "rows", "rule", "note"]}
+        "irs": {"type": ["object", "null"], "required": ["years", "rows", "rule", "note"], "properties": {"rows": {"type": "array", "items": {"type": "object", "required": ["key", "label", "policyengine", "published", "source", "source_url"]}}}}
       }
     },
-    "example_family": {"type": ["object", "null"], "required": ["label", "years", "rows", "note"], "properties": {"rows": {"type": "array", "items": {"type": "object", "required": ["variable", "label"]}}}},
+    "example_family": {"type": ["object", "null"], "required": ["label", "years", "rows", "totals", "note"], "properties": {"rows": {"type": "array", "items": {"type": "object", "required": ["variable", "label"]}}}},
     "content_hash": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
     "generated_at": {"type": "string"}
   }

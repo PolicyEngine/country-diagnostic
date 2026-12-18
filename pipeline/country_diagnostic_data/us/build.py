@@ -44,6 +44,10 @@ SHUTDOWN_NOTE = (
     "No October 2025 figure (federal shutdown): BLS did not collect it, so the "
     "12-month change for October 2026 cannot be computed."
 )
+SAHM_NOTE = (
+    "October 2025 has no unemployment rate (federal shutdown), so the 3-month "
+    "averages that include it use the two months available."
+)
 MERGE_KINDS = {"bls"}  # sources fetched in a window and appended to history
 
 
@@ -122,7 +126,12 @@ def _derived(raw: dict, meta: dict, fetched: dict, registry: USRegistry) -> None
     pair("tsy_10y", "tsy_3m", lambda a, b: a - b, "curve_3m10y")
     if "sahm" in ids and "unemp_rate" in raw:
         raw["sahm"] = sahm(raw["unemp_rate"])
-        meta["sahm"] = {"status": status("unemp_rate"), "error": None, "file": None}
+        meta["sahm"] = {
+            "status": status("unemp_rate"),
+            "error": None,
+            "file": None,
+            "notes": [SAHM_NOTE],
+        }
     if "min_wage_real" in ids and "cpi" in raw:
         s = next(s for s in registry.series if s.id == "min_wage_real")
         nominal_wage = float(s.extra["nominal"])
@@ -134,7 +143,7 @@ def _derived(raw: dict, meta: dict, fetched: dict, registry: USRegistry) -> None
                 {
                     "period": o["period"],
                     "value": round(nominal_wage * latest["value"] / o["value"], 4),
-                    "label": f"in {periods.describe_month(latest['period'])} prices",
+                    "label": None,
                 }
                 for o in cpi
                 if o["period"] >= since
@@ -143,6 +152,7 @@ def _derived(raw: dict, meta: dict, fetched: dict, registry: USRegistry) -> None
                 "status": status("cpi"),
                 "error": None,
                 "file": None,
+                "notes": [f"In {periods.describe_month(latest['period'])} prices."],
             }
     _public_finances(raw, meta, ids, status)
 
@@ -219,14 +229,8 @@ def sahm(unemp: list[dict]) -> list[dict]:
             ma[k] for k in (periods.add_months(m, -i) for i in range(1, 13)) if k in ma
         ]
         if m in ma and len(prior) >= 11:
-            label = (
-                None
-                if m in rate
-                and all(periods.add_months(m, -i) in rate for i in range(3))
-                else "3-month average of the months available"
-            )
             out.append(
-                {"period": m, "value": round(ma[m] - min(prior), 4), "label": label}
+                {"period": m, "value": round(ma[m] - min(prior), 4), "label": None}
             )
     return out
 
@@ -242,6 +246,10 @@ def _gap_note(s, obs: list[dict]) -> str | None:
     ):
         return SHUTDOWN_NOTE
     return None
+
+
+def _figures(payload: dict) -> list[tuple]:
+    return [(o["period"], o["value"]) for o in payload["observations"]]
 
 
 def build_series(
@@ -289,6 +297,16 @@ def build_series(
                 "file": None,
             }
     _derived(raw, meta, fetched, registry)
+    # a derived series whose inputs did not come (the H.15 breakeven inputs are
+    # not series of their own) keeps its committed values, like any other
+    for s in registry.series:
+        if s.id not in raw and s.source["kind"] == "derived" and previous.get(s.id):
+            raw[s.id] = [dict(o) for o in previous[s.id]["observations"]]
+            meta[s.id] = {
+                "status": "failed",
+                "error": "an input was not fetched this run",
+                "file": None,
+            }
 
     payloads = {}
     for s in registry.series:
@@ -375,7 +393,13 @@ def build_series(
                         }
                     )
         path = out_dir / "series" / f"{s.id}.json"
-        write_if_changed(path, payload, report, {"fetched_at": now})
+        # fetched_at: when the observations last changed, which is how the
+        # calendar tells that a release is in the dashboard. A fetch that
+        # failed, or a new next-release date, leaves it alone.
+        same = prev and _figures(prev) == _figures(payload)
+        write_if_changed(
+            path, payload, report, {"fetched_at": prev["fetched_at"] if same else now}
+        )
         payloads[s.id] = read_json(path)
         report.statuses[s.id] = {
             "status": status,
@@ -598,6 +622,9 @@ def build_dials(
     report: Report,
 ) -> None:
     dials = []
+    held = {
+        d["id"]: d for d in (read_json(out_dir / "dials.json") or {}).get("dials", [])
+    }
     for s in registry.series:
         if not s.dial or s.id not in payloads:
             continue
@@ -663,6 +690,12 @@ def build_dials(
                             "source": f"CBO, {cbo['label']} economic projections (US-CBO/cbo-data {cbo['file']})",
                         }
                     )
+        else:  # CBO's file could not be read: keep the projections shown
+            refs += [
+                r
+                for r in (held.get(s.dial) or {}).get("references", [])
+                if r["kind"] == "cbo_projection" and r["period"] == year
+            ]
         secondary = None
         if spec["secondary"] and spec["secondary"] in payloads:
             s2 = registry.get(spec["secondary"])
@@ -933,27 +966,36 @@ def build_all(
     report = Report()
     report.notes.extend(notes or [])
     out_dir.mkdir(parents=True, exist_ok=True)
-    releases = series_releases(calendar, today) if calendar else {}
+    moment = datetime.fromisoformat(now.replace("Z", "+00:00"))
+    releases = series_releases(calendar, today, moment) if calendar else {}
     payloads = build_series(registry, fetched, today, now, out_dir, report, releases)
     heat = build_heatmaps(registry, payloads, out_dir, now, report)
-    cbo, vint = None, {}
+    # A forecast source that fails keeps its committed files and is reported
+    # as not updated; it does not stop the rest of the run
+    cbo, vint = None, (read_json(out_dir / "manifest.json") or {}).get("vintages") or {}
     if fetcher is not None:
         try:
-            cbo = vintages.cbo_latest(fetcher)
+            cbo = vintages.cbo_latest(fetcher, out_dir)
         except Exception as error:  # noqa: BLE001
-            report.errors.append(f"CBO economic projections: {error}")
+            report.statuses["CBO economic projections"] = {
+                "status": "failed",
+                "error": f"{type(error).__name__}: {error}",
+            }
         try:
-            vint = vintages.build_vintages(
+            vint = vint | vintages.build_vintages(
                 fetcher, payloads, out_dir, now, today, report
             )
         except Exception as error:  # noqa: BLE001
-            report.errors.append(f"forecast vintages: {error}")
+            report.statuses["forecast vintages"] = {
+                "status": "failed",
+                "error": f"{type(error).__name__}: {error}",
+            }
     build_dials(registry, payloads, cbo, out_dir, now, report)
     if calendar is not None:
         assign_status(
             calendar,
             payloads,
-            datetime.fromisoformat(now.replace("Z", "+00:00")),
+            moment,
             read_json(out_dir / "calendar.json"),
         )
         write_if_changed(
