@@ -267,10 +267,8 @@ export function UpratingHistory({ card }) {
       ],
       rows: history.map((h) => ({ ...h, april: h.year })),
     });
-  const legendItems = [
-    ...series.map((s) => ({ key: s.key, label: s.name, colour: s.colour, kind: "bar" })),
-    ...((drawnRuns ?? runs).length ? [{ key: "frozen", label: "UC frozen", colour: CHART_COLOURS.reference, kind: "band" }] : []),
-  ];
+  // The freeze is named once, on its band, not in the key
+  const legendItems = series.map((s) => ({ key: s.key, label: s.name, colour: s.colour, kind: "bar" }));
   return (
     <ChartCard
       id={card.id}
@@ -312,6 +310,9 @@ export function UpratingHistory({ card }) {
   );
 }
 
+/** A run of frozen years as its band's one label: "UC frozen, 2016-19"; one year alone, "UC frozen, 2016". */
+export const frozenLabel = ([a, b]) => `UC frozen, ${yearsText(Array.from({ length: Number(b) - Number(a) + 1 }, (_, i) => Number(a) + i))}`;
+
 /** The tick interval that keeps year labels apart (about 40px a label). */
 function useYearEvery(count) {
   const narrow = useNarrowViewport();
@@ -321,16 +322,16 @@ function useYearEvery(count) {
 }
 
 /**
- * Each April's September CPI and actual rises as grouped bars, the years
- * the UC standard allowance was frozen shaded and labelled, a proposed
- * year's bars lighter.
+ * Each April's September CPI and actual rises as grouped bars, each run
+ * of years the UC standard allowance was frozen one shaded band labelled
+ * once inside its top, a proposed year's bars lighter.
  */
 function UpratingBars({ history, series, axis, runs }) {
   const { ref, every, narrow } = useYearEvery(history.length);
   return (
     <ChartRows plotRef={ref} height={narrow ? 260 : 320} legend={false}>
       <ResponsiveContainer width="100%" height="100%">
-        <BarChart data={history} margin={{ top: 22, right: 16, left: 0, bottom: 0 }} barGap={1} barCategoryGap="18%">
+        <BarChart data={history} margin={{ top: 12, right: 16, left: 0, bottom: 0 }} barGap={1} barCategoryGap="18%">
           <CartesianGrid {...GRID_PROPS} />
           {runs.map(([a, b]) => (
             <ReferenceArea
@@ -341,7 +342,7 @@ function UpratingBars({ history, series, axis, runs }) {
               fillOpacity={0.9}
               stroke="none"
               ifOverflow="extendDomain"
-              label={{ value: "UC frozen", position: "insideTop", offset: -16, fill: CHART_COLOURS.obrText, fontSize: 12 }}
+              label={{ value: narrow ? "UC frozen" : frozenLabel([a, b]), position: "insideTop", offset: 8, fill: CHART_COLOURS.obrText, fontSize: 12, fontWeight: 600 }}
             />
           ))}
           <XAxis dataKey="year" tick={TICK_STYLE} axisLine={AXIS_LINE} tickLine={false} interval={every - 1} />

@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
-import { ExampleFamily, TripleLockHistory, TripleLockNow, UpratingHistory, UpratingNow, tripleLockHeadline } from "../HouseholdCards";
+import { ExampleFamily, TripleLockHistory, TripleLockNow, UpratingHistory, UpratingNow, frozenLabel, tripleLockHeadline } from "../HouseholdCards";
 import { addsUp, familyFacts, frozenRuns, ratePounds, signedPct, signedPounds, suspendedInputs, ukFamilyRows, upratingSentence, wholePounds, yearsText } from "./householdData";
 import { serveFixtures, stopServing } from "../../../test/fixtureFetch";
 import FIXTURE from "../../../test/fixtures/households.json";
@@ -53,6 +53,11 @@ describe("household numbers", () => {
     ];
     expect(upratingSentence(history)).toBe("UC rose with September CPI in 1 of the last 6 years; it was frozen in 2016-19 and rose faster in 2026.");
     expect(frozenRuns(history)).toEqual([["2016", "2019"]]);
+  });
+
+  it("labels each run of frozen years once, with its years", () => {
+    expect(frozenLabel(["2016", "2019"])).toBe("UC frozen, 2016-19");
+    expect(frozenLabel(["2016", "2016"])).toBe("UC frozen, 2016");
   });
 
   it("makes the UK family's lines add up to its net income in both years, with the reduction for earnings", () => {
@@ -139,7 +144,9 @@ describe("benefit uprating cards", () => {
     await show(<UpratingHistory card={{ id: "h", title: "September CPI and the April uprating", line: "x" }} />);
     expect(screen.getByText("UC rose with September CPI in 6 of the last 12 years; it was frozen in 2016-19 and rose faster in 2026 and 2027.")).toBeInTheDocument();
     const legend = screen.getByRole("group", { name: /legend/ });
-    for (const name of ["September CPI", "UC standard allowance", "Basic State Pension", "UC frozen"]) expect(within(legend).getByText(name)).toBeInTheDocument();
+    for (const name of ["September CPI", "UC standard allowance", "Basic State Pension"]) expect(within(legend).getByText(name)).toBeInTheDocument();
+    // The freeze is named once, on its shaded band, not again in the key
+    expect(within(legend).queryByText(/frozen/)).toBeNull();
     expect(document.body.textContent).not.toMatch(/Per cent/);
     fireEvent.click(screen.getByRole("radio", { name: /table/i }));
     await settle();
