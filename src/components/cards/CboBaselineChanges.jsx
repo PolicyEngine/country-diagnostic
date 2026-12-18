@@ -14,7 +14,16 @@ import { AXIS_LINE, CHART_COLOURS, GRID_PROPS, TICK_STYLE, tickDecimals } from "
 import { tileTone } from "../../utils/deviation";
 import { formatValue } from "../../utils/values";
 import TitleIcon from "../TitleIcon";
+import InfoTip from "../InfoTip";
 import "./CboBaselineChanges.css";
+
+// What a reader needs about a row, a group or the two baselines: an info
+// icon beside the thing it explains; all three are in Caveats too
+export const CBO_NOTES = {
+  other_income: "Other income is shown in $ billion: its base is small ($4-13 billion a year), so its percentage revisions run to hundreds of percent.",
+  revenue: "Customs duties are not shown: the January 2025 file has no separate line.",
+  baselines: "CBO's September 2025 update covered the economy only, so it has no budget figures to compare.",
+};
 
 const GROUP_ICONS = { budget: "landmark", revenue: "coins", programs: "handHeart", prices: "tag", income: "fileText" };
 
@@ -97,6 +106,7 @@ function RevisionHeatMap({ file, years }) {
               <th scope="colgroup" colSpan={years.length + 1}>
                 <TitleIcon name={GROUP_ICONS[g.id]} size={15} className="cbo-heatmap-group-icon" />
                 {g.label}
+                {CBO_NOTES[g.id] && <InfoTip label={g.label} content={CBO_NOTES[g.id]} />}
                 <span className="cbo-heatmap-group-years">{g.series[0].period_type === "fiscal_year_us" ? "fiscal years" : "calendar years"}</span>
               </th>
             </tr>
@@ -108,6 +118,7 @@ function RevisionHeatMap({ file, years }) {
                 <tr key={s.id}>
                   <th scope="row" className="cbo-heatmap-name">
                     {s.label}
+                    {CBO_NOTES[s.id] && <InfoTip label={s.label} content={CBO_NOTES[s.id]} />}
                   </th>
                   {years.map((y) => {
                     const c = byYear[y];
@@ -144,6 +155,7 @@ function RevisionLegend({ file }) {
         <span className="cbo-legend-bar" style={{ background: `linear-gradient(to right, ${stops.join(", ")})` }} aria-hidden="true" />
         <span>Higher</span>
       </span>
+      <InfoTip label="Which baselines" content={`${file.old.label} and ${file.new.label}: CBO's two latest budget baselines. ${CBO_NOTES.baselines}`} />
       <span className="cbo-legend-note">Revision as a share of the {file.old.label} value; deepest at ±{REVISION_CLAMP}% or more. Not good or bad.</span>
     </div>
   );
@@ -348,8 +360,8 @@ export default function CboBaselineChanges({ card }) {
         caveats: [
           "Income on tax returns is CBO's projection of amounts reported on individual income tax returns (its revenue detail tables), not national accounts income.",
           `Other income starts from a low base ($4-13 billion a year), so its percentage revisions run to hundreds of percent: its heat-map row shows and is coloured by the $ billion change (deepest at ±$${REVISION_ABS_CLAMP} billion); the tooltip and table keep the percentage.`,
-          "CBO's September 2025 update covered the economy only, so it has no budget figures to compare.",
-          "Customs duties are not shown: the January 2025 file has no separate line.",
+          CBO_NOTES.baselines,
+          CBO_NOTES.revenue,
           `The first year in each baseline is the one just ended, so the ${data.new.label} baseline's FY${Number(String(data.new.id).slice(0, 4)) - 1} is close to the outturn while the ${data.old.label} one projected it.`,
           "SNAP, SSI, unemployment compensation and Social Security are adjusted for shifts in payment dates, the version CBO published for both baselines.",
         ],
@@ -368,10 +380,6 @@ export default function CboBaselineChanges({ card }) {
         <div className="chart-plot cbo-changes">
           <RevisionLegend file={data} />
           <RevisionHeatMap file={data} years={years} />
-          <p className="cbo-note">
-            Other income is shown in $ billion: its base is small. CBO&apos;s September 2025 update covered the economy only, so it has no budget figures to
-            compare. Customs duties are not shown: the January 2025 file has no separate line.
-          </p>
           <h4 className="cbo-minis-heading">{groupLabel}: both baselines</h4>
           <div className="cbo-minis">
             {chosen.map((s) => (

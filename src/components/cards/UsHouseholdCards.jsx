@@ -549,7 +549,7 @@ export function ChainedCpi({ card }) {
       dates={{ text: `Data through ${formatPeriod(c.through)}`, series: ["cpi", "c_cpi_u"] }}
       info={{
         shows: card.line,
-        read: [`Both indices are set to 100 for the ${c.base.replace(" = 100", "")}.`],
+        read: [`Both indices are set to 100 for the ${c.base.replace(" = 100", "")}.`, "Federal tax amounts have risen with the slower one, chained CPI-U, since the 2017 tax law."],
         how: [c.note],
         caveats: ["Chained CPI-U is first published as an estimate and revised for about a year; CPI-U is not revised.", ...gapCaveats(withBridges(fillPeriods(c.path), [{ key: "cpi_u" }]).periods, country)],
         sources: [{ label: "BLS, CPI-U (CUUR0000SA0) and chained CPI-U (SUUR0000SA0)", href: "https://www.bls.gov/cpi/" }],
@@ -581,7 +581,6 @@ export function ChainedCpi({ card }) {
         ]}
         label={`${card.title} legend`}
       />
-      <p className="year-share-note">Federal tax amounts have risen with the slower one, chained CPI-U, since the 2017 tax law.</p>
     </ChartCard>
   );
 }
@@ -690,7 +689,7 @@ export function FrozenThresholds({ card }) {
         shows: card.line,
         read: ["Each bar is the share of an amount's value that price rises have taken since it was set. A tax threshold that stays fixed applies to more people as incomes rise with prices, without any change in the law."],
         how: [`Prices: ${d.prices?.measure}, ${d.prices?.latest} against the ${d.prices?.set_year_basis}.`, "The minimum wage is not a tax threshold, but it is the other large dollar amount the law leaves fixed, so it is shown for comparison."],
-        caveats: ["Most federal tax amounts rise with chained CPI-U each year; these do not."],
+        caveats: ["Most federal tax amounts rise with chained CPI-U each year; these do not.", d.counts?.status !== "ok" ? "How many more people these fixed amounts reach is not estimated yet." : null],
         sources: [{ label: "BLS, CPI-U (CUUR0000SA0)", href: "https://www.bls.gov/cpi/" }, { label: "US Code, title 26 (Internal Revenue Code)", href: "https://www.law.cornell.edu/uscode/text/26" }],
       }}
     >
@@ -719,7 +718,6 @@ export function FrozenThresholds({ card }) {
               <FrozenList rows={wage} money={money} />
             </Part>
           )}
-          {d.counts?.status !== "ok" && <p className="year-share-note">How many more people these fixed amounts reach is not estimated yet.</p>}
         </div>
       )}
     </ChartCard>

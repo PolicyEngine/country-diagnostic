@@ -154,7 +154,9 @@ describe("Household Costs Indices card", () => {
   it("opens from the address and shows the groups over time with the baseline band", async () => {
     window.history.replaceState({}, "", "/economy-tracker/uk?tab=prices&hci-view=time&hci-show=children");
     await show();
-    // Children have no history: only all households, and a note saying so
+    // Children have no history: only all households, and a caveat saying so
+    expect(document.querySelector(".hci-note")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: /About this chart/ }));
     expect(screen.getByText("No monthly history yet for with / without children.")).toBeInTheDocument();
     const legend = screen.getByRole("group", { name: "Household Costs Indices legend" });
     expect(within(legend).getByText("All households")).toBeInTheDocument();

@@ -747,14 +747,11 @@ export function FiscalDragThresholds({ card }) {
       info={{
         shows: card.line,
         read: ["Each line is indexed to 100 in 2021-22: a line at 120 is 20% above its 2021-22 level."],
-        caveats: [FISCAL_CAVEAT],
+        caveats: [FISCAL_CAVEAT, ...partial.map((r) => `Average earnings in ${r.year}: partial year, ${r.earnings_months} ${r.earnings_months === 1 ? "month" : "months"}.`)],
         sources: [{ label: "PolicyEngine UK", href: "https://policyengine.org/uk" }],
       }}
     >
       <HistoryChart data={d.thresholds} series={series} xKey="year" xFormat={String} yFormat={(v) => String(v)} yDomain={axis.domain} yTicks={axis.ticks} legend={false} />
-      {partial.length > 0 && (
-        <p className="hci-note">{partial.map((r) => `Average earnings in ${r.year}: partial year, ${r.earnings_months} ${r.earnings_months === 1 ? "month" : "months"}.`).join(" ")}</p>
-      )}
       <LegendBox items={series.map((s) => ({ key: s.key, label: s.name, colour: s.colour, kind: s.dash ? "dash" : "line", dash: s.dash }))} label={`${card.title} legend`} />
     </ChartCard>
   );

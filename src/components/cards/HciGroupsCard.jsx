@@ -230,6 +230,7 @@ export default function HciGroupsCard({ card }) {
           "The HCIs include mortgage interest payments, which CPI leaves out, so the two can differ.",
           provisional ? "The latest figures are provisional." : null,
           "Only the latest period is published here for all 19 groups, so the latest view has no period choice.",
+          view === "time" && noHistory.length > 0 ? `No monthly history yet for ${noHistory.map((s) => s.chip.toLowerCase()).join(" or ")}.` : null,
         ],
         sources: [
           {
@@ -280,9 +281,6 @@ export default function HciGroupsCard({ card }) {
           period={period}
           provisional={provisional}
         />
-      )}
-      {table === "chart" && view === "time" && noHistory.length > 0 && (
-        <p className="hci-note">No monthly history yet for {noHistory.map((s) => s.chip.toLowerCase()).join(" or ")}.</p>
       )}
       {table === "chart" && <LegendBox items={legendItems} label={`${card.title} legend`} />}
     </ChartCard>

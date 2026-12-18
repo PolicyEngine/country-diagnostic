@@ -188,6 +188,9 @@ describe("example family and fiscal drag details", () => {
       },
     };
     await show(<FiscalDragThresholds card={{ id: "fd", title: "Thresholds against earnings", line: "x" }} />, overrides);
+    // A caveat behind "About this chart", not a note on the card face
+    expect(document.querySelector(".hci-note")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: /About this chart/ }));
     expect(screen.getByText("Average earnings in 2026-27: partial year, 7 months.")).toBeInTheDocument();
   });
 });
