@@ -72,6 +72,25 @@ describe("household numbers", () => {
     expect(rows.find((r) => r.key === "other")).toMatchObject({ from: -1300, to: -1400 });
   });
 
+  it("lists the UK family's itemised amounts from the data, with no catch-all row when they add up", () => {
+    const rows = ukFamilyRows({
+      rows: [
+        { item: "Universal Credit standard allowance", values: [8000, 8300] },
+        { item: "Universal Credit child element", values: [7000, 7500] },
+      ],
+      lines: [
+        { variable: "employment_income", label: "Earnings", kind: "income", values: [20000, 20000] },
+        { variable: "universal_credit", label: "Universal Credit", kind: "income", values: [10000, 10500] },
+        { variable: "household_energy_payment", label: "Household energy payment", kind: "income", values: [100, 0] },
+        { variable: "income_tax", label: "Income tax", kind: "deduction", values: [-1200, -1200] },
+        { variable: "hbai_household_net_income", label: "Net income", kind: "total", values: [28900, 29300] },
+      ],
+    });
+    expect(addsUp(rows)).toBe(true);
+    expect(rows.map((r) => r.label)).toEqual(["Earnings", "Universal Credit", "Standard allowance", "Child element", "Reduction for earnings", "Household energy payment", "Income tax", "Net income"]);
+    expect(rows.find((r) => r.key === "household_energy_payment")).toMatchObject({ from: 100, to: 0 });
+  });
+
   it("counts which input set each triple lock rise", () => {
     const history = [
       { year: "2012", set_by: "cpi" },
@@ -92,7 +111,7 @@ describe("benefit uprating cards", () => {
     const steps = document.querySelector(".steps");
     expect(steps).toHaveTextContent(/CPI inflation, September 20263\.5%.*Rise from April 2027\+3\.5%/);
     // The allowance's own rise on last April's rate (4.3%), from CPI and the year's uplift
-    expect(document.querySelector(".money-rows")).toHaveTextContent(/Universal Credit standard allowance.*Rises by more: 3\.5% CPI, then a 3\.1% uplift set in law.*£\d+\.\d\d.*· \+4\.3%/);
+    expect(document.querySelector(".money-rows")).toHaveTextContent(/Universal Credit standard allowance.*Rises 4\.3%, more than the 3\.5% CPI rise\. Under the Universal Credit Act 2025.*£\d+\.\d\d.*· \+4\.3%/);
     expect(document.querySelector(".next-strip")).toHaveTextContent("April 2028Not known yetIt depends on the CPI rate for September 2027, out in October 2027.");
     // The check against DWP is in About this chart, not on the card face
     expect(screen.queryByText(/match DWP's published rates/)).toBeNull();

@@ -403,6 +403,8 @@ function readUprating(u) {
         }))
       : rows.map((r) => ({ year: String(r.april), september_cpi: num(r.value) })),
     dwp_comparison: u.dwp_comparison ?? null,
+    // The Universal Credit Act 2025 rise in words, as the pipeline wrote it
+    uc_explanation: u.uc_act_2025?.explanation?.text ? { year: u.uc_act_2025.explanation.year ?? null, text: String(u.uc_act_2025.explanation.text) } : null,
     announced: u.dates?.announced ?? null,
     source: u.dates?.source ?? u.dwp_comparison?.source ?? null,
     example_family:
@@ -412,6 +414,11 @@ function readUprating(u) {
             note: family.note ?? null,
             lha: readLha(family.lha),
             years: familyYears,
+            rows_note: family.rows_note ?? null,
+            // Every amount added to or taken from net income, itemised by the pipeline
+            lines: asArray(family.rows)
+              .filter((r) => r && r.label && familyYears.every((y) => num(r[y]) != null))
+              .map((r) => ({ variable: String(r.variable ?? r.label), label: String(r.label), kind: r.kind ?? "income", values: familyYears.map((y) => num(r[y])) })),
             rows: Object.entries(FAMILY_ITEMS)
               .filter(([key]) => familyYears.some((y) => family.years[y]?.[key] != null))
               .map(([key, item]) => ({ item, unit: "gbp_year", values: familyYears.map((y) => num(family.years[y]?.[key])) })),

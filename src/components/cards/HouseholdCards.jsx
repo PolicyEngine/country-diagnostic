@@ -83,12 +83,8 @@ export function UpratingNow({ card }) {
   const checks = u.dwp_comparison?.items ?? [];
   const matched = checks.filter((c) => c.matches).length;
   const differ = checks.filter((c) => !c.matches && c.dwp != null && c.policyengine != null);
-  const ucText =
-    uc && uc.uplift != null
-      ? uc.rise != null
-        ? `Rises by more: ${pct(uc.cpi)} CPI, then a ${pct(uc.uplift)} uplift set in law`
-        : `${pct(uc.cpi)} CPI, then a ${pct(uc.uplift)} uplift`
-      : null;
+  // The Universal Credit Act 2025 rise in the pipeline's own words
+  const ucText = u.uc_explanation?.text ?? null;
   // The allowance's monthly rate this year and next, from the uprating history
   const rates = [year - 1, year].map((y) => (u.history ?? []).find((h) => Number(h.year) === y)?.uc_standard_allowance_monthly ?? null);
   const monthly = rates.every((v) => v != null) ? { from: rates[0], to: rates[1] } : null;
@@ -407,6 +403,7 @@ export function ExampleFamily({ card }) {
         shows: "What one example family gets in Universal Credit and Child Benefit, and its net income, this year and next.",
         read: ["Amounts the family receives are positive and amounts it pays are negative, so the lines add up to net income. The indented lines make up the Universal Credit above them."],
         how: [
+          family.rows_note,
           "PolicyEngine UK calculates each amount for the family under each year's rules. Amounts are £ a year, rounded to whole pounds.",
           "Change: next year's amount minus this year's, in pounds and per cent.",
           lha?.cap != null ? "Universal Credit's housing element pays rent up to the Local Housing Allowance cap for the area and household size; rent above it is not covered." : null,

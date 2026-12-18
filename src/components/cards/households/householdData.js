@@ -221,7 +221,19 @@ const UK_PARTS = [
  * Child Benefit, the rest of net income (taxes and anything else), and the
  * net income itself.
  */
+const UK_ICONS = {
+  employment_income: "briefcase",
+  universal_credit: "handCoins",
+  child_benefit: "baby",
+  warm_home_discount: "flame",
+  household_energy_payment: "bolt",
+  income_tax: "landmark",
+  national_insurance: "receipt",
+  hbai_household_net_income: "wallet",
+};
+
 export function ukFamilyRows(family) {
+  if (family.lines?.length) return ukFamilyLines(family);
   const byItem = new Map(family.rows.map((r) => [r.item, r.values]));
   const line = (key, icon, label, values, more = {}) => (values?.[0] == null || values?.[1] == null ? null : { key, icon, label, from: values[0], to: values[1], ...more });
   const net = line("net", "wallet", "Net income", byItem.get("Household net income"), { total: true });
@@ -239,6 +251,33 @@ export function ukFamilyRows(family) {
     line("child_benefit", "baby", "Child Benefit", byItem.get("Child Benefit")),
   ].filter(Boolean);
   return withOther(lines, net, { label: "Taxes and other amounts", tip: "Such as income tax; not listed separately in the data" });
+}
+
+/**
+ * The UK family's lines as the pipeline itemised them (households.json
+ * example_family.rows): each amount received or paid, Universal Credit with
+ * its elements and the reduction for earnings nested under it, and net
+ * income. Anything the items leave out of net income is shown as "Other".
+ */
+function ukFamilyLines(family) {
+  const byItem = new Map((family.rows ?? []).map((r) => [r.item, r.values]));
+  const total = family.lines.find((l) => l.kind === "total");
+  if (!total) return [];
+  const net = { key: "net", icon: "wallet", label: total.label, from: total.values[0], to: total.values[1], total: true };
+  const lines = [];
+  for (const l of family.lines.filter((x) => x.kind !== "total")) {
+    lines.push({ key: l.variable, icon: UK_ICONS[l.variable] ?? (l.kind === "deduction" ? "receipt" : "coins"), label: l.label, from: l.values[0], to: l.values[1] });
+    if (l.variable === "universal_credit") {
+      const parts = UK_PARTS.map(([item, label]) => {
+        const v = byItem.get(item);
+        return v?.[0] == null || v?.[1] == null ? null : { key: item, label, from: v[0], to: v[1], of: true };
+      }).filter(Boolean);
+      const cut = parts.length ? ["from", "to"].map((key, i) => l.values[i] - parts.reduce((sum, p) => sum + p[key], 0)) : null;
+      lines.push(...parts);
+      if (cut && cut.some((v) => Math.abs(v) > NEAR)) lines.push({ key: "taper", label: "Reduction for earnings", from: cut[0], to: cut[1], of: true });
+    }
+  }
+  return withOther(lines, net, { label: "Other amounts", tip: "In net income but not itemised in the data" });
 }
 
 /**
