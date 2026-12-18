@@ -85,9 +85,9 @@ export const US_VIEWS = [
         heatMapTab: "public_finances",
         cards: [
           { title: "The deficit so far this year", icon: "banknote", line: "Fiscal year to date against the same months last year.", kind: "us_fytd", series: "mts_deficit", subtitle: "Monthly Treasury Statement, cumulative from October. Not seasonally adjusted." },
-          { title: "Debt held by the public", icon: "handCoins", line: "As a share of GDP, at the end of each month.", kind: "series", series: ["debt_pct_gdp"], name: "Debt held by the public as a share of GDP", subtitle: "Month-end debt over the mean of the last four quarters of nominal GDP at annual rates." },
+          { title: "Debt held by the public", icon: "landmark", line: "As a share of GDP, at the end of each month.", kind: "series", series: ["debt_pct_gdp"], name: "Debt held by the public as a share of GDP", subtitle: "Month-end debt over the mean of the last four quarters of nominal GDP at annual rates." },
           { title: "Interest and receipts", icon: "receipt", line: "Net interest and receipts over the last 12 months, as shares of GDP.", kind: "series", series: ["interest_12m_pct_gdp", "receipts_12m_pct_gdp", "deficit_12m_pct_gdp"], name: "Net interest as a share of GDP", subtitle: "Rolling 12-month sums over 12-month GDP." },
-          { title: "Customs duties", icon: "landmark", line: "Customs duties each month and over the last 12 months.", kind: "series", series: ["mts_customs", "customs_12m"], name: "Customs duties", subtitle: "$ billion. Monthly duties are net of refunds, which exceeded collections in June and July 2026." },
+          { title: "Customs duties", icon: "ship", line: "Customs duties each month and over the last 12 months.", kind: "series", series: ["mts_customs", "customs_12m"], name: "Customs duties", subtitle: "$ billion. Monthly duties are net of refunds, which exceeded collections in June and July 2026." },
         ],
       },
       {
@@ -98,7 +98,7 @@ export const US_VIEWS = [
           { title: "The deficit against CBO's projection", icon: "gauge", line: "Fiscal year to date against CBO's projection for the whole year.", kind: "us_fytd_forecast", series: "mts_deficit", variable: "deficit" },
           { title: "Forecast vintages: the deficit", icon: "telescope", line: "Each CBO baseline projection of the federal deficit against the outturn.", kind: "vintages", variable: "deficit", measure: "the deficit" },
           { title: "Forecast vintages: debt held by the public", icon: "telescope", line: "Each CBO baseline projection of federal debt held by the public against the outturn.", kind: "vintages", variable: "deficit_debt", measure: "debt held by the public" },
-          { title: "Outturn against CBO's projections", icon: "receipt", line: "PCE inflation, unemployment and GDP growth against CBO's latest projections for this year.", kind: "us_forecast_table" },
+          { title: "Outturn against CBO's projections", icon: "list", line: "PCE inflation, unemployment and GDP growth against CBO's latest projections for this year.", kind: "us_forecast_table" },
         ],
       },
       {
@@ -122,7 +122,7 @@ export const US_VIEWS = [
         icon: "lifebuoy",
         cards: [
           { title: "Next January's cost-of-living adjustment", icon: "armchair", line: "The CPI-W inputs, the COLA they set and the SSI rates after it.", kind: "cola_now" },
-          { title: "The COLA each January", icon: "list", line: "The CPI-W rise and the COLA it set, each year from 2012.", kind: "cola_history" },
+          { title: "The COLA each January", icon: "bars", line: "The CPI-W rise and the COLA it set, each year from 2012.", kind: "cola_history" },
         ],
       },
       {

@@ -1,59 +1,42 @@
-/* InfoTip.jsx: a quiet 14px info icon with a 24px hit area (44px on touch) */
-.info-tip {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  margin: -4px 0;
-  padding: 0;
-  color: var(--pe-gray-500);
-  background: transparent;
-  border: none;
-  border-radius: 6px;
-  cursor: help;
-  vertical-align: middle;
-}
+/* InfoTip.jsx: the rows of its tip. The trigger is Tip.jsx's (Tip.css). */
 
-.info-tip:hover {
-  color: var(--pe-gray-800);
-  background: var(--pe-gray-100);
-}
-
-.info-tip:focus-visible {
-  outline: 2px solid var(--pe-teal-500);
-  outline-offset: 1px;
-}
-
-@media (pointer: coarse) {
-  .info-tip {
-    position: relative;
-  }
-
-  .info-tip::after {
-    content: "";
-    position: absolute;
-    inset: -10px;
-  }
-}
-
+/* [term, value] rows: a muted 14px icon, the term, then the value, in
+   three aligned columns; a long value wraps under itself */
 .info-tip-rows {
   display: grid;
-  gap: 4px;
+  grid-template-columns: 14px max-content minmax(0, 1fr);
+  column-gap: 8px;
+  row-gap: 6px;
   margin: 0;
 }
 
 .info-tip-rows > div {
   display: grid;
-  grid-template-columns: 92px minmax(0, 1fr);
-  gap: 8px;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: start;
 }
 
 .info-tip-rows dt {
+  display: grid;
+  grid-column: span 2;
+  grid-template-columns: subgrid;
   font-weight: 600;
+  color: var(--pe-gray-700);
+}
+
+.info-tip-rows dt > span:last-child {
+  max-width: 112px;
+}
+
+.info-tip-term-icon {
+  display: inline-flex;
+  align-items: center;
+  height: calc(var(--tip-font-size) * var(--tip-line-height));
+  color: var(--pe-gray-500);
 }
 
 .info-tip-rows dd {
   margin: 0;
+  overflow-wrap: anywhere;
 }

@@ -1,11 +1,26 @@
-import { CircleSlash } from "lucide-react";
+import { CircleSlash, DollarSign, Hash, MoveRight, Percent, PoundSterling, Timer, TrendingDown, TrendingUp } from "lucide-react";
 import InfoTip from "../InfoTip";
 import { releaseDay } from "../cards/CardFoot";
 import { useNextRelease } from "../../utils/releases";
 import { useRegistry } from "../../utils/registryContext";
 import { displayLabel } from "../../utils/displayLabels";
 import { formatPeriod } from "../../utils/periods";
+import { isRate, unitOf } from "../../utils/values";
 import { baselineNote, rowCaveats, sourceText, unitLabel } from "./heatmapRows";
+
+// The tooltip's trend icon: which way the row went over the months shown
+const TREND_ICON = { up: TrendingUp, down: TrendingDown, flat: MoveRight };
+
+// The unit's icon: % for rates, the currency for money, time for hours and
+// weeks, a plain number sign otherwise
+function unitIcon(unit) {
+  const u = unitOf(unit);
+  if (isRate(unit)) return Percent;
+  if (u.startsWith("gbp")) return PoundSterling;
+  if (u.startsWith("usd")) return DollarSign;
+  if (u === "hours" || u === "weeks") return Timer;
+  return Hash;
+}
 
 // Stops a click or key on the info icon reaching the row (which opens its history)
 const stop = (event) => event.stopPropagation();
@@ -29,10 +44,11 @@ export function NoBaselineMark({ size = 13 }) {
  * @param {boolean} props.coloured - Whether the row has a baseline to colour by
  * @param {boolean} props.provisional
  * @param {string|null} props.spark - "from 3.4% in December 2025 to 3.6% in October 2026"
+ * @param {"up"|"down"|"flat"|null} [props.trend] - Which way, first month shown to last
  * @param {number} props.months - How many months the grid shows
  * @param {Object|null} props.manifest
  */
-export default function HeatMapRowName({ row, group, baseline, coloured, provisional, spark, months, manifest }) {
+export default function HeatMapRowName({ row, group, baseline, coloured, provisional, spark, trend = null, months, manifest }) {
   const { registry = [], updated } = useRegistry();
   const next = useNextRelease([row.series]);
   const entry = registry.find((e) => e.id === row.series) ?? null;
@@ -42,14 +58,14 @@ export default function HeatMapRowName({ row, group, baseline, coloured, provisi
   const content = [
     ["Measure", row.label],
     ["Group", group?.label],
-    ["Unit", unitLabel(row.unit)],
+    ["Unit", unitLabel(row.unit), unitIcon(row.unit)],
     ["Source", sourceText(row.source ?? entry?.source)],
     ["Baseline", baselineNote(row, baseline)],
     ["Status", caveats.status],
     ["Note", caveats.notes],
     ["Typical lag", entry?.typical_lag ?? null],
     ["Next release", next ? `${next.label}, ${releaseDay(next, { long: true })}` : null],
-    [`Last ${months} months`, spark ? spark.charAt(0).toUpperCase() + spark.slice(1) : null],
+    [`Last ${months} months`, spark ? spark.charAt(0).toUpperCase() + spark.slice(1) : null, TREND_ICON[trend]],
     ["Dates", dates || null],
   ];
   return (

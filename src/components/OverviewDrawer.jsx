@@ -165,7 +165,7 @@ export default function OverviewDrawer({ open, onClose, onOpen, returnFocus, che
               <DeviationScale />
             </LegendBox>
             <p className="overview-note">
-              <Info size={14} aria-hidden="true" />
+              <Info size={16} aria-hidden="true" />
               Faded blue is below the 2016-19 average, faded red above it. Neither is good or bad.
             </p>
           </section>

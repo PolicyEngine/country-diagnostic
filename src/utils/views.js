@@ -98,7 +98,7 @@ export const VIEWS = [
         heatMapTab: "public_finances",
         cards: [
           { title: "Borrowing so far this year", icon: "banknote", line: "Year to date against the same months last year.", kind: "fytd", series: "psnb", subtitle: "Public sector net borrowing excluding public sector banks, cumulative from April. Not seasonally adjusted." },
-          { title: "Public sector net debt", icon: "handCoins", line: "Excluding the Bank of England, as a share of GDP.", kind: "series", series: ["psnd_ex_boe", "psnd_ex"], name: "Public sector net debt excluding the Bank of England", subtitle: "Share of GDP at the end of each month." },
+          { title: "Public sector net debt", icon: "landmark", line: "Excluding the Bank of England, as a share of GDP.", kind: "series", series: ["psnd_ex_boe", "psnd_ex"], name: "Public sector net debt excluding the Bank of England", subtitle: "Share of GDP at the end of each month." },
         ],
       },
       {
@@ -108,7 +108,7 @@ export const VIEWS = [
         cards: [
           { title: "Borrowing against the OBR forecast", icon: "gauge", line: "Year to date against the OBR's full-year forecast.", kind: "fytd_forecast", series: "psnb", variable: "psnb", subtitle: "Borrowing usually builds unevenly through the year, so part of a year is not a share of the full-year total." },
           { title: "Forecast vintages: borrowing", icon: "telescope", line: "Each OBR forecast against the outturn.", kind: "vintages", variable: "psnb", measure: "borrowing" },
-          { title: "Outturn against the OBR forecast", icon: "receipt", line: "CPI, unemployment and GDP against the OBR's latest forecast.", kind: "forecast_table" },
+          { title: "Outturn against the OBR forecast", icon: "list", line: "CPI, unemployment and GDP against the OBR's latest forecast.", kind: "forecast_table" },
         ],
       },
     ],
@@ -124,7 +124,7 @@ export const VIEWS = [
         icon: "refresh",
         cards: [
           { title: "September CPI and the uprating it sets", icon: "handHeart", line: "The CPI rate that sets most benefits' April rise.", kind: "uprating_now" },
-          { title: "September CPI and the April uprating", icon: "lifebuoy", line: "Each year from 2012.", kind: "uprating_history" },
+          { title: "September CPI and the April uprating", icon: "bars", line: "Each year from 2012.", kind: "uprating_history" },
           { title: "An example family", icon: "usersRound", line: "Universal Credit, Child Benefit and net income this year and next, from PolicyEngine UK.", kind: "example_family" },
         ],
       },

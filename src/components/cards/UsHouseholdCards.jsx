@@ -186,7 +186,7 @@ export function ColaHistory({ card }) {
   const csv = () =>
     buildChartCsv({
       title: card.title,
-      units: "Per cent",
+      units: "Percent",
       columns: [
         { key: "year", label: "January" },
         { key: "q3_year", label: "Inputs, July-September of" },

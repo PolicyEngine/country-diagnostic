@@ -8,11 +8,12 @@ import { sourceEntry } from "./SeriesCard";
 import { useDataFiles } from "../../hooks/useDataFile";
 import { FILES, PARSE } from "../../utils/dataContract";
 import { buildChartCsv } from "../../utils/chartCsv";
+import { useCountry } from "../../utils/country";
 import { SERIES_COLOURS, fittedAxis } from "../../utils/chartTheme";
 import { dataThroughText, staleList } from "../../utils/headline";
 import { tickValue } from "./SeriesCard";
 import { observationLabel } from "../../utils/periods";
-import { formatValue } from "../../utils/values";
+import { formatValue, usSpelling } from "../../utils/values";
 import { applyTransform } from "../../utils/transforms";
 
 /**
@@ -60,6 +61,7 @@ export function groupsExtremes(rows, fmt) {
 }
 
 export default function GroupsCard({ card }) {
+  const { code: country } = useCountry();
   const ids = Array.isArray(card.series) ? card.series : [card.series];
   const loaded = useDataFiles(ids.map((id) => FILES.series(id)), PARSE.series);
   const [view, setView] = useState("chart");
@@ -86,7 +88,7 @@ export default function GroupsCard({ card }) {
   const csv = () =>
     buildChartCsv({
       title: card.title,
-      units: "Per cent, change on a year earlier",
+      units: usSpelling("Per cent, change on a year earlier", country),
       source: [series.source?.publisher, series.source?.dataset, series.source?.series_id].filter(Boolean).join(", ") || undefined,
       licence: series.source?.licence ?? null,
       columns: [

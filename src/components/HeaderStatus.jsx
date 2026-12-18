@@ -84,7 +84,7 @@ function StatusTip() {
   return (
     <Tip content={CHECK_EXPLAINER}>
       <button type="button" className="band-status-info" aria-label={`How updates work: ${CHECK_EXPLAINER}`}>
-        <Info size={15} aria-hidden="true" />
+        <Info size={16} aria-hidden="true" />
       </button>
     </Tip>
   );

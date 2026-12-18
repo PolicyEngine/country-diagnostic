@@ -92,8 +92,8 @@ export function formatValue(value, unit, { decimals, plus = false } = {}) {
   }
 }
 
-/** Words for the US page: "percent" where the UK page writes "per cent". */
-export const usSpelling = (text, code) => (code === "us" && typeof text === "string" ? text.replace(/\bper cent\b/g, "percent") : text);
+/** Words for the US page: "percent" ("Percent") where the UK page writes "per cent" ("Per cent"). */
+export const usSpelling = (text, code) => (code === "us" && typeof text === "string" ? text.replace(/\b([Pp])er cent\b/g, "$1ercent") : text);
 
 /** A unit in words, for sentences and screen readers: "per cent", "£ billion". */
 export function unitWords(unit) {

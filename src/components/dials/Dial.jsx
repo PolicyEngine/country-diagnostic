@@ -10,7 +10,8 @@ import SeriesHistoryDialog from "../cards/SeriesHistoryDialog";
 import { useManifest } from "../../hooks/useManifest";
 import { changeClause, staleSource } from "../../utils/headline";
 import { formatPeriod, observationLabel } from "../../utils/periods";
-import { formatValue, isFlat, unitWords } from "../../utils/values";
+import { formatValue, isFlat, unitWords, usSpelling } from "../../utils/values";
+import { useCountry } from "../../utils/country";
 import { buildChartCsv } from "../../utils/chartCsv";
 import { displayLabel } from "../../utils/displayLabels";
 import { DEFAULT_BASELINE, baselineLabel, describeZ, zStep } from "../../utils/deviation";
@@ -156,7 +157,7 @@ export function sourceWords(dial) {
  * alone), each with its distance from the 2016-19 average, and the band
  * (average, ±1 SD) and the marks (target, OBR forecast) on every row.
  */
-export function dialCsv({ dial, title, measure, base }) {
+export function dialCsv({ dial, title, measure, base, country = "uk" }) {
   const ref = (kind) => (dial.references ?? []).find((r) => r.kind === kind && r.value != null) ?? null;
   const target = ref("target");
   const obr = ref("obr_forecast");
@@ -174,7 +175,7 @@ export function dialCsv({ dial, title, measure, base }) {
   const label = baselineLabel(DEFAULT_BASELINE);
   return buildChartCsv({
     title: `${title}: ${measure}`,
-    units: unitWords(dial.unit ?? "percent") || dial.unit || "",
+    units: usSpelling(unitWords(dial.unit ?? "percent"), country) || dial.unit || "",
     source: sourceWords(dial) ?? dial.how_it_works?.source ?? undefined,
     licence: dial.source?.licence ?? dial.licence ?? null,
     columns: [
@@ -215,6 +216,7 @@ export default function Dial({ spec, dial, status = "ready" }) {
   const [history, setHistory] = useState(false);
   const cardRef = useRef(null);
   const manifest = useManifest();
+  const { code: country } = useCountry();
   const titleId = `dial-${spec.key}-title`;
   const seriesId = dial?.series ?? spec.series;
   const measure = spec.measure ?? DIAL_MEASURES[spec.key] ?? displayLabel(seriesId, dial?.label ?? spec.title);
@@ -296,7 +298,7 @@ export default function Dial({ spec, dial, status = "ready" }) {
         chartRef: cardRef,
         name: `dial-${spec.key}`,
         exportOptions: { title: `${spec.title}: ${measure}` },
-        csv: () => dialCsv({ dial, title: spec.title, measure, base }),
+        csv: () => dialCsv({ dial, title: spec.title, measure, base, country }),
       }}
       chartTitle={`${spec.title}: ${measure}`}
       ariaLabel={`Download ${spec.title}`}

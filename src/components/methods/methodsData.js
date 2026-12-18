@@ -6,7 +6,7 @@
 import { buildChartCsv } from "../../utils/chartCsv";
 import { formatDate, formatPeriod, periodOrdinal } from "../../utils/periods";
 import { nextReleaseFor, releaseState } from "../../utils/releases";
-import { unitWords } from "../../utils/values";
+import { unitWords, usSpelling } from "../../utils/values";
 import { displayLabel } from "../../utils/displayLabels";
 import { publisherInitials } from "../InfoSections";
 import { VIEWS } from "../../utils/views";
@@ -92,7 +92,7 @@ export function releaseLag(entry) {
  * The next release is the calendar's when it names one, else the series
  * file's own.
  */
-export function seriesRows(registry, { releases = [], today = null } = {}) {
+export function seriesRows(registry, { releases = [], today = null, country = "uk" } = {}) {
   return registry.map((entry) => {
     const source = entry.source ?? {};
     const fromCalendar = nextReleaseFor({ seriesIds: [entry.id], releases, registry, today });
@@ -114,8 +114,8 @@ export function seriesRows(registry, { releases = [], today = null } = {}) {
       next,
       nextText: next ? formatDate(next) : null,
       lag: releaseLag(entry),
-      shownAs: shownAs(entry),
-      unit: entry.unit ? unitWords(entry.unit) || entry.unit : null,
+      shownAs: usSpelling(shownAs(entry), country),
+      unit: entry.unit ? usSpelling(unitWords(entry.unit), country) || entry.unit : null,
       licence: source.licence ?? null,
       licenceText: licenceWords(source.licence),
       link: sourceLink(source),

@@ -63,26 +63,22 @@
   flex: none;
   align-items: center;
   justify-content: center;
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
+  margin: -4px 0;
   padding: 0;
-  border: 0;
-  border-radius: 50%;
+  color: var(--pe-gray-600);
   background: transparent;
-  color: var(--pe-gray-400);
-  vertical-align: middle;
+  border: none;
+  border-radius: 6px;
   cursor: help;
-  transition: color 0.15s ease;
-}
-
-.info-tip svg {
-  width: 16px;
-  height: 16px;
+  vertical-align: middle;
 }
 
 .info-tip:hover,
 .info-tip:focus-visible {
   color: var(--c-brand-text);
+  background: var(--pe-teal-50);
 }
 
 .info-tip:focus-visible {
@@ -90,7 +86,7 @@
   box-shadow: var(--focus-ring-shadow);
 }
 
-/* A 40px tap target around the icon on a touch screen */
+/* A 44px tap target around the icon on a touch screen */
 @media (pointer: coarse) {
   .info-tip::before {
     content: "";

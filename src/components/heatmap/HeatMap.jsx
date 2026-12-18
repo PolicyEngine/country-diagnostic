@@ -18,35 +18,63 @@ import { formatDate, formatPeriod, observationLabel } from "../../utils/periods"
 import { formatValue, isFlat, unitOf } from "../../utils/values";
 import { baselineLabel, describeZ, deviationStyle, formatZ, legendGradient, legendSentence } from "../../utils/deviation";
 import HeatMapRowName, { NoBaselineMark } from "./HeatMapRowName";
-import { cellsByColumn, heatmapCsv, isProvisional, rowHasBaseline, shortWhen, sparkSentence } from "./heatmapRows";
+import { cellsByColumn, heatmapCsv, isProvisional, rowHasBaseline, shortWhen, sparkSentence, sparkTrend } from "./heatmapRows";
 import {
+  Activity,
   ArrowDownRight,
+  ArrowLeftRight,
   ArrowRight,
   ArrowUpRight,
+  Armchair,
+  BadgeDollarSign,
   Banknote,
+  Blocks,
   Briefcase,
+  Building,
   Building2,
+  ChartColumn,
+  ChartColumnStacked,
+  ChartLine,
+  ChartPie,
   ChevronDown,
   CircleDot,
+  ClipboardCheck,
+  ClipboardList,
+  Clock,
+  Coins,
+  Compass,
+  CreditCard,
   Factory,
   Gauge,
+  HandCoins,
+  HardHat,
   Home,
+  Hourglass,
+  KeyRound,
   Landmark,
   Layers,
+  ListTree,
+  PackageSearch,
+  Percent,
   PiggyBank,
   Receipt,
   RotateCcw,
-  SlidersHorizontal,
+  Scale,
+  Ship,
   ShoppingBasket,
   ShoppingCart,
+  SlidersHorizontal,
+  Store,
+  Tag,
   Telescope,
-  TrendingUp,
+  Truck,
+  UserCheck,
   UserMinus,
+  UserSearch,
   Users,
+  UsersRound,
   Wallet,
-  Armchair,
-  Percent,
-  Activity,
+  Zap,
 } from "lucide-react";
 import "./HeatMap.css";
 
@@ -124,29 +152,66 @@ export function shownColumns(data, count = 12) {
 
 // A small icon for each heat-map group, by its id (any other: a dot)
 const GROUP_ICONS = {
+  // Prices
   headline: Gauge,
   underlying: Layers,
   essentials: ShoppingBasket,
-  pipeline: Factory,
+  pipeline: Truck,
   expectations: Telescope,
   who_it_hits: Users,
+  alternative_core_measures: Blocks,
+  pce_detail: ListTree,
+  cpi_detail: Tag,
+  pipeline_detail: PackageSearch,
+  expectations_detail: Compass,
+  breadth: ChartPie,
+  // Jobs
   employment: Briefcase,
   unemployment: UserMinus,
   inactivity: Armchair,
+  participation: UserCheck,
   tightness: Activity,
+  claims_and_turnover: ArrowLeftRight,
+  unemployment_detail: UserSearch,
+  employment_detail: Building,
+  hours: Clock,
+  who_is_unemployed: UsersRound,
+  duration_and_reasons: Hourglass,
+  // Pay
   earnings: Wallet,
   real_pay: Banknote,
-  household_income: Home,
+  productivity: Zap,
+  household_income: HandCoins,
+  earnings_detail: Coins,
+  compensation: BadgeDollarSign,
+  pay_distribution: Scale,
+  pay_by_industry: Factory,
+  income_detail: Receipt,
+  // Growth
   output: Factory,
   spending: ShoppingCart,
   business: Building2,
+  output_detail: ChartColumn,
+  orders_and_production: ClipboardList,
+  surveys_and_conditions: ClipboardCheck,
+  contributions_to_growth: ChartColumnStacked,
+  spending_detail: Store,
+  government_and_trade: Ship,
+  // Money and housing
   rates: Percent,
-  mortgages: Home,
+  mortgages: KeyRound,
   credit_and_saving: PiggyBank,
+  credit: CreditCard,
   housing: Home,
+  rates_detail: ChartLine,
+  housing_construction: HardHat,
+  credit_detail: Coins,
+  // Public finances
   borrowing: Receipt,
+  deficit: Receipt,
   debt: Landmark,
-  receipts: TrendingUp,
+  interest: Percent,
+  receipts: Coins,
 };
 
 /** A group's icon component. */
@@ -507,7 +572,7 @@ export default function HeatMap({ tab, label }) {
 
   // The download: what the grid shows, in its order, against its baseline
   const hiddenGroups = sort === "category" ? sections.filter((s) => s.folded).map((s) => s.group.label) : [];
-  const csv = () => heatmapCsv({ title: `${label} heat map`, rows: visible, columns, baseline, manifest, registry, hidden: hiddenGroups });
+  const csv = () => heatmapCsv({ title: `${label} heat map`, rows: visible, columns, baseline, manifest, registry, hidden: hiddenGroups, country });
 
   const detailCell = hover ?? (focused ? act : null);
   const detail = detailCell && visible[detailCell.r] ? describe(visible[detailCell.r].row, detailCell.c).detail : null;
@@ -581,6 +646,7 @@ export default function HeatMap({ tab, label }) {
                   coloured={has}
                   provisional={provisional}
                   spark={sparkSentence(row, columns)}
+                  trend={sparkTrend(row, columns)}
                   months={columns.length}
                   manifest={manifest}
                 />

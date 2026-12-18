@@ -297,7 +297,7 @@ export default function MethodsContent({ files = null, latest: latestProp = null
   };
 
   // Every series
-  const rows = useMemo(() => seriesRows(registry, { releases, today }), [registry, releases, today]);
+  const rows = useMemo(() => seriesRows(registry, { releases, today, country: code }), [registry, releases, today, code]);
   const [view, setView] = useState(DEFAULT_VIEW);
 
   // Baselines

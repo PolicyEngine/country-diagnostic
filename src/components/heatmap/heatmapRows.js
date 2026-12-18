@@ -1,7 +1,7 @@
 import { staleSource, staleText } from "../../utils/headline";
 import { buildChartCsv, csvSource } from "../../utils/chartCsv";
 import { columnOf, formatPeriod, periodKind } from "../../utils/periods";
-import { formatValue, unitOf, unitWords } from "../../utils/values";
+import { formatValue, isFlat, unitOf, unitWords, usSpelling } from "../../utils/values";
 import { baselineLabel, legendSentence } from "../../utils/deviation";
 import { displayLabel } from "../../utils/displayLabels";
 
@@ -130,6 +130,20 @@ export function sparkSentence(row, columns) {
 }
 
 /**
+ * Which way a row went over the months the grid shows, first shown value to
+ * last (the span sparkSentence words): "up", "down", "flat" (within the
+ * series' flat threshold), or null with fewer than two values.
+ */
+export function sparkTrend(row, columns) {
+  const byCol = cellsByColumn(row);
+  const shown = columns.map((col) => byCol.get(col)?.value ?? null).filter((v) => v != null);
+  if (shown.length < 2) return null;
+  const [from, to] = [shown[0], shown.at(-1)];
+  if (isFlat(from, to, row.unit, { flatThreshold: row.flat_threshold ?? null })) return "flat";
+  return to > from ? "up" : "down";
+}
+
+/**
  * A row's baseline in words, for its tooltip: its average and SD, a short
  * window named, or why it is not coloured.
  */
@@ -180,7 +194,7 @@ const licenceOf = (row, registry) => registry?.find?.((e) => e.id === row.series
  * @param {Array} [spec.registry] - The series registry, for licences
  * @param {string[]} [spec.hidden] - Groups folded away, named in a note
  */
-export function heatmapCsv({ title, rows, columns, baseline, manifest = null, registry = [], hidden = [] }) {
+export function heatmapCsv({ title, rows, columns, baseline, manifest = null, registry = [], hidden = [], country = "uk" }) {
   const bLabel = baselineLabel(baseline);
   const cols = [
     { key: "group", label: "Group" },
@@ -207,7 +221,7 @@ export function heatmapCsv({ title, rows, columns, baseline, manifest = null, re
       group: group?.label ?? "",
       name: displayLabel(row),
       label: row.label,
-      unit: unitLabel(row.unit) ?? "",
+      unit: usSpelling(unitLabel(row.unit), country) ?? "",
       source: sourceText(row.source) ?? "",
       latest_period: row.latest?.period ?? "",
       latest: row.latest?.value,
