@@ -7,7 +7,7 @@ import { CHECK_EXPLAINER, formatCheck, isStale, newestData } from "../utils/upda
 
 /**
  * The title band's status line: "Checked daily · 18 Dec 2026", the day the
- * tracker last checked its sources. The info button opens a small panel
+ * tracker last checked its sources. The info button shows, on hover or a tap, a small panel
  * with the rest: how the checks run, the check's time and the newest data,
  * with a link to Overview's release calendar. A last check more than two
  * days old reads "Last checked 14 Dec 2026". The age is worked out after
@@ -47,12 +47,21 @@ export function UpdateStatus({ checked = null, latest = null, now: fixedNow = nu
   );
 }
 
-/** The info button and its panel (a button, not a tip: the panel holds a link). */
+// How long the panel stays after the mouse leaves, to reach its link (ms)
+const LEAVE_DELAY = 200;
+
+/**
+ * The info button and its panel (a button, not a tip: the panel holds a
+ * link). A mouse opens it by hovering; a tap or a key press toggles it.
+ */
 function StatusInfo({ when, zone, newest, stale }) {
   const id = useId();
   const [open, setOpen] = useState(false);
   const rootRef = useRef(null);
   const buttonRef = useRef(null);
+  const hovering = useRef(false);
+  const leaveTimer = useRef(null);
+  useEffect(() => () => clearTimeout(leaveTimer.current), []);
   useEffect(() => {
     if (!open) return undefined;
     const onDown = (event) => {
@@ -74,6 +83,17 @@ function StatusInfo({ when, zone, newest, stale }) {
     <span
       ref={rootRef}
       className="band-status-more"
+      onPointerEnter={(event) => {
+        if (event.pointerType !== "mouse") return;
+        clearTimeout(leaveTimer.current);
+        hovering.current = true;
+        setOpen(true);
+      }}
+      onPointerLeave={(event) => {
+        if (event.pointerType !== "mouse") return;
+        hovering.current = false;
+        leaveTimer.current = setTimeout(() => setOpen(false), LEAVE_DELAY);
+      }}
       onBlur={(event) => {
         if (event.relatedTarget && !rootRef.current?.contains(event.relatedTarget)) setOpen(false);
       }}
@@ -85,7 +105,11 @@ function StatusInfo({ when, zone, newest, stale }) {
         aria-label="How updates work"
         aria-expanded={open}
         aria-controls={open ? id : undefined}
-        onClick={() => setOpen((was) => !was)}
+        onClick={(event) => {
+          // A mouse click on the panel that hovering opened keeps it open
+          const mouse = hovering.current && event.detail > 0;
+          setOpen((was) => mouse || !was);
+        }}
       >
         <Info size={16} aria-hidden="true" />
       </button>
