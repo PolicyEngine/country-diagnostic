@@ -5,6 +5,7 @@ import MethodsContent, { METHOD_SECTIONS, allDataFiles, releaseLag, windowShift 
 import { PHONE_QUERY } from "./MethodsParts";
 import { leftOut, publisherShort, sourceCode, releaseStatus, seriesRows, seriesView, sortRows } from "./methodsData";
 import GlossaryTerm from "../methodology/GlossaryTerm";
+import GlossaryList, { GLOSSARY_TERMS, TERM_ICONS, US_GLOSSARY_TERMS } from "./GlossaryList";
 import { RegistryContext } from "../../utils/registryContext";
 import { ReleasesProvider } from "../../utils/releases";
 import { readHeatmap } from "../../utils/dataContract";
@@ -347,6 +348,27 @@ describe("the Sources and methods tab", () => {
     expect(within(card).getByText("Triple lock")).toBeVisible();
     expect(document.getElementById("term-cpi")).toBeInTheDocument();
     expect(document.getElementById("term-cpi")).not.toBeVisible();
+  });
+});
+
+describe("the glossary's icons", () => {
+  it("gives each term its own icon, hidden from screen readers", () => {
+    for (const terms of [GLOSSARY_TERMS, US_GLOSSARY_TERMS]) {
+      // One icon per term, none shared within a country's list
+      for (const t of terms) expect(TERM_ICONS[t.key], t.key).toBeDefined();
+      expect(new Set(terms.map((t) => TERM_ICONS[t.key])).size).toBe(terms.length);
+      render(<GlossaryList query="" onQuery={() => {}} terms={terms} />);
+      const shown = document.querySelectorAll(".methods-glossary-list dt");
+      expect(shown).toHaveLength(terms.length);
+      for (const dt of shown) {
+        const svg = dt.querySelector("svg");
+        expect(svg).not.toBeNull();
+        expect(svg.closest("[aria-hidden='true']")).not.toBeNull();
+      }
+      // The term's name is still just its text
+      expect([...shown].map((dt) => dt.textContent)).toEqual(terms.map((t) => t.term));
+      cleanup();
+    }
   });
 });
 

@@ -51,7 +51,9 @@
 }
 
 .methods-nav-list a {
-  display: block;
+  display: flex;
+  gap: 8px;
+  align-items: center;
   margin-left: -1px;
   padding: 6px 12px;
   font-size: var(--fs-small);
@@ -59,6 +61,16 @@
   color: var(--pe-gray-600);
   text-decoration: none;
   border-left: 2px solid transparent;
+}
+
+.methods-nav-icon {
+  display: inline-flex;
+  flex: none;
+  color: var(--pe-gray-500);
+}
+
+.methods-nav-list a[aria-current="location"] .methods-nav-icon {
+  color: var(--c-brand-text);
 }
 
 .methods-nav-list a:hover {
@@ -188,6 +200,12 @@
   color: var(--pe-gray-700);
   background: var(--pe-gray-100);
   border-radius: 999px;
+}
+
+.methods-tag-icon {
+  display: inline-flex;
+  margin-right: 4px;
+  color: var(--pe-gray-500);
 }
 
 .methods-tag.is-planned {
@@ -401,6 +419,12 @@
   align-items: center;
 }
 
+.methods-window-icon {
+  display: inline-flex;
+  flex: none;
+  color: var(--c-brand-text);
+}
+
 .methods-window-name {
   font-size: var(--fs-body);
   font-weight: 600;
@@ -596,7 +620,16 @@
 }
 
 .methods-row-detail dt {
+  display: flex;
+  gap: 4px;
+  align-items: center;
   font-size: 12px;
+  color: var(--pe-gray-500);
+}
+
+.methods-detail-icon {
+  display: inline-flex;
+  flex: none;
   color: var(--pe-gray-500);
 }
 
@@ -628,6 +661,7 @@
 
 .methods-publisher {
   display: inline-flex;
+  gap: 4px;
   align-items: center;
   height: 22px;
   padding: 0 7px;
@@ -820,12 +854,22 @@
 }
 
 .methods-left-out-name {
+  display: inline-flex;
+  gap: 8px;
+  align-items: flex-start;
   font-weight: 500;
   color: var(--pe-gray-900);
 }
 
 .methods-left-out .methods-tag {
   justify-self: start;
+}
+
+.methods-left-out-icon {
+  display: inline-flex;
+  flex: none;
+  margin-top: 3px;
+  color: var(--c-brand-text);
 }
 
 .methods-left-out-reason {
@@ -860,12 +904,23 @@
 }
 
 .methods-glossary-list dt {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
   font-weight: 600;
   color: var(--c-ink);
 }
 
+.methods-term-icon {
+  display: inline-flex;
+  flex: none;
+  margin-top: 3px;
+  color: var(--c-brand-text);
+}
+
+/* The meaning lines up with the term's text, past its icon */
 .methods-glossary-list dd {
-  margin: 2px 0 0;
+  margin: 2px 0 0 24px;
   color: var(--pe-gray-700);
 }
 

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { Check, Copy } from "lucide-react";
+import { Building2, Check, Copy } from "lucide-react";
 import ChartDownloadMenu from "../ChartDownloadMenu";
 import TitleIcon from "../TitleIcon";
 import Tip from "../Tip";
@@ -136,6 +136,7 @@ export function PublisherChip({ publisher, short }) {
     <>
       <Tip content={publisher}>
         <span className="methods-publisher" aria-hidden="true">
+          <Building2 size={12} strokeWidth={1.75} aria-hidden="true" focusable="false" />
           {short}
         </span>
       </Tip>
