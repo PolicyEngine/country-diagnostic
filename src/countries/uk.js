@@ -41,17 +41,6 @@ export const UK = {
     { label: "Privacy policy", href: "https://policyengine.org/uk/privacy" },
     { label: "Terms and conditions", href: "https://policyengine.org/uk/terms" },
   ],
-  tabLines: {
-    overview: "The four dials, headline measures and release dates",
-    prices: "Inflation, its parts, expectations and who it hits",
-    jobs: "Employment, unemployment, inactivity and vacancies",
-    pay: "Pay growth before and after inflation, and household income",
-    growth: "GDP, output, retail sales and investment",
-    money_housing: "Bank Rate, gilts, mortgages, savings and house prices",
-    public_finances: "Borrowing, debt, receipts and the OBR forecasts",
-    households: "Benefit uprating, the triple lock and fiscal drag",
-    methods: "Every series, its source, the baseline and the glossary",
-  },
   licenceLine: "Contains public sector information licensed under the Open Government Licence v3.0.",
   // Whether the page has dials and a heat map colour key in the overview
   hasDials: true,

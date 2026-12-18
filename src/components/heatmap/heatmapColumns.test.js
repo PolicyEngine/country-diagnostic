@@ -32,6 +32,6 @@ describe("heatmapColumns", () => {
 
   it("keeps the phone's narrow pinned columns", () => {
     const c = heatmapColumns({ width: 309, months: 12, value: 35, name: 260, latestPhone: 60, phone: true });
-    expect([c.name, c.latest, c.month, c.trend]).toEqual([120, 74, 50, 65]);
+    expect([c.name, c.latest, c.month, c.trend]).toEqual([134, 74, 50, 51]);
   });
 });

@@ -212,17 +212,6 @@ export const US = {
     { label: "Privacy policy", href: `${SITE}/privacy` },
     { label: "Terms and conditions", href: `${SITE}/terms` },
   ],
-  tabLines: {
-    overview: "The four dials, headline measures and release dates",
-    prices: "CPI-U and PCE inflation, their parts, expectations and who they hit",
-    jobs: "Payrolls, unemployment, participation and job openings",
-    pay: "Earnings before and after inflation, productivity and household income",
-    growth: "GDP, consumer spending, industry and investment",
-    money_housing: "The federal funds rate, Treasury yields, mortgages, credit and house prices",
-    public_finances: "The deficit, debt, interest, receipts and CBO's projections",
-    households: "The Social Security COLA, tax and benefit indexing, and frozen thresholds",
-    methods: "Every series, its source, the baseline, the glossary and the credits",
-  },
   licenceLine: "Federal statistics are works of the US Government, in the public domain within the United States (17 U.S.C. 105). Survey and market series from the University of Michigan, Freddie Mac and the Philadelphia Fed are shown on the page but left out of the downloads.",
   hasDials: true,
   // The heat map: a sort by latest release, and long maps open with their first groups

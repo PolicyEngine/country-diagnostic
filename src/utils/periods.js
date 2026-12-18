@@ -164,3 +164,13 @@ export function formatDate(iso, { long = false, year = true } = {}) {
   const month = (long ? MONTHS : SHORT)[Number(m) - 1];
   return `${Number(d)} ${month}${year ? ` ${y}` : ""}`;
 }
+
+/** "Data through July to September 2026" -> "Jul to Sep 2026"; other text kept, less its lead. */
+export function shortThrough(text) {
+  if (!text) return null;
+  let out = String(text).replace(/^Data through\s+/i, "").replace(/\s*\(provisional\)/gi, "");
+  // "2025-26; latest forecast October 2026": the first part only
+  out = out.split(";")[0];
+  for (const month of MONTHS) out = out.replace(new RegExp(`\\b${month}\\b`, "g"), month.slice(0, 3));
+  return out.trim();
+}

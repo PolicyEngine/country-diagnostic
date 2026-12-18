@@ -2,19 +2,7 @@ import { CalendarDays, ClockAlert, DatabaseZap } from "lucide-react";
 import { staleText } from "../../utils/headline";
 import { useRegistry } from "../../utils/registryContext";
 import { useNextRelease } from "../../utils/releases";
-import { formatDate } from "../../utils/periods";
-
-const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-
-/** "Data through July to September 2026" -> "Jul to Sep 2026"; other text kept, less its lead. */
-export function shortThrough(text) {
-  if (!text) return null;
-  let out = String(text).replace(/^Data through\s+/i, "").replace(/\s*\(provisional\)/gi, "");
-  // "2025-26; latest forecast October 2026": the first part only
-  out = out.split(";")[0];
-  for (const month of MONTHS) out = out.replace(new RegExp(`\\b${month}\\b`, "g"), month.slice(0, 3));
-  return out.trim();
-}
+import { formatDate, shortThrough } from "../../utils/periods";
 
 /** "Tue 20 Jan" (with ", 07:00" when the calendar gives a time). */
 export function releaseDay(release, { long = false } = {}) {

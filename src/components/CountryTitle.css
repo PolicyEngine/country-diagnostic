@@ -1,5 +1,6 @@
 /* The band's title and its country menu (CountryTitle.jsx). The country is
-   in the heading's own type; only its chevron and a soft hover say it opens */
+   in the heading's own type; a soft pill
+   behind it and a chevron say it opens */
 .country-title {
   position: relative;
   min-width: 0;
@@ -14,21 +15,22 @@
   display: inline-flex;
   align-items: center;
   gap: 0.15em;
-  margin: -4px -0.15em -4px -6px;
-  padding: 4px 0.15em 4px 6px;
+  margin: -4px 0.1em -4px 0;
+  padding: 4px 0.4em 4px 0.5em;
   font: inherit;
   letter-spacing: inherit;
   color: inherit;
   cursor: pointer;
-  background: none;
+  background: color-mix(in srgb, var(--band-ink) 12%, transparent);
   border: 0;
-  border-radius: 8px;
+  border-radius: 999px;
   transition: background-color var(--motion-fast) ease;
 }
 
 .country-title-button:hover,
+.country-title-button:focus-visible,
 .country-title-button[aria-expanded="true"] {
-  background: var(--band-ink-hover);
+  background: color-mix(in srgb, var(--band-ink) 18%, transparent);
 }
 
 .country-title-button:focus-visible {
@@ -52,7 +54,7 @@
 .country-menu {
   position: absolute;
   top: calc(100% + 8px);
-  left: -6px;
+  left: 0;
   z-index: 1;
   min-width: 200px;
   padding: 6px;

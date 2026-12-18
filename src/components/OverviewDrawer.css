@@ -257,7 +257,6 @@
 /* Both link groups are the same card: a 1px border, 12px corners, the
    surface. "In this dashboard" holds the three views, rows split by
    hairlines inside it (none above the first or below the last). */
-.landing-rows,
 .overview-external {
   margin: 0;
   padding: 0;
@@ -268,13 +267,8 @@
   overflow: hidden;
 }
 
-.landing-rows > li + li {
-  border-top: 1px solid var(--pe-gray-100);
-}
-
 /* A row: a 36px icon tile, the title over its line, a chevron in one
    column at the right; the same height and padding for every row */
-.landing-row,
 .overview-external {
   display: flex;
   align-items: center;
@@ -287,23 +281,13 @@
   transition: background-color var(--motion-fast) ease;
 }
 
-.landing-row:hover,
 .overview-external:hover {
   background: var(--pe-teal-50);
 }
 
-.landing-row:focus-visible,
 .overview-external:focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: -2px;
-}
-
-.landing-rows > li:first-child .landing-row {
-  border-radius: 11px 11px 0 0;
-}
-
-.landing-rows > li:last-child .landing-row {
-  border-radius: 0 0 11px 11px;
 }
 
 .landing-row-icon,
@@ -317,10 +301,6 @@
   border-radius: 10px;
   background: var(--pe-teal-50);
   color: var(--band-teal);
-}
-
-.landing-row:hover .landing-row-icon {
-  background: var(--c-surface);
 }
 
 .landing-row-text {
@@ -352,11 +332,6 @@
   margin: 0 -2px 0 -6px;
   color: var(--pe-gray-400);
   transition: transform var(--motion-fast) ease, color var(--motion-fast) ease;
-}
-
-.landing-row:hover .landing-row-chevron {
-  color: var(--band-teal);
-  transform: translateX(2px);
 }
 
 /* "More from PolicyEngine": the website, one row in the same card, with
@@ -472,13 +447,8 @@
   }
 }
 
-/* The tracker's own parts: the colour legend, short notes with icons, the
+/* The tracker's own parts: short notes with icons, the newest data, the
    all-data rows and the licence line */
-.legend-box.overview-legend {
-  width: 100%;
-  margin: 0 0 12px;
-}
-
 .overview-note {
   display: flex;
   align-items: flex-start;
@@ -499,6 +469,78 @@
 
 .overview-checked {
   color: var(--pe-gray-600);
+}
+
+/* The newest official data: name and publisher, its two dates under them */
+.overview-latest {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--pe-gray-100);
+}
+
+.overview-latest li {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  gap: 1px 10px;
+  padding: 8px 0;
+  font-size: var(--fs-small);
+  line-height: 1.4;
+  border-bottom: 1px solid var(--pe-gray-100);
+}
+
+.overview-latest-icon {
+  display: inline-flex;
+  margin-top: 2px;
+  color: var(--pe-teal-700);
+}
+
+.overview-latest-name {
+  font-weight: 500;
+  color: var(--pe-gray-900);
+}
+
+.overview-latest-publisher {
+  font-weight: 400;
+  color: var(--pe-gray-600);
+}
+
+.overview-latest-dates {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 2;
+  gap: 0 16px;
+  font-size: var(--fs-caption);
+  color: var(--pe-gray-600);
+}
+
+.overview-see-all {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 6px;
+  min-height: 32px;
+  margin-top: 8px;
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--pe-teal-700);
+  text-decoration: none;
+  border-radius: 4px;
+}
+
+.overview-see-all:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.overview-see-all:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.overview-note strong {
+  font-weight: 600;
+  color: var(--pe-gray-900);
 }
 
 .overview-methods {

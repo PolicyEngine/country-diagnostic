@@ -1,14 +1,13 @@
 /**
  * The About drawer (OverviewDrawer): mounted only while open (and through
  * its slide out), a modal dialog that keeps focus inside, closes on Escape,
- * its backdrop or its close button, hands focus back, and opens a tab from
- * its list.
+ * its backdrop or its close button, hands focus back, and opens Sources
+ * and methods.
  */
 import { createRef } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import OverviewDrawer, { LICENCE_LINE, OVERVIEW_INTRO } from "./OverviewDrawer";
-import { VIEWS } from "../utils/views";
 
 const frame = () => act(() => new Promise((resolve) => setTimeout(resolve, 20)));
 const slideOut = () => act(() => new Promise((resolve) => setTimeout(resolve, 400)));
@@ -36,16 +35,15 @@ describe("OverviewDrawer", () => {
     expect(screen.queryByRole("dialog")).toBeNull();
   });
 
-  it("is a modal dialog with the intro, colours, how it updates, every tab, the downloads and the licence", async () => {
+  it("is a modal dialog with the intro, how it updates, the downloads and the licence, and no colour key or tab list", async () => {
     setup({ checked: "2026-12-17T07:05:00Z", files: { excel: "data/all.xlsx", csv: "data/all.zip" } });
     await frame();
     const dialog = screen.getByRole("dialog", { name: "About this tracker" });
     expect(dialog).toHaveAttribute("aria-modal", "true");
     expect(within(dialog).getByText(OVERVIEW_INTRO)).toBeInTheDocument();
-    expect(within(dialog).getByText(/Below the 2016-19 average/)).toBeInTheDocument();
     expect(dialog).toHaveTextContent("Last checked 17 Dec 2026, 07:05");
-    const nav = within(dialog).getByRole("navigation", { name: "Go to" });
-    for (const view of VIEWS) expect(within(nav).getAllByRole("link", { name: new RegExp(`^${view.label}`) })[0]).toBeInTheDocument();
+    expect(within(dialog).queryByText(/How to read/)).toBeNull();
+    expect(within(dialog).queryByRole("link", { name: /^Jobs/ })).toBeNull();
     expect(within(dialog).getByRole("link", { name: "Download all data: Excel workbook" })).toHaveAttribute("href", "data/all.xlsx");
     expect(within(dialog).getByText(LICENCE_LINE)).toBeInTheDocument();
   });
@@ -91,11 +89,11 @@ describe("OverviewDrawer", () => {
     expect(returnFocus.current).toHaveFocus();
   });
 
-  it("opens a tab from its list and closes", async () => {
+  it("opens Sources and methods and closes", async () => {
     const { onOpen, onClose } = setup();
     await frame();
-    fireEvent.click(screen.getByRole("link", { name: /^Jobs/ }));
-    expect(onOpen).toHaveBeenCalledWith("jobs");
+    fireEvent.click(screen.getByRole("link", { name: /^Sources and methods/ }));
+    expect(onOpen).toHaveBeenCalledWith("methods");
     expect(onClose).toHaveBeenCalled();
   });
 });

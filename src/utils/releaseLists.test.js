@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { byDay, comingNext, dayName, headlineReading, latestUpdates, zonedNow } from "./releaseLists";
+import { byDay, comingNext, dayName, headlineReading, latestHeld, latestUpdates, zonedNow } from "./releaseLists";
 
 const UK = { id: "Europe/London", label: "UK time" };
 const US = { id: "America/New_York", label: "ET" };
@@ -74,5 +74,27 @@ describe("headlineReading", () => {
     expect(headlineReading(held, { a: row("a", "level", 2, "2026-11-18") })).toBeNull();
     expect(headlineReading(held, { a: row("a", "change_12m", 0) })).toBeNull();
     expect(headlineReading({ ...held, held: false }, { a: row("a", "level", 2) })).toBeNull();
+  });
+});
+
+describe("latestHeld", () => {
+  const manifest = {
+    sources: { cpi: { data_through: "2026-11" }, emp: { data_through: "2026-09" } },
+    dataThroughByTab: { jobs: "August to October 2026" },
+    periodByTab: { jobs: "2026-09" },
+  };
+
+  it("lists each release held by the tracker once, newest first, with the period its data reaches", () => {
+    const r = (id, label, date, status, more) => ({ id, label, date, status, publisher: "ONS", tabs: [], ...more });
+    const rows = latestHeld({
+      manifest,
+      releases: [
+        r("a", "CPI", "2026-11-18", "in_dashboard", { series: ["cpi"] }),
+        r("b", "CPI", "2026-12-16", "in_dashboard", { series: ["cpi"] }),
+        r("c", "Labour market", "2026-12-15", "in_dashboard", { series: ["emp"], tabs: ["jobs"] }),
+        r("d", "Bank Rate", "2026-12-17", "awaiting"),
+      ],
+    });
+    expect(rows.map((x) => [x.id, x.period])).toEqual([["b", "Nov 2026"], ["c", "Aug to Oct 2026"]]);
   });
 });

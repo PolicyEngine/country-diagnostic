@@ -1,5 +1,6 @@
 import { formatValue, usSpelling } from "./values";
 import { displayLabel } from "./displayLabels";
+import { formatPeriod, shortThrough } from "./periods";
 
 /**
  * Overview's two release lists: what comes next and what is new, worked
@@ -49,6 +50,27 @@ export function latestUpdates({ releases, at }) {
     .filter((r) => r.status === "in_dashboard" || isOut(r, at))
     .map((r) => ({ ...r, held: r.status === "in_dashboard" }))
     .sort((a, b) => order(b, a));
+}
+
+/**
+ * The newest releases whose data is in the tracker, one per release name,
+ * newest first, each with the period its first series now reaches
+ * ("Aug to Oct 2026"), from the manifest; null where it does not say.
+ */
+export function latestHeld({ releases, manifest, count = 6 }) {
+  const held = tracked(releases)
+    .filter((r) => r.status === "in_dashboard")
+    .sort((a, b) => order(b, a));
+  const firsts = held.filter((r, i) => held.findIndex((x) => x.label === r.label && x.publisher === r.publisher) === i);
+  return firsts.slice(0, count).map((r) => ({ ...r, period: heldPeriod(r, manifest) }));
+}
+
+function heldPeriod(release, manifest) {
+  const source = (release.series ?? []).map((id) => manifest?.sources?.[id]).find((s) => s?.data_through);
+  if (!source) return null;
+  // A rolling quarter is dated by its middle month: the tab's own words say which three it covers
+  const tab = (release.tabs ?? []).find((t) => manifest.periodByTab?.[t] === source.data_through && manifest.dataThroughByTab?.[t]);
+  return shortThrough(tab ? manifest.dataThroughByTab[tab] : formatPeriod(source.data_through));
 }
 
 /** Rows grouped by day, in their order: [{ date, rows }]. */

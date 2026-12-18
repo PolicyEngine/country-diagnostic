@@ -1,12 +1,18 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, ChevronRight, Info, RefreshCw, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Calculator, ChevronRight, RefreshCw, X } from "lucide-react";
 import Tip from "./Tip";
 import TitleIcon from "./TitleIcon";
 import { AllDataLinks } from "./HeaderStatus";
-import LegendBox, { DeviationScale } from "./legend/LegendBox";
 import { CHECK_EXPLAINER, formatCheck } from "../utils/updateStatus";
 import { useCountry } from "../utils/country";
-import { usSpelling } from "../utils/values";
+import useDataFile from "../hooks/useDataFile";
+import { FILES, PARSE } from "../utils/dataContract";
+import { useManifest } from "../hooks/useManifest";
+import { TabLink } from "../utils/methodLink";
+import { formatDate } from "../utils/periods";
+import { latestHeld } from "../utils/releaseLists";
+import { useReleases } from "../utils/releases";
+import { CALENDAR_ID } from "./overview/calendarLink";
 import logo from "@/assets/policyengine-white.svg";
 import mark from "@/assets/policyengine-teal-square.svg";
 import "./OverviewDrawer.css";
@@ -20,25 +26,66 @@ const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1
 export const OVERVIEW_INTRO =
   "Official statistics on UK prices, jobs, pay, growth, money, housing and the public finances, each compared with its 2016-19 average.";
 
-/** Each tab's one line in the drawer's list. */
-export const TAB_LINES = {
-  prices: "Inflation, its parts, expectations and who it hits",
-  jobs: "Employment, unemployment, inactivity and vacancies",
-  pay: "Pay growth before and after inflation, and household income",
-  growth: "GDP, output, retail sales and investment",
-  money_housing: "Bank Rate, gilts, mortgages, savings and house prices",
-  public_finances: "Borrowing, debt, receipts and the OBR forecasts",
-  households: "Benefit uprating, the triple lock and fiscal drag",
-  methods: "Every series, its source, the baseline and the glossary",
-};
-
 /** The licence line under the drawer: the sources' own licence (OGL-UK-3.0). */
 export const LICENCE_LINE = "Contains public sector information licensed under the Open Government Licence v3.0.";
 
+/** The newest official releases whose data is in the tracker, one per release, newest first. */
+function LatestData({ onOpen }) {
+  const { views } = useCountry();
+  const { releases } = useReleases();
+  const manifest = useManifest();
+  const rows = latestHeld({ releases, manifest });
+  if (!rows.length) return null;
+  return (
+    <section className="overview-group" aria-labelledby="overview-latest">
+      <h3 id="overview-latest" className="overview-group-label">Latest official data</h3>
+      <ul className="overview-latest">
+        {rows.map((row) => (
+          <li key={row.id}>
+            <TitleIcon name={views.find((view) => view.value === row.tabs?.[0])?.icon ?? "calendar"} size={16} className="overview-latest-icon" />
+            <span className="overview-latest-name">
+              {row.label} <span className="overview-latest-publisher">{row.publisher}</span>
+            </span>
+            <span className="overview-latest-dates">
+              <span>Published {formatDate(row.date)}</span>
+              {row.period && <span>Data to {row.period}</span>}
+            </span>
+          </li>
+        ))}
+      </ul>
+      <TabLink tab="overview" anchor={CALENDAR_ID} className="overview-see-all" onOpen={onOpen}>
+        See all releases
+        <ArrowRight size={14} aria-hidden="true" />
+      </TabLink>
+    </section>
+  );
+}
+
+/** The PolicyEngine version behind the Households tab, from the data file. */
+function ModelVersion() {
+  const { code } = useCountry();
+  const manifest = useManifest();
+  const households = useDataFile(FILES.households, PARSE.households);
+  const model = households.rows?.policyengine ?? manifest?.policyengine;
+  if (!model?.version) return null;
+  const own = model[`policyengine_${code}`];
+  return (
+    <section className="overview-group" aria-labelledby="overview-model">
+      <h3 id="overview-model" className="overview-group-label">Model</h3>
+      <p className="overview-note">
+        <Calculator size={16} aria-hidden="true" />
+        <span>
+          <strong>PolicyEngine {model.version}</strong>, the Python package{own && `, with policyengine-${code} ${own}`}. Used only for the Households tab.
+        </span>
+      </p>
+    </section>
+  );
+}
+
 /**
  * The overview, as a drawer from the left (ported from the Autumn Budget
- * dashboard): what the tracker is, how to read its colours, how it
- * updates, a way into each tab, the all-data downloads and the licence.
+ * dashboard): what the tracker is, how it updates, the newest official
+ * data in it, the all-data downloads, the model's version and the licence.
  * Opened by the "About" tab on the window's edge. A modal dialog: focus
  * stays inside while it is open and goes back to the tab after; Esc, the
  * close button, the dimmed backdrop or the tab close it; the page behind
@@ -159,19 +206,6 @@ export default function OverviewDrawer({ open, onClose, onOpen, returnFocus, che
             </div>
           </div>
 
-          {country.hasDials && (
-          <section className="overview-group" aria-labelledby="overview-colours">
-            <h3 id="overview-colours" className="overview-group-label">{usSpelling("How to read the colours", country.code)}</h3>
-            <LegendBox label={usSpelling("Colour scale", country.code)} className="overview-legend">
-              <DeviationScale />
-            </LegendBox>
-            <p className="overview-note">
-              <Info size={16} aria-hidden="true" />
-              <span>Faded blue is below the 2016-19 average, faded red above it. Neither is good or bad.</span>
-            </p>
-          </section>
-          )}
-
           <section className="overview-group" aria-labelledby="overview-updates">
             <h3 id="overview-updates" className="overview-group-label">How it updates</h3>
             <p className="overview-note">
@@ -183,32 +217,9 @@ export default function OverviewDrawer({ open, onClose, onOpen, returnFocus, che
             </p>
           </section>
 
+          <LatestData onOpen={onClose} />
+
           <nav className="overview-nav" aria-label="Go to">
-            <section className="overview-group" aria-labelledby="overview-here">
-              <h3 id="overview-here" className="overview-group-label">In this tracker</h3>
-              <ul className="landing-rows" aria-labelledby="overview-here">
-                {country.views.map((view) => (
-                  <li key={view.value}>
-                    <a
-                      className="landing-row"
-                      href={`?tab=${view.value}`}
-                      onClick={(event) => {
-                        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
-                        event.preventDefault();
-                        go(view.value);
-                      }}
-                    >
-                      <TitleIcon name={view.icon} size={18} className="landing-row-icon" />
-                      <span className="landing-row-text">
-                        <span className="landing-row-title">{view.label}</span>
-                        {country.tabLines[view.value] && <span className="landing-row-description">{country.tabLines[view.value]}</span>}
-                      </span>
-                      <ChevronRight className="landing-row-chevron" size={18} strokeWidth={2} aria-hidden="true" />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </section>
             <section className="overview-group" aria-labelledby="overview-data">
               <h3 id="overview-data" className="overview-group-label">Data and methods</h3>
               <AllDataLinks files={files} />
@@ -229,6 +240,7 @@ export default function OverviewDrawer({ open, onClose, onOpen, returnFocus, che
                 <ChevronRight className="landing-row-chevron" size={18} strokeWidth={2} aria-hidden="true" />
               </a>
             </section>
+            <ModelVersion />
             <section className="overview-group" aria-labelledby="overview-elsewhere">
               <h3 id="overview-elsewhere" className="overview-group-label">More from PolicyEngine</h3>
               <a className="overview-external" href={country.home} target="_blank" rel="noopener noreferrer">

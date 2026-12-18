@@ -6,7 +6,7 @@
  */
 import { DEFAULT_BASELINE, baselineLabel, tileTone } from "../../utils/deviation";
 import { periodOrdinal } from "../../utils/periods";
-import { shortThrough } from "../cards/CardFoot";
+import { shortThrough } from "../../utils/periods";
 
 /**
  * Each dial's measure in a few plain words, for the line under its title

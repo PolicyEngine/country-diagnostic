@@ -260,6 +260,8 @@ export function readManifest(json) {
     updated: json.updated ?? null,
     checked: json.checked ?? null,
     dataThroughByTab: typeof through === "object" ? through : {},
+    // The same, as periods: { jobs: "2026-09" }
+    periodByTab: json.data_through_period && typeof json.data_through_period === "object" ? json.data_through_period : {},
     policyengine: json.policyengine ?? null,
     sources: Object.fromEntries(asArray(json.sources).filter((s) => s?.id).map((s) => [s.id, s])),
     flags: asArray(json.flags),
