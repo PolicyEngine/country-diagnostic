@@ -14,7 +14,7 @@ import useDataFile from "../../hooks/useDataFile";
 import useElementWidth from "../../hooks/useElementWidth";
 import { FILES, PARSE, asIndex } from "../../utils/dataContract";
 import { buildChartCsv } from "../../utils/chartCsv";
-import { AXIS_LINE, CHART_COLOURS, GRID_PROPS, TICK_STYLE, tickDecimals, useNarrowViewport } from "../../utils/chartTheme";
+import { AXIS_LINE, CHART_COLOURS, GRID_PROPS, TICK_STYLE, tickDecimals, useNarrowViewport, ACTIVE_DOT, LINE_STYLE, LINE_WIDTH } from "../../utils/chartTheme";
 import { useReleases } from "../../utils/releases";
 import { useCountry } from "../../utils/country";
 import {
@@ -563,7 +563,8 @@ function VintagesView({ card, file, level, switches, soFarSeries, forecaster: ch
                     dataKey={v.id}
                     name={`${v.label} forecast`}
                     stroke={isFocus && !isLatest ? CHART_COLOURS.highlight : isLatest ? CHART_COLOURS.after : CHART_COLOURS.before}
-                    strokeWidth={isFocus ? 2.5 : isLatest ? 2 : 1.25}
+                    strokeWidth={isFocus ? LINE_WIDTH + 0.5 : isLatest ? LINE_WIDTH : 1.25}
+                    strokeLinecap="round"
                     strokeDasharray={isLatest ? undefined : isFocus ? CHOSEN_DASH : EARLIER_DASH}
                     dot={false}
                     activeDot={isFocus ? { r: 4 } : false}
@@ -579,7 +580,8 @@ function VintagesView({ card, file, level, switches, soFarSeries, forecaster: ch
                   dataKey="soFar"
                   name={soFar.label}
                   stroke={CHART_COLOURS.ink}
-                  strokeWidth={2.5}
+                  strokeWidth={LINE_WIDTH}
+                  strokeLinecap="round"
                   // Hollow at the year so far; the last outturn keeps its own dot
                   dot={(props) =>
                     props.payload?.period === soFar.period && Number.isFinite(props.cx) && Number.isFinite(props.cy) ? (
@@ -593,7 +595,7 @@ function VintagesView({ card, file, level, switches, soFarSeries, forecaster: ch
                   isAnimationActive={false}
                 />
               )}
-              <Line type="linear" dataKey="outturn" name="Outturn" stroke={CHART_COLOURS.ink} strokeWidth={2.5} dot={{ r: 2.5, fill: CHART_COLOURS.ink }} activeDot={{ r: 4 }} connectNulls={false} isAnimationActive={false} />
+              <Line {...LINE_STYLE} dataKey="outturn" name="Outturn" stroke={CHART_COLOURS.ink} activeDot={ACTIVE_DOT} connectNulls={false} />
               {marks.length > 0 && <Customized component={<ClipMarks marks={marks} label={clipLabel} />} />}
               {unitTitle && <Customized component={<ChartUnitLabel text={unitTitle} horizontal />} />}
             </LineChart>

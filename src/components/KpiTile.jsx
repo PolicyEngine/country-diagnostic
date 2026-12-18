@@ -97,9 +97,6 @@ export function TileTrend({ rows, name, format, seriesLabel, highlight, dashed =
           {bridges.map((d) => (
             <path key={d} className="tile-trend-line is-gap" d={d} />
           ))}
-          {points.map((p, i) => (
-            <circle key={p.label} className="tile-trend-dot" cx={x(i)} cy={y(p.value)} r={1.8} />
-          ))}
           {hero >= 0 && <circle className="tile-trend-hero" cx={x(hero)} cy={y(points[hero].value)} r={4.5} />}
           {row && (
             <g>

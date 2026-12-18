@@ -184,7 +184,6 @@ export default function SeriesCard({ card }) {
       series={labelled.map((s) => ({ key: s.id, label: s.short, title: s.full, connect: mixed }))}
       xFormat={(p) => formatPeriod(p, { short: true })}
       monthAxis
-      dots={rows.length <= 24}
       yFormat={(v) => tickValue(v, unit)}
       valueFormat={fmt}
       yLabel={UNITS_IN_TICKS.has(unit) ? undefined : unitWords(unit) || undefined}

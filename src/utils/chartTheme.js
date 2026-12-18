@@ -136,6 +136,15 @@ export const UNSELECTED_OPACITY = 0.5;
 /** The hover cursor behind a bar or row, on every chart */
 export const HOVER_CURSOR = { fill: CHART_COLOURS.hover };
 
+/**
+ * One line style for every line chart: 2px, round caps and joins, no point
+ * markers (a hover marker only). A series with a single value keeps a dot,
+ * so it stays visible.
+ */
+export const LINE_WIDTH = 2;
+export const LINE_STYLE = { type: "linear", strokeWidth: LINE_WIDTH, strokeLinecap: "round", strokeLinejoin: "round", dot: false, isAnimationActive: false };
+export const ACTIVE_DOT = { r: 4, stroke: CHART_COLOURS.surface, strokeWidth: 2 };
+
 /** Gridlines: light and dashed, behind every chart */
 export const GRID_PROPS = {
   vertical: false,

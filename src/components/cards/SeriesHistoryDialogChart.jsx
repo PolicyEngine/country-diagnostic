@@ -2,7 +2,7 @@ import { CartesianGrid, Line, LineChart, ReferenceArea, ReferenceDot, ReferenceL
 import ChartTooltip, { TOOLTIP_PROPS } from "../ChartTooltip";
 import MonthYearTick, { MONTH_YEAR_HEIGHT } from "../charts/MonthYearTick";
 import useElementWidth from "../../hooks/useElementWidth";
-import { AXIS_LINE, CHART_COLOURS, GRID_PROPS, REFERENCE_DASH, TICK_STYLE, axisWidth, tickTextWidth, useViewportMatch } from "../../utils/chartTheme";
+import { ACTIVE_DOT, AXIS_LINE, CHART_COLOURS, LINE_STYLE, GRID_PROPS, REFERENCE_DASH, TICK_STYLE, axisWidth, tickTextWidth, useViewportMatch } from "../../utils/chartTheme";
 import { tileTone } from "../../utils/deviation";
 import { formatPeriod, monthFromOrdinal, periodOrdinal } from "../../utils/periods";
 import { formatValue } from "../../utils/values";
@@ -226,13 +226,11 @@ export default function SeriesHistoryDialogChart({ rows, unit, decimals, base, t
           {...TOOLTIP_PROPS}
         />
         <Line
-          type="linear"
+          {...LINE_STYLE}
           dataKey="value"
           name={name}
           stroke={CHART_COLOURS.brand}
-          strokeWidth={2}
-          dot={false}
-          activeDot={{ r: 4, fill: CHART_COLOURS.brand, stroke: CHART_COLOURS.surface, strokeWidth: 2 }}
+          activeDot={{ ...ACTIVE_DOT, fill: CHART_COLOURS.brand }}
           isAnimationActive={animate}
           className="history-line"
         />

@@ -17,6 +17,9 @@ import {
   axisWidth,
   useNarrowViewport,
   CHART_COLOURS,
+  ACTIVE_DOT,
+  LINE_STYLE,
+  LINE_WIDTH,
   fiscalYearTicks,
   HOVER_CURSOR,
   tickTextWidth,
@@ -435,8 +438,6 @@ export function HistoryChart({
   // monthly series); labelled with xTickFormat, the tooltip with xFormat
   xTickValues = null,
   xTickFormat = xFormat,
-  // A dot at every point; false for long series (monthly data)
-  dots = true,
   // (key|null) => void: hovering a line (a wide invisible band along it)
   // names it, so the card can bring it forward as a chip does
   onLineHover = null,
@@ -465,6 +466,7 @@ export function HistoryChart({
   const periodic = ["month", "quarter"].includes(periodKind(data[0]?.[xKey]));
   const bridged = periodic ? withBridges(data, visible, xKey) : { rows: data, bridges: [], periods: [] };
   const gapAt = bridged.periods.at(-1);
+  const singles = new Set(visible.filter((s) => data.filter((d) => d[s.key] != null).length === 1).map((s) => s.key));
   const gapSet = new Set(bridged.periods);
   // A forecast line's focus is its outturn line's; `group` joins other
   // lines of one series (two forecasts of it) without forecastOf's tooltip rule
@@ -582,15 +584,16 @@ export function HistoryChart({
           {[...visible.filter((s) => groupOf(s) !== focusKey), ...visible.filter((s) => groupOf(s) === focusKey)].map((s) => (
             <Line
               key={s.key}
-              type="linear"
+              {...LINE_STYLE}
               dataKey={s.key}
               name={s.name}
               stroke={s.colour}
-              strokeWidth={focusKey === groupOf(s) ? (s.width ?? 2.5) + 1 : s.width ?? 2.5}
+              strokeWidth={focusKey === groupOf(s) ? (s.width ?? LINE_WIDTH) + 1 : s.width ?? LINE_WIDTH}
               strokeOpacity={(focusKey && focusKey !== groupOf(s) ? 0.2 : 1) * (s.opacity ?? 1)}
               strokeDasharray={dashOf(s)}
-              dot={dots ? { r: 3, fill: s.colour, stroke: s.colour, strokeWidth: 1, fillOpacity: focusKey && focusKey !== groupOf(s) ? 0.2 : 1 } : false}
-              activeDot={{ r: dots ? 5 : 4 }}
+              // No point markers; a line with one value keeps its dot, so it shows
+              dot={singles.has(s.key) ? { r: 3.5, fill: s.colour, stroke: s.colour } : false}
+              activeDot={ACTIVE_DOT}
               // A quarterly line among monthly ones has a value every third
               // row: it joins across the months between
               connectNulls={Boolean(s.connect)}

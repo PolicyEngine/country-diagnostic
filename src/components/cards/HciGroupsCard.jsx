@@ -256,7 +256,6 @@ export default function HciGroupsCard({ card }) {
             xFormat={(p) => formatPeriod(p, { short: true })}
             xTickValues={time.rows.filter((r) => r.period.endsWith("-01")).map((r) => r.period)}
             xTickFormat={(p) => String(p).slice(0, 4)}
-            dots={false}
             yFormat={measure === "diff" ? (v) => (v === 0 ? "0" : formatPts(v).replace(" pts", "")) : (v) => `${v}%`}
             tooltipFormat={fmt}
             yDomain={timeAxis.domain}

@@ -68,7 +68,6 @@ export default function TimeSeriesCard({
   // Passed to HistoryChart: label only these x values, with this format
   xTickValues = null,
   xTickFormat,
-  dots = true,
   // [from, to] x values to shade (the baseline years) and its label
   highlight = null,
   highlightLabel = null,
@@ -179,7 +178,6 @@ export default function TimeSeriesCard({
         xTickValues={xTickValues}
         xTickFormat={xTickFormat ?? xFormat}
         monthAxis={monthAxis}
-        dots={dots}
         highlight={highlight}
         highlightLabel={highlightLabel}
         referenceLines={referenceLines}

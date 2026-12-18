@@ -562,7 +562,6 @@ export function ChainedCpi({ card }) {
         xFormat={(p) => formatPeriod(p, { short: true })}
         xTickValues={januaries}
         xTickFormat={(p) => p.slice(0, 4)}
-        dots={false}
         yFormat={(v) => String(v)}
         tooltipFormat={(v) => v.toFixed(1)}
         yDomain={axis.domain}
