@@ -7,7 +7,7 @@ anything: ``PYTHONPATH=pipeline python3 -m country_diagnostic_data.due``.
   at the first firing at or after 07:00 UK time (07:20 UK in both GMT and
   BST). The other firing that day is skipped.
 - The release slots (weekdays, shortly after 07:00, 09:30 and 12:00 UK) run
-  only if public/data/calendar.json lists a release today whose time has
+  only if public/data/uk/calendar.json lists a release today whose time has
   passed and that the dashboard does not hold yet.
 - A manual run (workflow_dispatch) always runs.
 
@@ -86,7 +86,7 @@ def main(argv: list[str] | None = None) -> int:
     now = datetime.now(timezone.utc)
     if os.environ.get("NOW"):
         now = datetime.fromisoformat(os.environ["NOW"])
-    data = ROOT / "public" / "data"
+    data = ROOT / "public" / "data" / "uk"
     calendar, manifest = _load(data / "calendar.json"), _load(data / "manifest.json")
     run, reason = decide(schedule.strip() or None, now, calendar, manifest)
     first = first_of_day(manifest, now)

@@ -71,7 +71,7 @@ describe("forecast vintages", () => {
 });
 
 describe("every vintages file", () => {
-  const dir = resolve(__dirname, "../../public/data/vintages");
+  const dir = resolve(__dirname, "../../public/data/uk/vintages");
   const files = readdirSync(dir).filter((name) => name.endsWith(".json"));
   const loaded = [
     ...files.map((name) => [`public ${name}`, readVintages(JSON.parse(readFileSync(resolve(dir, name), "utf8")))]),

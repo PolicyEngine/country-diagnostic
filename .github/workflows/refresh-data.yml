@@ -12,7 +12,7 @@ name: Refresh data
 # - every day at 07:20: the daily check;
 # - weekdays at 07:05, 07:30, 09:00 and 12:00 (after ONS 07:00 releases)
 #   and 09:35, 10:00 and 13:00 (after 09:30 and 12:00 releases from the
-#   Bank of England and gov.uk): only if public/data/calendar.json lists a
+#   Bank of England and gov.uk): only if public/data/uk/calendar.json lists a
 #   release today, at or before now, that the dashboard does not hold yet;
 # - by hand (workflow_dispatch): always.
 #
@@ -62,8 +62,8 @@ jobs:
           ref: main
           sparse-checkout: |
             pipeline/country_diagnostic_data
-            public/data/calendar.json
-            public/data/manifest.json
+            public/data/uk/calendar.json
+            public/data/uk/manifest.json
           sparse-checkout-cone-mode: false
       - name: Is a refresh due?
         id: due

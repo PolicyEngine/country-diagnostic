@@ -240,20 +240,20 @@ def test_refresh_gate():
 
 def test_refresh_commit_kind_and_wording():
     assert refresh.kind([]) == "none"
-    assert refresh.kind(["public/data/manifest.json"]) == "checked"
+    assert refresh.kind(["public/data/uk/manifest.json"]) == "checked"
     assert (
-        refresh.kind(["public/data/manifest.json", "public/data/calendar.json"])
+        refresh.kind(["public/data/uk/manifest.json", "public/data/uk/calendar.json"])
         == "checked"
     )
     assert (
-        refresh.kind(["public/data/series/cpi.json", "public/data/manifest.json"])
+        refresh.kind(["public/data/uk/series/cpi.json", "public/data/uk/manifest.json"])
         == "data"
     )
     assert refresh._span("October 2026", "November 2026") == "October → November 2026"
     assert (
         refresh._span("December 2025", "January 2026") == "December 2025 → January 2026"
     )
-    assert refresh.message(["public/data/manifest.json"], "2026-12-17") == (
+    assert refresh.message(["public/data/uk/manifest.json"], "2026-12-17") == (
         "Data check 2026-12-17: no new data"
     )
 

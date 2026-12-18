@@ -19,7 +19,8 @@ from .calendar import GOVUK_TOPICS, ONS_TOPICS, series_for
 from .paths import PUBLIC_DATA, REPO_ROOT
 
 DATA_PREFIX = "public/data/"
-STAMP_FILES = {"public/data/manifest.json", "public/data/calendar.json"}
+UK_PREFIX = "public/data/uk/"
+STAMP_FILES = {"public/data/uk/manifest.json", "public/data/uk/calendar.json"}
 
 
 def _git(*args: str) -> str:
@@ -74,7 +75,7 @@ def moves(paths: list[str]) -> list[tuple[str, str, str]]:
     r = reg.load()
     seen: dict[str, tuple[str, str, str]] = {}
     for s in r.series:
-        rel = f"{DATA_PREFIX}series/{s.id}.json"
+        rel = f"{UK_PREFIX}series/{s.id}.json"
         if rel not in paths:
             continue
         new = json.loads((PUBLIC_DATA / "series" / f"{s.id}.json").read_text())

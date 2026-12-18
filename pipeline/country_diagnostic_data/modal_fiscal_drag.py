@@ -1,4 +1,4 @@
-"""Fiscal drag on Modal -> public/data/fiscal_drag.json.
+"""Fiscal drag on Modal -> public/data/uk/fiscal_drag.json.
 
 NOT DEPLOYED AND NOT RUN. The code and the output schema are ready; running
 it needs Vahid's go-ahead (Modal spend, the private UK dataset).
@@ -54,7 +54,7 @@ TIMEOUT_S = 3600
 FIRST_YEAR = 2021
 PA = "gov.hmrc.income_tax.allowances.personal_allowance.amount"
 BASIC_BAND = "gov.hmrc.income_tax.rates.uk[1].threshold"
-OUT = Path(__file__).resolve().parents[2] / "public" / "data" / "fiscal_drag.json"
+OUT = Path(__file__).resolve().parents[2] / "public" / "data" / "uk" / "fiscal_drag.json"
 
 
 def cpi_uprated(base: float, september_cpi: list[float]) -> float:
@@ -142,7 +142,7 @@ def write_pending(out: Path = OUT) -> None:
 def compute(september_cpi: dict[str, float], kab9: list[dict], tax_year: int) -> dict:
     """Runs where the dataset is (inside Modal). ``september_cpi`` maps
     '2021' -> September 2021 CPI (which sets April 2022); ``kab9`` is the
-    observations of public/data/series/awe_total_level.json."""
+    observations of public/data/uk/series/awe_total_level.json."""
     import importlib.metadata as md
 
     import policyengine as pe
@@ -233,7 +233,7 @@ if modal is not None:
 
     @app.local_entrypoint()
     def main(tax_year: int = 0):
-        data = _root / "public" / "data" / "series"
+        data = _root / "public" / "data" / "uk" / "series"
         cpi = json.loads((data / "cpi.json").read_text())["observations"]
         sept = {
             o["period"][:4]: (o.get("first_published") or o["value"])

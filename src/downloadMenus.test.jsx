@@ -24,7 +24,7 @@ const { default: App } = await import("./App");
 const { VIEWS } = await import("./utils/views");
 const { clearDataFiles } = await import("./hooks/useDataFile");
 
-const DATA = resolve(__dirname, "..", "public", "data");
+const DATA = resolve(__dirname, "..", "public", "data", "uk");
 
 const settle = async (rounds = 8) => {
   for (let i = 0; i < rounds; i += 1) await act(() => new Promise((r) => setTimeout(r, 0)));

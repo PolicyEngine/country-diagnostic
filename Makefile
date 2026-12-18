@@ -20,7 +20,7 @@ test:
 lint:
 	bun run lint
 
-# Fetch every source and rebuild public/data (then the household calculations)
+# Fetch every source and rebuild public/data/uk (then the household calculations)
 data:
 	uv sync --locked --extra households
 	uv run country-diagnostic-data build

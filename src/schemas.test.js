@@ -3,17 +3,22 @@ import { join, relative, resolve } from "node:path";
 import Ajv2020 from "ajv/dist/2020";
 import { describe, expect, it } from "vitest";
 
-// Every data file the page reads (public/data) against its JSON schema
+// Every data file the pages read (public/data/<country>) against its JSON schema
 // (schemas/*.schema.json, the data contract the pipeline writes to). A file
 // with no schema fails too, so a new file cannot slip in unchecked.
 const ROOT = resolve(__dirname, "..");
 const DATA = join(ROOT, "public", "data");
 const SCHEMAS = join(ROOT, "schemas");
 
-/** The schema a data file follows, by its path under public/data. */
+// US files whose shape differs from the UK file of the same name
+const US_SCHEMAS = { "manifest.json": "us_manifest" };
+
+/** The schema a data file follows, by its path under public/data ("uk/series/cpi.json"). */
 function schemaFor(path) {
-  const [first, second] = path.split("/");
+  const [country, ...rest] = path.split("/");
+  const [first, second] = rest;
   if (second) return { heatmap: "heatmap", series: "series", vintages: "vintages" }[first] ?? null;
+  if (country === "us" && US_SCHEMAS[first]) return US_SCHEMAS[first];
   return first.replace(/\.json$/, "");
 }
 
@@ -31,7 +36,7 @@ const validators = Object.fromEntries(
 );
 const files = walk(DATA).map((full) => relative(DATA, full).split("\\").join("/"));
 
-describe("public/data against schemas/", () => {
+describe("public/data/<country> against schemas/", () => {
   it("has a schema for every data file", () => {
     expect(files.length).toBeGreaterThan(0);
     expect(files.filter((path) => !validators[schemaFor(path)])).toEqual([]);

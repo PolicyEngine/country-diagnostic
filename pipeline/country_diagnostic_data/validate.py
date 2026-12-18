@@ -229,7 +229,7 @@ def check_stale(
         if p is None:
             continue
         if base_ref:
-            old = _at_ref(base_ref, f"public/data/series/{s.id}.json")
+            old = _at_ref(base_ref, f"public/data/uk/series/{s.id}.json")
             if old and old.get("data_through") and p.get("data_through"):
                 f = "F" if s.frequency == "F" else None
                 if periods.sort_key(p["data_through"], f) < periods.sort_key(

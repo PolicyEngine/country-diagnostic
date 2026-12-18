@@ -28,7 +28,7 @@ async function renderChart(overrides) {
   await settle();
 }
 
-const publicFile = (name) => JSON.parse(readFileSync(resolve(__dirname, `../../../public/data/${name}`), "utf8"));
+const publicFile = (name) => JSON.parse(readFileSync(resolve(__dirname, `../../../public/data/uk/${name}`), "utf8"));
 
 async function openAbout() {
   fireEvent.click(screen.getByRole("button", { name: /About this chart/ }));
@@ -179,7 +179,7 @@ describe("the outturn subtitle", () => {
     const { readFileSync } = await import("node:fs");
     const { resolve } = await import("node:path");
     for (const variable of ["gdp", "cpi", "unemployment", "psnb"]) {
-      const json = JSON.parse(readFileSync(resolve(__dirname, `../../../public/data/vintages/${variable}.json`), "utf8"));
+      const json = JSON.parse(readFileSync(resolve(__dirname, `../../../public/data/uk/vintages/${variable}.json`), "utf8"));
       expect(outturnSubtitle(json, variable)).toBe(json.outturn_note);
     }
     expect(outturnSubtitle({ variable: "psnb" }, "borrowing")).toMatch(/^Outturn is the latest ONS estimate of borrowing/);
