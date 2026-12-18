@@ -1094,17 +1094,17 @@
   {
    "period": "2025-10",
    "value": 0.25,
-   "label": "3-month average of the months available"
+   "label": null
   },
   {
    "period": "2025-11",
    "value": 0.35,
-   "label": "3-month average of the months available"
+   "label": null
   },
   {
    "period": "2025-12",
    "value": 0.35,
-   "label": "3-month average of the months available"
+   "label": null
   },
   {
    "period": "2026-01",
@@ -2076,7 +2076,9 @@
  "data_through_label": "November 2026",
  "status": "ok",
  "status_note": null,
- "notes": [],
- "content_hash": "sha256:20b9a7dd13a975976c868d13f34e0e32953a4a4f320630520c2f420a296ea82a",
+ "notes": [
+  "October 2025 has no unemployment rate (federal shutdown), so the 3-month averages that include it use the two months available."
+ ],
+ "content_hash": "sha256:a668e9c0cfb09823f9a603d49e551207de85f2be1430cd0377835e1ee7e22517",
  "fetched_at": "2026-12-18T09:12:02Z"
 }
