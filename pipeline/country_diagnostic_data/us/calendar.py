@@ -57,7 +57,7 @@ CENSUS_RELEASES = {
     "New Residential Sales": {"label": "New home sales", "tabs": ["money_housing"], "series": ["new_home_sales"]},
     "Business Formation Statistics": {"label": "Business formation", "tabs": ["growth"], "series": ["business_apps", "business_apps_hp"]},
 }  # fmt: skip
-KEYED = {"retail_sales", "housing_starts", "new_home_sales"}
+KEYED = {"retail_sales"}
 
 BEA_PAGE = "https://www.bea.gov/news/schedule/full"
 BEA_RELEASES = [

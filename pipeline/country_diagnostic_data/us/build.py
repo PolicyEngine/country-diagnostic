@@ -359,9 +359,17 @@ def build_heatmaps(
                     )
                 rows_by_group.setdefault(s.group, []).append(row)
         all_rows = [r for rows in rows_by_group.values() for r in rows]
+        # the grid ends at the latest month of the headline (unfolded) groups,
+        # so an early survey in a folded group (the Philadelphia Fed's, the
+        # Cleveland Fed's model) does not leave every headline row's last
+        # cell empty; such a row's newest value stays in its ``latest``
+        folded = set((registry.folded_groups or {}).get(tab, []))
+        headline = [
+            r for g, rows in rows_by_group.items() if g not in folded for r in rows
+        ]
         cols = [
             r["latest"]["column"]
-            for r in all_rows
+            for r in (headline or all_rows)
             if r["latest"] and r["latest"]["column"]
         ]
         last = max(cols) if cols else None

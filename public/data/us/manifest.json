@@ -950,10 +950,10 @@
    "label": "Housing starts, total (seasonally adjusted annual rate), 12-month change",
    "publisher": "Census Bureau",
    "last_release": null,
-   "next_release": null,
-   "data_through": null,
-   "status": "skipped_no_key",
-   "error": "CENSUS_API_KEY is not set: skipped without a request",
+   "next_release": "2027-01-20",
+   "data_through": "2026-11",
+   "status": "ok",
+   "error": null,
    "in_downloads": true
   },
   {
@@ -961,10 +961,10 @@
    "label": "New single-family home sales (seasonally adjusted annual rate), 12-month change",
    "publisher": "Census Bureau",
    "last_release": null,
-   "next_release": null,
-   "data_through": null,
-   "status": "skipped_no_key",
-   "error": "CENSUS_API_KEY is not set: skipped without a request",
+   "next_release": "2027-01-27",
+   "data_through": "2026-10",
+   "status": "ok",
+   "error": null,
    "in_downloads": true
   },
   {
@@ -1146,6 +1146,17 @@
   {
    "id": "pce_nondurables",
    "label": "PCE nondurable goods prices, 12-month change",
+   "publisher": "BEA",
+   "last_release": null,
+   "next_release": "2026-12-23",
+   "data_through": "2026-10",
+   "status": "ok",
+   "error": null,
+   "in_downloads": true
+  },
+  {
+   "id": "market_pce",
+   "label": "Market-based PCE price index (leaves out prices BEA imputes, such as free financial services), 12-month change",
    "publisher": "BEA",
    "last_release": null,
    "next_release": "2026-12-23",
@@ -1365,7 +1376,7 @@
   },
   {
    "id": "pce_breadth_above_3",
-   "label": "Share of consumer spending in PCE categories whose prices rose more than 3% on a year earlier (216 lowest-level categories of NIPA Table 2.4.4U, weighted by each month's nominal spending in Table 2.4.5U)",
+   "label": "Share of consumer spending in PCE categories whose prices rose more than 3% on a year earlier (214 lowest-level categories of NIPA Table 2.4.4U, weighted by each month's nominal spending in Table 2.4.5U)",
    "publisher": "PolicyEngine from BEA",
    "last_release": null,
    "next_release": "2026-12-23",
@@ -1376,7 +1387,7 @@
   },
   {
    "id": "pce_breadth_above_4",
-   "label": "Share of consumer spending in PCE categories whose prices rose more than 4% on a year earlier (216 lowest-level categories of NIPA Table 2.4.4U, weighted by each month's nominal spending in Table 2.4.5U)",
+   "label": "Share of consumer spending in PCE categories whose prices rose more than 4% on a year earlier (214 lowest-level categories of NIPA Table 2.4.4U, weighted by each month's nominal spending in Table 2.4.5U)",
    "publisher": "PolicyEngine from BEA",
    "last_release": null,
    "next_release": "2026-12-23",
@@ -1387,7 +1398,7 @@
   },
   {
    "id": "pce_breadth_below_0",
-   "label": "Share of consumer spending in PCE categories whose prices fell on a year earlier (216 lowest-level categories of NIPA Table 2.4.4U, weighted by each month's nominal spending in Table 2.4.5U)",
+   "label": "Share of consumer spending in PCE categories whose prices fell on a year earlier (214 lowest-level categories of NIPA Table 2.4.4U, weighted by each month's nominal spending in Table 2.4.5U)",
    "publisher": "PolicyEngine from BEA",
    "last_release": null,
    "next_release": "2026-12-23",
@@ -2712,7 +2723,7 @@
   "date": "2026-12-23",
   "time": "08:30"
  },
- "content_hash": "sha256:1924f9e185bb6eb68f6c58b7dfee2c62b789f2160b66f26160bfee5e03e88834",
- "updated": "2026-12-18T09:12:02Z",
+ "content_hash": "sha256:512a84ef46336c62acb5407b07af6e8d0496595da6c83a7b1d1bc4557e6a5a68",
+ "updated": "2026-12-18T09:19:42Z",
  "checked": "2026-12-18T09:12:02Z"
 }

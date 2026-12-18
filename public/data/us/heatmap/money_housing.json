@@ -1542,6 +1542,334 @@
        "z": null
       }
      ]
+    },
+    {
+     "series": "housing_starts",
+     "label": "Housing starts, total (seasonally adjusted annual rate), 12-month change",
+     "short_label": "Housing starts",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "pct_change_12m",
+     "transform_label": "Percentage change on a year earlier",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-11",
+      "label": null,
+      "name": "November 2026",
+      "column": "2026-11",
+      "value": -9.7043,
+      "z": -1.31
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 4.4699,
+      "sd": 10.8069,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 4.4699,
+       "sd": 10.8069,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 5.7597,
+       "sd": 11.0913,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 9.7263,
+       "sd": 14.3642,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": null,
+      "next_release": "2027-01-20"
+     },
+     "data_through": "2026-11",
+     "data_through_label": "November 2026",
+     "source": {
+      "publisher": "Census Bureau",
+      "dataset": "New Residential Construction (starts_cust.xlsx, Seasonally Adjusted)",
+      "series_id": "United States, total"
+     },
+     "importance": 1,
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": null,
+       "value": -7.7644,
+       "z": -1.13
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": 2.3651,
+       "z": -0.19
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": -9.725,
+       "z": -1.31
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": 13.0758,
+       "z": 0.8
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": 1.0,
+       "z": -0.32
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": -8.301,
+       "z": -1.18
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": 4.351,
+       "z": -0.01
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": -4.3994,
+       "z": -0.82
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": -0.8521,
+       "z": -0.49
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": -9.2494,
+       "z": -1.27
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": null,
+       "value": 0.707,
+       "z": -0.35
+      },
+      {
+       "period": "2026-11",
+       "source_period": "2026-11",
+       "label": null,
+       "value": -9.7043,
+       "z": -1.31
+      }
+     ]
+    },
+    {
+     "series": "new_home_sales",
+     "label": "New single-family home sales (seasonally adjusted annual rate), 12-month change",
+     "short_label": "New home sales",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "pct_change_12m",
+     "transform_label": "Percentage change on a year earlier",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-10",
+      "label": null,
+      "name": "October 2026",
+      "column": "2026-10",
+      "value": 7.5153,
+      "z": -0.1
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 8.5171,
+      "sd": 10.4286,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 8.5171,
+       "sd": 10.4286,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 9.7417,
+       "sd": 10.4417,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 7.3022,
+       "sd": 14.575,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": null,
+      "next_release": "2027-01-27"
+     },
+     "data_through": "2026-10",
+     "data_through_label": "October 2026",
+     "source": {
+      "publisher": "Census Bureau",
+      "dataset": "New Residential Sales (sold_cust.xlsx, sheet Monthly, seasonally adjusted annual rate)",
+      "series_id": "United States, seasonally adjusted"
+     },
+     "importance": 1,
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": null,
+       "value": 2.9915,
+       "z": -0.53
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": -13.3835,
+       "z": -2.1
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": -1.7161,
+       "z": -0.98
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": 0.4573,
+       "z": -0.77
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": -8.5592,
+       "z": -1.64
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": 2.2508,
+       "z": -0.6
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": 2.2556,
+       "z": -0.6
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": -0.6173,
+       "z": -0.88
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": -2.5788,
+       "z": -1.06
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": -14.0056,
+       "z": -2.16
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": null,
+       "value": 7.5153,
+       "z": -0.1
+      },
+      {
+       "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
     }
    ]
   },
@@ -3044,24 +3372,9 @@
   }
  ],
  "omitted_groups": [],
- "not_yet_available": [
-  {
-   "series": "housing_starts",
-   "label": "Housing starts, total (seasonally adjusted annual rate), 12-month change",
-   "short_label": "Housing starts",
-   "group": "Housing",
-   "reason": "Not yet available: needs the free CENSUS_API_KEY (no request is made without it)"
-  },
-  {
-   "series": "new_home_sales",
-   "label": "New single-family home sales (seasonally adjusted annual rate), 12-month change",
-   "short_label": "New home sales",
-   "group": "Housing",
-   "reason": "Not yet available: needs the free CENSUS_API_KEY (no request is made without it)"
-  }
- ],
+ "not_yet_available": [],
  "data_through": "November 2026",
  "data_through_period": "2026-11",
- "content_hash": "sha256:275646f46060aa1694007af72f58f4b9222082f778da7cfca7881175124ce434",
- "generated_at": "2026-12-18T09:11:18Z"
+ "content_hash": "sha256:708cf86acdf71cffad4157c928c9c8f3e1fa981a0c1e7488096f11e4c257e31a",
+ "generated_at": "2026-12-18T09:19:25Z"
 }

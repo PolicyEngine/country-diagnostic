@@ -432,6 +432,7 @@
     "pce_energy",
     "pce_durables",
     "pce_nondurables",
+    "market_pce",
     "pce_breadth_above_3",
     "pce_breadth_above_4",
     "pce_breadth_below_0",
@@ -772,9 +773,7 @@
    "provisional": false,
    "source": "https://www.census.gov/economic-indicators/calendar-listview.html",
    "id": "census-bureau-new-home-sales-2027-01-27",
-   "tracked": false,
-   "note": "Not tracked (no Census API key)",
-   "alert_after_hours": null,
+   "alert_after_hours": 24,
    "status": "upcoming",
    "reflected_at": null,
    "reflected_by": null
@@ -828,6 +827,6 @@
    "reflected_by": null
   }
  ],
- "content_hash": "sha256:3e680f97acad9638116e35fdc305a42d1c054a38d0e9b73f00a1c8e3117a3a60",
- "generated_at": "2026-12-18T09:12:40Z"
+ "content_hash": "sha256:3d00d206ec1de6a9c75cecc49d398f454849d2dc23e043b97a67c4bf4c9309d4",
+ "generated_at": "2026-12-18T09:19:25Z"
 }

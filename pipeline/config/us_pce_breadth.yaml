@@ -2,7 +2,9 @@
 # NIPA Table 2.4.4U (price indexes) with their Table 2.4.5U nominal-spending codes, read from the
 # indentation of BEA's Section2All_xls.xlsx (U20404-A, published 25 Nov 2026). Left out: lines
 # 369 and after (addenda), 'Less:' lines, the gross output and sales of nonprofit institutions
-# (final consumption expenditures of NPISH) and net expenditures abroad. 216 categories.
+# (final consumption expenditures of NPISH) and net expenditures abroad, and lines 157-158 (no monthly nominal
+# spending; line 159 carries tenant rent including landlord durables). 214 categories, 97.8% of
+# PCE in October 2026.
 source: "https://apps.bea.gov/national/Release/XLS/Underlying/Section2All_xls.xlsx"
 categories:
 - {line: 7, price: DNDCRG, nominal: DNDCRC, label: "New domestic autos"}
@@ -101,8 +103,6 @@ categories:
 - {line: 143, price: DMAGRG, nominal: DMAGRC, label: "Newspapers and periodicals"}
 - {line: 144, price: DSTYRG, nominal: DSTYRC, label: "Stationery and miscellaneous printed materials"}
 - {line: 155, price: DTMHRG, nominal: DTMHRC, label: "Tenant-occupied mobile homes"}
-- {line: 157, price: DTSPRG, nominal: DTSPRC, label: "Tenant-occupied stationary homes"}
-- {line: 158, price: DTLDRG, nominal: DTLDRC, label: "Tenant landlord durables"}
 - {line: 159, price: IA000630, nominal: LA000630, label: "Tenant-occupied, including landlord durables"}
 - {line: 161, price: DOMHRG, nominal: DOMHRC, label: "Owner-occupied mobile homes"}
 - {line: 162, price: DOSTRG, nominal: DOSTRC, label: "Owner-occupied stationary homes"}

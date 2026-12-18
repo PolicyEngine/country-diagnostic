@@ -112,7 +112,7 @@ def test_breadth_weights_by_nominal_spending():
 
 def test_breadth_categories_are_pinned_and_unique():
     cats = breadth.categories()
-    assert len(cats) == 216
+    assert len(cats) == 214
     assert len({c["price"] for c in cats}) == len(cats)
 
 

@@ -17,8 +17,10 @@ says otherwise.
   seasonally adjusted diffusion indexes (they match FRED's ``...SA066...``
   series).
 - Economic policy uncertainty (Baker, Bloom and Davis), news-based index.
-- Census new residential construction history (``*_cust.xlsx``): sheet
-  "Seasonally Adjusted", United States total, thousands at an annual rate.
+- Census new residential construction and sales history (``*_cust.xlsx``):
+  by default sheet "Seasonally Adjusted", column 1 (United States total);
+  new home sales are on sheet "Monthly", column 6 (seasonally adjusted
+  annual rate, United States).
 - SPF ``medianLevel.xlsx`` sheets ``CPI10`` and ``PCE10``: 10-year annual
   average inflation, one value per quarterly survey.
 """
@@ -39,7 +41,6 @@ CLEV_IE = "https://www.clevelandfed.org/-/media/files/webcharts/inflationexpecta
 GSCPI = "https://www.newyorkfed.org/medialibrary/research/interactives/gscpi/downloads/gscpi_data.xlsx"
 MBOS = "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/Historical-Data/Diffusion-Indexes/bos_dif.csv"
 EPU = "https://www.policyuncertainty.com/media/US_Policy_Uncertainty_Data.xlsx"
-NRC = "https://www.census.gov/construction/nrc/xls/{file}_cust.xlsx"
 UMICH_FILES = {
     "sentiment": "https://www.sca.isr.umich.edu/files/tbmics.csv",
     "components": "https://www.sca.isr.umich.edu/files/tbmiccice.csv",
@@ -163,12 +164,13 @@ def parse_epu(rows: list[list]) -> list[dict]:
     return _sorted(out)
 
 
-def parse_nrc(rows: list[list]) -> list[dict]:
-    """United States total (column 1) on the seasonally adjusted sheet."""
+def parse_nrc(rows: list[list], column: int = 1) -> list[dict]:
+    """One column (default 1: United States total) of a Census construction
+    history sheet, monthly rows only."""
     out = []
     for r in rows:
         p = _ym(r[0]) if r else None
-        v = _num(r[1]) if p and len(r) > 1 else None
+        v = _num(r[column]) if p and len(r) > column else None
         if p and v is not None:
             out.append({"period": p, "value": v, "label": None})
     return _sorted(out)
@@ -233,10 +235,11 @@ def fetch(fetcher, s) -> list[dict]:
     if which == "epu":
         return parse_epu(_sheet(fetcher.get_file(EPU, max_age=age), "Main News Index"))
     if which == "nrc":
-        url = NRC.format(file=src["nrc_file"])
-        return parse_nrc(
-            _sheet(fetcher.get_file(url, max_age=age), "Seasonally Adjusted")
+        rows = _sheet(
+            fetcher.get_file(src["url"], max_age=age),
+            src.get("sheet", "Seasonally Adjusted"),
         )
+        return parse_nrc(rows, int(src.get("column", 1)))
     if which in UMICH_FILES:
         return parse_umich(
             fetcher.get_text(UMICH_FILES[which], max_age=age), src["column"]
