@@ -38,10 +38,10 @@ export const VIEWS = [
     icon: "tag",
     heatMap: ["Headline", "Underlying", "Essentials", "Pipeline", "Expectations", "Who it hits"],
     cards: [
-      { title: "CPI, CPIH and RPI", icon: "percent", line: "Each index's change on a year earlier, with the 2% target.", kind: "series", series: ["cpi", "cpih", "rpi"], name: "CPI inflation", target: { value: 2, label: "2% target" }, subtitle: "12-month rates. The Bank of England's 2% target applies to CPI only." },
-      { title: "CPI by component", icon: "cart", line: "Food, energy, services and goods.", kind: "series", series: ["cpi_food", "cpi_energy", "cpi_services", "cpi_goods"], name: "Food price inflation", subtitle: "Each component's own 12-month rate, not its contribution to the headline rate." },
-      { title: "Household Costs Indices", icon: "users", line: "By income decile, tenure, retirement and children, latest period.", kind: "hci_groups", subtitle: "12-month rates, latest period; the latest figures are provisional. The HCIs include mortgage interest, which CPI leaves out." },
-      { title: "Forecast vintages: CPI inflation", icon: "telescope", line: "Each OBR forecast against the outturn.", kind: "vintages", variable: "cpi", measure: "CPI inflation" },
+      { title: "Inflation: CPI, CPIH and RPI", icon: "percent", line: "Each index's change on a year earlier, with the 2% target.", kind: "series", series: ["cpi", "cpih", "rpi"], name: "CPI inflation", target: { value: 2, label: "2% target" }, subtitle: "12-month rates. The Bank of England's 2% target applies to CPI only." },
+      { title: "Inflation in food, energy, services and goods", icon: "cart", line: "Food, energy, services and goods.", kind: "series", series: ["cpi_food", "cpi_energy", "cpi_services", "cpi_goods"], name: "Food price inflation", subtitle: "Each component's own 12-month rate, not its contribution to the headline rate." },
+      { title: "Inflation by household group (Household Costs Indices)", icon: "users", line: "By income decile, tenure, retirement and children, latest period.", kind: "hci_groups", subtitle: "12-month rates, latest period; the latest figures are provisional. The HCIs include mortgage interest, which CPI leaves out." },
+      { title: "CPI inflation: past forecasts and what happened", icon: "telescope", line: "Each OBR forecast against the outturn.", kind: "vintages", variable: "cpi", measure: "CPI inflation" },
     ],
   },
   {
@@ -52,8 +52,8 @@ export const VIEWS = [
     cards: [
       { title: "Unemployment and inactivity rates", icon: "user", line: "Labour Force Survey, 3-month averages.", kind: "series", series: ["unemp_rate", "inact_rate"], name: "The unemployment rate", subtitle: "Labour Force Survey, 3-month windows. ONS has flagged the survey's low response rates." },
       { title: "Vacancies per unemployed person", icon: "userPlus", line: "How tight the labour market is.", kind: "series", series: ["v_u"], name: "Vacancies per unemployed person", subtitle: "Vacancies over unemployed people for the same 3-month window." },
-      { title: "Payrolled employees", icon: "users", line: "Change on a year earlier, from HMRC's PAYE records.", kind: "series", series: ["payrolled"], name: "The number of payrolled employees", transform: "pct_change_12m", subtitle: "Change on a year earlier. The latest month is an early estimate and is often revised." },
-      { title: "Forecast vintages: unemployment rate", icon: "telescope", line: "Each OBR forecast against the outturn.", kind: "vintages", variable: "unemployment", measure: "the unemployment rate" },
+      { title: "Payrolled employees, change on a year earlier", icon: "users", line: "Change on a year earlier, from HMRC's PAYE records.", kind: "series", series: ["payrolled"], name: "The number of payrolled employees", transform: "pct_change_12m", subtitle: "Change on a year earlier. The latest month is an early estimate and is often revised." },
+      { title: "Unemployment: past forecasts and what happened", icon: "telescope", line: "Each OBR forecast against the outturn.", kind: "vintages", variable: "unemployment", measure: "the unemployment rate" },
     ],
   },
   {
@@ -62,8 +62,8 @@ export const VIEWS = [
     icon: "wallet",
     heatMap: ["Earnings", "Real pay", "Minimum wage", "Household income"],
     cards: [
-      { title: "Nominal and real pay growth", icon: "banknote", line: "Average weekly earnings, before and after inflation.", kind: "series", series: ["awe_regular", "real_regular", "awe_total", "real_total"], name: "Regular pay growth", subtitle: "3-month averages on a year earlier. Real pay is deflated by CPIH." },
-      { title: "Public and private regular pay", icon: "building", line: "Regular pay growth in each sector.", kind: "series", series: ["awe_private", "awe_public"], name: "Private sector regular pay growth", subtitle: "3-month averages on a year earlier, before inflation." },
+      { title: "Pay growth before and after inflation", icon: "banknote", line: "Average weekly earnings, before and after inflation.", kind: "series", series: ["awe_regular", "real_regular", "awe_total", "real_total"], name: "Regular pay growth", subtitle: "3-month averages on a year earlier. Real pay is deflated by CPIH." },
+      { title: "Pay growth in the public and private sectors", icon: "building", line: "Regular pay growth in each sector.", kind: "series", series: ["awe_private", "awe_public"], name: "Private sector regular pay growth", subtitle: "3-month averages on a year earlier, before inflation." },
       { title: "Household income and saving", icon: "piggy", line: "Real household disposable income per head and the saving ratio.", kind: "series", series: ["rhdi_ph", "saving_ratio"], name: "Real household disposable income per head", transform: { rhdi_ph: "pct_change_4q" }, subtitle: "Quarterly. Income per head on a year earlier; the saving ratio as a share of income." },
     ],
   },
@@ -73,9 +73,9 @@ export const VIEWS = [
     icon: "trend",
     heatMap: ["Output", "Spending", "Business"],
     cards: [
-      { title: "Monthly GDP", icon: "trend", line: "3 months on the previous 3 months, with services, production and construction.", kind: "series", series: ["gdp_3m3m", "services", "production", "construction"], name: "GDP", transform: { services: "pct_change_3m_on_3m", production: "pct_change_3m_on_3m", construction: "pct_change_3m_on_3m" }, subtitle: "Gross value added, 3 months on the previous 3 months. Monthly estimates are revised." },
-      { title: "Retail sales and household consumption", icon: "cart", line: "Volumes, change on a year earlier.", kind: "series", series: ["retail", "hh_consumption"], name: "Retail sales volume growth", transform: { retail: "pct_change_3m_on_3m", hh_consumption: "pct_change_4q" }, subtitle: "Retail sales: 3 months on the previous 3. Consumption: quarter on the same quarter a year earlier." },
-      { title: "Forecast vintages: real GDP", icon: "telescope", line: "Each OBR forecast against the outturn.", kind: "vintages", variable: "gdp", measure: "GDP growth", levelVariable: "gdp_level", levelMeasure: "real GDP" },
+      { title: "GDP growth by sector", icon: "trend", line: "3 months on the previous 3 months, with services, production and construction.", kind: "series", series: ["gdp_3m3m", "services", "production", "construction"], name: "GDP", transform: { services: "pct_change_3m_on_3m", production: "pct_change_3m_on_3m", construction: "pct_change_3m_on_3m" }, subtitle: "Gross value added, 3 months on the previous 3 months. Monthly estimates are revised." },
+      { title: "Growth in retail sales and household spending", icon: "cart", line: "Volumes, change on a year earlier.", kind: "series", series: ["retail", "hh_consumption"], name: "Retail sales volume growth", transform: { retail: "pct_change_3m_on_3m", hh_consumption: "pct_change_4q" }, subtitle: "Retail sales: 3 months on the previous 3. Consumption: quarter on the same quarter a year earlier." },
+      { title: "GDP: past forecasts and what happened", icon: "telescope", line: "Each OBR forecast against the outturn.", kind: "vintages", variable: "gdp", measure: "GDP growth", levelVariable: "gdp_level", levelMeasure: "real GDP" },
     ],
   },
   {
@@ -84,7 +84,7 @@ export const VIEWS = [
     icon: "landmark",
     heatMap: ["Rates", "Mortgages", "Credit and saving", "Housing"],
     cards: [
-      { title: "Bank Rate and gilt yields", icon: "percent", line: "Bank Rate with 2-year and 10-year gilt yields.", kind: "series", series: ["bank_rate", "gilt_2y", "gilt_10y"], name: "Bank Rate", subtitle: "Bank Rate at month end; gilt yields at month end." },
+      { title: "Bank Rate and government bond (gilt) yields", icon: "percent", line: "Bank Rate with 2-year and 10-year gilt yields.", kind: "series", series: ["bank_rate", "gilt_2y", "gilt_10y"], name: "Bank Rate", subtitle: "Bank Rate at month end; gilt yields at month end." },
       { title: "Mortgage rates and approvals", icon: "key", line: "Quoted mortgage rates and approvals for house purchase.", kind: "series", series: ["mort_2y", "mort_5y", "mort_eff"], name: "The quoted 2-year fixed mortgage rate", extra: ["mort_approvals"], subtitle: "Quoted rates at 75% loan to value; the effective rate is what borrowers pay on average." },
       { title: "House prices and private rents", icon: "house", line: "Change on a year earlier.", kind: "series", series: ["hpi", "pipr"], name: "House price inflation", transform: { hpi: "pct_change_12m" }, subtitle: "Change on a year earlier. House prices are revised for several months after first release." },
     ],
@@ -101,8 +101,8 @@ export const VIEWS = [
         heatMap: ["Borrowing", "Debt", "Receipts"],
         heatMapTab: "public_finances",
         cards: [
-          { title: "Borrowing so far this year", icon: "banknote", line: "Year to date against the same months last year.", kind: "fytd", series: "psnb", subtitle: "Public sector net borrowing excluding public sector banks, cumulative from April. Not seasonally adjusted." },
-          { title: "Public sector net debt", icon: "landmark", line: "Excluding the Bank of England, as a share of GDP.", kind: "series", series: ["psnd_ex_boe", "psnd_ex"], name: "Public sector net debt excluding the Bank of England", subtitle: "Share of GDP at the end of each month." },
+          { title: "Government borrowing so far this year", icon: "banknote", line: "Year to date against the same months last year.", kind: "fytd", series: "psnb", subtitle: "Public sector net borrowing excluding public sector banks, cumulative from April. Not seasonally adjusted." },
+          { title: "Public sector net debt as a share of GDP", icon: "landmark", line: "Excluding the Bank of England, as a share of GDP.", kind: "series", series: ["psnd_ex_boe", "psnd_ex"], name: "Public sector net debt excluding the Bank of England", subtitle: "Share of GDP at the end of each month." },
         ],
       },
       {
@@ -110,9 +110,9 @@ export const VIEWS = [
         label: "Against the forecast",
         icon: "calendar",
         cards: [
-          { title: "Borrowing against the OBR forecast", icon: "gauge", line: "Year to date against the OBR's full-year forecast.", kind: "fytd_forecast", series: "psnb", variable: "psnb", subtitle: "Borrowing usually builds unevenly through the year, so part of a year is not a share of the full-year total." },
-          { title: "Forecast vintages: borrowing", icon: "telescope", line: "Each OBR forecast against the outturn.", kind: "vintages", variable: "psnb", measure: "borrowing" },
-          { title: "Outturn against the OBR forecast", icon: "list", line: "CPI, unemployment and GDP against the OBR's latest forecast.", kind: "forecast_table" },
+          { title: "Borrowing as a share of the OBR's full-year forecast", icon: "gauge", line: "Year to date against the OBR's full-year forecast.", kind: "fytd_forecast", series: "psnb", variable: "psnb", subtitle: "Borrowing usually builds unevenly through the year, so part of a year is not a share of the full-year total." },
+          { title: "Borrowing: past forecasts and what happened", icon: "telescope", line: "Each OBR forecast against the outturn.", kind: "vintages", variable: "psnb", measure: "borrowing" },
+          { title: "Latest data against the OBR forecast", icon: "list", line: "CPI, unemployment and GDP against the OBR's latest forecast.", kind: "forecast_table" },
         ],
       },
     ],
@@ -127,9 +127,9 @@ export const VIEWS = [
         label: "Benefit uprating",
         icon: "refresh",
         cards: [
-          { title: "September CPI and the uprating it sets", icon: "handHeart", line: "The CPI rate that sets most benefits' April rise.", kind: "uprating_now" },
-          { title: "September CPI and the April uprating", icon: "bars", line: "Each year from 2012.", kind: "uprating_history" },
-          { title: "An example family", icon: "usersRound", line: "Universal Credit, Child Benefit and net income this year and next, from PolicyEngine UK.", kind: "example_family" },
+          { title: "April's benefit rise", icon: "handHeart", line: "The CPI rate that sets most benefits' April rise.", kind: "uprating_now" },
+          { title: "Benefit rises each April and the CPI behind them", icon: "bars", line: "Each year from 2012.", kind: "uprating_history" },
+          { title: "An example family's benefits and net income", icon: "usersRound", line: "Universal Credit, Child Benefit and net income this year and next, from PolicyEngine UK.", kind: "example_family" },
         ],
       },
       {
@@ -137,8 +137,8 @@ export const VIEWS = [
         label: "Triple lock",
         icon: "lifebuoy",
         cards: [
-          { title: "This April's State Pension rise", icon: "armchair", line: "The rise and the old and new weekly rates.", kind: "triple_lock_now" },
-          { title: "The three inputs each April", icon: "list", line: "Earnings growth, September CPI and 2.5%, each year from 2012.", kind: "triple_lock_history" },
+          { title: "April's State Pension rise", icon: "armchair", line: "The rise and the old and new weekly rates.", kind: "triple_lock_now" },
+          { title: "What set each April's State Pension rise", icon: "list", line: "Earnings growth, September CPI and 2.5%, each year from 2012.", kind: "triple_lock_history" },
         ],
       },
       {
@@ -146,7 +146,7 @@ export const VIEWS = [
         label: "Fiscal drag",
         icon: "calculator",
         cards: [
-          { title: "Thresholds against earnings", icon: "calculator", line: "The personal allowance and higher-rate threshold against average earnings.", kind: "fiscal_drag_thresholds" },
+          { title: "Income tax thresholds against average earnings", icon: "calculator", line: "The personal allowance and higher-rate threshold against average earnings.", kind: "fiscal_drag_thresholds" },
           { title: "Extra taxpayers", icon: "userPlus", line: "Income taxpayers and higher-rate taxpayers under frozen thresholds, from PolicyEngine UK.", kind: "fiscal_drag_counts" },
         ],
       },

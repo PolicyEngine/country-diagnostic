@@ -17,7 +17,7 @@ const settle = async () => {
 async function renderHeatMap() {
   render(<HeatMap tab="prices" label="Prices" />);
   await settle();
-  return screen.getByRole("grid", { name: "Prices: heat map" });
+  return screen.getByRole("grid", { name: "Prices against 2016-19: heat map" });
 }
 
 // Choose an option in the card's Options popover
@@ -219,7 +219,7 @@ describe("the heat map on real pipeline output (money and housing)", () => {
   async function renderMoney() {
     render(<HeatMap tab="money_housing" label="Money and housing" />);
     await settle();
-    return screen.getByRole("grid", { name: "Money and housing: heat map" });
+    return screen.getByRole("grid", { name: "Money and housing against 2016-19: heat map" });
   }
 
   it("puts a very large distance in the end step and prints it cleanly", async () => {
@@ -286,7 +286,7 @@ describe("the heat map on real pipeline output (jobs)", () => {
     serveFixtures({ "heatmap/jobs.json": jobsHeatmap });
     render(<HeatMap tab="jobs" label="Jobs" />);
     await settle();
-    const grid = screen.getByRole("grid", { name: "Jobs: heat map" });
+    const grid = screen.getByRole("grid", { name: "Jobs against 2016-19: heat map" });
     const latest = within(rowOf(grid, "Vacancies \\(thousands\\)")).getAllByRole("gridcell")[0];
     expect(latest.querySelector(".heatmap-value")).toHaveTextContent(/^690$/);
     expect(latest.getAttribute("aria-label")).toMatch(/690,000/);
@@ -316,7 +316,7 @@ async function renderNamed({ registry = [] } = {}) {
     </RegistryContext.Provider>,
   );
   await settle();
-  return screen.getByRole("grid", { name: "Prices: heat map" });
+  return screen.getByRole("grid", { name: "Prices against 2016-19: heat map" });
 }
 
 /** One CSV line's fields (RFC 4180 quoting). */
@@ -391,7 +391,7 @@ describe("the heat map's download", () => {
   it("has the download menu in its header, and a CSV of exactly the rows shown, in their order", async () => {
     const grid = await renderNamed({ registry: ["cpi", "core_cpi", "dmp_price_expect", "ias_expect"].map((id) => ({ id, source: { licence: "OGL-UK-3.0" } })) });
     await choose("By distance from average");
-    const button = screen.getByRole("button", { name: "Download Prices heat map" });
+    const button = screen.getByRole("button", { name: "Download Prices against 2016-19" });
     expect(button.closest(".chart-header")).not.toBeNull();
     fireEvent.click(button);
     await settle();
@@ -404,8 +404,8 @@ describe("the heat map's download", () => {
     expect(downloadFile).toHaveBeenCalledTimes(1);
     const [text, name] = downloadFile.mock.calls[0];
     expect(name).toMatch(/\.csv$/);
-    expect(text).toMatch(/# Prices heat map/);
-    expect(name).toBe("prices-heat-map.csv");
+    expect(text).toMatch(/# Prices against 2016-19/);
+    expect(name).toBe("prices-against-2016-19.csv");
     expect(text).toMatch(/Source: ONS; via PolicyEngine UK economy tracker/);
     expect(text).toMatch(/# Licence: Open Government Licence v3\.0 \(OGL-UK-3\.0\)/);
     const [fields, ...rows] = csvRows(text);
@@ -448,7 +448,7 @@ describe("the heat map's download", () => {
     await renderNamed();
     fireEvent.click(screen.getByRole("button", { name: /^Expectations/ }));
     await settle();
-    fireEvent.click(screen.getByRole("button", { name: "Download Prices heat map" }));
+    fireEvent.click(screen.getByRole("button", { name: "Download Prices against 2016-19" }));
     await settle();
     downloadFile.mockClear();
     fireEvent.click(screen.getByRole("button", { name: /^CSV/ }));

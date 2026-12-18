@@ -454,12 +454,12 @@ const PHONE_TILES = 10;
  *
  * @param {Object} props
  * @param {string} props.tab - The heat map file's tab (heatmap/<tab>.json)
- * @param {string} props.label - The tab's name, for the grid's name
- * @param {string} [props.title]
+ * @param {string} props.label - The tab's name
+ * @param {string} [props.subject] - What the title compares with the average ("Headline measures"); the label by default
  * @param {Record<string, string[]>|null} [props.picked] - Overview's: rows from
  *   several tabs' files, by tab, each tab a group that links to it
  */
-export default function HeatMap({ tab, label, title = "Heat map", picked = null }) {
+export default function HeatMap({ tab, label, subject = label, picked = null }) {
   const file = useHeatMapFile(tab, picked);
   const manifest = useManifest();
   const { registry = [] } = useRegistry();
@@ -590,6 +590,8 @@ export default function HeatMap({ tab, label, title = "Heat map", picked = null 
     cellRefs.current.get(`${active.r}:${active.c}`)?.focus();
   }, [active]);
 
+  // "Prices against 2016-19", after the chosen baseline window
+  const title = `${subject} against ${baselineLabel(data?.baseline)}`;
   if (file.status !== "ready" || !data || !ordered.length) {
     return (
       <CardState
@@ -718,7 +720,7 @@ export default function HeatMap({ tab, label, title = "Heat map", picked = null 
 
   // The download: what the grid shows, in its order, against its baseline
   const hiddenGroups = sort === "category" ? sections.filter((s) => s.folded).map((s) => s.group.label) : [];
-  const csv = () => heatmapCsv({ title: `${label} heat map`, rows: visible, columns, baseline, manifest, registry, hidden: hiddenGroups, country });
+  const csv = () => heatmapCsv({ title, rows: visible, columns, baseline, manifest, registry, hidden: hiddenGroups, country });
 
   const detailCell = hover ?? (focused ? act : null);
   const detail = detailCell && visible[detailCell.r] ? describe(visible[detailCell.r].row, detailCell.c).detail : null;
@@ -935,7 +937,7 @@ export default function HeatMap({ tab, label, title = "Heat map", picked = null 
             ]}
           />
         }
-        download={{ filename: `${tab.replace(/_/g, "-")}-heat-map`, title: `${label} heat map`, csv }}
+        download={{ filename: title.toLowerCase().replace(/[^a-z0-9]+/g, "-"), title, csv }}
         dates={{
           text: through ? `Data through ${through}` : null,
           series: ordered.map(({ row }) => row.series),
@@ -978,7 +980,7 @@ export default function HeatMap({ tab, label, title = "Heat map", picked = null 
             <table
               className={`heatmap-grid${show === "sd" ? " shows-sd" : ""}`}
               role="grid"
-              aria-label={`${label}: heat map`}
+              aria-label={`${title}: heat map`}
               aria-describedby={`heatmap-legend-${tab}`}
               aria-rowcount={visible.length + 1}
               aria-colcount={width}

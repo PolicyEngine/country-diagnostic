@@ -18,12 +18,12 @@ export const US_VIEWS = [
     icon: "tag",
     heatMap: ["Headline", "Underlying", "Essentials", "Pipeline", "Expectations", "Who it hits"],
     cards: [
-      { title: "CPI-U and PCE inflation", icon: "percent", line: "Each index's change on a year earlier, with the Federal Reserve's 2% goal.", kind: "series", series: ["cpi", "pce_price", "core_cpi", "core_pce"], transform: "as_file", name: "CPI-U inflation", target: { value: 2, label: "2% goal (applies to PCE)" }, subtitle: "12-month changes. The FOMC's 2% goal is defined on PCE inflation, not CPI-U. No October 2025 CPI-U was collected (federal shutdown), so its October 2026 change is missing." },
-      { title: "CPI-U by component", icon: "cart", line: "Food at home, energy, shelter, and services and goods excluding food and energy.", kind: "series", series: ["cpi_food_home", "cpi_energy", "cpi_shelter", "cpi_services_less_energy", "cpi_core_goods"], transform: "as_file", name: "Food-at-home inflation", subtitle: "Each component's own 12-month change, not its contribution to the headline rate." },
-      { title: "Who it hits", icon: "users", line: "CPI-W, chained CPI-U and the four Census regions, latest month.", kind: "groups", series: ["cpi", "cpi_w", "c_cpi_u", "cpi_northeast", "cpi_midwest", "cpi_south", "cpi_west"], labels: { c_cpi_u: "Chained", cpi_northeast: "Northeast" }, transform: "as_file", subtitle: "12-month changes, latest month. CPI-W sets the Social Security COLA; chained CPI-U the IRS's tax amounts." },
-      { title: "Inflation expectations", icon: "telescope", line: "Households (Michigan, New York Fed) and markets (5-year breakeven).", kind: "series", series: ["umich_1y", "umich_5y", "sce_1y", "sce_3y", "breakeven_5y"], name: "Expected inflation a year ahead", subtitle: "Medians of each survey; the breakeven is the gap between Treasury and TIPS yields." },
-      { title: "Forecast vintages: CPI-U inflation", icon: "telescope", line: "Each CBO projection against the outturn, with professional forecasters as an option.", kind: "vintages", variable: "cpi", measure: "CPI-U inflation", forecasters: ["cbo", "spf"] },
-      { title: "Forecast vintages: PCE inflation", icon: "telescope", line: "Each CBO projection against the outturn, with professional forecasters as an option.", kind: "vintages", variable: "pce", measure: "PCE inflation", forecasters: ["cbo", "spf"] },
+      { title: "Inflation: CPI-U and PCE", icon: "percent", line: "Each index's change on a year earlier, with the Federal Reserve's 2% goal.", kind: "series", series: ["cpi", "pce_price", "core_cpi", "core_pce"], transform: "as_file", name: "CPI-U inflation", target: { value: 2, label: "2% goal (applies to PCE)" }, subtitle: "12-month changes. The FOMC's 2% goal is defined on PCE inflation, not CPI-U. No October 2025 CPI-U was collected (federal shutdown), so its October 2026 change is missing." },
+      { title: "Inflation in food, energy, shelter, services and goods", icon: "cart", line: "Food at home, energy, shelter, and services and goods excluding food and energy.", kind: "series", series: ["cpi_food_home", "cpi_energy", "cpi_shelter", "cpi_services_less_energy", "cpi_core_goods"], transform: "as_file", name: "Food-at-home inflation", subtitle: "Each component's own 12-month change, not its contribution to the headline rate." },
+      { title: "Inflation by price index and region", icon: "users", line: "CPI-W, chained CPI-U and the four Census regions, latest month.", kind: "groups", series: ["cpi", "cpi_w", "c_cpi_u", "cpi_northeast", "cpi_midwest", "cpi_south", "cpi_west"], labels: { c_cpi_u: "Chained", cpi_northeast: "Northeast" }, transform: "as_file", subtitle: "12-month changes, latest month. CPI-W sets the Social Security COLA; chained CPI-U the IRS's tax amounts." },
+      { title: "Expected inflation: households and markets", icon: "telescope", line: "Households (Michigan, New York Fed) and markets (5-year breakeven).", kind: "series", series: ["umich_1y", "umich_5y", "sce_1y", "sce_3y", "breakeven_5y"], name: "Expected inflation a year ahead", subtitle: "Medians of each survey; the breakeven is the gap between Treasury and TIPS yields." },
+      { title: "CPI-U inflation: past forecasts and what happened", icon: "telescope", line: "Each CBO projection against the outturn, with professional forecasters as an option.", kind: "vintages", variable: "cpi", measure: "CPI-U inflation", forecasters: ["cbo", "spf"] },
+      { title: "PCE inflation: past forecasts and what happened", icon: "telescope", line: "Each CBO projection against the outturn, with professional forecasters as an option.", kind: "vintages", variable: "pce", measure: "PCE inflation", forecasters: ["cbo", "spf"] },
     ],
   },
   {
@@ -32,11 +32,11 @@ export const US_VIEWS = [
     icon: "briefcase",
     heatMap: ["Employment", "Unemployment", "Participation", "Tightness"],
     cards: [
-      { title: "Unemployment rate and U-6", icon: "user", line: "Current Population Survey, monthly.", kind: "series", series: ["unemp_rate", "u6"], name: "The unemployment rate", subtitle: "Seasonally adjusted. No October 2025 household survey was collected (federal shutdown)." },
-      { title: "Payroll employment", icon: "users", line: "Nonfarm payrolls, change on a year earlier.", kind: "series", series: ["payrolls"], transform: "as_file", name: "Payroll employment growth", subtitle: "Establishment survey, seasonally adjusted. The latest two months are revised." },
+      { title: "Unemployment, official and broad (U-6)", icon: "user", line: "Current Population Survey, monthly.", kind: "series", series: ["unemp_rate", "u6"], name: "The unemployment rate", subtitle: "Seasonally adjusted. No October 2025 household survey was collected (federal shutdown)." },
+      { title: "Payroll jobs, change on a year earlier", icon: "users", line: "Nonfarm payrolls, change on a year earlier.", kind: "series", series: ["payrolls"], transform: "as_file", name: "Payroll employment growth", subtitle: "Establishment survey, seasonally adjusted. The latest two months are revised." },
       { title: "Job openings and quits", icon: "userPlus", line: "Openings per unemployed person and the quits rate.", kind: "series", series: ["v_u", "quits_rate", "openings_rate"], name: "Job openings per unemployed person", subtitle: "JOLTS, a month behind the jobs report." },
-      { title: "Prime-age employment and participation", icon: "briefcase", line: "People aged 25 to 54, the measure least moved by ageing.", kind: "series", series: ["epop_prime", "lfpr_prime", "lfpr"], name: "The prime-age employment rate", subtitle: "Shares of the population, seasonally adjusted." },
-      { title: "Forecast vintages: unemployment rate", icon: "telescope", line: "Each CBO projection against the outturn, with professional forecasters as an option.", kind: "vintages", variable: "unemployment", measure: "the unemployment rate", forecasters: ["cbo", "spf"] },
+      { title: "Employment and participation at prime age (25 to 54)", icon: "briefcase", line: "People aged 25 to 54, the measure least moved by ageing.", kind: "series", series: ["epop_prime", "lfpr_prime", "lfpr"], name: "The prime-age employment rate", subtitle: "Shares of the population, seasonally adjusted." },
+      { title: "Unemployment: past forecasts and what happened", icon: "telescope", line: "Each CBO projection against the outturn, with professional forecasters as an option.", kind: "vintages", variable: "unemployment", measure: "the unemployment rate", forecasters: ["cbo", "spf"] },
     ],
   },
   {
@@ -45,10 +45,10 @@ export const US_VIEWS = [
     icon: "wallet",
     heatMap: ["Earnings", "Real pay", "Productivity", "Household income"],
     cards: [
-      { title: "Nominal and real hourly earnings", icon: "banknote", line: "Average hourly earnings, before and after CPI-U inflation.", kind: "series", series: ["ahe", "real_ahe", "ahe_pns"], transform: "as_file", name: "Average hourly earnings growth", subtitle: "12-month changes. Real earnings are deflated by CPI-U; no October 2025 figure (federal shutdown)." },
-      { title: "Employment Cost Index", icon: "building", line: "Wages and total compensation, fixed job mix.", kind: "series", series: ["eci_wages", "eci_comp"], transform: "as_file", name: "Private wages and salaries growth", subtitle: "Quarterly, change on a year earlier. The ECI holds the mix of jobs fixed, so it is not moved by who is working." },
+      { title: "Hourly earnings growth before and after inflation", icon: "banknote", line: "Average hourly earnings, before and after CPI-U inflation.", kind: "series", series: ["ahe", "real_ahe", "ahe_pns"], transform: "as_file", name: "Average hourly earnings growth", subtitle: "12-month changes. Real earnings are deflated by CPI-U; no October 2025 figure (federal shutdown)." },
+      { title: "Growth in wages and compensation (Employment Cost Index)", icon: "building", line: "Wages and total compensation, fixed job mix.", kind: "series", series: ["eci_wages", "eci_comp"], transform: "as_file", name: "Private wages and salaries growth", subtitle: "Quarterly, change on a year earlier. The ECI holds the mix of jobs fixed, so it is not moved by who is working." },
       { title: "Household income and saving", icon: "piggy", line: "Real disposable income per person and the saving rate.", kind: "series", series: ["rdpi_pc", "saving_rate"], transform: "as_file", name: "Real disposable income per person", subtitle: "Monthly. Income per person on a year earlier; the saving rate as a share of disposable income." },
-      { title: "The federal minimum wage", icon: "scale", line: "$7.25 an hour since July 2009, in today's dollars.", kind: "series", series: ["min_wage_real"], name: "The federal minimum wage in today's dollars", subtitle: "Deflated by CPI-U. Many states and cities set higher minimums." },
+      { title: "The federal minimum wage in today's dollars", icon: "scale", line: "$7.25 an hour since July 2009, in today's dollars.", kind: "series", series: ["min_wage_real"], name: "The federal minimum wage in today's dollars", subtitle: "Deflated by CPI-U. Many states and cities set higher minimums." },
     ],
   },
   {
@@ -57,10 +57,10 @@ export const US_VIEWS = [
     icon: "trend",
     heatMap: ["Output", "Spending", "Business"],
     cards: [
-      { title: "Real GDP and GDI", icon: "trend", line: "Quarter on quarter at an annual rate, and on a year earlier.", kind: "series", series: ["gdp_saar", "gdp_level", "gdi_real"], transform: "as_file", name: "Real GDP growth", subtitle: "GDP at an annual rate is the US headline. GDP and GDI measure the same output from spending and from income." },
-      { title: "Consumer spending and industry", icon: "cart", line: "Real consumer spending and industrial production.", kind: "series", series: ["real_pce", "industrial_production"], transform: "as_file", name: "Real consumer spending growth", subtitle: "3 months on the previous 3 months. Retail sales need a Census key the tracker does not have yet." },
-      { title: "Business applications and investment", icon: "building", line: "New business applications, and business and housing investment.", kind: "series", series: ["business_apps", "nonres_inv", "res_inv"], transform: "as_file", name: "Business applications growth", subtitle: "Applications: change on a year earlier. Investment: quarter on quarter at an annual rate." },
-      { title: "Forecast vintages: real GDP", icon: "telescope", line: "Each CBO projection against the outturn, with professional forecasters as an option.", kind: "vintages", variable: "gdp", measure: "GDP growth", levelVariable: "gdp_level", levelMeasure: "real GDP", forecasters: ["cbo", "spf"] },
+      { title: "Economic growth: real GDP and GDI", icon: "trend", line: "Quarter on quarter at an annual rate, and on a year earlier.", kind: "series", series: ["gdp_saar", "gdp_level", "gdi_real"], transform: "as_file", name: "Real GDP growth", subtitle: "GDP at an annual rate is the US headline. GDP and GDI measure the same output from spending and from income." },
+      { title: "Growth in consumer spending and industrial production", icon: "cart", line: "Real consumer spending and industrial production.", kind: "series", series: ["real_pce", "industrial_production"], transform: "as_file", name: "Real consumer spending growth", subtitle: "3 months on the previous 3 months. Retail sales need a Census key the tracker does not have yet." },
+      { title: "New business applications and investment", icon: "building", line: "New business applications, and business and housing investment.", kind: "series", series: ["business_apps", "nonres_inv", "res_inv"], transform: "as_file", name: "Business applications growth", subtitle: "Applications: change on a year earlier. Investment: quarter on quarter at an annual rate." },
+      { title: "GDP: past forecasts and what happened", icon: "telescope", line: "Each CBO projection against the outturn, with professional forecasters as an option.", kind: "vintages", variable: "gdp", measure: "GDP growth", levelVariable: "gdp_level", levelMeasure: "real GDP", forecasters: ["cbo", "spf"] },
     ],
   },
   {
@@ -71,7 +71,7 @@ export const US_VIEWS = [
     cards: [
       { title: "Federal funds rate and Treasury yields", icon: "percent", line: "The effective federal funds rate with 2-year and 10-year Treasury yields.", kind: "series", series: ["fed_funds", "tsy_2y", "tsy_10y"], name: "The federal funds rate", subtitle: "Monthly averages. The heat map scores these rates on their change on a year earlier." },
       { title: "Mortgage rates", icon: "key", line: "30-year and 15-year fixed rates, and mortgage delinquencies.", kind: "series", series: ["mort_30y", "mort_15y"], name: "The 30-year fixed mortgage rate", extra: ["mort_delinq"], extraLabel: "Delinquencies", mainLabel: "Rates", subtitle: "Freddie Mac's weekly survey, averaged by month." },
-      { title: "House prices", icon: "house", line: "FHFA purchase-only index and CPI rent, change on a year earlier.", kind: "series", series: ["hpi", "cpi_rent"], transform: "as_file", name: "House price inflation", subtitle: "Change on a year earlier. House prices are revised for several months after first release." },
+      { title: "House prices and rents", icon: "house", line: "FHFA purchase-only index and CPI rent, change on a year earlier.", kind: "series", series: ["hpi", "cpi_rent"], transform: "as_file", name: "House price inflation", subtitle: "Change on a year earlier. House prices are revised for several months after first release." },
       { title: "Consumer credit and bank lending", icon: "handCoins", line: "Change on a year earlier, with the credit card interest rate.", kind: "series", series: ["consumer_credit", "bank_loans"], transform: "as_file", name: "Consumer credit growth", extra: ["cc_rate"], extraLabel: "Card rate", mainLabel: "Growth", subtitle: "Federal Reserve G.19 and H.8, seasonally adjusted." },
     ],
   },
@@ -87,10 +87,10 @@ export const US_VIEWS = [
         heatMap: ["Deficit", "Debt", "Interest", "Receipts"],
         heatMapTab: "public_finances",
         cards: [
-          { title: "The deficit so far this year", icon: "banknote", line: "Fiscal year to date against the same months last year.", kind: "us_fytd", series: "mts_deficit", subtitle: "Monthly Treasury Statement, cumulative from October. Not seasonally adjusted." },
-          { title: "Debt held by the public", icon: "landmark", line: "As a share of GDP, at the end of each month.", kind: "series", series: ["debt_pct_gdp"], name: "Debt held by the public as a share of GDP", subtitle: "Month-end debt over the mean of the last four quarters of nominal GDP at annual rates." },
-          { title: "Interest and receipts", icon: "receipt", line: "Net interest and receipts over the last 12 months, as shares of GDP.", kind: "series", series: ["interest_12m_pct_gdp", "receipts_12m_pct_gdp", "deficit_12m_pct_gdp"], name: "Net interest as a share of GDP", subtitle: "Rolling 12-month sums over 12-month GDP." },
-          { title: "Customs duties", icon: "ship", line: "Customs duties each month and over the last 12 months.", kind: "series", series: ["mts_customs", "customs_12m"], name: "Customs duties", subtitle: "$ billion. Monthly duties are net of refunds, which exceeded collections in June and July 2026." },
+          { title: "The federal deficit so far this year", icon: "banknote", line: "Fiscal year to date against the same months last year.", kind: "us_fytd", series: "mts_deficit", subtitle: "Monthly Treasury Statement, cumulative from October. Not seasonally adjusted." },
+          { title: "Federal debt held by the public as a share of GDP", icon: "landmark", line: "As a share of GDP, at the end of each month.", kind: "series", series: ["debt_pct_gdp"], name: "Debt held by the public as a share of GDP", subtitle: "Month-end debt over the mean of the last four quarters of nominal GDP at annual rates." },
+          { title: "Net interest, receipts and the deficit as shares of GDP", icon: "receipt", line: "Net interest and receipts over the last 12 months, as shares of GDP.", kind: "series", series: ["interest_12m_pct_gdp", "receipts_12m_pct_gdp", "deficit_12m_pct_gdp"], name: "Net interest as a share of GDP", subtitle: "Rolling 12-month sums over 12-month GDP." },
+          { title: "Customs duties collected", icon: "ship", line: "Customs duties each month and over the last 12 months.", kind: "series", series: ["mts_customs", "customs_12m"], name: "Customs duties", subtitle: "$ billion. Monthly duties are net of refunds, which exceeded collections in June and July 2026." },
         ],
       },
       {
@@ -98,10 +98,10 @@ export const US_VIEWS = [
         label: "Against the forecast",
         icon: "calendar",
         cards: [
-          { title: "The deficit against CBO's projection", icon: "gauge", line: "Fiscal year to date against CBO's projection for the whole year.", kind: "us_fytd_forecast", series: "mts_deficit", variable: "deficit" },
-          { title: "Forecast vintages: the deficit", icon: "telescope", line: "Each CBO baseline projection of the federal deficit against the outturn.", kind: "vintages", variable: "deficit", measure: "the deficit" },
-          { title: "Forecast vintages: debt held by the public", icon: "telescope", line: "Each CBO baseline projection of federal debt held by the public against the outturn.", kind: "vintages", variable: "deficit_debt", measure: "debt held by the public" },
-          { title: "Outturn against CBO's projections", icon: "list", line: "PCE inflation, unemployment and GDP growth against CBO's latest projections for this year.", kind: "us_forecast_table" },
+          { title: "The deficit as a share of CBO's full-year projection", icon: "gauge", line: "Fiscal year to date against CBO's projection for the whole year.", kind: "us_fytd_forecast", series: "mts_deficit", variable: "deficit" },
+          { title: "The deficit: past projections and what happened", icon: "telescope", line: "Each CBO baseline projection of the federal deficit against the outturn.", kind: "vintages", variable: "deficit", measure: "the deficit" },
+          { title: "Federal debt: past projections and what happened", icon: "telescope", line: "Each CBO baseline projection of federal debt held by the public against the outturn.", kind: "vintages", variable: "deficit_debt", measure: "debt held by the public" },
+          { title: "Latest data against CBO's projections", icon: "list", line: "PCE inflation, unemployment and GDP growth against CBO's latest projections for this year.", kind: "us_forecast_table" },
         ],
       },
       {
@@ -124,8 +124,8 @@ export const US_VIEWS = [
         label: "Social Security COLA",
         icon: "lifebuoy",
         cards: [
-          { title: "Next January's cost-of-living adjustment", icon: "armchair", line: "The CPI-W inputs, the COLA they set and the SSI rates after it.", kind: "cola_now" },
-          { title: "The COLA each January", icon: "bars", line: "The CPI-W rise and the COLA it set, each year from 2012.", kind: "cola_history" },
+          { title: "Next January's Social Security increase (COLA)", icon: "armchair", line: "The CPI-W inputs, the COLA they set and the SSI rates after it.", kind: "cola_now" },
+          { title: "The Social Security COLA each January", icon: "bars", line: "The CPI-W rise and the COLA it set, each year from 2012.", kind: "cola_history" },
         ],
       },
       {
@@ -133,10 +133,10 @@ export const US_VIEWS = [
         label: "Benefits and tax indexing",
         icon: "refresh",
         cards: [
-          { title: "Tax amounts this year and next", icon: "calculator", line: "Standard deduction, child tax credit and EITC, as indexed by the IRS.", kind: "irs_indexing" },
-          { title: "SNAP and the poverty guidelines", icon: "handHeart", line: "SNAP maximum allotments and HHS poverty guidelines by household size.", kind: "snap_poverty" },
-          { title: "Chained CPI-U against CPI-U", icon: "percent", line: "How much more slowly the IRS's amounts now rise.", kind: "chained_cpi" },
-          { title: "An example family", icon: "usersRound", line: "Taxes, credits, SNAP and net income this year and next, from PolicyEngine US.", kind: "us_example_family" },
+          { title: "Federal tax amounts this year and next", icon: "calculator", line: "Standard deduction, child tax credit and EITC, as indexed by the IRS.", kind: "irs_indexing" },
+          { title: "SNAP maximums and poverty guidelines", icon: "handHeart", line: "SNAP maximum allotments and HHS poverty guidelines by household size.", kind: "snap_poverty" },
+          { title: "The price index behind tax amounts against CPI-U", icon: "percent", line: "How much more slowly the IRS's amounts now rise.", kind: "chained_cpi" },
+          { title: "An example family's taxes, benefits and net income", icon: "usersRound", line: "Taxes, credits, SNAP and net income this year and next, from PolicyEngine US.", kind: "us_example_family" },
         ],
       },
       {
@@ -144,7 +144,7 @@ export const US_VIEWS = [
         label: "Frozen thresholds",
         icon: "calculator",
         cards: [
-          { title: "Amounts the law never indexed", icon: "calculator", line: "Each threshold's value lost to price rises since it was set.", kind: "frozen_thresholds" },
+          { title: "How much frozen dollar limits have lost to inflation", icon: "calculator", line: "Each threshold's value lost to price rises since it was set.", kind: "frozen_thresholds" },
           { title: "Extra taxpayers", icon: "userPlus", line: "Tax units paying tax on Social Security benefits and the net investment income tax because the thresholds are frozen, from PolicyEngine US.", kind: "frozen_counts" },
         ],
       },
@@ -195,6 +195,8 @@ export const US = {
   dials: US_DIALS,
   defaultView: "overview",
   // The clock its release dates and checks are told in
+  // The release calendar's weeks start on Sunday
+  weekStart: 0,
   zone: { id: "America/New_York", label: "ET" },
   // Overview's heat map: each tab's headline rows (heatmap/<tab>.json series)
   overviewRows: {

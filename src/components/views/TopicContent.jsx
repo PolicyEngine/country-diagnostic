@@ -19,6 +19,7 @@ import { DeficitAgainstCbo, DeficitYearToDate, UsForecastComparisonTable } from 
 import { ChainedCpi, ColaHistory, ColaNow, FrozenCounts, FrozenThresholds, IrsIndexing, SnapAndPoverty, UsExampleFamily } from "../cards/UsHouseholdCards";
 import Placeholder from "./Placeholder";
 import { CardIconContext } from "../ChartCard";
+import { useCountry } from "../../utils/country";
 import TabReleaseLine from "./TabReleaseLine";
 
 // Card kinds that take the full width: many lines or years need the room
@@ -109,8 +110,11 @@ export const cardId = (section, card) =>
  * @param {Object|null} [props.latest] - manifest.latest_release (Sources and methods)
  */
 export default function TopicContent({ section, tab = null, files = null, latest = null }) {
+  const { views } = useCountry();
   if (section.value === "methods") return <MethodsContent files={files} latest={latest} />;
   const cards = section.cards ?? [];
+  // A sub-tab's heat map is its tab's ("Public finances", not "Overview")
+  const heatMapLabel = views.find((v) => v.value === tab)?.label ?? section.label;
   const render = (card) => {
     const Card = CARD_KINDS[card.kind];
     const spec = { ...card, id: cardId(section, card), icon: card.icon ?? section.icon };
@@ -126,8 +130,8 @@ export default function TopicContent({ section, tab = null, files = null, latest
     <div className="results-container">
       <TabReleaseLine tab={tab ?? section.value} />
       {section.heatMap?.length > 0 && (
-        <section className="report-section charts-stack" aria-label={`${section.label}: heat map`}>
-          <HeatMap tab={section.heatMapTab ?? section.value} label={section.label} />
+        <section className="report-section charts-stack" aria-label={`${heatMapLabel}: heat map`}>
+          <HeatMap tab={section.heatMapTab ?? section.value} label={heatMapLabel} />
         </section>
       )}
       {cardRuns(cards).map((run, i) =>
