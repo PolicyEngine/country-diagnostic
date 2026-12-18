@@ -187,8 +187,28 @@ def test_nyfed_effr_target_range():
         ("2026-11", 3.75),
         ("2026-12", 3.5),
     ]
-    assert out["upper"][-1]["label"] == "3.50-3.75%"
+    assert out["upper"][-1]["label"] is None
     assert out["steps"] == [{"date": "2026-12-16", "lower": 3.5, "upper": 3.75}]
+
+
+def test_observation_labels_are_period_names():
+    """The page prints ``label`` as the period ("The mortgage rate was 7.20%
+    in <label>"), so it is a period's name or None, never a note."""
+    from country_diagnostic_data import display
+    from country_diagnostic_data.build import read_json
+    from country_diagnostic_data.us.paths import US_DATA
+
+    bad = []
+    for path in sorted((US_DATA / "series").glob("*.json")):
+        p = read_json(path)
+        for o in p["observations"]:
+            name = display.period_name(
+                o["period"], p["period_convention"], p["frequency"]
+            )
+            if o["label"] not in (None, name):
+                bad.append(f"{path.stem} {o['period']}: {o['label']!r}")
+                break
+    assert not bad, bad
 
 
 def test_umich_and_fhfa():

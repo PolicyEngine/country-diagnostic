@@ -307,6 +307,7 @@ class Down:
 
 
 def test_with_every_source_down_the_data_stay_and_nothing_is_held(us_copy):
+    # far in the future: later than any change the committed files can hold
     reg = load()
     before = {
         p.stem: json.loads(p.read_text()) for p in (us_copy / "series").glob("*.json")
@@ -315,16 +316,16 @@ def test_with_every_source_down_the_data_stay_and_nothing_is_held(us_copy):
     dials = json.loads((us_copy / "dials.json").read_text())
     cal = {
         "source_status": {"bls": "failed: HTTP 403"},
-        "releases": [_release(date="2026-12-30", tabs=["prices"], source="x")],
+        "releases": [_release(date="2099-12-30", tabs=["prices"], source="x")],
     }
     report = build.build_all(
         reg,
         {s.id: Fetched(status="failed", error="HTTP 403") for s in reg.series},
-        date(2026, 12, 30),
+        date(2099, 12, 30),
         fetcher=Down(),
         out_dir=us_copy,
         calendar=cal,
-        now="2026-12-30T13:45:00Z",
+        now="2099-12-30T13:45:00Z",
         checked=True,
     )
     assert report.errors == []  # nothing blocks

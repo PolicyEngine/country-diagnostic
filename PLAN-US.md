@@ -653,6 +653,8 @@ The eight UK entries stay as they are: `20 6,7 * * *` (the daily check), and `5 
 - **A release calendar:** its releases stay from the last calendar, and the check warns instead of failing.
 - **The Households tab's BLS price files, and the poverty guidelines:** the committed file or rows stay. GitHub's runners have no `policyengine-us`, so every run there keeps the committed PolicyEngine amounts. Someone refreshes them by hand with `PE_US_PYTHON` set.
 
+An observation's `label` is a period's name or empty, never a note: the page prints it as the period. Notes go in the series' `notes`.
+
 A release counts as "in the dashboard" only when the observations changed after it came out, so a failed fetch never marks one as held. `us-validate` stops the push if a series, a heat-map row, a dial, a forecast file or a Households table loses data it had on `main`.
 
 **What one country's failure does to the other:**

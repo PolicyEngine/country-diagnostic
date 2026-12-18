@@ -72,7 +72,7 @@ def test_gscpi_epu_and_construction_rows():
 def test_spf_long_run_rows_are_quarterly():
     rows = [["YEAR", "QUARTER", "CPI10"], [2026.0, 4.0, 2.491], [2026.0, 3.0, "#N/A"]]
     assert regional.parse_spf_long(rows, "CPI10") == [
-        {"period": "2026-Q4", "value": 2.491, "label": "survey of 2026-11"}
+        {"period": "2026-Q4", "value": 2.491, "label": None}
     ]
 
 
@@ -84,9 +84,7 @@ def test_fred_rejects_a_page_that_is_not_its_csv():
 def test_fred_weekly_claims_average_completed_months_only():
     text = "observation_date,ICSA\n2026-11-07,200000\n2026-11-14,210000\n2026-12-05,195000\n"
     obs = fred.to_monthly(fred.parse(text, "ICSA"), "mean", date(2026, 12, 18))
-    assert obs == [
-        {"period": "2026-11", "value": 205000.0, "label": "average of 2 weekly figures"}
-    ]
+    assert obs == [{"period": "2026-11", "value": 205000.0, "label": None}]
 
 
 def test_breadth_weights_by_nominal_spending():
@@ -125,8 +123,7 @@ def test_sahm_rule_and_a_missing_month():
     assert out["2026-03"] == pytest.approx((4.5 + 4.8 + 5.1) / 3 - 4.0)
     obs[months.index("2025-10")]["value"] = None  # no survey
     out = {o["period"]: o for o in build.sahm(obs)}
-    assert out["2025-11"]["label"] == "3-month average of the months available"
-    assert out["2025-09"]["label"] is None
+    assert out["2025-11"]["label"] is None  # the gap is in the series notes
 
 
 def test_bls_batches_split_by_committed_history(monkeypatch):

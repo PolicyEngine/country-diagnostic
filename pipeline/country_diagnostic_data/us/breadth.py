@@ -63,7 +63,7 @@ def compute(data: dict[str, list[dict]], cats: list[dict], measure: str) -> list
                 {
                     "period": m,
                     "value": round(hit / total * 100, 3),
-                    "label": f"{n} categories",
+                    "label": None,
                 }
             )
     return out

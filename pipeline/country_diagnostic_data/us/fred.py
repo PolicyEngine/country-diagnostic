@@ -63,7 +63,7 @@ def to_monthly(rows: list[tuple[str, float]], how: str, today: date) -> list[dic
                 {
                     "period": m,
                     "value": round(sum(vs) / len(vs), 3),
-                    "label": f"average of {len(vs)} weekly figures",
+                    "label": None,
                 }
             )
         else:

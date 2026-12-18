@@ -44,6 +44,10 @@ SHUTDOWN_NOTE = (
     "No October 2025 figure (federal shutdown): BLS did not collect it, so the "
     "12-month change for October 2026 cannot be computed."
 )
+SAHM_NOTE = (
+    "October 2025 has no unemployment rate (federal shutdown), so the 3-month "
+    "averages that include it use the two months available."
+)
 MERGE_KINDS = {"bls"}  # sources fetched in a window and appended to history
 
 
@@ -122,7 +126,12 @@ def _derived(raw: dict, meta: dict, fetched: dict, registry: USRegistry) -> None
     pair("tsy_10y", "tsy_3m", lambda a, b: a - b, "curve_3m10y")
     if "sahm" in ids and "unemp_rate" in raw:
         raw["sahm"] = sahm(raw["unemp_rate"])
-        meta["sahm"] = {"status": status("unemp_rate"), "error": None, "file": None}
+        meta["sahm"] = {
+            "status": status("unemp_rate"),
+            "error": None,
+            "file": None,
+            "notes": [SAHM_NOTE],
+        }
     if "min_wage_real" in ids and "cpi" in raw:
         s = next(s for s in registry.series if s.id == "min_wage_real")
         nominal_wage = float(s.extra["nominal"])
@@ -134,7 +143,7 @@ def _derived(raw: dict, meta: dict, fetched: dict, registry: USRegistry) -> None
                 {
                     "period": o["period"],
                     "value": round(nominal_wage * latest["value"] / o["value"], 4),
-                    "label": f"in {periods.describe_month(latest['period'])} prices",
+                    "label": None,
                 }
                 for o in cpi
                 if o["period"] >= since
@@ -143,6 +152,7 @@ def _derived(raw: dict, meta: dict, fetched: dict, registry: USRegistry) -> None
                 "status": status("cpi"),
                 "error": None,
                 "file": None,
+                "notes": [f"In {periods.describe_month(latest['period'])} prices."],
             }
     _public_finances(raw, meta, ids, status)
 
@@ -219,14 +229,8 @@ def sahm(unemp: list[dict]) -> list[dict]:
             ma[k] for k in (periods.add_months(m, -i) for i in range(1, 13)) if k in ma
         ]
         if m in ma and len(prior) >= 11:
-            label = (
-                None
-                if m in rate
-                and all(periods.add_months(m, -i) in rate for i in range(3))
-                else "3-month average of the months available"
-            )
             out.append(
-                {"period": m, "value": round(ma[m] - min(prior), 4), "label": label}
+                {"period": m, "value": round(ma[m] - min(prior), 4), "label": None}
             )
     return out
 
@@ -242,6 +246,10 @@ def _gap_note(s, obs: list[dict]) -> str | None:
     ):
         return SHUTDOWN_NOTE
     return None
+
+
+def _figures(payload: dict) -> list[tuple]:
+    return [(o["period"], o["value"]) for o in payload["observations"]]
 
 
 def build_series(
@@ -388,7 +396,7 @@ def build_series(
         # fetched_at: when the observations last changed, which is how the
         # calendar tells that a release is in the dashboard. A fetch that
         # failed, or a new next-release date, leaves it alone.
-        same = prev and prev["observations"] == payload["observations"]
+        same = prev and _figures(prev) == _figures(payload)
         write_if_changed(
             path, payload, report, {"fetched_at": prev["fetched_at"] if same else now}
         )
