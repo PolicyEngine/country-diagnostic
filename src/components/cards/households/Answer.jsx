@@ -41,9 +41,13 @@ export function Answer({ value, children, status }) {
   return (
     <div className="answer">
       <p className="answer-line">
-        <span className="answer-value">{value}</span> <span className="answer-text">{children}</span>
+        <span className="answer-value">{value}</span>{" "}
+        {/* The sentence runs the card's width; its tag goes below it */}
+        <span className="answer-body">
+          <span className="answer-text">{children}</span>
+          {status && <StatusTag kind={status.kind} href={status.href}>{status.text}</StatusTag>}
+        </span>
       </p>
-      {status && <StatusTag kind={status.kind} href={status.href}>{status.text}</StatusTag>}
     </div>
   );
 }

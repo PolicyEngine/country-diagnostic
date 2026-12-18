@@ -19,13 +19,17 @@
 
 .release-bare-toggle {
   position: absolute;
-  top: -6px;
+  top: 0;
   right: 0;
 }
 
-/* Room for the toggle above the next days */
+/* Room for the toggle above the first row, in either view */
+.release-card.is-bare {
+  padding-top: 40px;
+}
+
 .is-bare .release-next-days {
-  margin-top: 40px;
+  margin-top: 0;
 }
 
 .release-card h3 {
@@ -214,9 +218,12 @@
   color: var(--pe-gray-400);
 }
 
-.release-cell.is-past .release-cell-day,
+.release-cell.is-past .release-cell-day {
+  opacity: 0.55;
+}
+
 .release-cell.is-past .release-cell-marks {
-  opacity: 0.6;
+  opacity: 0.85;
 }
 
 .release-cell:hover {
@@ -277,6 +284,7 @@
 /* A release chip: solid with a tick (in the tracker), outlined (to come),
    dashed with a grey dot (out, not in the tracker yet) */
 .release-chip {
+  --topic: var(--pe-gray-600);
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -333,8 +341,22 @@
 }
 
 /* A rate decision: a dark gavel chip, with the outcome once known */
+/* Its outcome is the point: two lines rather than cut short */
 .release-chip.is-topic-rate {
+  height: auto;
+  min-height: 20px;
+  padding-top: 2px;
+  padding-bottom: 2px;
   font-weight: 600;
+  line-height: 1.2;
+}
+
+.release-chip.is-topic-rate .release-chip-text {
+  white-space: normal;
+}
+
+.release-chip-rate {
+  white-space: nowrap;
 }
 
 .release-chip.is-topic-rate.is-held {

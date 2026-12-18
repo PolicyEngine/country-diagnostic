@@ -177,11 +177,20 @@ const topicOf = (release) => (isRateDecision(release) ? "rate" : release.tabs?.[
 function Chip({ release, icon }) {
   const state = stateOf(release);
   const rate = isRateDecision(release);
-  const text = (rate && outcomeShort(release)) || release.label;
+  const outcome = rate ? outcomeShort(release) : null;
+  // A rate's outcome on two lines: "Raised to" over "4.00–4.25%", the rate never split
+  // and short: "4–4.25%" for "4.00–4.25%"
+  const split = outcome?.replace(/(\d)\.00(?!\d)/g, "$1").match(/^(\S+ (?:to|at)) (.+)$/);
   return (
     <span className={`release-chip is-${state} is-topic-${topicOf(release)}`} aria-hidden="true">
       {rate ? <Gavel size={11} className="release-chip-icon" /> : <TitleIcon name={icon ?? "calendar"} size={11} className="release-chip-icon" />}
-      <span className="release-chip-text">{text}</span>
+      {split ? (
+        <span className="release-chip-text is-outcome">
+          {split[1]} <span className="release-chip-rate">{split[2]}</span>
+        </span>
+      ) : (
+        <span className="release-chip-text">{outcome ?? release.label}</span>
+      )}
       {state === "held" && <Check size={10} strokeWidth={3} className="release-chip-tick" />}
       {state === "missing" && <span className="release-chip-dot" />}
     </span>
