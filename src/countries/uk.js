@@ -59,6 +59,6 @@ export const UK = {
     outturnPublisher: "ONS",
     licence: "OGL-UK-3.0",
   },
-  // The UK | US switch in the title band: off until the US launch (PLAN-US.md section 2)
-  showCountrySwitch: false,
+  // The UK | US switch in the title band
+  showCountrySwitch: true,
 };
