@@ -6,12 +6,12 @@
 import { buildChartCsv } from "../../../utils/chartCsv";
 import { formatPeriod } from "../../../utils/periods";
 
-/** The card's sections, in order: the chip that shows or hides each, and its heading. */
+/** The card's sections, in order: the chip that shows or hides each, its heading and icon, and whether its groups run in order (drawn joined). */
 export const HCI_SECTIONS = [
-  { key: "income", label: "Income tenth", chip: "Income tenths" },
-  { key: "housing", label: "Housing", chip: "Housing tenure" },
-  { key: "retirement", label: "Retirement", chip: "Retired / not retired" },
-  { key: "children", label: "Children", chip: "With / without children" },
+  { key: "income", label: "Income tenth", chip: "Income tenths", icon: "coins", line: true },
+  { key: "housing", label: "Housing", chip: "Housing tenure", icon: "house" },
+  { key: "retirement", label: "Retirement", chip: "Retired / not retired", icon: "armchair" },
+  { key: "children", label: "Children", chip: "With / without children", icon: "baby" },
 ];
 export const SECTION_KEYS = HCI_SECTIONS.map((s) => s.key);
 

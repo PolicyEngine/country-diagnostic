@@ -1,7 +1,9 @@
 import { useState } from "react";
 import ChartCard from "../ChartCard";
 import ViewToggle from "../ViewToggle";
-import { HistoryBarChart } from "../charts/HistoryChart";
+import LegendBox from "../legend/LegendBox";
+import HciDotPlot, { dotColour } from "./hci/HciDotPlot";
+import { niceAxis } from "./hci/hciData";
 import CardState from "./CardState";
 import { useManifest } from "../../hooks/useManifest";
 import { sourceEntry } from "./SeriesCard";
@@ -9,9 +11,8 @@ import { useDataFiles } from "../../hooks/useDataFile";
 import { FILES, PARSE } from "../../utils/dataContract";
 import { buildChartCsv } from "../../utils/chartCsv";
 import { useCountry } from "../../utils/country";
-import { SERIES_COLOURS, fittedAxis } from "../../utils/chartTheme";
+import { CHART_COLOURS } from "../../utils/chartTheme";
 import { dataThroughText, staleList } from "../../utils/headline";
-import { tickValue } from "./SeriesCard";
 import { observationLabel } from "../../utils/periods";
 import { formatValue, usSpelling } from "../../utils/values";
 import { applyTransform } from "../../utils/transforms";
@@ -19,14 +20,14 @@ import { applyTransform } from "../../utils/transforms";
 /**
  * The latest value of each group of a measure published by group (the
  * Household Costs Indices by income decile, tenure and for retired
- * households): one bar per group, all in one colour, with the headline
- * naming the highest and lowest. The groups are either one file per group
+ * households): a dot per group on one scale, with the headline
+ * giving the range. The groups are either one file per group
  * (`card.series` a list of ids; each file's short label names its group)
  * or one file with a `breakdown` ([{ id, label, observations }]).
  */
 export function latestByGroup(seriesList) {
   const groups = seriesList.flatMap((series) =>
-    series.breakdown?.length ? series.breakdown : [{ label: series.short_label ?? series.label, observations: series.observations }],
+    series.breakdown?.length ? series.breakdown : [{ id: series.id, label: series.short_label ?? series.label, observations: series.observations }],
   );
   // Words every group's name starts with ("HCI") are the measure's, not the group's
   const words = groups.map((g) => String(g.label).split(" "));
@@ -36,7 +37,7 @@ export function latestByGroup(seriesList) {
     .map((group) => ({ ...group, label: String(group.label).split(" ").slice(common).join(" ") }))
     .map((group) => {
       const last = group.observations.filter((o) => o.value != null).at(-1);
-      return last ? { group: group.label, value: last.value, period: last.period, label: last.label ?? null } : null;
+      return last ? { id: group.id ?? group.label, group: group.label, value: last.value, period: last.period, label: last.label ?? null } : null;
     })
     .filter(Boolean);
 }
@@ -83,8 +84,26 @@ export default function GroupsCard({ card }) {
   // The period in words, without a publisher's "(provisional)"
   const period = observationLabel(rows.at(-1)).replace(/\s*\([^)]*\)/g, "");
   const summary = groupsHeadline(rows, fmt, period);
-  // Bars start from zero
-  const axis = fittedAxis(rows.map((r) => r.value));
+  // The card's kinds of group, each a panel (`sections`: [{ key, label, icon, series }]),
+  // with `base` the series its panels' reference line is drawn at
+  const sections = card.sections ?? [{ key: "group", label: "Group" }];
+  const base = rows.find((r) => r.id === card.base) ?? null;
+  const plotRows = rows.map((r) => ({
+    ...r,
+    key: r.id,
+    label: r.group,
+    section: (sections.find((x) => x.series?.includes(r.id)) ?? sections[0]).key,
+    diff: base ? Math.round((Math.round(r.value * 10) - Math.round(base.value * 10))) / 10 || 0 : null,
+  }));
+  const grouped = sections.map((x) => ({ ...x, rows: plotRows.filter((r) => r.section === x.key) })).filter((x) => x.rows.length);
+  const axis = niceAxis(rows.map((r) => r.value));
+  const legendItems = base
+    ? [
+        { key: "above", label: `Above ${base.group}`, colour: dotColour(0.3), kind: "dot" },
+        { key: "level", label: "Level with it", colour: CHART_COLOURS.noChange, kind: "dot" },
+        { key: "below", label: "Below it", colour: dotColour(-0.3), kind: "dot" },
+      ]
+    : [];
   const csv = () =>
     buildChartCsv({
       title: card.title,
@@ -104,18 +123,22 @@ export default function GroupsCard({ card }) {
       title={card.title}
       summary={summary}
       viewToggle={<ViewToggle value={view} onChange={setView} name={card.title} />}
-      download={{ filename: card.id, csv, legendItems: [{ label: `12-month rate, ${period}`, color: SERIES_COLOURS[0] }] }}
+      download={{ filename: card.id, csv, legendItems: legendItems.map((i) => ({ label: i.label, color: i.colour })) }}
       dates={{ text: dataThroughText(seriesList), stale: staleList(seriesList, manifest), series: ids }}
       info={{
         shows: card.line,
-        read: ["One bar per group: its latest 12-month rate.", ...groupsExtremes(rows, fmt)],
+        read: [
+          "Each dot is a group's latest 12-month rate, on the same scale in every panel. The scale does not start at zero, so compare positions, not lengths.",
+          base ? `The line marks ${base.group}. A dot is light red above it and light blue below; the color marks distance only.` : null,
+          ...groupsExtremes(rows, fmt),
+        ],
         caveats: [card.subtitle].filter(Boolean),
         sources: [sourceEntry(series)],
       }}
     >
       {view === "table" ? (
         <div className="chart-plot ls-table-wrapper">
-          <table className="ls-table">
+          <table className="data-table">
             <thead>
               <tr>
                 <th scope="col">Group</th>
@@ -123,27 +146,40 @@ export default function GroupsCard({ card }) {
               </tr>
             </thead>
             <tbody>
-              {rows.map((r) => (
-                <tr key={r.group}>
-                  <th scope="row">{r.group}</th>
-                  <td>{fmt(r.value)}</td>
-                </tr>
-              ))}
+              {grouped.flatMap((x) => [
+                grouped.length > 1 && (
+                  <tr key={x.key} className="data-table-group">
+                    <th scope="colgroup" colSpan={2}>
+                      {x.label}
+                    </th>
+                  </tr>
+                ),
+                ...x.rows.map((r) => (
+                  <tr key={r.key}>
+                    <th scope="row">{r.label}</th>
+                    <td>{fmt(r.value)}</td>
+                  </tr>
+                )),
+              ])}
             </tbody>
           </table>
         </div>
       ) : (
-        <HistoryBarChart
-          data={rows}
-          series={[{ key: "value", name: "12-month rate", colour: SERIES_COLOURS[0] }]}
-          xKey="group"
-          xFormat={String}
-          yFormat={(v) => tickValue(v, unit)}
-          tooltipFormat={fmt}
-          yDomain={axis.domain}
-          yTicks={axis.ticks}
-          legendItems={[{ label: `12-month rate, ${period}`, color: SERIES_COLOURS[0] }]}
-        />
+        <>
+          <HciDotPlot
+            rows={plotRows}
+            measure="rate"
+            axis={axis}
+            refs={base ? [{ key: "all", label: base.group, value: base.value, text: fmt(base.value) }] : []}
+            fmt={fmt}
+            period={period}
+            provisional={false}
+            sections={sections}
+            against={base?.group}
+            marks={false}
+          />
+          {legendItems.length > 0 && <LegendBox items={legendItems} label={`${card.title} legend`} />}
+        </>
       )}
     </ChartCard>
   );

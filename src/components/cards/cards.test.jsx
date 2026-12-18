@@ -52,6 +52,24 @@ describe("series cards", () => {
     await show(<GroupsCard card={{ id: "hci", title: "Household Costs Indices", series: "hci_decile", line: "x" }} />);
     expect(screen.getByText("In July to September 2026, the 12-month rate ranged from 3.2% to 4.3% across groups.")).toBeInTheDocument();
   });
+
+  it("puts different kinds of group in panels of their own, against the card's base", async () => {
+    const one = (id, short_label, value) => ({ id, label: id, short_label, unit: "percent", decimals: 1, frequency: "M", observations: [{ period: "2026-11", value }] });
+    const sections = [
+      { key: "index", label: "Price index", series: ["a", "b"] },
+      { key: "region", label: "Census region", series: ["c"] },
+    ];
+    await show(<GroupsCard card={{ id: "g", title: "Groups", series: ["a", "b", "c"], base: "a", sections, line: "x" }} />, {
+      "series/a.json": one("a", "CPI-U", 3.65),
+      "series/b.json": one("b", "Chained", 3.52),
+      "series/c.json": one("c", "West", 3.2),
+    });
+    const index = screen.getByRole("group", { name: "Price index" });
+    expect(index).toHaveTextContent("Chained");
+    expect(index).toHaveTextContent(/Gap0\.2 pts$/);
+    expect(index).not.toHaveTextContent("West");
+    expect(screen.getByRole("group", { name: "Census region" })).toHaveTextContent("West");
+  });
 });
 
 describe("Household Costs Indices by group", () => {

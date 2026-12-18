@@ -211,7 +211,8 @@ export default function HciGroupsCard({ card }) {
             ? "The 12-month rate of the Household Costs Indices since 2016 for the groups with a monthly history, against all households."
             : "Each household group's 12-month rate in the Household Costs Indices, ONS's measure of how costs change for different households.",
         read: [
-          view === "time" ? `The shaded years are the ${baselineLabel()} average period the heat maps compare against.` : "Each dot is a group's rate; its stem runs from the all-households line.",
+          view === "time" ? `The shaded years are the ${baselineLabel()} average period the heat maps compare against.` : "Each dot is a group's rate, on the same scale in every panel. The scale does not start at zero, so compare positions, not lengths.",
+          view === "time" ? null : "The income tenths are joined from the lowest income to the highest. In the other panels a stem runs from the all-households line, and the last row is the gap between the highest and lowest group.",
           view === "time" ? null : "A dot is light red above all households and light blue below. The colour marks distance only, not good or bad.",
           view === "time" ? null : "The two vertical lines mark all households and CPI for the same month. The highest and lowest groups shown are marked.",
           provisional ? markedItem(<span className="row-badge">P</span>, "“P” marks provisional figures, which ONS may revise.") : null,

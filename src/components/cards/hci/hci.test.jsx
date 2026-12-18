@@ -109,8 +109,12 @@ describe("Household Costs Indices card", () => {
     await show();
     for (const label of ["Income tenth", "Housing", "Retirement", "Children"]) expect(screen.getByRole("group", { name: label })).toBeInTheDocument();
     // CPI from the cpi series' same month (September 2026: 3.5%)
-    expect(screen.getByText("CPI 3.5%")).toBeInTheDocument();
-    expect(screen.getByText("All households 3.9%")).toBeInTheDocument();
+    // Labelled over each column of panels
+    expect(screen.getAllByText("CPI 3.5%")).toHaveLength(2);
+    expect(screen.getAllByText("All households 3.9%")).toHaveLength(2);
+    // The income tenths are joined; the other panels give the gap in points
+    expect(screen.getByRole("group", { name: "Income tenth" }).querySelector(".hci-dots-join")).not.toBeNull();
+    expect(screen.getByRole("group", { name: "Retirement" })).toHaveTextContent(/Gap0\.2 pts$/);
     expect(screen.getByLabelText("Provisional")).toHaveTextContent("P");
     // Highest and lowest marked (the three tied at 4.1% all marked)
     expect(document.querySelectorAll(".hci-dots-row.is-highest")).toHaveLength(3);
