@@ -133,8 +133,8 @@
   background: var(--pe-teal-600);
 }
 
-/* "2016-19" centred over its column, its info icon just after it (the
-   header cell over the next one, which the icon's button reaches into) */
+/* "2016-19" centred over its column, its info icon on the line above (the
+   months' year line), so it never reaches the first month */
 .heatmap-grid thead th.heatmap-average {
   z-index: 3;
 }
@@ -146,11 +146,11 @@
 
 .heatmap-head-average .tip-anchor > .info-tip {
   position: absolute;
-  top: 50%;
-  left: 100%;
+  bottom: 100%;
+  left: 50%;
   width: 20px;
   height: 20px;
-  margin: -10px 0 0 1px;
+  margin: 0 0 -3px -10px;
 }
 
 .heatmap-head-average .info-tip svg {
@@ -181,6 +181,20 @@
   -webkit-line-clamp: 2;
   line-height: 1.25;
   white-space: normal;
+}
+
+/* What the value is, where the name alone reads as a level */
+.heatmap-row-label {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.heatmap-row-tag {
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--pe-gray-600);
 }
 
 .heatmap-row-info {
@@ -529,6 +543,21 @@
     -webkit-line-clamp: 3;
     font-size: 12px;
     line-height: 1.15;
+  }
+
+  /* Beside a three-line name the tag does not fit: it is in the popup */
+  .heatmap-row-label {
+    max-height: 42px;
+    overflow: hidden;
+  }
+
+  .heatmap-row-label > * {
+    flex: none;
+  }
+
+  .heatmap-row-tag {
+    font-size: 10px;
+    letter-spacing: -0.02em;
   }
 
   .heatmap-tile {

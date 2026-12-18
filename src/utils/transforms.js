@@ -5,6 +5,7 @@
  * `transform` already names the one asked for is used as it is.
  */
 import { periodKind, periodOrdinal } from "./periods";
+import { changeUnit } from "./values";
 
 const pct = (now, then) => (then == null || then === 0 || now == null ? null : ((now - then) / Math.abs(then)) * 100);
 
@@ -43,7 +44,7 @@ export function applyTransform(series, wanted) {
   // The pipeline's own transformed values (`transformed`, in
   // `transformed_unit`), when it applied the transform asked for
   if (series.transform === wanted && series.transformed?.length) {
-    return { observations: series.transformed, unit: series.transformed_unit || "percent", transformed: true };
+    return { observations: series.transformed, unit: changeUnit(wanted, series.transformed_unit || "percent"), transformed: true };
   }
   // "as_file": the pipeline's own percentage change where it wrote one
   // (US files hold the index level in `observations`), else the level

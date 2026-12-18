@@ -1,7 +1,7 @@
 import { staleSource, staleText } from "../../utils/headline";
 import { buildChartCsv, csvSource } from "../../utils/chartCsv";
 import { columnOf, formatPeriod, periodKind } from "../../utils/periods";
-import { formatValue, isFlat, unitOf, unitWords, usSpelling } from "../../utils/values";
+import { changeTag, formatValue, isFlat, spreadUnit, unitOf, unitWords, usSpelling } from "../../utils/values";
 import { baselineLabel, legendSentence } from "../../utils/deviation";
 import { displayLabel } from "../../utils/displayLabels";
 
@@ -99,6 +99,9 @@ export function sourceText(source) {
   return [source.publisher, where].filter(Boolean).join(", ") || null;
 }
 
+/** A row's "12-month change" tag (values.js changeTag), by its series' own unit in the registry; null when it needs none. */
+export const rowTag = (row, registry = []) => changeTag(row.transform, registry.find((e) => e.id === row.series)?.unit);
+
 /** A row's unit in words, sentence case: "Per cent", "Thousands". */
 export function unitLabel(unit) {
   const u = unitOf(unit);
@@ -150,8 +153,7 @@ export function sparkTrend(row, columns) {
 export function baselineNote(row, baseline) {
   if (!rowHasBaseline(row)) return "No pre-2020 baseline, so not coloured";
   const b = row.baseline;
-  const sdUnit = unitOf(row.unit) === "percent" ? "pp" : row.unit;
-  const numbers = `average ${formatValue(b.mean, row.unit, { decimals: row.decimals })}, SD ${formatValue(b.sd, sdUnit, { decimals: 2 })}`;
+  const numbers = `average ${formatValue(b.mean, row.unit, { decimals: row.decimals })}, SD ${formatValue(b.sd, spreadUnit(row.unit), { decimals: 2 })}`;
   const given = (row.flags ?? []).map((f) => (typeof f === "string" ? f : f?.text ?? "")).find((f) => /^short baseline/i.test(f));
   if (given || b.short) {
     const window = { start: b.start ?? baseline.start, end: b.end ?? baseline.end };
@@ -219,7 +221,7 @@ export function heatmapCsv({ title, rows, columns, baseline, manifest = null, re
     const notes = [isProvisional(row) ? "Provisional" : null, ...rowFlags(row, baseline, manifest)].filter(Boolean);
     return {
       group: group?.label ?? "",
-      name: displayLabel(row),
+      name: [displayLabel(row), rowTag(row, registry)].filter(Boolean).join(", "),
       label: row.label,
       unit: usSpelling(unitLabel(row.unit), country) ?? "",
       source: sourceText(row.source) ?? "",

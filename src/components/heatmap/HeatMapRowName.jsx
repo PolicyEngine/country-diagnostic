@@ -6,7 +6,7 @@ import { useRegistry } from "../../utils/registryContext";
 import { displayLabel } from "../../utils/displayLabels";
 import { formatPeriod } from "../../utils/periods";
 import { isRate, unitOf } from "../../utils/values";
-import { baselineNote, rowCaveats, sourceText, unitLabel } from "./heatmapRows";
+import { baselineNote, rowCaveats, rowTag, sourceText, unitLabel } from "./heatmapRows";
 
 // The tooltip's trend icon: which way the row went over the months shown
 const TREND_ICON = { up: TrendingUp, down: TrendingDown, flat: MoveRight };
@@ -31,7 +31,8 @@ export function NoBaselineMark({ size = 13 }) {
 }
 
 /**
- * A row's name in the heat map: the short name on one line (ellipsis),
+ * A row's name in the heat map: the short name, under it a quiet
+ * "12-month change" where its value could pass for a level (rowTag),
  * a "P" badge when its latest value is provisional, the not-coloured mark
  * when it has no pre-2020 baseline, and an info icon whose tooltip holds
  * the rest: the full label, unit, source, baseline, status, typical lag,
@@ -52,12 +53,14 @@ export default function HeatMapRowName({ row, group, baseline, coloured, provisi
   const { registry = [], updated } = useRegistry();
   const next = useNextRelease([row.series]);
   const entry = registry.find((e) => e.id === row.series) ?? null;
+  const tag = rowTag(row, registry);
   const caveats = rowCaveats(row, baseline, manifest);
   const through = row.data_through_label ?? (row.data_through || row.latest?.period ? formatPeriod(row.data_through ?? row.latest?.period) : null);
   const dates = [through && `Data through ${through}`, updated && `Updated ${updated}`].filter(Boolean).join(" · ");
   const content = [
     ["Measure", row.label],
     ["Group", group?.label],
+    ["Shown as", tag],
     ["Unit", unitLabel(row.unit), unitIcon(row.unit)],
     ["Source", sourceText(row.source ?? entry?.source)],
     ["Baseline", baselineNote(row, baseline)],
@@ -70,7 +73,14 @@ export default function HeatMapRowName({ row, group, baseline, coloured, provisi
   ];
   return (
     <span className="row-name heatmap-row-name">
-      <span className="row-name-text">{displayLabel(row)}</span>
+      {tag ? (
+        <span className="heatmap-row-label">
+          <span className="row-name-text">{displayLabel(row)}</span>
+          <span className="heatmap-row-tag">{tag}</span>
+        </span>
+      ) : (
+        <span className="row-name-text">{displayLabel(row)}</span>
+      )}
       {provisional && (
         <span className="row-badge" aria-hidden="true">
           P

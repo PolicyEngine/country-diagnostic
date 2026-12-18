@@ -34,7 +34,8 @@ function Release({ release, views, zone, reading = null }) {
     <li className="release">
       <p className="release-name">
         {release.label}
-        {release.provisional && <span className="release-tag">Provisional date</span>}
+        {/* Only while it is still to come (`held` is set once it is out) */}
+        {release.provisional && release.held === undefined && <span className="release-tag">Provisional date</span>}
         {release.byHand && <span className="release-tag">Date entered by hand</span>}
       </p>
       <p className="release-meta">

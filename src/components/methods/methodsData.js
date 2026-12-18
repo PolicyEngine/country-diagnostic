@@ -6,7 +6,7 @@
 import { buildChartCsv } from "../../utils/chartCsv";
 import { formatDate, formatPeriod, periodOrdinal } from "../../utils/periods";
 import { nextReleaseFor, releaseState } from "../../utils/releases";
-import { unitWords, usSpelling } from "../../utils/values";
+import { changeUnit, unitWords, usSpelling } from "../../utils/values";
 import { displayLabel } from "../../utils/displayLabels";
 import { publisherInitials } from "../InfoSections";
 import { VIEWS } from "../../utils/views";
@@ -26,10 +26,10 @@ const LICENCE = { "OGL-UK-3.0": "Open Government Licence v3.0" };
 /** A licence code in words ("Open Government Licence v3.0"), else the code. */
 export const licenceWords = (code) => (code ? LICENCE[code] ?? String(code) : null);
 
-/** "Change on a year earlier" or "As published, per cent". */
+/** "Change on a year earlier", "As published, per cent" or, for a rate's change, "…, percentage points". */
 export function shownAs(entry) {
   const base = entry?.transform_label ?? TRANSFORM[entry?.transform] ?? entry?.transform ?? null;
-  const unit = (entry?.transform ?? "level") === "level" && entry?.unit ? unitWords(entry.unit) : null;
+  const unit = ["level", "change_12m"].includes(entry?.transform ?? "level") && entry?.unit ? unitWords(changeUnit(entry.transform, entry.unit)) : null;
   return [base, unit].filter(Boolean).join(", ") || null;
 }
 

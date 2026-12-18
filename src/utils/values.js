@@ -15,6 +15,9 @@ const UNIT_ALIASES = {
   "%": "percent",
   per_cent: "percent",
   percentage_points: "pp",
+  // A change in a rate, "+0.96 pts" (changeUnit)
+  "change:percent": "pts",
+  pts: "pts",
   pp: "pp",
   gbp_bn: "gbp_bn",
   "£bn": "gbp_bn",
@@ -40,11 +43,46 @@ const UNIT_ALIASES = {
   ratio: "ratio",
 };
 
+const CHANGE = "change:";
+const bare = (unit) => String(unit ?? "").replace(CHANGE, "");
+
 /** The canonical unit name ("percent", "pp", "gbp_bn", …); unknown units pass through. */
-export const unitOf = (unit) => UNIT_ALIASES[String(unit ?? "").toLowerCase()] ?? String(unit ?? "");
+export const unitOf = (unit) => UNIT_ALIASES[String(unit ?? "").toLowerCase()] ?? UNIT_ALIASES[bare(unit).toLowerCase()] ?? bare(unit);
+
+/** Whether a unit is a change's (changeUnit), printed with its sign. */
+export const isChangeUnit = (unit) => String(unit ?? "").startsWith(CHANGE);
+
+/**
+ * The unit of a series' shown values. A `change_12m` value is a change,
+ * not a level, though its file gives the level's unit: Bank Rate's is in
+ * points ("+0.25 pts"), a count's keeps its unit and gains its sign.
+ */
+export const changeUnit = (transform, unit) => (transform === "change_12m" && !isChangeUnit(unit) ? `${CHANGE}${unitOf(unit) === "pp" ? "percent" : unit ?? ""}` : unit);
+
+/** The unit of a spread (an SD) of values in `unit`: never signed, and points for a rate. */
+export const spreadUnit = (unit) => (isChangeUnit(unit) ? unitOf(unit) : unitOf(unit) === "percent" ? "pp" : unit);
+
+// Counts and amounts of money: what a percentage change can be mistaken for the level of
+const AMOUNTS = new Set(["count", "persons", "thousands", "gbp_m", "gbp_bn", "usd_m", "usd_bn"]);
+
+/**
+ * The quiet tag beside the name of a row whose value could pass for a
+ * level: a change in a rate ("Fed funds rate +0.96 pts"), or the year's
+ * percentage change in a count or an amount ("Job openings 7.9%").
+ * Price indexes and pay rates need none. Null for any other row.
+ *
+ * @param {string} transform - The row's transform
+ * @param {string} [levelUnit] - The unit of the series before it (the registry's)
+ */
+export function changeTag(transform, levelUnit) {
+  if (transform === "change_12m") return "12-month change";
+  if (!AMOUNTS.has(unitOf(levelUnit))) return null;
+  if (/pct_change_12m/.test(transform ?? "")) return "12-month change";
+  return transform === "pct_change_4q" ? "4-quarter change" : null;
+}
 
 /** Whether a unit is a rate, so a change in it is measured in percentage points. */
-export const isRate = (unit) => ["percent", "pp"].includes(unitOf(unit));
+export const isRate = (unit) => ["percent", "pp", "pts"].includes(unitOf(unit));
 
 const MINUS = "−";
 const signed = (text, value, plus) => (value < 0 ? `${MINUS}${text}` : plus && value > 0 ? `+${text}` : text);
@@ -57,17 +95,22 @@ const signed = (text, value, plus) => (value < 0 ? `${MINUS}${text}` : plus && v
  * @param {string} unit
  * @param {{decimals?: number, plus?: boolean}} [options]
  */
-export function formatValue(value, unit, { decimals, plus = false } = {}) {
+export function formatValue(value, unit, { decimals, plus: wantsPlus = false } = {}) {
   if (value == null || !Number.isFinite(Number(value))) return "—";
-  const v = Number(value);
+  const change = isChangeUnit(unit);
+  const plus = wantsPlus || change;
   const u = unitOf(unit);
   const dp = decimals ?? (u === "count" || u === "thousands" || u === "gbp" || u === "usd_m" ? 0 : u === "usd" ? 2 : 1);
+  // A change that rounds to none has no sign: "0.00 pts"
+  const v = change && Number(Math.abs(Number(value)).toFixed(dp)) === 0 ? 0 : Number(value);
   const abs = nf(dp).format(Math.abs(v));
   switch (u) {
     case "percent":
       return signed(`${abs}%`, v, plus);
     case "pp":
       return signed(`${abs} pp`, v, plus);
+    case "pts":
+      return signed(`${abs} pts`, v, plus);
     case "gbp_bn":
       return signed(`£${abs}bn`, v, plus);
     case "gbp_m":
@@ -109,6 +152,7 @@ export function unitWords(unit) {
     {
       percent: "per cent",
       pp: "percentage points",
+      pts: "percentage points",
       gbp_bn: "£ billion",
       gbp_m: "£ million",
       usd_bn: "$ billion",
@@ -132,7 +176,7 @@ export function formatChange(delta, unit, { decimals } = {}) {
   const u = unitOf(unit);
   const dp = decimals ?? 1;
   const abs = nf(dp).format(Math.abs(delta));
-  if (u === "percent" || u === "pp") return `${abs} percentage point${abs === "1.0" ? "" : "s"}`;
+  if (isRate(u)) return `${abs} percentage point${abs === "1.0" ? "" : "s"}`;
   if (u === "gbp_bn") return `£${abs} billion`;
   if (u === "gbp_m") return `£${abs} million`;
   if (u === "usd_bn") return `$${abs} billion`;
@@ -154,7 +198,7 @@ export function formatChange(delta, unit, { decimals } = {}) {
 export function flatThreshold(unit, { flatThreshold: given = null, level = null } = {}) {
   if (given != null && Number.isFinite(Number(given))) return Number(given);
   const u = unitOf(unit);
-  if (u === "percent" || u === "pp") return 0.15;
+  if (isRate(u)) return 0.15;
   if (u === "ratio") return 0.05;
   return level != null && Number.isFinite(level) && level !== 0 ? Math.abs(level) * 0.01 : 0;
 }

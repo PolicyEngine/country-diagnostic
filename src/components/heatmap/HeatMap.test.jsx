@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import HeatMap, { heatmapHeadline, orderRows, rowFlags, rowHasBaseline, shownColumns } from "./HeatMap";
-import { isProvisional, shortWhen } from "./heatmapRows";
+import { heatmapCsv, isProvisional, shortWhen } from "./heatmapRows";
 import { readHeatmap } from "../../utils/dataContract";
 import { RegistryContext } from "../../utils/registryContext";
 import { downloadFile } from "../../utils/downloadFile";
@@ -471,4 +471,25 @@ describe("shownColumns", () => {
     expect(shown).toHaveLength(12);
     expect(shownColumns({ columns, groups: [{ rows: [row(14)] }] }).at(-1)).toBe("2026-02");
   });
+});
+
+it("prints a 12-month change in a rate signed and in points, with its tag, in the grid, popup and CSV", async () => {
+  render(
+    <RegistryContext.Provider value={{ registry: [{ id: "bank_rate", unit: "percent", transform: "change_12m" }] }}>
+      <HeatMap tab="money_housing" label="Money and housing" />
+    </RegistryContext.Provider>,
+  );
+  await settle();
+  const row = rowOf(screen.getByRole("grid"), "Bank Rate");
+  const [latest, average] = within(row).getAllByRole("gridcell");
+  expect(latest).toHaveTextContent("0.00 pts");
+  expect(latest).not.toHaveTextContent("%");
+  expect(average).toHaveTextContent("+0.06");
+  expect(average).toHaveAccessibleName(/\+0\.06 pts/);
+  expect(within(row).getByRole("rowheader")).toHaveTextContent("Bank Rate12-month change");
+  expect(infoOf(row)).toHaveAccessibleName(/12-month change.*Percentage points/);
+  const file = readHeatmap(fixture("heatmap/money_housing.json"));
+  const csv = heatmapCsv({ title: "t", rows: [{ row: file.groups[0].rows[0], group: file.groups[0] }], columns: file.columns, baseline: file.baseline });
+  expect(csv).toContain('"Bank Rate, 12-month change"');
+  expect(csv).toContain("Percentage points");
 });

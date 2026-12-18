@@ -18,7 +18,7 @@ import { CHART_LOGO } from "../../utils/chartLogo";
 import { DEFAULT_BASELINE, baselineLabel, describeZ } from "../../utils/deviation";
 import { dataThroughText, seriesHeadline, staleList } from "../../utils/headline";
 import { observationLabel, periodOrdinal } from "../../utils/periods";
-import { formatValue, unitWords, usSpelling } from "../../utils/values";
+import { changeTag, changeUnit, formatValue, unitWords, usSpelling } from "../../utils/values";
 import { useCountry } from "../../utils/country";
 import { DIALS } from "../../utils/views";
 import { chipStyle, shortPeriod, windowBaseline, zChipText, zOf } from "../dials/dialScale";
@@ -45,6 +45,7 @@ export function pointsInRange(points, range) {
 }
 
 const TRANSFORM_WORDS = {
+  change_12m: "Change on the same month a year earlier, in percentage points for a rate.",
   pct_change_12m: "Change on the same month a year earlier, in per cent.",
   pct_change_4q: "Change on the same quarter a year earlier, in per cent.",
   pct_change_3m_on_3m: "The latest 3 months against the previous 3 months, in per cent.",
@@ -59,7 +60,7 @@ export function shownValues(series) {
   if (!series) return { points: [], unit: "", transformed: false };
   const transformed = Boolean(series.transform && series.transform !== "level" && series.transformed?.length > 0);
   const points = (transformed ? series.transformed : series.observations).filter((o) => o.value != null && Number.isFinite(periodOrdinal(o.period)));
-  return { points, unit: transformed ? series.transformed_unit ?? series.unit : series.unit, transformed };
+  return { points, unit: transformed ? changeUnit(series.transform, series.transformed_unit ?? series.unit) : series.unit, transformed };
 }
 
 /**
@@ -157,6 +158,8 @@ export default function SeriesHistoryDialog({ seriesId, title, icon = null, base
   const series = file.status === "ready" ? file.rows : null;
   const { points, unit, transformed } = useMemo(() => shownValues(series), [series]);
   const decimals = series?.decimals ?? 1;
+  // "Fed funds rate, 12-month change": the line's name where the short one reads as a level
+  const shortName = [series?.short_label ?? title, transformed ? changeTag(series.transform, series.unit) : null].filter(Boolean).join(", ");
   const label = baselineLabel(DEFAULT_BASELINE);
   const base = useMemo(
     () =>
@@ -319,7 +322,7 @@ export default function SeriesHistoryDialog({ seriesId, title, icon = null, base
                     target={line}
                     latestZ={z}
                     latestPeriod={latestPeriod}
-                    name={series.short_label ?? title}
+                    name={shortName}
                     label={plotLabel}
                     baseline={DEFAULT_BASELINE}
                     baselineText={label}
@@ -332,7 +335,7 @@ export default function SeriesHistoryDialog({ seriesId, title, icon = null, base
                       <thead>
                         <tr>
                           <th scope="col">Period</th>
-                          <th scope="col">{series.short_label ?? title}</th>
+                          <th scope="col">{shortName}</th>
                           <th scope="col">From the {label} average</th>
                         </tr>
                       </thead>

@@ -17,12 +17,12 @@ import { FILES, PARSE } from "../../utils/dataContract";
 import { displayLabel } from "../../utils/displayLabels";
 import { twoLevelMonths } from "../../utils/monthTicks";
 import { formatDate, formatPeriod, observationLabel } from "../../utils/periods";
-import { formatValue, isFlat, unitOf, usSpelling } from "../../utils/values";
+import { formatValue, isChangeUnit, isFlat, spreadUnit, unitOf, usSpelling } from "../../utils/values";
 import { baselineLabel, describeZ, deviationStyle, formatZ, legendGradient, legendSentence } from "../../utils/deviation";
 import HeatMapRowName, { NoBaselineMark } from "./HeatMapRowName";
 import { heatmapColumns } from "./heatmapColumns";
 import { measureTextWidth } from "../../utils/textMeasure";
-import { cellsByColumn, heatmapCsv, isProvisional, rowHasBaseline, shortWhen, sparkSentence, sparkTrend } from "./heatmapRows";
+import { cellsByColumn, heatmapCsv, isProvisional, rowHasBaseline, rowTag, shortWhen, sparkSentence, sparkTrend } from "./heatmapRows";
 import {
   Activity,
   ArrowDownRight,
@@ -257,22 +257,22 @@ export function sparkPoints(values, w = 64, h = 20, pad = 3) {
 /**
  * A value as the grid prints it. A count drops the unit its label names,
  * "Vacancies (thousands)": 690, not 690,000; a month also drops a unit in
- * letters ("24.4 wks", "−3.2 pp"), which the Latest tile shows. Both keep
+ * letters ("24.4 wks", "+0.96 pts"), which the Latest tile shows. Both keep
  * the months narrow; labels, tooltips and screen readers keep the full figure.
  */
 export function gridValue(row, value, { month = false } = {}) {
   const text =
     unitOf(row.unit) === "thousands" && /thousands/i.test(row.label)
-      ? formatValue(value, "", { decimals: row.decimals ?? 0 })
+      ? formatValue(value, "", { decimals: row.decimals ?? 0, plus: isChangeUnit(row.unit) })
       : formatValue(value, row.unit, { decimals: row.decimals });
-  return month ? String(text).replace(/\s(?:wks?|hrs?|weeks|hours|pp)$/, "") : text;
+  return month ? String(text).replace(/\s(?:wks?|hrs?|weeks|hours|pp|pts)$/, "") : text;
 }
 
 // Where the grid turns into its phone form (HeatMap.css)
 const PHONE_MAX = 600;
 
 /** The widest texts a heat map prints, in px: its row names (with their marks), month values and Latest tiles. */
-function widestTexts(groups, columns, fontFamily) {
+function widestTexts(groups, columns, fontFamily, registry) {
   const width = (text, fontSize, fontWeight = "400") => {
     try {
       // Digits print at one width (tabular-nums), which a canvas does not know
@@ -288,7 +288,8 @@ function widestTexts(groups, columns, fontFamily) {
   for (const { rows } of groups) {
     for (const row of rows) {
       // The name, its marks (16px each) and the info icon (24px), 4px apart, then a 12px gutter
-      name = Math.max(name, width(displayLabel(row), 13, "500") + (isProvisional(row) ? 20 : 0) + (rowHasBaseline(row) ? 0 : 17) + 28 + 12);
+      const tag = rowTag(row, registry);
+      name = Math.max(name, Math.max(width(displayLabel(row), 13, "500"), tag ? width(tag, 11) : 0) + (isProvisional(row) ? 20 : 0) + (rowHasBaseline(row) ? 0 : 17) + 28 + 12);
       const cells = cellsByColumn(row);
       for (const col of columns) if (cells.get(col)?.value != null) value = Math.max(value, width(gridValue(row, cells.get(col).value, { month: true }), 12));
       if (row.latest?.value == null) continue;
@@ -365,7 +366,6 @@ function AdvancedBaseline({ windows, value, defaultValue, onChange, isDefault, o
 /**
  * Rows from several tabs' heat maps as one: each tab a group named for it,
  * its chosen series in order (a tab with none of them: its first group).
- * An interest rate shown as its change on the year says so in its name.
  */
 export function pickRows(files, picked, views) {
   const groups = [];
@@ -378,7 +378,7 @@ export function pickRows(files, picked, views) {
     const chosen = series.map((id) => all.find((row) => row.series === id)).filter((row) => row?.latest);
     const rows = chosen.length ? chosen : file.groups.find((g) => g.rows.length)?.rows ?? [];
     const view = views.find((v) => v.value === tab);
-    groups.push({ id: tab, label: view?.label ?? tab, tab, icon: view?.icon, rows: rows.map((row) => ({ ...row, homeTab: tab, ...(row.transform === "change_12m" ? { displayName: `${displayLabel(row)}, 12-month change` } : {}) })) });
+    groups.push({ id: tab, label: view?.label ?? tab, tab, icon: view?.icon, rows: rows.map((row) => ({ ...row, homeTab: tab })) });
   }
   if (!first) return null;
   const columns = [...new Set(Object.values(files).flatMap((file) => file?.columns ?? []))].sort();
@@ -488,8 +488,8 @@ export default function HeatMap({ tab, label, title = "Heat map", picked = null 
     return () => observer.disconnect();
   }, [file.status]);
   const cols = useMemo(
-    () => heatmapColumns({ width: room.width || 1070, phone: room.phone, months: columns.length, ...widestTexts(data?.groups ?? [], columns, room.fontFamily) }),
-    [data, columns, room],
+    () => heatmapColumns({ width: room.width || 1070, phone: room.phone, months: columns.length, ...widestTexts(data?.groups ?? [], columns, room.fontFamily, registry) }),
+    [data, columns, room, registry],
   );
   useLayoutEffect(() => {
     const box = scrollRef.current;
@@ -626,7 +626,7 @@ export default function HeatMap({ tab, label, title = "Heat map", picked = null 
         text: has ? gridValue(row, mean, { month: true }) : "—",
         aria: has ? `${row.label}, ${bLabel} average: ${formatValue(mean, unit, { decimals })}` : `${row.label}: no ${bLabel} average`,
         detail: has
-          ? `${row.label}: ${bLabel} average ${formatValue(mean, unit, { decimals })}, standard deviation ${formatValue(row.baseline.sd, unit === "percent" ? "pp" : unit, { decimals: 2 })}${row.baseline.n ? ` (${row.baseline.n} observations)` : ""}`
+          ? `${row.label}: ${bLabel} average ${formatValue(mean, unit, { decimals })}, standard deviation ${formatValue(row.baseline.sd, spreadUnit(unit), { decimals: 2 })}${row.baseline.n ? ` (${row.baseline.n} observations)` : ""}`
           : `${row.label}: too few observations before 2020 to compare`,
       };
     }
@@ -655,7 +655,7 @@ export default function HeatMap({ tab, label, title = "Heat map", picked = null 
       when: c === 1 ? shortWhen(cell, row) : null,
       chip: c === 1 && show !== "sd" && has && z != null ? `${formatZ(z)} SD` : null,
       tip: {
-        title: `${displayLabel(row)} · ${period}`,
+        title: [displayLabel(row), rowTag(row, registry), period].filter(Boolean).join(" · "),
         value,
         average: has ? `${bLabel} average ${formatValue(row.baseline.mean, unit, { decimals })}` : "No pre-2020 average",
         z: has && z != null ? `${formatZ(z)} SD` : null,
@@ -664,9 +664,9 @@ export default function HeatMap({ tab, label, title = "Heat map", picked = null 
       detail: [
         `${row.label}, ${period}: ${value}`,
         distance,
-        has ? `${bLabel} average ${formatValue(row.baseline.mean, unit, { decimals })}, SD ${formatValue(row.baseline.sd, unit === "percent" ? "pp" : unit, { decimals: 2 })}` : null,
+        has ? `${bLabel} average ${formatValue(row.baseline.mean, unit, { decimals })}, SD ${formatValue(row.baseline.sd, spreadUnit(unit), { decimals: 2 })}` : null,
         has && country === "us" && row.baseline?.sd_floor != null && row.baseline.sd < row.baseline.sd_floor
-          ? `Scored with an SD floor of ${formatValue(row.baseline.sd_floor, unit === "percent" ? "pp" : unit, { decimals: 2 })}: its 2016-19 SD was smaller`
+          ? `Scored with an SD floor of ${formatValue(row.baseline.sd_floor, spreadUnit(unit), { decimals: 2 })}: its 2016-19 SD was smaller`
           : null,
         row.transform && row.transform !== "level" ? `Scored on: ${row.transform.replace(/_/g, " ")}` : null,
         release ? `Released ${formatDate(release)}` : null,

@@ -13,6 +13,7 @@
  */
 import { byPeriod, periodOrdinal } from "./periods";
 import { DEFAULT_BASELINE } from "./deviation";
+import { changeUnit } from "./values";
 
 export const FILES = {
   manifest: "manifest.json",
@@ -122,7 +123,7 @@ export function readHeatmap(json) {
         folded: g.folded === true,
         rows: asArray(g.rows).map((r) => ({
           ...r,
-          ...(isUs ? { unit: usUnit(r.unit) } : {}),
+          unit: changeUnit(r.transform, isUs ? usUnit(r.unit) : r.unit),
           label: r.label ?? r.series,
           latest: r.latest ? { ...r.latest, value: num(r.latest.value), z: num(r.latest.z) } : null,
           baseline: r.baseline ?? null,

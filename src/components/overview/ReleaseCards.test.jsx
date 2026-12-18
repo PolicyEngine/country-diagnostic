@@ -43,3 +43,9 @@ it("says a release is out but not in the tracker, never that it was updated", as
   expect(latest).toHaveTextContent("08:30 UK time");
   expect(next).toHaveTextContent("No more releases in the calendar.");
 });
+
+it("calls a date provisional only while the release is still to come", async () => {
+  const { next, latest } = await setup([release(1, "2026-12-10", "in_dashboard", { provisional: true }), release(2, "2026-12-17", "awaiting", { provisional: true }), release(3, "2026-12-22", "upcoming", { provisional: true })]);
+  expect(latest).not.toHaveTextContent("Provisional date");
+  expect(next).toHaveTextContent("Provisional date");
+});
