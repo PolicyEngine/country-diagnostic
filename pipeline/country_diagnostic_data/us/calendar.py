@@ -21,12 +21,14 @@ Sources, each parsed on every run (a failing source is reported in
 from __future__ import annotations
 
 import html
+import os
 import re
 from datetime import date, datetime, time, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 import yaml
 
+from ..periods import add_months
 from .paths import US_RELEASE_DATES_FILE
 
 ET = ZoneInfo("America/New_York")
@@ -57,7 +59,7 @@ CENSUS_RELEASES = {
     "New Residential Sales": {"label": "New home sales", "tabs": ["money_housing"], "series": ["new_home_sales"]},
     "Business Formation Statistics": {"label": "Business formation", "tabs": ["growth"], "series": ["business_apps", "business_apps_hp"]},
 }  # fmt: skip
-KEYED = {"retail_sales"}
+KEYED = {"retail_sales"}  # needs CENSUS_API_KEY
 
 BEA_PAGE = "https://www.bea.gov/news/schedule/full"
 BEA_RELEASES = [
@@ -65,6 +67,9 @@ BEA_RELEASES = [
     {"match": "GDP", "label": "Gross domestic product", "tabs": ["growth"], "series": ["gdp_saar", "gdp_level", "gdi_real", "gdp_pc", "nonres_inv", "res_inv", "ngdp"]},
     {"match": "Gross Domestic Product", "label": "Gross domestic product", "tabs": ["growth"], "series": ["gdp_saar", "gdp_level", "gdi_real", "gdp_pc", "nonres_inv", "res_inv", "ngdp"]},
 ]  # fmt: skip
+# Breakdowns on the same page ("GDP by County and Personal Income by County"):
+# they move no national series, so they are not tracked
+BEA_BREAKDOWN = re.compile(r"(GDP|Gross Domestic Product) by ", re.I)
 
 FOMC_PAGE = "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
 FOMC_SERIES = ["fed_target_lower", "fed_target_upper", "fed_funds"]
@@ -180,7 +185,12 @@ def parse_bea(text: str, year: int) -> list[dict]:
     for day, at, title in rows:
         title = _clean(title)
         spec = next((b for b in BEA_RELEASES if title.startswith(b["match"])), None)
-        if spec is None:
+        if spec is None or BEA_BREAKDOWN.match(title):
+            continue
+        # In the first days of January the page can still list last year's
+        # dates: a January release about a period two years back is one of them
+        about = [int(y) for y in re.findall(r"\b(20\d{2})\b", title)]
+        if about and year - max(about) > 1:
             continue
         try:
             d = datetime.strptime(f"{_clean(day)} {year}", "%B %d %Y").date()
@@ -419,6 +429,7 @@ def build_calendar(fetcher, today: date, previous: dict | None = None) -> dict:
             r["publisher"] == "Census Bureau"
             and set(r["series"]) <= KEYED
             and r["series"]
+            and not (os.environ.get("CENSUS_API_KEY") or "").strip()
         ):
             r["tracked"] = False
             r["note"] = "Not tracked (no Census API key)"
@@ -460,13 +471,32 @@ def _stamp(when: datetime) -> str:
     return when.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def series_releases(calendar: dict | None, today: date) -> dict[str, dict]:
-    """{series id: {last_release, next_release}} from the calendar."""
+def series_labels() -> dict[str, str]:
+    """{series id: the label of the release it comes out in}, for the refresh
+    commit's message."""
+    out: dict[str, str] = {}
+    specs = [*BLS_RELEASES, *CENSUS_RELEASES.values(), *BEA_RELEASES]
+    groups = [(x["label"], x["series"]) for x in specs]
+    groups += [("FOMC", FOMC_SERIES), ("Monthly Treasury Statement", MTS_SERIES)]
+    for label, ids in groups + list(registry_releases().items()):
+        for sid in ids:
+            out.setdefault(sid, label)
+    return out
+
+
+def series_releases(
+    calendar: dict | None, today: date, now: datetime | None = None
+) -> dict[str, dict]:
+    """{series id: {last_release, next_release}} from the calendar. With
+    ``now``, a release later today is still the next one."""
     out: dict[str, dict] = {}
     for r in sorted((calendar or {}).get("releases", []), key=lambda r: r["date"]):
         for sid in r.get("series") or []:
             cur = out.setdefault(sid, {"last_release": None, "next_release": None})
-            if r["date"] <= today.isoformat():
+            out_now = (
+                release_datetime(r) <= now if now else r["date"] <= today.isoformat()
+            )
+            if out_now:
                 cur["last_release"] = r["date"]
             elif cur["next_release"] is None:
                 cur["next_release"] = r["date"]
@@ -474,6 +504,12 @@ def series_releases(calendar: dict | None, today: date) -> dict[str, dict]:
 
 
 def _reflected(r: dict, payloads: dict) -> tuple[str, datetime | None] | None:
+    """(how the dashboard shows it holds release ``r``, when its data changed),
+    or None. Held means that the observations of one of its series changed
+    after the release time (``fetched_at``). Two releases are also judged by
+    the month their series reach: the FOMC statement, which can leave the
+    range as it was, and the Treasury statement, whose date here is a rule
+    and can be a day out."""
     released_at = release_datetime(r)
     for sid in r.get("series") or []:
         p = payloads.get(sid) or {}
@@ -486,6 +522,10 @@ def _reflected(r: dict, payloads: dict) -> tuple[str, datetime | None] | None:
         if r["publisher"] == "Federal Reserve":
             through = p.get("data_through") or ""
             if through >= r["date"][:7]:
+                return f"{sid}: data through {through}", None
+        if r["publisher"] == "Treasury":
+            through = p.get("data_through") or ""
+            if through >= add_months(r["date"][:7], -1):
                 return f"{sid}: data through {through}", None
     return None
 

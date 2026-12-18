@@ -4,11 +4,47 @@
 from __future__ import annotations
 
 import json
-from datetime import date
+from datetime import date, datetime
+from pathlib import Path
 
 
 def _today(value: str | None) -> date:
     return date.fromisoformat(value) if value else date.today()
+
+
+def add_stale(summary: str | None, stale: dict[str, str]) -> None:
+    """Add sources to the ``stale_sources`` of the run summary us-build wrote
+    (the refresh workflow lists them in the US stale-data issue)."""
+    if not summary or not stale:
+        return
+    path = Path(summary)
+    data = json.loads(path.read_text()) if path.exists() else {}
+    data.setdefault("stale_sources", {}).update(stale)
+    path.write_text(json.dumps(data, indent=1))
+
+
+def not_updated(registry, statuses: dict, calendar: dict) -> dict[str, str]:
+    """{source: why} for everything kept from an earlier run: series whose
+    fetch failed or whose data are overdue, the forecast files and the
+    release calendars. Series of one publisher that failed for one reason
+    (a BLS quota) make one entry."""
+    publisher = {s.id: s.source.get("publisher") for s in registry.series}
+    groups: dict[tuple, list[str]] = {}
+    for sid, v in statuses.items():
+        if v["status"] in ("failed", "stale"):
+            why = v["error"] or "an input series was not updated"
+            groups.setdefault((publisher.get(sid) or sid, why), []).append(sid)
+    out = {}
+    for (source, why), ids in groups.items():
+        if len(ids) > 3:
+            key = f"{source} ({len(ids)} series)"
+            out[key if key not in out else f"{key}: {ids[0]} and others"] = why
+        else:
+            out.update({i: why for i in ids})
+    for name, st in (calendar.get("source_status") or {}).items():
+        if st.startswith("failed"):
+            out[f"release calendar: {name}"] = st
+    return out
 
 
 def cmd_fetch(args) -> int:
@@ -62,6 +98,7 @@ def cmd_build(args) -> int:
         today,
         fetcher=fetcher,
         calendar=calendar,
+        now=args.now,
         checked=not args.offline,
         notes=notes,
     )
@@ -76,9 +113,8 @@ def cmd_build(args) -> int:
         "skipped_no_key": sorted(
             k for k, v in report.statuses.items() if v["status"] == "skipped_no_key"
         ),
-        "stale_sources": {
-            k: v["error"] for k, v in report.statuses.items() if v["status"] == "stale"
-        },
+        # everything the dashboard still shows from an earlier run
+        "stale_sources": not_updated(registry, report.statuses, calendar),
         "notes": report.notes,
     }
     if args.summary:
@@ -103,7 +139,8 @@ def cmd_build(args) -> int:
 def cmd_households(args) -> int:
     from . import households
 
-    households.build(today=_today(args.today), offline=args.offline)
+    report = households.build(today=_today(args.today), offline=args.offline)
+    add_stale(args.summary, {k: v["error"] for k, v in report.statuses.items()})
     return 0
 
 
@@ -115,6 +152,7 @@ def cmd_validate(args) -> int:
         today=_today(args.today),
         base_ref=args.base_ref,
         strict=True if args.strict else None,
+        now=datetime.fromisoformat(args.now) if args.now else None,
         report=args.report,
     )
 
@@ -133,6 +171,7 @@ def register(sub) -> None:
             p.add_argument("--only", help="comma-separated series ids")
         else:
             p.add_argument("--summary", help="write a JSON run summary here")
+            p.add_argument("--now", help="override now (YYYY-MM-DDTHH:MM:SSZ)")
         p.set_defaults(fn=fn)
     p = sub.add_parser(
         "us-households",
@@ -140,6 +179,7 @@ def register(sub) -> None:
     )
     p.add_argument("--today")
     p.add_argument("--offline", action="store_true")
+    p.add_argument("--summary", help="add sources not updated to this run summary")
     p.set_defaults(fn=cmd_households)
     p = sub.add_parser(
         "us-validate", help="US: schema, sanity-bounds, stale-data on public/data/us"
@@ -149,6 +189,7 @@ def register(sub) -> None:
     )
     p.add_argument("--base-ref", default="origin/main")
     p.add_argument("--today")
+    p.add_argument("--now", help="override now (ISO 8601 with offset)")
     p.add_argument("--strict", action="store_true")
     p.add_argument("--report")
     p.set_defaults(fn=cmd_validate)

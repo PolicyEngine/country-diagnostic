@@ -289,6 +289,16 @@ def build_series(
                 "file": None,
             }
     _derived(raw, meta, fetched, registry)
+    # a derived series whose inputs did not come (the H.15 breakeven inputs are
+    # not series of their own) keeps its committed values, like any other
+    for s in registry.series:
+        if s.id not in raw and s.source["kind"] == "derived" and previous.get(s.id):
+            raw[s.id] = [dict(o) for o in previous[s.id]["observations"]]
+            meta[s.id] = {
+                "status": "failed",
+                "error": "an input was not fetched this run",
+                "file": None,
+            }
 
     payloads = {}
     for s in registry.series:
@@ -375,7 +385,13 @@ def build_series(
                         }
                     )
         path = out_dir / "series" / f"{s.id}.json"
-        write_if_changed(path, payload, report, {"fetched_at": now})
+        # fetched_at: when the observations last changed, which is how the
+        # calendar tells that a release is in the dashboard. A fetch that
+        # failed, or a new next-release date, leaves it alone.
+        same = prev and prev["observations"] == payload["observations"]
+        write_if_changed(
+            path, payload, report, {"fetched_at": prev["fetched_at"] if same else now}
+        )
         payloads[s.id] = read_json(path)
         report.statuses[s.id] = {
             "status": status,
@@ -598,6 +614,9 @@ def build_dials(
     report: Report,
 ) -> None:
     dials = []
+    held = {
+        d["id"]: d for d in (read_json(out_dir / "dials.json") or {}).get("dials", [])
+    }
     for s in registry.series:
         if not s.dial or s.id not in payloads:
             continue
@@ -663,6 +682,12 @@ def build_dials(
                             "source": f"CBO, {cbo['label']} economic projections (US-CBO/cbo-data {cbo['file']})",
                         }
                     )
+        else:  # CBO's file could not be read: keep the projections shown
+            refs += [
+                r
+                for r in (held.get(s.dial) or {}).get("references", [])
+                if r["kind"] == "cbo_projection" and r["period"] == year
+            ]
         secondary = None
         if spec["secondary"] and spec["secondary"] in payloads:
             s2 = registry.get(spec["secondary"])
@@ -933,27 +958,36 @@ def build_all(
     report = Report()
     report.notes.extend(notes or [])
     out_dir.mkdir(parents=True, exist_ok=True)
-    releases = series_releases(calendar, today) if calendar else {}
+    moment = datetime.fromisoformat(now.replace("Z", "+00:00"))
+    releases = series_releases(calendar, today, moment) if calendar else {}
     payloads = build_series(registry, fetched, today, now, out_dir, report, releases)
     heat = build_heatmaps(registry, payloads, out_dir, now, report)
-    cbo, vint = None, {}
+    # A forecast source that fails keeps its committed files and is reported
+    # as not updated; it does not stop the rest of the run
+    cbo, vint = None, (read_json(out_dir / "manifest.json") or {}).get("vintages") or {}
     if fetcher is not None:
         try:
-            cbo = vintages.cbo_latest(fetcher)
+            cbo = vintages.cbo_latest(fetcher, out_dir)
         except Exception as error:  # noqa: BLE001
-            report.errors.append(f"CBO economic projections: {error}")
+            report.statuses["CBO economic projections"] = {
+                "status": "failed",
+                "error": f"{type(error).__name__}: {error}",
+            }
         try:
-            vint = vintages.build_vintages(
+            vint = vint | vintages.build_vintages(
                 fetcher, payloads, out_dir, now, today, report
             )
         except Exception as error:  # noqa: BLE001
-            report.errors.append(f"forecast vintages: {error}")
+            report.statuses["forecast vintages"] = {
+                "status": "failed",
+                "error": f"{type(error).__name__}: {error}",
+            }
     build_dials(registry, payloads, cbo, out_dir, now, report)
     if calendar is not None:
         assign_status(
             calendar,
             payloads,
-            datetime.fromisoformat(now.replace("Z", "+00:00")),
+            moment,
             read_json(out_dir / "calendar.json"),
         )
         write_if_changed(

@@ -20,6 +20,7 @@ from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
 from ..build import Report, _r, read_json, write_if_changed
+from ..http import FetchError
 from . import bls
 from .http import USFetcher
 from .paths import US_DATA
@@ -285,13 +286,28 @@ def build(
     fetcher = USFetcher(offline=offline)
     pe, how = policyengine_values()
     versions = (pe or {}).get("versions", {})
-    cw = bls.fetch_flat(fetcher, "cw", "1.AllItems", {"CWUR0000SA0"})["CWUR0000SA0"][0]
+    try:
+        cw = bls.fetch_flat(fetcher, "cw", "1.AllItems", {"CWUR0000SA0"})[
+            "CWUR0000SA0"
+        ][0]
+        flat = bls.fetch_flat(fetcher, "cu", "1.AllItems", {"CUUR0000SA0"})
+        cpiu_flat = flat["CUUR0000SA0"][1]
+    except (FetchError, KeyError) as error:
+        # every figure here starts from these prices: keep the committed files
+        if not all(
+            (out_dir / n).exists()
+            for n in ("households.json", "frozen_thresholds.json")
+        ):
+            raise
+        why = f"BLS CPI files: {type(error).__name__}: {error}"
+        report.statuses["Households tab"] = {"status": "failed", "error": why}
+        print(f"STALE Households tab (the committed files are kept): {why}")
+        return report
     cpiw = {o["period"]: o["value"] for o in cw if o["value"] is not None}
     cpiw.update(_series("cpi_w"))  # the API series carries the newest month first
     cpiu = _series("cpi")
     ccpi = _series("c_cpi_u")
-    flat = bls.fetch_flat(fetcher, "cu", "1.AllItems", {"CUUR0000SA0"})
-    cpiu_annual = {y: v for y, v in flat["CUUR0000SA0"][1].items() if v is not None}
+    cpiu_annual = {y: v for y, v in cpiu_flat.items() if v is not None}
 
     history = cola_history(cpiw)
     tracker = _cola_tracker(cpiw, history, pe, today)
@@ -358,6 +374,15 @@ def build(
             fetcher, today.year if today.month > 1 else today.year - 1
         ),
     }
+    guidelines = indexing["poverty_guidelines"]
+    if guidelines["errors"]:
+        why = f"HHS poverty guidelines: {'; '.join(guidelines['errors'])}"
+        report.statuses["Poverty guidelines"] = {"status": "failed", "error": why}
+        kept = (read_json(out_dir / "households.json") or {}).get("indexing") or {}
+        kept = kept.get("poverty_guidelines") or {}
+        if len(kept.get("rows") or []) > len(guidelines["rows"]):
+            print(f"STALE Poverty guidelines (the committed rows are kept): {why}")
+            indexing["poverty_guidelines"] = kept
     pg_year = indexing["poverty_guidelines"]["year"]
     cu_prev, n_prev = _calendar_mean(cpiu, pg_year - 1)
     pg_base = cpiu_annual.get(str(pg_year - 1))
