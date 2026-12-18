@@ -211,9 +211,22 @@
    "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
    "id": "federal-reserve-fomc-statement-and-projections-2026-12-09",
    "alert_after_hours": 24,
+   "outcome": {
+    "rate": [
+     4.0,
+     4.25
+    ],
+    "previous": [
+     3.75,
+     4.0
+    ],
+    "change": 0.25,
+    "decision": "raised",
+    "effective": "2026-12-10"
+   },
    "status": "in_dashboard",
    "reflected_at": "2026-12-18T08:15:19Z",
-   "reflected_by": "fed_target_lower: data changed after the release (2026-12-18T08:15:19Z)"
+   "reflected_by": "fed_target_lower: range for 2026-12-10 read"
   },
   {
    "date": "2026-12-10",
@@ -816,7 +829,8 @@
    "alert_after_hours": 24,
    "status": "upcoming",
    "reflected_at": null,
-   "reflected_by": null
+   "reflected_by": null,
+   "outcome": null
   },
   {
    "date": "2027-01-29",
@@ -845,6 +859,6 @@
    "reflected_by": null
   }
  ],
- "content_hash": "sha256:707e57c3c68610d70fd14eca846ab9ed4c762543594ab29368e1b4c1925f8e61",
- "generated_at": "2026-12-18T11:01:31Z"
+ "content_hash": "sha256:0241ee7d1884a99b45bccd8d47e48160cd4004c35171effa7938c1e0abb6e2ef",
+ "generated_at": "2026-12-18T12:45:00Z"
 }
