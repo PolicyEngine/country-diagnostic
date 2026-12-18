@@ -11,7 +11,7 @@ import traceback
 from dataclasses import dataclass, field
 from datetime import date
 
-from . import periods
+from . import decisions, periods
 from .http import Fetcher, FetchError
 from .registry import Registry, Series
 from .sources import boe, files, ons
@@ -89,7 +89,21 @@ def fetch_all(
                     # does not run ahead of the monthly rows
                     this_month = periods.month(today.year, today.month)
                     monthly = [o for o in monthly if o["period"] < this_month]
-                out[s.id] = Fetched(observations=monthly)
+                extra = {}
+                if s.source.get("aggregate") == "month_last":
+                    from .calendar import hand_dates
+
+                    days = [
+                        r["date"]
+                        for r in hand_dates()
+                        if r["label"] == "Bank Rate decision"
+                    ]
+                    daily = [(d.isoformat(), v) for d, v in sorted(points)]
+                    extra = {
+                        "latest_daily": boe.latest_daily(points),
+                        "decisions": decisions.outcomes(daily, days, same_day=True),
+                    }
+                out[s.id] = Fetched(observations=monthly, extra=extra)
 
         guarded([s.id for s in iadb], run_iadb)
 

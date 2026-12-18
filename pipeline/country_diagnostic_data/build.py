@@ -22,7 +22,7 @@ from pathlib import Path
 import yaml
 
 from . import baseline as bl
-from . import display, periods, transforms
+from . import decisions, display, periods, transforms
 from .fetch import Fetched
 from .paths import ACKNOWLEDGED_FLAGS_FILE, OBR_INPUTS, PUBLIC_DATA, REPO_ROOT
 from .registry import GROUPS, TAB_LABELS, TABS, Registry, Series
@@ -39,6 +39,7 @@ VOLATILE = {
     "from",
     "to",
     "as_of",
+    "as_of_label",
 }
 NOT_DATA = ("manifest.json", "calendar.json")
 HARD_BOUNDS_FROM = "2010"
@@ -100,6 +101,20 @@ def write_if_changed(
     path.write_text(json.dumps(payload, indent=1, ensure_ascii=False) + "\n")
     report.changed.append(str(path.relative_to(REPO_ROOT)))
     return True
+
+
+def write_quiet(path: Path, payload: dict, prev: dict | None, report: Report) -> None:
+    """A file whose data are unchanged but whose dates moved (Bank Rate's
+    latest day): rewrite it with the same content hash and ``fetched_at``,
+    which the refresh treats as a check, not a data change."""
+    if not prev or prev.get("content_hash") != content_hash(payload):
+        return
+    new = dict(payload, content_hash=prev["content_hash"])
+    new["fetched_at"] = prev.get("fetched_at")
+    if new == prev:
+        return
+    path.write_text(json.dumps(new, indent=1, ensure_ascii=False) + "\n")
+    report.changed.append(str(path.relative_to(REPO_ROOT)))
 
 
 def _r(x: float | None, nd: int = 4):
@@ -438,9 +453,23 @@ def build_series(
                         }
                     )
             del cutoff_q
+        f = fetched.get(s.id)
+        if s.source.get("aggregate") == "month_last":
+            fresh = f is not None and f.status == "ok" and f.extra
+            payload["latest_daily"] = (
+                f.extra.get("latest_daily")
+                if fresh
+                else (prev or {}).get("latest_daily")
+            )
+            payload["decisions"] = decisions.merge(
+                (prev or {}).get("decisions"),
+                f.extra.get("decisions") if fresh else None,
+            )
         written = write_if_changed(
             out_dir / "series" / f"{s.id}.json", payload, report, {"fetched_at": now}
         )
+        if not written:
+            write_quiet(out_dir / "series" / f"{s.id}.json", payload, prev, report)
         payloads[s.id] = (
             read_json(out_dir / "series" / f"{s.id}.json")
             if not written

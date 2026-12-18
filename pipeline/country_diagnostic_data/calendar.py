@@ -145,8 +145,8 @@ HAND_SERIES = {"bank_of_england_mpc": ["bank_rate"], "obr_efo": []}
 HAND_TIMES = {"bank_of_england_mpc": "12:00", "obr_efo": None}
 
 # Hours after a release before the refresh job reports that the dashboard
-# does not hold it. None: no report (Bank Rate is a monthly series, so a
-# decision shows only once its month is published).
+# does not hold it. None: no report (the Bank's daily database has a
+# decision day's value from the next working day).
 ALERT_AFTER_HOURS = {"Bank of England": None}
 
 # Topics the context strip must always show: each has at least one ONS release
@@ -462,7 +462,7 @@ def build_calendar(
         base = {
             k: v
             for k, v in r.items()
-            if k not in ("status", "reflected_at", "reflected_by")
+            if k not in ("status", "reflected_at", "reflected_by", "outcome")
         }
         unique.setdefault(r["id"], base)
     return {
@@ -510,8 +510,14 @@ def _reflected(
         changed = _changed_at(p)
         when = changed if changed and changed >= released_at else None
         if r["label"] == "Bank Rate decision":
+            known = next(
+                (d for d in p.get("decisions") or [] if d["date"] == r["date"]), None
+            )
+            if known:
+                return f"{sid}: daily value for {known['effective']} read", when
+            # a decision before the daily reading began: a later month is in
             through = p.get("data_through") or ""
-            if through >= r["date"][:7]:
+            if through > r["date"][:7]:
                 return f"{sid}: data through {through}", when
             continue
         last = (p.get("release") or {}).get("last_release")
@@ -521,6 +527,18 @@ def _reflected(
             continue
         if when:
             return f"{sid}: data changed after the release ({_stamp(when)})", when
+    return None
+
+
+def decision_outcome(r: dict, payloads: dict) -> dict | None:
+    """rate, previous, change and held/raised/cut, once the data show it."""
+    for sid in r.get("series") or []:
+        for d in (payloads.get(sid) or {}).get("decisions") or []:
+            if d["date"] == r["date"]:
+                return {
+                    k: d[k]
+                    for k in ("rate", "previous", "change", "decision", "effective")
+                }
     return None
 
 
@@ -539,8 +557,12 @@ def assign_status(
         r["alert_after_hours"] = ALERT_AFTER_HOURS.get(r["publisher"], 24)
         if release_datetime(r) > now:
             r.update(status="upcoming", reflected_at=None, reflected_by=None)
+            if r["label"] == "Bank Rate decision":
+                r["outcome"] = None
             continue
         found = _reflected(r, payloads, latest_vintage)
+        if r["label"] == "Bank Rate decision":
+            r["outcome"] = decision_outcome(r, payloads)
         if found:
             how, when = found
             old = before.get(r["id"]) or {}

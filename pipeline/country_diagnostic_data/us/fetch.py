@@ -178,7 +178,11 @@ def fetch_all(
                 ok(
                     s.id,
                     data[s.source["bound"]],
-                    {"steps": data["steps"], "latest": data["latest"]},
+                    {
+                        "steps": data["steps"],
+                        "latest": data["latest"],
+                        "points": data["points"],
+                    },
                 )
 
         guarded([s.id for s in effr], run_effr)
