@@ -48,6 +48,7 @@ def apply(
             row[year] = row["policyengine"] if value is None else float(value)
             _mark(row, entry, value is not None)
         done = all(r["published"] for r in irs["rows"])
+        _mark(irs, entry, done)
         irs["note"] = IRS_NOTE[done].format(year=year, source=entry.get("source"))
     if snap:
         year = snap["fiscal_years"][-1]
