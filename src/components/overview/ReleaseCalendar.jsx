@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { CalendarDays, Check, ChevronDown, ChevronLeft, ChevronRight, CircleCheck, Hourglass, List, RefreshCw, Timer } from "lucide-react";
+import { ArrowDown, ArrowUp, CalendarDays, Check, ChevronDown, ChevronLeft, ChevronRight, CircleCheck, Equal, Hourglass, List, RefreshCw, Timer } from "lucide-react";
 import Tip from "../Tip";
 import ViewToggle from "../ViewToggle";
 import TitleIcon from "../TitleIcon";
@@ -27,9 +27,31 @@ function DateBlock({ date }) {
   );
 }
 
+/** A rate as published: "4%", or a target range "4.00-4.25%". */
+const rateText = (rate) =>
+  Array.isArray(rate) ? `${rate.map((v) => Number(v).toFixed(2)).join("–")}%` : `${Number(rate).toLocaleString("en-GB", { maximumFractionDigits: 2 })}%`;
+
+const OUTCOME_ICONS = { raised: ArrowUp, cut: ArrowDown, lowered: ArrowDown, held: Equal };
+
+/**
+ * A rate decision's outcome in words, from the calendar's `outcome`
+ * ({rate, previous, change, decision}): "Bank Rate held at 4%", "Fed
+ * raised the target range to 4.00–4.25%". Null for anything else.
+ */
+export function outcomeText(release) {
+  const o = release?.outcome;
+  if (!o || o.rate == null || !o.decision) return null;
+  const who = Array.isArray(o.rate) ? "Fed" : release.publisher === "Bank of England" ? "Bank Rate" : release.publisher ?? "Rate";
+  const what = Array.isArray(o.rate) ? " the target range" : "";
+  const verb = { raised: "raised", cut: "cut", lowered: "cut", held: "held" }[o.decision] ?? o.decision;
+  return `${who} ${verb}${what} ${verb === "held" ? "at" : "to"} ${rateText(o.rate)}`;
+}
+
 /** One release: its name and any marks, its publisher and time, the tabs it feeds. */
 function Release({ release, views, zone, reading = null }) {
   const tabs = (release.tabs ?? []).map((tab) => views.find((view) => view.value === tab)).filter(Boolean);
+  const outcome = outcomeText(release);
+  const OutcomeIcon = OUTCOME_ICONS[release.outcome?.decision] ?? CircleCheck;
   return (
     <li className="release">
       <p className="release-name">
@@ -41,7 +63,16 @@ function Release({ release, views, zone, reading = null }) {
       <p className="release-meta">
         {[release.publisher, release.time ? `${release.time} ${zone.label}` : null].filter(Boolean).join(" · ")}
       </p>
-      {reading && (
+      {outcome && (
+        <p className={`release-state is-held release-outcome is-${release.outcome.decision}`}>
+          <OutcomeIcon size={14} aria-hidden="true" />
+          <span>
+            <strong>{outcome}</strong>
+            {release.outcome.previous != null && release.outcome.decision !== "held" ? `, from ${rateText(release.outcome.previous)}` : ""}
+          </span>
+        </p>
+      )}
+      {reading && !outcome && (
         <p className="release-state is-held" title={reading.label}>
           <CircleCheck size={14} aria-hidden="true" />
           <span>

@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import ReleaseCalendar from "./ReleaseCalendar";
 import { ReleasesProvider } from "../../utils/releases";
@@ -102,4 +102,13 @@ it("opens at the day a link names", async () => {
   await setup([release(1, "2026-12-22", "upcoming"), release(2, "2027-01-13", "upcoming")]);
   act(() => window.dispatchEvent(new CustomEvent("dashboard:open-view", { detail: { tab: "overview", anchor: "release-calendar-2027-01-13" } })));
   expect(screen.getByRole("region", { name: "The chosen day's releases" })).toHaveTextContent("Release 2");
+});
+
+describe("rate decision outcomes", () => {
+  it("says what was decided, in words, from the calendar's outcome", async () => {
+    const { outcomeText } = await import("./ReleaseCalendar");
+    expect(outcomeText({ publisher: "Bank of England", outcome: { rate: 4, previous: 4, change: 0, decision: "held" } })).toBe("Bank Rate held at 4%");
+    expect(outcomeText({ publisher: "Federal Reserve", outcome: { rate: [4, 4.25], previous: [3.75, 4], change: 0.25, decision: "raised" } })).toBe("Fed raised the target range to 4.00–4.25%");
+    expect(outcomeText({ publisher: "Federal Reserve", outcome: null })).toBeNull();
+  });
 });
