@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Bar, BarChart, CartesianGrid, Cell, Line, LineChart, ReferenceArea, ReferenceDot, ReferenceLine, ResponsiveContainer, XAxis, YAxis } from "recharts";
+import { CartesianGrid, Line, LineChart, ReferenceArea, ReferenceDot, ReferenceLine, ResponsiveContainer, XAxis, YAxis } from "recharts";
 import ChartCard from "../ChartCard";
 import ViewToggle from "../ViewToggle";
 import LegendBox from "../legend/LegendBox";
@@ -8,10 +8,11 @@ import { Tooltip } from "../ViewportTooltip";
 import { TOOLTIP_PROPS } from "../ChartTooltip";
 import CardState from "./CardState";
 import FigureCard from "./FigureCard";
-import { Answer, Breakdown, MoneyRows, Part, QuietNote, StatusTag, Steps } from "./households/Answer";
-import { AddsUpBar, NotKnownYet, PairedBars, Waterfall } from "./households/UsVisuals";
+import { Answer, Breakdown, MoneyRows, Part, QuietNote, StatusTag } from "./households/Answer";
 import TitleIcon from "../TitleIcon";
-import { FamilyFacts, InputBars, RentCap } from "./households/HouseholdVisuals";
+import { FamilyFacts, RentCap } from "./households/HouseholdVisuals";
+import { BreakdownDisclosure, MoneyTiles, NetWaterfall, NextChip, PensionTicket, TripleRace, UcStaircase } from "./households/UkVisuals";
+import { Banknote, Calculator, ChartBarBig, ShoppingCart, TrendingUp, Wallet } from "lucide-react";
 import { change, familyFacts, familySteps, frozenRuns, ratePounds, signedPounds, suspendedInputs, ucUplift, ukFamilyRows, upratingSentence, wholePounds, yearsText } from "./households/householdData";
 import useDataFile from "../../hooks/useDataFile";
 import useElementWidth from "../../hooks/useElementWidth";
@@ -65,6 +66,67 @@ const Link = ({ href, children }) => (
   </a>
 );
 
+// What a published rate is, from its DWP label: its icon and the period it is for
+const RATE_TILES = [
+  { id: "uc_sa_single_old", path: "SINGLE_OLD", icon: "user", label: "UC standard allowance, single 25 or over" },
+  { id: "uc_sa_couple_old", path: "COUPLE_OLD", icon: "users", label: "UC standard allowance, couple, one or both 25 or over" },
+  { id: "uc_child", icon: "baby", label: "UC child element", rise: "uc_child_element" },
+  { id: "child_benefit_eldest", icon: "handHeart", label: "Child Benefit, eldest or only child" },
+  { id: "pc_smg_single", icon: "armchair", label: "Pension Credit, single" },
+];
+
+/**
+ * The benefit rates to show as tiles: those in DWP's published list in
+ * households.json, each with last year's amount where the file has it
+ * (the Universal Credit Act paths), else the new rate alone. The single
+ * 25-or-over standard allowance carries the Act's staircase.
+ */
+export function upratingTiles(u, { year, fiscal, cpi }) {
+  const items = new Map((u.dwp_comparison?.items ?? []).map((i) => [i.id, i]));
+  const prevFiscal = year ? `${year - 1}-${String(year).slice(2)}` : null;
+  const e = u.uc_explanation;
+  const histRow = (u.history ?? []).find((h) => Number(h.year) === year);
+  return RATE_TILES.map((t) => {
+    const item = items.get(t.id);
+    if (!item?.dwp && item?.dwp !== 0) return null;
+    const unit = /monthly/i.test(item.label) ? "a month" : /weekly/i.test(item.label) ? "a week" : "";
+    const path = t.path ? u.uc_paths?.[t.path] ?? [] : [];
+    const prev = path.find((p) => p.year === prevFiscal)?.amount ?? null;
+    const risePct = prev ? Math.round((item.dwp / prev - 1) * 1000) / 10 : t.rise ? histRow?.[t.rise] ?? null : null;
+    const staircase = t.id === "uc_sa_single_old" && e?.start != null && e.after != null && e.year === fiscal;
+    const way = risePct == null || cpi == null ? null : Math.abs(risePct - cpi) < 0.05 ? "with CPI" : risePct > cpi ? "above CPI" : "below CPI";
+    return {
+      key: t.id,
+      icon: t.icon,
+      label: t.label,
+      csvLabel: item.label,
+      value: item.dwp,
+      unit,
+      to: ratePounds(item.dwp),
+      from: prev != null ? ratePounds(prev) : null,
+      change: prev != null ? ratePence(item.dwp - prev) : risePct != null ? formatValue(risePct, "percent", { plus: true }) : null,
+      tag: [prev != null && risePct != null ? formatValue(risePct, "percent", { plus: true }) : null, prev != null ? way : null, /provisional/i.test(item.label) ? "provisional" : null].filter(Boolean).join(", ") || null,
+      children: staircase ? (
+        <UcStaircase
+          start={e.start}
+          afterCpi={e.after_cpi}
+          after={e.after}
+          before={e.before}
+          cpi={e.cpi}
+          uplift={e.uplift}
+          money={ratePounds}
+          years={[e.prev_year ?? prevFiscal, e.year]}
+          why={
+            e.prev_uplift != null
+              ? `Under the Universal Credit Act 2025 each year starts from last year's amount before its uplift: ${ratePounds(e.before)} in ${e.prev_year} included a ${pct(e.prev_uplift)} uplift, so the start is ${ratePounds(e.start)}.`
+              : null
+          }
+        />
+      ) : null,
+    };
+  }).filter(Boolean);
+}
+
 /**
  * September CPI and the April uprating it sets (PLAN.md section 7a): the
  * CPI rate, an arrow, the rise from April, and a chip for the Universal
@@ -85,12 +147,13 @@ export function UpratingNow({ card }) {
   const checks = u.dwp_comparison?.items ?? [];
   const matched = checks.filter((c) => c.matches).length;
   const differ = checks.filter((c) => !c.matches && c.dwp != null && c.policyengine != null);
-  // The Universal Credit Act 2025 rise in the pipeline's own words
+  // The Universal Credit Act 2025 rise in the pipeline's own words: for About and the CSV, not the card face
   const ucText = u.uc_explanation?.text ?? null;
   // The allowance's monthly rate this year and next, from the uprating history
   const rates = [year - 1, year].map((y) => (u.history ?? []).find((h) => Number(h.year) === y)?.uc_standard_allowance_monthly ?? null);
   const monthly = rates.every((v) => v != null) ? { from: rates[0], to: rates[1] } : null;
   const status = statusOf(u.state, u.source);
+  const tiles = upratingTiles(u, { year, fiscal, cpi: cpi.value });
   const csv = () =>
     buildChartCsv({
       title: card.title,
@@ -102,6 +165,7 @@ export function UpratingNow({ card }) {
       rows: [
         { label: `CPI, 12 months to ${cpiWhen}`, value: cpi.value },
         { label: `Rise in most benefits from ${april}`, value: rise },
+        ...tiles.map((t) => ({ label: `${t.csvLabel}, ${year}`, value: t.value })),
         ...(uc?.uplift != null ? [{ label: `Universal Credit Act 2025 uplift, ${fiscal}`, value: uc.uplift }] : []),
         ...(uc?.rise != null ? [{ label: `Universal Credit standard allowance, rise from ${april}`, value: uc.rise }] : []),
         ...(monthly
@@ -124,6 +188,7 @@ export function UpratingNow({ card }) {
         read: monthly ? [`The bars are the Universal Credit standard allowance for a single person aged 25 or over, a month, in ${year - 1} (grey) and ${year} (teal), from zero.`] : [],
         how: [
           "By convention most working-age and disability benefits rise each April by the CPI rate for the September before, under DWP's annual review (Social Security Administration Act 1992, s.150).",
+          ucText,
           uc?.uplift != null ? (
             <>
               Universal Credit standard allowance: under the{" "}
@@ -146,59 +211,34 @@ export function UpratingNow({ card }) {
         ],
       }}
     >
-      <div className="cola-grid">
-        <div className="cola-lead">
+      <div className="uk-split">
+        <div className="uk-hero">
           <span className="answer-value">{pct(rise)}</span>
-          <p className="cola-lead-text">Most working-age and disability benefits rise from {april}.</p>
-          {status && (
-            <StatusTag kind={status.kind} href={status.href}>
-              {status.text}
-            </StatusTag>
-          )}
-          {year && (
-            <NotKnownYet title={`April ${year + 1}: not known yet.`}>
-              It depends on the CPI rate for September {year}, out in October {year}.
-            </NotKnownYet>
-          )}
+          <p className="uk-hero-line">
+            <ShoppingCart size={15} aria-hidden="true" />
+            <span>
+              Most working-age and disability benefits rise from {april}, set by CPI inflation for {cpiWhen}.
+            </span>
+          </p>
+          <div className="uk-hero-chips">
+            {status && (
+              <StatusTag kind={status.kind} href={status.href}>
+                {status.text}
+              </StatusTag>
+            )}
+            {year && <NextChip title={`April ${year + 1}: not known yet`} detail={`It depends on the CPI rate for September ${year}, out in October ${year}.`} />}
+          </div>
         </div>
-        {monthly && (
-          <section className="cola-money">
-            <h4 className="answer-part-title">
-              <TitleIcon name="banknote" size={15} className="answer-part-icon" />
+        {tiles.length > 0 && (
+          <section className="uk-side" aria-label="What it means in pounds">
+            <h4 className="uk-side-title">
+              <Banknote size={15} aria-hidden="true" />
               What it means in pounds
-              <span className="answer-part-note">Universal Credit standard allowance, a month</span>
+              <span className="answer-part-note">{fiscal ? `${fiscal} rates` : null}</span>
             </h4>
-            <PairedBars
-              years={[String(year - 1), String(year)]}
-              rows={[
-                {
-                  key: "uc",
-                  icon: "user",
-                  label: "Single person aged 25 or over",
-                  foot: ucText,
-                  from: monthly.from,
-                  to: monthly.to,
-                  fromText: ratePounds(monthly.from),
-                  toText: ratePounds(monthly.to),
-                  changeText: ratePence(monthly.to - monthly.from),
-                  unit: "a month",
-                },
-              ]}
-            />
+            <MoneyTiles tiles={tiles} years={[String(year - 1), String(year)]} />
           </section>
         )}
-        <section className="answer-part cola-how">
-          <h4 className="answer-part-title">
-            <TitleIcon name="calculator" size={15} className="answer-part-icon" />
-            How it&apos;s worked out
-          </h4>
-          <Steps
-            steps={[
-              { key: "cpi", icon: "cart", label: `CPI inflation, ${cpiWhen}`, value: pct(cpi.value) },
-              { key: "rise", icon: "trend", label: `Rise from ${april}`, value: formatValue(rise, "percent", { plus: true }), result: true },
-            ]}
-          />
-        </section>
       </div>
     </FigureCard>
   );
@@ -221,14 +261,8 @@ const aprilLabel = (h) => (h.proposed ? `${h.year} (proposed)` : h.year);
 export function UpratingHistory({ card }) {
   const file = useHouseholds();
   const [view, setView] = useState("chart");
-  const [allYears, setAllYears] = useState(false);
-  const phone = useViewportMatch(PHONE_QUERY);
   const history = file.rows?.benefit_uprating?.history ?? [];
   if (!history.length) return wait(card, file);
-  // A phone shows the last 8 years first: 16 years of three bars is too tight
-  const trimmed = phone && !allYears && history.length > PHONE_YEARS;
-  const drawn = trimmed ? history.slice(-PHONE_YEARS) : history;
-  const drawnRuns = trimmed ? frozenRuns(drawn) : null;
   const series = UPRATING_SERIES.filter((s) => history.some((h) => h[s.key] != null));
   const axis = fittedAxis(history.flatMap((h) => series.map((s) => h[s.key])));
   const runs = frozenRuns(history);
@@ -268,7 +302,7 @@ export function UpratingHistory({ card }) {
       rows: history.map((h) => ({ ...h, april: h.year })),
     });
   // The freeze is named once, on its band, not in the key
-  const legendItems = series.map((s) => ({ key: s.key, label: s.name, colour: s.colour, kind: "bar" }));
+  const legendItems = series.map((s) => ({ key: s.key, label: s.name, colour: s.colour, kind: s.key === "september_cpi" ? "line" : "dot" }));
   return (
     <ChartCard
       id={card.id}
@@ -297,12 +331,7 @@ export function UpratingHistory({ card }) {
         <SimpleTable rows={history} columns={columns} />
       ) : (
         <>
-          {phone && history.length > PHONE_YEARS && (
-            <button type="button" className="vintages-full-toggle uprating-years-toggle" aria-pressed={allYears} onClick={() => setAllYears((was) => !was)}>
-              {allYears ? `Show the last ${PHONE_YEARS} years` : `Show all ${history.length} years`}
-            </button>
-          )}
-          <UpratingBars history={drawn} series={series} axis={axis} runs={drawnRuns ?? runs} />
+          <UpratingMarks history={history} series={series} axis={axis} runs={runs} />
           <LegendBox items={legendItems} label={`${card.title} legend`} />
         </>
       )}
@@ -321,17 +350,30 @@ function useYearEvery(count) {
   return { ref, every, narrow, width };
 }
 
+/** A rise as a bold marker: a circle, or a diamond for the second benefit. */
+function RiseMark({ cx, cy, payload, value, colour, diamond }) {
+  if (cx == null || cy == null || value == null) return null;
+  const faint = payload?.proposed ? 0.55 : 1;
+  return diamond ? (
+    <path d={`M${cx},${cy - 6} L${cx + 6},${cy} L${cx},${cy + 6} L${cx - 6},${cy} Z`} fill={colour} fillOpacity={faint} stroke={CHART_COLOURS.surface} strokeWidth={1.5} />
+  ) : (
+    <circle cx={cx} cy={cy} r={5.5} fill={colour} fillOpacity={faint} stroke={CHART_COLOURS.surface} strokeWidth={1.5} />
+  );
+}
+
 /**
- * Each April's September CPI and actual rises as grouped bars, each run
- * of years the UC standard allowance was frozen one shaded band labelled
- * once inside its top, a proposed year's bars lighter.
+ * Each April's September CPI as a faint line, and the actual rises in the
+ * UC standard allowance and the basic State Pension as bold markers; each
+ * run of years the allowance was frozen one shaded band labelled once
+ * inside its top; a tooltip per year with all three.
  */
-function UpratingBars({ history, series, axis, runs }) {
+function UpratingMarks({ history, series, axis, runs }) {
   const { ref, every, narrow } = useYearEvery(history.length);
+  const cpiKey = "september_cpi";
   return (
     <ChartRows plotRef={ref} height={narrow ? 260 : 320} legend={false}>
       <ResponsiveContainer width="100%" height="100%">
-        <BarChart data={history} margin={{ top: 12, right: 16, left: 0, bottom: 0 }} barGap={1} barCategoryGap="18%">
+        <LineChart data={history} margin={{ top: 14, right: 16, left: 0, bottom: 0 }}>
           <CartesianGrid {...GRID_PROPS} />
           {runs.map(([a, b]) => (
             <ReferenceArea
@@ -345,7 +387,7 @@ function UpratingBars({ history, series, axis, runs }) {
               label={{ value: narrow ? "UC frozen" : frozenLabel([a, b]), position: "insideTop", offset: 8, fill: CHART_COLOURS.obrText, fontSize: 12, fontWeight: 600 }}
             />
           ))}
-          <XAxis dataKey="year" tick={TICK_STYLE} axisLine={AXIS_LINE} tickLine={false} interval={every - 1} />
+          <XAxis dataKey="year" tick={TICK_STYLE} axisLine={AXIS_LINE} tickLine={false} interval={every - 1} padding={{ left: 12, right: 12 }} />
           <YAxis domain={axis.domain} ticks={axis.ticks} tickFormatter={pctTick} tick={TICK_STYLE} axisLine={false} tickLine={false} width={yWidth(axis.ticks, pctTick)} />
           <ReferenceLine y={0} stroke={CHART_COLOURS.zeroLine} />
           <Tooltip
@@ -363,7 +405,7 @@ function UpratingBars({ history, series, axis, runs }) {
                     <div key={s.key} className="chart-tooltip-row">
                       <span className="chart-tooltip-swatch" style={{ background: s.colour }} />
                       <span>
-                        {s.name}: {pct(h[s.key])}
+                        {s.name}: {h[s.key] == null ? "–" : pct(h[s.key])}
                       </span>
                     </div>
                   ))}
@@ -372,14 +414,26 @@ function UpratingBars({ history, series, axis, runs }) {
               );
             }}
           />
-          {series.map((s) => (
-            <Bar key={s.key} dataKey={s.key} name={s.name} fill={s.colour} isAnimationActive={false} maxBarSize={14}>
-              {history.map((h) => (
-                <Cell key={h.year} fillOpacity={h.proposed ? 0.55 : 1} />
-              ))}
-            </Bar>
-          ))}
-        </BarChart>
+          {series
+            .filter((s) => s.key === cpiKey)
+            .map((s) => (
+              <Line key={s.key} {...LINE_STYLE} dataKey={s.key} name={s.name} stroke={s.colour} strokeOpacity={0.45} activeDot={false} connectNulls={false} />
+            ))}
+          {series
+            .filter((s) => s.key !== cpiKey)
+            .map((s, i) => (
+              <Line
+                key={s.key}
+                type="linear"
+                dataKey={s.key}
+                name={s.name}
+                stroke="none"
+                isAnimationActive={false}
+                dot={({ key, ...props }) => <RiseMark key={key ?? `${s.key}-${props.index}`} {...props} colour={s.colour} diamond={i === 1} />}
+                activeDot={({ key, ...props }) => <RiseMark key={key} {...props} colour={s.colour} diamond={i === 1} />}
+              />
+            ))}
+        </LineChart>
       </ResponsiveContainer>
     </ChartRows>
   );
@@ -434,10 +488,9 @@ export function ExampleFamily({ card }) {
         shows: "What one example family gets and pays, and its net income, this year and next.",
         read: [
           steps.length
-            ? `The first bars are the amounts that change from ${years[0]} to ${years[1]}, each starting where the last ended; the last bar is their total, the change in net income. All are on one scale from zero, with no break, so nothing is cut off.`
+            ? `The waterfall starts at the family's ${years[0]} net income, adds each amount that changes (teal up, grey down), each starting where the last ended, and ends at ${years[1]}'s. Its scale starts near the totals, not at zero, as the break in the total bars marks, so the changes show.`
             : null,
-          `The single bar is the family's ${years[1]} net income: what it receives side by side, what it pays faded over the end, and net income marked where the two leave it. It starts at zero, with no break.`,
-          "The table has every amount in both years, including those that are £0 or do not change. Amounts the family receives are positive and amounts it pays are negative, so the lines add up to net income. The indented lines make up the Universal Credit above them.",
+          "Show the full breakdown lists every amount in the family's net income next year; the table has every amount in both years, including those that are £0 or do not change. Amounts received are positive and amounts paid negative. The indented lines make up the Universal Credit above them.",
         ],
         how: [
           family.rows_note,
@@ -458,24 +511,38 @@ export function ExampleFamily({ card }) {
           <Breakdown rows={rows} years={years} money={wholeSigned} signed={signedPounds} unit="£ a year" />
         </div>
       ) : (
-        <div className="chart-plot family-plot">
+        <div className="chart-plot family-plot uk-stack">
           <FamilyFacts facts={facts} />
-          <Answer value={signedPounds(netChange)}>
-            a year in net income: {wholePounds(net.from)} in {years[0]}, {wholePounds(net.to)} in {years[1]}
-          </Answer>
+          <div className="uk-hero is-inline">
+            <span className="answer-value">{signedPounds(netChange)}</span>
+            <p className="uk-hero-line">
+              <Wallet size={15} aria-hidden="true" />
+              <span>
+                a year in net income: {wholePounds(net.from)} in {years[0]}, {wholePounds(net.to)} in {years[1]}
+              </span>
+            </p>
+          </div>
           {steps.length > 0 && (
-            <Part title="What changes" icon="bars" note={`£ a year, ${years[1]} against ${years[0]}`}>
-              <Waterfall steps={steps} total={{ label: net.label, change: netChange }} signed={signedPounds} />
-            </Part>
+            <section aria-label="What changes">
+              <h4 className="uk-side-title">
+                <ChartBarBig size={15} aria-hidden="true" />
+                From {years[0]} to {years[1]}
+                <span className="answer-part-note">£ a year</span>
+              </h4>
+              <NetWaterfall
+                start={{ label: `Net income, ${years[0]}`, value: Math.round(net.from) }}
+                end={{ label: `Net income, ${years[1]}`, value: Math.round(net.to) }}
+                steps={steps}
+                money={wholePounds}
+                signed={signedPounds}
+              />
+              <p className="uk-fall-note">The scale starts near the totals, not at zero, so the changes show; the break in the total bars marks it.</p>
+            </section>
           )}
-          <Part title={`How ${years[1]}'s net income adds up`} icon="wallet" note="£ a year">
-            <AddsUpBar
-              parts={parts}
-              total={{ label: net.label, value: Math.round(net.to) }}
-              money={wholePounds}
-              label={`${years[1]}: ${parts.map((p) => `${p.label} ${signedPounds(p.value)}`).join(", ")}; ${net.label.toLowerCase()} ${wholePounds(net.to)}`}
-            />
-          </Part>
+          <BreakdownDisclosure
+            title={`${years[1]}, £ a year`}
+            items={rows.map((r) => ({ key: r.key, icon: r.icon, label: r.label, value: wholeSigned(Math.round(r.to)), of: r.of, total: r.total }))}
+          />
           {lha?.cap != null && lha?.rent != null && (
             <RentCap
               rent={lha.rent}
@@ -510,9 +577,9 @@ export function TripleLockNow({ card }) {
   const floorText = t.floor != null ? `the ${pct(t.floor)} floor` : "the floor";
   const setBy = { earnings: "earnings growth", cpi: "September CPI", floor: floorText }[t.set_by] ?? t.set_by;
   const inputs = [
-    { key: "earnings", label: "Earnings growth", value: t.earnings?.value, when: t.earnings ? t.earnings.label ?? observationLabel(t.earnings) : null },
-    { key: "cpi", label: "September CPI", value: t.cpi?.value, when: t.cpi ? observationLabel(t.cpi) : null },
-    { key: "floor", label: "Floor", value: t.floor, when: null },
+    { key: "earnings", icon: "briefcase", label: "Earnings growth", value: t.earnings?.value, when: t.earnings ? t.earnings.label ?? observationLabel(t.earnings) : null },
+    { key: "cpi", icon: "cart", label: "September CPI", value: t.cpi?.value, when: t.cpi ? observationLabel(t.cpi) : null },
+    { key: "floor", icon: "layers", label: "Floor", value: t.floor, when: null },
   ];
   const next = t.next;
   const nextYear = /^\d{4}$/.test(String(next?.april ?? "")) ? Number(next.april) : null;
@@ -523,7 +590,7 @@ export function TripleLockNow({ card }) {
   const basic = year && rowOf(year - 1)?.basic_weekly != null && rowOf(year)?.basic_weekly != null ? { from: rowOf(year - 1).basic_weekly, to: rowOf(year).basic_weekly } : null;
   const rates = [
     t.weekly ? { key: "new", icon: "armchair", label: "Full new State Pension", ...t.weekly } : null,
-    basic ? { key: "basic", icon: "armchair", label: "Full basic State Pension", ...basic } : null,
+    basic ? { key: "basic", icon: "landmark", label: "Full basic State Pension", ...basic } : null,
   ].filter((r) => r && r.from != null && r.to != null);
   const years = year ? [String(year - 1), String(year)] : ["Before", "After"];
   const csv = () =>
@@ -571,61 +638,66 @@ export function TripleLockNow({ card }) {
         sources: [{ label: "DWP, benefit and pension rates", href: t.source ?? DWP_RATES.href }, PE_SOURCE(file.rows)],
       }}
     >
-      <div className="cola-grid">
-        <div className="cola-lead">
+      <div className="uk-split">
+        <div className="uk-hero">
           <span className="answer-value">{pct(t.rise)}</span>
-          <p className="cola-lead-text">
-            The State Pension rises from {april}, set by {setBy}.
+          <p className="uk-hero-line">
+            <TrendingUp size={15} aria-hidden="true" />
+            <span>
+              The State Pension rises from {april}, set by {setBy}.
+            </span>
           </p>
-          {status && (
-            <StatusTag kind={status.kind} href={status.href}>
-              {status.text}
-            </StatusTag>
-          )}
-          {next && (
-            <NotKnownYet title={`${aprilText(next.april, "The April after")}: ${nextStatus.text.toLowerCase()}.`}>
-              {nextYear
-                ? `It depends on earnings growth for May to July ${nextYear - 1} and the CPI rate for September ${nextYear - 1}, both out in October ${nextYear - 1}.`
-                : "Its inputs are not out yet."}
-            </NotKnownYet>
-          )}
+          <div className="uk-hero-chips">
+            {status && (
+              <StatusTag kind={status.kind} href={status.href}>
+                {status.text}
+              </StatusTag>
+            )}
+            {next && (
+              <NextChip
+                title={`${aprilText(next.april, "The April after")}: ${nextStatus.text.toLowerCase()}`}
+                detail={
+                  nextYear
+                    ? `It depends on earnings growth for May to July ${nextYear - 1} and the CPI rate for September ${nextYear - 1}, both out in October ${nextYear - 1}.`
+                    : "Its inputs are not out yet."
+                }
+              />
+            )}
+          </div>
         </div>
+        <section className="uk-side" aria-label="How it is worked out">
+          <h4 className="uk-side-title">
+            <Calculator size={15} aria-hidden="true" />
+            The highest of three sets the rise
+          </h4>
+          <TripleRace inputs={inputs} setBy={t.set_by} floor={t.floor} fmt={pct} />
+          {t.floor != null && <p className="uk-race-key">The {pct(t.floor)} floor</p>}
+        </section>
         {rates.length > 0 && (
-          <section className="cola-money">
-            <h4 className="answer-part-title">
-              <TitleIcon name="banknote" size={15} className="answer-part-icon" />
+          <section className="uk-tickets-row" aria-label="What it means in pounds" style={{ gridColumn: "1 / -1" }}>
+            <h4 className="uk-side-title">
+              <Banknote size={15} aria-hidden="true" />
               What it means in pounds
               <span className="answer-part-note">a week</span>
             </h4>
-            <PairedBars
-              years={years}
-              rows={rates.map((r) => ({
-                key: r.key,
-                icon: r.icon,
-                label: r.label,
-                from: r.from,
-                to: r.to,
-                fromText: ratePounds(r.from),
-                toText: ratePounds(r.to),
-                changeText: ratePence(r.to - r.from),
-                unit: "a week",
-                foot: (
-                  <>
-                    A year: {ratePounds(r.from * WEEKS)} → <strong>{ratePounds(r.to * WEEKS)}</strong>, {ratePence(r.to * WEEKS - r.from * WEEKS)} <span className="us-nowrap">(52 × the weekly rate)</span>
-                  </>
-                ),
-              }))}
-            />
+            <div className="uk-tickets">
+              {rates.map((r) => (
+                <PensionTicket
+                  key={r.key}
+                  icon={r.icon}
+                  label={r.label}
+                  years={years}
+                  from={ratePounds(r.from)}
+                  to={ratePounds(r.to)}
+                  change={`${ratePence(r.to - r.from)} a week`}
+                  yearFrom={ratePounds(r.from * WEEKS)}
+                  yearTo={ratePounds(r.to * WEEKS)}
+                  yearNote={`A year's worth is ${WEEKS} × the weekly rate.`}
+                />
+              ))}
+            </div>
           </section>
         )}
-        <section className="answer-part cola-how">
-          <h4 className="answer-part-title">
-            <TitleIcon name="calculator" size={15} className="answer-part-icon" />
-            How it&apos;s worked out
-            <span className="answer-part-note">the highest of three</span>
-          </h4>
-          <InputBars inputs={inputs} setBy={t.set_by} fmt={pct} floor={t.floor} />
-        </section>
       </div>
     </FigureCard>
   );

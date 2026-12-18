@@ -111,24 +111,30 @@ describe("household numbers", () => {
 describe("benefit uprating cards", () => {
   const card = { id: "u", title: "September CPI and the uprating it sets", line: "x" };
 
-  it("leads with the rise beside the allowance in pounds, then how it is worked out", async () => {
+  it("leads with the rise and its CPI, then the rates as tiles and the Act's staircase from its own numbers", async () => {
     await show(<UpratingNow card={card} />);
     const u = FIXTURE.benefit_uprating;
     const april = Number(u.april);
     const cpi = u.september_cpi.find((r) => r.april === u.april).value;
-    const [from, to] = [april - 1, april].map((y) => u.uprating_by_year.find((r) => Number(r.april) === y).uc_standard_allowance_monthly);
-    const lead = document.querySelector(".cola-lead");
-    expect(lead).toHaveTextContent(`${cpi.toFixed(1)}%Most working-age and disability benefits rise from April ${april}.Announced`);
-    // The following April stays visible, quietly
-    expect(lead.querySelector(".us-not-known")).toHaveTextContent(`April ${april + 1}: not known yet. It depends on the CPI rate for September ${april}, out in October ${april}.`);
-    const money = document.querySelector(".cola-money .paired-bars");
-    expect(money).toHaveTextContent(`+${ratePounds(Math.round((to - from) * 100) / 100)} a month`);
-    expect(money).toHaveTextContent(`${april - 1}${ratePounds(from)}${april}${ratePounds(to)}`);
-    // The Universal Credit Act 2025 rise in the pipeline's own words
-    expect(money.querySelector(".paired-bars-foot")).toHaveTextContent(u.uc_act_2025.explanation.text);
-    expect(document.querySelector(".cola-how .steps")).toHaveTextContent(`CPI inflation, September ${april - 1}${cpi.toFixed(1)}%Rise from April ${april}+${cpi.toFixed(1)}%`);
-    expect(document.querySelector(".cola-money .cola-money")).toBeNull();
-    // The check against DWP is in About this chart, not on the card face
+    const e = u.uc_act_2025.explanation;
+    const hero = document.querySelector(".uk-hero");
+    expect(hero).toHaveTextContent(`${cpi.toFixed(1)}%Most working-age and disability benefits rise from April ${april}, set by CPI inflation for September ${april - 1}.Announced`);
+    // The following April as a chip, its detail in the tooltip (and for screen readers)
+    expect(hero.querySelector(".uk-next-chip")).toHaveTextContent(`April ${april + 1}: not known yet. It depends on the CPI rate for September ${april}, out in October ${april}.`);
+    // A tile per published rate in the file; the standard allowance from last year's amount
+    const tiles = [...document.querySelectorAll(".uk-tile")];
+    const ids = new Set(u.dwp_comparison.items.map((i) => i.id));
+    expect(tiles.length).toBe(["uc_sa_single_old", "uc_sa_couple_old", "uc_child", "child_benefit_eldest", "pc_smg_single"].filter((id) => ids.has(id)).length);
+    const single = tiles[0];
+    expect(single).toHaveTextContent(`${ratePounds(e.after)}a month+${ratePounds(Math.round((e.after - e.before) * 100) / 100)}`);
+    expect(single).toHaveTextContent(`from ${ratePounds(e.before)} in ${april - 1}`);
+    expect(single.querySelector(".uk-tile-tag")).toHaveTextContent(`+${e.rise_percent.toFixed(1)}%, above CPI`);
+    // The staircase from the explanation's numbers, not its sentence
+    const stair = single.querySelector(".uk-stair-caption");
+    expect(stair).toHaveTextContent(`${ratePounds(e.start)}+${e.cpi}% CPI${ratePounds(e.after_cpi)}+${e.uplift}% UC Act uplift${ratePounds(e.after)}`);
+    expect(document.querySelector(".uk-split").textContent).not.toContain(e.text);
+    // No "how it's worked out" list repeating the rise
+    expect(document.querySelector(".steps")).toBeNull();
     expect(screen.queryByText(/match DWP's published rates/)).toBeNull();
   });
 
@@ -160,31 +166,34 @@ describe("example family", () => {
 
   it("heads the card with the change in whole pounds and lists the family", async () => {
     await show(<ExampleFamily card={card} />);
-    expect(document.querySelector(".answer")).toHaveTextContent("+£681 a year in net income: £38,181 in 2026-27, £38,862 in 2027-28");
+    const fam = FIXTURE.benefit_uprating.example_family;
+    const [a, b] = Object.keys(fam.years);
+    const total = fam.rows.find((r) => r.kind === "total");
+    const net = Math.round(total[b]) - Math.round(total[a]);
+    expect(document.querySelector(".uk-hero")).toHaveTextContent(`${signedPounds(net)}a year in net income: ${wholePounds(total[a])} in ${a}, ${wholePounds(total[b])} in ${b}`);
     const facts = screen.getByRole("list", { name: "The family" });
     expect(within(facts).getByText("2 children aged 5 and 8")).toBeInTheDocument();
     expect(within(facts).getByText("Leeds")).toBeInTheDocument();
   });
 
-  it("draws the lines that change as a waterfall to the net change, then what next year's net income adds up from", async () => {
+  it("draws net income from one year to the next as a waterfall, with the full breakdown behind a disclosure", async () => {
     await show(<ExampleFamily card={card} />);
     const fam = FIXTURE.benefit_uprating.example_family;
     const [a, b] = Object.keys(fam.years);
     const lines = fam.rows.filter((r) => r.kind !== "total");
     const total = fam.rows.find((r) => r.kind === "total");
     const changed = lines.filter((r) => Math.round(r[b]) - Math.round(r[a]) !== 0);
-    const steps = [...document.querySelectorAll(".waterfall > li:not(.is-total)")];
-    expect(steps.map((li) => li.querySelector(".waterfall-name").textContent)).toEqual(changed.map((r) => r.label));
-    expect(steps.map((li) => li.querySelector(".waterfall-value").textContent)).toEqual(changed.map((r) => signedPounds(Math.round(r[b]) - Math.round(r[a]))));
-    const net = Math.round(total[b]) - Math.round(total[a]);
-    expect(document.querySelector(".waterfall > li.is-total")).toHaveTextContent(`${total.label}${signedPounds(net)}`);
-    // The steps add up to the change in net income
-    expect(changed.reduce((sum, r) => sum + Math.round(r[b]) - Math.round(r[a]), 0)).toBe(net);
-    // Every amount next year that is not £0, received and paid, and the total
-    const key = document.querySelector(".adds-up-key");
-    for (const r of lines.filter((x) => Math.round(x[b]) !== 0)) expect(key).toHaveTextContent(`${r.label} ${r[b] < 0 ? "−" : ""}${wholePounds(Math.abs(r[b]))}`);
-    expect(key).toHaveTextContent(`${total.label} ${wholePounds(total[b])}`);
-    // No table on the card face
+    const rows = [...document.querySelectorAll(".uk-fall > li")];
+    // The first year's total, each change, the next year's total: no net-change row repeated
+    expect(rows.map((li) => li.querySelector(".uk-fall-name").textContent)).toEqual([`Net income, ${a}`, ...changed.map((r) => r.label), `Net income, ${b}`]);
+    expect(rows.slice(1, -1).map((li) => li.querySelector(".uk-fall-value").textContent)).toEqual(changed.map((r) => signedPounds(Math.round(r[b]) - Math.round(r[a]))));
+    expect(rows.at(-1)).toHaveTextContent(wholePounds(total[b]));
+    expect(changed.reduce((sum, r) => sum + Math.round(r[b]) - Math.round(r[a]), Math.round(total[a]))).toBe(Math.round(total[b]));
+    // Every amount next year, behind "Show the full breakdown"
+    const details = document.querySelector("details.uk-breakdown");
+    expect(details.open).toBe(false);
+    expect(details.querySelector("summary")).toHaveTextContent("Show the full breakdown");
+    for (const r of lines) expect(details).toHaveTextContent(r.label);
     expect(screen.queryByRole("table")).toBeNull();
   });
 
@@ -217,32 +226,29 @@ describe("example family", () => {
 });
 
 describe("triple lock cards", () => {
-  it("shows the rise beside the weekly rates, a year's worth of each, and the inputs on one scale", async () => {
+  it("shows the rise, the inputs as a race on one scale and the weekly rates as tickets", async () => {
     await show(<TripleLockNow card={{ id: "t", title: "This April's State Pension rise", line: "x" }} />);
     const c = FIXTURE.triple_lock.current;
     const april = Number(c.april);
-    const lead = document.querySelector(".cola-lead");
-    expect(lead).toHaveTextContent(`${c.rise.toFixed(1)}%The State Pension rises from April ${april}, set by earnings growth.Announced`);
-    expect(lead.querySelector(".us-not-known")).toHaveTextContent(
+    const hero = document.querySelector(".uk-hero");
+    expect(hero).toHaveTextContent(`${c.rise.toFixed(1)}%The State Pension rises from April ${april}, set by earnings growth.Announced`);
+    expect(hero.querySelector(".uk-next-chip")).toHaveTextContent(
       `April ${april + 1}: not known yet. It depends on earnings growth for May to July ${april} and the CPI rate for September ${april}, both out in October ${april}.`,
     );
-    const [newRate, basicRate] = document.querySelectorAll(".cola-money .paired-bars > li");
+    const lanes = document.querySelectorAll(".uk-lane");
+    expect(lanes).toHaveLength(3);
+    expect(document.querySelectorAll(".uk-lane-floor")).toHaveLength(3);
+    expect(document.querySelector(".uk-lane.is-winner")).toHaveTextContent(/Earnings growth.*May to July 2026.*sets the rise/);
+    const [newRate, basicRate] = document.querySelectorAll(".uk-ticket");
     const from = c.new_state_pension_before;
     const to = c.new_state_pension_after_dwp;
     expect(newRate).toHaveTextContent(`Full new State Pension+${ratePounds(Math.round((to - from) * 100) / 100)} a week`);
     expect(newRate).toHaveTextContent(`${april - 1}${ratePounds(from)}${april}${ratePounds(to)}`);
-    // A year's worth, said to be 52 times the weekly rate
-    expect(newRate.querySelector(".paired-bars-foot")).toHaveTextContent(`A year: ${ratePounds(from * 52)} → ${ratePounds(to * 52)}`);
-    expect(newRate.querySelector(".paired-bars-foot")).toHaveTextContent("(52 × the weekly rate)");
-    // The basic State Pension, as the file has it for both years
+    // A year's worth as a second line; how it is worked out in its info icon, not in prose
+    expect(newRate.querySelector(".uk-ticket-year-line")).toHaveTextContent(`${ratePounds(from * 52)} → ${ratePounds(to * 52)} a year`);
+    expect(newRate.textContent).not.toMatch(/52 × the weekly rate\)/);
     const basic = [april - 1, april].map((y) => FIXTURE.triple_lock.history.find((h) => Number(h.april) === y).basic_state_pension);
-    expect(basicRate).toHaveTextContent(`Full basic State Pension`);
     expect(basicRate).toHaveTextContent(`${april - 1}${ratePounds(basic[0])}${april}${ratePounds(basic[1])}`);
-    const deciding = document.querySelector(".cola-how .input-bars li.is-deciding");
-    expect(deciding).toHaveTextContent(/Earnings growth.*May to July 2026.*Sets the rise/);
-    expect(document.querySelectorAll(".input-bars li")).toHaveLength(3);
-    expect(document.querySelectorAll(".input-bars-floor")).toHaveLength(3);
-    // DWP uses the earnings figure as published in October, with September CPI
     expect(document.body.textContent).not.toMatch(/Earnings out September|published in September/);
   });
 
@@ -250,7 +256,7 @@ describe("triple lock cards", () => {
     const raw = structuredClone(FIXTURE);
     for (const h of raw.triple_lock.history) delete h.basic_state_pension;
     await show(<TripleLockNow card={{ id: "t", title: "This April's State Pension rise", line: "x" }} />, { "households.json": raw });
-    expect(document.querySelectorAll(".cola-money .paired-bars > li")).toHaveLength(1);
+    expect(document.querySelectorAll(".uk-ticket")).toHaveLength(1);
     expect(document.body.textContent).not.toMatch(/basic State Pension\+/);
   });
 

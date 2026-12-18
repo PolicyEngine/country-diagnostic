@@ -404,7 +404,11 @@ function readUprating(u) {
       : rows.map((r) => ({ year: String(r.april), september_cpi: num(r.value) })),
     dwp_comparison: u.dwp_comparison ?? null,
     // The Universal Credit Act 2025 rise in words, as the pipeline wrote it
-    uc_explanation: u.uc_act_2025?.explanation?.text ? { year: u.uc_act_2025.explanation.year ?? null, text: String(u.uc_act_2025.explanation.text) } : null,
+    uc_explanation: u.uc_act_2025?.explanation?.text ? readUcExplanation(u.uc_act_2025) : null,
+    // Each standard allowance's path under the Act: { SINGLE_OLD: [{year, amount_rounded}], ... }
+    uc_paths: Object.fromEntries(
+      Object.entries(u.uc_act_2025?.standard_allowance ?? {}).map(([k, v]) => [k, asArray(v?.path).map((p) => ({ year: String(p.year), amount: num(p.amount_rounded) }))]),
+    ),
     announced: u.dates?.announced ?? null,
     source: u.dates?.source ?? u.dwp_comparison?.source ?? null,
     example_family:
@@ -494,6 +498,31 @@ function readTripleLock(t) {
       basic_weekly: num(h.basic_state_pension),
       new_weekly: num(h.new_state_pension),
     })),
+  };
+}
+
+/**
+ * The Universal Credit Act 2025 standard allowance rise (households.json
+ * benefit_uprating.uc_act_2025.explanation): the amounts at each step and
+ * the two rates, the year before's uplift (why the start is below last
+ * year's rate) and the pipeline's sentence, kept for the table and About.
+ */
+function readUcExplanation(act) {
+  const e = act.explanation;
+  const [a] = String(e.year ?? "").split("-");
+  const prevYear = /^\d{4}$/.test(a) ? `${Number(a) - 1}-${String(Number(a)).slice(2)}` : null;
+  return {
+    year: e.year ?? null,
+    prev_year: prevYear,
+    before: num(e.before),
+    start: num(e.start),
+    after_cpi: num(e.after_cpi),
+    after: num(e.after),
+    rise: num(e.rise_percent),
+    cpi: num(e.cpi),
+    uplift: num(e.uplift),
+    prev_uplift: prevYear ? num(act.uplift_percent?.[prevYear]) : null,
+    text: String(e.text),
   };
 }
 

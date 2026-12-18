@@ -105,13 +105,13 @@ describe("public finance cards", () => {
 describe("household cards", () => {
   it("shows September CPI and the uprating it sets, with its state", async () => {
     await show(<UpratingNow card={{ id: "u", title: "September CPI and the uprating it sets", line: "x" }} />);
-    expect(document.querySelector(".cola-lead")).toHaveTextContent(/^3\.5%Most working-age and disability benefits rise from April 2027\.Announced/);
+    expect(document.querySelector(".uk-hero")).toHaveTextContent(/^3\.5%Most working-age and disability benefits rise from April 2027, set by CPI inflation for September 2026\.Announced/);
   });
 
   it("names the triple lock input that set the rise", async () => {
     await show(<TripleLockNow card={{ id: "t", title: "This April's State Pension rise", line: "x" }} />);
-    expect(document.querySelector(".cola-lead")).toHaveTextContent(/^3\.9%The State Pension rises from April 2027, set by earnings growth\./);
-    expect(document.querySelector(".input-bars li.is-deciding")).toHaveTextContent(/Earnings growth/);
+    expect(document.querySelector(".uk-hero")).toHaveTextContent(/^3\.9%The State Pension rises from April 2027, set by earnings growth\./);
+    expect(document.querySelector(".uk-lane.is-winner")).toHaveTextContent(/Earnings growth.*sets the rise/);
   });
 
   it("describes the triple lock's earnings input as DWP uses it, in About this chart", async () => {

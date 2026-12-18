@@ -1,0 +1,678 @@
+/* The UK Households cards' pictures (UkVisuals.jsx). Rules and faint fills, not boxes in boxes */
+
+/* The hero: the figure, one line, its status and the next April as chips */
+.uk-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.uk-hero .answer-value {
+  font-size: 52px;
+  line-height: 1;
+}
+
+.uk-hero-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 0;
+  max-width: 40ch;
+  font-size: var(--fs-body);
+  line-height: 1.4;
+  color: var(--pe-gray-900);
+}
+
+.uk-hero-line > svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--pe-teal-600);
+}
+
+.uk-hero-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.uk-next-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border: 1px dashed var(--pe-gray-300);
+  border-radius: 999px;
+  font-size: var(--fs-caption);
+  color: var(--pe-gray-700);
+  cursor: help;
+}
+
+.uk-next-chip:focus-visible {
+  outline: 2px solid var(--pe-teal-600);
+  outline-offset: 2px;
+}
+
+/* Two columns on a wide card: the hero, the picture */
+.uk-split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  column-gap: 32px;
+  row-gap: 20px;
+  margin-top: 8px;
+}
+
+.uk-split > .uk-side {
+  padding-left: 32px;
+  border-left: 1px solid var(--pe-gray-200);
+}
+
+.uk-side-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 10px;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--pe-gray-900);
+}
+
+.uk-side-title > svg {
+  color: var(--pe-teal-600);
+}
+
+.uk-side-title .answer-part-note {
+  font-weight: 400;
+}
+
+/* Money tiles */
+.uk-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.uk-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--pe-gray-50);
+}
+
+.uk-tile.is-wide {
+  grid-column: 1 / -1;
+}
+
+.uk-tile p {
+  margin: 0;
+}
+
+.uk-tile-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  color: var(--pe-gray-800);
+}
+
+.uk-tile-icon {
+  flex: none;
+  color: var(--pe-teal-600);
+}
+
+.uk-tile-amounts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+}
+
+.uk-tile-to {
+  font-size: 22px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--pe-gray-900);
+}
+
+.uk-tile-unit {
+  font-size: var(--fs-caption);
+  color: var(--pe-gray-600);
+}
+
+.uk-tile-change {
+  margin-left: auto;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--pe-teal-50);
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--pe-teal-700);
+}
+
+.uk-tile-from {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-micro);
+  color: var(--pe-gray-600);
+}
+
+.uk-tile-tag {
+  padding: 0 6px;
+  border: 1px solid var(--pe-teal-600);
+  border-radius: 999px;
+  font-weight: 600;
+  color: var(--pe-teal-700);
+}
+
+/* The Universal Credit staircase */
+.uk-stair {
+  margin: 6px 0 0;
+}
+
+.uk-stair > svg {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+}
+
+.uk-stair-fill {
+  fill: var(--pe-teal-50);
+}
+
+.uk-stair-fill {
+  opacity: 0.7;
+}
+
+.uk-stair-fill.is-2 {
+  opacity: 1;
+}
+
+.uk-stair-tread,
+.uk-stair-riser {
+  fill: none;
+  stroke: var(--pe-teal-600);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.uk-stair-before {
+  stroke: var(--pe-gray-500);
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
+}
+
+.uk-stair-base {
+  stroke: var(--pe-gray-300);
+  stroke-width: 1;
+}
+
+.uk-stair-break {
+  fill: none;
+  stroke: var(--pe-gray-500);
+  stroke-width: 1.5;
+}
+
+.uk-stair-value {
+  font-size: 14px;
+  font-weight: 600;
+  fill: var(--pe-gray-900);
+}
+
+.uk-stair-value.is-end {
+  fill: var(--pe-teal-700);
+}
+
+.uk-stair-cause {
+  font-size: 12px;
+  font-weight: 600;
+  fill: var(--pe-teal-700);
+}
+
+.uk-stair-note,
+.uk-stair-axis {
+  font-size: 11px;
+  fill: var(--pe-gray-600);
+}
+
+.uk-stair-caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  margin-top: 6px;
+  font-size: var(--fs-caption);
+  color: var(--pe-gray-500);
+}
+
+.uk-stair-pill {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--pe-gray-100);
+  font-variant-numeric: tabular-nums;
+  color: var(--pe-gray-800);
+}
+
+.uk-stair-pill.is-step {
+  background: var(--pe-teal-50);
+  color: var(--pe-teal-700);
+}
+
+.uk-stair-pill.is-end {
+  font-weight: 600;
+  color: var(--pe-gray-900);
+}
+
+/* The triple lock race */
+.uk-race {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.uk-lane {
+  display: grid;
+  grid-template-columns: minmax(130px, 170px) minmax(0, 1fr) minmax(88px, auto);
+  align-items: center;
+  column-gap: 12px;
+  padding: 7px 0;
+}
+
+.uk-lane-name {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: var(--fs-small);
+  color: var(--pe-gray-800);
+}
+
+.uk-lane-icon {
+  flex: none;
+  margin-top: 2px;
+  color: var(--pe-gray-500);
+}
+
+.uk-lane.is-winner .uk-lane-icon {
+  color: var(--pe-teal-600);
+}
+
+.uk-lane-when {
+  display: block;
+  font-size: var(--fs-micro);
+  color: var(--pe-gray-500);
+}
+
+.uk-lane-track {
+  position: relative;
+  height: 22px;
+  border-radius: 4px;
+  background: var(--pe-gray-50);
+}
+
+.uk-lane-bar {
+  position: absolute;
+  inset: 3px auto 3px 0;
+  border-radius: 0 4px 4px 0;
+  background: var(--pe-gray-300);
+}
+
+.uk-lane.is-winner .uk-lane-bar {
+  background: var(--pe-teal-600);
+}
+
+/* The floor: one dashed line through every lane */
+.uk-lane-floor {
+  position: absolute;
+  top: -8px;
+  bottom: -8px;
+  border-left: 1.5px dashed var(--pe-gray-600);
+}
+
+.uk-lane-value {
+  display: flex;
+  flex-direction: column;
+  font-size: var(--fs-body);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--pe-gray-700);
+}
+
+.uk-lane.is-winner .uk-lane-value {
+  color: var(--pe-teal-700);
+}
+
+.uk-lane-wins {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--fs-micro);
+  font-weight: 600;
+}
+
+.uk-race-key {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 0 0;
+  font-size: var(--fs-micro);
+  color: var(--pe-gray-600);
+}
+
+.uk-race-key::before {
+  content: "";
+  height: 12px;
+  border-left: 1.5px dashed var(--pe-gray-600);
+}
+
+/* Pension tickets */
+.uk-tickets {
+  display: grid;
+  gap: 14px;
+}
+
+.uk-ticket {
+  padding-left: 12px;
+  border-left: 3px solid var(--pe-teal-600);
+}
+
+.uk-ticket p {
+  margin: 0;
+}
+
+.uk-ticket-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--pe-gray-900);
+}
+
+.uk-ticket-rates {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 4px 10px;
+  margin-top: 4px !important;
+}
+
+.uk-ticket-from,
+.uk-ticket-to {
+  display: flex;
+  flex-direction: column;
+  font-variant-numeric: tabular-nums;
+}
+
+.uk-ticket-from {
+  font-size: 18px;
+  color: var(--pe-gray-600);
+}
+
+.uk-ticket-to {
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--pe-gray-900);
+}
+
+.uk-ticket-year {
+  font-size: var(--fs-micro);
+  font-weight: 400;
+  color: var(--pe-gray-500);
+}
+
+.uk-ticket-arrow {
+  margin-bottom: 6px;
+  color: var(--pe-gray-400);
+}
+
+.uk-ticket-year-line {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 2px !important;
+  font-size: var(--fs-caption);
+  font-variant-numeric: tabular-nums;
+  color: var(--pe-gray-600);
+}
+
+/* The family's net income waterfall */
+.uk-fall {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.uk-fall-row {
+  display: grid;
+  grid-template-columns: minmax(150px, 210px) minmax(0, 1fr) minmax(76px, auto);
+  align-items: center;
+  column-gap: 12px;
+  padding: 5px 0;
+}
+
+.uk-fall-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-small);
+  color: var(--pe-gray-800);
+}
+
+.uk-fall-row.is-total .uk-fall-name {
+  font-weight: 600;
+  color: var(--pe-gray-900);
+}
+
+.uk-fall-track {
+  position: relative;
+  height: 24px;
+}
+
+.uk-fall-bar {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  border-radius: 3px;
+}
+
+.uk-fall-row.is-total .uk-fall-bar {
+  background: var(--pe-gray-700);
+  border-radius: 0 3px 3px 0;
+}
+
+.uk-fall-row.is-up .uk-fall-bar {
+  background: var(--pe-teal-600);
+}
+
+.uk-fall-row.is-down .uk-fall-bar {
+  background: var(--pe-gray-400);
+}
+
+/* Where each change starts: a hairline from the row above */
+.uk-fall-link {
+  position: absolute;
+  top: -8px;
+  bottom: 50%;
+  border-left: 1px dotted var(--pe-gray-400);
+}
+
+/* The totals' scale does not start at zero: a break in their bars */
+.uk-fall-break {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 18px;
+  width: 8px;
+  background: var(--pe-surface, var(--c-surface));
+  transform: skewX(-20deg);
+}
+
+.uk-fall-value {
+  font-size: var(--fs-small);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--pe-gray-800);
+}
+
+.uk-fall-row.is-up .uk-fall-value {
+  color: var(--pe-teal-700);
+}
+
+.uk-fall-note {
+  margin: 4px 0 0;
+  font-size: var(--fs-micro);
+  color: var(--pe-gray-500);
+}
+
+/* The full breakdown, behind a disclosure */
+.uk-breakdown {
+  margin-top: 4px;
+}
+
+.uk-breakdown summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--pe-teal-700);
+  cursor: pointer;
+  list-style: none;
+}
+
+.uk-breakdown summary::-webkit-details-marker {
+  display: none;
+}
+
+.uk-breakdown[open] .uk-breakdown-chevron {
+  transform: rotate(180deg);
+}
+
+.uk-breakdown-note {
+  font-weight: 400;
+  color: var(--pe-gray-500);
+}
+
+.uk-breakdown-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 32px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.uk-breakdown-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--pe-gray-100);
+  font-size: var(--fs-small);
+}
+
+.uk-breakdown-list li.is-part {
+  padding-left: 21px;
+  color: var(--pe-gray-600);
+}
+
+.uk-breakdown-list li.is-total {
+  font-weight: 600;
+}
+
+.uk-breakdown-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.uk-breakdown-value {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Section rules between the family's parts */
+.uk-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+@media (max-width: 767px) {
+  .uk-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .uk-split > .uk-side {
+    padding: 14px 0 0;
+    border-top: 1px solid var(--pe-gray-200);
+    border-left: none;
+  }
+
+  .uk-hero .answer-value {
+    font-size: 42px;
+  }
+
+  .uk-lane,
+  .uk-fall-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 4px;
+  }
+
+  .uk-lane-track,
+  .uk-fall-track {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .uk-breakdown-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.uk-tickets-row {
+  padding-top: 16px;
+  border-top: 1px solid var(--pe-gray-200);
+}
+
+.uk-tickets-row .uk-tickets {
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+/* The staircase's labels keep clear of the lines under them */
+.uk-stair-value,
+.uk-stair-cause,
+.uk-stair-note {
+  paint-order: stroke;
+  stroke: var(--pe-gray-50);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+.uk-ticket-rates {
+  align-items: baseline;
+}
+
+/* The family's hero: the change, the two years beside it in small text */
+.uk-hero.is-inline {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+}
+
+.uk-hero.is-inline .uk-hero-line {
+  max-width: none;
+  font-size: var(--fs-small);
+  color: var(--pe-gray-600);
+}
