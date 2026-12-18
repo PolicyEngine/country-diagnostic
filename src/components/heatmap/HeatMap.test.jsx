@@ -78,8 +78,8 @@ describe("the heat map", () => {
     expect(latest).toHaveTextContent("3.6%");
     // z = (3.6 - 1.91) / 0.86 = 1.97: step 2 above
     expect(latest).toHaveAttribute("data-step", "2");
-    // 1.97 of the 3 SD to the end of the red side
-    expect(latest.style.getPropertyValue("--tile-bg")).toMatch(/^color-mix\(in srgb, var\(--c-dev-above\) 65\.\d%, var\(--c-dev-mid\)\)$/);
+    // CPI is better lower: 1.97 of the 3 SD to the end of the red (worse) side
+    expect(latest.style.getPropertyValue("--tile-bg")).toMatch(/^color-mix\(in srgb, var\(--c-dev-worse\) 65\.\d%, var\(--c-dev-mid\)\)$/);
     expect(latest.style.color).toBe("var(--c-dev-text)");
     expect(latest).toHaveAttribute("aria-label", "CPI, 12-month rate, October 2026: 3.6%, 2.0 SD above the 2016-19 average");
   });
@@ -106,14 +106,16 @@ describe("the heat map", () => {
     expect(empty).not.toHaveAttribute("data-step");
   });
 
-  it("puts one legend box below the grid, and the not-good-or-bad line in About this chart", async () => {
+  it("puts one legend box below the grid, better to worse, and the colour lines in About this chart", async () => {
     const grid = await renderHeatMap();
     const legend = screen.getByRole("group", { name: "Heat map legend" });
     // Below the grid, not in the controls row
     expect(grid.compareDocumentPosition(legend) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(document.querySelector(".chart-controls").contains(legend)).toBe(false);
-    expect(within(legend).getByText(/Below the 2016-19 average/)).toBeInTheDocument();
-    expect(within(legend).getByText(/Above it/)).toBeInTheDocument();
+    expect(within(legend).getByText(/Better than the 2016-19 average/)).toBeInTheDocument();
+    expect(within(legend).getByText(/^Worse/)).toBeInTheDocument();
+    // Every prices row is better lower: no neutral key
+    expect(legend.querySelector(".deviation-neutral")).toBeNull();
     expect(legend.querySelector(".deviation-scale-bar").style.getPropertyValue("--legend-bar")).toMatch(/^linear-gradient\(to right, /);
     // The fixture has a row with no baseline (no provisional one)
     expect(within(legend).getByText("Not coloured: no pre-2020 baseline")).toBeInTheDocument();
@@ -121,10 +123,11 @@ describe("the heat map", () => {
     expect(screen.queryByText("Colours show distance from the 2016-19 average, not good or bad.")).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: /About this chart/ }));
     await settle();
-    expect(screen.getByText(/^Colour shows distance from the 2016-19 average, not good or bad/)).toBeInTheDocument();
+    expect(screen.getByText(/^Colour shows distance from the 2016-19 average and whether that is better or worse: blue better, red worse/)).toBeInTheDocument();
+    expect(screen.getByText(/^Measures with no clear better direction .* use teal above the 2016-19 average and grey below it/)).toBeInTheDocument();
     expect(screen.getByText((_, el) => el?.tagName === "P" && el.textContent === "z = (value − 2016-19 average) ÷ 2016-19 standard deviation")).toBeInTheDocument();
     expect(screen.getByText("Quarterly values sit under the quarter's last month")).toBeInTheDocument();
-    expect(screen.getByText("Colour = distance from the average, not good or bad")).toBeInTheDocument();
+    expect(screen.getByText(/^Better or worse is a judgement on each measure's direction alone/)).toBeInTheDocument();
     expect(screen.getByText("Data through October 2026")).toBeInTheDocument();
   });
 
@@ -226,10 +229,29 @@ describe("the heat map on real pipeline output (money and housing)", () => {
     const grid = await renderMoney();
     const gilt = within(rowOf(grid, "2-year gilt yield")).getAllByRole("gridcell")[0];
     expect(gilt).toHaveAttribute("data-step", "3");
-    expect(gilt.style.color).toBe("var(--c-dev-text-strong)");
+    // A gilt yield has no better direction: the faded teal end, dark text
+    expect(gilt.style.color).toBe("var(--c-dev-text)");
     expect(gilt.getAttribute("aria-label")).toMatch(/16\.4 SD above the 2016-19 average$/);
     await choose("Distance in SD");
     expect(gilt.querySelector(".heatmap-value")).toHaveTextContent(/^\+16\.4$/);
+  });
+
+  it("colours by better or worse where the direction is clear, and teal or grey where it is not", async () => {
+    const grid = await renderMoney();
+    // A gilt yield has no better direction: teal above its average, the printed value unchanged
+    const gilt = within(rowOf(grid, "2-year gilt yield")).getAllByRole("gridcell")[0];
+    expect(gilt.style.getPropertyValue("--tile-bg")).toMatch(/var\(--c-dev-high\)/);
+    // House prices below their average: grey, not blue or red
+    const hpi = within(rowOf(grid, "UK House Price Index")).getAllByRole("gridcell")[0];
+    expect(hpi.style.getPropertyValue("--tile-bg")).toMatch(/var\(--c-dev-low\)/);
+    expect(hpi.getAttribute("aria-label")).toMatch(/1\.2 SD below the 2016-19 average$/);
+    // Housing starts are better higher: 2.0 SD above the average is blue
+    const starts = within(rowOf(grid, "Housing starts")).getAllByRole("gridcell")[0];
+    expect(starts.style.getPropertyValue("--tile-bg")).toMatch(/var\(--c-dev-better\)/);
+    expect(starts.getAttribute("aria-label")).toMatch(/SD above the 2016-19 average$/);
+    // The legend keeps the neutral key on this tab
+    const legend = screen.getByRole("group", { name: "Heat map legend" });
+    expect(legend.querySelector(".deviation-neutral")).toHaveTextContent("Neither better nor worse: above / below");
   });
 
   it("keeps the other baselines under Advanced options, with Reset to baseline", async () => {
@@ -411,7 +433,7 @@ describe("the heat map's download", () => {
     expect(text).toMatch(/Source: ONS; via PolicyEngine UK economy tracker/);
     expect(text).toMatch(/# Licence: Open Government Licence v3\.0 \(OGL-UK-3\.0\)/);
     const [fields, ...rows] = csvRows(text);
-    expect(fields.slice(0, 10)).toEqual(["Group", "Measure", "Full label", "Unit", "Source", "Latest period", "Latest value", "Latest SD from average", "2016-19 average", "2016-19 SD"]);
+    expect(fields.slice(0, 11)).toEqual(["Group", "Measure", "Full label", "Unit", "Better when", "Source", "Latest period", "Latest value", "Latest SD from average", "2016-19 average", "2016-19 SD"]);
     expect(fields).toContain("2026-10");
     expect(fields).toContain("2026-10 SD from average");
     // The grid's order (by distance) and its short names
@@ -431,6 +453,7 @@ describe("the heat map's download", () => {
     expect(cells[1]).toHaveTextContent("1.9%");
     expect(cpi[col("2016-19 average")]).toBe("1.91");
     expect(cpi[col("Unit")]).toBe("Per cent");
+    expect(cpi[col("Better when")]).toBe("Lower");
     expect(cpi[col("Source")]).toBe("ONS, MM23 CPI");
     expect(cpi[col("Notes")]).toBe("Provisional");
     // Every month column's value matches its tile

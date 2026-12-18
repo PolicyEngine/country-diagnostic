@@ -91,9 +91,9 @@ export function zChipText(z, { baseline = DEFAULT_BASELINE, signed = false } = {
   return `${sign}${one.format(Math.abs(z))} SD ${z < 0 ? "below" : "above"} ${label} avg`;
 }
 
-/** The chip's style: the tile's shade and text colour for z (CSS vars). */
-export function chipStyle(z) {
-  const tone = tileTone(z);
+/** The chip's style: the tile's shade and text colour for z and the series' `good` (CSS vars). */
+export function chipStyle(z, good) {
+  const tone = tileTone(z, good);
   if (!tone) return undefined;
   return { background: tone.backgroundVar, color: tone.textVar };
 }
@@ -105,10 +105,11 @@ export function chipStyle(z) {
  *
  * @param {{min: number, max: number}} scale
  * @param {{mean: number, sd: number}|null} base
+ * @param {"higher"|"lower"|"neutral"} [good] - Which way is better (neutral grey and teal without it)
  * @param {number} [count] - How many pieces
  * @returns {Array<{t0: number, t1: number, z: number, colour: string}>}
  */
-export function arcSegments(scale, base, count = 60) {
+export function arcSegments(scale, base, good, count = 60) {
   if (!base || !(scale?.max > scale?.min)) return [];
   const out = [];
   for (let i = 0; i < count; i += 1) {
@@ -116,7 +117,7 @@ export function arcSegments(scale, base, count = 60) {
     const t1 = (i + 1) / count;
     const value = scale.min + ((t0 + t1) / 2) * (scale.max - scale.min);
     const z = zOf(value, base);
-    out.push({ t0, t1, z, colour: tileTone(z).background });
+    out.push({ t0, t1, z, colour: tileTone(z, good).background });
   }
   return out;
 }

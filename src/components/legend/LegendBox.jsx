@@ -85,40 +85,63 @@ export function Swatch({ item }) {
   );
 }
 
-// The scale's tick labels, from 3 SD below to 3 SD above
-const TICKS = ["−3", "−2", "−1", "0", "+1", "+2", "+3"];
+// The scale's tick labels: distance from the average in SD, either side
+const TICKS = ["3", "2", "1", "0", "1", "2", "3"];
 
 /**
  * The colour scale of the heat maps, dials and history: a slim rounded bar
- * with tick labels in SD under it, and "Below the 2016-19 average" and
- * "Above it" at its ends with small arrows.
+ * from blue (better than the 2016-19 average) through near-white to red
+ * (worse), with "Better than the 2016-19 average" and "Worse" at its ends,
+ * tick labels in SD under it, and a small key for the measures with no
+ * better direction: teal above the average, grey below it.
  *
  * @param {Object} props
  * @param {string} [props.label] - The baseline's label, "2016-19"
- * @param {boolean} [props.compact] - Only the bar and its end labels (inline use)
+ * @param {boolean} [props.compact] - Only the bars and their end labels (inline use)
+ * @param {boolean} [props.neutral] - Show the neutral key (default true)
  */
-export function DeviationScale({ label = "2016-19", compact = false }) {
+export function DeviationScale({ label = "2016-19", compact = false, neutral = true }) {
   const { code } = useCountry();
   return (
-    <div className={`deviation-scale${compact ? " is-compact" : ""}`} aria-label={usSpelling(`Colour scale: below the ${label} average in blue, above it in red, in standard deviations from −3 to +3`, code)} role="img">
-      <span className="deviation-scale-end">
-        <ArrowLeft size={12} aria-hidden="true" />
-        Below the {label} average
-      </span>
-      <span className="deviation-scale-track">
-        <span className="deviation-scale-bar" style={{ "--legend-bar": legendGradient() }} />
-        {!compact && (
-          <span className="deviation-scale-ticks" aria-hidden="true">
-            {TICKS.map((tick) => (
-              <span key={tick}>{tick}</span>
-            ))}
+    <div className={`deviation-legend${compact ? " is-compact" : ""}`}>
+      <div
+        className={`deviation-scale${compact ? " is-compact" : ""}`}
+        aria-label={usSpelling(`Colour scale: blue where a measure is better than its ${label} average, red where it is worse, deeper further away, up to 3 standard deviations`, code)}
+        role="img"
+      >
+        <span className="deviation-scale-end">
+          <ArrowLeft size={12} aria-hidden="true" />
+          Better than the {label} average
+        </span>
+        <span className="deviation-scale-track">
+          <span className="deviation-scale-bar" style={{ "--legend-bar": legendGradient() }} />
+          {!compact && (
+            <span className="deviation-scale-ticks" aria-hidden="true">
+              {TICKS.map((tick, i) => (
+                <span key={i}>{tick}</span>
+              ))}
+            </span>
+          )}
+        </span>
+        <span className="deviation-scale-end">
+          Worse
+          <ArrowRight size={12} aria-hidden="true" />
+        </span>
+      </div>
+      {neutral && (
+        <p className="deviation-neutral" role="img" aria-label={`Measures with neither direction better: teal above the ${label} average, grey below it`}>
+          <span>Neither better nor worse:</span>{" "}
+          <span className="deviation-neutral-item">
+            <span className="deviation-neutral-swatch is-high" aria-hidden="true" />
+            above
+          </span>{" "}
+          <span aria-hidden="true">/</span>{" "}
+          <span className="deviation-neutral-item">
+            <span className="deviation-neutral-swatch is-low" aria-hidden="true" />
+            below
           </span>
-        )}
-      </span>
-      <span className="deviation-scale-end">
-        Above it
-        <ArrowRight size={12} aria-hidden="true" />
-      </span>
+        </p>
+      )}
     </div>
   );
 }

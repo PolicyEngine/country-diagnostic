@@ -214,7 +214,7 @@ export default function HciGroupsCard({ card }) {
         read: [
           view === "time" ? `The shaded years are the ${baselineLabel()} average period the heat maps compare against.` : "Each dot is a group's rate, on the same scale in every panel. The scale does not start at zero, so compare positions, not lengths.",
           view === "time" ? null : "The income tenths are joined from the lowest income to the highest. In the other panels a stem runs from the all-households line, and the last row is the gap between the highest and lowest group.",
-          view === "time" ? null : "A dot is light red above all households and light blue below. The colour marks distance only, not good or bad.",
+          view === "time" ? null : "A dot is light red where a group's costs rose faster than all households' and light blue where they rose more slowly: as on the heat maps, red is worse and blue better.",
           view === "time" ? null : "The two vertical lines mark all households and CPI for the same month. The highest and lowest groups shown are marked.",
           provisional ? markedItem(<span className="row-badge">P</span>, "“P” marks provisional figures, which ONS may revise.") : null,
         ],

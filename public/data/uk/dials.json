@@ -5,6 +5,7 @@
    "title": "Prices",
    "series": "cpi",
    "label": "CPI, 12-month rate",
+   "good": "lower",
    "subtitle": "Consumer prices index, change on a year earlier",
    "unit": "percent",
    "decimals": 1,
@@ -163,6 +164,7 @@
    "title": "Jobs",
    "series": "unemp_rate",
    "label": "Unemployment rate, 16 and over",
+   "good": "lower",
    "subtitle": "Unemployment rate, Labour Force Survey; no official target",
    "unit": "percent",
    "decimals": 1,
@@ -315,6 +317,7 @@
    "title": "Pay",
    "series": "real_regular",
    "label": "Real regular pay growth (deflated by CPIH)",
+   "good": "higher",
    "subtitle": "Average weekly earnings, regular pay, deflated by CPIH (ONS's headline measure)",
    "unit": "percent",
    "decimals": 1,
@@ -466,6 +469,7 @@
    "title": "Growth",
    "series": "gdp_3m3m",
    "label": "Monthly GDP, 3 months on the previous 3 months",
+   "good": "higher",
    "subtitle": "Gross value added, 3 months on the previous 3 months",
    "unit": "percent",
    "decimals": 1,
@@ -620,6 +624,6 @@
    }
   }
  ],
- "content_hash": "sha256:1c4c736530e66345794d50f0108daa90a3203eee9d3a4b572938886af34cb6c0",
+ "content_hash": "sha256:5a6610de065a04fcfec16f59b311e78329b4797a15808e90a40386b36a37ac47",
  "generated_at": "2026-12-17T15:02:51Z"
 }

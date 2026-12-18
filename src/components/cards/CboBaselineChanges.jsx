@@ -33,11 +33,12 @@ const GROUP_ICONS = { budget: "landmark", revenue: "coins", programs: "handHeart
 export const REVISION_CLAMP = 10;
 
 /**
- * A revision's tile: the heat map's faded blue (lower in the new baseline)
- * and red (higher), deeper up to ±10% of the old value. The colour marks
- * size and direction only, never good or bad.
+ * A revision's tile: the heat maps' neutral pair, faded teal (higher in the
+ * new baseline) and grey (lower), deeper up to ±10% of the old value. The
+ * colour marks size and direction only, never good or bad (the heat maps'
+ * blue and red mean better and worse).
  */
-export const revisionTone = (pct) => (pct == null ? null : tileTone((Math.max(-REVISION_CLAMP, Math.min(REVISION_CLAMP, pct)) / REVISION_CLAMP) * 3));
+export const revisionTone = (pct) => (pct == null ? null : tileTone((Math.max(-REVISION_CLAMP, Math.min(REVISION_CLAMP, pct)) / REVISION_CLAMP) * 3, "neutral"));
 
 // Rows on a small base (Other income, $4-13bn), shown and coloured by
 // their $ billion change: their percentages run to hundreds and would
@@ -45,7 +46,7 @@ export const revisionTone = (pct) => (pct == null ? null : tileTone((Math.max(-R
 export const DOLLAR_ROWS = new Set(["other_income"]);
 // A $ billion revision's colour deepens up to this size
 export const REVISION_ABS_CLAMP = 50;
-export const dollarTone = (abs) => (abs == null ? null : tileTone((Math.max(-REVISION_ABS_CLAMP, Math.min(REVISION_ABS_CLAMP, abs)) / REVISION_ABS_CLAMP) * 3));
+export const dollarTone = (abs) => (abs == null ? null : tileTone((Math.max(-REVISION_ABS_CLAMP, Math.min(REVISION_ABS_CLAMP, abs)) / REVISION_ABS_CLAMP) * 3, "neutral"));
 
 const MINUS = "\u2212";
 /** "+8.1%", "−0.6%", "0.0%". */
@@ -357,7 +358,7 @@ export default function CboBaselineChanges({ card }) {
       info={{
         shows: `${card.line} The heat map gives each series' revision from the ${data.old.label} baseline to the ${data.new.label} one, by year; the small charts show both baselines for the chosen group.`,
         read: [
-          `Each tile is the ${data.new.label} value's change on the ${data.old.label} value, as a share of the ${data.old.label} value: red where it is higher, blue where it is lower, deepest at ±${REVISION_CLAMP}% or more. Neither is good or bad.`,
+          `Each tile is the ${data.new.label} value's change on the ${data.old.label} value, as a share of the ${data.old.label} value: teal where it is higher, grey where it is lower, deepest at ±${REVISION_CLAMP}% or more. Neither is good or bad.`,
           `In the small charts, the dashed grey line is the ${data.old.label} baseline and the teal line the ${data.new.label} one.`,
           "Budget rows are federal fiscal years (October to September, named by the year they end); prices and income are calendar years.",
         ],

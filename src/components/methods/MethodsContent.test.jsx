@@ -214,7 +214,9 @@ describe("the Sources and methods tab", () => {
     expect(document.querySelector(".methods-layout")).toBeNull();
     expect(screen.getByText(/z = \(value − 2016-19 average\) ÷ 2016-19 standard deviation/)).toBeInTheDocument();
     expect(screen.getByRole("img", { name: /Colour scale/ })).toBeInTheDocument();
-    expect(screen.getByText(/Neither colour is good or bad/)).toBeInTheDocument();
+    expect(screen.getByText("Blue is better, red is worse")).toBeInTheDocument();
+    expect(screen.getByText("Neither better nor worse")).toBeInTheDocument();
+    expect(screen.getByText(/Neither better nor worse:/)).toBeInTheDocument();
   });
 
   it("links each chip to its section's anchor, and the anchor is there", async () => {

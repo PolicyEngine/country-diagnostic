@@ -48,9 +48,10 @@ describe("colour guard", () => {
     expect(scanInlineFills(jsx).map((v) => v.found)).toEqual(['fill="#fff"', 'stroke="black"']);
   });
 
-  // plan.yaml design.neutrality: colour marks distance from the 2016-19
-  // average, never good or bad. No file in src/ may name a gain, loss,
-  // notice or income-ramp colour (the brand teal is --c-brand)
+  // Colour says better or worse only on the heat maps and dials, by each
+  // series' `good` (decided 18 December 2026), through the deviation
+  // tokens. No file in src/ may name a gain, loss, notice or income-ramp
+  // colour (the brand teal is --c-brand)
   it("keeps gain, loss and amber tokens out of every file in src/", () => {
     const src = resolve(__dirname);
     const walk = (dir) =>
@@ -96,12 +97,13 @@ describe("colour guard", () => {
     expect(amber).toEqual([]);
   });
 
-  // The heat map's faded blue and red mean below and above the 2016-19
-  // average and nothing else: only the deviation tokens hold them, and only
-  // the heat map and its scale use those tokens (and the US revision heat
-  // map, CboBaselineChanges: lower and higher than CBO's previous baseline,
-  // the same "below / above, not good or bad"). No other red or blue-grey
-  // of their hue sits in the token files
+  // The faded blue and red mean better and worse than the 2016-19 average
+  // and nothing else: only the deviation tokens hold them, and only the
+  // heat map, dials, their scale and history use them (and the price-group
+  // dot plots, where a group's faster price rise is worse for it). The
+  // neutral teal and grey (--c-dev-high, --c-dev-low) say only above or
+  // below: the US revision heat map, CboBaselineChanges, uses those. No
+  // other red or blue-grey of their hue sits in the token files
   it("keeps the deviation blue and red to the heat map", () => {
     const src = resolve(__dirname);
     const walk = (dir) =>
@@ -114,7 +116,7 @@ describe("colour guard", () => {
       .flatMap((file) =>
         readFileSync(file, "utf8")
           .split("\n")
-          .map((line, i) => (/--c-dev-(below|above)|DEVIATION_COLOURS\.(below|above)|tileTone|deviationStyle/.test(line) ? `${file.replace(src, "src")}:${i + 1}` : null))
+          .map((line, i) => (/--c-dev-(better|worse|high|low)|DEVIATION_COLOURS\.(better|worse|high|low)|tileTone|deviationStyle/.test(line) ? `${file.replace(src, "src")}:${i + 1}` : null))
           .filter(Boolean),
       );
     expect(uses).toEqual([]);
@@ -131,14 +133,14 @@ describe("colour guard", () => {
             const min = Math.min(r, g, b);
             if (max - min < 0.15 || max !== r) continue;
             const h = ((((g - b) / (max - min)) % 6) * 60 + 360) % 360;
-            if ((h < 20 || h > 330) && !/--c-dev-above|above:/.test(line)) reds.push(`${file}:${i + 1} #${hex}`);
+            if ((h < 20 || h > 330) && !/--c-dev-worse|worse:/.test(line)) reds.push(`${file}:${i + 1} #${hex}`);
           }
         });
     }
     expect(reds).toEqual([]);
   });
 
-  it("keeps blue to the heat map's below-average side", () => {
+  it("keeps blue to the heat map's better side", () => {
     // Blue: hue 200 to 255 degrees with clear colour in it. Teal (about 180)
     // and the series' deep cyan (193) are not blue
     const root = resolve(__dirname, "..");
@@ -154,7 +156,7 @@ describe("colour guard", () => {
             // Slate greys (chroma under 0.2) are not blue
             if (max - min < 0.2 || max !== b) continue;
             const h = ((r - g) / (max - min)) * 60 + 240;
-            if (h >= 200 && h <= 255 && !/--c-dev-below|below:/.test(line)) blues.push(`${file}:${i + 1} #${hex}`);
+            if (h >= 200 && h <= 255 && !/--c-dev-better|better:/.test(line)) blues.push(`${file}:${i + 1} #${hex}`);
           }
         });
     }

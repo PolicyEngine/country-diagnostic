@@ -1,4 +1,4 @@
-import { CircleSlash, DollarSign, Hash, MoveRight, Percent, PoundSterling, Timer, TrendingDown, TrendingUp } from "lucide-react";
+import { ArrowDown, ArrowUp, ArrowUpDown, CircleSlash, DollarSign, Hash, MoveRight, Percent, PoundSterling, Timer, TrendingDown, TrendingUp } from "lucide-react";
 import InfoTip from "../InfoTip";
 import { releaseDay } from "../cards/CardFoot";
 import { useNextRelease } from "../../utils/releases";
@@ -6,10 +6,14 @@ import { useRegistry } from "../../utils/registryContext";
 import { displayLabel } from "../../utils/displayLabels";
 import { formatPeriod } from "../../utils/periods";
 import { isRate, unitOf } from "../../utils/values";
+import { goodText, readGood } from "../../utils/deviation";
 import { baselineNote, rowCaveats, rowTag, sourceText, unitLabel } from "./heatmapRows";
 
 // The tooltip's trend icon: which way the row went over the months shown
 const TREND_ICON = { up: TrendingUp, down: TrendingDown, flat: MoveRight };
+
+// Which way is better: up, down, or neither (the neutral scale)
+const GOOD_ICON = { higher: ArrowUp, lower: ArrowDown, neutral: ArrowUpDown };
 
 // The unit's icon: % for rates, the currency for money, time for hours and
 // weeks, a plain number sign otherwise
@@ -35,7 +39,8 @@ export function NoBaselineMark({ size = 13 }) {
  * "12-month change" where its value could pass for a level (rowTag),
  * a "P" badge when its latest value is provisional, the not-coloured mark
  * when it has no pre-2020 baseline, and an info icon whose tooltip holds
- * the rest: the full label, unit, source, baseline, status, typical lag,
+ * the rest: the full label, unit, source, baseline, which way is better
+ * (the row's `good`), status, typical lag,
  * next release, the last 12 months in words and the dates.
  *
  * @param {Object} props
@@ -64,6 +69,7 @@ export default function HeatMapRowName({ row, group, baseline, coloured, provisi
     ["Unit", unitLabel(row.unit), unitIcon(row.unit)],
     ["Source", sourceText(row.source ?? entry?.source)],
     ["Baseline", baselineNote(row, baseline)],
+    ["Better when", goodText(row.good), GOOD_ICON[readGood(row.good)]],
     ["Status", caveats.status],
     ["Note", caveats.notes],
     ["Typical lag", entry?.typical_lag ?? null],

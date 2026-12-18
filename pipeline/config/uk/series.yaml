@@ -40,6 +40,7 @@ series:
   period_convention: point
   transform: level
   heatmap: true
+  good: lower
   source:
     kind: ons
     publisher: ONS
@@ -90,6 +91,7 @@ series:
   period_convention: point
   transform: level
   heatmap: true
+  good: lower
   source:
     kind: ons
     publisher: ONS
@@ -114,6 +116,7 @@ series:
   period_convention: point
   transform: level
   heatmap: true
+  good: lower
   source:
     kind: ons
     publisher: ONS
@@ -138,6 +141,7 @@ series:
   period_convention: point
   transform: level
   heatmap: true
+  good: lower
   source:
     kind: ons
     publisher: ONS
@@ -162,6 +166,7 @@ series:
   period_convention: point
   transform: level
   heatmap: true
+  good: lower
   source:
     kind: ons
     publisher: ONS
@@ -186,6 +191,7 @@ series:
   period_convention: point
   transform: level
   heatmap: true
+  good: lower
   source:
     kind: ons
     publisher: ONS
@@ -210,6 +216,7 @@ series:
   period_convention: point
   transform: level
   heatmap: true
+  good: lower
   source:
     kind: ons
     publisher: ONS
@@ -234,6 +241,7 @@ series:
   period_convention: point
   transform: level
   heatmap: true
+  good: lower
   source:
     kind: ons
     publisher: ONS
@@ -258,6 +266,7 @@ series:
   period_convention: point
   transform: level
   heatmap: true
+  good: lower
   source:
     kind: ons
     publisher: ONS
@@ -282,6 +291,7 @@ series:
   period_convention: point
   transform: level
   heatmap: true
+  good: lower
   source:
     kind: ons
     publisher: ONS
@@ -306,6 +316,7 @@ series:
   period_convention: point
   transform: pct_change_12m
   heatmap: true
+  good: lower
   source:
     kind: ons
     publisher: ONS
@@ -330,6 +341,7 @@ series:
   period_convention: point
   transform: pct_change_12m
   heatmap: true
+  good: lower
   source:
     kind: ons
     publisher: ONS
@@ -354,6 +366,7 @@ series:
   period_convention: point
   transform: pct_change_12m
   heatmap: true
+  good: lower
   source:
     kind: ons
     publisher: ONS
@@ -378,6 +391,7 @@ series:
   period_convention: point
   transform: level
   heatmap: true
+  good: lower
   source:
     kind: boe_ias
     publisher: Bank of England / Ipsos
@@ -401,6 +415,7 @@ series:
   period_convention: end_month_of_3m_average
   transform: level
   heatmap: true
+  good: lower
   source:
     kind: dmp
     publisher: Decision Maker Panel (Bank of England, Stanford, Nottingham)
@@ -424,6 +439,7 @@ series:
   period_convention: point
   transform: level
   heatmap: true
+  good: lower
   source:
     kind: ons_hci
     publisher: ONS
@@ -450,6 +466,7 @@ series:
   period_convention: point
   transform: level
   heatmap: true
+  good: lower
   source:
     kind: ons_hci
     publisher: ONS
@@ -476,6 +493,7 @@ series:
   period_convention: point
   transform: level
   heatmap: true
+  good: lower
   source:
     kind: ons_hci
     publisher: ONS
@@ -502,6 +520,7 @@ series:
   period_convention: point
   transform: level
   heatmap: true
+  good: lower
   source:
     kind: ons_hci
     publisher: ONS
@@ -528,6 +547,7 @@ series:
   period_convention: point
   transform: level
   heatmap: true
+  good: lower
   source:
     kind: ons_hci
     publisher: ONS
@@ -554,6 +574,7 @@ series:
   period_convention: middle_month_of_rolling_quarter
   transform: level
   heatmap: true
+  good: higher
   source:
     kind: ons
     publisher: ONS
@@ -578,6 +599,7 @@ series:
   period_convention: point
   transform: pct_change_12m
   heatmap: true
+  good: higher
   source:
     kind: ons_rti
     publisher: ONS / HMRC
@@ -603,6 +625,7 @@ series:
   period_convention: middle_month_of_rolling_quarter
   transform: level
   heatmap: true
+  good: lower
   source:
     kind: ons
     publisher: ONS
@@ -652,6 +675,7 @@ series:
   period_convention: point
   transform: pct_change_12m
   heatmap: true
+  good: lower
   source:
     kind: ons
     publisher: ONS / DWP
@@ -676,6 +700,7 @@ series:
   period_convention: middle_month_of_rolling_quarter
   transform: level
   heatmap: true
+  good: lower
   source:
     kind: ons
     publisher: ONS
@@ -700,6 +725,7 @@ series:
   period_convention: middle_month_of_rolling_quarter
   transform: level
   heatmap: true
+  good: lower
   source:
     kind: ons
     publisher: ONS
@@ -724,6 +750,7 @@ series:
   period_convention: middle_month_of_rolling_quarter
   transform: change_12m
   heatmap: true
+  good: lower
   source:
     kind: ons
     publisher: ONS
@@ -748,6 +775,7 @@ series:
   period_convention: middle_month_of_rolling_quarter
   transform: level
   heatmap: true
+  good: neutral
   source:
     kind: ons
     publisher: ONS
@@ -772,6 +800,7 @@ series:
   period_convention: middle_month_of_rolling_quarter
   transform: level
   heatmap: true
+  good: neutral
   source:
     kind: derived
     publisher: PolicyEngine from ONS
@@ -799,6 +828,7 @@ series:
   period_convention: middle_month_of_rolling_quarter
   transform: level
   heatmap: true
+  good: lower
   source:
     kind: ons
     publisher: ONS
@@ -823,6 +853,7 @@ series:
   period_convention: end_month_of_3m_average
   transform: level
   heatmap: true
+  good: neutral
   source:
     kind: ons
     publisher: ONS
@@ -848,6 +879,7 @@ series:
   period_convention: end_month_of_3m_average
   transform: level
   heatmap: true
+  good: neutral
   source:
     kind: ons
     publisher: ONS
@@ -872,6 +904,7 @@ series:
   period_convention: end_month_of_3m_average
   transform: level
   heatmap: true
+  good: neutral
   source:
     kind: ons
     publisher: ONS
@@ -896,6 +929,7 @@ series:
   period_convention: end_month_of_3m_average
   transform: level
   heatmap: true
+  good: neutral
   source:
     kind: ons
     publisher: ONS
@@ -944,6 +978,7 @@ series:
   period_convention: point
   transform: pct_change_12m
   heatmap: true
+  good: neutral
   source:
     kind: ons_rti
     publisher: ONS / HMRC
@@ -969,6 +1004,7 @@ series:
   period_convention: end_month_of_3m_average
   transform: level
   heatmap: true
+  good: higher
   source:
     kind: ons
     publisher: ONS
@@ -994,6 +1030,7 @@ series:
   period_convention: end_month_of_3m_average
   transform: level
   heatmap: true
+  good: higher
   source:
     kind: ons
     publisher: ONS
@@ -1018,6 +1055,7 @@ series:
   period_convention: quarter
   transform: pct_change_4q
   heatmap: true
+  good: higher
   source:
     kind: ons
     publisher: ONS
@@ -1042,6 +1080,7 @@ series:
   period_convention: quarter
   transform: level
   heatmap: true
+  good: neutral
   source:
     kind: ons
     publisher: ONS
@@ -1066,6 +1105,7 @@ series:
   period_convention: end_month_of_3m_average
   transform: level
   heatmap: true
+  good: higher
   source:
     kind: ons
     publisher: ONS
@@ -1091,6 +1131,7 @@ series:
   period_convention: point
   transform: pct_change_12m
   heatmap: true
+  good: higher
   source:
     kind: ons
     publisher: ONS
@@ -1115,6 +1156,7 @@ series:
   period_convention: point
   transform: pct_change_3m_on_3m
   heatmap: true
+  good: higher
   source:
     kind: ons
     publisher: ONS
@@ -1139,6 +1181,7 @@ series:
   period_convention: point
   transform: pct_change_3m_on_3m
   heatmap: true
+  good: higher
   source:
     kind: ons
     publisher: ONS
@@ -1163,6 +1206,7 @@ series:
   period_convention: point
   transform: pct_change_3m_on_3m
   heatmap: true
+  good: higher
   source:
     kind: ons
     publisher: ONS
@@ -1187,6 +1231,7 @@ series:
   period_convention: quarter
   transform: level
   heatmap: true
+  good: higher
   source:
     kind: ons
     publisher: ONS
@@ -1283,6 +1328,7 @@ series:
   period_convention: quarter
   transform: level
   heatmap: true
+  good: higher
   source:
     kind: ons
     publisher: ONS
@@ -1307,6 +1353,7 @@ series:
   period_convention: point
   transform: pct_change_3m_on_3m
   heatmap: true
+  good: higher
   source:
     kind: ons
     publisher: ONS
@@ -1331,6 +1378,7 @@ series:
   period_convention: quarter
   transform: pct_change_4q
   heatmap: true
+  good: higher
   source:
     kind: ons
     publisher: ONS
@@ -1355,6 +1403,7 @@ series:
   period_convention: quarter
   transform: pct_change_4q
   heatmap: true
+  good: higher
   source:
     kind: ons
     publisher: ONS
@@ -1379,6 +1428,7 @@ series:
   period_convention: point
   transform: pct_change_12m_3m_sum
   heatmap: true
+  good: lower
   source:
     kind: insolvency
     publisher: Insolvency Service
@@ -1402,6 +1452,7 @@ series:
   period_convention: point
   transform: change_12m
   heatmap: true
+  good: neutral
   source:
     kind: boe_iadb
     publisher: Bank of England
@@ -1429,6 +1480,7 @@ series:
   period_convention: point
   transform: level
   heatmap: true
+  good: neutral
   source:
     kind: boe_glc
     publisher: Bank of England
@@ -1453,6 +1505,7 @@ series:
   period_convention: point
   transform: level
   heatmap: true
+  good: neutral
   source:
     kind: boe_iadb
     publisher: Bank of England
@@ -1480,6 +1533,7 @@ series:
   period_convention: point
   transform: level
   heatmap: true
+  good: neutral
   source:
     kind: boe_iadb
     publisher: Bank of England
@@ -1507,6 +1561,7 @@ series:
   period_convention: point
   transform: level
   heatmap: true
+  good: neutral
   source:
     kind: boe_iadb
     publisher: Bank of England
@@ -1534,6 +1589,7 @@ series:
   period_convention: point
   transform: level
   heatmap: true
+  good: neutral
   source:
     kind: boe_iadb
     publisher: Bank of England
@@ -1561,6 +1617,7 @@ series:
   period_convention: point
   transform: level
   heatmap: true
+  good: neutral
   source:
     kind: boe_iadb
     publisher: Bank of England
@@ -1588,6 +1645,7 @@ series:
   period_convention: quarter
   transform: level
   heatmap: true
+  good: lower
   source:
     kind: boe_mlar
     publisher: Bank of England / FCA
@@ -1611,6 +1669,7 @@ series:
   period_convention: point
   transform: pct_change_12m
   heatmap: true
+  good: neutral
   source:
     kind: boe_iadb
     publisher: Bank of England
@@ -1665,6 +1724,7 @@ series:
   period_convention: point
   transform: level
   heatmap: true
+  good: neutral
   source:
     kind: boe_iadb
     publisher: Bank of England
@@ -1692,6 +1752,7 @@ series:
   period_convention: point
   transform: level
   heatmap: true
+  good: neutral
   source:
     kind: boe_iadb
     publisher: Bank of England
@@ -1719,6 +1780,7 @@ series:
   period_convention: point
   transform: pct_change_12m
   heatmap: true
+  good: neutral
   source:
     kind: hmlr
     publisher: HM Land Registry / ONS
@@ -1742,6 +1804,7 @@ series:
   period_convention: point
   transform: level
   heatmap: true
+  good: neutral
   source:
     kind: derived
     publisher: PolicyEngine from HM Land Registry and ONS
@@ -1769,6 +1832,7 @@ series:
   period_convention: point
   transform: level
   heatmap: true
+  good: neutral
   source:
     kind: ons_pipr
     publisher: ONS
@@ -1792,6 +1856,7 @@ series:
   period_convention: quarter
   transform: pct_change_4q
   heatmap: true
+  good: higher
   source:
     kind: mhclg
     publisher: MHCLG
@@ -1839,6 +1904,7 @@ series:
   period_convention: point
   transform: rolling_12m_sum_pct_gdp
   heatmap: true
+  good: lower
   source:
     kind: ons
     publisher: ONS
@@ -1930,6 +1996,7 @@ series:
   period_convention: point
   transform: level
   heatmap: true
+  good: lower
   source:
     kind: ons
     publisher: ONS
@@ -1954,6 +2021,7 @@ series:
   period_convention: point
   transform: level
   heatmap: true
+  good: lower
   source:
     kind: ons
     publisher: ONS
@@ -1978,6 +2046,7 @@ series:
   period_convention: point
   transform: level
   heatmap: true
+  good: lower
   source:
     kind: ons
     publisher: ONS
@@ -2002,6 +2071,7 @@ series:
   period_convention: point
   transform: rolling_12m_sum_pct_gdp
   heatmap: true
+  good: lower
   source:
     kind: ons
     publisher: ONS
@@ -2026,6 +2096,7 @@ series:
   period_convention: point
   transform: rolling_12m_sum_pct_gdp
   heatmap: true
+  good: neutral
   source:
     kind: ons
     publisher: ONS
@@ -2050,6 +2121,7 @@ series:
   period_convention: point
   transform: rolling_12m_sum_pct_change_12m
   heatmap: true
+  good: neutral
   source:
     kind: hmrc
     publisher: HMRC
@@ -2074,6 +2146,7 @@ series:
   period_convention: point
   transform: rolling_12m_sum_pct_change_12m
   heatmap: true
+  good: neutral
   source:
     kind: hmrc
     publisher: HMRC
@@ -2098,6 +2171,7 @@ series:
   period_convention: point
   transform: rolling_12m_sum_pct_change_12m
   heatmap: true
+  good: neutral
   source:
     kind: hmrc
     publisher: HMRC

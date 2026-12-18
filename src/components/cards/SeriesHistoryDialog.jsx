@@ -16,7 +16,7 @@ import { FILES, PARSE } from "../../utils/dataContract";
 import { buildChartCsv } from "../../utils/chartCsv";
 import { CHART_COLOURS, REFERENCE_DASH, useViewportMatch } from "../../utils/chartTheme";
 import { CHART_LOGO } from "../../utils/chartLogo";
-import { DEFAULT_BASELINE, baselineLabel, describeZ } from "../../utils/deviation";
+import { DEFAULT_BASELINE, baselineLabel, describeZ, goodText } from "../../utils/deviation";
 import { dataThroughText, seriesHeadline, staleList } from "../../utils/headline";
 import { observationLabel, periodOrdinal } from "../../utils/periods";
 import { changeTag, changeUnit, formatValue, unitWords, usSpelling } from "../../utils/values";
@@ -144,9 +144,11 @@ const sdText = (z) => {
  *   computed from the series by the pipeline's rule)
  * @param {{value: number, label: string}|null} [props.target] - A target line
  *   (else the dial's for this series, if any)
+ * @param {"higher"|"lower"|"neutral"|null} [props.good] - Which way is better
+ *   (the heat-map row's or dial's), for the chip's and latest dot's colour
  * @param {() => void} props.onClose
  */
-export default function SeriesHistoryDialog({ seriesId, title, icon = null, baseline = null, target = null, onClose }) {
+export default function SeriesHistoryDialog({ seriesId, title, icon = null, baseline = null, target = null, good = null, onClose }) {
   const country = useCountry();
   const countryCode = country.code;
   const [range, setRange] = useState(DEFAULT_RANGE);
@@ -246,7 +248,7 @@ export default function SeriesHistoryDialog({ seriesId, title, icon = null, base
       base ? markedItem({ kind: "dash", colour: CHART_COLOURS.reference, dash: REFERENCE_DASH }, `The dashed line is the ${label} average; the faint band is one standard deviation either side of it.`) : `This series has too few values in ${label} for an average.`,
       line ? markedItem({ kind: "line", colour: CHART_COLOURS.ink }, `The dark line is the ${line.label}.`) : null,
       base
-        ? markedItem({ kind: "dot", colour: CHART_COLOURS.ink }, `The dot on the latest value and the chip above the chart are coloured by distance from the ${label} average: blue below it, red above it, deeper further away. The colours show distance, not good or bad.`)
+        ? markedItem({ kind: "dot", colour: CHART_COLOURS.ink }, `The dot on the latest value and the chip above the chart are coloured by distance from the ${label} average, deeper further away. ${goodText(good)}`)
         : null,
     ].filter(Boolean),
     how: [
@@ -291,7 +293,7 @@ export default function SeriesHistoryDialog({ seriesId, title, icon = null, base
           </DialogDescription>
           {chip && (
             <p className="history-dialog-chip-row">
-              <span className="history-dialog-chip" style={chipStyle(z)} title={describeZ(z, DEFAULT_BASELINE, { long: true })}>
+              <span className="history-dialog-chip" style={chipStyle(z, good)} title={describeZ(z, DEFAULT_BASELINE, { long: true })}>
                 {chip}
               </span>
             </p>
@@ -330,6 +332,7 @@ export default function SeriesHistoryDialog({ seriesId, title, icon = null, base
                     base={base}
                     target={line}
                     latestZ={z}
+                    good={good}
                     latestPeriod={latestPeriod}
                     name={shortName}
                     label={plotLabel}

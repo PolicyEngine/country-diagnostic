@@ -37,6 +37,10 @@ GROUPS = {
 }
 
 
+# The values of a series' `good` field
+GOOD = ("higher", "lower", "neutral")
+
+
 @dataclass
 class Series:
     id: str
@@ -56,6 +60,10 @@ class Series:
     sd_floor: float | None = None
     first_published: bool = False
     dial: str | None = None
+    # Which way counts as better for the heat map's and dials' colours:
+    # "higher", "lower" or "neutral" (neither; the colour only says above or
+    # below the baseline average). Required for every heat-map or dial series
+    good: str | None = None
     release_frequency: str | None = None
     typical_lag: str | None = (
         None  # plan.yaml data_sources[].typical_lag, e.g. "~4-5 weeks"
@@ -88,6 +96,15 @@ def load(path: Path = REGISTRY_FILE) -> Registry:
         kwargs = {k: v for k, v in item.items() if k in known}
         extra = {k: v for k, v in item.items() if k not in known}
         series.append(Series(**kwargs, extra=extra))
+    bad = [
+        f"{s.id}: good={s.good!r}"
+        for s in series
+        if (s.good is not None or s.heatmap or s.dial) and s.good not in GOOD
+    ]
+    if bad:
+        raise ValueError(
+            f"heat-map and dial series need good: higher, lower or neutral: {bad}"
+        )
     ids = [s.id for s in series]
     dupes = {i for i in ids if ids.count(i) > 1}
     if dupes:

@@ -9,13 +9,14 @@ import { HCI_SECTIONS, extremes, formatPts } from "./hciData";
 
 /**
  * A dot's colour by its group's difference from all households: a light
- * red above, a light blue below (deeper the further, up to 0.5 points), a
- * mid grey level with it. Distance only, never good or bad.
+ * red where its prices rose faster (worse for it, as on the heat maps), a
+ * light blue where slower (deeper the further, up to 0.5 points), a mid
+ * grey level with it.
  */
 export function dotColour(diff) {
   if (diff == null || Math.abs(diff) < 0.05) return CHART_COLOURS.noChange;
   const t = 0.45 + 0.45 * Math.min(1, Math.abs(diff) / 0.5);
-  return mixHex(DEVIATION_COLOURS.mid, diff > 0 ? DEVIATION_COLOURS.above : DEVIATION_COLOURS.below, t);
+  return mixHex(DEVIATION_COLOURS.mid, diff > 0 ? DEVIATION_COLOURS.worse : DEVIATION_COLOURS.better, t);
 }
 
 // Gaps are between the figures as shown, to 1 decimal place

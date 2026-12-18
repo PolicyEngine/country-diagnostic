@@ -19,7 +19,7 @@ import { displayLabel } from "../../utils/displayLabels";
 import { twoLevelMonths } from "../../utils/monthTicks";
 import { formatDate, formatPeriod, observationLabel } from "../../utils/periods";
 import { formatValue, isChangeUnit, isFlat, spreadUnit, unitOf, usSpelling } from "../../utils/values";
-import { baselineLabel, describeZ, deviationStyle, formatZ, legendGradient, legendSentence } from "../../utils/deviation";
+import { baselineLabel, describeZ, deviationStyle, formatZ, legendGradient, legendSentence, readGood } from "../../utils/deviation";
 import HeatMapRowName, { NoBaselineMark } from "./HeatMapRowName";
 import { heatmapColumns } from "./heatmapColumns";
 import { measureTextWidth } from "../../utils/textMeasure";
@@ -337,8 +337,8 @@ export function heatmapHeadline(groups, baseline) {
 }
 
 /**
- * The legend: a slim bar sampling the colour scale from 3 SD below to 3 SD
- * above, between its two ends, and the line that colour is not good or bad.
+ * The legend: a slim bar sampling the colour scale from 3 SD better to 3
+ * SD worse, between its two ends, and the line on the neutral measures.
  */
 export function HeatMapLegend({ baseline }) {
   const { code } = useCountry();
@@ -346,11 +346,11 @@ export function HeatMapLegend({ baseline }) {
   return (
     <div className="heatmap-legend">
       <div className="heatmap-legend-scale" aria-hidden="true">
-        <span className="heatmap-legend-end">Below the {label} average</span>
+        <span className="heatmap-legend-end">← Better than the {label} average</span>
         <span className="heatmap-legend-bar" style={{ "--legend-bar": legendGradient() }} />
-        <span className="heatmap-legend-end">Above it</span>
+        <span className="heatmap-legend-end">Worse →</span>
       </div>
-      <p className="heatmap-legend-sentence">{usSpelling(`Colours show distance from the ${label} average, not good or bad.`, code)}</p>
+      <p className="heatmap-legend-sentence">{usSpelling(legendSentence(baseline), code)}</p>
     </div>
   );
 }
@@ -463,8 +463,9 @@ const PHONE_TILES = 10;
  * A topic tab's heat map (PLAN.md section 5), as on EconHeatmap: one row
  * per measure in its group, with its latest value and period, its 2016-19
  * average and its last 12 months, each cell shaded by its distance from
- * the average in standard deviations (blue below, red above; never good
- * or bad). Every cell prints its value. A row's name is its short name;
+ * the average in standard deviations: blue where that is better, red where
+ * it is worse (the row's `good`), grey below and teal above for a measure
+ * with no better direction. Every cell prints its value. A row's name is its short name;
  * the full label, source, baseline and dates sit behind its info icon.
  * A grid: the arrow keys, Home and End move between cells; Enter or a
  * click opens the measure's history. Hovering or focusing a cell puts its
@@ -707,7 +708,7 @@ export default function HeatMap({ tab, label, subject = label, picked = null }) 
     const value = formatValue(cell.value, unit, { decimals });
     const z = has ? cell.z : null;
     const distance = has ? describeZ(z, baseline) : `not compared: no pre-2020 baseline`;
-    const style = has && coloured ? deviationStyle(z) : null;
+    const style = has && coloured ? deviationStyle(z, row.good) : null;
     const release = row.release?.last_release ?? cell.released ?? null;
     return {
       text: show === "sd" && has ? formatZ(z) : gridValue(row, cell.value, { month: c !== 1 }),
@@ -749,6 +750,8 @@ export default function HeatMap({ tab, label, subject = label, picked = null }) 
   const through = data.dataThrough ?? (columns.length ? formatPeriod(columns.at(-1)) : null);
   const anyProvisional = ordered.some(({ row }) => isProvisional(row));
   const anyUncoloured = ordered.some(({ row }) => !rowHasBaseline(row));
+  // The neutral key only where a shown row has no better direction
+  const anyNeutral = ordered.some(({ row }) => !row.notYet && readGood(row.good) === "neutral");
   // The column under the pointer or focus: its header lights up
   const hotCol = hover?.c ?? tip?.c ?? null;
   const months = twoLevelMonths(columns);
@@ -969,7 +972,8 @@ export default function HeatMap({ tab, label, subject = label, picked = null }) 
         info={{
           shows: `Each measure's latest value, its ${bLabel} average and its last ${columns.length} months, shaded by how far each value sits from that average.`,
           read: [
-            markedItem(<span className="heatmap-mark-scale" style={{ "--legend-bar": legendGradient() }} />, `Colour shows distance from the ${bLabel} average, not good or bad: blue below it, red above it, deeper further away.`),
+            markedItem(<span className="heatmap-mark-scale" style={{ "--legend-bar": legendGradient() }} />, `Colour shows distance from the ${bLabel} average and whether that is better or worse: blue better, red worse, deeper further away. Each measure's info icon says which way counts as better.`),
+            markedItem(<span className="heatmap-mark-scale" style={{ "--legend-bar": legendGradient("neutral") }} />, `Measures with no clear better direction (interest rates, house prices, pay before inflation) use teal above the ${bLabel} average and grey below it.`),
             markedItem(<span className="row-badge">P</span>, "P marks a provisional figure, which the publisher may revise."),
             markedItem(
               <span className="heatmap-mark-uncoloured">
@@ -989,7 +993,7 @@ export default function HeatMap({ tab, label, subject = label, picked = null }) 
           ),
           how: ["Quarterly values sit under the quarter's last month", "The colour deepens up to 3 SD either side"],
           caveats: [
-            "Colour = distance from the average, not good or bad",
+            "Better or worse is a judgement on each measure's direction alone (higher GDP, lower inflation), not on its causes; measures where neither direction is clearly better use teal and grey",
             "Short baselines use the years available; rows with too few pre-2020 values aren't coloured",
             omitted.length ? `Not shown yet: ${omitted.map((g) => g.label).join(", ")}.${omittedReason}` : null,
           ],
@@ -1147,7 +1151,7 @@ export default function HeatMap({ tab, label, subject = label, picked = null }) 
           </p>
           <LegendBox label="Heat map legend" className="heatmap-legend-box">
             <span className="heatmap-legend-scale">
-              <DeviationScale label={bLabel} />
+              <DeviationScale label={bLabel} neutral={anyNeutral} />
               <span className="heatmap-hint" data-export="skip">
                 <InfoTip label="Using the heat map" content={HEATMAP_HINT} />
               </span>
@@ -1181,6 +1185,7 @@ export default function HeatMap({ tab, label, subject = label, picked = null }) 
         <SeriesHistoryDialog
           seriesId={opened.series}
           title={opened.label}
+          good={opened.good}
           baseline={opened.baseline ?? null}
           icon={VIEW_BY_KEY[opened.homeTab ?? tab]?.icon ?? undefined}
           onClose={() => setOpened(null)}

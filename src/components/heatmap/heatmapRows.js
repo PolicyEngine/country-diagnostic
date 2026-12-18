@@ -2,7 +2,7 @@ import { staleSource, staleText } from "../../utils/headline";
 import { buildChartCsv, csvSource } from "../../utils/chartCsv";
 import { columnOf, formatPeriod, periodKind } from "../../utils/periods";
 import { changeTag, formatValue, isFlat, spreadUnit, unitOf, unitWords, usSpelling } from "../../utils/values";
-import { baselineLabel, legendSentence } from "../../utils/deviation";
+import { baselineLabel, goodShort, legendSentence } from "../../utils/deviation";
 import { displayLabel } from "../../utils/displayLabels";
 
 /**
@@ -203,6 +203,7 @@ export function heatmapCsv({ title, rows, columns, baseline, manifest = null, re
     { key: "name", label: "Measure" },
     { key: "label", label: "Full label" },
     { key: "unit", label: "Unit" },
+    { key: "better_when", label: "Better when" },
     { key: "source", label: "Source" },
     { key: "latest_period", label: "Latest period" },
     { key: "latest", label: "Latest value", decimals: 4 },
@@ -224,6 +225,7 @@ export function heatmapCsv({ title, rows, columns, baseline, manifest = null, re
       name: [displayLabel(row), rowTag(row, registry)].filter(Boolean).join(", "),
       label: row.label,
       unit: usSpelling(unitLabel(row.unit), country) ?? "",
+      better_when: goodShort(row.good),
       source: sourceText(row.source) ?? "",
       latest_period: row.latest?.period ?? "",
       latest: row.latest?.value,

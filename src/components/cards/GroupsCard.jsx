@@ -129,7 +129,7 @@ export default function GroupsCard({ card }) {
         shows: card.line,
         read: [
           "Each dot is a group's latest 12-month rate, on the same scale in every panel. The scale does not start at zero, so compare positions, not lengths.",
-          base ? `The line marks ${base.group}. A dot is light red above it and light blue below; the color marks distance only.` : null,
+          base ? `The line marks ${base.group}. A dot is light red where prices rose faster than it and light blue where they rose more slowly: as on the heat maps, red is worse and blue better.` : null,
           ...groupsExtremes(rows, fmt),
         ],
         caveats: [card.subtitle].filter(Boolean),

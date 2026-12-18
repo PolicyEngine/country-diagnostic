@@ -582,6 +582,7 @@ def heat_row(s: Series, payload: dict) -> dict:
         "frequency": s.frequency,
         "period_convention": s.period_convention,
         "coloured": base["coloured"],
+        "good": s.good,
         "latest": None
         if not latest
         else {
@@ -923,6 +924,7 @@ def build_dials(
                 "title": spec["title"],
                 "series": s.id,
                 "label": s.label,
+                "good": s.good,
                 "subtitle": spec["subtitle"],
                 "unit": s.unit,
                 "decimals": s.decimals,

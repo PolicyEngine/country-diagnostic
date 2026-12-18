@@ -2,12 +2,14 @@ import { useMemo, useState } from "react";
 import {
   ArchiveX,
   ArrowRight,
+  ArrowUpDown,
   Calculator,
   CalendarCheck,
   CalendarOff,
   CalendarRange,
   ChartColumn,
   Clock,
+  Compass,
   Cpu,
   Database,
   Download,
@@ -368,7 +370,7 @@ export default function MethodsContent({ files = null, latest: latestProp = null
             items={[
               { key: "topics", icon: Database, lead: "Official statistics", text: "Prices, jobs, pay and incomes, growth and spending, money and housing, and the public finances." },
               { key: "layout", icon: LayoutGrid, lead: "How each tab is laid out", text: "Each tab opens with a heat map of its measures, then a chart for each group of them." },
-              { key: "neutral", icon: Scale, lead: "Figures as published", text: "No forecasts, and no figure rated good or bad." },
+              { key: "neutral", icon: Scale, lead: "Figures as published", text: `No forecasts. Colours say only whether a figure is better or worse than its ${base} average, by its measure's direction.` },
               {
                 key: "households",
                 icon: Users,
@@ -395,10 +397,22 @@ export default function MethodsContent({ files = null, latest: latestProp = null
             <Points
               items={[
                 {
+                  key: "direction",
+                  icon: ArrowUpDown,
+                  lead: spell("Blue is better, red is worse"),
+                  text: `Each measure has a direction that counts as better: lower for inflation, unemployment and ${us ? "the deficit" : "borrowing"}; higher for GDP, employment and real pay. Its info icon says which.`,
+                },
+                {
                   key: "neutral",
                   icon: Scale,
-                  lead: spell("Neither colour is good or bad"),
-                  text: "It shows only the distance from the average.",
+                  lead: "Neither better nor worse",
+                  text: `Interest rates and ${us ? "Treasury" : "gilt"} yields, house prices, credit, pay before inflation, ${us ? "job openings" : "vacancies"} and tax receipts can be good for some people and bad for others. They take teal above the average and grey below it.`,
+                },
+                {
+                  key: "judgement",
+                  icon: Compass,
+                  lead: "Direction only",
+                  text: "Better or worse reads the measure's direction alone, not why it moved or what it means for any one household.",
                 },
                 {
                   key: "deepen",

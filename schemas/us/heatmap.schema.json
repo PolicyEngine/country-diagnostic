@@ -143,6 +143,14 @@
                 "coloured": {
                   "type": "boolean"
                 },
+                "good": {
+                  "enum": [
+                    "higher",
+                    "lower",
+                    "neutral"
+                  ],
+                  "description": "Which way counts as better for the colours: higher, lower, or neutral (neither; the colour only says above or below the baseline average)"
+                },
                 "latest": {
                   "oneOf": [
                     {
@@ -477,6 +485,7 @@
                 "frequency",
                 "period_convention",
                 "coloured",
+                "good",
                 "latest",
                 "baseline",
                 "baselines",

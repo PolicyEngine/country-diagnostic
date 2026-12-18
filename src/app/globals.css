@@ -246,26 +246,28 @@ code {
   --c-hatch-line: #b8bdc5; /* the map's "Not published" hatch: a faded grey, 1.9:1 on white */
   --c-ink: #1f2937; /* dark ink for small marks and overlays */
   --c-focus: #1d3b3d; /* the keyboard focus ring: a very dark teal, 3:1 on every tile */
-  /* Distance from the 2016-19 average, in standard deviations (the heat
-     map's tiles; decided 14 December 2026, replacing the teal and
-     grey-purple steps): a continuous scale from a near-white neutral to a
-     faded blue below the average and a faded red above it, capped at 3 SD.
-     Never good or bad. The red and blue appear nowhere else
-     (colourGuard.test.js). Dark text until a tile is too dark for it at
-     4.5:1, then white (utils/deviation.js tileTone). The two ends are a
-     shade darker than the requested 567caa and b86058, so white text on
-     them clears 4.5:1. The JS mirror is chartTheme.js DEVIATION_COLOURS;
-     deviation.test.js keeps the two equal. */
+  /* Distance from the 2016-19 average (the heat map's tiles and the
+     dials; decided 18 December 2026): a continuous scale from a near-white
+     neutral to a faded blue where a measure is better than its average and
+     a faded red where it is worse, capped at 3 SD. A measure with no clear
+     better direction takes faded grey below the average and faded teal
+     above it, which say only above or below. The red and blue appear
+     nowhere else (colourGuard.test.js). Dark text until a tile is too dark
+     for it at 4.5:1, then white (utils/deviation.js tileTone). The JS
+     mirror is chartTheme.js DEVIATION_COLOURS; deviation.test.js keeps the
+     two equal. */
   --c-dev-mid: #f6f5f3;
-  --c-dev-below: #5377a3;
-  --c-dev-above: #b15c54;
+  --c-dev-better: #5377a3;
+  --c-dev-worse: #b15c54;
+  --c-dev-low: #6e7580;
+  --c-dev-high: #367e7c;
   --c-dev-text: #1f2937;
   --c-dev-text-strong: #ffffff;
   /* Categorical lines with no meaning of their own (a forecast's series),
      in this order: ui-kit chart colours (chartTheme.js SERIES_COLOURS) */
   /* Five lines told apart with deuteranopia too (the first four solid, the
      fifth dashed): teal, navy, plum, muted gold-brown, mid grey. No blue or
-     red: those mean below and above the 2016-19 average */
+     red: those mean better and worse than the 2016-19 average */
   --series-1: #319795;
   --series-2: #2b3a55;
   --series-3: #9653ac;

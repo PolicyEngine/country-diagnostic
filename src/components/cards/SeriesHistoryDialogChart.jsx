@@ -133,6 +133,7 @@ function DialogGapLabel({ viewBox, text, right }) {
  * @param {{mean: number, sd: number, low: number, high: number}|null} props.base
  * @param {{value: number, label: string}|null} props.target
  * @param {number|null} props.latestZ
+ * @param {"higher"|"lower"|"neutral"|null} [props.good] - Which way is better, for the latest dot's colour
  * @param {string} [props.latestPeriod] - The latest period, short ("Oct 2026", "Aug-Oct 2026")
  * @param {string} props.name - The line's name, for the tooltip
  * @param {string} props.label - The plot's text equivalent
@@ -140,7 +141,7 @@ function DialogGapLabel({ viewBox, text, right }) {
  * @param {string} props.baselineText - "2016-19"
  * @param {boolean} [props.animate]
  */
-export default function SeriesHistoryDialogChart({ rows, unit, decimals, base, target, latestZ, latestPeriod, name, label, baseline, baselineText, animate = true, gaps = null }) {
+export default function SeriesHistoryDialogChart({ rows, unit, decimals, base, target, latestZ, good = null, latestPeriod, name, label, baseline, baselineText, animate = true, gaps = null }) {
   const [ref, measured] = useElementWidth();
   const phone = useViewportMatch("(max-width: 600px)");
   // jsdom measures nothing: lay out at a usual dialog width
@@ -167,7 +168,7 @@ export default function SeriesHistoryDialogChart({ rows, unit, decimals, base, t
   const gapRight = lastGap != null && last - lastGap < (last - first) * 0.4;
   // The short words where the full ones would run past the plot's left half
   const gapText = gaps?.label && tickTextWidth(gaps.label, 12) > plotWidth * 0.5 ? gaps.short : gaps?.label;
-  const tone = tileTone(latestZ);
+  const tone = tileTone(latestZ, good);
 
   return (
     <div ref={ref} className="history-chart" role="img" aria-label={label}>

@@ -1,6 +1,8 @@
 /* The heat map as tiles (decided 14 December 2026): each value a rounded
    tile, shaded on a continuous scale from a near-white neutral to a faded
-   blue below the 2016-19 average and a faded red above it. No grid lines.
+   blue where it is better than the 2016-19 average and a faded red where
+   it is worse (teal above and grey below for a measure with no better
+   direction; decided 18 December 2026). No grid lines.
 
    The table has no border spacing: each cell pads its tile by 1.5px, so
    the gaps between tiles belong to the cells. That keeps one continuous

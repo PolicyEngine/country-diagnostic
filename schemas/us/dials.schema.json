@@ -28,6 +28,14 @@
           "label": {
             "type": "string"
           },
+          "good": {
+            "enum": [
+              "higher",
+              "lower",
+              "neutral"
+            ],
+            "description": "Which way counts as better for the colours: higher, lower, or neutral (neither; the colour only says above or below the baseline average)"
+          },
           "subtitle": {
             "type": "string"
           },
@@ -296,6 +304,7 @@
           "title",
           "series",
           "label",
+          "good",
           "subtitle",
           "unit",
           "decimals",

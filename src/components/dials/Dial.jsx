@@ -16,7 +16,7 @@ import { useCountry } from "../../utils/country";
 import { TabLink } from "../../utils/methodLink";
 import { buildChartCsv } from "../../utils/chartCsv";
 import { displayLabel } from "../../utils/displayLabels";
-import { DEFAULT_BASELINE, baselineLabel, describeZ, zStep } from "../../utils/deviation";
+import { DEFAULT_BASELINE, baselineLabel, describeZ, goodText, readGood, zStep } from "../../utils/deviation";
 import { DIAL_MEASURES, arcSegments, bandBaseline, chipStyle, shortPeriod, zChipText, zOf } from "./dialScale";
 
 export { shortPeriod };
@@ -198,7 +198,9 @@ export function dialCsv({ dial, title, measure, base, country = "uk" }) {
  * One headline dial (PLAN.md section 6), "coloured dial": a half-circle
  * gauge whose arc is painted along its length on the heat map's scale,
  * each short piece by its own distance from the 2016-19 average in SD
- * (blue below, near-white near it, red above, capped at ±3 SD), with a
+ * (blue on the better side, red on the worse, by the series' `good`;
+ * grey and teal for a measure with no better direction; near-white near
+ * the average, capped at ±3 SD), with a
  * dark needle at the latest value and small dark ticks for the target and
  * the OBR forecast. Under it: the value with a small change arrow, a chip
  * in the tile's colour ("2.0 SD above 2016-19 avg"), History (the series
@@ -272,7 +274,9 @@ export default function Dial({ spec, dial, status = "ready" }) {
   const base = bandBaseline(dial.references);
   const z = zOf(dial.value, base);
   const chip = zChipText(z);
-  const segments = arcSegments(scale, base);
+  // Which way is better (dials.json good): the arc and chip are blue on the better side, red on the worse
+  const good = readGood(dial.good);
+  const segments = arcSegments(scale, base, good);
   const ticks = (dial.references ?? []).filter((r) => ["target", "obr_forecast", "cbo_projection", "zero_line"].includes(r.kind) && (r.value != null || r.kind === "zero_line"));
   const target = ticks.find((r) => r.kind === "target");
   const obr = ticks.find((r) => r.kind === "obr_forecast");
@@ -312,6 +316,7 @@ export default function Dial({ spec, dial, status = "ready" }) {
     ["Definition", fileDefinition ? `${definition}. ${fileDefinition}` : definition],
     ["Source", source],
     ["Baseline", base ? `${label} average ${fmt(base.mean)}; ±1 SD ${fmt(base.low)} to ${fmt(base.high)}` : null],
+    ["Better when", goodText(good)],
     ["Next release", cardDates?.nextLong],
   ];
 
@@ -407,7 +412,7 @@ export default function Dial({ spec, dial, status = "ready" }) {
           </span>
         )}
         {chip && (
-          <span className="dial-chip" style={chipStyle(z)} data-step={zStep(z)} title={zText ?? undefined}>
+          <span className="dial-chip" style={chipStyle(z, good)} data-step={zStep(z)} title={zText ?? undefined}>
             {chip}
           </span>
         )}
@@ -430,7 +435,7 @@ export default function Dial({ spec, dial, status = "ready" }) {
             {dial.how_it_works?.secondary && <p>{dial.how_it_works.secondary}</p>}
             <p>
               {usSpelling(
-                `The arc is coloured by distance from the ${label} average, in standard deviations: blue below it, red above it, near-white close to it, deepest at 3 SD. The colours show distance, not good or bad. The needle marks the latest value.`,
+                `The arc is coloured by distance from the ${label} average, in standard deviations: near-white close to it, deepest at 3 SD. ${goodText(good)} The needle marks the latest value.`,
                 country,
               )}
             </p>
@@ -527,6 +532,7 @@ export default function Dial({ spec, dial, status = "ready" }) {
           icon={spec.icon}
           baseline={base}
           target={target ? { value: target.value, label: target.label ?? `Target ${fmt(target.value)}` } : null}
+          good={good}
           onClose={() => setHistory(false)}
         />
       )}

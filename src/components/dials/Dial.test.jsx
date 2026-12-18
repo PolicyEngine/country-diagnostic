@@ -59,17 +59,23 @@ describe("the distance from the 2016-19 average", () => {
 
   it("paints the arc piece by piece on the tiles' scale, capped at 3 SD", () => {
     const base = bandBaseline(dials.prices.references);
-    const pieces = arcSegments(dials.prices.scale, base);
+    // CPI: lower is better (dials.json good)
+    expect(dials.prices.good).toBe("lower");
+    const pieces = arcSegments(dials.prices.scale, base, dials.prices.good);
     expect(pieces).toHaveLength(60);
     // Each piece is the tile colour of its own middle value
     for (const piece of pieces) {
       const middle = ((piece.t0 + piece.t1) / 2) * 10;
-      expect(piece.colour).toBe(tileTone(zOf(middle, base)).background);
+      expect(piece.colour).toBe(tileTone(zOf(middle, base), "lower").background);
     }
-    // Blue at 0% (below the average), red at 10% (far above, capped)
+    // Blue at 0% (below the average: better), red at 10% (far above: worse, capped)
     expect(pieces[0].z).toBeLessThan(-2);
-    expect(tileTone(pieces[0].z).side).toBe("below");
-    expect(pieces.at(-1).colour).toBe(tileTone(3).background);
+    expect(tileTone(pieces[0].z, "lower").side).toBe("better");
+    expect(pieces.at(-1).colour).toBe(tileTone(3, "lower").background);
+    expect(tileTone(3, "lower").side).toBe("worse");
+    // For growth, higher is better: the same distance above the average is blue
+    expect(arcSegments(dials.prices.scale, base, "higher").at(-1).colour).toBe(tileTone(3, "higher").background);
+    expect(tileTone(3, "higher").side).toBe("better");
     expect(arcSegments(dials.pay.scale, null)).toEqual([]);
   });
 });
@@ -103,7 +109,9 @@ describe("a dial", () => {
     // The chip in the tile's colours
     const chip = card.querySelector(".dial-chip");
     expect(chip).toHaveTextContent("2.0 SD above 2016-19 avg");
-    const tone = tileTone(zOf(3.6, bandBaseline(dials.prices.references)));
+    // CPI is better lower: 2 SD above its average is on the red (worse) side
+    const tone = tileTone(zOf(3.6, bandBaseline(dials.prices.references)), "lower");
+    expect(tone.side).toBe("worse");
     expect(chip.style.background).toBe(tone.backgroundVar);
     expect(chip.style.color).toBe(tone.textVar);
     // The foot: the dates as tags
@@ -132,13 +140,15 @@ describe("a dial", () => {
     expect(card.children).toHaveLength(8);
   });
 
-  it("says near the average within half an SD, and below it in blue", () => {
+  it("says near the average within half an SD, and below it (better for unemployment) in blue", () => {
     const { unmount } = render(<Dial spec={spec("jobs")} dial={{ ...dials.jobs, value: 4.5 }} />);
     expect(document.querySelector(".dial-chip")).toHaveTextContent("Near the 2016-19 average");
     unmount();
     render(<Dial spec={spec("jobs")} dial={{ ...dials.jobs, value: 3.6 }} />);
     expect(document.querySelector(".dial-chip")).toHaveTextContent("1.6 SD below 2016-19 avg");
-    expect(document.querySelector(".dial-chip").style.background).toContain("--c-dev-below");
+    expect(document.querySelector(".dial-chip").style.background).toContain("--c-dev-better");
+    // The chip's words keep the true direction
+    expect(document.querySelector(".dial-chip")).toHaveTextContent("below");
   });
 
   it("takes its subtitle from the plan, not the file, with the window's last month", async () => {
@@ -216,7 +226,11 @@ describe("the dial strip", () => {
     expect(within(strip).getAllByRole("heading", { level: 3 }).map((h) => h.textContent)).toEqual(["Prices", "Jobs", "Pay", "Growth"]);
     expect(strip.querySelectorAll("svg.dial-gauge")).toHaveLength(4);
     const legend = within(strip).getByRole("group", { name: "Dial colours" });
-    expect(within(legend).getByRole("img", { name: /Colour scale: below the 2016-19 average in blue/ })).toBeInTheDocument();
+    expect(within(legend).getByRole("img", { name: /Colour scale: blue where a measure is better than its 2016-19 average, red where it is worse/ })).toBeInTheDocument();
+    expect(legend).toHaveTextContent("Better than the 2016-19 average");
+    expect(legend).toHaveTextContent("Worse");
+    // All four dials say which way is better, so no neutral key
+    expect(legend.querySelector(".deviation-neutral")).toBeNull();
     expect(strip.querySelectorAll(".legend-box")).toHaveLength(1);
   });
 });

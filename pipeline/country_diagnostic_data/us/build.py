@@ -737,6 +737,7 @@ def build_dials(
             "title": spec["title"],
             "series": s.id,
             "label": s.label,
+            "good": s.good,
             "subtitle": spec["subtitle"],
             "unit": unit,
             "decimals": 1,

@@ -68,16 +68,23 @@ export const CHART_COLOURS = {
 
 /**
  * Distance from the 2016-19 average, in standard deviations: the heat
- * map's continuous scale, from a near-white neutral (mid) to a faded blue
- * below the average and a faded red above it, with the tile text. Colour
- * never says good or bad, and the red and blue mean only this. The JS
- * mirror of the --c-dev-* tokens in src/app/globals.css (deviation.test.js
- * keeps the two equal and checks every tile's text contrast).
+ * map's and dials' continuous scale, from a near-white neutral (mid) to a
+ * faded blue where a measure is better than its average and a faded red
+ * where it is worse (decided 18 December 2026; which way is better comes
+ * from each series' `good` in pipeline/config/{uk,us}/series.yaml). A
+ * measure with no clear better direction (interest rates, house prices,
+ * nominal pay) takes the neutral pair instead: faded grey below the
+ * average and faded teal above it, which say only above or below. The red
+ * and blue mean only better and worse. The JS mirror of the --c-dev-*
+ * tokens in src/app/globals.css (deviation.test.js keeps the two equal
+ * and checks every tile's text contrast).
  */
 export const DEVIATION_COLOURS = Object.freeze({
   mid: "#F6F5F3",
-  below: "#5377A3",
-  above: "#B15C54",
+  better: "#5377A3",
+  worse: "#B15C54",
+  low: "#6E7580",
+  high: "#367E7C",
   text: "#1F2937",
   textStrong: "#FFFFFF",
 });
@@ -86,7 +93,7 @@ export const DEVIATION_COLOURS = Object.freeze({
  * Lines that are categories with no meaning of their own (a forecast's
  * series), in this order: PolicyEngine teal, navy, plum, muted gold-brown
  * (under the amber guard's saturation) and mid grey (no blue or red,
- * which mean below and above the 2016-19 average). Each such chart also
+ * which mean better and worse than the 2016-19 average). Each such chart also
  * names its lines directly and draws them in different dashes, since no
  * five brand colours stay apart for every reader. The JS mirror of the
  * --series-* tokens in src/app/globals.css.

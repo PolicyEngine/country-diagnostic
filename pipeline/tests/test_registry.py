@@ -46,3 +46,40 @@ def test_ids_unique_and_tabs_known():
     r = registry.load()
     assert len(r.ids) == len(set(r.ids))
     assert {s.tab for s in r.series if s.heatmap} <= set(registry.TABS)
+
+
+def test_every_heatmap_and_dial_series_says_which_way_is_better(tmp_path):
+    """The colours read `good`: higher, lower or neutral, for every heat-map
+    or dial series in both countries; a missing one stops the load."""
+    import json
+
+    from country_diagnostic_data.us import registry as us_registry
+
+    for reg in (registry.load(), us_registry.load()):
+        shown = [s for s in reg.series if s.heatmap or s.dial]
+        assert shown and all(s.good in registry.GOOD for s in shown)
+    # Inflation is better lower, output higher, Bank Rate neither
+    uk = registry.load()
+    assert uk.get("cpi").good == "lower"
+    assert uk.get("gdp_3m3m").good == "higher"
+    assert uk.get("bank_rate").good == "neutral"
+    # The published files carry it on every row and dial
+    for c in ("uk", "us"):
+        data = REPO_ROOT / "public" / "data" / c
+        for f in sorted((data / "heatmap").glob("*.json")):
+            for g in json.loads(f.read_text())["groups"]:
+                assert all(r["good"] in registry.GOOD for r in g["rows"]), f
+        dials = json.loads((data / "dials.json").read_text())["dials"]
+        assert all(d["good"] in registry.GOOD for d in dials)
+    # A heat-map series without it is refused
+    raw = yaml.safe_load(registry.REGISTRY_FILE.read_text())
+    first = next(s for s in raw["series"] if s.get("heatmap"))
+    first.pop("good")
+    bad = tmp_path / "series.yaml"
+    bad.write_text(yaml.safe_dump(raw))
+    try:
+        registry.load(bad)
+    except ValueError as e:
+        assert first["id"] in str(e)
+    else:
+        raise AssertionError("a heat-map series without good loaded")

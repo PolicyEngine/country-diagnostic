@@ -5,6 +5,7 @@
    "title": "Prices",
    "series": "pce_price",
    "label": "PCE price index, 12-month change",
+   "good": "lower",
    "subtitle": "Personal consumption expenditures price index (needle) and CPI-U (marker), change on a year earlier",
    "unit": "percent",
    "decimals": 1,
@@ -173,6 +174,7 @@
    "title": "Jobs",
    "series": "unemp_rate",
    "label": "Unemployment rate, 16+",
+   "good": "lower",
    "subtitle": "Current Population Survey, seasonally adjusted; no official target",
    "unit": "percent",
    "decimals": 1,
@@ -332,6 +334,7 @@
    "title": "Pay",
    "series": "real_ahe",
    "label": "Real average hourly earnings, all private employees (1982-84 dollars), 12-month change",
+   "good": "higher",
    "subtitle": "Average hourly earnings, all private employees, deflated by CPI-U",
    "unit": "percent",
    "decimals": 1,
@@ -483,6 +486,7 @@
    "title": "Growth",
    "series": "gdp_saar",
    "label": "Real GDP, quarter on quarter at an annual rate",
+   "good": "higher",
    "subtitle": "Gross domestic product, quarter on previous quarter at an annual rate",
    "unit": "percent",
    "decimals": 1,
@@ -644,6 +648,6 @@
    }
   }
  ],
- "content_hash": "sha256:60129c5e22f295e54633fe5d4f94e727d2d7514f773ce6baa9b4c207e3b2c2f1",
+ "content_hash": "sha256:ad7d6437dea8900ce74954ebc28f9559376171550703c75b7b2a648e5d4956be",
  "generated_at": "2026-12-18T08:15:19Z"
 }
