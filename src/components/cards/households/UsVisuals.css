@@ -1,0 +1,187 @@
+/* The US Households cards' own visuals (UsVisuals.jsx). Rules, not boxes */
+
+/* Next January's COLA: the answer and the dollars side by side, the CPI-W strip under them */
+.cola-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  column-gap: 32px;
+  row-gap: 16px;
+  margin-top: 8px;
+}
+
+.cola-lead {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.cola-lead .answer-value {
+  font-size: 48px;
+}
+
+.cola-lead-text {
+  margin: 0;
+  max-width: 36ch;
+  font-size: var(--fs-body);
+  line-height: 1.4;
+  color: var(--pe-gray-900);
+}
+
+.cola-money {
+  padding-left: 32px;
+  border-left: 1px solid var(--pe-gray-200);
+}
+
+.cola-money .answer-part-title {
+  margin-bottom: 4px;
+}
+
+.cola-how {
+  grid-column: 1 / -1;
+}
+
+.cola-how .steps {
+  margin-top: 4px;
+}
+
+.us-not-known {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 4px 0 0;
+  font-size: var(--fs-caption);
+  line-height: 1.5;
+  color: var(--pe-gray-600);
+}
+
+.us-not-known > svg {
+  flex: none;
+  margin-top: 3px;
+}
+
+.us-not-known strong {
+  font-weight: 600;
+  color: var(--pe-gray-800);
+}
+
+/* Paired bars: before and after, zero-based, one scale */
+.paired-bars {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.paired-bars > li {
+  padding: 8px 0;
+}
+
+.paired-bars > li + li {
+  border-top: 1px solid var(--pe-gray-100);
+}
+
+.paired-bars-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 12px;
+  margin: 0 0 6px;
+}
+
+.paired-bars-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--pe-gray-900);
+}
+
+.paired-bars-icon {
+  display: inline-flex;
+  color: var(--pe-teal-700);
+}
+
+.paired-bars-change {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--pe-teal-700);
+}
+
+.paired-bars-unit {
+  font-size: var(--fs-caption);
+  font-weight: 400;
+  color: var(--pe-gray-600);
+}
+
+.paired-bars-pair {
+  display: grid;
+  gap: 4px;
+}
+
+.paired-bars-row {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) minmax(88px, auto);
+  align-items: center;
+  column-gap: 8px;
+  font-size: var(--fs-caption);
+  font-variant-numeric: tabular-nums;
+}
+
+.paired-bars-year {
+  color: var(--pe-gray-600);
+}
+
+.paired-bars-track {
+  position: relative;
+  height: 12px;
+}
+
+.paired-bars-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 0 2px 2px 0;
+  background: var(--c-before);
+}
+
+.paired-bars-row.is-after .paired-bars-fill {
+  background: var(--c-after);
+}
+
+.paired-bars-value {
+  white-space: nowrap;
+  color: var(--pe-gray-800);
+}
+
+.paired-bars-row.is-after .paired-bars-value {
+  font-weight: 600;
+  color: var(--pe-gray-900);
+}
+
+/* The slim line a figure is worked out from */
+.quarter-line {
+  width: 100%;
+  min-width: 0;
+}
+
+/* A phone, or a card half the page wide */
+@container answer (max-width: 640px) {
+  .cola-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cola-lead .answer-value {
+    font-size: 40px;
+  }
+
+  .cola-money {
+    padding-top: 12px;
+    padding-left: 0;
+    border-top: 1px solid var(--pe-gray-200);
+    border-left: 0;
+  }
+}

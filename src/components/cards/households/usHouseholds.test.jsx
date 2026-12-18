@@ -2,7 +2,7 @@
 import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it } from "vitest";
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
-import { ColaNow, FrozenCounts, FrozenThresholds, IrsIndexing, SnapAndPoverty, UsExampleFamily } from "../UsHouseholdCards";
+import { ColaNow, cpiWPoints, FrozenCounts, FrozenThresholds, IrsIndexing, SnapAndPoverty, UsExampleFamily } from "../UsHouseholdCards";
 import { addsUp, familyFacts, usFamilyRows } from "./householdData";
 import { serveFixtures, stopServing } from "../../../test/fixtureFetch";
 
@@ -21,31 +21,64 @@ afterEach(() => {
   stopServing();
 });
 
-const cola = (state, published) => ({
+// The published files, so no amount is written here
+const HH = JSON.parse(readFileSync("public/data/us/households.json", "utf8"));
+const CPI_W = JSON.parse(readFileSync("public/data/us/series/cpi_w.json", "utf8"));
+const usd = (v) => `$${Math.round(v).toLocaleString("en-US")}`;
+const plusUsd = (v) => `+${usd(v)}`;
+
+const withCola = (state, published) => ({
+  ...HH,
   social_security: {
-    current: { year: 2031, cola_percent: 2.5, q3_average: 205, base_average: 200, base_year: 2029, state },
-    next: { year: 2032, q3_year: 2031, state: "inputs_pending", latest_readings: { months: ["2030-09", "2030-10"], implied_cola_percent: 0.4 } },
-    ssi: { year_before: 2030, year: 2031, rows: [{ label: "Individual, monthly", before: 1000, after_approx: 1025.4, published, source: "Notice", source_url: "https://example.org/notice" }] },
+    ...HH.social_security,
+    current: { ...HH.social_security.current, state },
+    ssi: { ...HH.social_security.ssi, rows: HH.social_security.ssi.rows.map((r) => ({ ...r, published })) },
   },
 });
 
 describe("next January's COLA", () => {
-  it("says announced only when the data does, and links the notice", async () => {
-    await show(<ColaNow card={card} />, cola("announced", true));
-    expect(document.querySelector(".answer")).toHaveTextContent(/^2\.5% Social Security and SSI payments rise from January 2031/);
-    expect(screen.getByRole("link", { name: /Announced by SSA/ })).toHaveAttribute("href", "https://example.org/notice");
-    const row = document.querySelector(".money-rows");
-    expect(row).toHaveTextContent(/One person.*\$1,000.*\$1,025.*\+\$25 a month/);
-    expect(row).not.toHaveTextContent("about");
+  const ss = HH.social_security;
+  const [single, couple] = ss.ssi.rows;
+
+  it("leads with the rise and its status, links SSA's notice, and pairs the SSI amounts", async () => {
+    await show(<ColaNow card={card} />, withCola("announced", true));
+    expect(document.querySelector(".cola-lead")).toHaveTextContent(`${ss.current.cola_percent.toFixed(1)}%Social Security and SSI payments rise from January ${ss.current.year}.`);
+    expect(screen.getByRole("link", { name: /Announced by SSA/ })).toHaveAttribute("href", ss.current.source_url ?? single.source_url);
+    const panels = [...document.querySelectorAll(".paired-bars > li")];
+    expect(panels).toHaveLength(2);
+    expect(panels[0]).toHaveTextContent(`One person${plusUsd(single.after_approx - single.before)} a month${ss.ssi.year_before}${usd(single.before)}${ss.ssi.year}${usd(single.after_approx)}`);
+    expect(panels[1]).toHaveTextContent(`A couple${plusUsd(couple.after_approx - couple.before)} a month`);
+    expect(document.querySelector(".paired-bars")).not.toHaveTextContent("about");
+    // Zero-based, one scale: the couple's new amount is the full bar
+    const fills = [...document.querySelectorAll(".paired-bars-fill")].map((f) => parseFloat(f.style.width));
+    expect(fills.at(-1)).toBe(100);
+    expect(fills[0]).toBeCloseTo((single.before / couple.after_approx) * 100, 5);
   });
 
-  it("marks a worked-out rise and its approximate amounts, and keeps the part-year reading off the card", async () => {
-    await show(<ColaNow card={card} />, cola("input_known", undefined));
+  it("marks a worked-out rise and its approximate amounts, says what is not known yet, and keeps the part-year reading off the card", async () => {
+    await show(<ColaNow card={card} />, withCola("input_known", undefined));
     expect(screen.getByText("Set by published CPI-W")).toBeInTheDocument();
     expect(screen.queryByText(/Announced/)).toBeNull();
-    expect(document.querySelector(".money-rows")).toHaveTextContent(/about \$1,025.*about \+\$25 a month/);
-    expect(document.querySelector(".next-strip")).toHaveTextContent("January 2032Not known yet");
-    expect(document.body.textContent).not.toContain("0.4%");
+    expect(document.querySelector(".paired-bars")).toHaveTextContent(`about ${plusUsd(single.after_approx - single.before)} a month`);
+    expect(document.querySelector(".us-not-known")).toHaveTextContent(`January ${ss.next.year}: not known yet. It depends on CPI-W for July to September ${ss.next.q3_year}`);
+    expect(document.querySelector(".cola-lead").textContent).not.toContain(`${ss.next.latest_readings.implied_cola_percent}%`);
+    expect(document.querySelector(".next-strip")).toBeNull();
+  });
+
+  it("works out the two quarters from the CPI-W file, and keeps the averages when it is missing", async () => {
+    const points = cpiWPoints(CPI_W, ss.current.base_year);
+    const mean = (y) => points.filter((p) => p.period >= `${y}-07` && p.period <= `${y}-09`).reduce((sum, p) => sum + p.value, 0) / 3;
+    expect(mean(ss.current.base_year)).toBeCloseTo(ss.current.base_average, 3);
+    expect(mean(ss.current.year - 1)).toBeCloseTo(ss.current.q3_average, 3);
+    expect(points[0].period).toBe(`${ss.current.base_year}-01`);
+    serveFixtures({ "households.json": HH, "series/cpi_w.json": CPI_W });
+    render(<ColaNow card={card} />);
+    await settle();
+    expect(screen.getByRole("img", { name: /CPI-W each month/ })).toBeInTheDocument();
+    cleanup();
+    await show(<ColaNow card={card} />, HH);
+    expect(screen.queryByRole("img", { name: /CPI-W each month/ })).toBeNull();
+    expect(document.querySelector(".steps")).toHaveTextContent(`${ss.current.base_average.toFixed(3)}`);
   });
 });
 

@@ -9,7 +9,8 @@ import { TOOLTIP_PROPS } from "../ChartTooltip";
 import CardState from "./CardState";
 import FigureCard from "./FigureCard";
 import TitleIcon from "../TitleIcon";
-import { Answer, Breakdown, MoneyRows, NextStrip, Part, Steps } from "./households/Answer";
+import { Answer, Breakdown, MoneyRows, Part, StatusTag, Steps } from "./households/Answer";
+import { NotKnownYet, PairedBars, QuarterLine } from "./households/UsVisuals";
 import { FamilyFacts } from "./households/HouseholdVisuals";
 import { familyFacts, frozenRows, usFamilyRows } from "./households/householdData";
 import { listText } from "./hci/hciData";
@@ -118,13 +119,28 @@ export const ssiRows = (rows = []) =>
     return { key: r.label, icon, label, from, to, change: to - from, about: r.published !== true, source: r.source ?? null, href: r.source_url ?? null };
   });
 
+/** "2025-07" to "2025-09" as the months of a July-September quarter. */
+const quarter = (year) => ({ from: `${year}-07`, to: `${year}-09` });
+
 /**
- * The cost-of-living adjustment for next January: the rise, the two CPI-W
- * averages it is worked out from, what it means for SSI's maximum payments,
- * and when the one after it will be known.
+ * The CPI-W months the strip draws: from January of the COLA's base year
+ * to the latest, gaps kept as gaps.
+ */
+export function cpiWPoints(series, baseYear) {
+  const obs = (series?.observations ?? []).filter((o) => o.period >= `${baseYear}-01` && o.value != null);
+  return obs.length ? fillPeriods(obs.map((o) => ({ period: o.period, value: o.value }))) : [];
+}
+
+const useCpiW = () => useDataFile("series/cpi_w.json", parseJson);
+
+/**
+ * The cost-of-living adjustment for next January: the rise and its status
+ * beside what it means for SSI's maximum payments, then the CPI-W months
+ * it is worked out from, and when the one after it will be known.
  */
 export function ColaNow({ card }) {
   const file = useHouseholds();
+  const cpiW = useCpiW();
   const ss = file.rows?.social_security;
   const now = ss?.current;
   if (!now?.cola_percent && now?.cola_percent !== 0) return wait(card, file);
@@ -134,6 +150,8 @@ export function ColaNow({ card }) {
   // SSA's own notice, where the data gives it
   const announced = ssi.find((r) => r.source && !r.about);
   const status = COLA_STATUS[now.state];
+  const points = cpiWPoints(cpiW.rows, now.base_year);
+  const quarters = [now.base_year, now.year - 1].map((y) => ({ key: String(y), ...quarter(y), label: `Jul-Sep ${y}` }));
   const csv = () =>
     buildChartCsv({
       title: card.title,
@@ -161,6 +179,10 @@ export function ColaNow({ card }) {
       dates={{ text: `Data through September ${now.year - 1}`, series: [] }}
       info={{
         shows: "The cost-of-living adjustment (COLA) to Social Security and SSI benefits for next January, its two inputs and the SSI payments it sets.",
+        read: [
+          ssi.length ? `Each pair of bars is SSI's maximum federal payment a month in ${ss.ssi.year_before} (grey) and ${ss.ssi.year} (teal), from zero on one scale.` : null,
+          points.length ? "The line is CPI-W each month; the shaded months are the two July-September quarters the COLA compares." : null,
+        ],
         how: [
           ss.rule,
           now.state_note,
@@ -176,31 +198,66 @@ export function ColaNow({ card }) {
         sources: [...(announced ? [{ label: announced.source, href: announced.href }] : []), BLS_CPIW, SSA_COLA, peSource(file.rows)],
       }}
     >
-      <Answer value={pct(now.cola_percent)} status={status && { ...status, href: now.state === "announced" ? now.source_url ?? announced?.href : undefined }}>
-        Social Security and SSI payments rise from January {now.year}
-      </Answer>
-      <Part title="How it's worked out" icon="calculator" note="average CPI-W, the price index for wage earners">
-        <Steps
-          steps={[
-            { key: "base", icon: "calendar", label: `July to September ${now.base_year}`, value: now.base_average.toFixed(3) },
-            { key: "q3", icon: "calendar", label: `July to September ${now.year - 1}`, value: now.q3_average.toFixed(3) },
-            { key: "cola", icon: "trend", label: "Rise, to the nearest 0.1%", value: formatValue(now.cola_percent, "percent", { plus: true }), result: true },
-          ]}
-        />
-      </Part>
-      {ssi.length > 0 && (
-        <Part title="What it means in dollars" icon="banknote" note="SSI maximum federal payment, a month">
-          <MoneyRows
-            years={[ss.ssi.year_before, ss.ssi.year]}
-            rows={ssi.map((r) => ({ ...r, from: dollars(r.from), to: `${r.about ? "about " : ""}${dollars(r.to)}`, change: `${r.about ? "about " : ""}${signedDollars(r.change)} a month` }))}
+      <div className="cola-grid">
+        <div className="cola-lead">
+          <span className="answer-value">{pct(now.cola_percent)}</span>
+          <p className="cola-lead-text">Social Security and SSI payments rise from January {now.year}.</p>
+          {status && (
+            <StatusTag kind={status.kind} href={now.state === "announced" ? now.source_url ?? announced?.href : undefined}>
+              {status.text}
+            </StatusTag>
+          )}
+          {next && (
+            <NotKnownYet title={`January ${next.year}: ${(COLA_STATUS[next.state] ?? COLA_STATUS.inputs_pending).text.toLowerCase()}.`}>
+              It depends on CPI-W for July to September {next.q3_year}; the last of the three comes out in October {next.q3_year}.
+            </NotKnownYet>
+          )}
+        </div>
+        {ssi.length > 0 && (
+          <section className="cola-money">
+            <h4 className="answer-part-title">
+              <TitleIcon name="banknote" size={15} className="answer-part-icon" />
+              What it means in dollars
+              <span className="answer-part-note">SSI maximum federal payment, a month</span>
+            </h4>
+            <PairedBars
+              years={[String(ss.ssi.year_before), String(ss.ssi.year)]}
+              rows={ssi.map((r) => ({
+                key: r.key,
+                icon: r.icon,
+                label: r.label,
+                from: r.from,
+                to: r.to,
+                fromText: dollars(r.from),
+                toText: `${r.about ? "about " : ""}${dollars(r.to)}`,
+                changeText: `${r.about ? "about " : ""}${signedDollars(r.change)}`,
+                unit: "a month",
+              }))}
+            />
+          </section>
+        )}
+        <section className="answer-part cola-how">
+          <h4 className="answer-part-title">
+            <TitleIcon name="calculator" size={15} className="answer-part-icon" />
+            How it&apos;s worked out
+            <span className="answer-part-note">average CPI-W, the price index for wage earners, in the two shaded quarters</span>
+          </h4>
+          {points.length > 0 && (
+            <QuarterLine
+              points={points}
+              quarters={quarters}
+              label={`CPI-W each month from January ${now.base_year} to ${formatPeriod(points.at(-1).period)}, with July to September ${now.base_year} and ${now.year - 1} shaded`}
+            />
+          )}
+          <Steps
+            steps={[
+              { key: "base", icon: "calendar", label: `July to September ${now.base_year}`, value: now.base_average.toFixed(3) },
+              { key: "q3", icon: "calendar", label: `July to September ${now.year - 1}`, value: now.q3_average.toFixed(3) },
+              { key: "cola", icon: "trend", label: "Rise, to the nearest 0.1%", value: formatValue(now.cola_percent, "percent", { plus: true }), result: true },
+            ]}
           />
-        </Part>
-      )}
-      {next && (
-        <NextStrip title={`January ${next.year}`} status={COLA_STATUS[next.state] ?? COLA_STATUS.inputs_pending}>
-          It depends on CPI-W for July to September {next.q3_year}. The last of the three comes out in October {next.q3_year}.
-        </NextStrip>
-      )}
+        </section>
+      </div>
     </FigureCard>
   );
 }
