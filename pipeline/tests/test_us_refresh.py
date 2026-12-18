@@ -16,7 +16,7 @@ from country_diagnostic_data import due, refresh
 from country_diagnostic_data.fetch import Fetched
 from country_diagnostic_data.http import FetchError
 from country_diagnostic_data.paths import REPO_ROOT
-from country_diagnostic_data.us import build, calendar, cbo_econ, export, validate
+from country_diagnostic_data.us import bls, build, calendar, cbo_econ, export, validate
 from country_diagnostic_data.us import households as us_households
 from country_diagnostic_data.us.paths import US_DATA
 from country_diagnostic_data.us.registry import load
@@ -395,3 +395,37 @@ def test_cbo_vintages_fall_back_to_the_ones_held():
     ]
     with pytest.raises(FetchError):
         cbo_econ.list_vintages(Down())
+
+
+def test_bls_quota_running_out_keeps_the_series_that_came(tmp_path, monkeypatch):
+    monkeypatch.delenv("BLS_API_KEY", raising=False)
+
+    class Quota:
+        """Answers one query, then refuses."""
+
+        calls = 0
+
+        def post_cache_path(self, url, body):
+            return tmp_path / "none"
+
+        def post_json(self, url, body, cache_body=None):
+            self.calls += 1
+            if self.calls > 1:
+                return {"status": "REQUEST_NOT_PROCESSED", "message": ["threshold"]}
+            rows = [{"year": "2026", "period": "M11", "value": "1"}]
+            series = [{"seriesID": i, "data": rows} for i in body["seriesid"]]
+            return {"status": "REQUEST_SUCCEEDED", "Results": {"series": series}}
+
+    ids = [f"S{i}" for i in range(60)]
+    out = bls.fetch_api(Quota(), ids, 2025, 2026, [])
+    assert [i for i in ids if "error" not in out[i]] == ids[:25]
+    assert "REQUEST_NOT_PROCESSED" in out["S59"]["error"]
+    # a backfill in two windows is all or nothing
+    with pytest.raises(FetchError):
+        bls.fetch_api(Quota(), ids[:5], 2007, 2026, [])
+
+
+def test_bls_queries_per_run_stay_under_the_keyless_limit():
+    """PLAN-US.md section 11, Load: 25 queries a day without a key."""
+    n = sum(s.source["kind"] == "bls" for s in load().series)
+    assert -(-n // bls.LIMITS["v1"]["series"]) * 4 <= 25  # four runs a day

@@ -113,12 +113,23 @@ def fetch_api(
                 if version == "v2":
                     body = dict(body, registrationkey=key, annualaverage=True)
                 url = API_V2 if version == "v2" else API_V1
-                data = fetcher.post_json(url, body, cache_body=cache_body)
-                if data.get("status") != "REQUEST_SUCCEEDED":
-                    fetcher.post_cache_path(url, cache_body).unlink(missing_ok=True)
-                    raise FetchError(
-                        f"BLS {version}: {data.get('status')}: {' '.join(data.get('message') or [])[:200]}"
-                    )
+                try:
+                    data = fetcher.post_json(url, body, cache_body=cache_body)
+                    if data.get("status") != "REQUEST_SUCCEEDED":
+                        fetcher.post_cache_path(url, cache_body).unlink(missing_ok=True)
+                        raise FetchError(
+                            f"BLS {version}: {data.get('status')}: {' '.join(data.get('message') or [])[:200]}"
+                        )
+                except FetchError as error:
+                    # The day's quota can run out part-way. Keep the series that
+                    # did come (the headline ones are asked for first), unless
+                    # this is a backfill, which must be whole or not at all.
+                    if version == "v1" and out and (a, b) == (start_year, end_year):
+                        notes.append(f"BLS: {len(out)} of {len(series_ids)} series")
+                        missing = [i for i in series_ids if i not in out]
+                        out.update({i: {"error": str(error)} for i in missing})
+                        return
+                    raise
                 for s in data["Results"]["series"]:
                     cur = out.setdefault(
                         s["seriesID"], {"seriesID": s["seriesID"], "data": []}

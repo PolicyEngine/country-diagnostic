@@ -97,10 +97,11 @@ def fetch_all(
                 )
                 for s in batch:
                     raw = data.get(s.source["series_id"])
-                    if raw is None:
+                    if raw is None or raw.get("error"):
                         out[s.id] = Fetched(
                             status="failed",
-                            error="series missing from the BLS response",
+                            error=(raw or {}).get("error")
+                            or "series missing from the BLS response",
                         )
                         continue
                     obs, annual = bls.parse_api_series(raw)
