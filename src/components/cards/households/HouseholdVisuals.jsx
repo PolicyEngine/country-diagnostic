@@ -1,45 +1,6 @@
-import { ArrowRight, Baby, Briefcase, CalendarDays, Home, MapPin, Users } from "lucide-react";
+import { Baby, Briefcase, Home, MapPin, Users } from "lucide-react";
 import InfoTip from "../../InfoTip";
-import { change, ratePounds, signedPct, signedPounds, wholePounds } from "./householdData";
-
-/**
- * One or more headline figures joined by arrows: "3.5%" (September 2026
- * CPI) → "3.5% rise" (from April 2027). Each step a large value, what it
- * is, and an optional muted line.
- *
- * @param {{steps: Array<{key: string, value: string, label: string, sub?: string}>}} props
- */
-export function KpiFlow({ steps }) {
-  return (
-    <div className="kpi-flow">
-      {steps.map((s, i) => (
-        <div key={s.key} className="kpi-flow-part">
-          {i > 0 && <ArrowRight className="kpi-flow-arrow" size={20} aria-hidden="true" />}
-          <div className="kpi-step">
-            <p className="kpi-value">{s.value}</p>
-            <p className="kpi-label">{s.label}</p>
-            {s.sub && <p className="kpi-sub">{s.sub}</p>}
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-/** A small chip of one extra figure ("Universal Credit standard allowance: 4.3% rise"). */
-export function KpiChip({ children }) {
-  return <p className="kpi-chip">{children}</p>;
-}
-
-/** A small line with a calendar icon: what comes next and when. */
-export function CalendarLine({ children }) {
-  return (
-    <p className="calendar-line">
-      <CalendarDays size={14} aria-hidden="true" />
-      <span>{children}</span>
-    </p>
-  );
-}
+import { ratePounds } from "./householdData";
 
 const FACT_ICONS = { adults: Users, children: Baby, earner: Briefcase, rent: Home, place: MapPin };
 
@@ -58,87 +19,6 @@ export function FamilyFacts({ facts }) {
         );
       })}
     </ul>
-  );
-}
-
-// The family table's rows: Universal Credit and its elements, Child Benefit,
-// net income. Items the file names but the table leaves out (the Local
-// Housing Allowance cap: the rent visual shows it) are not listed
-export const FAMILY_TABLE = [
-  { section: "Universal Credit" },
-  { item: "Universal Credit standard allowance", label: "Standard allowance", indent: true },
-  { item: "Universal Credit child element", label: "Child element", indent: true },
-  { item: "Universal Credit housing element", label: "Housing element", indent: true },
-  {
-    item: "Universal Credit",
-    label: "Total",
-    indent: true,
-    total: true,
-    tip: "Universal Credit after the reduction for earnings, so less than the elements added up.",
-  },
-  { item: "Child Benefit", label: "Child Benefit" },
-  { item: "Household net income", label: "Net income", total: true, tip: "Household net income after taxes and benefits, as in the Households Below Average Income statistics, from PolicyEngine UK." },
-];
-
-/** The rows the table shows, with each year's amount and the change, in whole pounds. */
-export function familyTableRows(rows) {
-  const byItem = new Map(rows.map((r) => [r.item, r]));
-  return FAMILY_TABLE.map((spec) => {
-    if (spec.section) return spec;
-    const r = byItem.get(spec.item);
-    if (!r) return null;
-    const [from, to] = r.values ?? [];
-    return { ...spec, from, to, ...change(from, to) };
-  }).filter(Boolean);
-}
-
-/**
- * The example family's amounts in a comparison table: each year in whole
- * pounds a year, then the change in pounds and per cent.
- */
-export function FamilyTable({ rows, years }) {
-  return (
-    <div className="ls-table-wrapper">
-      <table className="data-table family-table">
-        <thead>
-          <tr>
-            <th scope="col">£ a year</th>
-            {years.map((y) => (
-              <th key={y} scope="col">
-                {y}
-              </th>
-            ))}
-            <th scope="col">Change</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((r, index) =>
-            r.section ? (
-              <tr key={`section-${r.section}`} className="data-table-group">
-                <th scope="colgroup" colSpan={years.length + 2}>
-                  {r.section}
-                </th>
-              </tr>
-            ) : (
-              <tr key={`item-${index}`} className={`${r.indent ? "is-indented" : ""}${r.total ? " is-total" : ""}`.trim() || undefined}>
-                <th scope="row">
-                  <span className="row-name">
-                    <span className="row-name-text">{r.label}</span>
-                    {r.tip && <InfoTip label={r.label} content={r.tip} />}
-                  </span>
-                </th>
-                <td>{wholePounds(r.from)}</td>
-                <td>{wholePounds(r.to)}</td>
-                <td className="family-change">
-                  {signedPounds(r.change)}
-                  {r.pct != null && <span className="family-change-pct">{signedPct(r.pct)}</span>}
-                </td>
-              </tr>
-            ),
-          )}
-        </tbody>
-      </table>
-    </div>
   );
 }
 

@@ -8,8 +8,9 @@ import { Tooltip } from "../ViewportTooltip";
 import { TOOLTIP_PROPS } from "../ChartTooltip";
 import CardState from "./CardState";
 import FigureCard from "./FigureCard";
-import { CalendarLine, FamilyFacts, FamilyTable, InputBars, KpiChip, KpiFlow, RentCap, familyTableRows } from "./households/HouseholdVisuals";
-import { familyFacts, familyHeadline, frozenRuns, ratePounds, ucUplift, upratingSentence, yearsText } from "./households/householdData";
+import { Answer, Breakdown, MoneyRows, NextStrip, Part, QuietNote, Steps } from "./households/Answer";
+import { FamilyFacts, InputBars, RentCap } from "./households/HouseholdVisuals";
+import { change, familyFacts, frozenRuns, ratePounds, signedPounds, ucUplift, ukFamilyRows, upratingSentence, wholePounds, yearsText } from "./households/householdData";
 import useDataFile from "../../hooks/useDataFile";
 import useElementWidth from "../../hooks/useElementWidth";
 import { FILES, PARSE } from "../../utils/dataContract";
@@ -21,17 +22,22 @@ import "./cards.css";
 
 export { riseCounts } from "./households/householdData";
 
-/** The uprating states (PLAN.md section 7), in words. */
-export const STATE_TEXT = {
-  inputs_pending: "Inputs pending",
-  input_known: "Input known",
-  announced: "Announced",
-  in_force: "In force",
+/** The uprating states (PLAN.md section 7) as status tags. */
+const STATUS = {
+  inputs_pending: { kind: "waiting", text: "Not known yet" },
+  input_known: { kind: "computed", text: "Set by published figures" },
+  announced: { kind: "done", text: "Announced" },
+  in_force: { kind: "done", text: "In force" },
 };
+const statusOf = (state, href) => (STATUS[state] ? { ...STATUS[state], href: state === "announced" ? href : undefined } : null);
 
 const pct = (v) => formatValue(v, "percent");
 // A y axis as wide as its widest tick (the unit is in the ticks)
 const yWidth = (ticks, format) => axisWidth(ticks?.length ? ticks : [0], format, { title: false }) + 12;
+// "+£18.31": a change between two rates
+const ratePence = (v) => `${v < 0 ? "−" : "+"}${ratePounds(Math.abs(Math.round(v * 100) / 100))}`;
+// "−£1,578": an amount paid
+const wholeSigned = (v) => (v < 0 ? `−${wholePounds(-v)}` : wholePounds(v));
 const pctTick = (v) => `${v}%`;
 
 const PE_SOURCE = (hh) => ({
@@ -80,13 +86,16 @@ export function UpratingNow({ card }) {
   const ucText =
     uc && uc.uplift != null
       ? uc.rise != null
-        ? `${pct(uc.rise)} rise, from ${pct(uc.cpi)} CPI then a ${pct(uc.uplift)} uplift`
+        ? `Rises by more: ${pct(uc.cpi)} CPI, then a ${pct(uc.uplift)} uplift set in law`
         : `${pct(uc.cpi)} CPI, then a ${pct(uc.uplift)} uplift`
       : null;
+  // The allowance's monthly rate this year and next, from the uprating history
+  const rates = [year - 1, year].map((y) => (u.history ?? []).find((h) => Number(h.year) === y)?.uc_standard_allowance_monthly ?? null);
+  const monthly = rates.every((v) => v != null) ? { from: rates[0], to: rates[1] } : null;
   const csv = () =>
     buildChartCsv({
       title: card.title,
-      units: "Per cent",
+      units: "Per cent; £ a month",
       columns: [
         { key: "label", label: "Figure" },
         { key: "value", label: "Per cent", decimals: 2 },
@@ -96,6 +105,12 @@ export function UpratingNow({ card }) {
         { label: `Rise in most benefits from ${april}`, value: rise },
         ...(uc?.uplift != null ? [{ label: `Universal Credit Act 2025 uplift, ${fiscal}`, value: uc.uplift }] : []),
         ...(uc?.rise != null ? [{ label: `Universal Credit standard allowance, rise from ${april}`, value: uc.rise }] : []),
+        ...(monthly
+          ? [
+              { label: `Universal Credit standard allowance, single 25 or over, £ a month, ${year - 1}`, value: monthly.from },
+              { label: `Universal Credit standard allowance, single 25 or over, £ a month, ${year}`, value: monthly.to },
+            ]
+          : []),
       ],
     });
   return (
@@ -103,8 +118,6 @@ export function UpratingNow({ card }) {
       id={card.id}
       title={card.title}
       icon={card.icon}
-      summary={`September's CPI rate of ${pct(cpi.value)} sets the rise in most benefits from ${april}.`}
-      badge={STATE_TEXT[u.state] ?? u.state}
       csv={csv}
       dates={{ text: `Data through ${cpiWhen}`, series: [] }}
       info={{
@@ -133,14 +146,40 @@ export function UpratingNow({ card }) {
         ],
       }}
     >
-      <KpiFlow
-        steps={[
-          { key: "cpi", value: pct(cpi.value), label: `${cpiWhen} CPI` },
-          { key: "rise", value: `${pct(rise)} rise`, label: `From ${april}`, sub: "Most working-age and disability benefits" },
-        ]}
-      />
-      {ucText && <KpiChip>Universal Credit standard allowance: {ucText}</KpiChip>}
-      {year && <CalendarLine>{`Next input: September ${year} CPI, out in October ${year}, for April ${year + 1}.`}</CalendarLine>}
+      <Answer value={pct(rise)} status={statusOf(u.state, u.source)}>
+        rise in most working-age and disability benefits from {april}
+      </Answer>
+      <Part title="How it's worked out" icon="calculator">
+        <Steps
+          steps={[
+            { key: "cpi", icon: "cart", label: `CPI inflation, ${cpiWhen}`, value: pct(cpi.value) },
+            { key: "rise", icon: "trend", label: `Rise from ${april}`, value: formatValue(rise, "percent", { plus: true }), result: true },
+          ]}
+        />
+      </Part>
+      {monthly && (
+        <Part title="What it means in pounds" icon="banknote" note="a month">
+          <MoneyRows
+            years={[String(year - 1), String(year)]}
+            rows={[
+              {
+                key: "uc",
+                icon: "user",
+                label: "Universal Credit standard allowance, single person aged 25 or over",
+                sub: ucText,
+                from: ratePounds(monthly.from),
+                to: ratePounds(monthly.to),
+                change: `${ratePence(monthly.to - monthly.from)}${uc?.rise != null ? ` · ${formatValue(uc.rise, "percent", { plus: true })}` : ""}`,
+              },
+            ]}
+          />
+        </Part>
+      )}
+      {year && (
+        <NextStrip title={`April ${year + 1}`}>
+          It depends on the CPI rate for September {year}, out in October {year}.
+        </NextStrip>
+      )}
     </FigureCard>
   );
 }
@@ -337,7 +376,7 @@ export function ExampleFamily({ card }) {
   const years = family.years ?? ["This year", "Next year"];
   const net = family.rows.find((r) => /net income/i.test(r.item));
   const lha = family.lha;
-  const rows = familyTableRows(family.rows);
+  const rows = ukFamilyRows(family);
   const facts = familyFacts(family.description, { area: lha?.area });
   const csv = () =>
     buildChartCsv({
@@ -351,7 +390,7 @@ export function ExampleFamily({ card }) {
         { key: "change", label: "Change, £", decimals: 0 },
         { key: "pct", label: "Change, %", decimals: 1 },
       ],
-      rows: rows.filter((r) => !r.section).map((r) => ({ ...r, section: r.indent ? "Universal Credit" : "" })),
+      rows: rows.map((r) => ({ ...r, ...change(r.from, r.to), section: r.of ? "Universal Credit" : "" })),
       notes: [
         family.description ? `Family: ${family.description}` : null,
         lha?.cap != null ? `Rent ${ratePounds(lha.rent)} a month; Local Housing Allowance cap ${ratePounds(lha.cap)} a month; not covered ${ratePounds(lha.uncovered)} a month` : null,
@@ -362,11 +401,11 @@ export function ExampleFamily({ card }) {
       id={card.id}
       title={card.title}
       icon={card.icon}
-      summary={familyHeadline(net, years)}
       download={{ filename: card.id, csv }}
       dates={{ text: years.length ? `Data through ${years.at(-1)} rates` : null, series: [] }}
       info={{
         shows: "What one example family gets in Universal Credit and Child Benefit, and its net income, this year and next.",
+        read: ["Amounts the family receives are positive and amounts it pays are negative, so the lines add up to net income. The indented lines make up the Universal Credit above them."],
         how: [
           "PolicyEngine UK calculates each amount for the family under each year's rules. Amounts are £ a year, rounded to whole pounds.",
           "Change: next year's amount minus this year's, in pounds and per cent.",
@@ -385,7 +424,12 @@ export function ExampleFamily({ card }) {
     >
       <div className="chart-plot family-plot">
         <FamilyFacts facts={facts} />
-        <FamilyTable rows={rows} years={years} />
+        {net?.values?.every((v) => v != null) && (
+          <Answer value={signedPounds(net.values[1] - net.values[0])}>
+            a year in net income: {wholePounds(net.values[0])} in {years[0]}, {wholePounds(net.values[1])} in {years[1]}
+          </Answer>
+        )}
+        {rows.length > 0 && <Breakdown rows={rows} years={years} money={wholeSigned} signed={signedPounds} unit="£ a year" />}
         {lha?.cap != null && lha?.rent != null && (
           <RentCap
             rent={lha.rent}
@@ -435,8 +479,6 @@ export function TripleLockNow({ card }) {
       id={card.id}
       title={card.title}
       icon={card.icon}
-      summary={`The State Pension rises ${pct(t.rise)} from ${april}, set by ${setBy}.`}
-      badge={STATE_TEXT[t.state] ?? t.state}
       csv={csv}
       dates={{ text: t.cpi?.period ? `Data through ${formatPeriod(t.cpi.period)}` : null, series: [] }}
       info={{
@@ -454,18 +496,26 @@ export function TripleLockNow({ card }) {
         sources: [{ label: "DWP, benefit and pension rates", href: t.source ?? DWP_RATES.href }, PE_SOURCE(file.rows)],
       }}
     >
-      <KpiFlow
-        steps={[
-          { key: "rise", value: pct(t.rise), label: `Rise from ${april}` },
-          ...(t.weekly ? [{ key: "weekly", value: ratePounds(t.weekly.to), label: "Full new State Pension a week", sub: `Up from ${ratePounds(t.weekly.from)}` }] : []),
-        ]}
-      />
-      <InputBars inputs={inputs} setBy={t.set_by} fmt={pct} />
+      <Answer value={pct(t.rise)} status={statusOf(t.state, t.source)}>
+        rise in the State Pension from {april}, set by {setBy}
+      </Answer>
+      <Part title="How it's worked out" icon="calculator" note="the highest of three">
+        <InputBars inputs={inputs} setBy={t.set_by} fmt={pct} />
+      </Part>
+      {t.weekly && (
+        <Part title="What it means in pounds" icon="banknote" note="a week">
+          <MoneyRows
+            years={/^\d{4}$/.test(String(t.april)) ? [String(Number(t.april) - 1), String(t.april)] : ["Now", "Then"]}
+            rows={[{ key: "new", icon: "armchair", label: "Full new State Pension", from: ratePounds(t.weekly.from), to: ratePounds(t.weekly.to), change: ratePence(t.weekly.to - t.weekly.from) }]}
+          />
+        </Part>
+      )}
       {next && (
-        <CalendarLine>
-          {`${aprilText(next.april, "The April after")}: ${(STATE_TEXT[next.state] ?? next.state ?? "inputs pending").toLowerCase()}.`}
-          {nextYear ? ` May to July ${nextYear - 1} earnings and September ${nextYear - 1} CPI, both out in October ${nextYear - 1}.` : ""}
-        </CalendarLine>
+        <NextStrip title={aprilText(next.april, "The April after")} status={statusOf(next.state) ?? STATUS.inputs_pending}>
+          {nextYear
+            ? `It depends on earnings growth for May to July ${nextYear - 1} and the CPI rate for September ${nextYear - 1}, both out in October ${nextYear - 1}.`
+            : "Its inputs are not out yet."}
+        </NextStrip>
       )}
     </FigureCard>
   );
@@ -534,6 +584,8 @@ export function tripleLockHeadline(history) {
 export function TripleLockHistory({ card }) {
   const file = useHouseholds();
   const [view, setView] = useState("chart");
+  const [allYears, setAllYears] = useState(false);
+  const phone = useViewportMatch(PHONE_QUERY);
   const history = file.rows?.triple_lock?.history ?? [];
   if (!history.length) return wait(card, file);
   const setByText = (v) => ({ earnings: "Earnings", cpi: "CPI", floor: "Floor" })[v] ?? v ?? "—";
@@ -591,7 +643,12 @@ export function TripleLockHistory({ card }) {
         />
       ) : (
         <>
-          <TripleLockBars history={history} />
+          {phone && history.length > PHONE_YEARS && (
+            <button type="button" className="vintages-full-toggle uprating-years-toggle" aria-pressed={allYears} onClick={() => setAllYears((was) => !was)}>
+              {allYears ? `Show the last ${PHONE_YEARS} years` : `Show all ${history.length} years`}
+            </button>
+          )}
+          <TripleLockBars history={phone && !allYears ? history.slice(-PHONE_YEARS) : history} />
           <LegendBox items={legendItems} label={`${card.title} legend`} />
         </>
       )}
@@ -641,21 +698,8 @@ function useFiscalDrag() {
   return useDataFile(FILES.fiscalDrag, PARSE.fiscalDrag);
 }
 
-/**
- * A fiscal drag card without its figures: loading, failed to load, "coming
- * soon" only when the file itself says it is pending, else not published.
- */
-const fiscalWait = (card, file) => {
-  const pending = file.status === "ready" && file.rows?.status === "pending";
-  return (
-    <CardState
-      title={card.title}
-      icon={card.icon}
-      status={file.status === "ready" ? "missing" : file.status}
-      line={pending ? `${card.line} The PolicyEngine UK estimate is coming soon.` : card.line}
-    />
-  );
-};
+const fiscalPending = (file) => file.status === "ready" && file.rows?.status === "pending";
+const fiscalWait = (card, file) => <CardState title={card.title} icon={card.icon} status={file.status === "ready" ? "missing" : file.status} line={card.line} />;
 
 const FISCAL_CAVEAT = "PolicyEngine estimates from survey data reweighted to official totals; HMRC's own taxpayer projections differ.";
 
@@ -663,6 +707,14 @@ const FISCAL_CAVEAT = "PolicyEngine estimates from survey data reweighted to off
 export function FiscalDragThresholds({ card }) {
   const file = useFiscalDrag();
   const d = file.rows;
+  // Until the estimate has run, one quiet line for the whole sub-tab
+  if (fiscalPending(file)) {
+    return (
+      <QuietNote id={card.id} title="Fiscal drag">
+        PolicyEngine UK&apos;s estimates of how many people the frozen income tax thresholds bring into tax, and of the thresholds against average earnings, will be here once they have been run.
+      </QuietNote>
+    );
+  }
   if (file.status !== "ready" || !d || d.pending || !d.thresholds?.length) return fiscalWait(card, file);
   const series = [
     { key: "personal_allowance", name: "Personal allowance", colour: SERIES_COLOURS[0] },
@@ -712,6 +764,7 @@ export function FiscalDragThresholds({ card }) {
 export function FiscalDragCounts({ card }) {
   const file = useFiscalDrag();
   const d = file.rows;
+  if (fiscalPending(file)) return null;
   if (file.status !== "ready" || !d || d.pending || !d.extra) return fiscalWait(card, file);
   const n = (v) => (v == null ? "—" : `${(v / 1e6).toLocaleString("en-GB", { maximumFractionDigits: 1, minimumFractionDigits: 1 })} million`);
   return (

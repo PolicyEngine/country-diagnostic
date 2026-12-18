@@ -38,19 +38,6 @@ export function change(from, to) {
   return { change: to - from, pct: from === 0 ? null : ((to - from) / from) * 100 };
 }
 
-/**
- * The example family's headline: "This family is £681 a year better off
- * in 2027-28, up 1.8%." (worse off, down; or unchanged), in whole pounds.
- */
-export function familyHeadline(net, years) {
-  if (!net?.values || net.values.length < 2 || net.values.some((v) => v == null)) return null;
-  const { change: c, pct } = change(net.values[0], net.values[1]);
-  const year = years?.[1] ?? "next year";
-  if (Math.round(c) === 0) return `This family's net income is unchanged in ${year}.`;
-  const pctText = pct == null ? "" : `, ${c > 0 ? "up" : "down"} ${Math.abs(Math.round(pct * 10) / 10).toFixed(1)}%`;
-  return `This family is ${wholePounds(Math.abs(c))} a year ${c > 0 ? "better" : "worse"} off in ${year}${pctText}.`;
-}
-
 const NUMBER_WORDS = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6 };
 const count = (word) => NUMBER_WORDS[String(word).toLowerCase()] ?? Number(word);
 
@@ -69,7 +56,16 @@ export function familyFacts(description, { area = null } = {}) {
     const part = raw.trim();
     if (!part) continue;
     let m;
-    if (/^couple$/i.test(part)) facts.push({ key: "adults", icon: "adults", text: "2 adults" });
+    if (/^married couple$/i.test(part)) facts.push({ key: "adults", icon: "adults", text: "Married couple" });
+    else if ((m = /^children aged ([\d\s]+and [\d]+)$/i.exec(part))) facts.push({ key: "children", icon: "children", text: `Children aged ${m[1]}` });
+    else if ((m = /^one earner on (\$[\d,]+)$/i.exec(part))) facts.push({ key: "earner", icon: "earner", text: `One earner, ${m[1]} a year` });
+    else if ((m = /^renting for (\$[\d,]+) a month(?: in (.+))?$/i.exec(part))) {
+      facts.push({ key: "rent", icon: "rent", text: `Rent, ${m[1]} a month` });
+      if (m[2]) facts.push({ key: "place", icon: "place", text: m[2] });
+    }
+    // The place's second part: "Columbus, Ohio"
+    else if (facts.at(-1)?.icon === "place") facts.at(-1).text += `, ${part}`;
+    else if (/^couple$/i.test(part)) facts.push({ key: "adults", icon: "adults", text: "2 adults" });
     else if (/^single (adult|parent|person)$/i.test(part)) facts.push({ key: "adults", icon: "adults", text: "1 adult" });
     else if ((m = /^(\w+) child(?:ren)? aged ([\d\s,and]+)$/i.exec(part))) {
       const ages = m[2].split(/\s*(?:,|and)\s*/).map(Number).filter(Number.isFinite).sort((a, b) => a - b);
@@ -159,4 +155,118 @@ export function frozenRuns(history, key = "uc_standard_allowance") {
     else runs.push([String(h.year), String(h.year)]);
   }
   return runs;
+}
+
+const NEAR = 1;
+
+/**
+ * A family's lines with their net income as the last, and, where the lines
+ * miss it by more than £1 or $1 in either year, the difference as a line of
+ * its own: what the table shows always adds up to the net income.
+ */
+function withOther(lines, net, other) {
+  const gap = (key) => net[key] - lines.filter((r) => !r.of).reduce((sum, r) => sum + r[key], 0);
+  const from = gap("from");
+  const to = gap("to");
+  const missing = Math.abs(from) > NEAR || Math.abs(to) > NEAR ? [{ key: "other", icon: "dots", from, to, ...other }] : [];
+  return [...lines, ...missing, net];
+}
+
+/** Whether a family's lines (not the parts nested under them) add up to its net income in both years, within a unit. */
+export function addsUp(rows) {
+  const net = rows.find((r) => r.total);
+  return ["from", "to"].every((key) => Math.abs(rows.filter((r) => !r.of && !r.total).reduce((sum, r) => sum + r[key], 0) - net[key]) <= NEAR);
+}
+
+const US_CREDITS = new Set(["eitc", "ctc", "refundable_ctc"]);
+const US_ICONS = { employment_income: "briefcase", income_tax: "landmark", employee_payroll_tax: "receipt", state_income_tax: "map", snap: "cart", household_net_income: "wallet" };
+
+/**
+ * The US example family's lines (households.json example_family), each as
+ * the family gets it (positive) or pays it (negative). The credits are
+ * already inside the federal income tax, so they are parts of it; a line
+ * the file adds later (free school meals) is counted as an amount received
+ * unless it is a tax.
+ */
+export function usFamilyRows(fam) {
+  const [a, b] = fam.years.map(String);
+  const rows = fam.rows.filter((r) => r[a] != null && r[b] != null);
+  const net = rows.find((r) => r.variable === "household_net_income" || /net income/i.test(r.label));
+  if (!net) return [];
+  const credits = rows.filter((r) => US_CREDITS.has(r.variable));
+  const lines = rows
+    .filter((r) => r !== net && !US_CREDITS.has(r.variable))
+    .flatMap((r) => {
+      const tax = /tax/i.test(r.variable);
+      const line = { key: r.variable, icon: US_ICONS[r.variable] ?? "handHeart", label: r.label, from: (tax ? -r[a] : r[a]) || 0, to: (tax ? -r[b] : r[b]) || 0 };
+      if (r.variable !== "income_tax") return [line];
+      const refund = line.from > 0 && line.to > 0;
+      return [
+        { ...line, label: refund ? "Federal tax refund" : r.label, tip: refund ? "Credits beyond the tax owed, paid to the family" : undefined },
+        ...credits.map((c) => ({ key: c.variable, label: c.label, from: c[a], to: c[b], of: true })),
+      ];
+    });
+  return withOther(lines, { key: "net", icon: US_ICONS.household_net_income, label: "Net income", from: net[a], to: net[b], total: true }, { label: "Other amounts in net income", tip: "Not listed separately in the data" });
+}
+
+const UK_PARTS = [
+  ["Universal Credit standard allowance", "Standard allowance"],
+  ["Universal Credit child element", "Child element"],
+  ["Universal Credit housing element", "Housing element"],
+];
+
+/**
+ * The UK example family's lines: earnings (from its description), Universal
+ * Credit with the elements it is made of and the reduction for earnings,
+ * Child Benefit, the rest of net income (taxes and anything else), and the
+ * net income itself.
+ */
+export function ukFamilyRows(family) {
+  const byItem = new Map(family.rows.map((r) => [r.item, r.values]));
+  const line = (key, icon, label, values, more = {}) => (values?.[0] == null || values?.[1] == null ? null : { key, icon, label, from: values[0], to: values[1], ...more });
+  const net = line("net", "wallet", "Net income", byItem.get("Household net income"), { total: true });
+  if (!net) return [];
+  const pay = /earning £([\d,]+) a year/i.exec(family.description ?? "");
+  const earned = pay ? Number(pay[1].replace(/,/g, "")) : null;
+  const uc = byItem.get("Universal Credit");
+  const parts = UK_PARTS.map(([item, label]) => line(item, null, label, byItem.get(item), { of: true })).filter(Boolean);
+  const cut = uc && parts.length ? ["from", "to"].map((key, i) => uc[i] - parts.reduce((sum, p) => sum + p[key], 0)) : null;
+  const lines = [
+    line("earnings", "briefcase", "Earnings", earned == null ? null : [earned, earned]),
+    line("uc", "handCoins", "Universal Credit", uc),
+    ...(uc ? parts : []),
+    cut && cut.some((v) => Math.abs(v) > NEAR) ? { key: "taper", label: "Reduction for earnings", from: cut[0], to: cut[1], of: true } : null,
+    line("child_benefit", "baby", "Child Benefit", byItem.get("Child Benefit")),
+  ].filter(Boolean);
+  return withOther(lines, net, { label: "Taxes and other amounts", tip: "Such as income tax; not listed separately in the data" });
+}
+
+/**
+ * The amounts the law has fixed in dollars (frozen_thresholds.json), the
+ * most eroded first, in short names; the minimum wage, which is not a tax
+ * amount, apart.
+ */
+const FROZEN_NAMES = {
+  ss_benefit_tax_1984: { name: "Social Security benefits start to be taxed", icon: "lifebuoy" },
+  ss_benefit_tax_1994: { name: "Up to 85% of Social Security benefits taxed", icon: "percent" },
+  niit: { name: "Net investment income tax", icon: "trend" },
+  additional_medicare: { name: "Additional Medicare tax", icon: "handHeart" },
+  capital_loss_limit: { name: "Capital losses deductible from other income", icon: "line" },
+  federal_minimum_wage: { name: "Federal minimum wage, an hour", icon: "briefcase", wage: true },
+};
+
+export function frozenRows(thresholds) {
+  const rows = thresholds
+    .map((t) => ({
+      id: t.id,
+      icon: "calculator",
+      name: t.label.replace(/\s*\(.*\)$/, ""),
+      wage: false,
+      ...FROZEN_NAMES[t.id],
+      since: t.set_year,
+      amounts: t.amounts.map((x) => ({ filing: x.filing, nominal: x.nominal, indexed: x.if_indexed_to_cpi_u })),
+      loss: t.real_loss_percent,
+    }))
+    .sort((x, y) => y.loss - x.loss);
+  return { tax: rows.filter((r) => !r.wage), wage: rows.filter((r) => r.wage) };
 }

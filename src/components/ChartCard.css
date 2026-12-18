@@ -179,6 +179,12 @@
 }
 
 @media (min-width: 1025px) {
+  /* A legend box or a note straight after the plot: the next free row, full width */
+  .charts-grid > div:not(:only-child) > .ls-chart-rows > * {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+
   /* Rows 4 to 7 of a paired card (see the charts-grid rules in globals.css) */
   .charts-grid > div:not(:only-child) > .ls-chart-rows > .chart-plot,
   .charts-grid > div:not(:only-child) > .ls-chart-rows > .chart-legend,

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Bar, BarChart, CartesianGrid, ResponsiveContainer, XAxis, YAxis } from "recharts";
+import { Bar, BarChart, CartesianGrid, Cell, ReferenceLine, ResponsiveContainer, XAxis, YAxis } from "recharts";
 import ChartCard from "../ChartCard";
 import ViewToggle from "../ViewToggle";
 import LegendBox from "../legend/LegendBox";
@@ -8,12 +8,15 @@ import { Tooltip } from "../ViewportTooltip";
 import { TOOLTIP_PROPS } from "../ChartTooltip";
 import CardState from "./CardState";
 import FigureCard from "./FigureCard";
-import { CalendarLine, KpiChip, KpiFlow } from "./households/HouseholdVisuals";
-import { STATE_TEXT } from "./HouseholdCards";
+import TitleIcon from "../TitleIcon";
+import { Answer, Breakdown, MoneyRows, NextStrip, Part, Steps } from "./households/Answer";
+import { FamilyFacts } from "./households/HouseholdVisuals";
+import { familyFacts, frozenRows, usFamilyRows } from "./households/householdData";
+import { listText } from "./hci/hciData";
 import useDataFile from "../../hooks/useDataFile";
 import useElementWidth from "../../hooks/useElementWidth";
 import { buildChartCsv } from "../../utils/chartCsv";
-import { AXIS_LINE, GRID_PROPS, SERIES_COLOURS, TICK_STYLE, axisWidth, fittedAxis, useNarrowViewport } from "../../utils/chartTheme";
+import { AXIS_LINE, CHART_COLOURS, GRID_PROPS, SERIES_COLOURS, TICK_STYLE, axisWidth, fittedAxis, useNarrowViewport } from "../../utils/chartTheme";
 import { formatPeriod } from "../../utils/periods";
 import { formatValue } from "../../utils/values";
 import "./cards.css";
@@ -87,13 +90,36 @@ function Table({ rows, columns, caption }) {
   );
 }
 
-/** "the 2027 COLA" state, in words: inputs pending, input known, announced, in force. */
-const stateText = (state) => STATE_TEXT[state] ?? state ?? null;
+/** A COLA's status: worked out here from BLS's CPI-W, or announced only when the data says so. */
+const COLA_STATUS = {
+  input_known: { kind: "computed", text: "Set by published CPI-W" },
+  announced: { kind: "done", text: "Announced by SSA" },
+  in_force: { kind: "done", text: "In force" },
+  inputs_pending: { kind: "waiting", text: "Not known yet" },
+};
+
+const PEOPLE = [
+  [/^individual/i, "One person", "user"],
+  [/^couple/i, "A couple", "users"],
+];
 
 /**
- * The cost-of-living adjustment for next January: the July-September CPI-W
- * average against the same quarter a year earlier, the COLA it sets, and
- * the SSI federal benefit rates before and after.
+ * SSI's maximum payments before and after the COLA, in whole dollars, as
+ * SSA sets them. An amount the data does not mark as published is worked
+ * out from the COLA, so it is approximate ("about").
+ */
+export const ssiRows = (rows = []) =>
+  rows.map((r) => {
+    const [, label, icon] = PEOPLE.find(([pattern]) => pattern.test(r.label)) ?? [null, r.label, "user"];
+    const from = Math.round(r.before);
+    const to = Math.round(r.after_approx);
+    return { key: r.label, icon, label, from, to, change: to - from, about: r.published !== true, source: r.source ?? null, href: r.source_url ?? null };
+  });
+
+/**
+ * The cost-of-living adjustment for next January: the rise, the two CPI-W
+ * averages it is worked out from, what it means for SSI's maximum payments,
+ * and when the one after it will be known.
  */
 export function ColaNow({ card }) {
   const file = useHouseholds();
@@ -101,7 +127,11 @@ export function ColaNow({ card }) {
   const now = ss?.current;
   if (!now?.cola_percent && now?.cola_percent !== 0) return wait(card, file);
   const next = ss.next;
-  const ssi = ss.ssi?.rows ?? [];
+  const ssi = ssiRows(ss.ssi?.rows);
+  const readings = next?.latest_readings;
+  // SSA's own notice, where the data gives it
+  const announced = ssi.find((r) => r.source && !r.about);
+  const status = COLA_STATUS[now.state];
   const csv = () =>
     buildChartCsv({
       title: card.title,
@@ -115,8 +145,8 @@ export function ColaNow({ card }) {
         { label: `CPI-W, July to September ${now.year - 1} average`, value: now.q3_average },
         { label: `COLA from January ${now.year}, percent`, value: now.cola_percent },
         ...ssi.flatMap((r) => [
-          { label: `SSI federal benefit rate, ${r.label}, ${ss.ssi.year_before}`, value: r.before },
-          { label: `SSI federal benefit rate, ${r.label}, ${ss.ssi.year} (after the COLA, approximate)`, value: r.after_approx },
+          { label: `SSI maximum federal payment, ${r.label.toLowerCase()}, ${ss.ssi.year_before}`, value: r.from },
+          { label: `SSI maximum federal payment, ${r.label.toLowerCase()}, ${ss.ssi.year}${r.about ? " (approximate)" : ""}`, value: r.to },
         ]),
       ],
     });
@@ -125,12 +155,10 @@ export function ColaNow({ card }) {
       id={card.id}
       title={card.title}
       icon={card.icon}
-      summary={`The CPI-W rose ${pct(now.cola_percent)} over the year to July-September ${now.year - 1}, so Social Security and SSI rise ${pct(now.cola_percent)} from January ${now.year}.`}
-      badge={stateText(now.state)}
       csv={csv}
       dates={{ text: `Data through September ${now.year - 1}`, series: [] }}
       info={{
-        shows: "The cost-of-living adjustment (COLA) to Social Security and SSI benefits for next January, its two inputs and the SSI rates it sets.",
+        shows: "The cost-of-living adjustment (COLA) to Social Security and SSI benefits for next January, its two inputs and the SSI payments it sets.",
         how: [
           ss.rule,
           now.state_note,
@@ -138,41 +166,47 @@ export function ColaNow({ card }) {
             ? `policyengine-us ${file.rows?.policyengine?.policyengine_us ?? ""} holds ${pct(now.policyengine_cola)} for ${now.year}: ${now.policyengine_note ?? "a projection"}. The card uses the rule on BLS's published CPI-W.`
             : null,
           ss.ssi?.rule,
+          readings?.implied_cola_percent != null
+            ? `The average CPI-W for ${listText(readings.months.map((m) => formatPeriod(m)))} is ${pct(readings.implied_cola_percent)} above July to September ${next.year - 2}. That covers only the few months since then, not a year, so it does not show what the January ${next.year} COLA will be.`
+            : null,
         ],
-        caveats: [ss.caveat],
-        sources: [BLS_CPIW, SSA_COLA, peSource(file.rows)],
+        caveats: [ssi.some((r) => r.about) ? "SSI amounts marked “about” are this year's rate times the COLA, to the whole dollar; SSA's figure can differ by a dollar." : null, ss.caveat],
+        sources: [...(announced ? [{ label: announced.source, href: announced.href }] : []), BLS_CPIW, SSA_COLA, peSource(file.rows)],
       }}
     >
-      <KpiFlow
-        steps={[
-          { key: "base", value: now.base_average.toFixed(3), label: `CPI-W, Jul-Sep ${now.base_year}` },
-          { key: "q3", value: now.q3_average.toFixed(3), label: `CPI-W, Jul-Sep ${now.year - 1}` },
-          { key: "cola", value: `${pct(now.cola_percent)} COLA`, label: `From January ${now.year}`, sub: "Social Security and SSI" },
-        ]}
-      />
-      {ssi.map((r) => (
-        <KpiChip key={r.label}>
-          SSI federal benefit rate, {r.label.toLowerCase()}: {dollars(r.before)} in {ss.ssi.year_before}, about {dollars(r.after_approx, 2)} in {ss.ssi.year}
-        </KpiChip>
-      ))}
+      <Answer value={pct(now.cola_percent)} status={status && { ...status, href: now.state === "announced" ? now.source_url ?? announced?.href : undefined }}>
+        Social Security and SSI payments rise from January {now.year}
+      </Answer>
+      <Part title="How it's worked out" icon="calculator" note="average CPI-W, the price index for wage earners">
+        <Steps
+          steps={[
+            { key: "base", icon: "calendar", label: `July to September ${now.base_year}`, value: now.base_average.toFixed(3) },
+            { key: "q3", icon: "calendar", label: `July to September ${now.year - 1}`, value: now.q3_average.toFixed(3) },
+            { key: "cola", icon: "trend", label: "Rise, to the nearest 0.1%", value: formatValue(now.cola_percent, "percent", { plus: true }), result: true },
+          ]}
+        />
+      </Part>
+      {ssi.length > 0 && (
+        <Part title="What it means in dollars" icon="banknote" note="SSI maximum federal payment, a month">
+          <MoneyRows
+            years={[ss.ssi.year_before, ss.ssi.year]}
+            rows={ssi.map((r) => ({ ...r, from: dollars(r.from), to: `${r.about ? "about " : ""}${dollars(r.to)}`, change: `${r.about ? "about " : ""}${signedDollars(r.change)} a month` }))}
+          />
+        </Part>
+      )}
       {next && (
-        <CalendarLine>
-          {`January ${next.year}: ${(stateText(next.state) ?? "inputs pending").toLowerCase()}. Its inputs are July to September ${next.q3_year} CPI-W, the last out in October ${next.q3_year}.`}
-          {next.latest_readings?.implied_cola_percent != null
-            ? ` On the ${next.latest_readings.label} (${next.latest_readings.months.map((m) => formatPeriod(m, { short: true })).join(", ")}), the COLA would be ${pct(next.latest_readings.implied_cola_percent)}.`
-            : ""}
-        </CalendarLine>
+        <NextStrip title={`January ${next.year}`} status={COLA_STATUS[next.state] ?? COLA_STATUS.inputs_pending}>
+          It depends on CPI-W for July to September {next.q3_year}. The last of the three comes out in October {next.q3_year}.
+        </NextStrip>
       )}
     </FigureCard>
   );
 }
 
-const COLA_KEYS = [
-  { key: "rise_percent", name: "CPI-W rise, July-September", colour: SERIES_COLOURS[1] },
-  { key: "cola_percent", name: "COLA", colour: SERIES_COLOURS[0] },
-];
+// The COLA to a decimal place is its CPI-W rise rounded (or zero where CPI-W fell)
+const sameAsRise = (h) => Math.abs(Math.max(0, h.rise_percent) - h.cola_percent) <= 0.051;
 
-/** The CPI-W rise and the COLA it set, each January since 2012. */
+/** The COLA each January since 2012, with its average, its peak and the latest labelled. */
 export function ColaHistory({ card }) {
   const file = useHouseholds();
   const [view, setView] = useState("chart");
@@ -180,9 +214,14 @@ export function ColaHistory({ card }) {
   const [ref, width] = useElementWidth();
   const history = file.rows?.social_security?.history ?? [];
   if (!history.length) return wait(card, file);
-  const every = width && width < 520 ? 2 : 1;
-  const axis = fittedAxis(history.flatMap((h) => COLA_KEYS.map((k) => h[k.key])));
+  const every = width && width < 520 ? 3 : 1;
+  const colas = history.map((h) => h.cola_percent);
+  const average = colas.reduce((sum, v) => sum + v, 0) / colas.length;
+  const peak = Math.max(...colas);
+  const last = history.at(-1);
+  const axis = fittedAxis([0, ...colas, peak * 1.08]);
   const zeros = history.filter((h) => h.cola_percent === 0).map((h) => h.year);
+  const labelled = (h) => h === last || h.cola_percent === peak || h.cola_percent === 0;
   const csv = () =>
     buildChartCsv({
       title: card.title,
@@ -195,21 +234,26 @@ export function ColaHistory({ card }) {
       ],
       rows: history,
     });
-  const legendItems = COLA_KEYS.map((k) => ({ key: k.key, label: k.name, colour: k.colour, kind: "bar" }));
+  const legendItems = [
+    { key: "latest", label: `COLA, January ${last.year}`, colour: CHART_COLOURS.after, kind: "bar" },
+    { key: "earlier", label: "Earlier Januaries", colour: CHART_COLOURS.before, kind: "bar" },
+    { key: "average", label: `Average, ${history[0].year} to ${last.year}: ${pct(average)}`, colour: CHART_COLOURS.reference, kind: "dash", dash: "4 4" },
+  ];
   return (
     <ChartCard
       id={card.id}
       title={card.title}
       icon={card.icon}
-      summary={`From ${history[0].year} to ${history.at(-1).year}, the COLA ranged from ${pct(Math.min(...history.map((h) => h.cola_percent)))} to ${pct(Math.max(...history.map((h) => h.cola_percent)))}.`}
+      summary={`From ${history[0].year} to ${last.year}, the COLA ranged from ${pct(Math.min(...colas))} to ${pct(peak)} and averaged ${pct(average)}.`}
       viewToggle={<ViewToggle value={view} onChange={setView} name={card.title} />}
-      download={{ filename: card.id, csv, legendItems: legendItems.map((i) => ({ label: i.label, color: i.colour })) }}
-      dates={{ text: `Data through September ${history.at(-1).q3_year}`, series: [] }}
+      download={{ filename: card.id, csv, legendItems: legendItems.map((i) => ({ label: i.label, color: i.colour, ...(i.dash ? { type: "line", dash: i.dash } : {}) })) }}
+      dates={{ text: `Data through September ${last.q3_year}`, series: [] }}
       info={{
         shows: card.line,
-        read: ["Each pair of bars is one January: the CPI-W rise the rule measured, and the COLA it set, rounded to 0.1%."],
+        read: [`Each bar is one January's COLA. The dashed line is the plain average over the years shown.${zeros.length ? " “0%” marks a January with no increase." : ""}`],
         how: [
           "The rise is the July-September CPI-W average over the same quarter in the last year a COLA took effect; with no COLA the year before, the base stays at that earlier quarter.",
+          history.every(sameAsRise) ? "The COLA is that CPI-W rise rounded to 0.1%, so the chart draws the two as one bar; the table gives both." : null,
           zeros.length ? `No COLA in ${zeros.join(", ")}: the CPI-W was below its base.` : null,
         ],
         caveats: ["The tracker recomputes each COLA from BLS's CPI-W; every one matches SSA's published COLA."],
@@ -230,7 +274,7 @@ export function ColaHistory({ card }) {
         <>
           <ChartRows plotRef={ref} height={narrow ? 220 : 300} legend={false}>
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={history} margin={{ top: 12, right: 16, left: 0, bottom: 0 }} barGap={2}>
+              <BarChart data={history} margin={{ top: 12, right: 16, left: 0, bottom: 0 }}>
                 <CartesianGrid {...GRID_PROPS} />
                 <XAxis dataKey="year" tick={TICK_STYLE} axisLine={AXIS_LINE} tickLine={false} interval={every - 1} />
                 <YAxis domain={axis.domain} ticks={axis.ticks} tickFormatter={pctTick} tick={TICK_STYLE} axisLine={false} tickLine={false} width={yWidth(axis.ticks, pctTick)} />
@@ -240,21 +284,26 @@ export function ColaHistory({ card }) {
                     active && payload?.length ? (
                       <div className="chart-tooltip">
                         <p className="chart-tooltip-label">January {label}</p>
-                        {COLA_KEYS.map((k) => (
-                          <div key={k.key} className="chart-tooltip-row">
-                            <span className="chart-tooltip-swatch" style={{ background: k.colour }} />
-                            <span>
-                              {k.name}: {pct(payload[0].payload[k.key], k.key === "rise_percent" ? 2 : 1)}
-                            </span>
-                          </div>
-                        ))}
+                        <div className="chart-tooltip-row">
+                          <span>
+                            COLA: {pct(payload[0].payload.cola_percent)} (CPI-W rise {pct(payload[0].payload.rise_percent, 2)})
+                          </span>
+                        </div>
                       </div>
                     ) : null
                   }
                 />
-                {COLA_KEYS.map((k) => (
-                  <Bar key={k.key} dataKey={k.key} name={k.name} fill={k.colour} isAnimationActive={false} maxBarSize={18} />
-                ))}
+                <Bar dataKey="cola_percent" name="COLA" isAnimationActive={false} maxBarSize={30} label={<ColaLabel history={history} labelled={labelled} />}>
+                  {history.map((h) => (
+                    <Cell key={h.year} fill={h === last ? CHART_COLOURS.after : CHART_COLOURS.before} />
+                  ))}
+                </Bar>
+                <ReferenceLine
+                  y={average}
+                  stroke={CHART_COLOURS.reference}
+                  strokeDasharray="4 4"
+                  strokeWidth={1.5}
+                />
               </BarChart>
             </ResponsiveContainer>
           </ChartRows>
@@ -265,6 +314,25 @@ export function ColaHistory({ card }) {
   );
 }
 
+/** A bar's figure over it, for the latest, the highest and a year with none. */
+function ColaLabel({ x, y, width, index, history, labelled }) {
+  const h = history[index];
+  if (!h || !labelled(h)) return null;
+  const latest = h === history.at(-1);
+  return (
+    <text x={x + width / 2} y={y - 6} textAnchor="middle" fontSize={12} fontWeight={600} fill={latest ? CHART_COLOURS.brandText : CHART_COLOURS.text}>
+      {h.cola_percent === 0 ? "0%" : pct(h.cola_percent)}
+    </text>
+  );
+}
+
+const IRS_ICONS = [
+  [/jointly/i, "users"],
+  [/standard deduction/i, "user"],
+  [/child tax credit/i, "baby"],
+  [/EITC|earned income/i, "handCoins"],
+];
+
 /** IRS amounts for this year and next: the standard deduction, CTC and EITC. */
 export function IrsIndexing({ card }) {
   const file = useHouseholds();
@@ -272,7 +340,9 @@ export function IrsIndexing({ card }) {
   if (!irs?.rows?.length) return wait(card, file);
   const [a, b] = irs.years;
   const rows = irs.rows.map((r) => ({ ...r, change: r[b] - r[a], pct: r[a] ? ((r[b] - r[a]) / r[a]) * 100 : null }));
-  const sd = rows.find((r) => /standard deduction, single/i.test(r.label));
+  const sd = rows.find((r) => /standard deduction, single/i.test(r.label)) ?? rows[0];
+  // The data says whether next year's amounts are the IRS's own
+  const status = irs.published === true ? { kind: "done", text: "Published by the IRS", href: irs.source_url } : { kind: "projected", text: "PolicyEngine values" };
   const csv = () =>
     buildChartCsv({
       title: card.title,
@@ -291,44 +361,84 @@ export function IrsIndexing({ card }) {
       id={card.id}
       title={card.title}
       icon={card.icon}
-      summary={sd ? `The standard deduction for a single filer rises from ${dollars(sd[a])} in ${a} to ${dollars(sd[b])} in ${b}.` : null}
       download={{ filename: card.id, csv }}
       dates={{ text: `Data through ${b} amounts`, series: [] }}
-      info={{ shows: card.line, how: [irs.rule], caveats: [irs.note], sources: [peSource(file.rows), { label: "IRS, inflation adjustments (Revenue Procedures)", href: "https://www.irs.gov/newsroom" }] }}
+      info={{
+        shows: card.line,
+        how: [irs.rule],
+        caveats: [irs.note],
+        sources: [{ label: irs.source ?? "IRS, inflation adjustments (Revenue Procedures)", href: irs.source_url ?? "https://www.irs.gov/newsroom" }, peSource(file.rows)],
+      }}
     >
-      <Table
-        rows={rows}
-        caption={card.title}
-        columns={[
-          { key: "label", label: "Amount", text: true },
-          { key: a, label: a, format: (v) => dollars(v) },
-          { key: b, label: b, format: (v) => dollars(v) },
-          { key: "change", label: "Change", format: signedDollars },
-          { key: "pct", label: "%", format: (v) => (v == null ? "—" : formatValue(v, "percent", { plus: true })) },
-        ]}
-      />
+      <div className="chart-plot figure-card-plot">
+        <Answer value={dollars(sd[b])} status={status}>
+          {sd.label.toLowerCase()}, in {b}: {signedDollars(sd.change)} on {a}
+        </Answer>
+        <Part title="Each amount" icon="receipt" note="$ a year">
+          <MoneyRows
+            years={[a, b]}
+            rows={rows.map((r) => ({
+              key: r.label,
+              icon: IRS_ICONS.find(([pattern]) => pattern.test(r.label))?.[1] ?? "receipt",
+              label: r.label,
+              from: dollars(r[a]),
+              to: dollars(r[b]),
+              change: `${signedDollars(r.change)}${r.pct == null ? "" : ` · ${formatValue(r.pct, "percent", { plus: true })}`}`,
+            }))}
+          />
+        </Part>
+      </div>
     </ChartCard>
   );
 }
 
-/** SNAP maximum allotments and the HHS poverty guidelines, by household size. */
+const PEOPLE_DEFAULT = 4;
+const peopleText = (n) => `${n} ${n === 1 ? "person" : "people"}`;
+
+/** One household size from those the data has, as a row of buttons. */
+function SizePicker({ sizes, value, onChange }) {
+  const move = (event) => {
+    const step = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[event.key];
+    if (!step) return;
+    event.preventDefault();
+    const next = sizes[(sizes.indexOf(value) + step + sizes.length) % sizes.length];
+    onChange(next);
+    event.currentTarget.querySelector(`[data-size="${next}"]`)?.focus();
+  };
+  return (
+    <div className="size-picker" data-export="skip">
+      <span id="household-size-label">People in the household</span>
+      <span className="size-picker-options" role="radiogroup" aria-labelledby="household-size-label" onKeyDown={move}>
+        {sizes.map((n) => (
+          <button key={n} type="button" role="radio" data-size={n} aria-checked={n === value} tabIndex={n === value ? 0 : -1} onClick={() => onChange(n)}>
+            {n}
+          </button>
+        ))}
+      </span>
+    </div>
+  );
+}
+
+/** SNAP maximum allotments and the HHS poverty guidelines, for a chosen household size. */
 export function SnapAndPoverty({ card }) {
   const file = useHouseholds();
+  const [view, setView] = useState("chart");
+  const [chosen, setChosen] = useState(PEOPLE_DEFAULT);
   const snap = file.rows?.indexing?.snap;
   const pg = file.rows?.indexing?.poverty_guidelines;
   if (!snap?.rows?.length && !pg?.rows?.length) return wait(card, file);
   const [fyA, fyB] = (snap?.fiscal_years ?? ["2026", "2027"]).map(String);
   const keyA = `fy${fyA}`;
   const keyB = `fy${fyB}`;
+  const bySnap = new Map((snap?.rows ?? []).map((r) => [r.household_size, r]));
   const byPg = new Map((pg?.rows ?? []).map((r) => [r.household_size, r.amount]));
-  const rows = (snap?.rows ?? []).map((r) => ({
-    size: r.household_size,
-    a: r[keyA]?.value,
-    b: r[keyB]?.value,
-    projected: r[keyB]?.projected,
-    pg: byPg.get(r.household_size),
-  }));
-  const four = rows.find((r) => r.size === 4);
+  const sizes = [...new Set([...bySnap.keys(), ...byPg.keys()])].sort((x, y) => x - y);
+  const rows = sizes.map((size) => {
+    const r = bySnap.get(size);
+    return { size, a: r?.[keyA]?.value, b: r?.[keyB]?.value, projected: r?.[keyB]?.projected === true, published: r?.[keyB]?.published === true, source: r?.[keyB]?.source, href: r?.[keyB]?.source_url, pg: byPg.get(size) };
+  });
+  const row = rows.find((r) => r.size === chosen) ?? rows[0];
+  const anyProjected = rows.some((r) => r.projected);
   const csv = () =>
     buildChartCsv({
       title: card.title,
@@ -347,30 +457,57 @@ export function SnapAndPoverty({ card }) {
       id={card.id}
       title={card.title}
       icon={card.icon}
-      summary={four ? `For four people, the SNAP maximum goes from ${dollars(four.a)} a month in FY${fyA} to ${dollars(four.b)} in FY${fyB}${four.projected ? " (projected)" : ""}.` : null}
+      viewToggle={<ViewToggle value={view} onChange={setView} name={card.title} />}
       download={{ filename: card.id, csv }}
       dates={{ text: `Data through FY${fyB} and ${pg?.year ?? ""}`, series: [] }}
       info={{
         shows: card.line,
         how: [snap?.rule, pg?.next_year_projection?.rule, pg?.next_year_projection?.note ? `${pg.next_year_projection.year}: ${pg.next_year_projection.note}` : null],
-        caveats: [snap?.note, `Poverty guidelines for the ${pg?.region ?? "48 contiguous states and DC"}; Alaska and Hawaii have their own.`],
-        sources: [peSource(file.rows), { label: pg?.source ?? "HHS ASPE poverty guidelines", href: "https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines" }],
+        caveats: [
+          anyProjected ? "Projected SNAP amounts are policyengine-us's; USDA's published figure may differ." : null,
+          snap?.note,
+          `Poverty guidelines for the ${pg?.region ?? "48 contiguous states and DC"}; Alaska and Hawaii have their own.`,
+        ],
+        sources: [...(row.source ? [{ label: row.source, href: row.href }] : []), peSource(file.rows), { label: pg?.source ?? "HHS ASPE poverty guidelines", href: "https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines" }],
       }}
     >
-      <Table
-        rows={rows}
-        caption={card.title}
-        columns={[
-          { key: "size", label: "People", text: true },
-          { key: "a", label: `SNAP FY${fyA}`, format: (v) => dollars(v) },
-          { key: "b", label: `SNAP FY${fyB}`, format: (v, r) => `${dollars(v)}${r.projected ? "*" : ""}` },
-          { key: "pg", label: `Poverty line ${pg?.year ?? ""}`, format: (v) => dollars(v) },
-        ]}
-      />
-      {rows.some((r) => r.projected) && <p className="hci-note">* Projected by policyengine-us; USDA&apos;s published figure may differ.</p>}
+      {view === "table" ? (
+        <>
+          <Table
+            rows={rows}
+            caption={card.title}
+            columns={[
+              { key: "size", label: "People", text: true },
+              { key: "a", label: `SNAP FY${fyA}, a month`, format: (v) => dollars(v) },
+              { key: "b", label: `SNAP FY${fyB}, a month`, format: (v, r) => `${dollars(v)}${r.projected ? "*" : ""}` },
+              { key: "pg", label: `Poverty guideline ${pg?.year ?? ""}, a year`, format: (v) => dollars(v) },
+            ]}
+          />
+          {anyProjected && <p className="hci-note">* Projected by policyengine-us.</p>}
+        </>
+      ) : (
+        <div className="chart-plot figure-card-plot">
+          <SizePicker sizes={sizes} value={row.size} onChange={setChosen} />
+          {row.b != null && (
+            <Part title="SNAP maximum" icon="cart" note={`a month, ${peopleText(row.size)}`}>
+              <Answer value={dollars(row.b)} status={row.projected ? { kind: "projected", text: "Projected" } : row.published ? { kind: "done", text: "Published amount", href: row.href } : null}>
+                a month in FY{fyB}
+                {row.a != null && `, ${signedDollars(Math.round(row.b) - Math.round(row.a))} on FY${fyA}'s ${dollars(row.a)}`}
+              </Answer>
+            </Part>
+          )}
+          {row.pg != null && (
+            <Part title={`${pg.year} poverty guideline`} icon="scale" note={`a year, ${peopleText(row.size)}`}>
+              <Answer value={dollars(row.pg)}>a year of income, before tax. Many programs set their limits as a share of it</Answer>
+            </Part>
+          )}
+        </div>
+      )}
     </ChartCard>
   );
 }
+
+const PRELIMINARY_MONTHS = 12;
 
 /** Chained CPI-U against CPI-U since 2017 (2017 = 100): how much more slowly the IRS's amounts now rise. */
 export function ChainedCpi({ card }) {
@@ -385,6 +522,9 @@ export function ChainedCpi({ card }) {
   const axis = lineAxis(c.path.flatMap((r) => [r.cpi_u, r.chained_cpi_u]));
   const januaries = c.path.map((r) => r.period).filter((p) => p.endsWith("-01"));
   const gap = c.cpi_u - c.chained_cpi_u;
+  const last = c.path.at(-1);
+  // BLS revises chained CPI-U for about a year
+  const preliminary = c.path.slice(-PRELIMINARY_MONTHS);
   return (
     <ChartCard
       id={card.id}
@@ -420,34 +560,49 @@ export function ChainedCpi({ card }) {
         xTickFormat={(p) => p.slice(0, 4)}
         dots={false}
         yFormat={(v) => String(v)}
+        tooltipFormat={(v) => v.toFixed(1)}
         yDomain={axis.domain}
         yTicks={axis.ticks}
         legend={false}
+        fillBetween={["cpi_u", "chained_cpi_u"]}
+        forecastRegion={{ from: preliminary[0].period, to: last.period }}
+        marks={[
+          { key: "cpi_u", x: last.period, y: last.cpi_u, label: `CPI-U ${last.cpi_u.toFixed(1)}, ${gap.toFixed(1)} points higher`, colour: series[0].colour, text: CHART_COLOURS.ink, place: "topEnd", near: true },
+          { key: "chained", x: last.period, y: last.chained_cpi_u, label: `Chained CPI-U ${last.chained_cpi_u.toFixed(1)}`, colour: series[1].colour, text: CHART_COLOURS.brandText, place: "bottomEnd", far: true },
+        ]}
       />
-      <LegendBox items={series.map((s) => ({ key: s.key, label: s.name, colour: s.colour, kind: s.dash ? "dash" : "line", dash: s.dash }))} label={`${card.title} legend`} />
+      <LegendBox
+        items={[
+          ...series.map((s) => ({ key: s.key, label: s.name, colour: s.colour, kind: s.dash ? "dash" : "line", dash: s.dash })),
+          { key: "preliminary", label: "Chained CPI-U preliminary (about 12 months)", colour: CHART_COLOURS.axis, kind: "band" },
+        ]}
+        label={`${card.title} legend`}
+      />
+      <p className="year-share-note">Federal tax amounts have risen with the slower one, chained CPI-U, since the 2017 tax law.</p>
     </ChartCard>
   );
 }
 
-/** The Columbus family's taxes, credits, SNAP and net income this year and next, from policyengine-us. */
+/** The Columbus family's net income this year and next, line by line, from policyengine-us. */
 export function UsExampleFamily({ card }) {
   const file = useHouseholds();
   const fam = file.rows?.example_family;
-  if (!fam?.rows?.length) return wait(card, file);
-  const [a, b] = fam.years.map(String);
-  const rows = fam.rows.map((r) => ({ ...r, change: r[b] - r[a], strong: /net income/i.test(r.label) }));
-  const net = rows.find((r) => r.strong);
+  const rows = fam?.rows?.length ? usFamilyRows(fam) : [];
+  if (!rows.length) return wait(card, file);
+  const years = fam.years.map(String);
+  const net = rows.at(-1);
   const csv = () =>
     buildChartCsv({
       title: card.title,
-      units: "$ a year, whole dollars",
+      units: "$ a year, whole dollars; amounts the family pays are negative",
       columns: [
+        { key: "part", label: "Part of" },
         { key: "label", label: "Amount" },
-        { key: a, label: a, decimals: 0 },
-        { key: b, label: b, decimals: 0 },
+        { key: "from", label: years[0], decimals: 0 },
+        { key: "to", label: years[1], decimals: 0 },
         { key: "change", label: "Change, $", decimals: 0 },
       ],
-      rows,
+      rows: rows.map((r) => ({ ...r, part: r.of ? "Federal income tax" : "", change: r.to - r.from })),
       notes: [`Family: ${fam.label}`],
     });
   return (
@@ -455,43 +610,38 @@ export function UsExampleFamily({ card }) {
       id={card.id}
       title={card.title}
       icon={card.icon}
-      summary={net ? `The family's net income goes from ${dollars(net[a])} in ${a} to ${dollars(net[b])} in ${b}, ${signedDollars(net.change)}.` : null}
       download={{ filename: card.id, csv }}
-      dates={{ text: `Data through ${b} rules`, series: [] }}
+      dates={{ text: `Data through ${years[1]} rules`, series: [] }}
       info={{
         shows: `What one example family pays and gets this year and next: ${fam.label}.`,
+        read: ["Amounts the family receives are positive and amounts it pays are negative, so the lines add up to net income. The indented credits are already counted in the line above them."],
         how: ["PolicyEngine US calculates each amount for the family under each year's rules, with the same earnings both years, so the change is the rules' alone. Amounts are $ a year, rounded to whole dollars."],
         caveats: [fam.note, "The family is an example; other families' changes differ."],
         sources: [peSource(file.rows)],
       }}
     >
-      <p className="hci-note">{fam.label}.</p>
-      <Table
-        rows={rows}
-        caption={card.title}
-        columns={[
-          { key: "label", label: "$ a year", text: true },
-          { key: a, label: a, format: (v) => dollars(v) },
-          { key: b, label: b, format: (v) => dollars(v) },
-          { key: "change", label: "Change", format: signedDollars },
-        ]}
-      />
+      <div className="chart-plot family-plot">
+        <FamilyFacts facts={familyFacts(fam.label)} />
+        <Answer value={signedDollars(net.to - net.from)}>
+          a year in net income: {dollars(net.from)} in {years[0]}, {dollars(net.to)} in {years[1]}
+        </Answer>
+        <Breakdown rows={rows} years={years} money={(v) => dollars(Math.round(v))} signed={signedDollars} unit="$ a year" />
+      </div>
     </ChartCard>
   );
 }
 
-/** Each threshold the law never indexed: its amount, and what it would be had it risen with CPI-U since it was set. */
 /** "average of 2025-12 to 2026-11" → "Prices through November 2026 (12-month average)". */
 function pricesThrough(latest) {
   const end = String(latest ?? "").match(/(\d{4}-\d{2})\s*$/);
   return end ? `Prices through ${formatPeriod(end[1])} (12-month average)` : `Prices through ${latest ?? ""}`;
 }
 
+/** Each amount the law fixed in dollars: what it is, what it would be had it risen with CPI-U, and the value lost. */
 export function FrozenThresholds({ card }) {
   const file = useFrozen();
   const d = file.rows;
   const [view, setView] = useState("chart");
-  const narrow = useNarrowViewport();
   if (!d?.thresholds?.length) return wait(card, file);
   const rows = d.thresholds.flatMap((t) =>
     t.amounts.map((x) => ({
@@ -506,8 +656,9 @@ export function FrozenThresholds({ card }) {
       law: t.law,
     })),
   );
-  const bars = d.thresholds.map((t) => ({ label: `${t.label.replace(/\s*\(.*\)$/, "")} (${t.set_year})`, loss: t.real_loss_percent }));
-  const biggest = [...d.thresholds].sort((x, y) => y.real_loss_percent - x.real_loss_percent)[0];
+  const { tax, wage } = frozenRows(d.thresholds);
+  const lead = tax[0] ?? wage[0];
+  const first = lead.amounts[0];
   const money = (v, r) => dollars(v, r.nominal < 100 ? 2 : 0);
   const csv = () =>
     buildChartCsv({
@@ -529,13 +680,12 @@ export function FrozenThresholds({ card }) {
       id={card.id}
       title={card.title}
       icon={card.icon}
-      summary={`${biggest.label.replace(/\s*\(.*\)$/, "")} has lost ${pct(biggest.real_loss_percent, 0)} of its real value since ${biggest.set_year}.`}
       viewToggle={<ViewToggle value={view} onChange={setView} name={card.title} />}
       download={{ filename: card.id, csv }}
       dates={{ text: pricesThrough(d.prices?.latest), series: ["cpi"] }}
       info={{
         shows: card.line,
-        read: ["Each bar is the share of a threshold's value that price rises have taken since it was set: it catches more people each year without any change in the law."],
+        read: ["Each bar is the share of an amount's value that price rises have taken since it was set. A tax threshold that stays fixed applies to more people as incomes rise with prices, without any change in the law."],
         how: [`Prices: ${d.prices?.measure}, ${d.prices?.latest} against the ${d.prices?.set_year_basis}.`, "The minimum wage is not a tax threshold, but it is the other large dollar amount the law leaves fixed, so it is shown for comparison."],
         caveats: ["Most federal tax amounts rise with chained CPI-U each year; these do not."],
         sources: [{ label: "BLS, CPI-U (CUUR0000SA0)", href: "https://www.bls.gov/cpi/" }, { label: "US Code, title 26 (Internal Revenue Code)", href: "https://www.law.cornell.edu/uscode/text/26" }],
@@ -554,41 +704,61 @@ export function FrozenThresholds({ card }) {
           ]}
         />
       ) : (
-        <ChartRows height={narrow ? 60 + bars.length * 44 : 60 + bars.length * 40} legend={false}>
-          <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={bars} layout="vertical" margin={{ top: 8, right: 24, left: 8, bottom: 0 }}>
-              <CartesianGrid {...GRID_PROPS} horizontal={false} vertical />
-              <XAxis type="number" domain={[0, 100]} ticks={[0, 25, 50, 75, 100]} tickFormatter={pctTick} tick={TICK_STYLE} axisLine={AXIS_LINE} tickLine={false} />
-              <YAxis type="category" dataKey="label" tick={{ ...TICK_STYLE, fontSize: narrow ? 11 : TICK_STYLE.fontSize }} width={narrow ? 130 : 260} axisLine={false} tickLine={false} />
-              <Tooltip
-                {...TOOLTIP_PROPS}
-                content={({ active, payload }) =>
-                  active && payload?.length ? (
-                    <div className="chart-tooltip">
-                      <p className="chart-tooltip-label">{payload[0].payload.label}</p>
-                      <div className="chart-tooltip-row">
-                        <span>Real value lost: {pct(payload[0].payload.loss)}</span>
-                      </div>
-                    </div>
-                  ) : null
-                }
-              />
-              <Bar dataKey="loss" name="Real value lost" fill={SERIES_COLOURS[0]} isAnimationActive={false} maxBarSize={22} />
-            </BarChart>
-          </ResponsiveContainer>
-        </ChartRows>
+        <div className="chart-plot figure-card-plot">
+          <Answer value={money(first.nominal, first)}>
+            {lead.name[0].toLowerCase() + lead.name.slice(1)}, unchanged since {lead.since}. Had the amount kept up with prices, it would be about {money(first.indexed, first)}
+          </Answer>
+          <Part title="Tax amounts fixed in dollars" icon="calculator" note="share of their value lost to inflation">
+            <FrozenList rows={tax} money={money} />
+          </Part>
+          {wage.length > 0 && (
+            <Part title="Also fixed in dollars" icon="briefcase" note="not a tax amount">
+              <FrozenList rows={wage} money={money} />
+            </Part>
+          )}
+          {d.counts?.status !== "ok" && <p className="year-share-note">How many more people these fixed amounts reach is not estimated yet.</p>}
+        </div>
       )}
     </ChartCard>
   );
 }
 
-/** Extra tax units caught by the frozen thresholds: coming once the policyengine-us microsimulation runs. */
+/** Rows of frozen amounts: the law's figure, the figure prices would make it, and the share lost as a bar. */
+function FrozenList({ rows, money }) {
+  const filing = { single: "Single", joint: "Joint" };
+  return (
+    <ul className="frozen-rows">
+      {rows.map((r) => (
+        <li key={r.id}>
+          <TitleIcon name={r.icon} size={18} className="money-rows-icon" />
+          <span className="frozen-name">
+            {r.name} <span className="frozen-since">since {r.since}</span>
+            {r.amounts.map((x) => (
+              <span key={x.filing} className="frozen-amounts">
+                {filing[x.filing] ? `${filing[x.filing]}: ` : ""}
+                <strong>{money(x.nominal, x)}</strong> by law, about <strong>{money(x.indexed, x)}</strong> had it kept up
+              </span>
+            ))}
+          </span>
+          <span className="frozen-mark">
+            <span className="frozen-track" aria-hidden="true">
+              <span className="frozen-fill" style={{ width: `${r.loss}%` }} />
+            </span>
+            <span className="frozen-loss">{pct(r.loss, 0)} lost</span>
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Extra tax units caught by the frozen thresholds: nothing until the policyengine-us microsimulation has run. */
 export function FrozenCounts({ card }) {
   const file = useFrozen();
   const counts = file.rows?.counts;
-  if (!counts || counts.status !== "ok") {
-    return wait(card, file, file.status === "ready" ? `The PolicyEngine US estimate is coming soon (counterfactual: ${counts?.counterfactual ?? "each threshold rises with CPI-U from the year it was set"}).` : null);
-  }
+  if (file.status !== "ready") return wait(card, file);
+  // Until it has, the card above says so in a line
+  if (counts?.status !== "ok") return null;
   return (
     <FigureCard
       id={card.id}

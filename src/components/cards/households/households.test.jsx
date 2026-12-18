@@ -1,8 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { ExampleFamily, TripleLockHistory, TripleLockNow, UpratingHistory, UpratingNow, tripleLockHeadline } from "../HouseholdCards";
-import { familyFacts, familyHeadline, frozenRuns, ratePounds, signedPct, signedPounds, upratingSentence, wholePounds, yearsText } from "./householdData";
-import { familyTableRows } from "./HouseholdVisuals";
+import { addsUp, familyFacts, frozenRuns, ratePounds, signedPct, signedPounds, ukFamilyRows, upratingSentence, wholePounds, yearsText } from "./householdData";
 import { serveFixtures, stopServing } from "../../../test/fixtureFetch";
 
 const settle = async () => {
@@ -34,11 +33,6 @@ describe("household numbers", () => {
     expect(ratePounds(775)).toBe("£775");
   });
 
-  it("states the family's change in one sentence", () => {
-    expect(familyHeadline({ values: [38181.02, 38861.64] }, ["2026-27", "2027-28"])).toBe("This family is £681 a year better off in 2027-28, up 1.8%.");
-    expect(familyHeadline({ values: [100, 90] }, ["a", "b"])).toBe("This family is £10 a year worse off in b, down 10.0%.");
-  });
-
   it("reads the family's facts from its description", () => {
     const facts = familyFacts("Couple, two children aged 8 and 5, one adult earning £20,000 a year, renting privately for £950 a month in Leeds");
     expect(facts.map((f) => f.text)).toEqual(["2 adults", "2 children aged 5 and 8", "One earner, £20,000 a year", "Private rent, £950 a month", "Leeds"]);
@@ -60,14 +54,22 @@ describe("household numbers", () => {
     expect(frozenRuns(history)).toEqual([["2016", "2019"]]);
   });
 
-  it("leaves the housing cap out of the family table and gives each change", () => {
-    const rows = familyTableRows([
-      { item: "Universal Credit standard allowance", values: [8003.64, 8348.53] },
-      { item: "Local Housing Allowance cap", values: [9300, 9300] },
-      { item: "Household net income", values: [38181.02, 38861.64] },
-    ]);
-    expect(rows.map((r) => r.label ?? r.section)).toEqual(["Universal Credit", "Standard allowance", "Net income"]);
-    expect(Math.round(rows.at(-1).change)).toBe(681);
+  it("makes the UK family's lines add up to its net income in both years, with the reduction for earnings", () => {
+    const rows = ukFamilyRows({
+      description: "Couple, one adult earning £20,000 a year",
+      rows: [
+        { item: "Universal Credit standard allowance", values: [8000, 8300] },
+        { item: "Universal Credit child element", values: [7000, 7500] },
+        { item: "Universal Credit", values: [10000, 10500] },
+        { item: "Child Benefit", values: [2300, 2400] },
+        { item: "Local Housing Allowance cap", values: [9300, 9300] },
+        { item: "Household net income", values: [31000, 31500] },
+      ],
+    });
+    expect(addsUp(rows)).toBe(true);
+    expect(rows.map((r) => r.label)).toEqual(["Earnings", "Universal Credit", "Standard allowance", "Child element", "Reduction for earnings", "Child Benefit", "Taxes and other amounts", "Net income"]);
+    expect(rows.find((r) => r.key === "taper")).toMatchObject({ from: -5000, to: -5300, of: true });
+    expect(rows.find((r) => r.key === "other")).toMatchObject({ from: -1300, to: -1400 });
   });
 
   it("counts which input set each triple lock rise", () => {
@@ -84,16 +86,14 @@ describe("household numbers", () => {
 describe("benefit uprating cards", () => {
   const card = { id: "u", title: "September CPI and the uprating it sets", line: "x" };
 
-  it("shows September CPI, an arrow to the April rise, and the UC chip", async () => {
+  it("leads with the rise, then how it is worked out, the money and what is not known yet", async () => {
     await show(<UpratingNow card={card} />);
-    expect(screen.getByText("September's CPI rate of 3.5% sets the rise in most benefits from April 2027.")).toBeInTheDocument();
-    expect(screen.getByText("September 2026 CPI")).toBeInTheDocument();
-    expect(screen.getByText("3.5% rise")).toBeInTheDocument();
-    expect(screen.getByText("From April 2027")).toBeInTheDocument();
-    // The actual rise on last April's rate (4.3%), from CPI and the year's uplift
-    expect(screen.getByText("Universal Credit standard allowance: 4.3% rise, from 3.5% CPI then a 3.1% uplift")).toBeInTheDocument();
-    expect(screen.getByText("Next input: September 2027 CPI, out in October 2027, for April 2028.")).toBeInTheDocument();
-    expect(screen.getByText("Announced")).toBeInTheDocument();
+    expect(document.querySelector(".answer")).toHaveTextContent(/^3\.5% rise in most working-age and disability benefits from April 2027Announced/);
+    const steps = document.querySelector(".steps");
+    expect(steps).toHaveTextContent(/CPI inflation, September 20263\.5%.*Rise from April 2027\+3\.5%/);
+    // The allowance's own rise on last April's rate (4.3%), from CPI and the year's uplift
+    expect(document.querySelector(".money-rows")).toHaveTextContent(/Universal Credit standard allowance.*Rises by more: 3\.5% CPI, then a 3\.1% uplift set in law.*£\d+\.\d\d.*· \+4\.3%/);
+    expect(document.querySelector(".next-strip")).toHaveTextContent("April 2028Not known yetIt depends on the CPI rate for September 2027, out in October 2027.");
     // The check against DWP is in About this chart, not on the card face
     expect(screen.queryByText(/match DWP's published rates/)).toBeNull();
   });
@@ -124,7 +124,7 @@ describe("example family", () => {
 
   it("heads the card with the change in whole pounds and lists the family", async () => {
     await show(<ExampleFamily card={card} />);
-    expect(screen.getByText("This family is £681 a year better off in 2027-28, up 1.8%.")).toBeInTheDocument();
+    expect(document.querySelector(".answer")).toHaveTextContent("+£681 a year in net income: £38,181 in 2026-27, £38,862 in 2027-28");
     const facts = screen.getByRole("list", { name: "The family" });
     expect(within(facts).getByText("2 children aged 5 and 8")).toBeInTheDocument();
     expect(within(facts).getByText("Leeds")).toBeInTheDocument();
@@ -137,7 +137,6 @@ describe("example family", () => {
     expect(within(net).getByText("£38,181")).toBeInTheDocument();
     expect(within(net).getByText("£38,862")).toBeInTheDocument();
     expect(within(net).getByText("+£681")).toBeInTheDocument();
-    expect(within(net).getByText("+1.8%")).toBeInTheDocument();
     expect(within(table).getByRole("rowheader", { name: /Housing element/ })).toBeInTheDocument();
     expect(within(table).queryByText(/Local Housing Allowance cap/)).toBeNull();
     expect(table.textContent).not.toMatch(/\.\d\d/);
@@ -158,12 +157,11 @@ describe("example family", () => {
 describe("triple lock cards", () => {
   it("shows the rise, the new weekly rate and the input that set it", async () => {
     await show(<TripleLockNow card={{ id: "t", title: "This April's State Pension rise", line: "x" }} />);
-    expect(screen.getByText("The State Pension rises 3.9% from April 2027, set by earnings growth.")).toBeInTheDocument();
-    expect(screen.getByText("£250.70")).toBeInTheDocument();
-    expect(screen.getByText("Up from £241.30")).toBeInTheDocument();
+    expect(document.querySelector(".answer")).toHaveTextContent(/^3\.9% rise in the State Pension from April 2027, set by earnings growth/);
+    expect(document.querySelector(".money-rows")).toHaveTextContent(/£241\.30.*£250\.70.*\+£9\.40/);
     const deciding = document.querySelector(".input-bars li.is-deciding");
     expect(deciding).toHaveTextContent(/Earnings growth.*May to July 2026.*3\.9%.*Sets the rise/);
-    expect(screen.getByText("April 2028: inputs pending. May to July 2027 earnings and September 2027 CPI, both out in October 2027.")).toBeInTheDocument();
+    expect(document.querySelector(".next-strip")).toHaveTextContent("April 2028Not known yetIt depends on earnings growth for May to July 2027 and the CPI rate for September 2027, both out in October 2027.");
     // DWP uses the earnings figure as published in October, with September CPI
     expect(document.body.textContent).not.toMatch(/Earnings out September|published in September/);
   });

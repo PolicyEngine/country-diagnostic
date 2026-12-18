@@ -5,15 +5,13 @@ import "./cards.css";
 /**
  * A card of headline figures in the chart card's frame (title, headline,
  * Download, "About this chart"): each figure a large value, what it is,
- * and an optional muted line. `badge` marks the state of a figure
- * (inputs pending, announced, in force). The CSV lists the figures.
+ * and an optional muted line. The CSV lists the figures.
  *
  * @param {Object} props
  * @param {string} props.id
  * @param {string} props.title
  * @param {string} [props.subtitle]
  * @param {string} [props.summary]
- * @param {string} [props.badge]
  * @param {Array<{key: string, label: string, value: string, sub?: string, raw?: number|null}>} props.items
  * @param {React.ReactNode} [props.children] - Anything under the figures
  * @param {React.ReactNode} [props.foot] - The older foot; prefer `dates`
@@ -21,7 +19,7 @@ import "./cards.css";
  * @param {Object} [props.info]
  * @param {() => string} [props.csv] - The card's own CSV, in place of the figures list
  */
-export default function FigureCard({ id, title, subtitle, summary, badge, items = [], children, foot, dates, info, icon, csv: ownCsv }) {
+export default function FigureCard({ id, title, subtitle, summary, items = [], children, foot, dates, info, icon, csv: ownCsv }) {
   const csv = ownCsv ?? (() =>
     buildChartCsv({
       title,
@@ -36,7 +34,6 @@ export default function FigureCard({ id, title, subtitle, summary, badge, items 
   return (
     <ChartCard id={id} title={title} subtitle={subtitle} summary={summary} icon={icon} info={info} foot={foot} dates={dates} download={{ filename: id, csv }}>
       <div className="chart-plot figure-card-plot">
-        {badge && <p className="state-badge">{badge}</p>}
         {items.length > 0 && (
           <dl className="figure-grid" style={{ "--figure-count": Math.min(items.length, 3) }}>
             {items.map((item) => (

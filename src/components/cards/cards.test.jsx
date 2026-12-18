@@ -105,13 +105,12 @@ describe("public finance cards", () => {
 describe("household cards", () => {
   it("shows September CPI and the uprating it sets, with its state", async () => {
     await show(<UpratingNow card={{ id: "u", title: "September CPI and the uprating it sets", line: "x" }} />);
-    expect(screen.getByText("September's CPI rate of 3.5% sets the rise in most benefits from April 2027.")).toBeInTheDocument();
-    expect(screen.getByText("Announced")).toBeInTheDocument();
+    expect(document.querySelector(".answer")).toHaveTextContent(/^3\.5% rise in most working-age and disability benefits from April 2027Announced/);
   });
 
   it("names the triple lock input that set the rise", async () => {
     await show(<TripleLockNow card={{ id: "t", title: "This April's State Pension rise", line: "x" }} />);
-    expect(screen.getByText("The State Pension rises 3.9% from April 2027, set by earnings growth.")).toBeInTheDocument();
+    expect(document.querySelector(".answer")).toHaveTextContent(/^3\.9% rise in the State Pension from April 2027, set by earnings growth/);
     expect(document.querySelector(".input-bars li.is-deciding")).toHaveTextContent(/Earnings growth/);
   });
 
@@ -124,10 +123,16 @@ describe("household cards", () => {
     expect(document.body.textContent).not.toMatch(/first published in September/);
   });
 
-  it("shows fiscal drag as coming soon while its file is pending", async () => {
-    await show(<FiscalDragCounts card={{ id: "f", title: "Extra taxpayers", line: "Income taxpayers under frozen thresholds." }} />);
-    expect(screen.getByText("Coming soon")).toBeInTheDocument();
-    expect(screen.getByText(/The PolicyEngine UK estimate is coming soon\./)).toBeInTheDocument();
+  it("says in one quiet line, not an empty card each, that fiscal drag is pending", async () => {
+    const c = { id: "f", title: "Extra taxpayers", line: "Income taxpayers under frozen thresholds." };
+    await show(
+      <>
+        <FiscalDragThresholds card={{ ...c, id: "t" }} />
+        <FiscalDragCounts card={c} />
+      </>,
+    );
+    expect(document.querySelectorAll(".quiet-note")).toHaveLength(1);
+    expect(document.querySelector(".card-state, .ls-card")).toBeNull();
   });
 
   it("shows a failed fiscal drag file as an error, never coming soon", async () => {

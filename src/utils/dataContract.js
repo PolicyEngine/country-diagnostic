@@ -391,6 +391,7 @@ function readUprating(u) {
           september_cpi: num(r.september_cpi),
           september_cpi_period: r.september_cpi_period ?? null,
           uc_standard_allowance: num(r.uc_standard_allowance_rise),
+          uc_standard_allowance_monthly: num(r.uc_standard_allowance_monthly),
           uc_child_element: num(r.uc_child_element_rise),
           basic_state_pension: num(r.basic_state_pension_rise),
           new_state_pension: num(r.new_state_pension_rise),

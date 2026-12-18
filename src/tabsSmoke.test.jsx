@@ -176,6 +176,11 @@ describe("every tab and sub-tab from its address", () => {
         expect(screen.getByRole("tab", { name: new RegExp(view.label) })).toHaveAttribute("aria-selected", "true");
         const scope = sub ? document.getElementById(subPanelId(view.value, section.value)) : panel;
         expect(scope).toBeVisible();
+        // Pending estimates: one quiet line in place of the cards
+        if (section.value === "fiscal_drag") {
+          expect(scope.querySelectorAll(".quiet-note")).toHaveLength(1);
+          return;
+        }
         const titles = within(scope)
           .getAllByRole("heading", { level: 3 })
           .map((heading) => heading.textContent);

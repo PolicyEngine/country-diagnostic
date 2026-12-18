@@ -306,6 +306,21 @@ export function ChartRows({ plotRef, children, legendItems, height, legendNote =
   );
 }
 
+/** The area between two of a chart's lines. */
+function GapShade({ formattedGraphicalItems = [], keys }) {
+  const [upper, lower] = keys.map((key) => formattedGraphicalItems.find((g) => g.item?.props?.dataKey === key)?.props?.points ?? []);
+  const at = (p) => p.x != null && p.y != null;
+  if (!upper.some(at) || !lower.some(at)) return null;
+  const points = [...upper.filter(at), ...lower.filter(at).reverse()].map((p) => `${p.x},${p.y}`).join(" ");
+  return <polygon points={points} fill={CHART_COLOURS.highlight} fillOpacity={0.14} stroke="none" />;
+}
+
+/** Every label where each has room (40px), else every second, third, counted from the last. */
+function spacedTicks(ticks, width) {
+  const every = width > 0 ? Math.max(1, Math.ceil((ticks.length * 40) / width)) : 1;
+  return ticks.filter((_, i) => (ticks.length - 1 - i) % every === 0);
+}
+
 /** A hollow-edged diamond: a figure for the whole year, not a point on a line. */
 function DiamondMark({ cx, cy, fill }) {
   return <path d={`M${cx} ${cy - 7}L${cx + 7} ${cy}L${cx} ${cy + 7}L${cx - 7} ${cy}Z`} fill={fill} stroke={CHART_COLOURS.surface} strokeWidth={2} />;
@@ -319,7 +334,8 @@ function MarkLabel({ viewBox, mark }) {
     top: { x, y: y - 12, textAnchor: "middle" },
     right: { x: x + 10, y: y + 4, textAnchor: "start" },
     bottom: { x: x + 4, y: y + 22, textAnchor: "start" },
-    topEnd: { x: x + 6, y: y - 22, textAnchor: "end" },
+    topEnd: { x: x + 6, y: y - (mark.near ? 12 : 22), textAnchor: "end" },
+    bottomEnd: { x: x + 6, y: y + (mark.far ? Math.max(40, Math.min(92, 26000 / Math.max(1, viewBox.x))) : 24), textAnchor: "end" },
   }[mark.place ?? "top"];
   return (
     <text {...props} fill={mark.text ?? mark.colour} fontSize={13} fontWeight={600} stroke={CHART_COLOURS.surface} strokeWidth={4} paintOrder="stroke">
@@ -382,9 +398,11 @@ export function HistoryChart({
   // year ticks where they fit, else years only (monthAxisTicks); in place
   // of xTickValues
   monthAxis = false,
-  // [{ key, x, y, label, colour, text, place: "top"|"bottom"|"right"|"topEnd", shape? }]:
+  // [{ key, x, y, label, colour, text, place: "top"|"bottom"|"right"|"topEnd"|"bottomEnd", shape? }]:
   // single labelled points (a line's end, a year's forecast); falsy skipped
   marks = [],
+  // [upper, lower]: two drawn lines' keys, the gap between them shaded
+  fillBetween = null,
 }) {
   const narrow = useNarrowViewport();
   const [ref, width] = useElementWidth();
@@ -412,7 +430,7 @@ export function HistoryChart({
       ? { ticks: months.ticks, interval: 0, tick: <MonthYearTick ticks={months.ticks} />, height: MONTH_YEAR_HEIGHT }
       : { ticks: months.ticks, interval: 0, tickFormatter: (p) => String(p).slice(0, 4) }
     : xTickValues
-      ? { ticks: xTickValues, tickFormatter: xTickFormat, interval: 0 }
+      ? { ticks: spacedTicks(xTickValues, width - yWidth - MARGIN.right), tickFormatter: xTickFormat, interval: 0 }
       : xTicksFor({ width, data, xKey, yAxisWidth: yWidth, fiscal: xFormat === fyLabel, xFormat, base: baseYear });
 
   return (
@@ -491,7 +509,7 @@ export function HistoryChart({
               fill={CHART_COLOURS.mutedFill}
               fillOpacity={0.8}
               stroke="none"
-              label={{ value: forecastRegion.label, position: forecastRegion.position ?? "insideTopLeft", offset: 6, fill: CHART_COLOURS.obrText, fontSize: 12, fontWeight: 600 }}
+              label={forecastRegion.label && { value: forecastRegion.label, position: forecastRegion.position ?? "insideTopLeft", offset: 6, fill: CHART_COLOURS.obrText, fontSize: 12, fontWeight: 600 }}
             />
           )}
           {/* The focused line drawn last, over the others */}
@@ -513,6 +531,7 @@ export function HistoryChart({
               isAnimationActive={false}
             />
           ))}
+          {fillBetween && <Customized component={<GapShade keys={fillBetween} />} />}
           {marks.filter(Boolean).map((m) => (
             <ReferenceDot
               key={`mark-${m.key}`}
