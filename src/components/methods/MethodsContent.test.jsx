@@ -190,7 +190,7 @@ describe("the methods helpers", () => {
 });
 
 describe("the Sources and methods tab", () => {
-  it("has an in-page nav with every section, each a card", async () => {
+  it("has a row of section chips with every section, each a card", async () => {
     renderTab();
     await settle();
     const nav = screen.getByRole("navigation", { name: "Sources and methods sections" });
@@ -209,11 +209,41 @@ describe("the Sources and methods tab", () => {
     for (const [id, title] of METHOD_SECTIONS) {
       expect(document.getElementById(id)).toHaveAccessibleName(title);
     }
-    // The phone's select names the same sections
-    expect(within(nav).getAllByRole("option")).toHaveLength(METHOD_SECTIONS.length);
+    // One row of chips, no phone select and no side column
+    expect(within(nav).queryByRole("combobox")).not.toBeInTheDocument();
+    expect(document.querySelector(".methods-layout")).toBeNull();
     expect(screen.getByText(/z = \(value − 2016-19 average\) ÷ 2016-19 standard deviation/)).toBeInTheDocument();
     expect(screen.getByRole("img", { name: /Colour scale/ })).toBeInTheDocument();
     expect(screen.getByText(/Neither colour is good or bad/)).toBeInTheDocument();
+  });
+
+  it("links each chip to its section's anchor, and the anchor is there", async () => {
+    renderTab();
+    await settle();
+    const nav = screen.getByRole("navigation", { name: "Sources and methods sections" });
+    const links = within(nav).getAllByRole("link");
+    expect(links.map((a) => a.getAttribute("href"))).toEqual(METHOD_SECTIONS.map(([id]) => `#${id}`));
+    for (const link of links) {
+      // Each chip has a decorative icon before its name
+      expect(link.querySelector("svg").closest("[aria-hidden='true']")).not.toBeNull();
+      const target = document.getElementById(link.getAttribute("href").slice(1));
+      expect(target).toHaveClass("methods-section");
+      fireEvent.click(link);
+      expect(window.location.hash).toBe(link.getAttribute("href"));
+      expect(document.activeElement).toBe(target);
+    }
+  });
+
+  it("puts each point in a box of its own", async () => {
+    renderTab();
+    await settle();
+    const points = within(document.getElementById("method-shows")).getByRole("list", { name: "What the tracker shows" });
+    const items = within(points).getAllByRole("listitem");
+    expect(items.length).toBeGreaterThanOrEqual(4);
+    for (const item of items) {
+      expect(item).toHaveClass("methods-point");
+      expect(item.querySelector(".methods-point-title svg").closest("[aria-hidden='true']")).not.toBeNull();
+    }
   });
 
   it("folds the series by topic, and opens what a search or filter finds", async () => {

@@ -1,13 +1,7 @@
-/* The Sources and methods tab: an in-page nav beside a stack of cards.
+/* The Sources and methods tab: a row of section chips above a stack of
+   full-width cards, each card's points in small boxes of their own.
    Teal and greys only: blue and red mean distance from the 2016-19
    average, so they appear here only in the shared colour scale. */
-
-.methods-layout {
-  display: grid;
-  grid-template-columns: 200px minmax(0, 1fr);
-  gap: 32px;
-  align-items: start;
-}
 
 .methods-sections {
   min-width: 0;
@@ -33,95 +27,62 @@
   box-shadow: var(--focus-ring-shadow);
 }
 
-/* ---- Nav ---- */
+/* ---- Section chips ---- */
 
 .methods-nav {
-  position: sticky;
-  top: calc(var(--sticky-offset) + 16px);
+  margin-bottom: 16px;
 }
 
-.methods-nav-list {
+.methods-chips {
   display: flex;
-  flex-direction: column;
-  gap: 2px;
+  flex-wrap: wrap;
+  gap: 8px;
   margin: 0;
   padding: 0;
   list-style: none;
-  border-left: 1px solid var(--card-border);
 }
 
-.methods-nav-list a {
-  display: flex;
-  gap: 8px;
+.methods-chip {
+  display: inline-flex;
+  gap: 6px;
   align-items: center;
-  margin-left: -1px;
-  padding: 6px 12px;
+  min-height: 34px;
+  padding: 0 12px;
   font-size: var(--fs-small);
-  line-height: 1.35;
-  color: var(--pe-gray-600);
+  line-height: 1.2;
+  color: var(--pe-gray-700);
   text-decoration: none;
-  border-left: 2px solid transparent;
+  white-space: nowrap;
+  background: var(--pe-surface);
+  border: 1px solid var(--card-border);
+  border-radius: 999px;
 }
 
-.methods-nav-icon {
+.methods-chip-icon {
   display: inline-flex;
   flex: none;
-  color: var(--pe-gray-500);
-}
-
-.methods-nav-list a[aria-current="location"] .methods-nav-icon {
   color: var(--c-brand-text);
 }
 
-.methods-nav-list a:hover {
+.methods-chip:hover {
   color: var(--c-ink);
+  background: var(--pe-teal-50);
+  border-color: var(--c-brand);
 }
 
-.methods-nav-list a[aria-current="location"] {
-  font-weight: 500;
-  color: var(--c-brand-text);
-  border-left-color: var(--c-brand);
-}
-
-.methods-nav-list a:focus-visible,
-.methods-nav-select select:focus-visible {
+.methods-chip:focus-visible {
   outline: none;
-  border-radius: var(--pe-radius-sm);
   box-shadow: var(--focus-ring-shadow);
 }
 
-.methods-nav-select {
-  display: none;
-}
-
-.methods-nav-select select {
-  width: 100%;
-  height: 40px;
-  padding: 0 12px;
-  font: inherit;
-  font-size: var(--fs-small);
-  color: var(--c-ink);
-  background: var(--pe-surface);
-  border: 1px solid var(--card-border);
-  border-radius: var(--pe-radius-md);
-}
-
-@media (max-width: 768px) {
-  .methods-layout {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
+@media (max-width: 600px) {
+  .methods-chips {
+    gap: 6px;
   }
 
-  .methods-nav {
-    position: static;
-  }
-
-  .methods-nav-list {
-    display: none;
-  }
-
-  .methods-nav-select {
-    display: block;
+  .methods-chip {
+    padding: 0 10px;
+    font-size: var(--fs-caption);
   }
 }
 
@@ -145,11 +106,29 @@
   color: var(--pe-gray-600);
 }
 
-/* Short points, two to a row where they fit */
-.methods-points {
+/* A small box: each point, baseline window, fact, left-out series,
+   glossary term and download. A hairline and a faint fill, no shadow. */
+.methods-points > li,
+.methods-window,
+.methods-icon-stat,
+.methods-left-out > li,
+.methods-glossary-list > div,
+.methods-page .all-data-links > li {
+  min-width: 0;
+  padding: 12px 14px;
+  background: var(--pe-gray-50);
+  border: 1px solid var(--pe-gray-100);
+  border-radius: var(--pe-radius-md);
+}
+
+/* Points: a grid of boxes that wraps as the width allows */
+.methods-points,
+.methods-left-out,
+.methods-glossary-list,
+.methods-page .all-data-links {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
-  gap: 16px 32px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 12px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -157,9 +136,16 @@
 
 .methods-points > li {
   display: flex;
-  gap: 10px;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.methods-point-title {
+  display: flex;
+  gap: 8px;
   align-items: flex-start;
-  min-width: 0;
+  font-weight: 600;
+  color: var(--c-ink);
 }
 
 .methods-point-icon {
@@ -172,11 +158,6 @@
 .methods-point-text {
   min-width: 0;
   overflow-wrap: anywhere;
-}
-
-.methods-point-text > strong {
-  font-weight: 600;
-  color: var(--c-ink);
 }
 
 .methods-point-text a {
@@ -401,16 +382,15 @@
   list-style: none;
 }
 
-/* Columns with a rule between them, not boxes */
 .methods-window {
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
-.methods-window + .methods-window {
-  padding-left: 20px;
-  border-left: 1px solid var(--card-border);
+.methods-window.is-default {
+  background: var(--pe-teal-50);
+  border-color: var(--pe-teal-100);
 }
 
 .methods-window-head {
@@ -446,7 +426,8 @@
   font-size: var(--fs-caption);
   font-variant-numeric: tabular-nums;
   color: var(--pe-gray-800);
-  background: var(--pe-gray-100);
+  background: var(--pe-surface);
+  border: 1px solid var(--pe-gray-100);
   border-radius: var(--pe-radius-sm);
 }
 
@@ -458,12 +439,6 @@
 @media (max-width: 600px) {
   .methods-windows {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .methods-window + .methods-window {
-    padding: 12px 0 0;
-    border-top: 1px solid var(--card-border);
-    border-left: 0;
   }
 }
 
@@ -786,7 +761,6 @@
   display: flex;
   gap: 10px;
   align-items: flex-start;
-  min-width: 0;
 }
 
 .methods-icon-stat-icon {
@@ -797,7 +771,7 @@
   width: 30px;
   height: 30px;
   color: var(--c-brand-text);
-  background: var(--pe-teal-50);
+  background: var(--pe-surface);
   border-radius: var(--pe-radius-md);
 }
 
@@ -834,35 +808,19 @@
 
 /* ---- What's not included ---- */
 
-.methods-left-out {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.methods-left-out li {
-  display: grid;
-  grid-template-columns: minmax(160px, 240px) auto minmax(0, 1fr);
-  gap: 4px 12px;
-  align-items: center;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--pe-gray-100);
-}
-
-.methods-left-out li:last-child {
-  border-bottom: none;
+.methods-left-out > li {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-start;
 }
 
 .methods-left-out-name {
   display: inline-flex;
   gap: 8px;
   align-items: flex-start;
-  font-weight: 500;
-  color: var(--pe-gray-900);
-}
-
-.methods-left-out .methods-tag {
-  justify-self: start;
+  font-weight: 600;
+  color: var(--c-ink);
 }
 
 .methods-left-out-icon {
@@ -872,28 +830,19 @@
   color: var(--c-brand-text);
 }
 
+.methods-left-out .methods-tag {
+  background: var(--pe-surface);
+}
+
+.methods-left-out .methods-tag.is-planned {
+  background: var(--pe-teal-50);
+}
+
 .methods-left-out-reason {
   color: var(--pe-gray-600);
 }
 
-@media (max-width: 600px) {
-  .methods-left-out li {
-    grid-template-columns: minmax(0, 1fr) auto;
-  }
-
-  .methods-left-out-reason {
-    grid-column: 1 / -1;
-  }
-}
-
 /* ---- Glossary ---- */
-
-.methods-glossary-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px 32px;
-  margin: 0;
-}
 
 .methods-glossary-list > div {
   scroll-margin-top: calc(var(--sticky-offset) + 16px);
@@ -918,36 +867,35 @@
   color: var(--c-brand-text);
 }
 
-/* The meaning lines up with the term's text, past its icon */
 .methods-glossary-list dd {
-  margin: 2px 0 0 24px;
+  margin: 4px 0 0;
   color: var(--pe-gray-700);
 }
 
-@media (max-width: 768px) {
-  .methods-glossary-list {
-    grid-template-columns: minmax(0, 1fr);
-  }
+/* A term linked to from a card stands out for a moment */
+.methods-glossary-list > div:target {
+  border-color: var(--c-brand);
 }
 
 /* ---- Download all data ---- */
 
 .methods-page .all-data-links {
+  overflow: visible;
+  background: none;
   border: 0;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px 32px;
-  margin: 0;
+  border-radius: 0;
+}
+
+.methods-page .all-data-links > li {
   padding: 0;
-  list-style: none;
 }
 
 .methods-page .all-data-link {
   display: flex;
   gap: 12px;
   align-items: flex-start;
-  padding: 8px;
-  margin: -8px;
+  height: 100%;
+  padding: 12px 14px;
   color: var(--pe-gray-800);
   text-decoration: none;
   border-radius: var(--pe-radius-md);
@@ -984,10 +932,4 @@
 .methods-page .all-data-detail {
   font-size: var(--fs-caption);
   color: var(--pe-gray-600);
-}
-
-@media (max-width: 600px) {
-  .methods-page .all-data-links {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }

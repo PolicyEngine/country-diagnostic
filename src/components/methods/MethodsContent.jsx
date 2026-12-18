@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import {
   ArchiveX,
   ArrowRight,
@@ -159,63 +159,34 @@ function goTo(id) {
   window.history?.replaceState?.({}, "", `${window.location.pathname}${window.location.search}#${id}`);
 }
 
-/** The in-page nav: a sticky list of links on a wide screen, a select on a phone. */
-function MethodsNav({ active, onGo, sections = METHOD_SECTIONS }) {
+/**
+ * The in-page nav: one row of chips, each a section's icon and name,
+ * wrapping onto more rows on a phone. Each is a real #anchor link; a plain
+ * click scrolls below the sticky bars and moves focus to the section.
+ */
+function MethodsNav({ onGo, sections = METHOD_SECTIONS }) {
   return (
     <nav className="methods-nav" aria-label="Sources and methods sections">
-      <ul className="methods-nav-list">
+      <ul className="methods-chips">
         {sections.map(([id, title, icon]) => (
           <li key={id}>
             <a
+              className="methods-chip"
               href={`#${id}`}
-              aria-current={active === id ? "location" : undefined}
               onClick={(event) => {
                 if (event.metaKey || event.ctrlKey || event.shiftKey) return;
                 event.preventDefault();
                 onGo(id);
               }}
             >
-              {icon ? <TitleIcon name={icon} size={14} className="methods-nav-icon" /> : <LineIcon icon={Download} size={14} className="methods-nav-icon" />}
+              {icon ? <TitleIcon name={icon} size={14} className="methods-chip-icon" /> : <LineIcon icon={Download} size={14} className="methods-chip-icon" />}
               {title}
             </a>
           </li>
         ))}
       </ul>
-      <label className="methods-nav-select">
-        <span className="policy-sr-only">Jump to section</span>
-        <select value={active} onChange={(event) => onGo(event.target.value)}>
-          {sections.map(([id, title]) => (
-            <option key={id} value={id}>
-              {title}
-            </option>
-          ))}
-        </select>
-      </label>
     </nav>
   );
-}
-
-/** The section in view, for the nav's highlight (the first, without IntersectionObserver). */
-function useActiveSection(sections = METHOD_SECTIONS) {
-  const [active, setActive] = useState(sections[0][0]);
-  useEffect(() => {
-    if (typeof IntersectionObserver === "undefined") return undefined;
-    const seen = new Map();
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) seen.set(entry.target.id, entry.isIntersecting);
-        const first = sections.find(([id]) => seen.get(id));
-        if (first) setActive(first[0]);
-      },
-      { rootMargin: "-140px 0px -55% 0px" },
-    );
-    for (const [id] of sections) {
-      const element = document.getElementById(id);
-      if (element) observer.observe(element);
-    }
-    return () => observer.disconnect();
-  }, [sections]);
-  return [active, setActive];
 }
 
 /** Open another view of the dashboard in place (App listens). */
@@ -327,8 +298,8 @@ function IconStat({ icon: Icon, label, value }) {
 }
 
 /**
- * The Sources and methods tab (PLAN.md section 4): an in-page nav, then a
- * card for each part: what the dashboard shows, how to read its colours,
+ * The Sources and methods tab (PLAN.md section 4): a row of section chips,
+ * then one full-width card for each part: what the dashboard shows, how to read its colours,
  * the baseline windows, every series (the series files' own metadata,
  * read at build), updates and the release calendar, revisions and model
  * versions, what is left out, the glossary and the all-data downloads
@@ -348,11 +319,6 @@ export default function MethodsContent({ files = null, latest: latestProp = null
   const sections = us ? US_METHOD_SECTIONS : METHOD_SECTIONS;
   const latest = latestProp ?? manifest?.latest_release ?? null;
   const base = baselineLabel(DEFAULT_BASELINE);
-  const [active, setActive] = useActiveSection(sections);
-  const onGo = (id) => {
-    setActive(id);
-    goTo(id);
-  };
 
   // Every series
   const rows = useMemo(() => seriesRows(registry, { releases, today, country: code }), [registry, releases, today, code]);
@@ -392,170 +358,168 @@ export default function MethodsContent({ files = null, latest: latestProp = null
 
   return (
     <div className="results-container methods-page">
-      <div className="methods-layout">
-        <MethodsNav active={active} onGo={onGo} sections={sections.map(([id, title, icon]) => [id, spell(title), icon])} />
-        <div className="charts-stack methods-sections">
-          {card(
-            "method-shows",
-            { lead: `${us ? "US" : "UK"} official statistics, as published, each against its own ${base} average.` },
+      <MethodsNav onGo={goTo} sections={sections.map(([id, title, icon]) => [id, spell(title), icon])} />
+      <div className="charts-stack methods-sections">
+        {card(
+          "method-shows",
+          { lead: `${us ? "US" : "UK"} official statistics, as published, each against its own ${base} average.` },
+          <Points
+            label="What the tracker shows"
+            items={[
+              { key: "topics", icon: Database, lead: "Official statistics", text: "Prices, jobs, pay and incomes, growth and spending, money and housing, and the public finances." },
+              { key: "layout", icon: LayoutGrid, lead: "How each tab is laid out", text: "Each tab opens with a heat map of its measures, then a chart for each group of them." },
+              { key: "neutral", icon: Scale, lead: "Figures as published", text: "No forecasts, and no figure rated good or bad." },
+              {
+                key: "households",
+                icon: Users,
+                lead: "Households",
+                text: words?.households ?? "PolicyEngine UK calculations of benefit uprating, the triple lock and fiscal drag.",
+              },
+              ...(words?.shows ?? []).map((point) => ({ ...point, icon: SHOWS_ICONS[point.key] ?? Ruler })),
+            ]}
+          />,
+        )}
+
+        {us && card("method-cbo", { lead: "The Congressional Budget Office's projections, read from CBO's own GitHub repos at pinned commits." }, <UsCboSection />)}
+
+        {card(
+          "method-baseline",
+          { lead: `Each value is compared with its own ${base} average, the last four years before the pandemic.` },
+          <>
+            <div className="methods-formula" role="math" aria-label={`z equals the value minus the ${base} average, divided by the ${base} standard deviation`}>
+              z = (value − {base} average) ÷ {base} standard deviation
+            </div>
+            <LegendBox label={spell("Colour scale")} className="methods-legend">
+              <DeviationScale label={base} />
+            </LegendBox>
             <Points
-              label="What the tracker shows"
               items={[
-                { key: "topics", icon: Database, lead: "Official statistics", text: "Prices, jobs, pay and incomes, growth and spending, money and housing, and the public finances." },
-                { key: "layout", icon: LayoutGrid, lead: "How each tab is laid out", text: "Each tab opens with a heat map of its measures, then a chart for each group of them." },
-                { key: "neutral", icon: Scale, lead: "Figures as published", text: "No forecasts, and no figure rated good or bad." },
                 {
-                  key: "households",
-                  icon: Users,
-                  lead: "Households",
-                  text: words?.households ?? "PolicyEngine UK calculations of benefit uprating, the triple lock and fiscal drag.",
+                  key: "neutral",
+                  icon: Scale,
+                  lead: spell("Neither colour is good or bad"),
+                  text: "It shows only the distance from the average.",
                 },
-                ...(words?.shows ?? []).map((point) => ({ ...point, icon: SHOWS_ICONS[point.key] ?? Ruler })),
+                {
+                  key: "deepen",
+                  icon: Palette,
+                  lead: spell("How the colours deepen"),
+                  text: "Smoothly with the distance, up to 3 standard deviations either way, near-white at the average. Text turns white on the deepest tiles.",
+                },
+                { key: "short", icon: Ruler, lead: "Short baseline", text: "A series that starts after 2016 uses the years it has, and is flagged." },
+                { key: "unshaded", icon: SquareDashed, lead: "Not shaded", text: "Fewer than 24 monthly or 8 quarterly values before 2020." },
               ]}
-            />,
-          )}
+            />
+          </>,
+        )}
 
-          {us && card("method-cbo", { lead: "The Congressional Budget Office's projections, read from CBO's own GitHub repos at pinned commits." }, <UsCboSection />)}
+        {card(
+          "method-windows",
+          {
+            lead: "Each heat map can also compare values with a 2015-19 or 2010-19 average.",
+            download: { csv: () => baselinesCsv(lines.filter((l) => l.shaded > 0)) },
+          },
+          <BaselineCompare us={us} lines={lines} loading={loading} base={base} />,
+        )}
 
-          {card(
-            "method-baseline",
-            { lead: `Each value is compared with its own ${base} average, the last four years before the pandemic.` },
-            <>
-              <div className="methods-formula" role="math" aria-label={`z equals the value minus the ${base} average, divided by the ${base} standard deviation`}>
-                z = (value − {base} average) ÷ {base} standard deviation
-              </div>
-              <LegendBox label={spell("Colour scale")} className="methods-legend">
-                <DeviationScale label={base} />
-              </LegendBox>
+        {card(
+          "method-series",
+          {
+            lead: "Every series on the dashboard, with its source and release dates.",
+            download: { csv: () => seriesCsv(seriesView(rows, view).rows), image: false },
+          },
+          <SeriesTable rows={rows} view={view} onView={setView} />,
+        )}
+
+        {card(
+          "method-calendar",
+          {
+            lead: words?.calendar ?? "The tracker checks every source each morning at 07:20 and again shortly after each scheduled release; new data goes live once all checks pass.",
+            download: { csv: () => releasesCsv(releases, today), image: false },
+          },
+          <>
+            <div className="methods-icon-stats">
+              <IconStat icon={RefreshCw} label="Last checked" value={checked} />
+              <IconStat icon={Clock} label="Last update" value={updated} />
+              <IconStat icon={ChartColumn} label="Newest data" value={newest} />
+            </div>
+            <ReleaseCalendar id="method-release-dates" bare />
+            {notes.length > 0 && (
               <Points
-                items={[
-                  {
-                    key: "neutral",
-                    icon: Scale,
-                    lead: spell("Neither colour is good or bad"),
-                    text: "It shows only the distance from the average.",
-                  },
-                  {
-                    key: "deepen",
-                    icon: Palette,
-                    lead: spell("How the colours deepen"),
-                    text: "Smoothly with the distance, up to 3 standard deviations either way, near-white at the average. Text turns white on the deepest tiles.",
-                  },
-                  { key: "short", icon: Ruler, lead: "Short baseline", text: "A series that starts after 2016 uses the years it has, and is flagged." },
-                  { key: "unshaded", icon: SquareDashed, lead: "Not shaded", text: "Fewer than 24 monthly or 8 quarterly values before 2020." },
-                ]}
+                label="Releases without a date"
+                items={notes.map((n) => ({ key: `${n.publisher}-${n.label}`, icon: CalendarOff, lead: [n.publisher, n.label].filter(Boolean).join(": "), text: n.note }))}
               />
-            </>,
-          )}
+            )}
+          </>,
+        )}
 
-          {card(
-            "method-windows",
-            {
-              lead: "Each heat map can also compare values with a 2015-19 or 2010-19 average.",
-              download: { csv: () => baselinesCsv(lines.filter((l) => l.shaded > 0)) },
-            },
-            <BaselineCompare us={us} lines={lines} loading={loading} base={base} />,
-          )}
-
-          {card(
-            "method-series",
-            {
-              lead: "Every series on the dashboard, with its source and release dates.",
-              download: { csv: () => seriesCsv(seriesView(rows, view).rows), image: false },
-            },
-            <SeriesTable rows={rows} view={view} onView={setView} />,
-          )}
-
-          {card(
-            "method-calendar",
-            {
-              lead: words?.calendar ?? "The tracker checks every source each morning at 07:20 and again shortly after each scheduled release; new data goes live once all checks pass.",
-              download: { csv: () => releasesCsv(releases, today), image: false },
-            },
-            <>
-              <div className="methods-icon-stats">
-                <IconStat icon={RefreshCw} label="Last checked" value={checked} />
-                <IconStat icon={Clock} label="Last update" value={updated} />
-                <IconStat icon={ChartColumn} label="Newest data" value={newest} />
-              </div>
-              <ReleaseCalendar id="method-release-dates" bare />
-              {notes.length > 0 && (
-                <Points
-                  label="Releases without a date"
-                  items={notes.map((n) => ({ key: `${n.publisher}-${n.label}`, icon: CalendarOff, lead: [n.publisher, n.label].filter(Boolean).join(": "), text: n.note }))}
-                />
-              )}
-            </>,
-          )}
-
-          {card(
-            "method-versions",
-            { lead: "Which published figure the tracker uses, and the model behind the Households tab." },
-            <Points
-              label="Revisions and models"
-              items={[
-                { key: "latest", icon: RefreshCw, lead: "Revisions included", text: "The latest published values, except where a rule uses a figure as it stood." },
-                {
-                  key: "first",
-                  icon: History,
-                  lead: "Rules that use a figure as published",
-                  text:
-                    words?.revisions ??
-                    "Benefit uprating and the triple lock use September CPI as first published in October. The triple lock's earnings figure is May to July average weekly earnings growth as published in ONS's October release, the figure DWP uses.",
-                },
-                { key: "model", icon: Calculator, lead: "Model", text: words?.model ?? "The Households tab's figures come from PolicyEngine UK." },
-                {
-                  key: "versions",
-                  icon: Cpu,
-                  lead: "Model versions",
-                  text: versions.length ? (
-                    <span className="methods-version-chips">
-                      {versions.map((v) => (
-                        <span key={v} className="methods-tag">
-                          <LineIcon icon={Package} size={12} className="methods-tag-icon" />
-                          {v}
-                        </span>
-                      ))}
-                    </span>
-                  ) : (
-                    "They appear here once the household figures are published."
-                  ),
-                },
-              ]}
-            />,
-          )}
-
-          {card(
-            "method-not-shown",
-            { lead: "Series the tracker leaves out for now, and why.", download: { csv: () => leftOutCsv(left) } },
-            <ul className="methods-left-out">
-              {left.map((item) => (
-                <li key={item.id}>
-                  <span className="methods-left-out-name">
-                    <LineIcon icon={leftOutIcon(item.tag)} className="methods-left-out-icon" />
-                    {item.name}
+        {card(
+          "method-versions",
+          { lead: "Which published figure the tracker uses, and the model behind the Households tab." },
+          <Points
+            label="Revisions and models"
+            items={[
+              { key: "latest", icon: RefreshCw, lead: "Revisions included", text: "The latest published values, except where a rule uses a figure as it stood." },
+              {
+                key: "first",
+                icon: History,
+                lead: "Rules that use a figure as published",
+                text:
+                  words?.revisions ??
+                  "Benefit uprating and the triple lock use September CPI as first published in October. The triple lock's earnings figure is May to July average weekly earnings growth as published in ONS's October release, the figure DWP uses.",
+              },
+              { key: "model", icon: Calculator, lead: "Model", text: words?.model ?? "The Households tab's figures come from PolicyEngine UK." },
+              {
+                key: "versions",
+                icon: Cpu,
+                lead: "Model versions",
+                text: versions.length ? (
+                  <span className="methods-version-chips">
+                    {versions.map((v) => (
+                      <span key={v} className="methods-tag">
+                        <LineIcon icon={Package} size={12} className="methods-tag-icon" />
+                        {v}
+                      </span>
+                    ))}
                   </span>
-                  <span className={`methods-tag${/^Planned/.test(item.tag) ? " is-planned" : ""}`}>{spell(item.tag)}</span>
-                  <span className="methods-left-out-reason">{spell(item.reason)}</span>
-                </li>
-              ))}
-            </ul>,
-          )}
+                ) : (
+                  "They appear here once the household figures are published."
+                ),
+              },
+            ]}
+          />,
+        )}
 
-          {card(
-            "method-glossary",
-            { lead: "The terms used on the charts, A to Z.", download: { csv: () => glossaryCsv(glossaryTerms.filter((t) => termMatches(t, glossaryQuery))) } },
-            <GlossaryList query={glossaryQuery} onQuery={setGlossaryQuery} terms={glossaryTerms} />,
-          )}
+        {card(
+          "method-not-shown",
+          { lead: "Series the tracker leaves out for now, and why.", download: { csv: () => leftOutCsv(left) } },
+          <ul className="methods-left-out">
+            {left.map((item) => (
+              <li key={item.id}>
+                <span className="methods-left-out-name">
+                  <LineIcon icon={leftOutIcon(item.tag)} className="methods-left-out-icon" />
+                  {item.name}
+                </span>
+                <span className={`methods-tag${/^Planned/.test(item.tag) ? " is-planned" : ""}`}>{spell(item.tag)}</span>
+                <span className="methods-left-out-reason">{spell(item.reason)}</span>
+              </li>
+            ))}
+          </ul>,
+        )}
 
-          {us && card("method-credits", { lead: "Where the tracker's ideas come from." }, <UsCredits />)}
+        {card(
+          "method-glossary",
+          { lead: "The terms used on the charts, A to Z.", download: { csv: () => glossaryCsv(glossaryTerms.filter((t) => termMatches(t, glossaryQuery))) } },
+          <GlossaryList query={glossaryQuery} onQuery={setGlossaryQuery} terms={glossaryTerms} />,
+        )}
 
-          {card(
-            "method-downloads",
-            { iconNode: <Download size={18} aria-hidden="true" />, lead: "Every series in one file: the only place to download all the data at once." },
-            <AllDataLinks files={allDataFiles(files, manifest?.files, dataBase)} />,
-          )}
-        </div>
+        {us && card("method-credits", { lead: "Where the tracker's ideas come from." }, <UsCredits />)}
+
+        {card(
+          "method-downloads",
+          { iconNode: <Download size={18} aria-hidden="true" />, lead: "Every series in one file: the only place to download all the data at once." },
+          <AllDataLinks files={allDataFiles(files, manifest?.files, dataBase)} />,
+        )}
       </div>
     </div>
   );

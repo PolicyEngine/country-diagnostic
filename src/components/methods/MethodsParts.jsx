@@ -76,23 +76,24 @@ export function MethodCard({ id, icon, iconNode = null, title, lead = null, down
 }
 
 /**
- * Short points, each with its own icon and a bold lead-in, two to a row
- * where there is room: [{ key, icon: Component, lead, text }].
+ * Short points, each a small box of its own: an icon and a bold title on
+ * one line, the text below, in a grid that wraps as the width allows:
+ * [{ key, icon: Component, lead, text }].
  */
 export function Points({ items, label }) {
   return (
     <ul className="methods-points" aria-label={label}>
       {items.map(({ key, icon: Icon, lead, text }) => (
-        <li key={key}>
-          {Icon && (
-            <span className="methods-point-icon" aria-hidden="true">
-              <Icon size={16} strokeWidth={1.75} />
-            </span>
-          )}
-          <div className="methods-point-text">
-            <strong>{lead}</strong>
-            <div>{text}</div>
-          </div>
+        <li key={key} className="methods-point">
+          <strong className="methods-point-title">
+            {Icon && (
+              <span className="methods-point-icon" aria-hidden="true">
+                <Icon size={16} strokeWidth={1.75} aria-hidden="true" focusable="false" />
+              </span>
+            )}
+            {lead}
+          </strong>
+          <div className="methods-point-text">{text}</div>
         </li>
       ))}
     </ul>
