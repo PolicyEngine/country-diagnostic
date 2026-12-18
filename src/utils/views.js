@@ -26,8 +26,12 @@
 /** @typedef {{value: string, label: string, icon: string, heatMap?: string[], heatMapTab?: string, cards?: Card[]}} Section */
 /** @typedef {Section & {subTabs?: Section[]}} View */
 
+/** The first tab: the dials, each tab's headline rows and the release dates (OverviewTab). */
+export const OVERVIEW_VIEW = { value: "overview", label: "Overview", icon: "dashboard", cards: [] };
+
 /** @type {View[]} */
 export const VIEWS = [
+  OVERVIEW_VIEW,
   {
     value: "prices",
     label: "Prices",
@@ -168,13 +172,13 @@ export const VIEWS = [
 export const VIEW_BY_KEY = Object.fromEntries(VIEWS.map((view) => [view.value, view]));
 
 /** The tab the bare address, or an unknown ?tab=, opens. */
-export const DEFAULT_VIEW = "prices";
+export const DEFAULT_VIEW = "overview";
 
 /** Whether a tab has sub-tabs. */
 export const hasSubTabs = (value) => Boolean(VIEW_BY_KEY[value]?.subTabs?.length);
 
 /**
- * The four dials above the tabs (PLAN.md section 6), in order: the series
+ * The four dials on Overview (PLAN.md section 6), in order: the series
  * each shows and its visible subtitle, word for word from the plan.
  * "{month}" is the last month of the dial's 3-month window (Dial.jsx
  * dialSubtitle).

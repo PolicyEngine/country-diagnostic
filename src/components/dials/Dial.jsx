@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { ArrowDown, ArrowRight, ArrowUp, History } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUp, ChevronRight, History } from "lucide-react";
 import Disclosure from "../Disclosure";
 import TitleIcon from "../TitleIcon";
 import InfoTip from "../InfoTip";
@@ -12,6 +12,7 @@ import { changeClause, staleSource } from "../../utils/headline";
 import { formatPeriod, observationLabel } from "../../utils/periods";
 import { formatValue, isFlat, unitWords, usSpelling } from "../../utils/values";
 import { useCountry } from "../../utils/country";
+import { TabLink } from "../../utils/methodLink";
 import { buildChartCsv } from "../../utils/chartCsv";
 import { displayLabel } from "../../utils/displayLabels";
 import { DEFAULT_BASELINE, baselineLabel, describeZ, zStep } from "../../utils/deviation";
@@ -414,6 +415,10 @@ export default function Dial({ spec, dial, status = "ready" }) {
           <History size={16} aria-hidden="true" />
           History
         </button>
+        <TabLink tab={spec.key} className="dial-history" aria-label={`See ${spec.title.toLowerCase()}: open the tab`}>
+          See {spec.title.toLowerCase()}
+          <ChevronRight size={16} aria-hidden="true" />
+        </TabLink>
       </div>
       <div className="dial-how-row" data-export="skip">
         <Disclosure compact title="How it works">

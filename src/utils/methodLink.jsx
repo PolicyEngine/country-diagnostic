@@ -9,7 +9,33 @@ export const OPEN_VIEW_EVENT = "dashboard:open-view";
 export const methodHref = (anchor) => `?tab=methods${anchor ? `#${anchor}` : ""}`;
 
 export function openMethodology(anchor) {
-  window.dispatchEvent(new CustomEvent(OPEN_VIEW_EVENT, { detail: { tab: "methods", anchor } }));
+  openView("methods", anchor);
+}
+
+/** A tab's address on this page, at one of its parts. */
+export const tabHref = (tab, anchor) => `?tab=${tab}${anchor ? `#${anchor}` : ""}`;
+
+/** Switch to a tab in place, then bring one of its parts into view. */
+export function openView(tab, anchor) {
+  window.dispatchEvent(new CustomEvent(OPEN_VIEW_EVENT, { detail: { tab, anchor } }));
+}
+
+/** A link to another tab: a real link, so it opens in a new tab too; a plain click switches in place. */
+export function TabLink({ tab, anchor, onOpen, children, ...props }) {
+  return (
+    <a
+      {...props}
+      href={tabHref(tab, anchor)}
+      onClick={(event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+        event.preventDefault();
+        openView(tab, anchor);
+        onOpen?.();
+      }}
+    >
+      {children}
+    </a>
+  );
 }
 
 export function MethodLink({ anchor, children }) {

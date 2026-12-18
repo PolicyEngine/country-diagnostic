@@ -53,6 +53,8 @@ const isUs = (x) => x?.country === "us" || US_PUBLISHERS.test(x?.source?.publish
 
 /** The short name to show for a series (or row): the map, else its short_label, else its label. */
 export function displayLabel(seriesOrId, fallback = null) {
+  // A row given its own name for one view (Overview's rates of change)
+  if (seriesOrId?.displayName) return seriesOrId.displayName;
   const id = typeof seriesOrId === "string" ? seriesOrId : seriesOrId?.series ?? seriesOrId?.id;
   if (seriesOrId && typeof seriesOrId === "object" && isUs(seriesOrId)) {
     return (id && US_DISPLAY_LABELS[id]) ?? seriesOrId.short_label ?? seriesOrId.label ?? fallback;

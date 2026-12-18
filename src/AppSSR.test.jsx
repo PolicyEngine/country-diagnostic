@@ -4,14 +4,15 @@ import { expect, it } from "vitest";
 import App, { TITLE } from "./App";
 import { VIEWS } from "./utils/views";
 
-it("prerenders the frame and the Prices tab without a browser or any figures", () => {
+it("prerenders the frame and the Overview tab without a browser or any figures", () => {
   expect(typeof window).toBe("undefined");
   const html = renderToString(<App />);
-  expect(html).toContain(TITLE);
+  // The title, its country a menu button
+  expect(html.match(/<h1>.*?<\/h1>/s)[0].replace(/<[^>]+>/g, "")).toBe(TITLE);
   expect(html).toContain("Checked daily");
   for (const view of VIEWS) expect(html).toContain(view.label);
   // The default tab's panel is in the static HTML; no other tab's is
-  expect(html).toContain('id="panel-prices"');
+  expect(html).toContain('id="panel-overview"');
   expect(html).not.toContain('id="panel-jobs"');
   expect(html).toContain("Headline dials");
   expect(html).not.toContain("Next releases");

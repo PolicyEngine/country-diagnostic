@@ -7,7 +7,7 @@ import { SUB_TAB_PARAM, markPageHydrated } from "./components/SubTabs";
 import TitleMark, { EdgeAboutTab } from "./components/HomeButton";
 import OverviewDrawer from "./components/OverviewDrawer";
 import { UpdateStatus } from "./components/HeaderStatus";
-import DialStrip from "./components/dials/DialStrip";
+import OverviewTab from "./components/overview/OverviewTab";
 import { ReleasesProvider } from "./utils/releases";
 import { useNarrowViewport } from "./utils/chartTheme";
 import SectionView from "./components/views/SectionView";
@@ -19,7 +19,7 @@ import { OPEN_VIEW_EVENT } from "./utils/methodLink";
 import { VIEWS } from "./utils/views";
 import { useCountry } from "./utils/country";
 import { UK } from "./countries/uk";
-import CountrySwitch from "./components/CountrySwitch";
+import CountryTitle from "./components/CountryTitle";
 import { createBandIntent, createSiteNavIntent, isProgrammaticScroll, LANDSCAPE_PHONE_QUERY, isTouchOnly, pointerWantsSiteNav, SITE_NAV_DWELL_MS, landAt, scrollBelowBars, scrollTopFor, settleHeadings } from "./utils/pageScroll";
 
 /** The dashboard's working title, in the band and the page title. */
@@ -63,22 +63,21 @@ function dropSubTab(sub) {
   );
 }
 
-/** A tab's content: its sub-tabs (SectionView), or its heat map and cards. */
+/** A tab's content: Overview's, its sub-tabs (SectionView), or its heat map and cards. */
 function ViewContent({ value, active, files, latest, viewByKey }) {
+  if (value === "overview") return <OverviewTab />;
   const view = viewByKey[value];
   if (view.subTabs?.length) return <SectionView view={view} active={active} />;
   return <TopicContent section={view} files={files} latest={latest} />;
 }
 
 // Tabs with no period of their own: the band leaves out "Data through"
-const TABS_WITHOUT_DATA_THROUGH = new Set(["households", "methods"]);
+const TABS_WITHOUT_DATA_THROUGH = new Set(["overview", "households", "methods"]);
 
 /**
  * The page, the same frame on every tab (PLAN.md section 4): the sticky
  * title band (the dashboard's name, the data's dates and the all-data
- * downloads) and its description, the dial strip and the next releases
- * strip (both scroll away), then the sticky view tabs, a tab's sub-tabs and
- * its content. The open tab and sub-tab are kept in the address
+ * downloads), then the sticky view tabs, a tab's sub-tabs and its content. The open tab and sub-tab are kept in the address
  * (?tab=…&sub=…), so a link opens them.
  *
  * @param {Object} props
@@ -564,8 +563,7 @@ function App({ updated = null, checked = null, checkedAt = null, latestRelease =
         <div className={`title-row ${titleStuck ? "is-stuck" : ""}`}>
           <div className="title-head">
             <TitleMark />
-            <h1>{country.title}</h1>
-            {country.showCountrySwitch && <CountrySwitch current={country.code} />}
+            <CountryTitle />
           </div>
           {/* How the tracker keeps itself up to date */}
           <div className="band-dates">
@@ -590,9 +588,6 @@ function App({ updated = null, checked = null, checkedAt = null, latestRelease =
           panelId={panelId}
           notch={hasSubTabs}
         />
-
-        {/* The four dials, on every tab, above the tab's own content */}
-        {country.dials.length > 0 && <DialStrip />}
 
         <div className="view-stage">
           <div className="view-panels">

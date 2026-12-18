@@ -1,17 +1,17 @@
-import { useEffect, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { useCountry } from "../utils/country";
-import { ClockAlert, Download, Info, RefreshCw } from "lucide-react";
-import Tip from "./Tip";
+import { ArrowRight, ClockAlert, Download, Info, RefreshCw } from "lucide-react";
+import { TabLink } from "../utils/methodLink";
 import { CHECK_EXPLAINER, formatCheck, isStale, newestData } from "../utils/updateStatus";
 
 /**
- * The title band's status line: how the tracker keeps itself up to date.
- * "Checked daily · last checked 14 Dec 2026, 13:59 · newest data: CPI,
- * 16 Dec 2026", with an info tip that says how the checks run. A last
- * check more than 36 hours old turns the line muted: "Last checked
- * 14 Dec 2026 — automatic updates may be paused". The age is worked out
- * after the page opens (the page itself is built once), so the static
- * HTML always shows the plain line.
+ * The title band's status line: "Checked daily · 18 Dec 2026", the day the
+ * tracker last checked its sources. The info button opens a small panel
+ * with the rest: how the checks run, the check's time and the newest data,
+ * with a link to Overview's Latest updates. A last check more than two
+ * days old reads "Last checked 14 Dec 2026". The age is worked out after
+ * the page opens (the page itself is built once), so the static HTML
+ * always shows the plain line.
  *
  * @param {Object} props
  * @param {string|null} [props.checked] - manifest.checked (ISO time)
@@ -19,74 +19,102 @@ import { CHECK_EXPLAINER, formatCheck, isStale, newestData } from "../utils/upda
  * @param {Date} [props.now] - For tests: the time to compare with
  */
 export function UpdateStatus({ checked = null, latest = null, now: fixedNow = null }) {
-  const { updateLine = null } = useCountry();
+  const { zone } = useCountry();
   const [now, setNow] = useState(fixedNow);
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- the reader's clock, once the page is open
     if (!fixedNow) setNow(new Date());
   }, [fixedNow]);
-  const when = formatCheck(checked);
-  // A country updated by hand from pinned sources (the US, for now): its
-  // own line, with no daily check to go stale
-  if (updateLine) {
-    return (
-      <div className="band-status" data-status={when ? "ok" : "none"}>
-        <RefreshCw className="band-control-icon" size={15} aria-hidden="true" />
-        <span className="band-status-text">
-          <span className="band-status-strong">{updateLine}</span>
-          {when && (
-            <>
-              <span className="band-dates-sep" aria-hidden="true"> · </span>
-              <span className="band-status-part">built {formatCheck(checked, { time: false })}</span>
-            </>
-          )}
-        </span>
-      </div>
-    );
-  }
+  const day = formatCheck(checked, { time: false, zone });
   const stale = isStale(checked, now);
-  const newest = newestData(latest);
-  if (stale) {
-    return (
-      <div className="band-status is-stale" data-status="stale">
-        <ClockAlert className="band-control-icon" size={16} aria-hidden="true" />
-        <span className="band-status-text">
-          Last checked {formatCheck(checked, { time: false })} — automatic updates may be paused
-        </span>
-        <StatusTip />
-      </div>
-    );
-  }
+  const Icon = stale ? ClockAlert : RefreshCw;
   return (
-    <div className="band-status" data-status={when ? "ok" : "none"}>
-      <RefreshCw className="band-control-icon" size={15} aria-hidden="true" />
+    <div className={`band-status${stale ? " is-stale" : ""}`} data-status={stale ? "stale" : day ? "ok" : "none"}>
+      <Icon className="band-control-icon" size={15} aria-hidden="true" />
       <span className="band-status-text">
-        <span className="band-status-strong">Checked daily</span>
-        {when && (
+        {stale ? (
+          `Last checked ${day}`
+        ) : (
           <>
-            <span className="band-dates-sep" aria-hidden="true"> · </span>
-            <span className="band-status-part">last checked {when}</span>
-          </>
-        )}
-        {newest && (
-          <>
-            <span className="band-dates-sep band-status-wide" aria-hidden="true"> · </span>
-            <span className="band-status-part band-status-wide">newest data: {newest}</span>
+            <span className="band-status-strong">Checked daily</span>
+            {day && ` · ${day}`}
           </>
         )}
       </span>
-      <StatusTip />
+      <StatusInfo when={formatCheck(checked, { zone })} zone={zone} newest={newestData(latest)} stale={stale} />
     </div>
   );
 }
 
-function StatusTip() {
+/** The info button and its panel (a button, not a tip: the panel holds a link). */
+function StatusInfo({ when, zone, newest, stale }) {
+  const id = useId();
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef(null);
+  const buttonRef = useRef(null);
+  useEffect(() => {
+    if (!open) return undefined;
+    const onDown = (event) => {
+      if (!rootRef.current?.contains(event.target)) setOpen(false);
+    };
+    const onKey = (event) => {
+      if (event.key !== "Escape") return;
+      setOpen(false);
+      buttonRef.current?.focus();
+    };
+    document.addEventListener("pointerdown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
   return (
-    <Tip content={CHECK_EXPLAINER}>
-      <button type="button" className="band-status-info" aria-label={`How updates work: ${CHECK_EXPLAINER}`}>
+    <span
+      ref={rootRef}
+      className="band-status-more"
+      onBlur={(event) => {
+        if (event.relatedTarget && !rootRef.current?.contains(event.relatedTarget)) setOpen(false);
+      }}
+    >
+      <button
+        ref={buttonRef}
+        type="button"
+        className="band-status-info"
+        aria-label="How updates work"
+        aria-expanded={open}
+        aria-controls={open ? id : undefined}
+        onClick={() => setOpen((was) => !was)}
+      >
         <Info size={16} aria-hidden="true" />
       </button>
-    </Tip>
+      {open && (
+        <div id={id} className="band-status-panel" role="group" aria-label="How updates work">
+          <p>{CHECK_EXPLAINER}</p>
+          {stale && <p>The last check is more than two days old, so automatic updates may be paused.</p>}
+          <dl>
+            {when && (
+              <div>
+                <dt>Last check</dt>
+                <dd>
+                  {when} {zone.label}
+                </dd>
+              </div>
+            )}
+            {newest && (
+              <div>
+                <dt>Newest data</dt>
+                <dd>{newest}</dd>
+              </div>
+            )}
+          </dl>
+          <TabLink tab="overview" anchor="latest-updates" className="band-status-link" onOpen={() => setOpen(false)}>
+            Latest updates
+            <ArrowRight size={14} aria-hidden="true" />
+          </TabLink>
+        </div>
+      )}
+    </span>
   );
 }
 

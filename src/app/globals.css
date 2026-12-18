@@ -725,16 +725,16 @@ html[data-site-nav-shown] {
   }
 }
 
-/* Off a phone the eight view tabs, each an icon and its name, fit the
+/* Off a phone the nine view tabs, each an icon and its name, fit the
    1120px page column in one row: a little smaller and tighter. The
    sub-tabs match. A narrower window scrolls the row, with a chevron at
    each end that has tabs out of sight (ScrollNudge). */
 @media (min-width: 601px) {
   :root {
-    --tab-gap: 2px;
-    --tab-pad-x: 9px;
-    --tab-icon-gap: 6px;
-    --tab-font-size: 0.875rem;
+    --tab-gap: 1px;
+    --tab-pad-x: 7px;
+    --tab-icon-gap: 5px;
+    --tab-font-size: 0.8125rem;
     --tab-font-weight: 500;
   }
 }
@@ -2533,8 +2533,7 @@ svg.lucide {
 
 /* The band (round 6): the logo and title on the left, the status line on
    the right, one row; on a phone two rows, the title over the status. The
-   title never shrinks; the status line gives way (its "newest data" part
-   goes first, then it ellipsizes). */
+   title never shrinks. */
 .title-row,
 .app[data-band="compact"] .title-row {
   grid-template-columns: max-content minmax(0, 1fr);
@@ -2600,14 +2599,73 @@ svg.lucide {
   outline-offset: 1px;
 }
 
-.band-status .band-dates-sep {
-  display: inline;
+/* The info button's panel: in the band (z 1100), over the sticky tabs */
+.band-status-more {
+  position: relative;
+  display: inline-flex;
+  flex: none;
 }
 
-@media (max-width: 899px) {
-  .band-status .band-status-wide {
-    display: none;
-  }
+.band-status-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: max-content;
+  max-width: min(320px, calc(100vw - 32px));
+  padding: 16px;
+  font-size: var(--fs-caption);
+  line-height: 1.5;
+  color: var(--pe-gray-700);
+  background: var(--pe-surface);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px var(--shadow-soft);
+}
+
+.band-status-panel p,
+.band-status-panel dl,
+.band-status-panel dd {
+  margin: 0;
+}
+
+.band-status-panel dl {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.band-status-panel dt {
+  color: var(--pe-gray-600);
+}
+
+.band-status-panel dd {
+  font-weight: 500;
+  color: var(--pe-gray-900);
+}
+
+.band-status-link {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 4px;
+  font-weight: 500;
+  color: var(--pe-teal-700);
+  text-decoration: none;
+  border-radius: 4px;
+}
+
+.band-status-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.band-status-link:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
 }
 
 @media (min-width: 600px) {
@@ -2641,16 +2699,24 @@ svg.lucide {
     font-size: var(--fs-caption);
   }
 
-  /* Two short lines rather than a cut-off one */
-  .band-status-text {
-    white-space: normal;
-    overflow: visible;
-  }
-
   .band-status-info {
     width: 44px;
     height: 32px;
     margin: -4px 0;
+  }
+
+  /* The panel spans the page's column, whatever the line's length */
+  .band-status-more {
+    position: static;
+  }
+
+  .band-status {
+    position: relative;
+  }
+
+  .band-status-panel {
+    right: auto;
+    left: 0;
   }
 }
 

@@ -57,7 +57,8 @@ describe("update status", () => {
   it(`calls a check more than ${STALE_HOURS} hours old stale`, () => {
     const now = new Date("2026-12-17T12:00:00Z");
     expect(isStale("2026-12-17T07:00:00Z", now)).toBe(false);
-    expect(isStale("2026-12-15T23:00:00Z", now)).toBe(true);
+    expect(isStale("2026-12-15T13:00:00Z", now)).toBe(false);
+    expect(isStale("2026-12-15T11:00:00Z", now)).toBe(true);
     expect(isStale(null, now)).toBe(false);
   });
 

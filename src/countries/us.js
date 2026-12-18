@@ -5,10 +5,13 @@
  * Forecasters as an option, and the US Households tab.
  */
 
+import { OVERVIEW_VIEW } from "../utils/views";
+
 const SITE = "https://policyengine.org/us";
 
 /** @type {import("../utils/views").View[]} */
 export const US_VIEWS = [
+  OVERVIEW_VIEW,
   {
     value: "prices",
     label: "Prices",
@@ -178,6 +181,7 @@ export const US_SITE_NAV = [
 
 export const US = {
   code: "us",
+  name: "United States",
   base: "/us/economy",
   lang: "en-US",
   title: "US economy tracker",
@@ -189,7 +193,17 @@ export const US = {
   homeLabel: "PolicyEngine US home",
   views: US_VIEWS,
   dials: US_DIALS,
-  defaultView: "prices",
+  defaultView: "overview",
+  // The clock its release dates and checks are told in
+  zone: { id: "America/New_York", label: "ET" },
+  // Overview's heat map: each tab's headline rows (heatmap/<tab>.json series)
+  overviewRows: {
+    prices: ["cpi", "pce_price", "core_pce"],
+    jobs: ["unemp_rate", "payrolls", "openings"],
+    pay: ["ahe", "real_ahe"],
+    growth: ["gdp_saar", "real_pce"],
+    money_housing: ["fed_funds", "mort_30y", "hpi"],
+  },
   siteNav: US_SITE_NAV,
   footerLinks: [
     { label: "About us", href: `${SITE}/team` },
@@ -199,6 +213,7 @@ export const US = {
     { label: "Terms and conditions", href: `${SITE}/terms` },
   ],
   tabLines: {
+    overview: "The four dials, headline measures and release dates",
     prices: "CPI-U and PCE inflation, their parts, expectations and who they hit",
     jobs: "Payrolls, unemployment, participation and job openings",
     pay: "Earnings before and after inflation, productivity and household income",
@@ -279,8 +294,6 @@ export const US = {
   },
   // Money in the vintages charts' level switch
   currencyBillion: "$ billion",
-  // Not launched: the switch shows on the US page only, so the UK page is unchanged
-  showCountrySwitch: true,
   // Not launched: kept out of search results until it is
   noindex: true,
 };

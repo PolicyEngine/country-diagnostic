@@ -43,8 +43,9 @@ afterEach(() => {
 });
 
 describe("tab structure", () => {
-  it("has the eight tabs in order, with sub-tabs only on Public finances and Households", () => {
+  it("has the nine tabs in order, Overview first, with sub-tabs only on Public finances and Households", () => {
     expect(VIEWS.map((view) => view.label)).toEqual([
+      "Overview",
       "Prices",
       "Jobs",
       "Pay and incomes",
@@ -56,6 +57,7 @@ describe("tab structure", () => {
     ]);
     const subs = Object.fromEntries(VIEWS.map((view) => [view.value, (view.subTabs ?? []).map((tab) => tab.label)]));
     expect(subs).toEqual({
+      overview: [],
       prices: [],
       jobs: [],
       pay: [],
@@ -96,14 +98,14 @@ describe("tab structure", () => {
 });
 
 describe("the frame on every page", () => {
-  it("opens Prices at the bare address and writes it to the address", async () => {
+  it("opens Overview at the bare address and writes it to the address", async () => {
     await openAt("");
-    expect(DEFAULT_VIEW).toBe("prices");
-    expect(screen.getByRole("tab", { name: /Prices/ })).toHaveAttribute("aria-selected", "true");
-    expect(params().get("tab")).toBe("prices");
+    expect(DEFAULT_VIEW).toBe("overview");
+    expect(screen.getByRole("tab", { name: "Overview" })).toHaveAttribute("aria-selected", "true");
+    expect(params().get("tab")).toBe("overview");
   });
 
-  it("shows the title band, its status line, the About tab and the dials, and no downloads in the band", async () => {
+  it("shows the title band, its status line, the About tab and Overview's dials, and no downloads in the band", async () => {
     await openAt("");
     expect(screen.getByRole("heading", { level: 1, name: TITLE })).toBeInTheDocument();
     // The band says how updates work, never the old dates or all-data buttons
@@ -116,7 +118,8 @@ describe("the frame on every page", () => {
     expect(within(dials).getAllByRole("heading", { level: 3 }).map((h) => h.textContent)).toEqual(
       DIALS.map((dial) => dial.title),
     );
-    // The tabs come before the dials: the dials sit inside the content
+    // Overview's panel holds them: no other tab shows them
+    expect(panelOf("overview")).toContainElement(dials);
     const tabs = screen.getByRole("tablist", { name: /./ });
     expect(tabs.compareDocumentPosition(dials) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(screen.queryByRole("region", { name: "Next releases" })).toBeNull();
@@ -128,7 +131,13 @@ describe("the frame on every page", () => {
       latestRelease: { label: "CPI", date: "2026-12-16" },
       files: { excel: "data/all-data.xlsx", csv: "data/all-data.csv" },
     });
-    expect(document.querySelector(".band-status")).toHaveTextContent(/last checked .*newest data: CPI, 16 Dec 2026/);
+    expect(document.querySelector(".band-status")).toHaveTextContent(/^Checked daily · \d{1,2} \w{3,4} \d{4}$/);
+    fireEvent.click(screen.getByRole("button", { name: "How updates work" }));
+    const more = screen.getByRole("group", { name: "How updates work" });
+    expect(more).toHaveTextContent(/Last check.*\d{2}:\d{2} UK time.*Newest data.*CPI, 16 Dec 2026/);
+    expect(within(more).getByRole("link", { name: "Latest updates" })).toHaveAttribute("href", "?tab=overview#latest-updates");
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(screen.queryByRole("group", { name: "How updates work" })).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "About this tracker" }));
     await settle();
     const drawer = screen.getByRole("dialog", { name: "About this tracker" });
@@ -140,10 +149,10 @@ describe("the frame on every page", () => {
     expect(screen.queryByRole("dialog", { name: "About this tracker" })).toBeNull();
   });
 
-  it("marks a check more than 36 hours old as possibly paused", async () => {
-    await openAt("", { checkedAt: new Date(Date.now() - 40 * 3600 * 1000).toISOString() });
+  it("names the day of a check more than two days old, not a daily check", async () => {
+    await openAt("", { checkedAt: new Date(Date.now() - 49 * 3600 * 1000).toISOString() });
     expect(document.querySelector(".band-status")).toHaveAttribute("data-status", "stale");
-    expect(document.querySelector(".band-status")).toHaveTextContent(/automatic updates may be paused/);
+    expect(document.querySelector(".band-status")).toHaveTextContent(/^Last checked \d{1,2} \w{3,4} \d{4}$/);
   });
 
   it("gives each data tab its own Data through, and none on Households", async () => {
@@ -181,6 +190,15 @@ describe("every tab and sub-tab from its address", () => {
           expect(titles).not.toContain("Heat map");
         }
         for (const card of section.cards) expect(titles).toContain(card.title);
+        // The dials are Overview's alone
+        expect([...document.querySelectorAll(".dial-card")].filter((card) => !card.closest("[hidden]"))).toHaveLength(view.value === "overview" ? 4 : 0);
+        if (view.value === "overview") {
+          expect(titles).toEqual(expect.arrayContaining(["Headline measures", "Coming next", "Latest updates"]));
+          // Each tab's rows under a link to it (the fixtures hold two heat maps)
+          const grid = within(scope).getByRole("grid");
+          expect(within(grid).getByRole("link", { name: "Prices: open the tab" })).toHaveAttribute("href", "?tab=prices");
+          expect(within(scope).getByRole("link", { name: "See prices: open the tab" })).toHaveAttribute("href", "?tab=prices");
+        }
       });
     }
   }
@@ -198,13 +216,28 @@ describe("switching tabs", () => {
 
   it("falls back to the first sub-tab for an unknown ?sub=", async () => {
     await openAt("?tab=public_finances&sub=nope");
-    expect(screen.getByRole("tab", { name: /Overview/ })).toHaveAttribute("aria-selected", "true");
+    expect(within(panelOf("public_finances")).getByRole("tab", { name: /Overview/ })).toHaveAttribute("aria-selected", "true");
   });
 
-  for (const tab of ["nope", "overview", "methodology"]) {
-    it(`falls back to Prices for ?tab=${tab}`, async () => {
+  for (const tab of ["nope", "methodology"]) {
+    it(`falls back to Overview for ?tab=${tab}`, async () => {
       await openAt(`?tab=${tab}`);
-      expect(screen.getByRole("tab", { name: /Prices/ })).toHaveAttribute("aria-selected", "true");
+      expect(screen.getByRole("tab", { name: "Overview" })).toHaveAttribute("aria-selected", "true");
     });
   }
+
+  it("keeps an old ?sub=overview link on Public finances", async () => {
+    await openAt("?tab=public_finances&sub=overview");
+    expect(panelOf("public_finances")).toBeVisible();
+    expect(panelOf("overview")).not.toBeVisible();
+  });
+
+  it("opens a tab from Overview's links", async () => {
+    await openAt("");
+    fireEvent.click(screen.getByRole("link", { name: "See jobs: open the tab" }));
+    await settle();
+    expect(params().get("tab")).toBe("jobs");
+    expect(panelOf("jobs")).toBeVisible();
+    expect(panelOf("overview")).not.toBeVisible();
+  });
 });

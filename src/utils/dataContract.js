@@ -295,6 +295,10 @@ export function readCalendar(json) {
     onsStatus: Array.isArray(json) ? null : json?.ons_status ?? null,
     // The day the calendar was built ("from" is three weeks earlier)
     today: Array.isArray(json) ? null : json?.today ?? null,
+    // Sources dated by hand whose next date is known: { publisher, label, date }
+    byHand: asArray(json?.hand_entered)
+      .filter((h) => h && h.next_date && h.label)
+      .map((h) => ({ publisher: h.publisher ?? null, label: h.label, date: String(h.next_date), source: h.source ?? null })),
   };
 }
 

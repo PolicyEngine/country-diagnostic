@@ -5,8 +5,10 @@ import CardState from "../cards/CardState";
 import SeriesHistoryDialog from "../cards/SeriesHistoryDialog";
 import { VIEW_BY_KEY } from "../../utils/views";
 import InfoTip from "../InfoTip";
+import TitleIcon from "../TitleIcon";
+import { TabLink } from "../../utils/methodLink";
 import LegendBox, { DeviationScale } from "../legend/LegendBox";
-import useDataFile from "../../hooks/useDataFile";
+import useDataFile, { useDataFiles } from "../../hooks/useDataFile";
 import { useManifest } from "../../hooks/useManifest";
 import { useRegistry } from "../../utils/registryContext";
 import { useCountry } from "../../utils/country";
@@ -39,6 +41,7 @@ import {
   ChartLine,
   ChartPie,
   ChevronDown,
+  ChevronRight,
   CircleDot,
   ClipboardCheck,
   ClipboardList,
@@ -81,6 +84,8 @@ import {
 import "./HeatMap.css";
 
 export { FLAG_TEXT, rowFlags, rowHasBaseline } from "./heatmapRows";
+
+const NO_FILES = [];
 
 // Fixed columns before the months: measure, latest, average
 const FIXED = 3;
@@ -357,6 +362,40 @@ function AdvancedBaseline({ windows, value, defaultValue, onChange, isDefault, o
 }
 
 /** "3 measures", "1 measure". */
+/**
+ * Rows from several tabs' heat maps as one: each tab a group named for it,
+ * its chosen series in order (a tab with none of them: its first group).
+ * An interest rate shown as its change on the year says so in its name.
+ */
+export function pickRows(files, picked, views) {
+  const groups = [];
+  let first = null;
+  for (const [tab, series] of Object.entries(picked)) {
+    const file = files[FILES.heatmap(tab)];
+    if (!file) continue;
+    first ??= file;
+    const all = file.groups.flatMap((g) => g.rows);
+    const chosen = series.map((id) => all.find((row) => row.series === id)).filter((row) => row?.latest);
+    const rows = chosen.length ? chosen : file.groups.find((g) => g.rows.length)?.rows ?? [];
+    const view = views.find((v) => v.value === tab);
+    groups.push({ id: tab, label: view?.label ?? tab, tab, icon: view?.icon, rows: rows.map((row) => ({ ...row, homeTab: tab, ...(row.transform === "change_12m" ? { displayName: `${displayLabel(row)}, 12-month change` } : {}) })) });
+  }
+  if (!first) return null;
+  const columns = [...new Set(Object.values(files).flatMap((file) => file?.columns ?? []))].sort();
+  return { ...first, tab: "overview", columns, groups, omittedGroups: [], dataThrough: null };
+}
+
+/** The tab's heat map file, or Overview's rows picked from several. */
+function useHeatMapFile(tab, picked) {
+  const { views } = useCountry();
+  const one = useDataFile(picked ? null : FILES.heatmap(tab), PARSE.heatmap);
+  const many = useDataFiles(picked ? Object.keys(picked).map((key) => FILES.heatmap(key)) : NO_FILES, PARSE.heatmap);
+  return useMemo(
+    () => (picked ? { status: many.status, rows: many.status === "ready" ? pickRows(many.files, picked, views) : null } : one),
+    [picked, many, one, views],
+  );
+}
+
 const measures = (n) => `${n} ${n === 1 ? "measure" : "measures"}`;
 
 /**
@@ -373,9 +412,12 @@ const measures = (n) => `${n} ${n === 1 ? "measure" : "measures"}`;
  * @param {Object} props
  * @param {string} props.tab - The heat map file's tab (heatmap/<tab>.json)
  * @param {string} props.label - The tab's name, for the grid's name
+ * @param {string} [props.title]
+ * @param {Record<string, string[]>|null} [props.picked] - Overview's: rows from
+ *   several tabs' files, by tab, each tab a group that links to it
  */
-export default function HeatMap({ tab, label }) {
-  const file = useDataFile(FILES.heatmap(tab), PARSE.heatmap);
+export default function HeatMap({ tab, label, title = "Heat map", picked = null }) {
+  const file = useHeatMapFile(tab, picked);
   const manifest = useManifest();
   const { registry = [] } = useRegistry();
   // A country may offer more sorts (the US: by latest release) and fold a
@@ -512,7 +554,7 @@ export default function HeatMap({ tab, label }) {
   if (file.status !== "ready" || !data || !ordered.length) {
     return (
       <CardState
-        title="Heat map"
+        title={title}
         icon="layers"
         status={file.status === "ready" ? "missing" : file.status}
         line={`How far each measure sits from its ${baselineLabel(data?.baseline)} average.`}
@@ -528,7 +570,7 @@ export default function HeatMap({ tab, label }) {
 
   const onKeyDown = (event) => {
     // A button in the grid (a group's fold, an info icon) keeps its own keys
-    if (!visible.length || event.target.closest?.("button")) return;
+    if (!visible.length || event.target.closest?.("button, a")) return;
     const { r, c } = act;
     const last = visible.length - 1;
     let next = null;
@@ -757,12 +799,12 @@ export default function HeatMap({ tab, label }) {
     <>
       <ChartCard
         id={`heatmap-${tab}`}
-        title="Heat map"
+        title={title}
         icon="layers"
         summary={heatmapHeadline(data.groups, baseline)}
         controls={
           <ControlBar
-            name="Heat map"
+            name={title}
             options={[
               {
                 label: "Sort",
@@ -920,6 +962,22 @@ export default function HeatMap({ tab, label }) {
                 {sections.map(({ group, start, count, total, folded: isFolded }) => {
                   const rows = visible.slice(start, start + count).map((item, i) => renderRow(item, start + i));
                   if (!group) return rows;
+                  if (group.tab) {
+                    return [
+                      <tr key={`g-${group.id}`} role="row" className="heatmap-group">
+                        <th role="rowheader" scope="colgroup" colSpan={width} aria-colspan={width}>
+                          <span className="heatmap-group-label">
+                            <TabLink tab={group.tab} className="heatmap-group-toggle is-link" aria-label={`${group.label}: open the tab`}>
+                              <TitleIcon name={group.icon} size={14} className="heatmap-group-icon" />
+                              <span className="heatmap-group-name">{group.label}</span>
+                              <ChevronRight className="heatmap-group-go" size={14} strokeWidth={1.75} aria-hidden="true" />
+                            </TabLink>
+                          </span>
+                        </th>
+                      </tr>,
+                      ...rows,
+                    ];
+                  }
                   const GroupIcon = groupIcon(group);
                   return [
                     <tr key={`g-${group.id}`} role="row" className={`heatmap-group${isFolded ? " is-folded" : ""}`}>
@@ -998,7 +1056,7 @@ export default function HeatMap({ tab, label }) {
           seriesId={opened.series}
           title={opened.label}
           baseline={opened.baseline ?? null}
-          icon={VIEW_BY_KEY[tab]?.icon ?? undefined}
+          icon={VIEW_BY_KEY[opened.homeTab ?? tab]?.icon ?? undefined}
           onClose={() => setOpened(null)}
         />
       )}

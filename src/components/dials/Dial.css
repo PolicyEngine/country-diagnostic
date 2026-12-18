@@ -2,7 +2,7 @@
    distance scale, dark needle and ticks, text in ink */
 
 .dial-strip {
-  margin: 20px 0 12px;
+  margin: 0 0 var(--card-gap);
 }
 
 .dial-grid {
@@ -264,6 +264,7 @@
 
 .dial-links {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
   margin-top: 4px;
@@ -378,10 +379,6 @@
 /* A phone: the four dials two by two, each compact (the period under
    the title, by the container query above) */
 @media (max-width: 640px) {
-  .dial-strip {
-    margin: 12px 0 8px;
-  }
-
   .dial-grid {
     gap: 8px;
   }

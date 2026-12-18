@@ -6,9 +6,8 @@ import LegendBox, { DeviationScale } from "../legend/LegendBox";
 import Dial from "./Dial";
 
 /**
- * The four dials under the title band, above the tabs (PLAN.md section 6):
- * Prices, Jobs, Pay and Growth, from dials.json. On every page; it scrolls
- * away while the tab bar stays. Four in a row, then two by two. Under them,
+ * The four dials at the top of Overview (PLAN.md section 6): Prices, Jobs,
+ * Pay and Growth, from dials.json. Four in a row, then two by two. Under them,
  * one legend for the four: the dial colour scale (the heat map's), compact.
  */
 export default function DialStrip() {

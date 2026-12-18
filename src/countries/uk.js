@@ -8,6 +8,7 @@ import { SITE_NAV_ITEMS } from "../utils/siteNav";
 
 export const UK = {
   code: "uk",
+  name: "United Kingdom",
   base: "/uk/economy",
   lang: "en-GB",
   title: "UK economy tracker",
@@ -22,6 +23,16 @@ export const UK = {
   views: VIEWS,
   dials: DIALS,
   defaultView: DEFAULT_VIEW,
+  // The clock its release dates and checks are told in
+  zone: { id: "Europe/London", label: "UK time" },
+  // Overview's heat map: each tab's headline rows (heatmap/<tab>.json series)
+  overviewRows: {
+    prices: ["cpi", "core_cpi", "cpi_services"],
+    jobs: ["unemp_rate", "emp_rate", "vacancies"],
+    pay: ["awe_regular", "real_regular"],
+    growth: ["gdp_3m3m", "retail"],
+    money_housing: ["gilt_10y", "mort_2y", "hpi"],
+  },
   siteNav: SITE_NAV_ITEMS,
   footerLinks: [
     { label: "About us", href: "https://policyengine.org/uk/team" },
@@ -31,6 +42,7 @@ export const UK = {
     { label: "Terms and conditions", href: "https://policyengine.org/uk/terms" },
   ],
   tabLines: {
+    overview: "The four dials, headline measures and release dates",
     prices: "Inflation, its parts, expectations and who it hits",
     jobs: "Employment, unemployment, inactivity and vacancies",
     pay: "Pay growth before and after inflation, and household income",
@@ -59,6 +71,4 @@ export const UK = {
     outturnPublisher: "ONS",
     licence: "OGL-UK-3.0",
   },
-  // The UK | US switch in the title band
-  showCountrySwitch: true,
 };

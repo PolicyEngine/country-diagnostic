@@ -122,7 +122,7 @@ export default function OverviewDrawer({ open, onClose, onOpen, returnFocus, che
     onOpen(tab);
     onClose();
   };
-  const when = formatCheck(checked);
+  const when = formatCheck(checked, { zone: country.zone });
 
   if (!shown) return null;
   return (
@@ -178,7 +178,7 @@ export default function OverviewDrawer({ open, onClose, onOpen, returnFocus, che
               <RefreshCw size={16} aria-hidden="true" />
               <span>
                 {CHECK_EXPLAINER}
-                {when && <span className="overview-checked"> Last checked {when}.</span>}
+                {when && <span className="overview-checked"> Last checked {when} {country.zone.label}.</span>}
               </span>
             </p>
           </section>

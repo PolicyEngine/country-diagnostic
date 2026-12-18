@@ -140,8 +140,8 @@ describe("a Download menu on every data card", () => {
         checked += 1;
         fireEvent.keyDown(document, { key: "Escape" });
       }
-      // The four dials at least, and real cards, not all "coming soon"
-      expect(checked).toBeGreaterThanOrEqual(4);
+      // Overview: the four dials at least, not all "coming soon"
+      expect(checked).toBeGreaterThanOrEqual(search === "?tab=overview" ? 4 : 0);
       expect(missing).toEqual([]);
       cleanup();
     });
@@ -150,7 +150,7 @@ describe("a Download menu on every data card", () => {
 
 describe("CSVs match what the cards show", () => {
   it("a dial's CSV holds its shown value", async () => {
-    window.history.replaceState({}, "", "/?tab=prices");
+    window.history.replaceState({}, "", "/?tab=overview");
     render(<App />);
     await settle();
     for (const card of document.querySelectorAll(".dial-card")) {

@@ -322,6 +322,20 @@
   outline-offset: 1px;
 }
 
+/* Overview: a group is a tab, and its name opens it */
+.heatmap-group-toggle.is-link {
+  text-decoration: none;
+}
+
+.heatmap-group-toggle.is-link:hover .heatmap-group-name {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.heatmap-group-go {
+  color: var(--pe-gray-500);
+}
+
 .heatmap-group-icon {
   display: inline-flex;
   align-items: center;

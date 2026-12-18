@@ -28,6 +28,7 @@ import {
   Key,
   Landmark,
   Layers,
+  LayoutDashboard,
   LifeBuoy,
   Link2,
   List,
@@ -61,6 +62,7 @@ import "./TitleIcon.css";
  * svg.lucide).
  */
 const ICONS = {
+  dashboard: LayoutDashboard,
   tag: Tag,
   receipt: Receipt,
   briefcase: Briefcase,
