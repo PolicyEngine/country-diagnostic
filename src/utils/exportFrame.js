@@ -14,8 +14,11 @@
  * named after the framed title (frameFileName).
  */
 import { CHART_COLOURS } from "./chartTheme";
+import { trackerTitle } from "./country";
 
 export const EXPORT_SOURCE = "Source: PolicyEngine, UK economy tracker";
+/** The images' source line, for the open page's tracker (EXPORT_SOURCE on the UK page). */
+export const exportSource = () => `Source: PolicyEngine, ${trackerTitle()}`;
 
 // The dashboard's face (Inter), then the system faces it falls back to
 export const EXPORT_FONT = "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
@@ -81,7 +84,7 @@ export function downloadFrame({ title, period, selection = "", dataThrough = nul
     title: titleWithPeriod(title, period),
     subtitle: selection || "",
     footer: [
-      EXPORT_SOURCE,
+      exportSource(),
       dataThrough && `Data through ${dataThrough}`,
       updated && `Updated ${updated}`,
       `Downloaded ${date}`,

@@ -144,7 +144,8 @@ def test_baseline_changes_cover_the_tracker_series():
 
 @pytest.mark.parametrize("variable", ["deficit", "debt"])
 def test_vintages_files(variable):
-    data = read(f"vintages/{variable}.json")
+    data = read(us_build.VINTAGES_FILES[variable])
+    assert data["variable"] == variable
     assert data["period_type"] == "fiscal_year_us" and data["unit"] == "usd_bn"
     ids = [v["id"] for v in data["vintages"]]
     assert ids == sorted(ids) and len(set(ids)) == len(ids)
@@ -161,3 +162,34 @@ def test_following_year_rule():
     assert us_build.following_year("2026-02-01") == 2027
     assert us_build.following_year("2025-10-01") == 2027
     assert us_build.following_year("2024-06-01") == 2025
+
+
+def test_public_finances_files_carry_the_shared_prefixes():
+    # The other US modules' validator leaves cbo*, forecast_comparison*,
+    # public_finances* and vintages/deficit* to this build
+    for rel in [*us_build.VINTAGES_FILES.values(), "cbo_baseline_changes.json"]:
+        name = rel.split("/")[-1]
+        assert name.startswith(("cbo", "forecast_comparison", "public_finances")) or (
+            rel.startswith("vintages/") and name.startswith("deficit")
+        ), rel
+
+
+def test_merge_manifest_keeps_other_keys(tmp_path):
+    from country_diagnostic_data.build import Report
+
+    path = tmp_path / "manifest.json"
+    other = {
+        "product": "US economy tracker",
+        "country": "us",
+        "vintages": {"cpi": 1},
+        "checked": "2026-12-18T08:00:00Z",
+    }
+    path.write_text(json.dumps(other))
+    block = {"sources": [], "baselines": {"old": "a", "new": "b"}, "files": ["x.json"]}
+    assert us_build.merge_manifest(path, block, Report(), "2026-12-18T09:00:00Z")
+    written = json.loads(path.read_text())
+    assert {k: written[k] for k in other} == other
+    assert written["public_finances"]["files"] == ["x.json"]
+    assert written["public_finances"]["checked"] == "2026-12-18T09:00:00Z"
+    # A rerun with nothing changed leaves the file alone
+    assert not us_build.merge_manifest(path, block, Report(), "2026-12-19T09:00:00Z")

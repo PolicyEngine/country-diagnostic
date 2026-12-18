@@ -1,5 +1,5 @@
 import { staleSource, staleText } from "../../utils/headline";
-import { buildChartCsv, CSV_SOURCE } from "../../utils/chartCsv";
+import { buildChartCsv, csvSource } from "../../utils/chartCsv";
 import { columnOf, formatPeriod, periodKind } from "../../utils/periods";
 import { formatValue, unitOf, unitWords } from "../../utils/values";
 import { baselineLabel, legendSentence } from "../../utils/deviation";
@@ -223,7 +223,7 @@ export function heatmapCsv({ title, rows, columns, baseline, manifest = null, re
   return buildChartCsv({
     title,
     units: `Each measure's own unit (Unit column); SD = standard deviations from the ${bLabel} average`,
-    source: publishers.length ? `${publishers.join("; ")}; via ${CSV_SOURCE}` : CSV_SOURCE,
+    source: publishers.length ? `${publishers.join("; ")}; via ${csvSource()}` : csvSource(),
     licence: licences.length ? licences.join("; ") : null,
     columns: cols,
     rows: data,

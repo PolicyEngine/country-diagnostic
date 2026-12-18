@@ -53,7 +53,7 @@ US_REQUIRED = [
     "manifest.json",
     "cbo_baseline_changes.json",
     "vintages/deficit.json",
-    "vintages/debt.json",
+    "vintages/deficit_debt.json",
 ]
 
 

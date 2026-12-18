@@ -95,13 +95,16 @@ export function htmlImageFormats(element, name) {
  * @param {() => string} [spec.csv] - The chart's CSV text
  * @param {boolean} [spec.published]
  * @param {boolean} [spec.image]
+ * @param {boolean} [spec.html] - Draw the whole plot from the page
  */
-export function chartDownloads({ chartRef, name, exportOptions = {}, csv, published = true, image = true }) {
+export function chartDownloads({ chartRef, name, exportOptions = {}, csv, published = true, image = true, html = false }) {
   if (!csv) return null;
   const fileName = (frame) => frameFileName(frame, name);
   const framed = async (frame) => {
     // The frame draws the title and the logo; the builder the plot and legend
-    if (!hasChartSvg(chartRef?.current, exportOptions.svgSelector)) {
+    // `html`: a card that mixes HTML and small charts (the CBO baseline
+    // changes) is drawn whole from the page, not from its first chart
+    if (html || !hasChartSvg(chartRef?.current, exportOptions.svgSelector)) {
       const built = await buildHtmlSvg(chartRef?.current);
       return frame ? frameSvg(built, frame, { logo: exportOptions.logo ?? CHART_LOGO }) : built;
     }

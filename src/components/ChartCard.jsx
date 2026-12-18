@@ -96,6 +96,7 @@ export default function ChartCard({
     },
     csv: download.csv,
     image: download.image !== false,
+    html: download.html === true,
   };
   const text = (n) => (typeof n === "string" ? fyDash(n) : n);
   const cardDates = useCardDates(dates);

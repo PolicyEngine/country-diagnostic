@@ -6,12 +6,17 @@
  * the header row and the data rows. The values are the chart's own data,
  * rounded only to remove floating-point noise.
  */
+import { trackerTitle } from "./country";
+
 /** One CSV field (RFC 4180): quoted when it holds a comma, quote or break. */
 export const csvField = (text) =>
   /[",\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
 
 export const CSV_SOURCE =
   "PolicyEngine UK economy tracker";
+
+/** The CSV source, for the open page's tracker (CSV_SOURCE on the UK page). */
+export const csvSource = () => `PolicyEngine ${trackerTitle()}`;
 
 /** A number as CSV text: rounded to `decimals`, no trailing noise. */
 export function formatCsvNumber(value, decimals = 4) {
@@ -36,7 +41,7 @@ export function formatCsvNumber(value, decimals = 4) {
 export function buildChartCsv({
   title,
   units,
-  source = CSV_SOURCE,
+  source = csvSource(),
   columns,
   rows,
   notes = [],

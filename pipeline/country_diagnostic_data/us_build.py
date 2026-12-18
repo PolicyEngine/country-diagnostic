@@ -2,12 +2,14 @@
 
 ``country-diagnostic-data build --country us`` writes:
 
-- ``vintages/deficit.json`` and ``vintages/debt.json``: every CBO baseline's
+- ``vintages/deficit.json`` and ``vintages/deficit_debt.json`` (named
+  deficit* so the other US modules' validator leaves them to this one): every CBO baseline's
   projection against the outturn, from US-CBO/eval-projections, in the same
   shape as the UK's OBR vintages (schemas/vintages.schema.json);
 - ``cbo_baseline_changes.json``: what changed between CBO's two latest
   baselines, from US-CBO/cbo-data (both baselines from that one repo);
-- ``manifest.json``: when it was built, from which commits.
+- ``manifest.json``: its ``public_finances`` block only (when it was built,
+  from which commits); the rest of the file belongs to the other US modules.
 
 The baseline-changes file ports the CBO baseline tracker by Max Ghenis and
 Pavel Makarchuk (PolicyEngine/cbo-baseline-tracker, scripts/extract_data.py
@@ -30,7 +32,7 @@ import math
 from datetime import datetime, timezone
 from pathlib import Path
 
-from .build import Report, write_if_changed
+from .build import Report, content_hash, write_if_changed
 from .http import Fetcher
 from .paths import US_PUBLIC_DATA
 from .sources.cbo import (
@@ -301,6 +303,14 @@ def build_baseline_changes(src: CboSource) -> dict:
     }
 
 
+# The vintages files, by variable. Every Public finances file starts cbo,
+# deficit (in vintages/), forecast_comparison or public_finances: the
+# prefixes the other US modules' validator leaves to this build
+VINTAGES_FILES = {
+    "deficit": "vintages/deficit.json",
+    "debt": "vintages/deficit_debt.json",
+}
+
 # --- forecast vintages --------------------------------------------------------
 
 
@@ -434,8 +444,8 @@ def build_us(
     src = CboSource(fetcher)
     as_of = now.date().isoformat()
     payloads = {
-        "vintages/deficit.json": build_vintages(src, "deficit", as_of),
-        "vintages/debt.json": build_vintages(src, "debt", as_of),
+        VINTAGES_FILES["deficit"]: build_vintages(src, "deficit", as_of),
+        VINTAGES_FILES["debt"]: build_vintages(src, "debt", as_of),
         "cbo_baseline_changes.json": build_baseline_changes(src),
     }
     # source_files for the baseline-changes file: every cbo-data file read
@@ -451,15 +461,15 @@ def build_us(
     for rel, payload in payloads.items():
         _check_finite(rel, payload)
         write_if_changed(out_dir / rel, payload, report, {"generated_at": stamp})
-    manifest = {
-        "product": "US economy tracker",
-        "country": "us",
+    # The manifest is shared with the other US modules: this build owns only
+    # its "public_finances" block and leaves every other key as it finds it
+    block = {
         "sources": [
             {
                 "id": "eval_projections",
                 "repo": EVAL_PROJECTIONS_REPO,
                 "commit": EVAL_PROJECTIONS_COMMIT,
-                "files": ["vintages/deficit.json", "vintages/debt.json"],
+                "files": [VINTAGES_FILES["deficit"], VINTAGES_FILES["debt"]],
             },
             {
                 "id": "cbo_data",
@@ -471,17 +481,30 @@ def build_us(
         "baselines": {"old": OLD_BASELINE, "new": NEW_BASELINE},
         "files": sorted(payloads),
     }
-    # updated moves only when a data file changed; checked on every run
-    path = out_dir / "manifest.json"
-    old = json.loads(path.read_text()) if path.exists() else {}
-    stamp_fields = {
-        "updated": stamp
-        if report.changed or not old.get("updated")
-        else old["updated"],
-        "checked": stamp,
-    }
-    write_if_changed(path, manifest, report, stamp_fields)
+    merge_manifest(out_dir / "manifest.json", block, report, stamp)
     return report
+
+
+def merge_manifest(path: Path, block: dict, report: Report, stamp: str) -> bool:
+    """Put this build's ``public_finances`` block into the shared US
+    manifest, leaving every other key as it finds it. Rewritten only when
+    the block's content or a data file changed, so a rerun changes nothing.
+    Returns True if written."""
+    block = dict(block)
+    block["content_hash"] = content_hash(block)
+    manifest = json.loads(path.read_text()) if path.exists() else {}
+    manifest.setdefault("product", "US economy tracker")
+    manifest.setdefault("country", "us")
+    old = manifest.get("public_finances") or {}
+    if old.get("content_hash") == block["content_hash"] and not report.changed:
+        return False
+    block["updated"] = stamp
+    block["checked"] = stamp
+    manifest["public_finances"] = block
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(manifest, indent=1, ensure_ascii=False) + "\n")
+    report.changed.append(str(path))
+    return True
 
 
 def _check_finite(name: str, payload) -> None:

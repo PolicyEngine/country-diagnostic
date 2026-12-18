@@ -23,3 +23,13 @@ export function baseFromPath(pathname) {
   const match = /^\/(uk|us)\/economy(?=\/|$)/.exec(pathname ?? "");
   return match ? match[0] : UK.base;
 }
+
+/**
+ * The open page's tracker name ("UK economy tracker"), read from the address
+ * by code that runs outside React (the download builders); the UK's on the
+ * server and in tests.
+ */
+export function trackerTitle() {
+  const base = baseFromPath(typeof window === "undefined" ? null : window.location.pathname);
+  return (Object.values(COUNTRIES).find((c) => c.base === base) ?? UK).title;
+}

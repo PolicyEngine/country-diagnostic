@@ -16,6 +16,8 @@ type Manifest = {
   // Added by the data job: the newest release the tracker holds
   latest_release?: { label?: string; publisher?: string; date?: string; series?: string[] } | null;
   data_through?: { by_tab?: Record<string, string> } & Record<string, unknown>;
+  // The US Public finances build's own block (us_build.py)
+  public_finances?: { updated?: string; checked?: string };
 };
 
 // One series file's metadata, for the Sources and methods tab's table
@@ -97,7 +99,9 @@ export default async function HomePage({ params }: { params: Promise<{ country: 
   const { country } = await params;
   const DATA = dataDir(country);
   const BASE = basePath(country);
-  const manifest = readJson<Manifest>(path.join(DATA, 'manifest.json'), {});
+  const read = readJson<Manifest>(path.join(DATA, 'manifest.json'), {});
+  // A US manifest with only the Public finances block yet: its dates
+  const manifest: Manifest = { ...read, updated: read.updated ?? read.public_finances?.updated, checked: read.checked ?? read.public_finances?.checked };
   const files = Object.fromEntries(
     Object.entries(FILES).map(([format, name]) => [format, existsSync(path.join(DATA, name)) ? `${BASE}/data/${name}` : null]),
   );

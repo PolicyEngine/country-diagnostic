@@ -125,9 +125,11 @@ function RevisionLegend({ file }) {
   const stops = [-10, -6, -3, -1, 0, 1, 3, 6, 10].map((p) => revisionTone(p).backgroundVar);
   return (
     <div className="cbo-legend">
-      <span>Lower in {file.new.label}</span>
-      <span className="cbo-legend-bar" style={{ background: `linear-gradient(to right, ${stops.join(", ")})` }} aria-hidden="true" />
-      <span>Higher</span>
+      <span className="cbo-legend-scale">
+        <span>Lower in {file.new.label}</span>
+        <span className="cbo-legend-bar" style={{ background: `linear-gradient(to right, ${stops.join(", ")})` }} aria-hidden="true" />
+        <span>Higher</span>
+      </span>
       <span className="cbo-legend-note">Revision as a share of the {file.old.label} value; deepest at ±{REVISION_CLAMP}% or more. Not good or bad.</span>
     </div>
   );
@@ -311,7 +313,7 @@ export default function CboBaselineChanges({ card }) {
           ]}
         />
       }
-      download={{ filename: card.id, csv }}
+      download={{ filename: card.id, csv, html: true }}
       dates={{ text: `${data.old.label} and ${data.new.label} baselines` }}
       info={{
         shows: `${card.line} The heat map gives each series' revision from the ${data.old.label} baseline to the ${data.new.label} one, by year; the small charts show both baselines for the chosen group.`,

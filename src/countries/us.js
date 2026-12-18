@@ -20,7 +20,7 @@ export const US_VIEWS = [
         icon: "calendar",
         cards: [
           { title: "Forecast vintages: the deficit", icon: "telescope", line: "Each CBO baseline projection of the federal deficit against the outturn.", kind: "vintages", variable: "deficit", measure: "the deficit" },
-          { title: "Forecast vintages: debt held by the public", icon: "telescope", line: "Each CBO baseline projection of federal debt held by the public against the outturn.", kind: "vintages", variable: "debt", measure: "debt held by the public" },
+          { title: "Forecast vintages: debt held by the public", icon: "telescope", line: "Each CBO baseline projection of federal debt held by the public against the outturn.", kind: "vintages", variable: "deficit_debt", measure: "debt held by the public" },
         ],
       },
       {

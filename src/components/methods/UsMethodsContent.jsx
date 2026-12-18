@@ -23,7 +23,8 @@ function CommitLink({ repo, commit }) {
  * section 12, step 3.3).
  */
 export default function UsMethodsContent() {
-  const manifest = useDataFile("manifest.json", parseJson).rows;
+  // The Public finances build's block of the shared US manifest
+  const manifest = useDataFile("manifest.json", parseJson).rows?.public_finances;
   const sources = Object.fromEntries((manifest?.sources ?? []).map((s) => [s.id, s]));
   return (
     <div className="results-container us-methods">
@@ -88,11 +89,10 @@ export default function UsMethodsContent() {
             <a href={CREDIT_URL} target="_blank" rel="noopener noreferrer">
               cbo-baseline-tracker.vercel.app
             </a>
-            ): its full-budget totals, calendar-year CPI-U, programs and income projections. This page reads CBO&apos;s own files for every series, where that
-            tracker reads some from policyengine-us parameters.
+            ): its full-budget totals, calendar-year CPI-U, programs and income projections, here read from CBO&apos;s own files for every series.
           </li>
           <li>
-            The heat maps and the 2016-19 baseline follow Adam Hale Shapiro&apos;s EconHeatmap (
+            The tracker&apos;s heat maps follow Adam Hale Shapiro&apos;s EconHeatmap (
             <a href="https://econheatmap.org" target="_blank" rel="noopener noreferrer">
               econheatmap.org
             </a>

@@ -1,35 +1,37 @@
 {
  "product": "US economy tracker",
  "country": "us",
- "sources": [
-  {
-   "id": "eval_projections",
-   "repo": "US-CBO/eval-projections",
-   "commit": "4e60aeb13d48d40519b82a9a5a62b8f2f279c1fb",
-   "files": [
-    "vintages/deficit.json",
-    "vintages/debt.json"
-   ]
+ "public_finances": {
+  "sources": [
+   {
+    "id": "eval_projections",
+    "repo": "US-CBO/eval-projections",
+    "commit": "4e60aeb13d48d40519b82a9a5a62b8f2f279c1fb",
+    "files": [
+     "vintages/deficit.json",
+     "vintages/deficit_debt.json"
+    ]
+   },
+   {
+    "id": "cbo_data",
+    "repo": "US-CBO/cbo-data",
+    "commit": "c22d416f24055a05cbdf0b49dde4b99f66be66e2",
+    "files": [
+     "cbo_baseline_changes.json"
+    ]
+   }
+  ],
+  "baselines": {
+   "old": "2025-01",
+   "new": "2026-02"
   },
-  {
-   "id": "cbo_data",
-   "repo": "US-CBO/cbo-data",
-   "commit": "c22d416f24055a05cbdf0b49dde4b99f66be66e2",
-   "files": [
-    "cbo_baseline_changes.json"
-   ]
-  }
- ],
- "baselines": {
-  "old": "2025-01",
-  "new": "2026-02"
- },
- "files": [
-  "cbo_baseline_changes.json",
-  "vintages/debt.json",
-  "vintages/deficit.json"
- ],
- "content_hash": "sha256:a086bb77940999a3d18d0490df4bdce05ed4370f8f3d55ec7a834f2b7b8813c6",
- "updated": "2026-12-18T08:14:10Z",
- "checked": "2026-12-18T08:14:10Z"
+  "files": [
+   "cbo_baseline_changes.json",
+   "vintages/deficit.json",
+   "vintages/deficit_debt.json"
+  ],
+  "content_hash": "sha256:c126d6aae09dd9d286b88bff323ef12ce19b62c8745f2f78c88531694dd0444d",
+  "updated": "2026-12-18T08:37:39Z",
+  "checked": "2026-12-18T08:37:39Z"
+ }
 }
