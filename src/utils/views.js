@@ -84,7 +84,7 @@ export const VIEWS = [
     icon: "landmark",
     heatMap: ["Rates", "Mortgages", "Credit and saving", "Housing"],
     cards: [
-      { title: "Bank Rate and government bond (gilt) yields", icon: "percent", line: "Bank Rate with 2-year and 10-year gilt yields.", kind: "series", series: ["bank_rate", "gilt_2y", "gilt_10y"], name: "Bank Rate", subtitle: "Bank Rate at month end; gilt yields at month end." },
+      { title: "Gap between 10-year and 2-year gilt yields", icon: "percent", line: "10-year and 2-year government bond (gilt) yields and Bank Rate, and the gap between the two yields.", kind: "yield_gap", series: ["bank_rate", "gilt_2y", "gilt_10y"], how: "Bank Rate and both yields at month end.", caveat: "The 10-year yield is the Bank of England's nominal par yield and the 2-year its fitted nominal spot yield, so the two are measured on slightly different bases. The UK has no official recession dates to shade." },
       { title: "Mortgage rates and approvals", icon: "key", line: "Quoted mortgage rates and approvals for house purchase.", kind: "series", series: ["mort_2y", "mort_5y", "mort_eff"], name: "The quoted 2-year fixed mortgage rate", extra: ["mort_approvals"], subtitle: "Quoted rates at 75% loan to value; the effective rate is what borrowers pay on average." },
       { title: "House prices and private rents", icon: "house", line: "Change on a year earlier.", kind: "series", series: ["hpi", "pipr"], name: "House price inflation", transform: { hpi: "pct_change_12m" }, subtitle: "Change on a year earlier. House prices are revised for several months after first release." },
     ],

@@ -744,3 +744,15 @@
     width: 34%;
   }
 }
+
+/* The yield gap card's panel titles, over each panel's top margin */
+.yield-gap-panel-title {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  margin: 0;
+  font-size: var(--fs-micro);
+  font-weight: 500;
+  color: var(--pe-gray-700);
+}

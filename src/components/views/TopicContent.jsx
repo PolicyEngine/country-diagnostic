@@ -15,6 +15,7 @@ import {
 } from "../cards/HouseholdCards";
 import MethodsContent from "../methods/MethodsContent";
 import CboBaselineChanges from "../cards/CboBaselineChanges";
+import YieldGapCard from "../cards/YieldGapCard";
 import { DeficitAgainstCbo, DeficitYearToDate, UsForecastComparisonTable } from "../cards/UsPublicFinanceCards";
 import { ChainedCpi, ColaHistory, ColaNow, FrozenCounts, FrozenThresholds, IrsIndexing, SnapAndPoverty, UsExampleFamily } from "../cards/UsHouseholdCards";
 import Placeholder from "./Placeholder";
@@ -76,6 +77,7 @@ export const CARD_KINDS = {
   fiscal_drag_thresholds: FiscalDragThresholds,
   fiscal_drag_counts: FiscalDragCounts,
   cbo_baseline_changes: CboBaselineChanges,
+  yield_gap: YieldGapCard,
   us_fytd: DeficitYearToDate,
   us_fytd_forecast: DeficitAgainstCbo,
   us_forecast_table: UsForecastComparisonTable,
