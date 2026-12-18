@@ -13,7 +13,10 @@ import { buildChartCsv } from "../../utils/chartCsv";
 import { AXIS_LINE, CHART_COLOURS, GRID_PROPS, TICK_STYLE, tickDecimals } from "../../utils/chartTheme";
 import { tileTone } from "../../utils/deviation";
 import { formatValue } from "../../utils/values";
+import TitleIcon from "../TitleIcon";
 import "./CboBaselineChanges.css";
+
+const GROUP_ICONS = { budget: "landmark", revenue: "coins", programs: "handHeart", prices: "tag", income: "fileText" };
 
 /** A revision's colour clamps at this share of the old value, in per cent. */
 export const REVISION_CLAMP = 10;
@@ -92,6 +95,7 @@ function RevisionHeatMap({ file, years }) {
           <tbody key={g.id}>
             <tr className="cbo-heatmap-group">
               <th scope="colgroup" colSpan={years.length + 1}>
+                <TitleIcon name={GROUP_ICONS[g.id]} size={15} className="cbo-heatmap-group-icon" />
                 {g.label}
                 <span className="cbo-heatmap-group-years">{g.series[0].period_type === "fiscal_year_us" ? "fiscal years" : "calendar years"}</span>
               </th>

@@ -56,3 +56,55 @@
   grid-row: 1;
   align-self: start;
 }
+
+/* A phone: the title has its row to itself, the buttons the next */
+@media (max-width: 600px) {
+  .main-content .chart-header:has(> .chart-header-actions .view-toggle) h3 {
+    grid-column: 1 / -1;
+  }
+
+  .main-content .chart-header:has(> .chart-header-actions .view-toggle) .chart-description {
+    grid-row: 3;
+    margin-top: 4px;
+  }
+
+  .main-content .chart-header > div.chart-header-actions.chart-header-actions:has(.view-toggle) {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: stretch;
+    justify-content: space-between;
+    margin: 4px 0 0;
+  }
+}
+
+/* A phone: less air round the controls, and the legend close under its plot */
+@media (max-width: 600px) {
+  .ls-controls.ls-controls {
+    margin: 0 0 12px;
+  }
+
+  .main-content .ls-card .chart-legend {
+    padding-top: 0;
+  }
+
+  .main-content .ls-card .chart-legend .legend-box {
+    margin-top: 0;
+    padding: 0;
+  }
+
+  /* Narrower tabs, so the longest name fits between the chevrons */
+  .view-tab.view-tab {
+    padding-inline: 8px;
+  }
+
+  .scroll-nudge {
+    width: 26px;
+  }
+}
+
+@media (max-width: 400px) {
+  .view-tab.view-tab,
+  .sub-tab.sub-tab {
+    font-size: var(--fs-small);
+  }
+}

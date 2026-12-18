@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from "react";
-import { X } from "lucide-react";
+import { CalendarRange, X } from "lucide-react";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from "@policyengine/ui-kit/primitives";
 import { AboutThisChart, withDates } from "../ChartCard";
 import ChartDownloadMenu from "../ChartDownloadMenu";
@@ -7,7 +7,7 @@ import { markedItem } from "../InfoSections";
 import ViewToggle from "../ViewToggle";
 import TitleIcon from "../TitleIcon";
 import LegendBox from "../legend/LegendBox";
-import { useCardDates } from "./CardFoot";
+import { tagWords, useCardDates } from "./CardFoot";
 import { sourceEntry } from "./SeriesCard";
 import SeriesHistoryDialogChart from "./SeriesHistoryDialogChart";
 import useDataFile from "../../hooks/useDataFile";
@@ -91,6 +91,7 @@ function RangeControl({ value, onChange, name }) {
   };
   return (
     <div className="history-range" role="radiogroup" aria-label={`${name}: range`} onKeyDown={move}>
+      <CalendarRange className="history-range-icon" size={15} aria-hidden="true" />
       {DIALOG_RANGES.map((r) => {
         const checked = r.value === value;
         return (
@@ -306,6 +307,7 @@ export default function SeriesHistoryDialog({ seriesId, title, icon = null, base
                         legendItems: legendItems.map((item) => ({ label: item.label, color: item.colour, type: item.kind === "band" ? "rect" : "line", dash: item.dash })),
                         logo: CHART_LOGO,
                         reservedLegendHeight: 0,
+                        tags: () => tagWords(cardDates),
                       },
                       csv,
                     }}

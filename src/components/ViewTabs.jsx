@@ -1,22 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import TitleIcon from "./TitleIcon";
-import ScrollNudge from "./ScrollNudge";
+import ScrollNudge, { scrollToShow } from "./ScrollNudge";
 import { useSlidingIndicator } from "./SubTabs";
-
-/**
- * Where a scrolling row of tabs scrolls to keep one tab in sight: where it
- * is, while the tab has 24px of the row to spare on each side (or starts
- * the row); otherwise with the tab 24px in from the edge it was near.
- * `left` is the tab's offset in the row's content (offsetLeft: the row is
- * its tabs' offset parent), `width` its width; `scrollLeft` and
- * `clientWidth` are the row's. The browser stops it at the row's end. The
- * loading placeholder's copy of the row is laid out to match.
- */
-export function scrollToShow({ left, width, scrollLeft, clientWidth }) {
-  if (left - 24 < scrollLeft) return Math.max(0, left - 24);
-  if (left + width + 24 > scrollLeft + clientWidth) return left + width + 24 - clientWidth;
-  return scrollLeft;
-}
 
 /**
  * The page's views as an underline tab bar under the intro: one tab per
@@ -45,14 +30,16 @@ function ViewTabs({ tabs, value, onChange, tabId, panelId, notch = false, hidden
   // The chosen tab's tint and underline, sliding from tab to tab
   const indicator = useSlidingIndicator(rowRef, refs, value);
   // Which ends of a scrolling row have tabs out of sight, to fade them
-  const [hidden, setHidden] = useState({ start: false, end: false });
+  const [hidden, setHidden] = useState({ start: false, end: false, left: 0 });
 
   const measure = () => {
     const row = rowRef.current;
     if (!row) return;
     const start = row.scrollLeft > 1;
     const end = row.scrollLeft + row.clientWidth < row.scrollWidth - 1;
-    setHidden((was) => (was.start === start && was.end === end ? was : { start, end }));
+    // Where the row itself starts, after About
+    const left = row.offsetLeft;
+    setHidden((was) => (was.start === start && was.end === end && was.left === left ? was : { start, end, left }));
   };
 
   // Keep the chosen tab in sight in a scrolling row (the row only, never
@@ -165,7 +152,7 @@ function ViewTabs({ tabs, value, onChange, tabId, panelId, notch = false, hidden
           );
         })}
       </div>
-      <ScrollNudge rowRef={rowRef} side="start" shown={hidden.start} />
+      <ScrollNudge rowRef={rowRef} side="start" shown={hidden.start} at={leading ? hidden.left : undefined} />
       <ScrollNudge rowRef={rowRef} side="end" shown={hidden.end} />
     </div>
   );

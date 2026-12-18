@@ -1,4 +1,5 @@
 import { useId } from "react";
+import { Highlighter } from "lucide-react";
 
 /**
  * Choose one forecast to highlight on the vintages chart (adapted from the
@@ -18,6 +19,7 @@ export default function VintageSlider({ vintages, value, onChange }) {
   return (
     <div className="vintage-slider">
       <label htmlFor={id} className="vintage-slider-label">
+        <Highlighter size={14} aria-hidden="true" />
         Highlight a forecast
       </label>
       <input

@@ -9,6 +9,12 @@
   color: var(--pe-gray-700);
 }
 
+.vintage-slider-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
 .vintage-slider input[type="range"] {
   width: min(240px, 100%);
   accent-color: var(--pe-teal-700);

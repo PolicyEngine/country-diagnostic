@@ -1,4 +1,4 @@
-import ScrollNudge from "./ScrollNudge";
+import ScrollNudge, { scrollToShow } from "./ScrollNudge";
 import TitleIcon from "./TitleIcon";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import "./SubTabs.css";
@@ -174,10 +174,8 @@ export default function SubTabs({ tabs, value, onChange, ariaLabel, idPrefix }) 
       const row = rowRef.current;
       const node = refs.current[value];
       if (row && node) {
-        const left = node.offsetLeft;
-        const right = left + node.offsetWidth;
-        if (left < row.scrollLeft) row.scrollLeft = Math.max(0, left - 24);
-        else if (right > row.scrollLeft + row.clientWidth) row.scrollLeft = right - row.clientWidth + 24;
+        const next = scrollToShow({ left: node.offsetLeft, width: node.offsetWidth, scrollLeft: row.scrollLeft, clientWidth: row.scrollWidth > row.clientWidth + 1 ? row.clientWidth : Infinity });
+        if (next !== row.scrollLeft) row.scrollLeft = next;
       }
       measureEnds();
     };

@@ -655,6 +655,11 @@
 
 /* A phone: narrower pinned columns (heatmapColumns.js), 44px rows */
 @media (max-width: 600px) {
+  .heatmap-grid thead .heatmap-trend .heatmap-head-year {
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+  }
+
   .heatmap-plot {
     --pin-latest: 116px;
     --pin-months: 190px;

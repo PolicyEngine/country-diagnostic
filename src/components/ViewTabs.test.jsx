@@ -1,7 +1,8 @@
 import { render } from "@testing-library/react";
 import fc from "fast-check";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import ViewTabs, { scrollToShow } from "./ViewTabs";
+import ViewTabs from "./ViewTabs";
+import { scrollToShow } from "./ScrollNudge";
 
 // A tab's place in a row and the row's scroll, in whole pixels
 const geometry = fc.record({
@@ -10,8 +11,8 @@ const geometry = fc.record({
   scrollLeft: fc.integer({ min: 0, max: 2000 }),
   clientWidth: fc.integer({ min: 1, max: 1600 }),
 });
-// ...where the row has room for the tab and 24px on each side
-const fits = geometry.filter(({ width, clientWidth }) => width + 48 <= clientWidth);
+// ...where the row has room for the tab and 30px on each side
+const fits = geometry.filter(({ width, clientWidth }) => width + 60 <= clientWidth);
 
 describe("where a scrolling tab row scrolls to keep the chosen tab in sight (scrollToShow)", () => {
   it("never scrolls before the row's start", () => {
@@ -22,29 +23,29 @@ describe("where a scrolling tab row scrolls to keep the chosen tab in sight (scr
     );
   });
 
-  it("leaves the row where it is while the tab has 24px of it to spare on each side", () => {
+  it("leaves the row where it is while the tab has 30px of it to spare on each side", () => {
     fc.assert(
       fc.property(fits, (place) => {
-        fc.pre(place.left - 24 >= place.scrollLeft && place.left + place.width + 24 <= place.scrollLeft + place.clientWidth);
+        fc.pre(place.left - 30 >= place.scrollLeft && place.left + place.width + 30 <= place.scrollLeft + place.clientWidth);
         expect(scrollToShow(place)).toBe(place.scrollLeft);
       }),
     );
   });
 
-  it("puts a tab with room 24px clear of both edges, or at the row's start, and then leaves it there", () => {
+  it("puts a tab with room 30px clear of both edges, or at the row's start, and then leaves it there", () => {
     fc.assert(
       fc.property(fits, (place) => {
         const next = scrollToShow(place);
-        expect(place.left + place.width + 24).toBeLessThanOrEqual(next + place.clientWidth);
-        expect(next === 0 || place.left - next >= 24).toBe(true);
+        expect(place.left + place.width + 30).toBeLessThanOrEqual(next + place.clientWidth);
+        expect(next === 0 || place.left - next >= 30).toBe(true);
         expect(scrollToShow({ ...place, scrollLeft: next })).toBe(next);
       }),
     );
   });
 
-  it("brings a tab past either edge 24px in from it", () => {
-    expect(scrollToShow({ left: 474, width: 150, scrollLeft: 0, clientWidth: 470 })).toBe(178);
-    expect(scrollToShow({ left: 300, width: 150, scrollLeft: 400, clientWidth: 470 })).toBe(276);
+  it("brings a tab past either edge to the row's start, after the chevron", () => {
+    expect(scrollToShow({ left: 474, width: 150, scrollLeft: 0, clientWidth: 470 })).toBe(444);
+    expect(scrollToShow({ left: 300, width: 150, scrollLeft: 400, clientWidth: 470 })).toBe(270);
     expect(scrollToShow({ left: 10, width: 150, scrollLeft: 400, clientWidth: 470 })).toBe(0);
   });
 
@@ -96,11 +97,11 @@ describe("the view tab bar's scrolling row", () => {
       <ViewTabs tabs={TABS} value="policies" onChange={() => {}} tabId={(value) => `tab-${value}`} panelId={(value) => `panel-${value}`} leading={<span>About</span>} />,
     );
     const row = container.querySelector(".view-tabs");
-    // Policies runs from 474px to 624px in the row: it ends 24px before
-    // the row's end once the row has scrolled 178px (not 61px, as it did
+    // Policies starts 474px into the row: it scrolls to the row's start,
+    // just after the chevron (30px; not further off, as it was
     // when About's place was taken off the tab's a second time)
-    expect(row.scrollLeft).toBe(178);
-    expect(row.clientWidth - (474 + 150 - row.scrollLeft)).toBe(24);
+    expect(row.scrollLeft).toBe(444);
+    expect(474 - row.scrollLeft).toBe(30);
   });
 
   it("leaves a row alone whose chosen tab is in sight", () => {

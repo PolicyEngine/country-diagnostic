@@ -1,3 +1,4 @@
+import { ArrowDownUp, CalendarRange, ChartNoAxesCombined, Grid3x3, Palette, Settings2, Telescope } from "lucide-react";
 import { createContext, useContext, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import usePresence, { leavingProps, popoverClass } from "../hooks/usePresence";
 import useSegmentThumb from "../hooks/useSegmentThumb";
@@ -259,13 +260,30 @@ function OptionsButton({ groups, name }) {
   );
 }
 
+// The shared groups' icons, by label; a group may bring its own (`icon`)
+const GROUP_ICONS = {
+  Range: CalendarRange,
+  Show: ChartNoAxesCombined,
+  Forecasts: Telescope,
+  Sort: ArrowDownUp,
+  "Cells show": Grid3x3,
+  Shading: Palette,
+  "Advanced options": Settings2,
+};
+
+function GroupIcon({ group }) {
+  if (group.icon) return group.icon;
+  const Icon = GROUP_ICONS[group.label];
+  return Icon ? <Icon size={14} aria-hidden="true" /> : null;
+}
+
 /** A choice with its own control (two year lists), labelled as the others. */
 function CustomGroup({ group }) {
   const labelId = useId();
   return (
     <div className="control-bar-group" role="group" aria-labelledby={labelId} data-summary={group.summary ?? ""}>
       <span id={labelId} className="control-bar-group-label">
-        {group.icon}
+        <GroupIcon group={group} />
         {group.label}
       </span>
       {group.control}
@@ -319,6 +337,7 @@ export function Segmented({ group, inSummary: summarised = true }) {
     <div className="control-bar-group" data-in-summary={summarised}>
       <div className="control-bar-group-head">
         <span id={labelId} className="control-bar-group-label">
+          <GroupIcon group={group} />
           {group.label}
         </span>
         <OptionsInfo group={group} />

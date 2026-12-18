@@ -82,11 +82,11 @@ const releases = [
   { id: "cpi", date: "2027-01-20", time: "07:00", label: "CPI", title: "Consumer price inflation", publisher: "ONS", tabs: ["prices"], series: ["cpi"], status: "upcoming" },
 ];
 
-function renderTab({ files, phone = false } = {}) {
+function renderTab({ files, phone = false, data } = {}) {
   if (phone) {
     window.matchMedia = vi.fn((query) => ({ matches: query === PHONE_QUERY, media: query, addEventListener() {}, removeEventListener() {} }));
   }
-  serveFixtures();
+  serveFixtures(data);
   return render(
     <RegistryContext.Provider value={{ registry, updated: "14 Dec 2026", checked: "15 Dec 2026" }}>
       <ReleasesProvider value={{ releases, notes: [{ publisher: "OBR", label: "OBR forecast", note: "No date for the next OBR forecast." }], today: "2026-12-17" }}>
@@ -326,7 +326,7 @@ describe("the Sources and methods tab", () => {
   });
 
   it("names the model versions, what is left out and the first-published rules", async () => {
-    renderTab();
+    renderTab({ data: { "manifest.json": { ...fixture("manifest.json"), excluded: [{ plan_id: "ofgem_cap" }, { plan_id: "incorporations" }] } } });
     await settle();
     // The versions of the household figures themselves
     const { version, policyengine_uk } = fixture("households.json").policyengine;
