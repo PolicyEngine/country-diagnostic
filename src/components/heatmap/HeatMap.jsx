@@ -87,6 +87,9 @@ import {
 } from "lucide-react";
 import "./HeatMap.css";
 
+/** How to use the grid, behind the info icon by the legend. */
+export const HEATMAP_HINT = "Hover over or move to a cell for its details. Select a row or its line to open its history.";
+
 export { FLAG_TEXT, rowFlags, rowHasBaseline } from "./heatmapRows";
 
 const NO_FILES = [];
@@ -1138,11 +1141,17 @@ export default function HeatMap({ tab, label, subject = label, picked = null }) 
           <p id={`heatmap-legend-${tab}`} className="policy-sr-only">
             {usSpelling(legendSentence(baseline), country)} Use the arrow keys to move between cells, Home and End to reach a row's ends, and Enter to open a measure's history.
           </p>
-          <p className="heatmap-detail" aria-live="polite" data-export="skip">
-            {detail ?? "Hover over or move to a cell for its details. Select a row or its line to open its history."}
+          {/* The cell under the keyboard, read out; sighted users get its tip */}
+          <p className="heatmap-detail policy-sr-only" aria-live="polite" data-export="skip">
+            {detail ?? ""}
           </p>
           <LegendBox label="Heat map legend" className="heatmap-legend-box">
-            <DeviationScale label={bLabel} />
+            <span className="heatmap-legend-scale">
+              <DeviationScale label={bLabel} />
+              <span className="heatmap-hint" data-export="skip">
+                <InfoTip label="Using the heat map" content={HEATMAP_HINT} />
+              </span>
+            </span>
             {(anyProvisional || anyUncoloured) && (
               <ul className="legend-items heatmap-legend-marks">
                 {anyProvisional && (

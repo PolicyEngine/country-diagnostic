@@ -562,11 +562,17 @@
   font-variant-numeric: tabular-nums;
 }
 
-.heatmap-detail {
-  margin: 0;
-  min-height: 1.5em;
-  font-size: var(--fs-micro);
-  color: var(--pe-gray-600);
+/* The colour scale with the how-to info icon beside it */
+.heatmap-legend-scale {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 8px;
+}
+
+.heatmap-hint {
+  display: inline-flex;
 }
 
 /* The legend box under the grid: the colour scale, then the row marks */
