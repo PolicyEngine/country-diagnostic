@@ -1,6 +1,6 @@
 import { CartesianGrid, Line, LineChart, ReferenceArea, ReferenceDot, ReferenceLine, Tooltip, XAxis, YAxis } from "recharts";
 import ChartTooltip, { TOOLTIP_PROPS } from "../ChartTooltip";
-import MonthYearTick from "../charts/MonthYearTick";
+import MonthYearTick, { MONTH_YEAR_HEIGHT } from "../charts/MonthYearTick";
 import useElementWidth from "../../hooks/useElementWidth";
 import { AXIS_LINE, CHART_COLOURS, GRID_PROPS, REFERENCE_DASH, TICK_STYLE, axisWidth, useViewportMatch } from "../../utils/chartTheme";
 import { tileTone } from "../../utils/deviation";
@@ -176,7 +176,7 @@ export default function SeriesHistoryDialogChart({ rows, unit, decimals, base, t
           domain={[first, last]}
           ticks={x.ticks}
           interval={0}
-          height={x.years ? 26 : 36}
+          height={x.years ? 26 : MONTH_YEAR_HEIGHT}
           tickLine={false}
           axisLine={AXIS_LINE}
           tick={x.years ? <YearTick /> : (props) => <MonthYearTick {...props} payload={{ ...props.payload, value: monthFromOrdinal(props.payload.value) }} ticks={tickPeriods} />}

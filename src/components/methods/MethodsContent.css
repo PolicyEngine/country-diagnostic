@@ -578,7 +578,19 @@
   display: inline-flex;
   gap: 2px;
   align-items: center;
+  max-width: 100%;
   white-space: nowrap;
+}
+
+/* A card's long series code breaks onto another line (the table's does not) */
+.methods-series-card .methods-code {
+  min-width: 0;
+  white-space: normal;
+}
+
+.methods-series-card .methods-code code {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .methods-code code {
@@ -741,7 +753,7 @@
 
 .methods-release {
   display: grid;
-  grid-template-columns: 112px minmax(0, 1fr) auto 128px;
+  grid-template-columns: 128px minmax(0, 1fr) auto 128px;
   gap: 12px;
   align-items: center;
   min-height: 36px;

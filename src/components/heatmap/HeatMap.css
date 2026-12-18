@@ -48,8 +48,10 @@
   overflow-x: auto;
 }
 
+/* Every column's width is set by its <col> (heatmapColumns.js): the
+   months all alike, sized for the tab's widest value */
 .heatmap-grid {
-  width: 100%;
+  table-layout: fixed;
   border-collapse: separate;
   border-spacing: 0;
   font-size: var(--fs-micro);
@@ -131,25 +133,32 @@
   background: var(--pe-teal-600);
 }
 
-/* "2016-19" and its info icon, on one line */
+/* "2016-19" centred over its column, its info icon just after it (the
+   header cell over the next one, which the icon's button reaches into) */
+.heatmap-grid thead th.heatmap-average {
+  z-index: 3;
+}
+
 .heatmap-head-average {
-  display: inline-flex;
-  align-items: center;
+  position: relative;
+  display: inline-block;
 }
 
-.heatmap-head-average .info-tip {
-  margin: -4px -4px -4px -2px;
+.heatmap-head-average .tip-anchor > .info-tip {
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 1px;
 }
 
-/* A fine pointer needs less room round the header's icon than a finger */
-@media (pointer: fine) {
-  .heatmap-head-average .info-tip {
-    width: 20px;
-    margin: -4px -3px -4px -2px;
-  }
+.heatmap-head-average .info-tip svg {
+  width: 14px;
+  height: 14px;
 }
 
-/* A row's name: short, one line, then its marks and info icon */
+/* A row's name, then its marks and info icon */
 .heatmap-grid .heatmap-measure {
   padding: 0 8px 0 0;
   text-align: left;
@@ -163,6 +172,15 @@
   font-size: 13px;
   font-weight: 500;
   color: var(--pe-gray-900);
+}
+
+/* A name longer than its column takes a second line rather than an ellipsis */
+.heatmap-row-name .row-name-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-height: 1.25;
+  white-space: normal;
 }
 
 .heatmap-row-info {
@@ -184,7 +202,7 @@
   justify-content: center;
   box-sizing: border-box;
   height: 37px;
-  padding: 0 3px;
+  padding: 0;
   border-radius: 6px;
   background: var(--tile-bg, transparent);
   color: var(--tile-text, inherit);
@@ -198,11 +216,11 @@
   line-height: 1.2;
 }
 
-/* Latest: the value a little larger, its short month and distance under it */
-.heatmap-grid .heatmap-latest .heatmap-tile {
-  padding: 0 4px;
+.heatmap-grid .heatmap-month .heatmap-value {
+  font-size: var(--month-fs, var(--fs-micro));
 }
 
+/* Latest: the value a little larger, its short month and distance under it */
 .heatmap-grid .heatmap-latest .heatmap-value {
   font-size: var(--fs-caption);
   font-weight: 600;
@@ -262,12 +280,12 @@
 }
 
 /* Group rows: an icon in a soft square, the name, a muted count and a
-   chevron that folds the group; room above and a full-width hairline */
+   chevron that folds the group, set off by the room above it (no rule: one
+   passing under the sticky header doubled the header's own) */
 .heatmap-grid .heatmap-group th {
   padding: 14px 0 4px;
   text-align: left;
   cursor: default;
-  box-shadow: inset 0 -1px 0 var(--card-border);
 }
 
 .heatmap-grid tbody .heatmap-group:first-child th {
@@ -425,50 +443,8 @@
   font-size: var(--fs-micro);
 }
 
-/* Off a phone, narrow columns at their content's width, and the measure
-   column takes the room they leave (at least 176px), so short names
-   rarely need an ellipsis. HeatMap.jsx sets --pin-latest and
-   --pin-months from the measured columns where the grid scrolls. */
-@media (min-width: 601px) {
-  .heatmap-grid .heatmap-measure {
-    width: auto;
-    min-width: 176px;
-    max-width: 0;
-  }
-
-  .heatmap-grid .heatmap-latest {
-    width: 1px;
-    min-width: 104px;
-  }
-
-  .heatmap-grid .heatmap-average {
-    width: 1px;
-    min-width: 50px;
-  }
-
-  .heatmap-grid .heatmap-month {
-    width: 1px;
-  }
-
-  .heatmap-grid .heatmap-trend {
-    width: 1px;
-    min-width: 70px;
-  }
-
-  .heatmap-grid td.heatmap-month,
-  .heatmap-grid th.heatmap-month {
-    min-width: 45px;
-  }
-
-  .heatmap-grid .heatmap-month .heatmap-tile {
-    padding: 0 2px;
-  }
-}
-
-/* A window wide enough for the whole grid (1030px inside the card at
-   1160, 1070px at 1280): no sideways scroll, and the headers stick under
-   the tab bars as the page scrolls. The measure may give up a little room
-   here so the widest tab (2-decimal rates) still fits at 1160. */
+/* A window wide enough for the whole grid: no sideways scroll, and the
+   headers stick under the tab bars as the page scrolls */
 @media (min-width: 1160px) {
   .heatmap-scroll {
     overflow-x: visible;
@@ -476,10 +452,6 @@
 
   .heatmap-grid thead th {
     top: var(--sticky-offset, 0px);
-  }
-
-  .heatmap-grid .heatmap-measure {
-    min-width: 168px;
   }
 }
 
@@ -504,7 +476,7 @@
 
   .heatmap-grid thead .heatmap-measure,
   .heatmap-grid thead .heatmap-latest {
-    z-index: 3;
+    z-index: 4;
   }
 
   /* The columns come to rest whole beside the pinned two (so no sliver of
@@ -524,8 +496,7 @@
   }
 }
 
-/* A phone: narrower pinned columns, so the last month and the 12-month
-   line just fit beside them at the end; 44px rows */
+/* A phone: narrower pinned columns (heatmapColumns.js), 44px rows */
 @media (max-width: 600px) {
   .heatmap-plot {
     --pin-latest: 116px;
@@ -533,9 +504,6 @@
   }
 
   .heatmap-grid .heatmap-measure {
-    width: 116px;
-    min-width: 116px;
-    max-width: 116px;
     padding-right: 4px;
   }
 
@@ -544,39 +512,18 @@
   }
 
   .heatmap-row-name .row-name-text {
-    font-size: 13px;
-  }
-
-  .heatmap-grid .heatmap-latest {
-    width: 74px;
-    min-width: 74px;
-    max-width: 74px;
+    -webkit-line-clamp: 3;
+    font-size: 12px;
+    line-height: 1.15;
   }
 
   .heatmap-tile {
     height: 41px;
   }
 
-  .heatmap-grid .heatmap-latest .heatmap-tile {
-    padding: 0 3px;
-  }
-
   /* The distance is in the tooltip and the screen-reader text */
   .heatmap-chip {
     display: none;
-  }
-
-  .heatmap-grid .heatmap-average {
-    min-width: 66px;
-  }
-
-  .heatmap-grid td.heatmap-month,
-  .heatmap-grid th.heatmap-month {
-    min-width: 50px;
-  }
-
-  .heatmap-grid .heatmap-trend {
-    min-width: 72px;
   }
 }
 

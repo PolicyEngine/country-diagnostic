@@ -2,6 +2,8 @@ import { isValidElement } from "react";
 import { BookOpen, BookOpenCheck, CalendarDays, Calculator, ClockAlert, DatabaseZap, ExternalLink, Eye, History, Link2, RefreshCw, TriangleAlert } from "lucide-react";
 import { GLOSSARY, glossaryAnchor } from "./methodology/glossary";
 import { MethodLink } from "../utils/methodLink";
+import { useCountry } from "../utils/country";
+import { usSpelling } from "../utils/values";
 import "./InfoSections.css";
 
 /**
@@ -58,6 +60,12 @@ export function infoParts(info = {}) {
     method: info.method || null,
   };
 }
+
+/** The parts' own sentences in the page's spelling (`usSpelling`); elements as given. */
+const spelled = (parts, code) => {
+  const word = (text) => usSpelling(text, code);
+  return { ...parts, shows: word(parts.shows), read: parts.read.map(word), how: parts.how.map(word), caveats: parts.caveats.map(word), sources: parts.sources.map((s) => ({ ...s, note: word(s.note) })) };
+};
 
 export const hasInfo = (info) => {
   const p = infoParts(info);
@@ -177,7 +185,8 @@ const Items = ({ items, className = "" }) =>
  * @param {{info: ChartInfo}} props
  */
 export default function InfoSections({ info }) {
-  const p = infoParts(info);
+  const { code } = useCountry();
+  const p = spelled(infoParts(info), code);
   return (
     <div className="info-sections">
       {p.lead && (

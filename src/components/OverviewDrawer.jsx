@@ -6,6 +6,7 @@ import { AllDataLinks } from "./HeaderStatus";
 import LegendBox, { DeviationScale } from "./legend/LegendBox";
 import { CHECK_EXPLAINER, formatCheck } from "../utils/updateStatus";
 import { useCountry } from "../utils/country";
+import { usSpelling } from "../utils/values";
 import logo from "@/assets/policyengine-white.svg";
 import mark from "@/assets/policyengine-teal-square.svg";
 import "./OverviewDrawer.css";
@@ -160,13 +161,13 @@ export default function OverviewDrawer({ open, onClose, onOpen, returnFocus, che
 
           {country.hasDials && (
           <section className="overview-group" aria-labelledby="overview-colours">
-            <h3 id="overview-colours" className="overview-group-label">How to read the colours</h3>
-            <LegendBox label="Colour scale" className="overview-legend">
+            <h3 id="overview-colours" className="overview-group-label">{usSpelling("How to read the colours", country.code)}</h3>
+            <LegendBox label={usSpelling("Colour scale", country.code)} className="overview-legend">
               <DeviationScale />
             </LegendBox>
             <p className="overview-note">
               <Info size={16} aria-hidden="true" />
-              Faded blue is below the 2016-19 average, faded red above it. Neither is good or bad.
+              <span>Faded blue is below the 2016-19 average, faded red above it. Neither is good or bad.</span>
             </p>
           </section>
           )}
@@ -174,7 +175,7 @@ export default function OverviewDrawer({ open, onClose, onOpen, returnFocus, che
           <section className="overview-group" aria-labelledby="overview-updates">
             <h3 id="overview-updates" className="overview-group-label">How it updates</h3>
             <p className="overview-note">
-              <RefreshCw size={14} aria-hidden="true" />
+              <RefreshCw size={16} aria-hidden="true" />
               <span>
                 {CHECK_EXPLAINER}
                 {when && <span className="overview-checked"> Last checked {when}.</span>}

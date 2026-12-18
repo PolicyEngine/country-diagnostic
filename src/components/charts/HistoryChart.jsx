@@ -3,7 +3,7 @@ import { Bar, BarChart, CartesianGrid, Cell, Customized, Line, LineChart, Refere
 import { Tooltip } from "../ViewportTooltip";
 import ChartTooltip, { TOOLTIP_PROPS } from "../ChartTooltip";
 import LegendBox from "../legend/LegendBox";
-import MonthYearTick from "./MonthYearTick";
+import MonthYearTick, { MONTH_YEAR_HEIGHT } from "./MonthYearTick";
 import { useChartText } from "../ChartCard";
 import SelectedYearShade from "../SelectedYearShade";
 import ChartUnitLabel, { UNIT_LABEL_TOP_MARGIN } from "../../utils/ChartUnitLabel";
@@ -136,8 +136,8 @@ export function monthAxisTicks(periods, plotWidth) {
       if (ticks.length >= 2 && ticks.length <= 14 && gap(ticks) >= MONTH_TICK_WIDTH) return { ticks, twoLevel: true };
     }
   }
-  // Years only: each January (or first quarter)
-  const starts = list.filter((p) => /-(01|Q1)$/.test(p));
+  // Years only: each January (or first quarter; the rows' main kind where they mix)
+  const starts = (months.length >= quarters.length ? months : quarters).filter((p) => /-(01|Q1)$/.test(p));
   const years = starts.length ? starts : [list[0]];
   if (!per) return { ticks: years, twoLevel: false };
   for (const every of [1, 2, 5, 10, 20]) {
@@ -329,8 +329,8 @@ export function HistoryChart({
   // A title under the x axis (as HistoryBarChart's), e.g. "Calendar year"
   xLabel,
   yLabel,
-  yDomain,
-  yTicks,
+  yDomain: domainGiven,
+  yTicks: ticksGiven,
   baseYear = BASE_YEAR,
   // [from, to]: the years a card's sentence compares, shaded on the chart
   highlight = null,
@@ -372,13 +372,19 @@ export function HistoryChart({
   const asKey = (fy) => (typeof data[0]?.[xKey] === "number" ? Number(String(fy).slice(0, 4)) : fy);
   const band = highlight ? highlight.map(asKey) : null;
   const shaded = band && data.some((d) => d[xKey] === band[0]) && data.some((d) => d[xKey] === band[1]);
+  // A target on the plot's foot: one more step under it, for its label
+  const step = ticksGiven?.length > 1 ? ticksGiven[1] - ticksGiven[0] : 0;
+  const under = step > 0 && Array.isArray(domainGiven) && referenceLines.some((line) => line.y <= ticksGiven[0]);
+  const foot = under ? Math.round((ticksGiven[0] - step) * 1e9) / 1e9 || 0 : null;
+  const yTicks = under ? [foot, ...ticksGiven] : ticksGiven;
+  const yDomain = under ? [foot, domainGiven[1]] : domainGiven;
   const yTickFormat = wholeTicks(yTicks, yFormat);
   const yWidth = tickWidth(yTicks, yTickFormat);
   const title = unitTitle(yLabel, yTicks, yTickFormat);
   const months = monthAxis ? monthAxisTicks(data.map((d) => d[xKey]), Math.max(0, width - yWidth - MARGIN.right - 16)) : null;
   const xTicks = months
     ? months.twoLevel
-      ? { ticks: months.ticks, interval: 0, tick: <MonthYearTick ticks={months.ticks} />, height: 36 }
+      ? { ticks: months.ticks, interval: 0, tick: <MonthYearTick ticks={months.ticks} />, height: MONTH_YEAR_HEIGHT }
       : { ticks: months.ticks, interval: 0, tickFormatter: (p) => String(p).slice(0, 4) }
     : xTickValues
       ? { ticks: xTickValues, tickFormatter: xTickFormat, interval: 0 }

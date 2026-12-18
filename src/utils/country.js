@@ -30,6 +30,11 @@ export function baseFromPath(pathname) {
  * server and in tests.
  */
 export function trackerTitle() {
+  return openCountry().title;
+}
+
+/** The open page's country, from the address; the UK on the server and in tests. */
+export function openCountry() {
   const base = baseFromPath(typeof window === "undefined" ? null : window.location.pathname);
-  return (Object.values(COUNTRIES).find((c) => c.base === base) ?? UK).title;
+  return Object.values(COUNTRIES).find((c) => c.base === base) ?? UK;
 }

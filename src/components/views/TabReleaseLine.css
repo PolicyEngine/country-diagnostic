@@ -43,8 +43,23 @@
   padding-left: 16px;
 }
 
+/* A phone: the icon keeps the first line, the words wrap beside it */
 @media (max-width: 600px) {
   .tab-release-line {
-    gap: 2px 12px;
+    gap: 6px 12px;
+  }
+
+  .tab-release-part {
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .tab-release-part > svg {
+    margin-top: 3.5px;
+  }
+
+  .tab-release-more-button {
+    padding: 0;
   }
 }

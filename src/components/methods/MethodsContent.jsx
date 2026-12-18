@@ -8,6 +8,7 @@ import useDataFile from "../../hooks/useDataFile";
 import { useManifest } from "../../hooks/useManifest";
 import { useRegistry } from "../../utils/registryContext";
 import { useCountry } from "../../utils/country";
+import { usSpelling } from "../../utils/values";
 import { useReleases } from "../../utils/releases";
 import { FILES, PARSE } from "../../utils/dataContract";
 import { DEFAULT_BASELINE, baselineLabel, zStep } from "../../utils/deviation";
@@ -287,6 +288,7 @@ export default function MethodsContent({ files = null, latest: latestProp = null
   const manifest = useManifest();
   const { base: dataBase, code, methods: words = null } = useCountry();
   const us = code === "us";
+  const spell = (text) => usSpelling(text, code);
   const sections = us ? US_METHOD_SECTIONS : METHOD_SECTIONS;
   const latest = latestProp ?? manifest?.latest_release ?? null;
   const base = baselineLabel(DEFAULT_BASELINE);
@@ -328,7 +330,7 @@ export default function MethodsContent({ files = null, latest: latestProp = null
   const versions = [pe?.version && `PolicyEngine ${pe.version}`, pe?.policyengine_uk && `PolicyEngine UK ${pe.policyengine_uk}`, pe?.policyengine_us && `PolicyEngine US ${pe.policyengine_us}`].filter(Boolean);
 
   const card = (id, props, children) => (
-    <MethodCard id={id} title={TITLES[id]} icon={ICONS[id]} {...props}>
+    <MethodCard id={id} title={spell(TITLES[id])} icon={ICONS[id]} {...props}>
       {children}
     </MethodCard>
   );
@@ -336,7 +338,7 @@ export default function MethodsContent({ files = null, latest: latestProp = null
   return (
     <div className="results-container methods-page">
       <div className="methods-layout">
-        <MethodsNav active={active} onGo={onGo} sections={sections} />
+        <MethodsNav active={active} onGo={onGo} sections={sections.map(([id, title]) => [id, spell(title)])} />
         <div className="charts-stack methods-sections">
           {card(
             "method-shows",
@@ -365,13 +367,13 @@ export default function MethodsContent({ files = null, latest: latestProp = null
               <div className="methods-formula" role="math" aria-label={`z equals the value minus the ${base} average, divided by the ${base} standard deviation`}>
                 z = (value − {base} average) ÷ {base} standard deviation
               </div>
-              <LegendBox label="Colour scale" className="methods-legend">
+              <LegendBox label={spell("Colour scale")} className="methods-legend">
                 <DeviationScale label={base} />
               </LegendBox>
               <p className="methods-line methods-neutral">
-                Neither colour is good or bad: it shows only the distance from the average.{" "}
+                {spell("Neither colour is good or bad: it shows only the distance from the average.")}{" "}
                 <InfoTip
-                  label="How the colours deepen"
+                  label={spell("How the colours deepen")}
                   content="Each tile's colour deepens smoothly with the distance, up to 3 standard deviations either way, and is near-white at the average. Text turns white on the deepest tiles so every value stays readable."
                 />
               </p>
@@ -483,8 +485,8 @@ export default function MethodsContent({ files = null, latest: latestProp = null
               {left.map((item) => (
                 <li key={item.id}>
                   <span className="methods-left-out-name">{item.name}</span>
-                  <span className={`methods-tag${/^Planned/.test(item.tag) ? " is-planned" : ""}`}>{item.tag}</span>
-                  <span className="methods-left-out-reason">{item.reason}</span>
+                  <span className={`methods-tag${/^Planned/.test(item.tag) ? " is-planned" : ""}`}>{spell(item.tag)}</span>
+                  <span className="methods-left-out-reason">{spell(item.reason)}</span>
                 </li>
               ))}
             </ul>,

@@ -37,24 +37,26 @@ export default function TabReleaseLine({ tab }) {
       {first && (
         <span className="tab-release-part">
           <CalendarDays size={14} aria-hidden="true" />
-          Next update: {first.label}, {releaseDay(first)}
-          {rest.length > 0 && (
-            <Tip
-              content={
-                <ul className="tab-release-more">
-                  {rest.map((r) => (
-                    <li key={r.id}>
-                      {r.label}, {releaseDay(r, { long: true })}
-                    </li>
-                  ))}
-                </ul>
-              }
-            >
-              <button type="button" className="tab-release-more-button" aria-label={`and ${rest.length} more: ${rest.map((r) => `${r.label}, ${releaseDay(r, { long: true })}`).join("; ")}`}>
-                and {rest.length} more
-              </button>
-            </Tip>
-          )}
+          <span>
+            Next update: {first.label}, {releaseDay(first)}{" "}
+            {rest.length > 0 && (
+              <Tip
+                content={
+                  <ul className="tab-release-more">
+                    {rest.map((r) => (
+                      <li key={r.id}>
+                        {r.label}, {releaseDay(r, { long: true })}
+                      </li>
+                    ))}
+                  </ul>
+                }
+              >
+                <button type="button" className="tab-release-more-button" aria-label={`and ${rest.length} more: ${rest.map((r) => `${r.label}, ${releaseDay(r, { long: true })}`).join("; ")}`}>
+                  and {rest.length} more
+                </button>
+              </Tip>
+            )}
+          </span>
         </span>
       )}
       {recent.map((r) => {
@@ -69,10 +71,12 @@ export default function TabReleaseLine({ tab }) {
             ) : (
               <CalendarDays size={14} aria-hidden="true" />
             )}
-            {r.label}, {day}
-            {state === "in_dashboard" && " in the tracker"}
-            {state === "awaiting" && " — due in the tracker shortly"}
-            {state === "upcoming" && " — upcoming data"}
+            <span>
+              {r.label}, {day}
+              {state === "in_dashboard" && " in the tracker"}
+              {state === "awaiting" && " — due in the tracker shortly"}
+              {state === "upcoming" && " — upcoming data"}
+            </span>
           </span>
         );
       })}

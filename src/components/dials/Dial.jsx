@@ -422,7 +422,10 @@ export default function Dial({ spec, dial, status = "ready" }) {
             {fileDefinition && <p>{fileDefinition}</p>}
             {dial.how_it_works?.secondary && <p>{dial.how_it_works.secondary}</p>}
             <p>
-              The arc is coloured by distance from the {label} average, in standard deviations: blue below it, red above it, near-white close to it, deepest at 3 SD. The colours show distance, not good or bad. The needle marks the latest value.
+              {usSpelling(
+                `The arc is coloured by distance from the ${label} average, in standard deviations: blue below it, red above it, near-white close to it, deepest at 3 SD. The colours show distance, not good or bad. The needle marks the latest value.`,
+                country,
+              )}
             </p>
             <ul className="dial-refs">
               {target && <li>Dark tick across the arc: {target.label ?? `target, ${fmt(target.value)}`}.</li>}

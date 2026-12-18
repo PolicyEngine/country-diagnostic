@@ -92,8 +92,15 @@ export function formatValue(value, unit, { decimals, plus = false } = {}) {
   }
 }
 
-/** Words for the US page: "percent" ("Percent") where the UK page writes "per cent" ("Per cent"). */
-export const usSpelling = (text, code) => (code === "us" && typeof text === "string" ? text.replace(/\b([Pp])er cent\b/g, "$1ercent") : text);
+// British to American, whole words only; "Open Government Licence" is a name, so it stays
+const US_WORDS = [
+  [/\b([Pp])er cent\b/g, "$1ercent"],
+  [/\b([Cc])olour(s|ed|ing)?\b/g, "$1olor$2"],
+  [/(?<!Open Government )\b([Ll])icence(s?)\b/g, "$1icense$2"],
+];
+
+/** Words for the US page, in American spelling ("per cent" → "percent", "colour" → "color"); any other page's, or anything but text, as given. */
+export const usSpelling = (text, code) => (code === "us" && typeof text === "string" ? US_WORDS.reduce((t, [from, to]) => t.replace(from, to), text) : text);
 
 /** A unit in words, for sentences and screen readers: "per cent", "£ billion". */
 export function unitWords(unit) {

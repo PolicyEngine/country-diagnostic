@@ -6,7 +6,8 @@
  * the header row and the data rows. The values are the chart's own data,
  * rounded only to remove floating-point noise.
  */
-import { trackerTitle } from "./country";
+import { openCountry, trackerTitle } from "./country";
+import { usSpelling } from "./values";
 
 /** One CSV field (RFC 4180): quoted when it holds a comma, quote or break. */
 export const csvField = (text) =>
@@ -47,6 +48,9 @@ export function buildChartCsv({
   notes = [],
   licence = null,
 }) {
+  // The file's own words, in the page's spelling (the data's stay as given)
+  const { code } = openCountry();
+  const words = (text) => csvField(usSpelling(text, code));
   const cell = (column, row) => {
     const value = row[column.key];
     if (column.decimals !== undefined) return formatCsvNumber(value, column.decimals);
@@ -54,11 +58,11 @@ export function buildChartCsv({
   };
   const lines = [
     csvField(`# ${title}`),
-    csvField(`# Units: ${units} | Source: ${source}`),
-    ...(licence ? [csvField(`# Licence: ${licenceText(licence)}`)] : []),
-    columns.map((column) => csvField(column.label)).join(","),
+    words(`# Units: ${units} | Source: ${source}`),
+    ...(licence ? [words(`# Licence: ${licenceText(licence)}`)] : []),
+    columns.map((column) => words(column.label)).join(","),
     ...rows.map((row) => columns.map((column) => cell(column, row)).join(",")),
-    ...notes.map((note) => csvField(`# ${note}`)),
+    ...notes.map((note) => words(`# ${note}`)),
   ];
   return `﻿${lines.join("\r\n")}\r\n`;
 }

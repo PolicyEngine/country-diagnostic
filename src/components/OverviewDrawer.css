@@ -193,12 +193,9 @@
 /* One spacing scale for the whole panel: 32px between sections (the
    intro, each link group, and the hairline-split 16px + 16px above "Built
    with"), 12px from a label to its content, and one left edge (20px) for
-   everything, 24px under the header. The panel is a full-height column
-   with "Built with" at its foot: the body grows to fill the height above
-   it, and any spare height is shared equally by the three gaps between
-   the sections (auto margins on the link groups), so it neither opens as
-   a blank block at the bottom nor piles up in one gap. A window too short
-   for them all scrolls, with the 32px gaps kept. */
+   everything, 24px under the header. The gaps stay 32px at any height:
+   spare height goes under the last section, and a window too short for
+   them all scrolls. */
 .overview-body {
   display: flex;
   flex: 1 0 auto;
@@ -217,16 +214,6 @@
 .overview-group {
   display: flex;
   flex-direction: column;
-}
-
-/* The spare height's three equal shares: above each group, and under
-   the last one (above "Built with") */
-.overview-nav > .overview-group {
-  margin-top: auto;
-}
-
-.overview-nav > .overview-group:last-child {
-  margin-bottom: auto;
 }
 
 /* A section's label ("In this dashboard", "More from PolicyEngine",
@@ -352,6 +339,8 @@
 }
 
 .landing-row-description {
+  /* No single word left over on a last line */
+  text-wrap: pretty;
   font-size: var(--fs-small);
   line-height: 1.4;
   color: var(--pe-gray-600);
@@ -359,7 +348,8 @@
 
 .landing-row-chevron {
   flex: none;
-  width: 18px;
+  width: 16px;
+  margin: 0 -2px 0 -6px;
   color: var(--pe-gray-400);
   transition: transform var(--motion-fast) ease, color var(--motion-fast) ease;
 }
@@ -484,8 +474,9 @@
 
 /* The tracker's own parts: the colour legend, short notes with icons, the
    all-data rows and the licence line */
-.overview-legend {
-  margin: 0 0 8px;
+.legend-box.overview-legend {
+  width: 100%;
+  margin: 0 0 12px;
 }
 
 .overview-note {
@@ -500,7 +491,9 @@
 
 .overview-note > svg {
   flex: none;
-  margin-top: 3px;
+  width: 16px;
+  height: 16px;
+  margin-top: 2.5px;
   color: var(--pe-gray-500);
 }
 

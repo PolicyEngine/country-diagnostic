@@ -58,7 +58,7 @@ const iconFor = (term, own) => own ?? TERM_ICONS[term] ?? (/^Last \d+ /.test(ter
  * the full detail (definition, unit, source, baseline, provisional, lag,
  * next release) in a tooltip. Rows and card subtitles stay one line.
  * [term, value] rows draw as a grid, each term after its small icon. On
- * the US page "per cent" reads "percent".
+ * the US page the words are in American spelling.
  *
  * @param {Object} props
  * @param {string} props.label - What it is about, for its accessible name ("CPI, 12-month rate")
@@ -68,7 +68,7 @@ const iconFor = (term, own) => own ?? TERM_ICONS[term] ?? (/^Last \d+ /.test(ter
 export default function InfoTip({ label, content }) {
   const { code } = useCountry();
   const rows = Array.isArray(content)
-    ? content.filter(([, value]) => value).map(([term, value, icon]) => [term, usSpelling(value, code), icon])
+    ? content.filter(([, value]) => value).map(([term, value, icon]) => [term, usSpelling(value, code), icon ?? iconFor(term)])
     : null;
   const body = rows ? (
     <dl className="info-tip-rows">
@@ -80,7 +80,7 @@ export default function InfoTip({ label, content }) {
               <span className="info-tip-term-icon" aria-hidden="true">
                 {Icon && <Icon size={14} aria-hidden="true" focusable="false" />}
               </span>
-              <span>{term}</span>
+              <span>{usSpelling(term, code)}</span>
             </dt>
             <dd>{value}</dd>
           </div>
@@ -90,6 +90,6 @@ export default function InfoTip({ label, content }) {
   ) : (
     usSpelling(content, code)
   );
-  const text = rows ? rows.map(([term, value]) => `${term}: ${value}`).join(". ") : null;
+  const text = rows ? rows.map(([term, value]) => `${usSpelling(term, code)}: ${value}`).join(". ") : null;
   return <TipTrigger content={body} wide label={text ? `About ${label}. ${text}` : `About ${label}`} />;
 }

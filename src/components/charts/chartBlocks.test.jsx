@@ -151,6 +151,9 @@ describe("line chart axes", () => {
     expect(monthAxisTicks(five, 480).twoLevel).toBe(true);
     expect(monthAxisTicks(five, 250).twoLevel).toBe(false);
     expect(monthAxisTicks(["2025-Q1", "2025-Q2", "2026-Q1"], 400)).toEqual({ ticks: ["2025-Q1", "2026-Q1"], twoLevel: false });
+    // Monthly and quarterly rows together: the years come from the months alone
+    const mixed = five.flatMap((p) => (p.endsWith("-02") ? [p, `${p.slice(0, 4)}-Q1`] : [p]));
+    expect(monthAxisTicks(mixed, 250).ticks.length).toBeGreaterThan(1);
     expect(monthAxisTicks(["2025", "2026"], 400)).toBeNull();
   });
 });

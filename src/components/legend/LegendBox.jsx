@@ -1,5 +1,7 @@
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { legendGradient } from "../../utils/deviation";
+import { useCountry } from "../../utils/country";
+import { usSpelling } from "../../utils/values";
 import Tip from "../Tip";
 import "./LegendBox.css";
 
@@ -97,8 +99,9 @@ const TICKS = ["−3", "−2", "−1", "0", "+1", "+2", "+3"];
  * @param {boolean} [props.compact] - Only the bar and its end labels (inline use)
  */
 export function DeviationScale({ label = "2016-19", compact = false }) {
+  const { code } = useCountry();
   return (
-    <div className={`deviation-scale${compact ? " is-compact" : ""}`} aria-label={`Colour scale: below the ${label} average in blue, above it in red, in standard deviations from −3 to +3`} role="img">
+    <div className={`deviation-scale${compact ? " is-compact" : ""}`} aria-label={usSpelling(`Colour scale: below the ${label} average in blue, above it in red, in standard deviations from −3 to +3`, code)} role="img">
       <span className="deviation-scale-end">
         <ArrowLeft size={12} aria-hidden="true" />
         Below the {label} average

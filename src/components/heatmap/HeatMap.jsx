@@ -15,9 +15,11 @@ import { FILES, PARSE } from "../../utils/dataContract";
 import { displayLabel } from "../../utils/displayLabels";
 import { twoLevelMonths } from "../../utils/monthTicks";
 import { formatDate, formatPeriod, observationLabel } from "../../utils/periods";
-import { formatValue, isFlat, unitOf } from "../../utils/values";
+import { formatValue, isFlat, unitOf, usSpelling } from "../../utils/values";
 import { baselineLabel, describeZ, deviationStyle, formatZ, legendGradient, legendSentence } from "../../utils/deviation";
 import HeatMapRowName, { NoBaselineMark } from "./HeatMapRowName";
+import { heatmapColumns } from "./heatmapColumns";
+import { measureTextWidth } from "../../utils/textMeasure";
 import { cellsByColumn, heatmapCsv, isProvisional, rowHasBaseline, shortWhen, sparkSentence, sparkTrend } from "./heatmapRows";
 import {
   Activity,
@@ -247,6 +249,54 @@ export function sparkPoints(values, w = 64, h = 20, pad = 3) {
   return { points, last: [x(last.i), y(last.v)] };
 }
 
+/**
+ * A value as the grid prints it. A count drops the unit its label names,
+ * "Vacancies (thousands)": 690, not 690,000; a month also drops a unit in
+ * letters ("24.4 wks", "−3.2 pp"), which the Latest tile shows. Both keep
+ * the months narrow; labels, tooltips and screen readers keep the full figure.
+ */
+export function gridValue(row, value, { month = false } = {}) {
+  const text =
+    unitOf(row.unit) === "thousands" && /thousands/i.test(row.label)
+      ? formatValue(value, "", { decimals: row.decimals ?? 0 })
+      : formatValue(value, row.unit, { decimals: row.decimals });
+  return month ? String(text).replace(/\s(?:wks?|hrs?|weeks|hours|pp)$/, "") : text;
+}
+
+// Where the grid turns into its phone form (HeatMap.css)
+const PHONE_MAX = 600;
+
+/** The widest texts a heat map prints, in px: its row names (with their marks), month values and Latest tiles. */
+function widestTexts(groups, columns, fontFamily) {
+  const width = (text, fontSize, fontWeight = "400") => {
+    try {
+      // Digits print at one width (tabular-nums), which a canvas does not know
+      return measureTextWidth(String(text).replace(/\d/g, "0"), { fontSize, fontWeight, fontFamily });
+    } catch {
+      return String(text).length * fontSize * 0.6;
+    }
+  };
+  let name = 0;
+  let value = 0;
+  let latest = 0;
+  let latestPhone = 0;
+  for (const { rows } of groups) {
+    for (const row of rows) {
+      // The name, its marks (16px each) and the info icon (24px), 4px apart, then a 12px gutter
+      name = Math.max(name, width(displayLabel(row), 13, "500") + (isProvisional(row) ? 20 : 0) + (rowHasBaseline(row) ? 0 : 17) + 28 + 12);
+      const cells = cellsByColumn(row);
+      for (const col of columns) if (cells.get(col)?.value != null) value = Math.max(value, width(gridValue(row, cells.get(col).value, { month: true }), 12));
+      if (row.latest?.value == null) continue;
+      const z = rowHasBaseline(row) && row.latest.z != null ? width(`${formatZ(row.latest.z)} SD`, 10, "500") + 12 : 0;
+      const shown = width(gridValue(row, row.latest.value), 13, "600") + 15;
+      const when = width(shortWhen(row.latest, row) ?? "", 10.5);
+      latestPhone = Math.max(latestPhone, shown, when);
+      latest = Math.max(latest, shown, when + z);
+    }
+  }
+  return { name: name + 1, value: value + 1, latest: latest + 1, latestPhone: latestPhone + 1 };
+}
+
 /** The headline: how many rows sit 1.5 SD or more from their average, each way. */
 export function heatmapHeadline(groups, baseline) {
   const rows = groups.flatMap((g) => g.rows).filter((r) => rowHasBaseline(r) && r.latest?.z != null);
@@ -263,6 +313,7 @@ export function heatmapHeadline(groups, baseline) {
  * above, between its two ends, and the line that colour is not good or bad.
  */
 export function HeatMapLegend({ baseline }) {
+  const { code } = useCountry();
   const label = baselineLabel(baseline);
   return (
     <div className="heatmap-legend">
@@ -271,7 +322,7 @@ export function HeatMapLegend({ baseline }) {
         <span className="heatmap-legend-bar" style={{ "--legend-bar": legendGradient() }} />
         <span className="heatmap-legend-end">Above it</span>
       </div>
-      <p className="heatmap-legend-sentence">Colours show distance from the {label} average, not good or bad.</p>
+      <p className="heatmap-legend-sentence">{usSpelling(`Colours show distance from the ${label} average, not good or bad.`, code)}</p>
     </div>
   );
 }
@@ -372,29 +423,32 @@ export default function HeatMap({ tab, label }) {
     return { visible: rows, sections: parts };
   }, [data, sort, ordered, folded]);
   const columns = useMemo(() => shownColumns(data), [data]);
-  // When the grid is wider than its box, open on the newest months: the
-  // measure column stays put and the scroll starts at the right
   const scrollRef = useRef(null);
   const plotRef = useRef(null);
-  useLayoutEffect(() => {
-    const box = scrollRef.current;
-    if (!box || box.scrollWidth <= box.clientWidth) return;
-    const max = box.scrollWidth - box.clientWidth;
-    // Rest on a whole column beside the pinned Measure and Latest: the
-    // furthest column start that scrolling can reach, so no sliver of a
-    // half-hidden tile shows next to them
-    // (the pinned two from their widths: a stuck column's offsetLeft moves)
-    const measure = box.querySelector("thead th.heatmap-measure");
-    const latest = box.querySelector("thead th.heatmap-latest");
-    const edge = (measure?.offsetWidth ?? 0) + (latest?.offsetWidth ?? 0);
-    const starts = [...box.querySelectorAll("thead th.heatmap-average, thead th.heatmap-month")]
-      .map((th) => th.offsetLeft - edge)
-      .filter((x) => x >= 0 && x <= max);
-    box.scrollLeft = starts.length && Math.abs(max - Math.max(...starts)) > 2 ? Math.max(...starts) : max;
-  }, [columns, file.status]);
   // Where the grid scrolls sideways, Latest pins just right of Measure and
   // the months come to rest right of Latest: both from the columns' real
   // widths, as the measure column takes whatever room the tiles leave
+  const [room, setRoom] = useState({ width: 0, phone: false, fontFamily: undefined });
+  useLayoutEffect(() => {
+    const box = scrollRef.current;
+    if (!box) return undefined;
+    const measure = () => {
+      if (!box.clientWidth) return;
+      const next = { width: box.clientWidth, phone: window.innerWidth <= PHONE_MAX, fontFamily: getComputedStyle(box).fontFamily || undefined };
+      setRoom((was) => (was.width === next.width && was.phone === next.phone && was.fontFamily === next.fontFamily ? was : next));
+    };
+    measure();
+    // The page's own font may load after the first measure
+    document.fonts?.ready?.then(() => setRoom((was) => ({ ...was })));
+    if (typeof ResizeObserver === "undefined") return undefined;
+    const observer = new ResizeObserver(measure);
+    observer.observe(box);
+    return () => observer.disconnect();
+  }, [file.status]);
+  const cols = useMemo(
+    () => heatmapColumns({ width: room.width || 1070, phone: room.phone, months: columns.length, ...widestTexts(data?.groups ?? [], columns, room.fontFamily) }),
+    [data, columns, room],
+  );
   useLayoutEffect(() => {
     const box = scrollRef.current;
     const plot = plotRef.current;
@@ -411,7 +465,25 @@ export default function HeatMap({ tab, label }) {
     const observer = new ResizeObserver(pin);
     observer.observe(box);
     return () => observer.disconnect();
-  }, [columns, file.status]);
+  }, [columns, file.status, cols]);
+  // When the grid is wider than its box, open on the newest months: the
+  // measure column stays put and the scroll starts at the right
+  useLayoutEffect(() => {
+    const box = scrollRef.current;
+    if (!box || box.scrollWidth <= box.clientWidth) return;
+    const max = box.scrollWidth - box.clientWidth;
+    // Rest on a whole column beside the pinned Measure and Latest: the
+    // furthest column start that scrolling can reach, so no sliver of a
+    // half-hidden tile shows next to them
+    // (the pinned two from their widths: a stuck column's offsetLeft moves)
+    const measure = box.querySelector("thead th.heatmap-measure");
+    const latest = box.querySelector("thead th.heatmap-latest");
+    const edge = (measure?.offsetWidth ?? 0) + (latest?.offsetWidth ?? 0);
+    const starts = [...box.querySelectorAll("thead th.heatmap-average, thead th.heatmap-month")]
+      .map((th) => th.offsetLeft - edge)
+      .filter((x) => x >= 0 && x <= max);
+    box.scrollLeft = starts.length && Math.abs(max - Math.max(...starts)) > 2 ? Math.max(...starts) : max;
+  }, [columns, file.status, cols.total, cols.scrolls]);
   // The months, then the last-12-months line
   const width = FIXED + columns.length + 1;
   const trendCol = width - 1;
@@ -496,15 +568,8 @@ export default function HeatMap({ tab, label }) {
     const unit = row.unit;
     const decimals = row.decimals;
     const has = rowHasBaseline(row);
-    // The grid shows a count in the unit its label names, "Vacancies
-    // (thousands)": 690, not 690,000, which also keeps the months narrow.
-    // Labels, tooltips and screen readers keep the full figure
-    const inGrid = (v) =>
-      unitOf(unit) === "thousands" && /thousands/i.test(row.label)
-        ? formatValue(v, "", { decimals: decimals ?? 0 })
-        : formatValue(v, unit, { decimals });
     if (c === 0) {
-      const marks = [isProvisional(row) ? "provisional" : null, has ? null : "not coloured: no pre-2020 baseline"].filter(Boolean);
+      const marks = [isProvisional(row) ? "provisional" : null, has ? null : usSpelling("not coloured: no pre-2020 baseline", country)].filter(Boolean);
       return { text: displayLabel(row), aria: `${row.label}${marks.length ? ` (${marks.join("; ")})` : ""}. Press Enter for its history.` };
     }
     if (c === trendCol) {
@@ -516,7 +581,7 @@ export default function HeatMap({ tab, label }) {
     if (c === 2) {
       const mean = row.baseline?.mean;
       return {
-        text: has ? inGrid(mean) : "—",
+        text: has ? gridValue(row, mean, { month: true }) : "—",
         aria: has ? `${row.label}, ${bLabel} average: ${formatValue(mean, unit, { decimals })}` : `${row.label}: no ${bLabel} average`,
         detail: has
           ? `${row.label}: ${bLabel} average ${formatValue(mean, unit, { decimals })}, standard deviation ${formatValue(row.baseline.sd, unit === "percent" ? "pp" : unit, { decimals: 2 })}${row.baseline.n ? ` (${row.baseline.n} observations)` : ""}`
@@ -544,7 +609,7 @@ export default function HeatMap({ tab, label }) {
     const style = has && coloured ? deviationStyle(z) : null;
     const release = row.release?.last_release ?? cell.released ?? null;
     return {
-      text: show === "sd" && has ? formatZ(z) : inGrid(cell.value),
+      text: show === "sd" && has ? formatZ(z) : gridValue(row, cell.value, { month: c !== 1 }),
       when: c === 1 ? shortWhen(cell, row) : null,
       chip: c === 1 && show !== "sd" && has && z != null ? `${formatZ(z)} SD` : null,
       tip: {
@@ -657,7 +722,7 @@ export default function HeatMap({ tab, label }) {
             return (
               <td key={c} {...props} role="gridcell" className="heatmap-trend">
                 {d.spark && (
-                  <svg className="heatmap-spark" viewBox="0 0 64 20" width="64" height="20" aria-hidden="true" focusable="false">
+                  <svg className="heatmap-spark" viewBox="0 0 64 20" width={room.phone ? 44 : 56} height="20" preserveAspectRatio="none" aria-hidden="true" focusable="false">
                     <polyline points={d.spark.points} />
                     <circle cx={d.spark.last[0]} cy={d.spark.last[1]} r="2.2" />
                   </svg>
@@ -795,7 +860,17 @@ export default function HeatMap({ tab, label }) {
               aria-rowcount={visible.length + 1}
               aria-colcount={width}
               onKeyDown={onKeyDown}
+              style={{ width: cols.total, "--month-fs": `${cols.font}px` }}
             >
+              <colgroup>
+                <col style={{ width: cols.name }} />
+                <col style={{ width: cols.latest }} />
+                <col style={{ width: cols.average }} />
+                {columns.map((col) => (
+                  <col key={col} style={{ width: cols.month }} />
+                ))}
+                <col style={{ width: cols.trend }} />
+              </colgroup>
               <thead>
                 <tr role="row">
                   <th role="columnheader" scope="col" className="heatmap-measure">
@@ -806,7 +881,7 @@ export default function HeatMap({ tab, label }) {
                   </th>
                   <th role="columnheader" scope="col" className={`heatmap-average${hotCol === 2 ? " is-hot" : ""}`} abbr={`${bLabel} average`}>
                     <span className="heatmap-head-average">
-                      {bLabel}
+                      <span className="heatmap-head-label">{bLabel}</span>
                       <InfoTip label={`${bLabel} average`} content={`The ${bLabel} average`} />
                     </span>
                   </th>
@@ -830,7 +905,14 @@ export default function HeatMap({ tab, label }) {
                     );
                   })}
                   <th role="columnheader" scope="col" className="heatmap-trend">
-                    {columns.length} months
+                    {room.phone ? (
+                      <>
+                        <span aria-hidden="true">{columns.length} mo</span>
+                        <span className="policy-sr-only">{`${columns.length} months`}</span>
+                      </>
+                    ) : (
+                      `${columns.length} months`
+                    )}
                   </th>
                 </tr>
               </thead>
@@ -879,7 +961,7 @@ export default function HeatMap({ tab, label }) {
             );
           })()}
           <p id={`heatmap-legend-${tab}`} className="policy-sr-only">
-            {legendSentence(baseline)} Use the arrow keys to move between cells, Home and End to reach a row's ends, and Enter to open a measure's history.
+            {usSpelling(legendSentence(baseline), country)} Use the arrow keys to move between cells, Home and End to reach a row's ends, and Enter to open a measure's history.
           </p>
           <p className="heatmap-detail" aria-live="polite" data-export="skip">
             {detail ?? "Hover over or move to a cell for its details. Select a row for its history."}
@@ -902,7 +984,7 @@ export default function HeatMap({ tab, label }) {
                   <li>
                     <span className="legend-item">
                       <NoBaselineMark />
-                      <span className="legend-label">Not coloured: no pre-2020 baseline</span>
+                      <span className="legend-label">{usSpelling("Not coloured: no pre-2020 baseline", country)}</span>
                     </span>
                   </li>
                 )}

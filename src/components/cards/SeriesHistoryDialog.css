@@ -47,6 +47,11 @@
   color: var(--c-ink);
 }
 
+/* The title's own gap spaces its icon, with the rest of the 12px other titles give it */
+.history-dialog-title .title-icon {
+  margin-right: 2px;
+}
+
 .history-dialog-name {
   min-width: 0;
   overflow-wrap: anywhere;
