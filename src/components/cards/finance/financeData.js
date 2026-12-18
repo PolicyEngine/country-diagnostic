@@ -17,7 +17,7 @@ export const monthsInto = (period) => {
  * before the latest, if all its 12 months are published (financialYearToDate's
  * rows and years). Null when not derivable.
  *
- * @returns {{year: string, share: number}|null}
+ * @returns {{year: string, share: number, total: number}|null}
  */
 export function sameMonthShare(rows, years, months) {
   if (!months || years.length < 2) return null;
@@ -25,7 +25,25 @@ export function sameMonthShare(rows, years, months) {
   const total = rows[11]?.[year];
   const sofar = rows[months - 1]?.[year];
   if (total == null || sofar == null || total <= 0) return null;
-  return { year: fyLabel(year), share: (sofar / total) * 100 };
+  return { year: fyLabel(year), share: (sofar / total) * 100, total };
+}
+
+export const UK_FY_MONTHS = ["Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec", "Jan", "Feb", "Mar"];
+
+/**
+ * Each month's running total as a share of its year's: this year's of the
+ * full-year forecast, last year's of its own final total (null where last
+ * year is not complete). A month in surplus lowers the share.
+ *
+ * @param {object[]} rows - Running totals by month, a column per year
+ * @returns {{month: string, now: number|null, past: number|null}[]}
+ */
+export function yearShares(rows, { year, full, pastTotal }) {
+  return rows.map((r) => ({
+    month: r.month,
+    now: r[year] != null && full ? (r[year] / full) * 100 : null,
+    past: r[year - 1] != null && pastTotal > 0 ? (r[year - 1] / pastTotal) * 100 : null,
+  }));
 }
 
 /** "£111.3bn borrowed in the first 7 months of 2026-27, against an OBR forecast of £133.2bn for the year." */

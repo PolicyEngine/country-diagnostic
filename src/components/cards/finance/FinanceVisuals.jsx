@@ -1,60 +1,6 @@
 import InfoTip from "../../InfoTip";
 import { formatValue } from "../../../utils/values";
-import { bn, formatPts, measureNames } from "./financeData";
-
-const MONTHS = ["Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec", "Jan", "Feb", "Mar"];
-
-/**
- * Borrowing so far against the OBR's full-year forecast as a bullet bar:
- * the track is the forecast, the bar what has been borrowed, a marker the
- * share a past year had borrowed by the same month (when the data gives
- * it); under it the year's 12 months, those published filled.
- *
- * @param {{ytd: number, full: number|null, months: number|null, year: string, past?: {year: string, share: number}|null}} props
- */
-export function BorrowingBullet({ ytd, full, months, year, past = null, fmt = bn, verb = "borrowed", who = "OBR", forecastWord = "forecast", monthNames = MONTHS }) {
-  const scale = Math.max(full ?? 0, ytd) || 1;
-  const fill = (ytd / scale) * 100;
-  const pastAt = past && full != null ? Math.min(100, past.share) : null;
-  return (
-    <div className="bullet">
-      <div className="bullet-head">
-        <span className="bullet-value">{fmt(ytd)} {verb}</span>
-        {full != null && <span className="bullet-target-text">{who} {forecastWord} {fmt(full)}</span>}
-      </div>
-      <div
-        className="bullet-track"
-        role="img"
-        aria-label={`${fmt(ytd)} ${verb} so far${full != null ? `, ${Math.round((ytd / full) * 100)}% of the ${who}'s full-year ${forecastWord} of ${fmt(full)}` : ""}${pastAt != null ? `; by the same month, ${past.year} had ${verb} ${Math.round(past.share)}% of its year's total` : ""}.`}
-      >
-        <span className="bullet-fill" style={{ width: `${Math.min(100, fill)}%` }} />
-        {full != null && <span className="bullet-target" style={{ left: `${Math.min(100, (full / scale) * 100)}%` }} />}
-        {pastAt != null && <span className="bullet-past" style={{ left: `${pastAt}%` }} />}
-      </div>
-      {pastAt != null && (
-        <div className="bullet-past-label" aria-hidden="true">
-          <span style={{ left: `${pastAt}%` }} data-align={pastAt > 65 ? "end" : pastAt < 35 ? "start" : undefined}>
-            {past.year} by now: {Math.round(past.share)}%
-          </span>
-        </div>
-      )}
-      {months != null && (
-        <div className="bullet-months">
-          <ol className="bullet-month-track" aria-label={`${months} of 12 months of ${year}`}>
-            {monthNames.map((m, i) => (
-              <li key={m} className={i < months ? "is-done" : undefined} title={m}>
-                <span className="bullet-month-label"><span className="bullet-month-full">{m}</span><span className="bullet-month-initial">{m[0]}</span></span>
-              </li>
-            ))}
-          </ol>
-          <span className="bullet-months-text">
-            {months} of 12 months
-          </span>
-        </div>
-      )}
-    </div>
-  );
-}
+import { formatPts, measureNames } from "./financeData";
 
 /**
  * The OBR's forecast against the latest outturn on a shared scale of the

@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { BorrowingAgainstForecast, BorrowingYearToDate, ForecastComparisonTable, fytdHeadline } from "../PublicFinanceCards";
-import { forecastSentence, formatPts, monthsInto, outturnSentence, sameMonthShare } from "./financeData";
+import { forecastSentence, formatPts, monthsInto, outturnSentence, sameMonthShare, yearShares } from "./financeData";
 import { ReleasesContext } from "../../../utils/releases";
 import { serveFixtures, stopServing } from "../../../test/fixtureFetch";
 
@@ -61,8 +61,16 @@ describe("public finance numbers", () => {
 
   it("finds last year's share by the same month only when last year is complete", () => {
     const rows = Array.from({ length: 12 }, (_, i) => ({ 2025: (i + 1) * 10, 2026: i < 7 ? (i + 1) * 10 : undefined }));
-    expect(sameMonthShare(rows, [2025, 2026], 7)).toEqual({ year: "2025-26", share: (70 / 120) * 100 });
+    expect(sameMonthShare(rows, [2025, 2026], 7)).toEqual({ year: "2025-26", share: (70 / 120) * 100, total: 120 });
     expect(sameMonthShare(rows.map((r, i) => (i === 11 ? {} : r)), [2025, 2026], 7)).toBeNull();
+  });
+
+  it("gives each month as a share of its year's total, falling in a month with a surplus", () => {
+    const rows = [{ month: "Apr", 2025: 60, 2026: 50 }, { month: "May", 2025: 50, 2026: undefined }];
+    expect(yearShares(rows, { year: 2026, full: 200, pastTotal: 50 })).toEqual([
+      { month: "Apr", now: 25, past: 120 },
+      { month: "May", now: null, past: 100 },
+    ]);
   });
 
   it("names the measures well away from the forecast, in neutral words", () => {
@@ -86,15 +94,19 @@ describe("public finance cards", () => {
     expect(screen.getByRole("group", { name: /legend/ })).toHaveTextContent("2025-26");
   });
 
-  it("draws borrowing so far as a bullet bar over the year's months", async () => {
+  it("gives borrowing so far as a share of the full-year forecast, beside last year's", async () => {
     await show(<BorrowingAgainstForecast card={{ id: "bf", title: "Borrowing against the OBR forecast", series: "psnb", variable: "psnb", line: "x" }} />, { "obr_comparison.json": COMPARISON });
     expect(screen.getByText("£111.3bn borrowed in the first 7 months of 2026-27, against an OBR forecast of £133.2bn for the year.")).toBeInTheDocument();
-    expect(screen.getByText("7 of 12 months")).toBeInTheDocument();
-    expect(document.querySelectorAll(".bullet-month-track li.is-done")).toHaveLength(7);
-    expect(screen.getByText("OBR forecast £133.2bn")).toBeInTheDocument();
-    // Last year (2025-26) is complete in the fixture: its share by October is marked
-    expect(screen.getByText(/^2025-26 by now: \d+%$/)).toBeInTheDocument();
-    expect(screen.queryByText(/builds unevenly/)).toBeNull();
+    const figure = (label) => screen.getByText(label).closest("li");
+    expect(figure("Borrowing so far in 2026-27")).toHaveTextContent("£111.3bn7 of 12 months, Apr to Oct");
+    expect(figure("Share of the OBR's forecast")).toHaveTextContent("84%of £133.2bn for all of 2026-27");
+    // Last year (2025-26) is complete in the fixture: each share says what it is of
+    expect(figure("Same point last year")).toHaveTextContent(/\d+%of 2025-26's final borrowing, £[\d.]+bn$/);
+    expect(screen.getByText(/one figure for the year, not a path to it/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("radio", { name: "Show as table" }));
+    const rows = within(screen.getByRole("table")).getAllByRole("row");
+    expect(rows).toHaveLength(13);
+    expect(rows[12]).toHaveTextContent("Mar—100.0%");
     await openAbout();
     expect(screen.getByText(/Borrowing builds unevenly through the year/)).toBeInTheDocument();
   });

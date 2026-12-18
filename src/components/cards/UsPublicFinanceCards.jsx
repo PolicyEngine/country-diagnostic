@@ -5,7 +5,9 @@ import LegendBox from "../legend/LegendBox";
 import { HistoryChart, lineLegendItems } from "../charts/HistoryChart";
 import CardState from "./CardState";
 import { sourceEntry } from "./SeriesCard";
-import { BorrowingBullet, OutturnTable } from "./finance/FinanceVisuals";
+import YearShare from "./finance/YearShare";
+import { yearShares } from "./finance/financeData";
+import { OutturnTable } from "./finance/FinanceVisuals";
 import useDataFile from "../../hooks/useDataFile";
 import { useManifest } from "../../hooks/useManifest";
 import { FILES, PARSE } from "../../utils/dataContract";
@@ -167,13 +169,14 @@ export function DeficitYearToDate({ card }) {
 
 /**
  * The deficit so far this fiscal year beside CBO's latest projection for
- * the whole year (vintages/deficit.json, its latest baseline), as the UK's
- * bullet bar over the year's months, with the share of last year's deficit
- * run up by the same month.
+ * the whole year (vintages/deficit.json, its latest baseline), as a share of
+ * it month by month, with last year as a share of its own final deficit
+ * (YearShare, as the UK's borrowing card).
  */
 export function DeficitAgainstCbo({ card }) {
   const file = useDataFile(FILES.series(card.series), PARSE.series);
   const manifest = useManifest();
+  const [view, setView] = useState("chart");
   const projections = useDataFile(FILES.vintages(card.variable), PARSE.vintages);
   const series = file.rows;
   const fytd = useMemo(() => (series ? usFiscalYearToDate(series.observations) : null), [series]);
@@ -194,24 +197,20 @@ export function DeficitAgainstCbo({ card }) {
   const before = years.length > 1 ? year - 1 : null;
   const pastTotal = before != null ? rows[11]?.[before] : null;
   const pastSoFar = before != null ? rows[months - 1]?.[before] : null;
-  const past = pastTotal != null && pastSoFar != null && pastTotal > 0 ? { year: `FY${before}`, share: (pastSoFar / pastTotal) * 100 } : null;
+  const past = pastTotal != null && pastSoFar != null && pastTotal > 0 ? { year: `FY${before}`, share: (pastSoFar / pastTotal) * 100, total: pastTotal } : null;
   const to = formatPeriod(last.period);
   const summary = `${usd(ytd)} deficit in the first ${months} ${months === 1 ? "month" : "months"} of ${fy}${full != null ? `, against a CBO projection of ${usd(full)} for the year` : ""}.`;
+  const data = yearShares(rows, { year, full, pastTotal: pastTotal ?? 0 });
   const csv = () =>
     buildChartCsv({
       title: card.title,
-      units: "$ billion; percent; months",
+      units: "Percent of the year's total, running total from October",
       columns: [
-        { key: "label", label: "Figure" },
-        { key: "value", label: "Value", decimals: 1 },
+        { key: "month", label: "To the end of" },
+        { key: "now", label: `${fy}, % of CBO's projection of ${usd(full)}${latest ? ` (${latest.label})` : ""}`, decimals: 1 },
+        ...(past ? [{ key: "past", label: `${past.year}, % of that year's final deficit of ${usd(past.total)}`, decimals: 1 }] : []),
       ],
-      rows: [
-        { label: `Deficit, October to ${to}, $ billion`, value: ytd },
-        { label: `CBO projection for ${fy}${latest ? ` (${latest.label})` : ""}, $ billion`, value: full },
-        { label: "Months of the fiscal year published", value: months },
-        ...(full != null ? [{ label: "Deficit so far, % of the projection", value: (ytd / full) * 100 }] : []),
-        ...(past ? [{ label: `${past.year}: % of that year's deficit run up by the same month`, value: past.share }] : []),
-      ],
+      rows: data,
     });
   return (
     <ChartCard
@@ -219,14 +218,15 @@ export function DeficitAgainstCbo({ card }) {
       title={card.title}
       icon={card.icon}
       summary={summary}
+      viewToggle={<ViewToggle value={view} onChange={setView} name={card.title} />}
       download={{ filename: card.id, csv }}
       dates={{ text: dataThroughText([series]), stale: staleList([series], manifest), series: [series.id ?? card.series] }}
       info={{
         shows: `The federal deficit from October to ${to} against CBO's projection for the whole of ${fy}.`,
         read: [
-          "The bar is the deficit so far; the track ends at CBO's full-year projection, marked by the dark line.",
-          past ? `The grey marker is the share of ${past.year}'s deficit run up by the same month.` : null,
-          "The 12 boxes are the months of the fiscal year, October first; those filled are published.",
+          "The solid line is this fiscal year's deficit so far as a share of CBO's projection for the whole year; the diamond is that projection, 100%.",
+          past ? `The dashed line is the share of ${past.year}'s final deficit run up by the end of each month.` : null,
+          "A line that falls is a month with a surplus, as April usually is.",
         ],
         caveats: [
           "The deficit builds unevenly through the year (large October and December payments, April tax receipts), so the months so far are not a fixed share of the full year.",
@@ -239,9 +239,7 @@ export function DeficitAgainstCbo({ card }) {
         ],
       }}
     >
-      <div className="chart-plot figure-card-plot">
-        <BorrowingBullet ytd={ytd} full={full} months={months} year={fy} past={past} fmt={usd} verb="deficit" who="CBO" forecastWord="projection" monthNames={US_FY_MONTHS} />
-      </div>
+      <YearShare data={data} ytd={ytd} full={full} months={months} year={fy} past={past} fmt={usd} noun="deficit" who="CBO" forecastWord="projection" view={view} title={card.title} monthNames={US_FY_MONTHS} />
     </ChartCard>
   );
 }

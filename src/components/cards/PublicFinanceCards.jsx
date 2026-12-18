@@ -5,8 +5,9 @@ import LegendBox from "../legend/LegendBox";
 import { HistoryChart, lineLegendItems } from "../charts/HistoryChart";
 import CardState from "./CardState";
 import { sourceEntry } from "./SeriesCard";
-import { BorrowingBullet, OutturnTable } from "./finance/FinanceVisuals";
-import { bn, forecastSentence, fytdHeadline as headline, monthsInto, outturnSentence, sameMonthShare } from "./finance/financeData";
+import YearShare from "./finance/YearShare";
+import { OutturnTable } from "./finance/FinanceVisuals";
+import { bn, forecastSentence, fytdHeadline as headline, monthsInto, outturnSentence, sameMonthShare, yearShares } from "./finance/financeData";
 import useDataFile from "../../hooks/useDataFile";
 import { useManifest } from "../../hooks/useManifest";
 import { FILES, PARSE } from "../../utils/dataContract";
@@ -123,11 +124,11 @@ export function BorrowingYearToDate({ card }) {
 
 /**
  * Borrowing so far this year beside the OBR's latest forecast for the
- * whole year, as a bullet bar over the year's months: the pipeline's
+ * whole year, as a share of it month by month (YearShare): the pipeline's
  * figures (obr_comparison.json `psnb`) when published, else the series
- * summed from April and the vintages file's latest forecast. A marker
- * shows the share of last year's borrowing done by the same month, when
- * the series has all of last year.
+ * summed from April and the vintages file's latest forecast. Last year is
+ * drawn as a share of its own final borrowing, when the series has all of
+ * it.
  */
 export function BorrowingAgainstForecast({ card }) {
   const file = useDataFile(FILES.series(card.series), PARSE.series);
@@ -135,6 +136,7 @@ export function BorrowingAgainstForecast({ card }) {
   const forecasts = useDataFile(FILES.vintages(card.variable), PARSE.vintages);
   const comparison = useDataFile(FILES.obrComparison, PARSE.obrComparison);
   const obrNote = useObrNote();
+  const [view, setView] = useState("chart");
   const series = file.rows;
   const fytd = useMemo(() => (series ? financialYearToDate(inBillions(series)) : null), [series]);
   const obr = comparison.rows?.psnb ?? null;
@@ -173,21 +175,18 @@ export function BorrowingAgainstForecast({ card }) {
   }
   // The same month's share of last year, only when the series' latest year is the forecast's
   const past = fytd && fyLabel(fytd.years.at(-1)) === figures.year ? sameMonthShare(fytd.rows, fytd.years, figures.months) : null;
+  // Month by month, only when the series' latest year is the forecast's
+  const data = past || (fytd && fyLabel(fytd.years.at(-1)) === figures.year) ? yearShares(fytd.rows, { year: fytd.years.at(-1), full: figures.full, pastTotal: past?.total ?? 0 }) : [];
   const csv = () =>
     buildChartCsv({
       title: card.title,
-      units: "£ billion; per cent; months",
+      units: "Per cent of the year's total, running total from April",
       columns: [
-        { key: "label", label: "Figure" },
-        { key: "value", label: "Value", decimals: 1 },
+        { key: "month", label: "To the end of" },
+        { key: "now", label: `${figures.year}, % of the OBR forecast of ${bn(figures.full)}${figures.vintage ? ` (${figures.vintage})` : ""}`, decimals: 1 },
+        ...(past ? [{ key: "past", label: `${past.year}, % of that year's final borrowing of ${bn(past.total)}`, decimals: 1 }] : []),
       ],
-      rows: [
-        { label: `Borrowed, April to ${figures.to}, £ billion`, value: figures.ytd },
-        { label: `OBR forecast for ${figures.year}${figures.vintage ? ` (${figures.vintage})` : ""}, £ billion`, value: figures.full },
-        { label: "Months of the year published", value: figures.months },
-        ...(figures.full != null ? [{ label: "Borrowed so far, % of the forecast", value: (figures.ytd / figures.full) * 100 }] : []),
-        ...(past ? [{ label: `${past.year}: % of that year's borrowing done by the same month`, value: past.share }] : []),
-      ],
+      rows: data,
     });
   return (
     <ChartCard
@@ -195,14 +194,15 @@ export function BorrowingAgainstForecast({ card }) {
       title={card.title}
       icon={card.icon}
       summary={forecastSentence(figures)}
-      download={{ filename: card.id, csv }}
+      viewToggle={data.length ? <ViewToggle value={view} onChange={setView} name={card.title} /> : undefined}
+      download={data.length ? { filename: card.id, csv } : undefined}
       dates={series ? { text: dataThroughText([series]), stale: staleList([series], manifest), series: [series.id ?? card.series] } : { text: `Data through ${figures.to}`, series: [] }}
       info={{
         shows: `Public sector net borrowing from April to ${figures.to} against the OBR's forecast for the whole of ${figures.year}.`,
         read: [
-          "The bar is the borrowing so far; the track ends at the OBR's full-year forecast, marked by the dark line.",
-          past ? `The grey marker is the share of ${past.year}'s borrowing done by the same month.` : null,
-          "The 12 boxes are the months of the financial year; those filled are published.",
+          "The solid line is this year's borrowing so far as a share of the OBR's forecast for the whole year; the diamond is that forecast, 100%.",
+          past ? `The dashed line is the share of ${past.year}'s final borrowing that had been borrowed by the end of each month.` : null,
+          "A line that falls is a month with a surplus, as January usually is.",
         ],
         caveats: [
           "Borrowing builds unevenly through the year, so the months so far are not a fixed share of the full-year forecast.",
@@ -215,9 +215,7 @@ export function BorrowingAgainstForecast({ card }) {
         ],
       }}
     >
-      <div className="chart-plot figure-card-plot">
-        <BorrowingBullet ytd={figures.ytd} full={figures.full} months={figures.months} year={figures.year} past={past} />
-      </div>
+      <YearShare data={data} ytd={figures.ytd} full={figures.full} months={figures.months} year={figures.year} past={past} view={view} title={card.title} />
     </ChartCard>
   );
 }

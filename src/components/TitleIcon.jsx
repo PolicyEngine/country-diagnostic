@@ -25,6 +25,7 @@ import {
   HandCoins,
   HandHeart,
   House,
+  History,
   Key,
   Landmark,
   Layers,
@@ -116,6 +117,7 @@ const ICONS = {
   alert: TriangleAlert,
   gauge: Gauge,
   telescope: Telescope,
+  history: History,
 };
 
 /** Whether a name is one of the set's icons. */

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Bar, BarChart, CartesianGrid, Cell, Customized, Line, LineChart, ReferenceArea, ReferenceLine, ResponsiveContainer, XAxis, YAxis } from "recharts";
+import { Bar, BarChart, CartesianGrid, Cell, Customized, Line, LineChart, ReferenceArea, ReferenceDot, ReferenceLine, ResponsiveContainer, XAxis, YAxis } from "recharts";
 import { Tooltip } from "../ViewportTooltip";
 import ChartTooltip, { TOOLTIP_PROPS } from "../ChartTooltip";
 import LegendBox from "../legend/LegendBox";
@@ -306,6 +306,28 @@ export function ChartRows({ plotRef, children, legendItems, height, legendNote =
   );
 }
 
+/** A hollow-edged diamond: a figure for the whole year, not a point on a line. */
+function DiamondMark({ cx, cy, fill }) {
+  return <path d={`M${cx} ${cy - 7}L${cx + 7} ${cy}L${cx} ${cy + 7}L${cx - 7} ${cy}Z`} fill={fill} stroke={CHART_COLOURS.surface} strokeWidth={2} />;
+}
+
+/** A mark's words: over, under or beside it, or well over it and ending at it (at the plot's right edge). */
+function MarkLabel({ viewBox, mark }) {
+  const x = viewBox.x + viewBox.width / 2;
+  const y = viewBox.y + viewBox.height / 2;
+  const props = {
+    top: { x, y: y - 12, textAnchor: "middle" },
+    right: { x: x + 10, y: y + 4, textAnchor: "start" },
+    bottom: { x: x + 4, y: y + 22, textAnchor: "start" },
+    topEnd: { x: x + 6, y: y - 22, textAnchor: "end" },
+  }[mark.place ?? "top"];
+  return (
+    <text {...props} fill={mark.text ?? mark.colour} fontSize={13} fontWeight={600} stroke={CHART_COLOURS.surface} strokeWidth={4} paintOrder="stroke">
+      {mark.label}
+    </text>
+  );
+}
+
 /**
  * Line chart in the dashboard's chart theme: light horizontal grid, the
  * unit in the ticks (or an index's base above the plot), straight
@@ -360,6 +382,9 @@ export function HistoryChart({
   // year ticks where they fit, else years only (monthAxisTicks); in place
   // of xTickValues
   monthAxis = false,
+  // [{ key, x, y, label, colour, text, place: "top"|"bottom"|"right"|"topEnd", shape? }]:
+  // single labelled points (a line's end, a year's forecast); falsy skipped
+  marks = [],
 }) {
   const narrow = useNarrowViewport();
   const [ref, width] = useElementWidth();
@@ -466,7 +491,7 @@ export function HistoryChart({
               fill={CHART_COLOURS.mutedFill}
               fillOpacity={0.8}
               stroke="none"
-              label={{ value: forecastRegion.label, position: "insideTopLeft", offset: 6, fill: CHART_COLOURS.obrText, fontSize: 12, fontWeight: 600 }}
+              label={{ value: forecastRegion.label, position: forecastRegion.position ?? "insideTopLeft", offset: 6, fill: CHART_COLOURS.obrText, fontSize: 12, fontWeight: 600 }}
             />
           )}
           {/* The focused line drawn last, over the others */}
@@ -486,6 +511,20 @@ export function HistoryChart({
               // row: it joins across the months between
               connectNulls={Boolean(s.connect)}
               isAnimationActive={false}
+            />
+          ))}
+          {marks.filter(Boolean).map((m) => (
+            <ReferenceDot
+              key={`mark-${m.key}`}
+              x={m.x}
+              y={m.y}
+              r={5}
+              fill={m.colour}
+              stroke={CHART_COLOURS.surface}
+              strokeWidth={2}
+              ifOverflow="extendDomain"
+              shape={m.shape === "diamond" ? <DiamondMark /> : undefined}
+              label={<MarkLabel mark={m} />}
             />
           ))}
           {onLineHover &&
