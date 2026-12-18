@@ -157,6 +157,18 @@ export function frozenRuns(history, key = "uc_standard_allowance") {
   return runs;
 }
 
+/**
+ * The triple lock inputs a year's rule left out: none under the triple
+ * lock ("triple"), earnings where the rule was "cpi_or_floor" (the
+ * earnings link suspended for April 2022), and so on for any rule the
+ * file names as its inputs joined by "_or_".
+ */
+export function suspendedInputs(h, keys = ["earnings", "cpi", "floor"]) {
+  if (!h?.rule || h.rule === "triple") return [];
+  const kept = String(h.rule).split("_or_");
+  return keys.filter((k) => !kept.includes(k));
+}
+
 const NEAR = 1;
 
 /**

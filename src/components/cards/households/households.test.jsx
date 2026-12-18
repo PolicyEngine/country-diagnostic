@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { ExampleFamily, TripleLockHistory, TripleLockNow, UpratingHistory, UpratingNow, tripleLockHeadline } from "../HouseholdCards";
-import { addsUp, familyFacts, frozenRuns, ratePounds, signedPct, signedPounds, ukFamilyRows, upratingSentence, wholePounds, yearsText } from "./householdData";
+import { addsUp, familyFacts, frozenRuns, ratePounds, signedPct, signedPounds, suspendedInputs, ukFamilyRows, upratingSentence, wholePounds, yearsText } from "./householdData";
 import { serveFixtures, stopServing } from "../../../test/fixtureFetch";
 import FIXTURE from "../../../test/fixtures/households.json";
 
@@ -221,9 +221,36 @@ describe("triple lock cards", () => {
     expect(document.body.textContent).not.toMatch(/basic State Pension\+/);
   });
 
-  it("heads the history with how often each input set the rise", async () => {
+  it("heads the history with how often each input set the rise, counted from the data", async () => {
     await show(<TripleLockHistory card={{ id: "th", title: "The three inputs each April", line: "x" }} />);
-    expect(screen.getByText("From 2012 to 2027, earnings set the rise 7 times, CPI 5 times and the floor 4 times.")).toBeInTheDocument();
-    expect(screen.getByRole("group", { name: /legend/ })).toHaveTextContent("Outlined: set the rise");
+    const rows = FIXTURE.triple_lock.history;
+    const n = (key) => rows.filter((h) => h.binding === key).length;
+    const times = (k) => (k === 1 ? "once" : k === 2 ? "twice" : `${k} times`);
+    expect(screen.getByText(`From ${rows[0].april} to ${rows.at(-1).april}, earnings set the rise ${times(n("earnings"))}, CPI ${times(n("cpi"))} and the floor ${times(n("floor"))}.`)).toBeInTheDocument();
+    const legend = screen.getByRole("group", { name: /legend/ });
+    expect(legend).toHaveTextContent("Rise, in the colour of the input that set it");
+    expect(legend).toHaveTextContent(`${rows[0].floor}% floor`);
+    expect(legend).toHaveTextContent("Input suspended that year");
+    expect(legend).not.toHaveTextContent("Outlined");
+  });
+
+  it("marks a suspended input from the year's rule, not as having set the rise, and cites the law from the data", async () => {
+    const rows = FIXTURE.triple_lock.history;
+    const off = rows.filter((h) => h.rule !== "triple");
+    expect(off.length).toBeGreaterThan(0);
+    for (const h of off) {
+      expect(suspendedInputs(h)).toEqual(["earnings"]);
+      expect(h.binding).not.toBe("earnings");
+    }
+    expect(rows.filter((h) => h.rule === "triple").every((h) => suspendedInputs(h).length === 0)).toBe(true);
+    await show(<TripleLockHistory card={{ id: "th", title: "The three inputs each April", line: "x" }} />);
+    fireEvent.click(screen.getByRole("radio", { name: /table/i }));
+    await settle();
+    for (const h of off) expect(within(screen.getByRole("row", { name: new RegExp(`^${h.april}`) })).getByText(/\(suspended\)/)).toBeInTheDocument();
+    await openAbout();
+    for (const h of off) {
+      expect(screen.getByText(new RegExp(h.note.replace(/[().]/g, "\\$&")))).toBeInTheDocument();
+      expect(screen.getByRole("link", { name: new RegExp(h.citation.title.replace(/[().]/g, "\\$&")) })).toHaveAttribute("href", h.citation.url);
+    }
   });
 });

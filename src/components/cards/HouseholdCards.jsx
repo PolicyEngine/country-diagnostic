@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Bar, BarChart, CartesianGrid, Cell, ReferenceArea, ReferenceLine, ResponsiveContainer, XAxis, YAxis } from "recharts";
+import { Bar, BarChart, CartesianGrid, Cell, Line, LineChart, ReferenceArea, ReferenceDot, ReferenceLine, ResponsiveContainer, XAxis, YAxis } from "recharts";
 import ChartCard from "../ChartCard";
 import ViewToggle from "../ViewToggle";
 import LegendBox from "../legend/LegendBox";
@@ -12,12 +12,12 @@ import { Answer, Breakdown, MoneyRows, Part, QuietNote, StatusTag, Steps } from 
 import { NotKnownYet, PairedBars } from "./households/UsVisuals";
 import TitleIcon from "../TitleIcon";
 import { FamilyFacts, InputBars, RentCap } from "./households/HouseholdVisuals";
-import { change, familyFacts, frozenRuns, ratePounds, signedPounds, ucUplift, ukFamilyRows, upratingSentence, wholePounds, yearsText } from "./households/householdData";
+import { change, familyFacts, frozenRuns, ratePounds, signedPounds, suspendedInputs, ucUplift, ukFamilyRows, upratingSentence, wholePounds, yearsText } from "./households/householdData";
 import useDataFile from "../../hooks/useDataFile";
 import useElementWidth from "../../hooks/useElementWidth";
 import { FILES, PARSE } from "../../utils/dataContract";
 import { buildChartCsv } from "../../utils/chartCsv";
-import { AXIS_LINE, CHART_COLOURS, GRID_PROPS, SERIES_COLOURS, PHONE_QUERY, TICK_STYLE, axisWidth, fittedAxis, useNarrowViewport, useViewportMatch } from "../../utils/chartTheme";
+import { AXIS_LINE, CHART_COLOURS, GRID_PROPS, LINE_STYLE, SERIES_COLOURS, PHONE_QUERY, TICK_STYLE, axisWidth, fittedAxis, tickTextWidth, useNarrowViewport, useViewportMatch } from "../../utils/chartTheme";
 import { formatPeriod, observationLabel } from "../../utils/periods";
 import { formatValue } from "../../utils/values";
 import "./cards.css";
@@ -317,7 +317,7 @@ function useYearEvery(count) {
   const narrow = useNarrowViewport();
   const [ref, width] = useElementWidth();
   const every = width ? Math.max(1, Math.ceil((count * 40) / Math.max(1, width - 60))) : narrow ? 2 : 1;
-  return { ref, every, narrow };
+  return { ref, every, narrow, width };
 }
 
 /**
@@ -606,49 +606,108 @@ export function TripleLockNow({ card }) {
 }
 
 const TRIPLE_KEYS = [
-  { key: "floor", name: "2.5% floor", colour: SERIES_COLOURS[4] },
-  { key: "cpi", name: "September CPI", colour: SERIES_COLOURS[1] },
-  { key: "earnings", name: "Earnings growth", colour: SERIES_COLOURS[0] },
+  { key: "earnings", name: "Earnings growth", short: "Earnings", colour: SERIES_COLOURS[0] },
+  { key: "cpi", name: "September CPI", short: "CPI", colour: SERIES_COLOURS[1] },
+  { key: "floor", name: "Floor", short: "Floor", colour: SERIES_COLOURS[4], dash: "6 3" },
 ];
+const TRIPLE_BY_KEY = Object.fromEntries(TRIPLE_KEYS.map((k) => [k.key, k]));
+// The inputs faint behind the rise
+const INPUT_OPACITY = 0.45;
+const SUSPENDED_TEXT = { earnings: "Earnings link suspended", cpi: "CPI link suspended", floor: "Floor suspended" };
 
-/** One bar group per April: 2.5%, September CPI and earnings, the deciding input outlined. */
-function TripleLockBars({ history }) {
-  const { ref, every, narrow } = useYearEvery(history.length);
-  const axis = fittedAxis(history.flatMap((h) => TRIPLE_KEYS.map((k) => h[k.key])));
+/** Each April's actual rise: a bold dot in the colour of the input that set it. */
+function RiseDot({ cx, cy, payload }) {
+  if (cx == null || cy == null || payload?.rise == null) return null;
+  const colour = TRIPLE_BY_KEY[payload.set_by]?.colour ?? CHART_COLOURS.ink;
+  return <circle cx={cx} cy={cy} r={5.5} fill={colour} stroke={CHART_COLOURS.surface} strokeWidth={1.5} />;
+}
+
+const LINES_TOP = 22;
+
+/**
+ * A suspended input's note: a dotted leader from its hollow ring up to the
+ * plot's top, where the words run away from the nearer edge, clear of the
+ * dots below.
+ */
+function SuspendedLabel({ viewBox, text, plotRight }) {
+  if (!viewBox) return null;
+  const x = viewBox.x + viewBox.width / 2;
+  const y = viewBox.y + viewBox.height / 2;
+  const top = LINES_TOP - 8;
+  const leftward = plotRight != null && x + 6 + tickTextWidth(text, 12) > plotRight;
   return (
-    <ChartRows plotRef={ref} height={narrow ? 220 : 300} legend={false}>
+    <g>
+      <line x1={x} x2={x} y1={top + 4} y2={y - 7} stroke={CHART_COLOURS.tick} strokeWidth={1} strokeDasharray="2 2" />
+      <text x={leftward ? x - 6 : x + 6} y={top + 4} textAnchor={leftward ? "end" : "start"} fontSize={12} fill={CHART_COLOURS.obrText} stroke={CHART_COLOURS.surface} strokeWidth={4} paintOrder="stroke">
+        {text}
+      </text>
+    </g>
+  );
+}
+
+/**
+ * The three inputs each April as faint lines (the floor dashed), the
+ * actual rise as a bold dot in the colour of the input that set it, and a
+ * suspended input as a hollow ring with a note, not as having set it.
+ */
+function TripleLockLines({ history }) {
+  const { ref, every, narrow, width } = useYearEvery(history.length);
+  const axis = fittedAxis(history.flatMap((h) => [h.rise, ...TRIPLE_KEYS.map((k) => h[k.key])]));
+  const suspended = history.flatMap((h) => suspendedInputs(h).filter((key) => h[key] != null).map((key) => ({ year: h.year, key, value: h[key] })));
+  return (
+    <ChartRows plotRef={ref} height={narrow ? 240 : 300} legend={false}>
       <ResponsiveContainer width="100%" height="100%">
-        <BarChart data={history} margin={{ top: 12, right: 16, left: 0, bottom: 0 }} barGap={2}>
+        <LineChart data={history} margin={{ top: LINES_TOP, right: 16, left: 0, bottom: 0 }}>
           <CartesianGrid {...GRID_PROPS} />
-          <XAxis dataKey="year" tick={TICK_STYLE} axisLine={AXIS_LINE} tickLine={false} interval={every - 1} />
+          <XAxis dataKey="year" tick={TICK_STYLE} axisLine={AXIS_LINE} tickLine={false} interval={every - 1} padding={{ left: 10, right: 10 }} />
           <YAxis domain={axis.domain} ticks={axis.ticks} tickFormatter={pctTick} tick={TICK_STYLE} axisLine={false} tickLine={false} width={yWidth(axis.ticks, pctTick)} />
+          <ReferenceLine y={0} stroke={CHART_COLOURS.zeroLine} />
           <Tooltip
             {...TOOLTIP_PROPS}
-            content={({ active, payload, label }) =>
-              active && payload?.length ? (
+            content={({ active, payload, label }) => {
+              if (!active || !payload?.length) return null;
+              const h = payload[0].payload;
+              const off = suspendedInputs(h);
+              return (
                 <div className="chart-tooltip">
                   <p className="chart-tooltip-label">April {label}</p>
+                  <div className="chart-tooltip-row">
+                    <span className="chart-tooltip-swatch" style={{ background: TRIPLE_BY_KEY[h.set_by]?.colour ?? CHART_COLOURS.ink }} />
+                    <span>
+                      <strong>Rise: {pct(h.rise)}</strong>, set by {TRIPLE_BY_KEY[h.set_by]?.short ?? h.set_by}
+                    </span>
+                  </div>
                   {TRIPLE_KEYS.map((k) => (
                     <div key={k.key} className="chart-tooltip-row">
                       <span className="chart-tooltip-swatch" style={{ background: k.colour }} />
                       <span>
-                        {k.name}: {pct(payload[0].payload[k.key])}
-                        {payload[0].payload.set_by === k.key ? " (set the rise)" : ""}
+                        {k.name}: {pct(h[k.key])}
+                        {off.includes(k.key) ? " (suspended)" : ""}
                       </span>
                     </div>
                   ))}
                 </div>
-              ) : null
-            }
+              );
+            }}
           />
           {TRIPLE_KEYS.map((k) => (
-            <Bar key={k.key} dataKey={k.key} name={k.name} fill={k.colour} isAnimationActive={false} maxBarSize={18}>
-              {history.map((h) => (
-                <Cell key={h.year} stroke={h.set_by === k.key ? CHART_COLOURS.ink : "none"} strokeWidth={h.set_by === k.key ? 2 : 0} />
-              ))}
-            </Bar>
+            <Line key={k.key} {...LINE_STYLE} dataKey={k.key} name={k.name} stroke={k.colour} strokeOpacity={INPUT_OPACITY} strokeDasharray={k.dash} activeDot={false} />
           ))}
-        </BarChart>
+          <Line dataKey="rise" name="Rise" stroke="none" dot={<RiseDot />} activeDot={false} isAnimationActive={false} legendType="none" />
+          {suspended.map((x) => (
+            <ReferenceDot
+              key={`${x.year}-${x.key}`}
+              x={x.year}
+              y={x.value}
+              r={5}
+              fill={CHART_COLOURS.surface}
+              stroke={TRIPLE_BY_KEY[x.key].colour}
+              strokeWidth={2}
+              ifOverflow="extendDomain"
+              label={<SuspendedLabel text={SUSPENDED_TEXT[x.key] ?? `${TRIPLE_BY_KEY[x.key].name} suspended`} plotRight={width ? width - 16 : null} />}
+            />
+          ))}
+        </LineChart>
       </ResponsiveContainer>
     </ChartRows>
   );
@@ -664,7 +723,7 @@ export function tripleLockHeadline(history) {
   return `From ${history[0].year} to ${history.at(-1).year}, earnings set the rise ${times(counts.earnings ?? 0)}, CPI ${times(counts.cpi ?? 0)} and the floor ${times(counts.floor ?? 0)}.`;
 }
 
-/** The three inputs each April (PLAN.md section 7b). */
+/** The three inputs each April and the rise they set (PLAN.md section 7b). */
 export function TripleLockHistory({ card }) {
   const file = useHouseholds();
   const [view, setView] = useState("chart");
@@ -672,7 +731,11 @@ export function TripleLockHistory({ card }) {
   const phone = useViewportMatch(PHONE_QUERY);
   const history = file.rows?.triple_lock?.history ?? [];
   if (!history.length) return wait(card, file);
-  const setByText = (v) => ({ earnings: "Earnings", cpi: "CPI", floor: "Floor" })[v] ?? v ?? "—";
+  const setByText = (v) => TRIPLE_BY_KEY[v]?.short ?? v ?? "—";
+  const floors = [...new Set(history.map((h) => h.floor).filter((v) => v != null))];
+  const floorName = floors.length === 1 ? `${pct(floors[0])} floor` : "Floor";
+  const firstSuspended = history.flatMap((h) => suspendedInputs(h))[0];
+  const notes = history.filter((h) => h.note);
   const csv = () =>
     buildChartCsv({
       title: card.title,
@@ -682,14 +745,16 @@ export function TripleLockHistory({ card }) {
         { key: "floor", label: "Floor", decimals: 1 },
         { key: "cpi", label: "September CPI", decimals: 1 },
         { key: "earnings", label: "Earnings growth", decimals: 1 },
-        { key: "rise", label: "Rise", decimals: 1 },
+        { key: "rise", label: "Rise", decimals: 2 },
         { key: "set_by", label: "Set by" },
+        { key: "suspended", label: "Suspended" },
       ],
-      rows: history.map((h) => ({ ...h, set_by: setByText(h.set_by) })),
+      rows: history.map((h) => ({ ...h, set_by: setByText(h.set_by), suspended: suspendedInputs(h).map((k) => TRIPLE_BY_KEY[k].name).join(", ") })),
     });
   const legendItems = [
-    ...TRIPLE_KEYS.map((k) => ({ key: k.key, label: k.name, colour: k.colour, kind: "bar" })),
-    { key: "outline", label: "Outlined: set the rise", colour: CHART_COLOURS.ink, kind: "hollow" },
+    ...TRIPLE_KEYS.map((k) => ({ key: k.key, label: k.key === "floor" ? floorName : k.name, colour: k.colour, kind: k.dash ? "dash" : "line", dash: k.dash })),
+    { key: "rise", label: "Rise, in the colour of the input that set it", colour: CHART_COLOURS.ink, kind: "dot" },
+    ...(firstSuspended ? [{ key: "suspended", label: "Input suspended that year", colour: TRIPLE_BY_KEY[firstSuspended].colour, kind: "hollow" }] : []),
   ];
   return (
     <ChartCard
@@ -698,19 +763,22 @@ export function TripleLockHistory({ card }) {
       icon={card.icon}
       summary={tripleLockHeadline(history)}
       viewToggle={<ViewToggle value={view} onChange={setView} name={card.title} />}
-      download={{ filename: card.id, csv, legendItems: legendItems.map((i) => ({ label: i.label, color: i.colour })) }}
+      download={{ filename: card.id, csv, legendItems: legendItems.map((i) => ({ label: i.label, color: i.colour, type: i.kind === "dot" ? "dot" : i.kind === "hollow" ? "hollow" : "line", dash: i.dash })) }}
       dates={{ text: `Data through September ${Number(history.at(-1).year) - 1}`, series: [] }}
       info={{
-        shows: "The triple lock's three inputs each April, and which one set the rise.",
-        read: ["The outlined bar each year is the input that set the rise."],
-        how: ["Each input as used for the rise. In some years the government set the rise outside the triple lock."],
+        shows: "The triple lock's three inputs each April, the State Pension's actual rise, and which input set it.",
+        read: [
+          "The faint lines are the three inputs; the floor is dashed. Each dot is that April's actual rise in the basic State Pension, in the colour of the input that set it.",
+          firstSuspended ? "A hollow ring marks an input the law left out that year: it could not set the rise." : null,
+        ],
+        how: ["Each input as used for the rise. The rise is the change in the full basic State Pension on the April before, from PolicyEngine UK's parameters. In some years the government set the rise outside the triple lock."],
         caveats: [
-          ...(history.some((h) => h.note) ? history.filter((h) => h.note).map((h) => `${h.year}: ${h.note}`) : ["In 2022 the earnings input was suspended for one year, and the rise followed CPI."]),
+          ...notes.map((h) => `${h.year}: ${h.note}`),
           ...(history.some((h) => /^current estimate/i.test(h.basis ?? ""))
             ? ["ONS keeps earlier versions of its figures only from December 2015, so inputs before then are today's estimates, which may differ from the figures used at the time."]
             : []),
         ],
-        sources: [DWP_RATES, PE_SOURCE(file.rows)],
+        sources: [...notes.filter((h) => h.citation?.url).map((h) => ({ label: h.citation.title, href: h.citation.url })), DWP_RATES, PE_SOURCE(file.rows)],
       }}
     >
       {view === "table" ? (
@@ -720,7 +788,7 @@ export function TripleLockHistory({ card }) {
             { key: "year", label: "April", text: true },
             { key: "floor", label: "Floor", format: pct },
             { key: "cpi", label: "September CPI", format: pct },
-            { key: "earnings", label: "Earnings growth", format: pct },
+            { key: "earnings", label: "Earnings growth", format: (v, h) => `${pct(v)}${suspendedInputs(h).includes("earnings") ? " (suspended)" : ""}` },
             { key: "rise", label: "Rise", format: pct },
             { key: "set_by", label: "Set by", text: true, format: setByText },
           ]}
@@ -732,7 +800,7 @@ export function TripleLockHistory({ card }) {
               {allYears ? `Show the last ${PHONE_YEARS} years` : `Show all ${history.length} years`}
             </button>
           )}
-          <TripleLockBars history={phone && !allYears ? history.slice(-PHONE_YEARS) : history} />
+          <TripleLockLines history={phone && !allYears ? history.slice(-PHONE_YEARS) : history} />
           <LegendBox items={legendItems} label={`${card.title} legend`} />
         </>
       )}
