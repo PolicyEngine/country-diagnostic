@@ -1,15 +1,35 @@
 import type { NextConfig } from 'next';
 
-// The path policyengine.org serves the dashboard under (a multizone app);
-// NEXT_PUBLIC_BASE_PATH overrides it, '' for a root-served preview.
-const basePath = process.env.NEXT_PUBLIC_BASE_PATH !== undefined
-  ? process.env.NEXT_PUBLIC_BASE_PATH
-  : '/uk/economy';
+// One deployment serves /uk/economy and /us/economy (PLAN-US.md section 2):
+// a root-served multizone app. Pages and public files sit at the root;
+// only the script and style bundles move under the zone's own prefix,
+// which policyengine.org proxies to this deployment.
+const ASSET_PREFIX = '/_zones/country-diagnostic';
 
 const nextConfig: NextConfig = {
-  ...(basePath ? { basePath } : {}),
-  env: {
-    NEXT_PUBLIC_BASE_PATH: basePath,
+  assetPrefix: ASSET_PREFIX,
+  async rewrites() {
+    return {
+      beforeFiles: [
+        // The zone serves its own prefixed bundles (as policyengine.org asks for them)
+        { source: `${ASSET_PREFIX}/_next/:path+`, destination: '/_next/:path+' },
+        // Each country's data, at the addresses the UK page has always used
+        { source: '/:country(uk|us)/economy/data/:path*', destination: '/data/:country/:path*' },
+        // The page icon (public/icon.svg), under each page's own address
+        { source: '/:country(uk|us)/economy/icon.svg', destination: '/icon.svg' },
+        // The chart logo
+        { source: '/:country(uk|us)/economy/assets/:path*', destination: '/assets/:path*' },
+      ],
+    };
+  },
+  // The icon's caching as Next gave it when the icon was a route file
+  async headers() {
+    return [
+      {
+        source: '/:country(uk|us)/economy/icon.svg',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=0, must-revalidate' }],
+      },
+    ];
   },
   // recharts ships CJS interop and relies on browser globals; transpiling it
   // through Next's pipeline avoids ESM/CJS mismatch errors during build.

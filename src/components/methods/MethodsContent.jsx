@@ -7,6 +7,7 @@ import { AllDataLinks } from "../HeaderStatus";
 import useDataFile from "../../hooks/useDataFile";
 import { useManifest } from "../../hooks/useManifest";
 import { useRegistry } from "../../utils/registryContext";
+import { useCountry } from "../../utils/country";
 import { useReleases } from "../../utils/releases";
 import { FILES, PARSE } from "../../utils/dataContract";
 import { DEFAULT_BASELINE, baselineLabel, zStep } from "../../utils/deviation";
@@ -35,17 +36,15 @@ import "./MethodsContent.css";
 
 export { releaseLag } from "./methodsData";
 
-const BASE = process.env.NEXT_PUBLIC_BASE_PATH || "";
-
 /**
  * The all-data files: the `files` prop (page.tsx checks each exists), else
  * the manifest's own list ({ excel: "all-data.xlsx", … }) once its reader
  * keeps it, else none (the links show as not yet published).
  */
-export function allDataFiles(files, manifestFiles) {
+export function allDataFiles(files, manifestFiles, base = "") {
   if (files) return files;
   if (!manifestFiles || typeof manifestFiles !== "object") return {};
-  return Object.fromEntries(Object.entries(manifestFiles).map(([format, name]) => [format, name ? `${BASE}/data/${name}` : null]));
+  return Object.fromEntries(Object.entries(manifestFiles).map(([format, name]) => [format, name ? `${base}/data/${name}` : null]));
 }
 
 // The tabs with a heat map, for the baseline comparison
@@ -277,6 +276,7 @@ export default function MethodsContent({ files = null, latest: latestProp = null
   const { registry = [], updated, checked } = useRegistry();
   const { releases = [], notes = [], today, status: calendarStatus } = useReleases();
   const manifest = useManifest();
+  const { base: dataBase } = useCountry();
   const latest = latestProp ?? manifest?.latest_release ?? null;
   const base = baselineLabel(DEFAULT_BASELINE);
   const [active, setActive] = useActiveSection();
@@ -480,7 +480,7 @@ export default function MethodsContent({ files = null, latest: latestProp = null
           {card(
             "method-downloads",
             { iconNode: <Download size={18} aria-hidden="true" />, lead: "Every series in one file: the only place to download all the data at once." },
-            <AllDataLinks files={allDataFiles(files, manifest?.files)} />,
+            <AllDataLinks files={allDataFiles(files, manifest?.files, dataBase)} />,
           )}
         </div>
       </div>

@@ -21,13 +21,32 @@ export const SUB_TAB_PARAM = "sub";
  * @param {boolean} [active] - Whether the view is shown (kept mounted while hidden)
  * @returns {[string, (value: string) => void]}
  */
+// Set once the page has hydrated: a sub-tab view mounted after that reads
+// the address in its first render
+let pageHydrated = false;
+
+/** The page has hydrated (App, on mount). */
+export const markPageHydrated = () => {
+  pageHydrated = true;
+};
+
 export function useSubTabParam(values, active = true) {
   const fallback = values[0];
   const [value, setValue] = useState(() => {
-    if (typeof window === "undefined") return fallback;
+    // While the page hydrates, the server's sub-tab (the first): a view
+    // drawn on the server (the US page's first tab) must match its HTML.
+    // The address is read just after, before paint (below).
+    if (typeof window === "undefined" || !pageHydrated) return fallback;
     const sub = new URLSearchParams(window.location.search).get(SUB_TAB_PARAM);
     return values.includes(sub) ? sub : fallback;
   });
+  useLayoutEffect(() => {
+    pageHydrated = true;
+    const sub = new URLSearchParams(window.location.search).get(SUB_TAB_PARAM);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- once, on mount: the address as the page opened
+    if (values.includes(sub) && sub !== value) setValue(sub);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once, on mount
+  }, []);
   // Shown again after another view (which dropped ?sub=): a ?sub= the
   // link brought opens that sub-tab; with none, the sub-tab left open stays
   const [wasActive, setWasActive] = useState(active);

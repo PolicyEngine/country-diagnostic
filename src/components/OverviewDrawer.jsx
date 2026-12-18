@@ -2,11 +2,10 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, ChevronRight, Info, RefreshCw, X } from "lucide-react";
 import Tip from "./Tip";
 import TitleIcon from "./TitleIcon";
-import { POLICYENGINE_HOME } from "./HomeButton";
 import { AllDataLinks } from "./HeaderStatus";
 import LegendBox, { DeviationScale } from "./legend/LegendBox";
 import { CHECK_EXPLAINER, formatCheck } from "../utils/updateStatus";
-import { VIEWS } from "../utils/views";
+import { useCountry } from "../utils/country";
 import logo from "@/assets/policyengine-white.svg";
 import mark from "@/assets/policyengine-teal-square.svg";
 import "./OverviewDrawer.css";
@@ -55,6 +54,7 @@ export const LICENCE_LINE = "Contains public sector information licensed under t
  * @param {{excel?: string|null, csv?: string|null}} [props.files] - The all-data files
  */
 export default function OverviewDrawer({ open, onClose, onOpen, returnFocus, checked = null, files = {} }) {
+  const country = useCountry();
   const panelRef = useRef(null);
   const closeRef = useRef(null);
   const wasOpen = useRef(false);
@@ -139,7 +139,7 @@ export default function OverviewDrawer({ open, onClose, onOpen, returnFocus, che
       >
         <header className={`overview-header${scrolled ? " is-scrolled" : ""}`}>
           <span className="overview-header-spacer" aria-hidden="true" />
-          <a href={POLICYENGINE_HOME} className="overview-logo-link">
+          <a href={country.home} className="overview-logo-link">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={logo.src ?? logo} alt="PolicyEngine" className="overview-logo" />
           </a>
@@ -153,11 +153,12 @@ export default function OverviewDrawer({ open, onClose, onOpen, returnFocus, che
           <div className="overview-lead">
             <p id="overview-tag" className="overview-tag">About this tracker</p>
             <div className="overview-intro">
-              <h2 className="landing-heading">UK economy tracker</h2>
-              <p className="landing-intro">{OVERVIEW_INTRO}</p>
+              <h2 className="landing-heading">{country.title}</h2>
+              <p className="landing-intro">{country.intro}</p>
             </div>
           </div>
 
+          {country.hasDials && (
           <section className="overview-group" aria-labelledby="overview-colours">
             <h3 id="overview-colours" className="overview-group-label">How to read the colours</h3>
             <LegendBox label="Colour scale" className="overview-legend">
@@ -168,6 +169,7 @@ export default function OverviewDrawer({ open, onClose, onOpen, returnFocus, che
               Faded blue is below the 2016-19 average, faded red above it. Neither is good or bad.
             </p>
           </section>
+          )}
 
           <section className="overview-group" aria-labelledby="overview-updates">
             <h3 id="overview-updates" className="overview-group-label">How it updates</h3>
@@ -184,7 +186,7 @@ export default function OverviewDrawer({ open, onClose, onOpen, returnFocus, che
             <section className="overview-group" aria-labelledby="overview-here">
               <h3 id="overview-here" className="overview-group-label">In this tracker</h3>
               <ul className="landing-rows" aria-labelledby="overview-here">
-                {VIEWS.map((view) => (
+                {country.views.map((view) => (
                   <li key={view.value}>
                     <a
                       className="landing-row"
@@ -198,7 +200,7 @@ export default function OverviewDrawer({ open, onClose, onOpen, returnFocus, che
                       <TitleIcon name={view.icon} size={18} className="landing-row-icon" />
                       <span className="landing-row-text">
                         <span className="landing-row-title">{view.label}</span>
-                        {TAB_LINES[view.value] && <span className="landing-row-description">{TAB_LINES[view.value]}</span>}
+                        {country.tabLines[view.value] && <span className="landing-row-description">{country.tabLines[view.value]}</span>}
                       </span>
                       <ChevronRight className="landing-row-chevron" size={18} strokeWidth={2} aria-hidden="true" />
                     </a>
@@ -228,7 +230,7 @@ export default function OverviewDrawer({ open, onClose, onOpen, returnFocus, che
             </section>
             <section className="overview-group" aria-labelledby="overview-elsewhere">
               <h3 id="overview-elsewhere" className="overview-group-label">More from PolicyEngine</h3>
-              <a className="overview-external" href="https://policyengine.org/uk" target="_blank" rel="noopener noreferrer">
+              <a className="overview-external" href={country.home} target="_blank" rel="noopener noreferrer">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={mark.src ?? mark} alt="" className="overview-external-mark" />
                 <span className="landing-row-text">
@@ -242,7 +244,7 @@ export default function OverviewDrawer({ open, onClose, onOpen, returnFocus, che
           </nav>
         </div>
         <footer className="overview-footer">
-          <p className="overview-licence">{LICENCE_LINE}</p>
+          <p className="overview-licence">{country.licenceLine}</p>
         </footer>
       </div>
     </div>

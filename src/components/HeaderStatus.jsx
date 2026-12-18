@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useCountry } from "../utils/country";
 import { ClockAlert, Download, Info, RefreshCw } from "lucide-react";
 import Tip from "./Tip";
 import { CHECK_EXPLAINER, formatCheck, isStale, newestData } from "../utils/updateStatus";
@@ -18,12 +19,31 @@ import { CHECK_EXPLAINER, formatCheck, isStale, newestData } from "../utils/upda
  * @param {Date} [props.now] - For tests: the time to compare with
  */
 export function UpdateStatus({ checked = null, latest = null, now: fixedNow = null }) {
+  const { updateLine = null } = useCountry();
   const [now, setNow] = useState(fixedNow);
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- the reader's clock, once the page is open
     if (!fixedNow) setNow(new Date());
   }, [fixedNow]);
   const when = formatCheck(checked);
+  // A country updated by hand from pinned sources (the US, for now): its
+  // own line, with no daily check to go stale
+  if (updateLine) {
+    return (
+      <div className="band-status" data-status={when ? "ok" : "none"}>
+        <RefreshCw className="band-control-icon" size={15} aria-hidden="true" />
+        <span className="band-status-text">
+          <span className="band-status-strong">{updateLine}</span>
+          {when && (
+            <>
+              <span className="band-dates-sep" aria-hidden="true"> · </span>
+              <span className="band-status-part">built {formatCheck(checked, { time: false })}</span>
+            </>
+          )}
+        </span>
+      </div>
+    );
+  }
   const stale = isStale(checked, now);
   const newest = newestData(latest);
   if (stale) {

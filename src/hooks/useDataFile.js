@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
+import { useCountry } from "../utils/country";
 
-const BASE = process.env.NEXT_PUBLIC_BASE_PATH || "";
+// The UK page's data address: the default for a caller that names no country
+const UK_BASE = "/uk/economy";
 
 // Each file is loaded once per page: every card and dial reads it
 const files = {};
@@ -17,10 +19,12 @@ const NO_FILE = { status: "off", rows: null };
  * or { status: "error" } (logged) for anything else, including a file that
  * does not parse.
  */
-export function loadDataFile(name, parse) {
-  if (files[name]) return Promise.resolve(files[name]);
-  if (pending[name]) return pending[name];
-  pending[name] = fetch(`${BASE}/data/${name}`)
+export function loadDataFile(name, parse, base = UK_BASE) {
+  // Cached by full address: the two countries share file names
+  const url = `${base}/data/${name}`;
+  if (files[url]) return Promise.resolve(files[url]);
+  if (pending[url]) return pending[url];
+  pending[url] = fetch(url)
     .then((response) => {
       if (response.status === 404) return { status: "missing", rows: null };
       if (!response.ok) throw new Error(`${name}: ${response.status}`);
@@ -31,11 +35,11 @@ export function loadDataFile(name, parse) {
       return { status: "error", rows: null };
     })
     .then((state) => {
-      files[name] = state;
-      delete pending[name];
+      files[url] = state;
+      delete pending[url];
       return state;
     });
-  return pending[name];
+  return pending[url];
 }
 
 /** Forget every loaded file (tests). */
@@ -51,23 +55,24 @@ export function clearDataFiles() {
  * nothing and gives { status: "off" } (a file only a hidden figure reads).
  */
 export default function useDataFile(name, parse) {
-  const [state, setState] = useState(() => (name ? files[name] : null) ?? { status: "loading", rows: null });
+  const { base } = useCountry();
+  const [state, setState] = useState(() => (name ? files[`${base}/data/${name}`] : null) ?? { status: "loading", rows: null });
   useEffect(() => {
     if (!name) return undefined;
     let cancelled = false;
-    loadDataFile(name, parse).then((loaded) => {
+    loadDataFile(name, parse, base).then((loaded) => {
       if (!cancelled) setState(loaded);
     });
     return () => {
       cancelled = true;
     };
-  }, [name, parse]);
+  }, [name, parse, base]);
   return name ? state : NO_FILE;
 }
 
 /** Each name's state now: loaded, or loading. */
-function snapshotOf(names) {
-  const states = names.map((n) => files[n] ?? { status: "loading", rows: null });
+function snapshotOf(names, base) {
+  const states = names.map((n) => files[`${base}/data/${n}`] ?? { status: "loading", rows: null });
   let status = "loading";
   if (states.every((s) => s.status !== "loading")) {
     if (states.some((s) => s.status === "ready")) status = "ready";
@@ -89,17 +94,18 @@ function snapshotOf(names) {
  * if any failed, else "missing".
  */
 export function useDataFiles(names, parse) {
+  const { base } = useCountry();
   const key = names.join("|");
-  const [state, setState] = useState(() => snapshotOf(names));
+  const [state, setState] = useState(() => snapshotOf(names, base));
   useEffect(() => {
     const list = key ? key.split("|") : [];
     let cancelled = false;
-    Promise.all(list.map((n) => loadDataFile(n, parse))).then(() => {
-      if (!cancelled) setState(snapshotOf(list));
+    Promise.all(list.map((n) => loadDataFile(n, parse, base))).then(() => {
+      if (!cancelled) setState(snapshotOf(list, base));
     });
     return () => {
       cancelled = true;
     };
-  }, [key, parse]);
+  }, [key, parse, base]);
   return state;
 }

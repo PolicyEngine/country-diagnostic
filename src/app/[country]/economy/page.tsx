@@ -2,6 +2,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import App from '@/App';
 import { formatDate, formatPeriod } from '@/utils/periods';
+import { ENABLED_COUNTRIES } from '@/countries';
 
 // Prerendered once per build
 export const dynamic = 'force-static';
@@ -34,8 +35,15 @@ type RegistryEntry = {
   release: Record<string, unknown> | null;
 };
 
-const DATA = path.join(process.cwd(), 'public', 'data');
-const BASE = process.env.NEXT_PUBLIC_BASE_PATH || '';
+// Each country's data folder (public/data/<country>) and the address the
+// page serves it at (/<country>/economy/data, next.config.ts rewrites)
+const dataDir = (country: string) => path.join(process.cwd(), 'public', 'data', country);
+const basePath = (country: string) => `/${country}/economy`;
+
+export const dynamicParams = false;
+export function generateStaticParams() {
+  return ENABLED_COUNTRIES.map((country) => ({ country }));
+}
 // The all-data downloads (plan.yaml precomputed.output_files)
 const FILES = { excel: 'all-data.xlsx', csv: 'all-data.csv.zip' } as const;
 
@@ -60,8 +68,8 @@ function dataThroughByTab(manifest: Manifest): Record<string, string> {
 }
 
 // Every series file's metadata (not its observations), sorted by id
-function readRegistry(): RegistryEntry[] {
-  const dir = path.join(DATA, 'series');
+function readRegistry(data: string): RegistryEntry[] {
+  const dir = path.join(data, 'series');
   if (!existsSync(dir)) return [];
   return readdirSync(dir)
     .filter((name) => name.endsWith('.json'))
@@ -85,7 +93,10 @@ function readRegistry(): RegistryEntry[] {
     .sort((a, b) => a.id.localeCompare(b.id));
 }
 
-export default function HomePage() {
+export default async function HomePage({ params }: { params: Promise<{ country: string }> }) {
+  const { country } = await params;
+  const DATA = dataDir(country);
+  const BASE = basePath(country);
   const manifest = readJson<Manifest>(path.join(DATA, 'manifest.json'), {});
   const files = Object.fromEntries(
     Object.entries(FILES).map(([format, name]) => [format, existsSync(path.join(DATA, name)) ? `${BASE}/data/${name}` : null]),
@@ -97,7 +108,7 @@ export default function HomePage() {
       checkedAt={manifest.checked ?? null}
       latestRelease={manifest.latest_release?.label ? { label: manifest.latest_release.label, date: manifest.latest_release.date ?? undefined } : null}
       dataThroughByTab={dataThroughByTab(manifest)}
-      registry={readRegistry()}
+      registry={readRegistry(DATA)}
       files={files}
     />
   );

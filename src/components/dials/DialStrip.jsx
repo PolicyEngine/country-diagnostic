@@ -1,6 +1,6 @@
 import useDataFile from "../../hooks/useDataFile";
 import { FILES, PARSE } from "../../utils/dataContract";
-import { DIALS } from "../../utils/views";
+import { useCountry } from "../../utils/country";
 import LegendBox, { DeviationScale } from "../legend/LegendBox";
 import Dial from "./Dial";
 
@@ -11,11 +11,12 @@ import Dial from "./Dial";
  * one legend for the four: the dial colour scale (the heat map's), compact.
  */
 export default function DialStrip() {
+  const { dials } = useCountry();
   const file = useDataFile(FILES.dials, PARSE.dials);
   return (
     <section className="dial-strip" aria-label="Headline dials">
       <div className="dial-grid">
-        {DIALS.map((spec) => (
+        {dials.map((spec) => (
           <Dial key={spec.key} spec={spec} dial={file.rows?.[spec.key] ?? file.rows?.[spec.series] ?? null} status={file.status} />
         ))}
       </div>

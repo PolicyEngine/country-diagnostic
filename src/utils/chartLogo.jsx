@@ -3,9 +3,18 @@
  * Used for embedding the logo in Recharts charts and SVG exports.
  */
 
+import { baseFromPath } from "./country";
+
+/** The logo's address under a country's base path ("/uk/economy"). */
+export const chartLogoHref = (base) => `${base}/assets/logos/policyengine-teal.png`;
+
 // Logo configuration - smaller, consistent size across all charts
 export const CHART_LOGO = {
-  href: `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/assets/logos/policyengine-teal.png`,
+  // Under the open page's own base path (/uk/economy or /us/economy); the
+  // UK's when there is no page (the server render)
+  get href() {
+    return chartLogoHref(baseFromPath(typeof window === "undefined" ? null : window.location.pathname));
+  },
   width: 80,
   height: 17, // Maintains aspect ratio (996:207 ≈ 4.8:1)
   padding: 8,

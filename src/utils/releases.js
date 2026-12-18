@@ -1,5 +1,6 @@
 import { createContext, createElement, useContext, useEffect, useMemo, useState } from "react";
 import useDataFile from "../hooks/useDataFile";
+import { useCountry } from "./country";
 import { FILES, PARSE } from "./dataContract";
 import { useRegistry } from "./registryContext";
 
@@ -35,7 +36,9 @@ function addDays(iso, days) {
 
 /** The page's calendar, for every part of it. `value` replaces the file (tests). */
 export function ReleasesProvider({ children, value = null, dataThroughByTab = {} }) {
-  const file = useDataFile(value ? null : FILES.calendar, PARSE.calendar);
+  // A country with no release calendar yet (the US) reads none
+  const { hasCalendar = true } = useCountry();
+  const file = useDataFile(value || !hasCalendar ? null : FILES.calendar, PARSE.calendar);
   const [today, setToday] = useState(null);
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- the reader's date, once the page is open

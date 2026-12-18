@@ -3,7 +3,7 @@
 import { useCallback, useState, useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import useScrollReveal from "./hooks/useScrollReveal";
 import ViewTabs from "./components/ViewTabs";
-import { SUB_TAB_PARAM } from "./components/SubTabs";
+import { SUB_TAB_PARAM, markPageHydrated } from "./components/SubTabs";
 import TitleMark, { EdgeAboutTab } from "./components/HomeButton";
 import OverviewDrawer from "./components/OverviewDrawer";
 import { UpdateStatus } from "./components/HeaderStatus";
@@ -16,7 +16,10 @@ import { trackEngagement, trackEvent, trackLinkClicks } from "./utils/analytics"
 import { DownloadContext } from "./utils/downloadContext";
 import { RegistryContext } from "./utils/registryContext";
 import { OPEN_VIEW_EVENT } from "./utils/methodLink";
-import { DEFAULT_VIEW, VIEWS, VIEW_BY_KEY, hasSubTabs as viewHasSubTabs } from "./utils/views";
+import { VIEWS } from "./utils/views";
+import { useCountry } from "./utils/country";
+import { UK } from "./countries/uk";
+import CountrySwitch from "./components/CountrySwitch";
 import { createBandIntent, createSiteNavIntent, isProgrammaticScroll, LANDSCAPE_PHONE_QUERY, isTouchOnly, pointerWantsSiteNav, SITE_NAV_DWELL_MS, landAt, scrollBelowBars, scrollTopFor, settleHeadings } from "./utils/pageScroll";
 
 /** The dashboard's working title, in the band and the page title. */
@@ -31,10 +34,10 @@ export { VIEWS };
 const tabId = (view) => `tab-${view}`;
 const panelId = (view) => `panel-${view}`;
 
-/** The view a page address opens: ?tab=, else the default. */
-export function viewFromLocation({ search }) {
+/** The view a page address opens: ?tab=, else the country's default. */
+export function viewFromLocation({ search }, country = UK) {
   const tab = new URLSearchParams(search).get("tab");
-  return VIEW_BY_KEY[tab] ? tab : DEFAULT_VIEW;
+  return country.views.some((view) => view.value === tab) ? tab : country.defaultView;
 }
 
 // The ui-kit shell's sticky site nav, as globals.css selects it to hide it
@@ -61,8 +64,8 @@ function dropSubTab(sub) {
 }
 
 /** A tab's content: its sub-tabs (SectionView), or its heat map and cards. */
-function ViewContent({ value, active, files, latest }) {
-  const view = VIEW_BY_KEY[value];
+function ViewContent({ value, active, files, latest, viewByKey }) {
+  const view = viewByKey[value];
   if (view.subTabs?.length) return <SectionView view={view} active={active} />;
   return <TopicContent section={view} files={files} latest={latest} />;
 }
@@ -95,7 +98,11 @@ function App({ updated = null, checked = null, checkedAt = null, latestRelease =
   const aboutTabRef = useRef(null);
   const aboutInRow = useNarrowViewport();
   const closeOverview = useCallback(() => setOverviewOpen(false), []);
-  const [activeTab, setActiveTab] = useState(DEFAULT_VIEW);
+  // The page's country (from the address): its tabs, title and dials
+  const country = useCountry();
+  const { views, defaultView } = country;
+  const viewByKey = useMemo(() => Object.fromEntries(views.map((view) => [view.value, view])), [views]);
+  const [activeTab, setActiveTab] = useState(defaultView);
   // The band's "Data through" is the open tab's. Households (model
   // calculations) and Sources and methods have none, so the band leaves it
   // out there; a data tab without one yet reads "—".
@@ -109,15 +116,18 @@ function App({ updated = null, checked = null, checkedAt = null, latestRelease =
   // The views opened so far: each stays mounted once opened, hidden while
   // another is shown, so its state carries on. The default tab is in the
   // static HTML; another named in the address opens before paint.
-  const [visited, setVisited] = useState([DEFAULT_VIEW]);
+  const [visited, setVisited] = useState([defaultView]);
   if (!visited.includes(activeTab)) setVisited([...visited, activeTab]);
 
   // The server and first hydrated render share the default shell. Read the
   // browser address before paint, and only then allow the URL writer below.
   useLayoutEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- once, on mount: the address as the page opened
-    setActiveTab(viewFromLocation(window.location));
+    setActiveTab(viewFromLocation(window.location, country));
     setLocationReady(true);
+    // A sub-tab view mounted from now on reads the address in its first render
+    markPageHydrated();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once, on mount
   }, []);
 
   useEffect(() => {
@@ -467,7 +477,7 @@ function App({ updated = null, checked = null, checkedAt = null, latestRelease =
   const tabScroll = useRef({});
   // `sub` opens the new view at one of its sub-tabs.
   const handleTabChange = (requested, sub) => {
-    const tab = VIEW_BY_KEY[requested] ? requested : DEFAULT_VIEW;
+    const tab = viewByKey[requested] ? requested : defaultView;
     const changing = tab !== activeTab;
     // A sub-tab (?sub=, SubTabs.jsx) belongs to the view that wrote it, so
     // it goes before another view opens and reads the address
@@ -530,7 +540,7 @@ function App({ updated = null, checked = null, checkedAt = null, latestRelease =
   }, [activeTab]);
 
   // The views with sub-tabs open into their band (SubTabs)
-  const hasSubTabs = viewHasSubTabs(activeTab);
+  const hasSubTabs = Boolean(viewByKey[activeTab]?.subTabs?.length);
   // Every download names the data's dates (exportFrame)
   const downloadContext = useMemo(() => ({ updated, dataThrough }), [updated, dataThrough]);
 
@@ -554,7 +564,8 @@ function App({ updated = null, checked = null, checkedAt = null, latestRelease =
         <div className={`title-row ${titleStuck ? "is-stuck" : ""}`}>
           <div className="title-head">
             <TitleMark />
-            <h1>{TITLE}</h1>
+            <h1>{country.title}</h1>
+            {country.showCountrySwitch && <CountrySwitch current={country.code} />}
           </div>
           {/* How the tracker keeps itself up to date */}
           <div className="band-dates">
@@ -572,7 +583,7 @@ function App({ updated = null, checked = null, checkedAt = null, latestRelease =
           leading={aboutInRow && (
             <EdgeAboutTab placement="row" open={overviewOpen} onToggle={() => setOverviewOpen((was) => !was)} buttonRef={aboutTabRef} />
           )}
-          tabs={VIEWS}
+          tabs={views}
           value={activeTab}
           onChange={handleTabChange}
           tabId={tabId}
@@ -581,11 +592,11 @@ function App({ updated = null, checked = null, checkedAt = null, latestRelease =
         />
 
         {/* The four dials, on every tab, above the tab's own content */}
-        <DialStrip />
+        {country.dials.length > 0 && <DialStrip />}
 
         <div className="view-stage">
           <div className="view-panels">
-            {VIEWS.filter(({ value }) => visited.includes(value)).map(({ value }) => (
+            {views.filter(({ value }) => visited.includes(value)).map(({ value }) => (
               <div
                 key={value}
                 id={panelId(value)}
@@ -594,7 +605,7 @@ function App({ updated = null, checked = null, checkedAt = null, latestRelease =
                 className="tab-panel"
                 hidden={value !== activeTab}
               >
-                <ViewContent value={value} active={value === activeTab} files={files} latest={latestRelease} />
+                <ViewContent value={value} active={value === activeTab} files={files} latest={latestRelease} viewByKey={viewByKey} />
               </div>
             ))}
           </div>
