@@ -6,6 +6,7 @@ US_REGISTRY_FILE = CONFIG_DIR / "us_series.yaml"
 US_RELEASE_DATES_FILE = CONFIG_DIR / "us_release_dates.yaml"
 US_HOUSEHOLDS_FILE = CONFIG_DIR / "us_households.yaml"
 US_ACKNOWLEDGED_FLAGS_FILE = CONFIG_DIR / "us_acknowledged_flags.yaml"
+US_PCE_BREADTH_FILE = CONFIG_DIR / "us_pce_breadth.yaml"
 
 US_CACHE_DIR = CACHE_DIR / "us"
 US_SCHEMAS_DIR = SCHEMAS_DIR / "us"
@@ -20,6 +21,7 @@ __all__ = [
     "US_DATA",
     "US_DATA_INPUTS",
     "US_HOUSEHOLDS_FILE",
+    "US_PCE_BREADTH_FILE",
     "US_REGISTRY_FILE",
     "US_RELEASE_DATES_FILE",
     "US_SCHEMAS_DIR",

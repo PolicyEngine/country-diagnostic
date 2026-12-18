@@ -271,6 +271,19 @@ def hand_entered(path=US_RELEASE_DATES_FILE) -> tuple[list[dict], list[dict]]:
     return releases, notes
 
 
+def registry_releases() -> dict[str, list[str]]:
+    """{release label: series ids} from the registry's ``calendar_release`` field, for
+    series added after the release lists above were written."""
+    from .registry import load
+
+    out: dict[str, list[str]] = {}
+    for s in load().series:
+        label = s.extra.get("calendar_release")
+        if label:
+            out.setdefault(label, []).append(s.id)
+    return out
+
+
 def build_calendar(fetcher, today: date, previous: dict | None = None) -> dict:
     start, end = today - timedelta(days=PAST_DAYS), today + timedelta(days=AHEAD_DAYS)
     status: dict[str, str] = {}
@@ -316,6 +329,11 @@ def build_calendar(fetcher, today: date, previous: dict | None = None) -> dict:
             releases.extend(
                 r for r in previous.get("releases", []) if r["publisher"] == pub
             )
+    extra = registry_releases()
+    for r in releases:
+        more = [sid for sid in extra.get(r["label"], []) if sid not in r["series"]]
+        if more:
+            r["series"] = list(r["series"]) + more
     for r in releases:
         if (
             r["publisher"] == "Census Bureau"

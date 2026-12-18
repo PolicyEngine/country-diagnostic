@@ -76,7 +76,10 @@
     "openings_rate",
     "quits_rate",
     "layoffs_rate",
-    "v_u"
+    "v_u",
+    "hires_rate",
+    "separations_rate",
+    "private_openings_rate"
    ],
    "provisional": false,
    "source": "https://www.bls.gov/schedule/news_release/jolts.htm",
@@ -102,7 +105,20 @@
     "gdp_pc",
     "nonres_inv",
     "res_inv",
-    "ngdp"
+    "ngdp",
+    "gdp_prices",
+    "gdpurch_prices",
+    "gdp_gdi_avg",
+    "final_sales_private",
+    "final_sales_domestic",
+    "contrib_pce",
+    "contrib_inv",
+    "contrib_inventories",
+    "contrib_netx",
+    "contrib_gov",
+    "gov_real",
+    "exports_real",
+    "imports_real"
    ],
    "provisional": false,
    "source": "https://www.bea.gov/news/schedule/full",
@@ -135,7 +151,52 @@
     "lfpr_prime",
     "pter",
     "ahe",
-    "ahe_pns"
+    "ahe_pns",
+    "epop",
+    "epop_prime_men",
+    "epop_prime_women",
+    "hh_employment",
+    "full_time",
+    "avg_hours",
+    "mfg_hours",
+    "agg_hours",
+    "unemp_prime",
+    "u1",
+    "u2",
+    "u4",
+    "u5",
+    "unemp_men",
+    "unemp_women",
+    "unemp_white",
+    "unemp_hispanic",
+    "unemp_asian",
+    "unemp_teen",
+    "unemp_less_hs",
+    "unemp_hs",
+    "unemp_some_college",
+    "unemp_bachelor",
+    "unemp_mean_weeks",
+    "unemp_median_weeks",
+    "job_losers_share",
+    "job_leavers_share",
+    "reentrants_share",
+    "new_entrants_share",
+    "want_job",
+    "discouraged",
+    "awe",
+    "awe_pns",
+    "ahe_06",
+    "ahe_08",
+    "ahe_10",
+    "ahe_20",
+    "ahe_30",
+    "ahe_40",
+    "ahe_50",
+    "ahe_55",
+    "ahe_60",
+    "ahe_65",
+    "ahe_70",
+    "ahe_80"
    ],
    "provisional": false,
    "source": "https://www.bls.gov/schedule/news_release/empsit.htm",
@@ -156,7 +217,11 @@
    ],
    "series": [
     "productivity",
-    "ulc"
+    "ulc",
+    "nfb_hours",
+    "comp_per_hour",
+    "real_comp_per_hour",
+    "mfg_productivity"
    ],
    "provisional": false,
    "source": "https://www.bls.gov/schedule/news_release/prod2.htm",
@@ -218,7 +283,12 @@
     "cpi_northeast",
     "cpi_midwest",
     "cpi_south",
-    "cpi_west"
+    "cpi_west",
+    "cpi_ex_shelter",
+    "cpi_oer",
+    "cpi_food",
+    "cpi_services",
+    "cpi_services_ex_rent"
    ],
    "provisional": false,
    "source": "https://www.bls.gov/schedule/news_release/cpi.htm",
@@ -259,7 +329,10 @@
    ],
    "series": [
     "ppi_final_demand",
-    "ppi_core"
+    "ppi_core",
+    "ppi_goods",
+    "ppi_services",
+    "ppi_intermediate"
    ],
    "provisional": false,
    "source": "https://www.bls.gov/schedule/news_release/ppi.htm",
@@ -279,7 +352,9 @@
     "prices"
    ],
    "series": [
-    "import_prices"
+    "import_prices",
+    "import_ex_fuels",
+    "export_prices"
    ],
    "provisional": false,
    "source": "https://www.bls.gov/schedule/news_release/ximpim.htm",
@@ -305,7 +380,20 @@
     "gdp_pc",
     "nonres_inv",
     "res_inv",
-    "ngdp"
+    "ngdp",
+    "gdp_prices",
+    "gdpurch_prices",
+    "gdp_gdi_avg",
+    "final_sales_private",
+    "final_sales_domestic",
+    "contrib_pce",
+    "contrib_inv",
+    "contrib_inventories",
+    "contrib_netx",
+    "contrib_gov",
+    "gov_real",
+    "exports_real",
+    "imports_real"
    ],
    "provisional": false,
    "source": "https://www.bea.gov/news/schedule/full",
@@ -331,7 +419,28 @@
     "core_pce",
     "rdpi_pc",
     "saving_rate",
-    "real_pce"
+    "real_pce",
+    "market_core_pce",
+    "pce_goods",
+    "pce_services",
+    "pce_core_goods",
+    "pce_core_services",
+    "pce_supercore",
+    "pce_housing",
+    "pce_health",
+    "pce_food",
+    "pce_energy",
+    "pce_durables",
+    "pce_nondurables",
+    "pce_breadth_above_3",
+    "pce_breadth_above_4",
+    "pce_breadth_below_0",
+    "real_pi_ex_transfers",
+    "real_dpi",
+    "real_pce_goods",
+    "real_pce_services",
+    "real_pce_durables",
+    "real_pce_nondurables"
    ],
    "provisional": false,
    "source": "https://www.bea.gov/news/schedule/full",
@@ -355,7 +464,10 @@
     "openings_rate",
     "quits_rate",
     "layoffs_rate",
-    "v_u"
+    "v_u",
+    "hires_rate",
+    "separations_rate",
+    "private_openings_rate"
    ],
    "provisional": false,
    "source": "https://www.bls.gov/schedule/news_release/jolts.htm",
@@ -388,7 +500,52 @@
     "lfpr_prime",
     "pter",
     "ahe",
-    "ahe_pns"
+    "ahe_pns",
+    "epop",
+    "epop_prime_men",
+    "epop_prime_women",
+    "hh_employment",
+    "full_time",
+    "avg_hours",
+    "mfg_hours",
+    "agg_hours",
+    "unemp_prime",
+    "u1",
+    "u2",
+    "u4",
+    "u5",
+    "unemp_men",
+    "unemp_women",
+    "unemp_white",
+    "unemp_hispanic",
+    "unemp_asian",
+    "unemp_teen",
+    "unemp_less_hs",
+    "unemp_hs",
+    "unemp_some_college",
+    "unemp_bachelor",
+    "unemp_mean_weeks",
+    "unemp_median_weeks",
+    "job_losers_share",
+    "job_leavers_share",
+    "reentrants_share",
+    "new_entrants_share",
+    "want_job",
+    "discouraged",
+    "awe",
+    "awe_pns",
+    "ahe_06",
+    "ahe_08",
+    "ahe_10",
+    "ahe_20",
+    "ahe_30",
+    "ahe_40",
+    "ahe_50",
+    "ahe_55",
+    "ahe_60",
+    "ahe_65",
+    "ahe_70",
+    "ahe_80"
    ],
    "provisional": false,
    "source": "https://www.bls.gov/schedule/news_release/empsit.htm",
@@ -428,7 +585,12 @@
     "cpi_northeast",
     "cpi_midwest",
     "cpi_south",
-    "cpi_west"
+    "cpi_west",
+    "cpi_ex_shelter",
+    "cpi_oer",
+    "cpi_food",
+    "cpi_services",
+    "cpi_services_ex_rent"
    ],
    "provisional": false,
    "source": "https://www.bls.gov/schedule/news_release/cpi.htm",
@@ -490,7 +652,10 @@
    ],
    "series": [
     "ppi_final_demand",
-    "ppi_core"
+    "ppi_core",
+    "ppi_goods",
+    "ppi_services",
+    "ppi_intermediate"
    ],
    "provisional": false,
    "source": "https://www.bls.gov/schedule/news_release/ppi.htm",
@@ -510,7 +675,9 @@
     "prices"
    ],
    "series": [
-    "import_prices"
+    "import_prices",
+    "import_ex_fuels",
+    "export_prices"
    ],
    "provisional": false,
    "source": "https://www.bls.gov/schedule/news_release/ximpim.htm",
@@ -552,14 +719,15 @@
     "money_housing"
    ],
    "series": [
-    "housing_starts"
+    "housing_starts",
+    "permits",
+    "completions",
+    "under_construction"
    ],
    "provisional": false,
    "source": "https://www.census.gov/economic-indicators/calendar-listview.html",
    "id": "census-bureau-housing-starts-2027-01-20",
-   "tracked": false,
-   "note": "Not tracked (no Census API key)",
-   "alert_after_hours": null,
+   "alert_after_hours": 24,
    "status": "upcoming",
    "reflected_at": null,
    "reflected_by": null
@@ -575,7 +743,11 @@
    ],
    "series": [
     "median_weekly",
-    "real_median_weekly"
+    "real_median_weekly",
+    "weekly_p10",
+    "weekly_p25",
+    "weekly_p75",
+    "weekly_p90"
    ],
    "provisional": false,
    "source": "https://www.bls.gov/schedule/news_release/wkyeng.htm",
@@ -640,7 +812,12 @@
    ],
    "series": [
     "eci_wages",
-    "eci_comp"
+    "eci_comp",
+    "eci_private_comp",
+    "eci_benefits",
+    "eci_goods_wages",
+    "eci_services_wages",
+    "eci_state_local"
    ],
    "provisional": false,
    "source": "https://www.bls.gov/schedule/news_release/eci.htm",
@@ -651,6 +828,6 @@
    "reflected_by": null
   }
  ],
- "content_hash": "sha256:a33fdf695aed129d3c825f3945cfa80ac31f7480bbfafecc6cffe8545c9da3d1",
- "generated_at": "2026-12-18T08:15:19Z"
+ "content_hash": "sha256:3e680f97acad9638116e35fdc305a42d1c054a38d0e9b73f00a1c8e3117a3a60",
+ "generated_at": "2026-12-18T09:12:40Z"
 }

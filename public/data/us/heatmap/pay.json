@@ -44,6 +44,7 @@
   {
    "id": "earnings",
    "label": "Earnings",
+   "folded": false,
    "rows": [
     {
      "series": "ahe",
@@ -121,6 +122,7 @@
       "dataset": "CES",
       "series_id": "CES0500000003"
      },
+     "importance": 1,
      "cells": [
       {
        "period": "2025-12",
@@ -284,6 +286,7 @@
       "dataset": "CES",
       "series_id": "CES0500000008"
      },
+     "importance": 1,
      "cells": [
       {
        "period": "2025-12",
@@ -447,6 +450,7 @@
       "dataset": "ECI",
       "series_id": "CIU2020000000000I"
      },
+     "importance": 1,
      "cells": [
       {
        "period": "2025-12",
@@ -610,6 +614,7 @@
       "dataset": "ECI",
       "series_id": "CIU1010000000000I"
      },
+     "importance": 1,
      "cells": [
       {
        "period": "2025-12",
@@ -773,6 +778,7 @@
       "dataset": "CPS",
       "series_id": "LEU0252881500"
      },
+     "importance": 1,
      "cells": [
       {
        "period": "2025-12",
@@ -865,6 +871,7 @@
   {
    "id": "real_pay",
    "label": "Real pay",
+   "folded": false,
    "rows": [
     {
      "series": "real_ahe",
@@ -944,6 +951,7 @@
       "dataset": "CES Real Earnings",
       "series_id": "CES0500000013"
      },
+     "importance": 1,
      "cells": [
       {
        "period": "2025-12",
@@ -1107,6 +1115,7 @@
       "dataset": "CPS",
       "series_id": "LEU0252881600"
      },
+     "importance": 1,
      "cells": [
       {
        "period": "2025-12",
@@ -1199,6 +1208,7 @@
   {
    "id": "productivity",
    "label": "Productivity",
+   "folded": false,
    "rows": [
     {
      "series": "productivity",
@@ -1276,6 +1286,7 @@
       "dataset": "Productivity and Costs",
       "series_id": "PRS85006092"
      },
+     "importance": 1,
      "cells": [
       {
        "period": "2025-12",
@@ -1439,6 +1450,7 @@
       "dataset": "Productivity and Costs",
       "series_id": "PRS85006112"
      },
+     "importance": 1,
      "cells": [
       {
        "period": "2025-12",
@@ -1531,6 +1543,7 @@
   {
    "id": "household_income",
    "label": "Household income",
+   "folded": false,
    "rows": [
     {
      "series": "rdpi_pc",
@@ -1608,6 +1621,7 @@
       "dataset": "NIPA Table 2.6, line 39",
       "series_id": "A229RX"
      },
+     "importance": 1,
      "cells": [
       {
        "period": "2025-12",
@@ -1771,6 +1785,7 @@
       "dataset": "NIPA Table 2.6, line 35",
       "series_id": "A072RC"
      },
+     "importance": 1,
      "cells": [
       {
        "period": "2025-12",
@@ -1859,12 +1874,4639 @@
      ]
     }
    ]
+  },
+  {
+   "id": "earnings_detail",
+   "label": "Earnings detail",
+   "folded": true,
+   "rows": [
+    {
+     "series": "awe",
+     "label": "Average weekly earnings, all private employees, 12-month change",
+     "short_label": "Weekly earnings",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "pct_change_12m",
+     "transform_label": "Percentage change on a year earlier",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-11",
+      "label": null,
+      "name": "November 2026",
+      "column": "2026-11",
+      "value": 3.2732,
+      "z": 1.01
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 2.7685,
+      "sd": 0.4993,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 2.7685,
+       "sd": 0.4993,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 2.6751,
+       "sd": 0.4907,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 2.5272,
+       "sd": 0.4869,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-12-04",
+      "next_release": "2027-01-08"
+     },
+     "data_through": "2026-11",
+     "data_through_label": "November 2026",
+     "source": {
+      "publisher": "BLS",
+      "dataset": "CES",
+      "series_id": "CES0500000011"
+     },
+     "importance": 2,
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": null,
+       "value": 3.4235,
+       "z": 1.31
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": 4.2638,
+       "z": 2.99
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": 4.0036,
+       "z": 2.47
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": 3.4341,
+       "z": 1.33
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": 3.5709,
+       "z": 1.61
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": 3.6372,
+       "z": 1.74
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": 3.6855,
+       "z": 1.84
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": 3.5101,
+       "z": 1.49
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": 3.7161,
+       "z": 1.9
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": 3.8187,
+       "z": 2.1
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": null,
+       "value": 3.7786,
+       "z": 2.02
+      },
+      {
+       "period": "2026-11",
+       "source_period": "2026-11",
+       "label": null,
+       "value": 3.2732,
+       "z": 1.01
+      }
+     ]
+    },
+    {
+     "series": "awe_pns",
+     "label": "Average weekly earnings, production and nonsupervisory employees, 12-month change",
+     "short_label": "Weekly earnings (nonsupervisory)",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "pct_change_12m",
+     "transform_label": "Percentage change on a year earlier",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-11",
+      "label": null,
+      "name": "November 2026",
+      "column": "2026-11",
+      "value": 3.3662,
+      "z": 1.05
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 2.7639,
+      "sd": 0.576,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 2.7639,
+       "sd": 0.576,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 2.6438,
+       "sd": 0.5924,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 2.518,
+       "sd": 0.648,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-12-04",
+      "next_release": "2027-01-08"
+     },
+     "data_through": "2026-11",
+     "data_through_label": "November 2026",
+     "source": {
+      "publisher": "BLS",
+      "dataset": "CES",
+      "series_id": "CES0500000030"
+     },
+     "importance": 3,
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": null,
+       "value": 3.8162,
+       "z": 1.83
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": 4.3527,
+       "z": 2.76
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": 4.3405,
+       "z": 2.74
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": 3.8541,
+       "z": 1.89
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": 3.9743,
+       "z": 2.1
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": 4.1743,
+       "z": 2.45
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": 4.0322,
+       "z": 2.2
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": 3.5884,
+       "z": 1.43
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": 3.6732,
+       "z": 1.58
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": 3.729,
+       "z": 1.68
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": null,
+       "value": 3.7134,
+       "z": 1.65
+      },
+      {
+       "period": "2026-11",
+       "source_period": "2026-11",
+       "label": null,
+       "value": 3.3662,
+       "z": 1.05
+      }
+     ]
+    },
+    {
+     "series": "eci_private_comp",
+     "label": "Employment Cost Index, total compensation, private industry, 4-quarter change",
+     "short_label": "ECI private compensation",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "pct_change_4q",
+     "transform_label": "Percentage change on the same quarter a year earlier",
+     "frequency": "Q",
+     "period_convention": "quarter",
+     "coloured": true,
+     "latest": {
+      "period": "2026-Q3",
+      "label": null,
+      "name": "July to September 2026",
+      "column": "2026-09",
+      "value": 3.3539,
+      "z": 2.51
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 2.5476,
+      "sd": 0.3211,
+      "n": 16,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 2.5476,
+       "sd": 0.3211,
+       "n": 16,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 2.4593,
+       "sd": 0.3788,
+       "n": 20,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 2.2295,
+       "sd": 0.3773,
+       "n": 40,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": null,
+      "next_release": "2027-01-29"
+     },
+     "data_through": "2026-Q3",
+     "data_through_label": "July to September 2026",
+     "source": {
+      "publisher": "BLS",
+      "dataset": "ECI",
+      "series_id": "CIU2010000000000I"
+     },
+     "importance": 2,
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-Q4",
+       "label": null,
+       "value": 3.3554,
+       "z": 2.52
+      },
+      {
+       "period": "2026-01",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-02",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-Q1",
+       "label": null,
+       "value": 3.4298,
+       "z": 2.75
+      },
+      {
+       "period": "2026-04",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-05",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-Q2",
+       "label": null,
+       "value": 3.3269,
+       "z": 2.43
+      },
+      {
+       "period": "2026-07",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-08",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-Q3",
+       "label": null,
+       "value": 3.3539,
+       "z": 2.51
+      },
+      {
+       "period": "2026-10",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    },
+    {
+     "series": "eci_benefits",
+     "label": "Employment Cost Index, benefits, private industry, 4-quarter change",
+     "short_label": "ECI benefits",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "pct_change_4q",
+     "transform_label": "Percentage change on the same quarter a year earlier",
+     "frequency": "Q",
+     "period_convention": "quarter",
+     "coloured": true,
+     "latest": {
+      "period": "2026-Q3",
+      "label": null,
+      "name": "July to September 2026",
+      "column": "2026-09",
+      "value": 3.9141,
+      "z": 4.39
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 2.0989,
+      "sd": 0.4135,
+      "n": 16,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 2.0989,
+       "sd": 0.4135,
+       "n": 16,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 2.0099,
+       "sd": 0.4747,
+       "n": 20,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 2.2487,
+       "sd": 0.5937,
+       "n": 40,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": null,
+      "next_release": "2027-01-29"
+     },
+     "data_through": "2026-Q3",
+     "data_through_label": "July to September 2026",
+     "source": {
+      "publisher": "BLS",
+      "dataset": "ECI",
+      "series_id": "CIU2030000000000I"
+     },
+     "importance": 3,
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-Q4",
+       "label": null,
+       "value": 3.4169,
+       "z": 3.19
+      },
+      {
+       "period": "2026-01",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-02",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-Q1",
+       "label": null,
+       "value": 3.5505,
+       "z": 3.51
+      },
+      {
+       "period": "2026-04",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-05",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-Q2",
+       "label": null,
+       "value": 3.7794,
+       "z": 4.06
+      },
+      {
+       "period": "2026-07",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-08",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-Q3",
+       "label": null,
+       "value": 3.9141,
+       "z": 4.39
+      },
+      {
+       "period": "2026-10",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    },
+    {
+     "series": "eci_goods_wages",
+     "label": "Employment Cost Index, wages and salaries, private goods-producing industries, 4-quarter change",
+     "short_label": "ECI wages, goods",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "pct_change_4q",
+     "transform_label": "Percentage change on the same quarter a year earlier",
+     "frequency": "Q",
+     "period_convention": "quarter",
+     "coloured": true,
+     "latest": {
+      "period": "2026-Q3",
+      "label": null,
+      "name": "July to September 2026",
+      "column": "2026-09",
+      "value": 3.0845,
+      "z": 1.27
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 2.7137,
+      "sd": 0.2911,
+      "n": 16,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 2.7137,
+       "sd": 0.2911,
+       "n": 16,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 2.6488,
+       "sd": 0.2976,
+       "n": 20,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 2.171,
+       "sd": 0.5529,
+       "n": 40,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": null,
+      "next_release": "2027-01-29"
+     },
+     "data_through": "2026-Q3",
+     "data_through_label": "July to September 2026",
+     "source": {
+      "publisher": "BLS",
+      "dataset": "ECI",
+      "series_id": "CIU202G000000000I"
+     },
+     "importance": 3,
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-Q4",
+       "label": null,
+       "value": 3.7585,
+       "z": 3.59
+      },
+      {
+       "period": "2026-01",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-02",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-Q1",
+       "label": null,
+       "value": 3.1884,
+       "z": 1.63
+      },
+      {
+       "period": "2026-04",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-05",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-Q2",
+       "label": null,
+       "value": 3.3527,
+       "z": 2.2
+      },
+      {
+       "period": "2026-07",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-08",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-Q3",
+       "label": null,
+       "value": 3.0845,
+       "z": 1.27
+      },
+      {
+       "period": "2026-10",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    },
+    {
+     "series": "eci_services_wages",
+     "label": "Employment Cost Index, wages and salaries, private service-providing industries, 4-quarter change",
+     "short_label": "ECI wages, services",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "pct_change_4q",
+     "transform_label": "Percentage change on the same quarter a year earlier",
+     "frequency": "Q",
+     "period_convention": "quarter",
+     "coloured": true,
+     "latest": {
+      "period": "2026-Q3",
+      "label": null,
+      "name": "July to September 2026",
+      "column": "2026-09",
+      "value": 3.1294,
+      "z": 1.16
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 2.7251,
+      "sd": 0.3475,
+      "n": 16,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 2.7251,
+       "sd": 0.3475,
+       "n": 16,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 2.6309,
+       "sd": 0.3972,
+       "n": 20,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 2.2288,
+       "sd": 0.5116,
+       "n": 40,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": null,
+      "next_release": "2027-01-29"
+     },
+     "data_through": "2026-Q3",
+     "data_through_label": "July to September 2026",
+     "source": {
+      "publisher": "BLS",
+      "dataset": "ECI",
+      "series_id": "CIU202S000000000I"
+     },
+     "importance": 3,
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-Q4",
+       "label": null,
+       "value": 3.2971,
+       "z": 1.65
+      },
+      {
+       "period": "2026-01",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-02",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-Q1",
+       "label": null,
+       "value": 3.3855,
+       "z": 1.9
+      },
+      {
+       "period": "2026-04",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-05",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-Q2",
+       "label": null,
+       "value": 3.0941,
+       "z": 1.06
+      },
+      {
+       "period": "2026-07",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-08",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-Q3",
+       "label": null,
+       "value": 3.1294,
+       "z": 1.16
+      },
+      {
+       "period": "2026-10",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    },
+    {
+     "series": "eci_state_local",
+     "label": "Employment Cost Index, total compensation, state and local government, 4-quarter change",
+     "short_label": "ECI state and local",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "pct_change_4q",
+     "transform_label": "Percentage change on the same quarter a year earlier",
+     "frequency": "Q",
+     "period_convention": "quarter",
+     "coloured": true,
+     "latest": {
+      "period": "2026-Q3",
+      "label": null,
+      "name": "July to September 2026",
+      "column": "2026-09",
+      "value": 3.4599,
+      "z": 3.35
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 2.5857,
+      "sd": 0.2609,
+      "n": 16,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 2.5857,
+       "sd": 0.2609,
+       "n": 16,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 2.5211,
+       "sd": 0.2744,
+       "n": 20,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 2.1466,
+       "sd": 0.4472,
+       "n": 40,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": null,
+      "next_release": "2027-01-29"
+     },
+     "data_through": "2026-Q3",
+     "data_through_label": "July to September 2026",
+     "source": {
+      "publisher": "BLS",
+      "dataset": "ECI",
+      "series_id": "CIU3010000000000I"
+     },
+     "importance": 3,
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-Q4",
+       "label": null,
+       "value": 3.388,
+       "z": 3.08
+      },
+      {
+       "period": "2026-01",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-02",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-Q1",
+       "label": null,
+       "value": 3.5198,
+       "z": 3.58
+      },
+      {
+       "period": "2026-04",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-05",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-Q2",
+       "label": null,
+       "value": 3.6402,
+       "z": 4.04
+      },
+      {
+       "period": "2026-07",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-08",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-Q3",
+       "label": null,
+       "value": 3.4599,
+       "z": 3.35
+      },
+      {
+       "period": "2026-10",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "compensation",
+   "label": "Compensation",
+   "folded": true,
+   "rows": [
+    {
+     "series": "comp_per_hour",
+     "label": "Hourly compensation, nonfarm business sector, quarter on quarter at an annual rate",
+     "short_label": "Compensation per hour",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "Q",
+     "period_convention": "quarter",
+     "coloured": true,
+     "latest": {
+      "period": "2026-Q3",
+      "label": null,
+      "name": "July to September 2026",
+      "column": "2026-09",
+      "value": 2.8,
+      "z": -0.16
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 3.2437,
+      "sd": 2.7215,
+      "n": 16,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 3.2437,
+       "sd": 2.7215,
+       "n": 16,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 3.095,
+       "sd": 2.6138,
+       "n": 20,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 2.5625,
+       "sd": 3.8689,
+       "n": 40,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-12-08",
+      "next_release": null
+     },
+     "data_through": "2026-Q3",
+     "data_through_label": "July to September 2026",
+     "source": {
+      "publisher": "BLS",
+      "dataset": "Productivity and Costs",
+      "series_id": "PRS85006102"
+     },
+     "importance": 2,
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-Q4",
+       "label": null,
+       "value": 6.0,
+       "z": 1.01
+      },
+      {
+       "period": "2026-01",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-02",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-Q1",
+       "label": null,
+       "value": 5.1,
+       "z": 0.68
+      },
+      {
+       "period": "2026-04",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-05",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-Q2",
+       "label": null,
+       "value": 3.0,
+       "z": -0.09
+      },
+      {
+       "period": "2026-07",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-08",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-Q3",
+       "label": null,
+       "value": 2.8,
+       "z": -0.16
+      },
+      {
+       "period": "2026-10",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    },
+    {
+     "series": "real_comp_per_hour",
+     "label": "Real hourly compensation (deflated by consumer prices), nonfarm business sector, quarter on quarter at an annual rate",
+     "short_label": "Real compensation per hour",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "Q",
+     "period_convention": "quarter",
+     "coloured": true,
+     "latest": {
+      "period": "2026-Q3",
+      "label": null,
+      "name": "July to September 2026",
+      "column": "2026-09",
+      "value": 1.0,
+      "z": -0.06
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 1.1562,
+      "sd": 2.7626,
+      "n": 16,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 1.1562,
+       "sd": 2.7626,
+       "n": 16,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 1.34,
+       "sd": 2.8728,
+       "n": 20,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 0.79,
+       "sd": 3.977,
+       "n": 40,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-12-08",
+      "next_release": null
+     },
+     "data_through": "2026-Q3",
+     "data_through_label": "July to September 2026",
+     "source": {
+      "publisher": "BLS",
+      "dataset": "Productivity and Costs",
+      "series_id": "PRS85006152"
+     },
+     "importance": 2,
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-Q4",
+       "label": null,
+       "value": 3.4,
+       "z": 0.81
+      },
+      {
+       "period": "2026-01",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-02",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-Q1",
+       "label": null,
+       "value": 1.5,
+       "z": 0.12
+      },
+      {
+       "period": "2026-04",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-05",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-Q2",
+       "label": null,
+       "value": -2.9,
+       "z": -1.47
+      },
+      {
+       "period": "2026-07",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-08",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-Q3",
+       "label": null,
+       "value": 1.0,
+       "z": -0.06
+      },
+      {
+       "period": "2026-10",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    },
+    {
+     "series": "mfg_productivity",
+     "label": "Labor productivity, manufacturing, quarter on quarter at an annual rate",
+     "short_label": "Manufacturing productivity",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "Q",
+     "period_convention": "quarter",
+     "coloured": true,
+     "latest": {
+      "period": "2026-Q3",
+      "label": null,
+      "name": "July to September 2026",
+      "column": "2026-09",
+      "value": -0.5,
+      "z": 0.1
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": -0.7562,
+      "sd": 2.5851,
+      "n": 16,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": -0.7562,
+       "sd": 2.5851,
+       "n": 16,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": -0.85,
+       "sd": 2.3818,
+       "n": 20,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": -0.155,
+       "sd": 2.8478,
+       "n": 40,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-12-08",
+      "next_release": null
+     },
+     "data_through": "2026-Q3",
+     "data_through_label": "July to September 2026",
+     "source": {
+      "publisher": "BLS",
+      "dataset": "Productivity and Costs",
+      "series_id": "PRS30006092"
+     },
+     "importance": 3,
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-Q4",
+       "label": null,
+       "value": -3.4,
+       "z": -1.02
+      },
+      {
+       "period": "2026-01",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-02",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-Q1",
+       "label": null,
+       "value": 1.8,
+       "z": 0.99
+      },
+      {
+       "period": "2026-04",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-05",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-Q2",
+       "label": null,
+       "value": 2.0,
+       "z": 1.07
+      },
+      {
+       "period": "2026-07",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-08",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-Q3",
+       "label": null,
+       "value": -0.5,
+       "z": 0.1
+      },
+      {
+       "period": "2026-10",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pay_distribution",
+   "label": "Pay distribution",
+   "folded": true,
+   "rows": [
+    {
+     "series": "weekly_p10",
+     "label": "Usual weekly earnings, first decile (10th percentile), full-time wage and salary workers, 4-quarter change",
+     "short_label": "Bottom tenth",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "pct_change_4q",
+     "transform_label": "Percentage change on the same quarter a year earlier",
+     "frequency": "Q",
+     "period_convention": "quarter",
+     "coloured": true,
+     "latest": {
+      "period": "2026-Q3",
+      "label": null,
+      "name": "July to September 2026",
+      "column": "2026-09",
+      "value": 2.9221,
+      "z": -1.03
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 4.3092,
+      "sd": 1.344,
+      "n": 16,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 4.3092,
+       "sd": 1.344,
+       "n": 16,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 3.8044,
+       "sd": 1.6724,
+       "n": 20,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 2.6891,
+       "sd": 1.9059,
+       "n": 40,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": null,
+      "next_release": "2027-01-20"
+     },
+     "data_through": "2026-Q3",
+     "data_through_label": "July to September 2026",
+     "source": {
+      "publisher": "BLS",
+      "dataset": "CPS",
+      "series_id": "LEU0252911200"
+     },
+     "importance": 2,
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-01",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-02",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-Q1",
+       "label": null,
+       "value": 0.6462,
+       "z": -2.73
+      },
+      {
+       "period": "2026-04",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-05",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-Q2",
+       "label": null,
+       "value": 4.3902,
+       "z": 0.06
+      },
+      {
+       "period": "2026-07",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-08",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-Q3",
+       "label": null,
+       "value": 2.9221,
+       "z": -1.03
+      },
+      {
+       "period": "2026-10",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    },
+    {
+     "series": "weekly_p25",
+     "label": "Usual weekly earnings, first quartile (25th percentile), full-time wage and salary workers, 4-quarter change",
+     "short_label": "Bottom quarter",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "pct_change_4q",
+     "transform_label": "Percentage change on the same quarter a year earlier",
+     "frequency": "Q",
+     "period_convention": "quarter",
+     "coloured": true,
+     "latest": {
+      "period": "2026-Q3",
+      "label": null,
+      "name": "July to September 2026",
+      "column": "2026-09",
+      "value": 3.7897,
+      "z": -0.04
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 3.8361,
+      "sd": 1.0634,
+      "n": 16,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 3.8361,
+       "sd": 1.0634,
+       "n": 16,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 3.4068,
+       "sd": 1.4317,
+       "n": 20,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 2.2328,
+       "sd": 1.6513,
+       "n": 40,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": null,
+      "next_release": "2027-01-20"
+     },
+     "data_through": "2026-Q3",
+     "data_through_label": "July to September 2026",
+     "source": {
+      "publisher": "BLS",
+      "dataset": "CPS",
+      "series_id": "LEU0252911300"
+     },
+     "importance": 3,
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-01",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-02",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-Q1",
+       "label": null,
+       "value": 2.9484,
+       "z": -0.83
+      },
+      {
+       "period": "2026-04",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-05",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-Q2",
+       "label": null,
+       "value": 5.4591,
+       "z": 1.53
+      },
+      {
+       "period": "2026-07",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-08",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-Q3",
+       "label": null,
+       "value": 3.7897,
+       "z": -0.04
+      },
+      {
+       "period": "2026-10",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    },
+    {
+     "series": "weekly_p75",
+     "label": "Usual weekly earnings, third quartile (75th percentile), full-time wage and salary workers, 4-quarter change",
+     "short_label": "Top quarter",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "pct_change_4q",
+     "transform_label": "Percentage change on the same quarter a year earlier",
+     "frequency": "Q",
+     "period_convention": "quarter",
+     "coloured": true,
+     "latest": {
+      "period": "2026-Q3",
+      "label": null,
+      "name": "July to September 2026",
+      "column": "2026-09",
+      "value": 0.5269,
+      "z": -2.41
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 3.1345,
+      "sd": 1.0809,
+      "n": 16,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 3.1345,
+       "sd": 1.0809,
+       "n": 16,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 3.1387,
+       "sd": 1.1692,
+       "n": 20,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 2.4456,
+       "sd": 1.2738,
+       "n": 40,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": null,
+      "next_release": "2027-01-20"
+     },
+     "data_through": "2026-Q3",
+     "data_through_label": "July to September 2026",
+     "source": {
+      "publisher": "BLS",
+      "dataset": "CPS",
+      "series_id": "LEU0252911400"
+     },
+     "importance": 3,
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-01",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-02",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-Q1",
+       "label": null,
+       "value": 0.8443,
+       "z": -2.12
+      },
+      {
+       "period": "2026-04",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-05",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-Q2",
+       "label": null,
+       "value": 1.4838,
+       "z": -1.53
+      },
+      {
+       "period": "2026-07",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-08",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-Q3",
+       "label": null,
+       "value": 0.5269,
+       "z": -2.41
+      },
+      {
+       "period": "2026-10",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    },
+    {
+     "series": "weekly_p90",
+     "label": "Usual weekly earnings, ninth decile (90th percentile), full-time wage and salary workers, 4-quarter change",
+     "short_label": "Top tenth",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "pct_change_4q",
+     "transform_label": "Percentage change on the same quarter a year earlier",
+     "frequency": "Q",
+     "period_convention": "quarter",
+     "coloured": true,
+     "latest": {
+      "period": "2026-Q3",
+      "label": null,
+      "name": "July to September 2026",
+      "column": "2026-09",
+      "value": 0.5512,
+      "z": -1.86
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 4.0328,
+      "sd": 1.8741,
+      "n": 16,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 4.0328,
+       "sd": 1.8741,
+       "n": 16,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 3.6866,
+       "sd": 1.9081,
+       "n": 20,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 2.7008,
+       "sd": 2.0532,
+       "n": 40,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": null,
+      "next_release": "2027-01-20"
+     },
+     "data_through": "2026-Q3",
+     "data_through_label": "July to September 2026",
+     "source": {
+      "publisher": "BLS",
+      "dataset": "CPS",
+      "series_id": "LEU0252911500"
+     },
+     "importance": 2,
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-01",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-02",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-Q1",
+       "label": null,
+       "value": 0.5508,
+       "z": -1.86
+      },
+      {
+       "period": "2026-04",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-05",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-Q2",
+       "label": null,
+       "value": 0.7928,
+       "z": -1.73
+      },
+      {
+       "period": "2026-07",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-08",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-Q3",
+       "label": null,
+       "value": 0.5512,
+       "z": -1.86
+      },
+      {
+       "period": "2026-10",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pay_by_industry",
+   "label": "Pay by industry",
+   "folded": true,
+   "rows": [
+    {
+     "series": "ahe_06",
+     "label": "Average hourly earnings, all employees, goods-producing, 12-month change",
+     "short_label": "Goods-producing",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "pct_change_12m",
+     "transform_label": "Percentage change on a year earlier",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-11",
+      "label": null,
+      "name": "November 2026",
+      "column": "2026-11",
+      "value": 4.0784,
+      "z": 5.44
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 2.5763,
+      "sd": 0.2759,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 2.5763,
+       "sd": 0.2759,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 2.4463,
+       "sd": 0.3896,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 2.0042,
+       "sd": 0.628,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-12-04",
+      "next_release": "2027-01-08"
+     },
+     "data_through": "2026-11",
+     "data_through_label": "November 2026",
+     "source": {
+      "publisher": "BLS",
+      "dataset": "CES",
+      "series_id": "CES0600000003"
+     },
+     "importance": 2,
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": null,
+       "value": 4.1243,
+       "z": 5.61
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": 3.9967,
+       "z": 5.15
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": 4.1758,
+       "z": 5.8
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": 3.9024,
+       "z": 4.81
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": 4.3136,
+       "z": 6.3
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": 4.1858,
+       "z": 5.83
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": 4.1207,
+       "z": 5.6
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": 4.0805,
+       "z": 5.45
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": 3.9583,
+       "z": 5.01
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": 3.9498,
+       "z": 4.98
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": null,
+       "value": 4.2254,
+       "z": 5.98
+      },
+      {
+       "period": "2026-11",
+       "source_period": "2026-11",
+       "label": null,
+       "value": 4.0784,
+       "z": 5.44
+      }
+     ]
+    },
+    {
+     "series": "ahe_08",
+     "label": "Average hourly earnings, all employees, private service-providing, 12-month change",
+     "short_label": "Private service-providing",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "pct_change_12m",
+     "transform_label": "Percentage change on a year earlier",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-11",
+      "label": null,
+      "name": "November 2026",
+      "column": "2026-11",
+      "value": 2.7152,
+      "z": -0.49
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 2.9324,
+      "sd": 0.4431,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 2.9324,
+       "sd": 0.4431,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 2.8148,
+       "sd": 0.465,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 2.4582,
+       "sd": 0.4965,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-12-04",
+      "next_release": "2027-01-08"
+     },
+     "data_through": "2026-11",
+     "data_through_label": "November 2026",
+     "source": {
+      "publisher": "BLS",
+      "dataset": "CES",
+      "series_id": "CES0800000003"
+     },
+     "importance": 2,
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": null,
+       "value": 3.6589,
+       "z": 1.64
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": 3.5874,
+       "z": 1.48
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": 3.5774,
+       "z": 1.46
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": 3.312,
+       "z": 0.86
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": 3.4214,
+       "z": 1.1
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": 3.1293,
+       "z": 0.44
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": 3.2338,
+       "z": 0.68
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": 3.0028,
+       "z": 0.16
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": 2.9081,
+       "z": -0.05
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": 3.0112,
+       "z": 0.18
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": null,
+       "value": 2.9171,
+       "z": -0.03
+      },
+      {
+       "period": "2026-11",
+       "source_period": "2026-11",
+       "label": null,
+       "value": 2.7152,
+       "z": -0.49
+      }
+     ]
+    },
+    {
+     "series": "ahe_10",
+     "label": "Average hourly earnings, all employees, mining and logging, 12-month change",
+     "short_label": "Mining and logging",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "pct_change_12m",
+     "transform_label": "Percentage change on a year earlier",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-11",
+      "label": null,
+      "name": "November 2026",
+      "column": "2026-11",
+      "value": 4.4717,
+      "z": 1.47
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 2.0273,
+      "sd": 1.6657,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 2.0273,
+       "sd": 1.6657,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 1.8554,
+       "sd": 1.6027,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 2.165,
+       "sd": 1.7108,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-12-04",
+      "next_release": "2027-01-08"
+     },
+     "data_through": "2026-11",
+     "data_through_label": "November 2026",
+     "source": {
+      "publisher": "BLS",
+      "dataset": "CES",
+      "series_id": "CES1000000003"
+     },
+     "importance": 3,
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": null,
+       "value": 2.0572,
+       "z": 0.02
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": 1.5457,
+       "z": -0.29
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": 1.5208,
+       "z": -0.3
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": 2.467,
+       "z": 0.26
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": 3.635,
+       "z": 0.97
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": 3.7313,
+       "z": 1.02
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": 4.3511,
+       "z": 1.4
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": 4.24,
+       "z": 1.33
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": 3.6597,
+       "z": 0.98
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": 4.7619,
+       "z": 1.64
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": null,
+       "value": 4.2569,
+       "z": 1.34
+      },
+      {
+       "period": "2026-11",
+       "source_period": "2026-11",
+       "label": null,
+       "value": 4.4717,
+       "z": 1.47
+      }
+     ]
+    },
+    {
+     "series": "ahe_20",
+     "label": "Average hourly earnings, all employees, construction, 12-month change",
+     "short_label": "Construction",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "pct_change_12m",
+     "transform_label": "Percentage change on a year earlier",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-11",
+      "label": null,
+      "name": "November 2026",
+      "column": "2026-11",
+      "value": 4.5692,
+      "z": 3.4
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 2.9688,
+      "sd": 0.4703,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 2.9688,
+       "sd": 0.4703,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 2.8739,
+       "sd": 0.4965,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 2.1662,
+       "sd": 0.8889,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-12-04",
+      "next_release": "2027-01-08"
+     },
+     "data_through": "2026-11",
+     "data_through_label": "November 2026",
+     "source": {
+      "publisher": "BLS",
+      "dataset": "CES",
+      "series_id": "CES2000000003"
+     },
+     "importance": 3,
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": null,
+       "value": 3.8521,
+       "z": 1.88
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": 3.7369,
+       "z": 1.63
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": 3.9857,
+       "z": 2.16
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": 4.3345,
+       "z": 2.9
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": 4.2715,
+       "z": 2.77
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": 4.4084,
+       "z": 3.06
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": 4.3391,
+       "z": 2.91
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": 4.4047,
+       "z": 3.05
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": 4.1521,
+       "z": 2.52
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": 3.999,
+       "z": 2.19
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": null,
+       "value": 4.5341,
+       "z": 3.33
+      },
+      {
+       "period": "2026-11",
+       "source_period": "2026-11",
+       "label": null,
+       "value": 4.5692,
+       "z": 3.4
+      }
+     ]
+    },
+    {
+     "series": "ahe_30",
+     "label": "Average hourly earnings, all employees, manufacturing, 12-month change",
+     "short_label": "Manufacturing",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "pct_change_12m",
+     "transform_label": "Percentage change on a year earlier",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-11",
+      "label": null,
+      "name": "November 2026",
+      "column": "2026-11",
+      "value": 3.7233,
+      "z": 2.41
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 2.3388,
+      "sd": 0.5753,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 2.3388,
+       "sd": 0.5753,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 2.2258,
+       "sd": 0.5935,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 1.8533,
+       "sd": 0.6747,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-12-04",
+      "next_release": "2027-01-08"
+     },
+     "data_through": "2026-11",
+     "data_through_label": "November 2026",
+     "source": {
+      "publisher": "BLS",
+      "dataset": "CES",
+      "series_id": "CES3000000003"
+     },
+     "importance": 3,
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": null,
+       "value": 4.3981,
+       "z": 3.58
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": 4.2327,
+       "z": 3.29
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": 4.3291,
+       "z": 3.46
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": 3.6312,
+       "z": 2.25
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": 4.2983,
+       "z": 3.41
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": 3.9649,
+       "z": 2.83
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": 3.9016,
+       "z": 2.72
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": 3.7454,
+       "z": 2.44
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": 3.7943,
+       "z": 2.53
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": 3.8375,
+       "z": 2.61
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": null,
+       "value": 3.9587,
+       "z": 2.82
+      },
+      {
+       "period": "2026-11",
+       "source_period": "2026-11",
+       "label": null,
+       "value": 3.7233,
+       "z": 2.41
+      }
+     ]
+    },
+    {
+     "series": "ahe_40",
+     "label": "Average hourly earnings, all employees, trade, transportation and utilities, 12-month change",
+     "short_label": "Trade, transportation and utilities",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "pct_change_12m",
+     "transform_label": "Percentage change on a year earlier",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-11",
+      "label": null,
+      "name": "November 2026",
+      "column": "2026-11",
+      "value": 2.446,
+      "z": -0.34
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 2.7118,
+      "sd": 0.7858,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 2.7118,
+       "sd": 0.7858,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 2.5631,
+       "sd": 0.7781,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 2.3045,
+       "sd": 0.6662,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-12-04",
+      "next_release": "2027-01-08"
+     },
+     "data_through": "2026-11",
+     "data_through_label": "November 2026",
+     "source": {
+      "publisher": "BLS",
+      "dataset": "CES",
+      "series_id": "CES4000000003"
+     },
+     "importance": 3,
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": null,
+       "value": 4.1241,
+       "z": 1.8
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": 4.1407,
+       "z": 1.82
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": 4.0328,
+       "z": 1.68
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": 3.7496,
+       "z": 1.32
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": 3.6109,
+       "z": 1.14
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": 3.3744,
+       "z": 0.84
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": 3.5645,
+       "z": 1.09
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": 3.1935,
+       "z": 0.61
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": 3.119,
+       "z": 0.52
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": 2.9497,
+       "z": 0.3
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": null,
+       "value": 2.8745,
+       "z": 0.21
+      },
+      {
+       "period": "2026-11",
+       "source_period": "2026-11",
+       "label": null,
+       "value": 2.446,
+       "z": -0.34
+      }
+     ]
+    },
+    {
+     "series": "ahe_50",
+     "label": "Average hourly earnings, all employees, information, 12-month change",
+     "short_label": "Information",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "pct_change_12m",
+     "transform_label": "Percentage change on a year earlier",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-11",
+      "label": null,
+      "name": "November 2026",
+      "column": "2026-11",
+      "value": 3.9656,
+      "z": -0.65
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 4.7123,
+      "sd": 1.151,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 4.7123,
+       "sd": 1.151,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 4.3964,
+       "sd": 1.2394,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 3.6987,
+       "sd": 1.5444,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-12-04",
+      "next_release": "2027-01-08"
+     },
+     "data_through": "2026-11",
+     "data_through_label": "November 2026",
+     "source": {
+      "publisher": "BLS",
+      "dataset": "CES",
+      "series_id": "CES5000000003"
+     },
+     "importance": 3,
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": null,
+       "value": 5.1092,
+       "z": 0.34
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": 4.6354,
+       "z": -0.07
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": 5.1014,
+       "z": 0.34
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": 5.4216,
+       "z": 0.62
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": 5.6143,
+       "z": 0.78
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": 5.3135,
+       "z": 0.52
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": 5.3864,
+       "z": 0.59
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": 5.8902,
+       "z": 1.02
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": 5.2113,
+       "z": 0.43
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": 5.409,
+       "z": 0.61
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": null,
+       "value": 4.4678,
+       "z": -0.21
+      },
+      {
+       "period": "2026-11",
+       "source_period": "2026-11",
+       "label": null,
+       "value": 3.9656,
+       "z": -0.65
+      }
+     ]
+    },
+    {
+     "series": "ahe_55",
+     "label": "Average hourly earnings, all employees, financial activities, 12-month change",
+     "short_label": "Financial activities",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "pct_change_12m",
+     "transform_label": "Percentage change on a year earlier",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-11",
+      "label": null,
+      "name": "November 2026",
+      "column": "2026-11",
+      "value": 3.1405,
+      "z": -0.21
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 3.3372,
+      "sd": 0.9452,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 3.3372,
+       "sd": 0.9452,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 3.1725,
+       "sd": 0.9123,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 3.085,
+       "sd": 0.9754,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-12-04",
+      "next_release": "2027-01-08"
+     },
+     "data_through": "2026-11",
+     "data_through_label": "November 2026",
+     "source": {
+      "publisher": "BLS",
+      "dataset": "CES",
+      "series_id": "CES5500000003"
+     },
+     "importance": 3,
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": null,
+       "value": 4.0887,
+       "z": 0.8
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": 4.2462,
+       "z": 0.96
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": 4.0581,
+       "z": 0.76
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": 3.7784,
+       "z": 0.47
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": 3.8779,
+       "z": 0.57
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": 3.7513,
+       "z": 0.44
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": 4.3405,
+       "z": 1.06
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": 3.91,
+       "z": 0.61
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": 4.1885,
+       "z": 0.9
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": 3.6512,
+       "z": 0.33
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": null,
+       "value": 3.3001,
+       "z": -0.04
+      },
+      {
+       "period": "2026-11",
+       "source_period": "2026-11",
+       "label": null,
+       "value": 3.1405,
+       "z": -0.21
+      }
+     ]
+    },
+    {
+     "series": "ahe_60",
+     "label": "Average hourly earnings, all employees, professional and business services, 12-month change",
+     "short_label": "Professional and business services",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "pct_change_12m",
+     "transform_label": "Percentage change on a year earlier",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-11",
+      "label": null,
+      "name": "November 2026",
+      "column": "2026-11",
+      "value": 2.9163,
+      "z": 0.13
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 2.851,
+      "sd": 0.499,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 2.851,
+       "sd": 0.499,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 2.8338,
+       "sd": 0.4523,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 2.2292,
+       "sd": 0.8024,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-12-04",
+      "next_release": "2027-01-08"
+     },
+     "data_through": "2026-11",
+     "data_through_label": "November 2026",
+     "source": {
+      "publisher": "BLS",
+      "dataset": "CES",
+      "series_id": "CES6000000003"
+     },
+     "importance": 3,
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": null,
+       "value": 3.8097,
+       "z": 1.92
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": 3.708,
+       "z": 1.72
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": 3.8347,
+       "z": 1.97
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": 3.6867,
+       "z": 1.67
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": 3.7706,
+       "z": 1.84
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": 3.5455,
+       "z": 1.39
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": 3.2119,
+       "z": 0.72
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": 2.8829,
+       "z": 0.06
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": 2.7118,
+       "z": -0.28
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": 3.0174,
+       "z": 0.33
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": null,
+       "value": 2.8062,
+       "z": -0.09
+      },
+      {
+       "period": "2026-11",
+       "source_period": "2026-11",
+       "label": null,
+       "value": 2.9163,
+       "z": 0.13
+      }
+     ]
+    },
+    {
+     "series": "ahe_65",
+     "label": "Average hourly earnings, all employees, private education and health services, 12-month change",
+     "short_label": "Private education and health services",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "pct_change_12m",
+     "transform_label": "Percentage change on a year earlier",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-11",
+      "label": null,
+      "name": "November 2026",
+      "column": "2026-11",
+      "value": 2.2702,
+      "z": -0.04
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 2.2827,
+      "sd": 0.3476,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 2.2827,
+       "sd": 0.3476,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 2.2468,
+       "sd": 0.3321,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 2.2528,
+       "sd": 0.5671,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-12-04",
+      "next_release": "2027-01-08"
+     },
+     "data_through": "2026-11",
+     "data_through_label": "November 2026",
+     "source": {
+      "publisher": "BLS",
+      "dataset": "CES",
+      "series_id": "CES6500000003"
+     },
+     "importance": 3,
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": null,
+       "value": 2.6849,
+       "z": 1.16
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": 2.7881,
+       "z": 1.45
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": 2.7234,
+       "z": 1.27
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": 2.3769,
+       "z": 0.27
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": 2.5474,
+       "z": 0.76
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": 2.0563,
+       "z": -0.65
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": 2.1414,
+       "z": -0.41
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": 2.0236,
+       "z": -0.75
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": 1.9301,
+       "z": -1.01
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": 2.7178,
+       "z": 1.25
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": null,
+       "value": 2.42,
+       "z": 0.39
+      },
+      {
+       "period": "2026-11",
+       "source_period": "2026-11",
+       "label": null,
+       "value": 2.2702,
+       "z": -0.04
+      }
+     ]
+    },
+    {
+     "series": "ahe_70",
+     "label": "Average hourly earnings, all employees, leisure and hospitality, 12-month change",
+     "short_label": "Leisure and hospitality",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "pct_change_12m",
+     "transform_label": "Percentage change on a year earlier",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-11",
+      "label": null,
+      "name": "November 2026",
+      "column": "2026-11",
+      "value": 3.4096,
+      "z": -0.52
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 3.6988,
+      "sd": 0.554,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 3.6988,
+       "sd": 0.554,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 3.5493,
+       "sd": 0.6076,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 2.4794,
+       "sd": 1.3474,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-12-04",
+      "next_release": "2027-01-08"
+     },
+     "data_through": "2026-11",
+     "data_through_label": "November 2026",
+     "source": {
+      "publisher": "BLS",
+      "dataset": "CES",
+      "series_id": "CES7000000003"
+     },
+     "importance": 3,
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": null,
+       "value": 3.7021,
+       "z": 0.01
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": 3.5556,
+       "z": -0.26
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": 3.6315,
+       "z": -0.12
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": 3.2556,
+       "z": -0.8
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": 3.658,
+       "z": -0.07
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": 4.0123,
+       "z": 0.57
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": 4.0457,
+       "z": 0.63
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": 3.6826,
+       "z": -0.03
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": 3.5777,
+       "z": -0.22
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": 3.6522,
+       "z": -0.08
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": null,
+       "value": 3.9548,
+       "z": 0.46
+      },
+      {
+       "period": "2026-11",
+       "source_period": "2026-11",
+       "label": null,
+       "value": 3.4096,
+       "z": -0.52
+      }
+     ]
+    },
+    {
+     "series": "ahe_80",
+     "label": "Average hourly earnings, all employees, other services, 12-month change",
+     "short_label": "Other services",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "pct_change_12m",
+     "transform_label": "Percentage change on a year earlier",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-11",
+      "label": null,
+      "name": "November 2026",
+      "column": "2026-11",
+      "value": 2.9789,
+      "z": 0.15
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 2.9218,
+      "sd": 0.382,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 2.9218,
+       "sd": 0.382,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 2.8034,
+       "sd": 0.4282,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 2.5168,
+       "sd": 0.6161,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-12-04",
+      "next_release": "2027-01-08"
+     },
+     "data_through": "2026-11",
+     "data_through_label": "November 2026",
+     "source": {
+      "publisher": "BLS",
+      "dataset": "CES",
+      "series_id": "CES8000000003"
+     },
+     "importance": 3,
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": null,
+       "value": 4.1409,
+       "z": 3.19
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": 3.5901,
+       "z": 1.75
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": 3.7366,
+       "z": 2.13
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": 3.1863,
+       "z": 0.69
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": 3.1785,
+       "z": 0.67
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": 3.2258,
+       "z": 0.8
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": 3.2434,
+       "z": 0.84
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": 3.0834,
+       "z": 0.42
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": 2.9783,
+       "z": 0.15
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": 2.9985,
+       "z": 0.2
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": null,
+       "value": 2.928,
+       "z": 0.02
+      },
+      {
+       "period": "2026-11",
+       "source_period": "2026-11",
+       "label": null,
+       "value": 2.9789,
+       "z": 0.15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "income_detail",
+   "label": "Income detail",
+   "folded": true,
+   "rows": [
+    {
+     "series": "real_pi_ex_transfers",
+     "label": "Real personal income excluding current transfer receipts (chained 2017 dollars), 12-month change",
+     "short_label": "Real income ex transfers",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "pct_change_12m",
+     "transform_label": "Percentage change on a year earlier",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-10",
+      "label": null,
+      "name": "October 2026",
+      "column": "2026-10",
+      "value": 0.7978,
+      "z": -2.07
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 2.8436,
+      "sd": 0.9905,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 2.8436,
+       "sd": 0.9905,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 3.1309,
+       "sd": 1.1295,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 2.8159,
+       "sd": 1.8874,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": null,
+      "next_release": "2026-12-23"
+     },
+     "data_through": "2026-10",
+     "data_through_label": "October 2026",
+     "source": {
+      "publisher": "BEA",
+      "dataset": "NIPA Table 2.6, line 36",
+      "series_id": "W875RX"
+     },
+     "importance": 2,
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": null,
+       "value": 1.1354,
+       "z": -1.72
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": 1.3338,
+       "z": -1.52
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": 1.2643,
+       "z": -1.59
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": 0.8102,
+       "z": -2.05
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": 0.1554,
+       "z": -2.71
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": 0.6148,
+       "z": -2.25
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": 0.9797,
+       "z": -1.88
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": 0.8061,
+       "z": -2.06
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": 0.7786,
+       "z": -2.08
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": 0.4708,
+       "z": -2.4
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": null,
+       "value": 0.7978,
+       "z": -2.07
+      },
+      {
+       "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    },
+    {
+     "series": "real_dpi",
+     "label": "Real disposable personal income (chained 2017 dollars), 12-month change",
+     "short_label": "Real disposable income",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "pct_change_12m",
+     "transform_label": "Percentage change on a year earlier",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-10",
+      "label": null,
+      "name": "October 2026",
+      "column": "2026-10",
+      "value": 1.6069,
+      "z": -1.54
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 2.9423,
+      "sd": 0.866,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 2.9423,
+       "sd": 0.866,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 3.1406,
+       "sd": 0.9543,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 2.4532,
+       "sd": 1.7281,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": null,
+      "next_release": "2026-12-23"
+     },
+     "data_through": "2026-10",
+     "data_through_label": "October 2026",
+     "source": {
+      "publisher": "BEA",
+      "dataset": "NIPA Table 2.6, line 37",
+      "series_id": "A067RX"
+     },
+     "importance": 3,
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": null,
+       "value": 1.3621,
+       "z": -1.82
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": 2.0438,
+       "z": -1.04
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": 1.8236,
+       "z": -1.29
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": 1.2647,
+       "z": -1.94
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": 0.1713,
+       "z": -3.2
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": 1.121,
+       "z": -2.1
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": 1.3639,
+       "z": -1.82
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": 1.3759,
+       "z": -1.81
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": 1.2518,
+       "z": -1.95
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": 0.9606,
+       "z": -2.29
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": null,
+       "value": 1.6069,
+       "z": -1.54
+      },
+      {
+       "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    }
+   ]
   }
  ],
  "omitted_groups": [],
  "not_yet_available": [],
  "data_through": "July to September 2026",
  "data_through_period": "2026-Q3",
- "content_hash": "sha256:b490b106d1e24f95fed23a51501131921b9957a324c41be6f03b6273a07953bb",
- "generated_at": "2026-12-18T08:16:54Z"
+ "content_hash": "sha256:1d26a3c88027acb16302617fe1c2dce9407f87b866de02443f4117b86047389a",
+ "generated_at": "2026-12-18T09:12:02Z"
 }

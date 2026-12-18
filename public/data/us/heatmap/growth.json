@@ -27,7 +27,6 @@
   }
  },
  "columns": [
-  "2025-12",
   "2026-01",
   "2026-02",
   "2026-03",
@@ -38,12 +37,14 @@
   "2026-08",
   "2026-09",
   "2026-10",
-  "2026-11"
+  "2026-11",
+  "2026-12"
  ],
  "groups": [
   {
    "id": "output",
    "label": "Output",
+   "folded": false,
    "rows": [
     {
      "series": "gdp_saar",
@@ -121,14 +122,8 @@
       "dataset": "NIPA Table 1.1.1, line 1",
       "series_id": "A191RL"
      },
+     "importance": 1,
      "cells": [
-      {
-       "period": "2025-12",
-       "source_period": "2025-Q4",
-       "label": null,
-       "value": 0.2,
-       "z": -2.32
-      },
       {
        "period": "2026-01",
        "source_period": null,
@@ -201,6 +196,13 @@
       },
       {
        "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-12",
        "source_period": null,
        "label": null,
        "value": null,
@@ -284,14 +286,8 @@
       "dataset": "NIPA Table 1.1.6, line 1",
       "series_id": "A191RX"
      },
+     "importance": 1,
      "cells": [
-      {
-       "period": "2025-12",
-       "source_period": "2025-Q4",
-       "label": null,
-       "value": 2.046,
-       "z": -0.67
-      },
       {
        "period": "2026-01",
        "source_period": null,
@@ -364,6 +360,13 @@
       },
       {
        "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-12",
        "source_period": null,
        "label": null,
        "value": null,
@@ -447,14 +450,8 @@
       "dataset": "NIPA Table 1.7.6, line 11",
       "series_id": "A261RX"
      },
+     "importance": 1,
      "cells": [
-      {
-       "period": "2025-12",
-       "source_period": "2025-Q4",
-       "label": null,
-       "value": 2.7222,
-       "z": 0.53
-      },
       {
        "period": "2026-01",
        "source_period": null,
@@ -527,6 +524,13 @@
       },
       {
        "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-12",
        "source_period": null,
        "label": null,
        "value": null,
@@ -610,14 +614,8 @@
       "dataset": "NIPA Table 7.1, line 10",
       "series_id": "A939RX"
      },
+     "importance": 1,
      "cells": [
-      {
-       "period": "2025-12",
-       "source_period": "2025-Q4",
-       "label": null,
-       "value": 1.6198,
-       "z": -0.27
-      },
       {
        "period": "2026-01",
        "source_period": null,
@@ -690,6 +688,13 @@
       },
       {
        "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-12",
        "source_period": null,
        "label": null,
        "value": null,
@@ -773,14 +778,8 @@
       "dataset": "G.17 Industrial Production and Capacity Utilization (index 2022 = 100)",
       "series_id": "IP.B50001.S"
      },
+     "importance": 1,
      "cells": [
-      {
-       "period": "2025-12",
-       "source_period": "2025-12",
-       "label": null,
-       "value": -0.4807,
-       "z": -0.81
-      },
       {
        "period": "2026-01",
        "source_period": "2026-01",
@@ -857,6 +856,13 @@
        "label": null,
        "value": 0.3533,
        "z": 0.33
+      },
+      {
+       "period": "2026-12",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
       }
      ]
     }
@@ -865,6 +871,7 @@
   {
    "id": "spending",
    "label": "Spending",
+   "folded": false,
    "rows": [
     {
      "series": "real_pce",
@@ -942,14 +949,8 @@
       "dataset": "NIPA Table 2.8.6, line 1",
       "series_id": "DPCERX"
      },
+     "importance": 1,
      "cells": [
-      {
-       "period": "2025-12",
-       "source_period": "2025-12",
-       "label": null,
-       "value": 0.4744,
-       "z": -0.6
-      },
       {
        "period": "2026-01",
        "source_period": "2026-01",
@@ -1026,6 +1027,13 @@
        "label": null,
        "value": null,
        "z": null
+      },
+      {
+       "period": "2026-12",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
       }
      ]
     }
@@ -1034,6 +1042,7 @@
   {
    "id": "business",
    "label": "Business",
+   "folded": false,
    "rows": [
     {
      "series": "nonres_inv",
@@ -1111,14 +1120,8 @@
       "dataset": "NIPA Table 1.1.1, line 9",
       "series_id": "A008RL"
      },
+     "importance": 1,
      "cells": [
-      {
-       "period": "2025-12",
-       "source_period": "2025-Q4",
-       "label": null,
-       "value": 2.1,
-       "z": -0.71
-      },
       {
        "period": "2026-01",
        "source_period": null,
@@ -1191,6 +1194,13 @@
       },
       {
        "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-12",
        "source_period": null,
        "label": null,
        "value": null,
@@ -1274,14 +1284,8 @@
       "dataset": "NIPA Table 1.1.1, line 13",
       "series_id": "A011RL"
      },
+     "importance": 1,
      "cells": [
-      {
-       "period": "2025-12",
-       "source_period": "2025-Q4",
-       "label": null,
-       "value": -1.8,
-       "z": -0.64
-      },
       {
        "period": "2026-01",
        "source_period": null,
@@ -1354,6 +1358,13 @@
       },
       {
        "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-12",
        "source_period": null,
        "label": null,
        "value": null,
@@ -1437,14 +1448,8 @@
       "dataset": "Business Formation Statistics",
       "series_id": "sa=A, naics_sector=TOTAL, series=BA_BA"
      },
+     "importance": 1,
      "cells": [
-      {
-       "period": "2025-12",
-       "source_period": "2025-12",
-       "label": null,
-       "value": 7.4811,
-       "z": 0.28
-      },
       {
        "period": "2026-01",
        "source_period": "2026-01",
@@ -1521,6 +1526,13 @@
        "label": null,
        "value": -6.2332,
        "z": -2.06
+      },
+      {
+       "period": "2026-12",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
       }
      ]
     },
@@ -1600,14 +1612,8 @@
       "dataset": "Business Formation Statistics",
       "series_id": "sa=A, naics_sector=TOTAL, series=BA_HBA"
      },
+     "importance": 1,
      "cells": [
-      {
-       "period": "2025-12",
-       "source_period": "2025-12",
-       "label": null,
-       "value": -9.0996,
-       "z": -2.18
-      },
       {
        "period": "2026-01",
        "source_period": "2026-01",
@@ -1684,6 +1690,5795 @@
        "label": null,
        "value": -0.1436,
        "z": -0.46
+      },
+      {
+       "period": "2026-12",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "output_detail",
+   "label": "Output detail",
+   "folded": true,
+   "rows": [
+    {
+     "series": "gdp_gdi_avg",
+     "label": "Average of real GDP and real GDI (chained 2017 dollars), 4-quarter change",
+     "short_label": "GDP and GDI average",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "pct_change_4q",
+     "transform_label": "Percentage change on the same quarter a year earlier",
+     "frequency": "Q",
+     "period_convention": "quarter",
+     "coloured": true,
+     "latest": {
+      "period": "2026-Q3",
+      "label": null,
+      "name": "July to September 2026",
+      "column": "2026-09",
+      "value": 2.5775,
+      "z": 0.32
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 2.3588,
+      "sd": 0.6841,
+      "n": 16,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 2.3588,
+       "sd": 0.6841,
+       "n": 16,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 2.4484,
+       "sd": 0.7523,
+       "n": 20,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 2.4527,
+       "sd": 0.7602,
+       "n": 40,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-12-02",
+      "next_release": "2026-12-23"
+     },
+     "data_through": "2026-Q3",
+     "data_through_label": "July to September 2026",
+     "source": {
+      "publisher": "BEA",
+      "dataset": "NIPA Table 1.7.6, line 12",
+      "series_id": "LB000009"
+     },
+     "importance": 1,
+     "cells": [
+      {
+       "period": "2026-01",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-02",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-Q1",
+       "label": null,
+       "value": 2.8163,
+       "z": 0.67
+      },
+      {
+       "period": "2026-04",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-05",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-Q2",
+       "label": null,
+       "value": 2.42,
+       "z": 0.09
+      },
+      {
+       "period": "2026-07",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-08",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-Q3",
+       "label": null,
+       "value": 2.5775,
+       "z": 0.32
+      },
+      {
+       "period": "2026-10",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-12",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    },
+    {
+     "series": "final_sales_private",
+     "label": "Real final sales to private domestic purchasers (consumer spending plus private fixed investment), 4-quarter change",
+     "short_label": "Private domestic demand",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "pct_change_4q",
+     "transform_label": "Percentage change on the same quarter a year earlier",
+     "frequency": "Q",
+     "period_convention": "quarter",
+     "coloured": true,
+     "latest": {
+      "period": "2026-Q3",
+      "label": null,
+      "name": "July to September 2026",
+      "column": "2026-09",
+      "value": 3.4801,
+      "z": 1.22
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 2.7681,
+      "sd": 0.5824,
+      "n": 16,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 2.7681,
+       "sd": 0.5824,
+       "n": 16,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 2.9411,
+       "sd": 0.705,
+       "n": 20,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 2.8629,
+       "sd": 0.7962,
+       "n": 40,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-12-02",
+      "next_release": "2026-12-23"
+     },
+     "data_through": "2026-Q3",
+     "data_through_label": "July to September 2026",
+     "source": {
+      "publisher": "BEA",
+      "dataset": "NIPA Table 1.4.6, line 8",
+      "series_id": "LB000003"
+     },
+     "importance": 1,
+     "cells": [
+      {
+       "period": "2026-01",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-02",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-Q1",
+       "label": null,
+       "value": 2.3757,
+       "z": -0.67
+      },
+      {
+       "period": "2026-04",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-05",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-Q2",
+       "label": null,
+       "value": 2.8473,
+       "z": 0.14
+      },
+      {
+       "period": "2026-07",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-08",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-Q3",
+       "label": null,
+       "value": 3.4801,
+       "z": 1.22
+      },
+      {
+       "period": "2026-10",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-12",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    },
+    {
+     "series": "final_sales_domestic",
+     "label": "Real final sales to domestic purchasers, 4-quarter change",
+     "short_label": "Domestic final sales",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "pct_change_4q",
+     "transform_label": "Percentage change on the same quarter a year earlier",
+     "frequency": "Q",
+     "period_convention": "quarter",
+     "coloured": true,
+     "latest": {
+      "period": "2026-Q3",
+      "label": null,
+      "name": "July to September 2026",
+      "column": "2026-09",
+      "value": 3.0693,
+      "z": 0.89
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 2.6533,
+      "sd": 0.4683,
+      "n": 16,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 2.6533,
+       "sd": 0.4683,
+       "n": 16,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 2.7931,
+       "sd": 0.5561,
+       "n": 20,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 2.3513,
+       "sd": 0.7885,
+       "n": 40,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-12-02",
+      "next_release": "2026-12-23"
+     },
+     "data_through": "2026-Q3",
+     "data_through_label": "July to September 2026",
+     "source": {
+      "publisher": "BEA",
+      "dataset": "NIPA Table 1.4.6, line 6",
+      "series_id": "A713RX"
+     },
+     "importance": 3,
+     "cells": [
+      {
+       "period": "2026-01",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-02",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-Q1",
+       "label": null,
+       "value": 2.0853,
+       "z": -1.21
+      },
+      {
+       "period": "2026-04",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-05",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-Q2",
+       "label": null,
+       "value": 2.3753,
+       "z": -0.59
+      },
+      {
+       "period": "2026-07",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-08",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-Q3",
+       "label": null,
+       "value": 3.0693,
+       "z": 0.89
+      },
+      {
+       "period": "2026-10",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-12",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "orders_and_production",
+   "label": "Orders and production",
+   "folded": true,
+   "rows": [
+    {
+     "series": "durable_orders",
+     "label": "New orders for durable goods (seasonally adjusted), 3 months on the previous 3 months",
+     "short_label": "Durable goods orders",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "pct_change_3m_on_3m",
+     "transform_label": "Percentage change, 3 months on the previous 3 months",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-10",
+      "label": null,
+      "name": "October 2026",
+      "column": "2026-10",
+      "value": 2.3538,
+      "z": 1.0
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 0.0832,
+      "sd": 2.2788,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 0.0832,
+       "sd": 2.2788,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": -0.1416,
+       "sd": 2.2029,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 0.9232,
+       "sd": 3.709,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": null,
+      "next_release": null
+     },
+     "data_through": "2026-10",
+     "data_through_label": "October 2026",
+     "source": {
+      "publisher": "Census Bureau",
+      "dataset": "Manufacturers' Shipments, Inventories and Orders (M3) (via FRED, Federal Reserve Bank of St. Louis)",
+      "series_id": "DGORDER"
+     },
+     "importance": 2,
+     "cells": [
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": 3.4017,
+       "z": 1.46
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": 1.2186,
+       "z": 0.5
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": 0.3647,
+       "z": 0.12
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": 1.9535,
+       "z": 0.82
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": 4.6519,
+       "z": 2.0
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": 6.3443,
+       "z": 2.75
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": 2.4212,
+       "z": 1.03
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": 1.1546,
+       "z": 0.47
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": 0.6408,
+       "z": 0.24
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": null,
+       "value": 2.3538,
+       "z": 1.0
+      },
+      {
+       "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-12",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    },
+    {
+     "series": "core_capex_orders",
+     "label": "New orders for nondefense capital goods excluding aircraft ('core capital goods', seasonally adjusted), 3 months on the previous 3 months",
+     "short_label": "Core capital goods orders",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "pct_change_3m_on_3m",
+     "transform_label": "Percentage change, 3 months on the previous 3 months",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-10",
+      "label": null,
+      "name": "October 2026",
+      "column": "2026-10",
+      "value": 3.5404,
+      "z": 1.63
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 0.3314,
+      "sd": 1.9702,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 0.3314,
+       "sd": 1.9702,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": -0.0234,
+       "sd": 1.9623,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 0.6034,
+       "sd": 2.4768,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": null,
+      "next_release": null
+     },
+     "data_through": "2026-10",
+     "data_through_label": "October 2026",
+     "source": {
+      "publisher": "Census Bureau",
+      "dataset": "Manufacturers' Shipments, Inventories and Orders (M3) (via FRED, Federal Reserve Bank of St. Louis)",
+      "series_id": "NEWORDER"
+     },
+     "importance": 1,
+     "cells": [
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": 1.9488,
+       "z": 0.82
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": 1.8479,
+       "z": 0.77
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": 2.8368,
+       "z": 1.27
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": 3.9836,
+       "z": 1.85
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": 5.0095,
+       "z": 2.37
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": 4.2776,
+       "z": 2.0
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": 4.1018,
+       "z": 1.91
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": 3.6872,
+       "z": 1.7
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": 3.7221,
+       "z": 1.72
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": null,
+       "value": 3.5404,
+       "z": 1.63
+      },
+      {
+       "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-12",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    },
+    {
+     "series": "core_capex_shipments",
+     "label": "Shipments of nondefense capital goods excluding aircraft (seasonally adjusted), 3 months on the previous 3 months",
+     "short_label": "Core capital goods shipments",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "pct_change_3m_on_3m",
+     "transform_label": "Percentage change, 3 months on the previous 3 months",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-10",
+      "label": null,
+      "name": "October 2026",
+      "column": "2026-10",
+      "value": 3.5185,
+      "z": 1.91
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 0.119,
+      "sd": 1.7807,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 0.119,
+       "sd": 1.7807,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": -0.1602,
+       "sd": 1.7326,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 0.5333,
+       "sd": 1.8483,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": null,
+      "next_release": null
+     },
+     "data_through": "2026-10",
+     "data_through_label": "October 2026",
+     "source": {
+      "publisher": "Census Bureau",
+      "dataset": "Manufacturers' Shipments, Inventories and Orders (M3) (via FRED, Federal Reserve Bank of St. Louis)",
+      "series_id": "ANXAVS"
+     },
+     "importance": 2,
+     "cells": [
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": 1.8173,
+       "z": 0.95
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": 1.8242,
+       "z": 0.96
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": 2.0269,
+       "z": 1.07
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": 2.7002,
+       "z": 1.45
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": 2.6293,
+       "z": 1.41
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": 2.7825,
+       "z": 1.5
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": 3.0319,
+       "z": 1.64
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": 3.8489,
+       "z": 2.09
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": 3.9681,
+       "z": 2.16
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": null,
+       "value": 3.5185,
+       "z": 1.91
+      },
+      {
+       "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-12",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    },
+    {
+     "series": "ip_manufacturing",
+     "label": "Industrial production, manufacturing (NAICS), 12-month change",
+     "short_label": "Manufacturing output",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "pct_change_12m",
+     "transform_label": "Percentage change on a year earlier",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-11",
+      "label": null,
+      "name": "November 2026",
+      "column": "2026-11",
+      "value": 2.3675,
+      "z": 1.69
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": -0.1633,
+      "sd": 1.5,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": -0.1633,
+       "sd": 1.5,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": -0.2207,
+       "sd": 1.4266,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 1.3997,
+       "sd": 2.5565,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": null,
+      "next_release": null
+     },
+     "data_through": "2026-11",
+     "data_through_label": "November 2026",
+     "source": {
+      "publisher": "Federal Reserve Board",
+      "dataset": "G.17 Industrial Production and Capacity Utilization (index 2017 = 100)",
+      "series_id": "IP.GMF.S"
+     },
+     "importance": 2,
+     "cells": [
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": 0.4559,
+       "z": 0.41
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": 0.1198,
+       "z": 0.19
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": 0.1185,
+       "z": 0.19
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": 0.9278,
+       "z": 0.73
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": 1.2392,
+       "z": 0.94
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": 1.1088,
+       "z": 0.85
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": 0.8876,
+       "z": 0.7
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": 0.8452,
+       "z": 0.67
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": 1.2338,
+       "z": 0.93
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": null,
+       "value": 2.3506,
+       "z": 1.68
+      },
+      {
+       "period": "2026-11",
+       "source_period": "2026-11",
+       "label": null,
+       "value": 2.3675,
+       "z": 1.69
+      },
+      {
+       "period": "2026-12",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    },
+    {
+     "series": "ip_mining",
+     "label": "Industrial production, mining, 12-month change",
+     "short_label": "Mining output",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "pct_change_12m",
+     "transform_label": "Percentage change on a year earlier",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-11",
+      "label": null,
+      "name": "November 2026",
+      "column": "2026-11",
+      "value": 2.4871,
+      "z": -0.17
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 4.2671,
+      "sd": 10.6439,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 4.2671,
+       "sd": 10.6439,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 2.2615,
+       "sd": 10.7934,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 4.7225,
+       "sd": 8.2579,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": null,
+      "next_release": null
+     },
+     "data_through": "2026-11",
+     "data_through_label": "November 2026",
+     "source": {
+      "publisher": "Federal Reserve Board",
+      "dataset": "G.17 Industrial Production and Capacity Utilization (index 2017 = 100)",
+      "series_id": "IP.G21.S"
+     },
+     "importance": 3,
+     "cells": [
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": 1.1926,
+       "z": -0.29
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": 2.5978,
+       "z": -0.16
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": 0.735,
+       "z": -0.33
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": 1.5025,
+       "z": -0.26
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": 1.5921,
+       "z": -0.25
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": 1.5137,
+       "z": -0.26
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": 2.6043,
+       "z": -0.16
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": 2.429,
+       "z": -0.17
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": 2.7048,
+       "z": -0.15
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": null,
+       "value": 1.147,
+       "z": -0.29
+      },
+      {
+       "period": "2026-11",
+       "source_period": "2026-11",
+       "label": null,
+       "value": 2.4871,
+       "z": -0.17
+      },
+      {
+       "period": "2026-12",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    },
+    {
+     "series": "ip_utilities",
+     "label": "Industrial production, electric and gas utilities, 12-month change",
+     "short_label": "Utilities output",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "pct_change_12m",
+     "transform_label": "Percentage change on a year earlier",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-11",
+      "label": null,
+      "name": "November 2026",
+      "column": "2026-11",
+      "value": -0.1772,
+      "z": -0.23
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 0.7776,
+      "sd": 4.1649,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 0.7776,
+       "sd": 4.1649,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 0.4799,
+       "sd": 3.9883,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 0.7173,
+       "sd": 3.8549,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": null,
+      "next_release": null
+     },
+     "data_through": "2026-11",
+     "data_through_label": "November 2026",
+     "source": {
+      "publisher": "Federal Reserve Board",
+      "dataset": "G.17 Industrial Production and Capacity Utilization (index 2017 = 100)",
+      "series_id": "IP.G2211A2.S"
+     },
+     "importance": 3,
+     "cells": [
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": -1.7586,
+       "z": -0.61
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": -0.2459,
+       "z": -0.25
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": 1.8296,
+       "z": 0.25
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": 0.6679,
+       "z": -0.03
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": 1.7602,
+       "z": 0.24
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": 0.379,
+       "z": -0.1
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": 1.2772,
+       "z": 0.12
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": 4.7485,
+       "z": 0.95
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": 6.8129,
+       "z": 1.45
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": null,
+       "value": 1.6424,
+       "z": 0.21
+      },
+      {
+       "period": "2026-11",
+       "source_period": "2026-11",
+       "label": null,
+       "value": -0.1772,
+       "z": -0.23
+      },
+      {
+       "period": "2026-12",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    },
+    {
+     "series": "ip_motor_vehicles",
+     "label": "Industrial production, motor vehicles and parts, 12-month change",
+     "short_label": "Motor vehicles output",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "pct_change_12m",
+     "transform_label": "Percentage change on a year earlier",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-11",
+      "label": null,
+      "name": "November 2026",
+      "column": "2026-11",
+      "value": 7.5878,
+      "z": 1.64
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 0.2701,
+      "sd": 4.4513,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 0.2701,
+       "sd": 4.4513,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 1.2046,
+       "sd": 4.6887,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 7.9263,
+       "sd": 12.9284,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": null,
+      "next_release": null
+     },
+     "data_through": "2026-11",
+     "data_through_label": "November 2026",
+     "source": {
+      "publisher": "Federal Reserve Board",
+      "dataset": "G.17 Industrial Production and Capacity Utilization (index 2017 = 100)",
+      "series_id": "IP.G3361T3.S"
+     },
+     "importance": 3,
+     "cells": [
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": 4.6656,
+       "z": 0.99
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": 0.3125,
+       "z": 0.01
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": -0.5771,
+       "z": -0.19
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": 1.8728,
+       "z": 0.36
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": 0.6177,
+       "z": 0.08
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": 2.2732,
+       "z": 0.45
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": 2.4418,
+       "z": 0.49
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": -0.1874,
+       "z": -0.1
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": -1.5225,
+       "z": -0.4
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": null,
+       "value": 7.9342,
+       "z": 1.72
+      },
+      {
+       "period": "2026-11",
+       "source_period": "2026-11",
+       "label": null,
+       "value": 7.5878,
+       "z": 1.64
+      },
+      {
+       "period": "2026-12",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    },
+    {
+     "series": "ip_business_equipment",
+     "label": "Industrial production, business equipment, 12-month change",
+     "short_label": "Business equipment output",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "pct_change_12m",
+     "transform_label": "Percentage change on a year earlier",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-11",
+      "label": null,
+      "name": "November 2026",
+      "column": "2026-11",
+      "value": 4.1537,
+      "z": 0.82
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": -0.8947,
+      "sd": 6.1548,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": -0.8947,
+       "sd": 6.1548,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": -1.1072,
+       "sd": 5.6634,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 1.9483,
+       "sd": 5.9671,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": null,
+      "next_release": null
+     },
+     "data_through": "2026-11",
+     "data_through_label": "November 2026",
+     "source": {
+      "publisher": "Federal Reserve Board",
+      "dataset": "G.17 Industrial Production and Capacity Utilization (index 2017 = 100)",
+      "series_id": "IP.B52100.S"
+     },
+     "importance": 3,
+     "cells": [
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": 3.7989,
+       "z": 0.76
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": 2.2125,
+       "z": 0.5
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": 1.2351,
+       "z": 0.35
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": 2.8641,
+       "z": 0.61
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": 3.2169,
+       "z": 0.67
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": 3.7452,
+       "z": 0.75
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": 4.0777,
+       "z": 0.81
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": 4.2053,
+       "z": 0.83
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": 4.2857,
+       "z": 0.84
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": null,
+       "value": 5.044,
+       "z": 0.96
+      },
+      {
+       "period": "2026-11",
+       "source_period": "2026-11",
+       "label": null,
+       "value": 4.1537,
+       "z": 0.82
+      },
+      {
+       "period": "2026-12",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    },
+    {
+     "series": "ip_consumer_goods",
+     "label": "Industrial production, consumer goods, 12-month change",
+     "short_label": "Consumer goods output",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "pct_change_12m",
+     "transform_label": "Percentage change on a year earlier",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-11",
+      "label": null,
+      "name": "November 2026",
+      "column": "2026-11",
+      "value": 0.8284,
+      "z": 0.88
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": -0.2453,
+      "sd": 1.2185,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": -0.2453,
+       "sd": 1.2185,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 0.0569,
+       "sd": 1.3243,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 0.2916,
+       "sd": 1.3184,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": null,
+      "next_release": null
+     },
+     "data_through": "2026-11",
+     "data_through_label": "November 2026",
+     "source": {
+      "publisher": "Federal Reserve Board",
+      "dataset": "G.17 Industrial Production and Capacity Utilization (index 2017 = 100)",
+      "series_id": "IP.B51000.S"
+     },
+     "importance": 3,
+     "cells": [
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": -1.4188,
+       "z": -0.96
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": -0.9908,
+       "z": -0.61
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": -1.1438,
+       "z": -0.74
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": -0.4131,
+       "z": -0.14
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": -0.3061,
+       "z": -0.05
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": -0.5488,
+       "z": -0.25
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": -0.8546,
+       "z": -0.5
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": -0.154,
+       "z": 0.07
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": 0.3616,
+       "z": 0.5
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": null,
+       "value": 0.8742,
+       "z": 0.92
+      },
+      {
+       "period": "2026-11",
+       "source_period": "2026-11",
+       "label": null,
+       "value": 0.8284,
+       "z": 0.88
+      },
+      {
+       "period": "2026-12",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    },
+    {
+     "series": "cap_util",
+     "label": "Capacity utilization, total industry",
+     "short_label": "Capacity utilization",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-11",
+      "label": null,
+      "name": "November 2026",
+      "column": "2026-11",
+      "value": 76.688,
+      "z": -0.23
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 77.0581,
+      "sd": 1.5858,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 77.0581,
+       "sd": 1.5858,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 77.0382,
+       "sd": 1.4565,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 76.6691,
+       "sd": 1.7272,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": null,
+      "next_release": null
+     },
+     "data_through": "2026-11",
+     "data_through_label": "November 2026",
+     "source": {
+      "publisher": "Federal Reserve Board",
+      "dataset": "G.17 Industrial Production and Capacity Utilization",
+      "series_id": "CAPUTL.B50001.S"
+     },
+     "importance": 1,
+     "cells": [
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": 76.1551,
+       "z": -0.57
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": 76.6021,
+       "z": -0.29
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": 76.6273,
+       "z": -0.27
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": 76.9061,
+       "z": -0.1
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": 76.9213,
+       "z": -0.09
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": 76.9579,
+       "z": -0.06
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": 77.0844,
+       "z": 0.02
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": 76.9696,
+       "z": -0.06
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": 77.301,
+       "z": 0.15
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": null,
+       "value": 76.8908,
+       "z": -0.11
+      },
+      {
+       "period": "2026-11",
+       "source_period": "2026-11",
+       "label": null,
+       "value": 76.688,
+       "z": -0.23
+      },
+      {
+       "period": "2026-12",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    },
+    {
+     "series": "cap_util_mfg",
+     "label": "Capacity utilization, manufacturing (NAICS)",
+     "short_label": "Manufacturing utilization",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-11",
+      "label": null,
+      "name": "November 2026",
+      "column": "2026-11",
+      "value": 77.1688,
+      "z": -0.07
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 77.2449,
+      "sd": 1.0358,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 77.2449,
+       "sd": 1.0358,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 77.1769,
+       "sd": 0.9417,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 75.6753,
+       "sd": 2.2187,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": null,
+      "next_release": null
+     },
+     "data_through": "2026-11",
+     "data_through_label": "November 2026",
+     "source": {
+      "publisher": "Federal Reserve Board",
+      "dataset": "G.17 Industrial Production and Capacity Utilization",
+      "series_id": "CAPUTL.GMF.S"
+     },
+     "importance": 2,
+     "cells": [
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": 76.189,
+       "z": -1.02
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": 76.524,
+       "z": -0.7
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": 76.7041,
+       "z": -0.52
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": 77.1313,
+       "z": -0.11
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": 77.1432,
+       "z": -0.1
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": 77.2306,
+       "z": -0.01
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": 77.2629,
+       "z": 0.02
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": 77.0135,
+       "z": -0.22
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": 77.1762,
+       "z": -0.07
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": null,
+       "value": 77.4012,
+       "z": 0.15
+      },
+      {
+       "period": "2026-11",
+       "source_period": "2026-11",
+       "label": null,
+       "value": 77.1688,
+       "z": -0.07
+      },
+      {
+       "period": "2026-12",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "surveys_and_conditions",
+   "label": "Surveys and conditions",
+   "folded": true,
+   "rows": [
+    {
+     "series": "cfnai_ma3",
+     "label": "Chicago Fed National Activity Index, 3-month average (85 indicators; zero is trend growth, below -0.7 has signalled recessions)",
+     "short_label": "Chicago Fed activity index",
+     "unit": "index",
+     "decimals": 2,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-10",
+      "label": null,
+      "name": "October 2026",
+      "column": "2026-10",
+      "value": -0.05,
+      "z": -0.07
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": -0.0367,
+      "sd": 0.182,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": -0.0367,
+       "sd": 0.182,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": -0.0583,
+       "sd": 0.1747,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": -0.0408,
+       "sd": 0.1639,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": null,
+      "next_release": null
+     },
+     "data_through": "2026-10",
+     "data_through_label": "October 2026",
+     "source": {
+      "publisher": "Federal Reserve Bank of Chicago",
+      "dataset": "Chicago Fed National Activity Index, 3-month moving average (via FRED, Federal Reserve Bank of St. Louis)",
+      "series_id": "CFNAIMA3"
+     },
+     "importance": 1,
+     "cells": [
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": -0.13,
+       "z": -0.51
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": 0.04,
+       "z": 0.42
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": 0.02,
+       "z": 0.31
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": 0.07,
+       "z": 0.59
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": -0.03,
+       "z": 0.04
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": 0.02,
+       "z": 0.31
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": 0.02,
+       "z": 0.31
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": 0.01,
+       "z": 0.26
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": 0.01,
+       "z": 0.26
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": null,
+       "value": -0.05,
+       "z": -0.07
+      },
+      {
+       "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-12",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    },
+    {
+     "series": "philly_activity",
+     "label": "Philadelphia Fed manufacturing survey: current general activity (diffusion index, seasonally adjusted)",
+     "short_label": "Philly Fed activity",
+     "unit": "index",
+     "decimals": 1,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-12",
+      "label": null,
+      "name": "December 2026",
+      "column": "2026-12",
+      "value": 2.3,
+      "z": -1.2
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 15.8229,
+      "sd": 11.2697,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 15.8229,
+       "sd": 11.2697,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 13.3933,
+       "sd": 11.6017,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 11.0733,
+       "sd": 11.6293,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": null,
+      "next_release": null
+     },
+     "data_through": "2026-12",
+     "data_through_label": "December 2026",
+     "source": {
+      "publisher": "Federal Reserve Bank of Philadelphia",
+      "dataset": "Manufacturing Business Outlook Survey (bos_dif.csv)",
+      "series_id": "GAC"
+     },
+     "importance": 2,
+     "cells": [
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": 12.6,
+       "z": -0.29
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": 16.3,
+       "z": 0.04
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": 18.1,
+       "z": 0.2
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": 26.7,
+       "z": 0.97
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": -0.4,
+       "z": -1.44
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": 10.3,
+       "z": -0.49
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": 41.4,
+       "z": 2.27
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": 47.4,
+       "z": 2.8
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": 37.8,
+       "z": 1.95
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": null,
+       "value": 20.9,
+       "z": 0.45
+      },
+      {
+       "period": "2026-11",
+       "source_period": "2026-11",
+       "label": null,
+       "value": 6.3,
+       "z": -0.85
+      },
+      {
+       "period": "2026-12",
+       "source_period": "2026-12",
+       "label": null,
+       "value": 2.3,
+       "z": -1.2
+      }
+     ]
+    },
+    {
+     "series": "philly_future",
+     "label": "Philadelphia Fed manufacturing survey: general activity six months ahead (diffusion index, seasonally adjusted)",
+     "short_label": "Philly Fed outlook",
+     "unit": "index",
+     "decimals": 1,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-12",
+      "label": null,
+      "name": "December 2026",
+      "column": "2026-12",
+      "value": 26.4,
+      "z": -1.04
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 36.5167,
+      "sd": 9.7066,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 36.5167,
+       "sd": 9.7066,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 36.7333,
+       "sd": 9.3179,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 36.6917,
+       "sd": 10.4116,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": null,
+      "next_release": null
+     },
+     "data_through": "2026-12",
+     "data_through_label": "December 2026",
+     "source": {
+      "publisher": "Federal Reserve Bank of Philadelphia",
+      "dataset": "Manufacturing Business Outlook Survey (bos_dif.csv)",
+      "series_id": "GAF"
+     },
+     "importance": 3,
+     "cells": [
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": 25.5,
+       "z": -1.13
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": 42.8,
+       "z": 0.65
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": 40.0,
+       "z": 0.36
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": 40.8,
+       "z": 0.44
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": 53.2,
+       "z": 1.72
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": 50.2,
+       "z": 1.41
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": 34.4,
+       "z": -0.22
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": 73.6,
+       "z": 3.82
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": 52.9,
+       "z": 1.69
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": null,
+       "value": 33.0,
+       "z": -0.36
+      },
+      {
+       "period": "2026-11",
+       "source_period": "2026-11",
+       "label": null,
+       "value": 33.6,
+       "z": -0.3
+      },
+      {
+       "period": "2026-12",
+       "source_period": "2026-12",
+       "label": null,
+       "value": 26.4,
+       "z": -1.04
+      }
+     ]
+    },
+    {
+     "series": "philly_capex",
+     "label": "Philadelphia Fed manufacturing survey: capital spending six months ahead (diffusion index, seasonally adjusted)",
+     "short_label": "Philly Fed capital spending plans",
+     "unit": "index",
+     "decimals": 1,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-12",
+      "label": null,
+      "name": "December 2026",
+      "column": "2026-12",
+      "value": 35.1,
+      "z": 0.82
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 27.3583,
+      "sd": 9.4177,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 27.3583,
+       "sd": 9.4177,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 25.0183,
+       "sd": 10.0589,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 20.7292,
+       "sd": 9.9406,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": null,
+      "next_release": null
+     },
+     "data_through": "2026-12",
+     "data_through_label": "December 2026",
+     "source": {
+      "publisher": "Federal Reserve Bank of Philadelphia",
+      "dataset": "Manufacturing Business Outlook Survey (bos_dif.csv)",
+      "series_id": "CEF"
+     },
+     "importance": 3,
+     "cells": [
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": 30.3,
+       "z": 0.31
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": 14.4,
+       "z": -1.38
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": 25.8,
+       "z": -0.17
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": 35.2,
+       "z": 0.83
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": 30.9,
+       "z": 0.38
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": 41.2,
+       "z": 1.47
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": 30.1,
+       "z": 0.29
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": 48.2,
+       "z": 2.21
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": 37.1,
+       "z": 1.03
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": null,
+       "value": 34.9,
+       "z": 0.8
+      },
+      {
+       "period": "2026-11",
+       "source_period": "2026-11",
+       "label": null,
+       "value": 18.9,
+       "z": -0.9
+      },
+      {
+       "period": "2026-12",
+       "source_period": "2026-12",
+       "label": null,
+       "value": 35.1,
+       "z": 0.82
+      }
+     ]
+    },
+    {
+     "series": "umich_sentiment",
+     "label": "Index of consumer sentiment (University of Michigan, 1966 = 100)",
+     "short_label": "Consumer sentiment",
+     "unit": "index",
+     "decimals": 1,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-11",
+      "label": null,
+      "name": "November 2026",
+      "column": "2026-11",
+      "value": 51.5,
+      "z": -12.83
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 95.7396,
+      "sd": 3.4481,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 95.7396,
+       "sd": 3.4481,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 95.18,
+       "sd": 3.5317,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 85.4967,
+       "sd": 11.2663,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": null,
+      "next_release": null
+     },
+     "data_through": "2026-11",
+     "data_through_label": "November 2026",
+     "source": {
+      "publisher": "University of Michigan Surveys of Consumers",
+      "dataset": "Table 1 (tbmics.csv)",
+      "series_id": "ICS_ALL"
+     },
+     "importance": 1,
+     "cells": [
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": 56.4,
+       "z": -11.41
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": 56.6,
+       "z": -11.35
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": 53.3,
+       "z": -12.31
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": 49.8,
+       "z": -13.32
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": 44.8,
+       "z": -14.77
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": 49.5,
+       "z": -13.41
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": 55.2,
+       "z": -11.76
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": 51.7,
+       "z": -12.77
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": 48.1,
+       "z": -13.82
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": null,
+       "value": 48.0,
+       "z": -13.85
+      },
+      {
+       "period": "2026-11",
+       "source_period": "2026-11",
+       "label": null,
+       "value": 51.5,
+       "z": -12.83
+      },
+      {
+       "period": "2026-12",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    },
+    {
+     "series": "umich_current",
+     "label": "Index of current economic conditions (University of Michigan)",
+     "short_label": "Current conditions",
+     "unit": "index",
+     "decimals": 1,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-11",
+      "label": null,
+      "name": "November 2026",
+      "column": "2026-11",
+      "value": 49.4,
+      "z": -17.36
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 111.2958,
+      "sd": 3.5663,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 111.2958,
+       "sd": 3.5663,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 110.1383,
+       "sd": 4.1412,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 98.7083,
+       "sd": 13.1425,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": null,
+      "next_release": null
+     },
+     "data_through": "2026-11",
+     "data_through_label": "November 2026",
+     "source": {
+      "publisher": "University of Michigan Surveys of Consumers",
+      "dataset": "Table 1 (tbmiccice.csv)",
+      "series_id": "ICC"
+     },
+     "importance": 3,
+     "cells": [
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": 55.4,
+       "z": -15.67
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": 56.6,
+       "z": -15.34
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": 55.8,
+       "z": -15.56
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": 52.5,
+       "z": -16.49
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": 45.8,
+       "z": -18.37
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": 47.7,
+       "z": -17.83
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": 54.8,
+       "z": -15.84
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": 51.9,
+       "z": -16.65
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": 50.9,
+       "z": -16.94
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": null,
+       "value": 46.7,
+       "z": -18.11
+      },
+      {
+       "period": "2026-11",
+       "source_period": "2026-11",
+       "label": null,
+       "value": 49.4,
+       "z": -17.36
+      },
+      {
+       "period": "2026-12",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    },
+    {
+     "series": "umich_expectations",
+     "label": "Index of consumer expectations (University of Michigan)",
+     "short_label": "Consumer expectations",
+     "unit": "index",
+     "decimals": 1,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-11",
+      "label": null,
+      "name": "November 2026",
+      "column": "2026-11",
+      "value": 52.9,
+      "z": -8.35
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 85.7396,
+      "sd": 3.9315,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 85.7396,
+       "sd": 3.9315,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 85.5667,
+       "sd": 3.8382,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 77.0033,
+       "sd": 10.3993,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": null,
+      "next_release": null
+     },
+     "data_through": "2026-11",
+     "data_through_label": "November 2026",
+     "source": {
+      "publisher": "University of Michigan Surveys of Consumers",
+      "dataset": "Table 1 (tbmiccice.csv)",
+      "series_id": "ICE"
+     },
+     "importance": 3,
+     "cells": [
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": 57.0,
+       "z": -7.31
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": 56.6,
+       "z": -7.41
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": 51.7,
+       "z": -8.66
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": 48.1,
+       "z": -9.57
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": 44.1,
+       "z": -10.59
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": 50.7,
+       "z": -8.91
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": 55.4,
+       "z": -7.72
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": 51.5,
+       "z": -8.71
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": 46.3,
+       "z": -10.03
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": null,
+       "value": 48.8,
+       "z": -9.4
+      },
+      {
+       "period": "2026-11",
+       "source_period": "2026-11",
+       "label": null,
+       "value": 52.9,
+       "z": -8.35
+      },
+      {
+       "period": "2026-12",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    },
+    {
+     "series": "gscpi",
+     "label": "Global Supply Chain Pressure Index (New York Fed; standard deviations from its average)",
+     "short_label": "Supply chain pressure",
+     "unit": "index",
+     "decimals": 2,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-11",
+      "label": null,
+      "name": "November 2026",
+      "column": "2026-11",
+      "value": 1.0787,
+      "z": 2.44
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 0.0558,
+      "sd": 0.4193,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 0.0558,
+       "sd": 0.4193,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": -0.0617,
+       "sd": 0.4496,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": -0.1354,
+       "sd": 0.4958,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": null,
+      "next_release": null
+     },
+     "data_through": "2026-11",
+     "data_through_label": "November 2026",
+     "source": {
+      "publisher": "Federal Reserve Bank of New York",
+      "dataset": "Global Supply Chain Pressure Index (gscpi_data.xlsx)",
+      "series_id": "GSCPI"
+     },
+     "importance": 2,
+     "cells": [
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": 0.4274,
+       "z": 0.89
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": 0.5333,
+       "z": 1.14
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": 0.6416,
+       "z": 1.4
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": 1.8024,
+       "z": 4.17
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": 1.8017,
+       "z": 4.16
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": 1.2009,
+       "z": 2.73
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": 0.9355,
+       "z": 2.1
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": 1.2548,
+       "z": 2.86
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": 1.3447,
+       "z": 3.07
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": null,
+       "value": 1.2423,
+       "z": 2.83
+      },
+      {
+       "period": "2026-11",
+       "source_period": "2026-11",
+       "label": null,
+       "value": 1.0787,
+       "z": 2.44
+      },
+      {
+       "period": "2026-12",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    },
+    {
+     "series": "epu",
+     "label": "Economic policy uncertainty index, news-based (Baker, Bloom and Davis)",
+     "short_label": "Policy uncertainty",
+     "unit": "index",
+     "decimals": 0,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-11",
+      "label": null,
+      "name": "November 2026",
+      "column": "2026-11",
+      "value": 236.403,
+      "z": 1.73
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 157.3532,
+      "sd": 45.7892,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 157.3532,
+       "sd": 45.7892,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 148.4708,
+       "sd": 46.015,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 143.5757,
+       "sd": 45.3822,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": null,
+      "next_release": null
+     },
+     "data_through": "2026-11",
+     "data_through_label": "November 2026",
+     "source": {
+      "publisher": "Baker, Bloom and Davis (policyuncertainty.com)",
+      "dataset": "US Economic Policy Uncertainty, Main News Index",
+      "series_id": "News_Based_Policy_Uncert_Index"
+     },
+     "importance": 3,
+     "cells": [
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": 371.335,
+       "z": 4.67
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": 374.192,
+       "z": 4.74
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": 374.657,
+       "z": 4.75
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": 298.612,
+       "z": 3.08
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": 328.46,
+       "z": 3.74
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": 269.787,
+       "z": 2.46
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": 222.611,
+       "z": 1.43
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": 215.816,
+       "z": 1.28
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": 207.647,
+       "z": 1.1
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": null,
+       "value": 188.772,
+       "z": 0.69
+      },
+      {
+       "period": "2026-11",
+       "source_period": "2026-11",
+       "label": null,
+       "value": 236.403,
+       "z": 1.73
+      },
+      {
+       "period": "2026-12",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "contributions_to_growth",
+   "label": "Contributions to growth",
+   "folded": true,
+   "rows": [
+    {
+     "series": "contrib_pce",
+     "label": "Contribution of consumer spending to real GDP growth (percentage points at an annual rate)",
+     "short_label": "Consumer spending",
+     "unit": "percentage_points",
+     "decimals": 2,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "Q",
+     "period_convention": "quarter",
+     "coloured": true,
+     "latest": {
+      "period": "2026-Q3",
+      "label": null,
+      "name": "July to September 2026",
+      "column": "2026-09",
+      "value": 2.78,
+      "z": 1.49
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 1.7494,
+      "sd": 0.6932,
+      "n": 16,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 1.7494,
+       "sd": 0.6932,
+       "n": 16,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 1.747,
+       "sd": 0.6399,
+       "n": 20,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 1.6172,
+       "sd": 0.7504,
+       "n": 40,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-12-02",
+      "next_release": "2026-12-23"
+     },
+     "data_through": "2026-Q3",
+     "data_through_label": "July to September 2026",
+     "source": {
+      "publisher": "BEA",
+      "dataset": "NIPA Table 1.1.2, line 2",
+      "series_id": "DPCERY"
+     },
+     "importance": 2,
+     "cells": [
+      {
+       "period": "2026-01",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-02",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-Q1",
+       "label": null,
+       "value": 0.49,
+       "z": -1.82
+      },
+      {
+       "period": "2026-04",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-05",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-Q2",
+       "label": null,
+       "value": 2.51,
+       "z": 1.1
+      },
+      {
+       "period": "2026-07",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-08",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-Q3",
+       "label": null,
+       "value": 2.78,
+       "z": 1.49
+      },
+      {
+       "period": "2026-10",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-12",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    },
+    {
+     "series": "contrib_inv",
+     "label": "Contribution of gross private domestic investment to real GDP growth (percentage points at an annual rate)",
+     "short_label": "Investment",
+     "unit": "percentage_points",
+     "decimals": 2,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "Q",
+     "period_convention": "quarter",
+     "coloured": true,
+     "latest": {
+      "period": "2026-Q3",
+      "label": null,
+      "name": "July to September 2026",
+      "column": "2026-09",
+      "value": 3.74,
+      "z": 3.69
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 0.5837,
+      "sd": 0.8559,
+      "n": 16,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 0.5837,
+       "sd": 0.8559,
+       "n": 16,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 0.591,
+       "sd": 0.9133,
+       "n": 20,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 0.9475,
+       "sd": 1.2674,
+       "n": 40,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-12-02",
+      "next_release": "2026-12-23"
+     },
+     "data_through": "2026-Q3",
+     "data_through_label": "July to September 2026",
+     "source": {
+      "publisher": "BEA",
+      "dataset": "NIPA Table 1.1.2, line 7",
+      "series_id": "A006RY"
+     },
+     "importance": 2,
+     "cells": [
+      {
+       "period": "2026-01",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-02",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-Q1",
+       "label": null,
+       "value": 1.25,
+       "z": 0.78
+      },
+      {
+       "period": "2026-04",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-05",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-Q2",
+       "label": null,
+       "value": 0.82,
+       "z": 0.28
+      },
+      {
+       "period": "2026-07",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-08",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-Q3",
+       "label": null,
+       "value": 3.74,
+       "z": 3.69
+      },
+      {
+       "period": "2026-10",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-12",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    },
+    {
+     "series": "contrib_inventories",
+     "label": "Contribution of change in private inventories to real GDP growth (percentage points at an annual rate)",
+     "short_label": "Inventories",
+     "unit": "percentage_points",
+     "decimals": 2,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "Q",
+     "period_convention": "quarter",
+     "coloured": true,
+     "latest": {
+      "period": "2026-Q3",
+      "label": null,
+      "name": "July to September 2026",
+      "column": "2026-09",
+      "value": 1.64,
+      "z": 2.05
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": -0.0813,
+      "sd": 0.8395,
+      "n": 16,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": -0.0813,
+       "sd": 0.8395,
+       "n": 16,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": -0.029,
+       "sd": 0.9234,
+       "n": 20,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 0.0798,
+       "sd": 1.1532,
+       "n": 40,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-12-02",
+      "next_release": "2026-12-23"
+     },
+     "data_through": "2026-Q3",
+     "data_through_label": "July to September 2026",
+     "source": {
+      "publisher": "BEA",
+      "dataset": "NIPA Table 1.1.2, line 14",
+      "series_id": "A014RY"
+     },
+     "importance": 3,
+     "cells": [
+      {
+       "period": "2026-01",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-02",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-Q1",
+       "label": null,
+       "value": 0.18,
+       "z": 0.31
+      },
+      {
+       "period": "2026-04",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-05",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-Q2",
+       "label": null,
+       "value": -0.53,
+       "z": -0.53
+      },
+      {
+       "period": "2026-07",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-08",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-Q3",
+       "label": null,
+       "value": 1.64,
+       "z": 2.05
+      },
+      {
+       "period": "2026-10",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-12",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    },
+    {
+     "series": "contrib_netx",
+     "label": "Contribution of net exports to real GDP growth (percentage points at an annual rate)",
+     "short_label": "Net exports",
+     "unit": "percentage_points",
+     "decimals": 2,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "Q",
+     "period_convention": "quarter",
+     "coloured": true,
+     "latest": {
+      "period": "2026-Q3",
+      "label": null,
+      "name": "July to September 2026",
+      "column": "2026-09",
+      "value": -3.21,
+      "z": -4.64
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": -0.0606,
+      "sd": 0.6785,
+      "n": 16,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": -0.0606,
+       "sd": 0.6785,
+       "n": 16,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": -0.1855,
+       "sd": 0.685,
+       "n": 20,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": -0.1467,
+       "sd": 0.7173,
+       "n": 40,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-12-02",
+      "next_release": "2026-12-23"
+     },
+     "data_through": "2026-Q3",
+     "data_through_label": "July to September 2026",
+     "source": {
+      "publisher": "BEA",
+      "dataset": "NIPA Table 1.1.2, line 15",
+      "series_id": "A019RY"
+     },
+     "importance": 2,
+     "cells": [
+      {
+       "period": "2026-01",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-02",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-Q1",
+       "label": null,
+       "value": -0.04,
+       "z": 0.03
+      },
+      {
+       "period": "2026-04",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-05",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-Q2",
+       "label": null,
+       "value": -1.1,
+       "z": -1.53
+      },
+      {
+       "period": "2026-07",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-08",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-Q3",
+       "label": null,
+       "value": -3.21,
+       "z": -4.64
+      },
+      {
+       "period": "2026-10",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-12",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    },
+    {
+     "series": "contrib_gov",
+     "label": "Contribution of government spending and investment to real GDP growth (percentage points at an annual rate)",
+     "short_label": "Government",
+     "unit": "percentage_points",
+     "decimals": 2,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "Q",
+     "period_convention": "quarter",
+     "coloured": true,
+     "latest": {
+      "period": "2026-Q3",
+      "label": null,
+      "name": "July to September 2026",
+      "column": "2026-09",
+      "value": 0.97,
+      "z": 1.62
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 0.3969,
+      "sd": 0.3547,
+      "n": 16,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 0.3969,
+       "sd": 0.3547,
+       "n": 16,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 0.408,
+       "sd": 0.3228,
+       "n": 20,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 0.0265,
+       "sd": 0.5287,
+       "n": 40,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-12-02",
+      "next_release": "2026-12-23"
+     },
+     "data_through": "2026-Q3",
+     "data_through_label": "July to September 2026",
+     "source": {
+      "publisher": "BEA",
+      "dataset": "NIPA Table 1.1.2, line 22",
+      "series_id": "A822RY"
+     },
+     "importance": 3,
+     "cells": [
+      {
+       "period": "2026-01",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-02",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-Q1",
+       "label": null,
+       "value": 0.8,
+       "z": 1.14
+      },
+      {
+       "period": "2026-04",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-05",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-Q2",
+       "label": null,
+       "value": -0.01,
+       "z": -1.15
+      },
+      {
+       "period": "2026-07",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-08",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-Q3",
+       "label": null,
+       "value": 0.97,
+       "z": 1.62
+      },
+      {
+       "period": "2026-10",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-12",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "spending_detail",
+   "label": "Spending detail",
+   "folded": true,
+   "rows": [
+    {
+     "series": "real_pce_goods",
+     "label": "Real consumer spending on goods (chained 2017 dollars), 3 months on the previous 3 months",
+     "short_label": "Goods",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "pct_change_3m_on_3m",
+     "transform_label": "Percentage change, 3 months on the previous 3 months",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-10",
+      "label": null,
+      "name": "October 2026",
+      "column": "2026-10",
+      "value": 1.4344,
+      "z": 0.84
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 0.9307,
+      "sd": 0.6018,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 0.9307,
+       "sd": 0.6018,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 0.9575,
+       "sd": 0.5582,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 0.8784,
+       "sd": 0.5817,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": null,
+      "next_release": "2026-12-23"
+     },
+     "data_through": "2026-10",
+     "data_through_label": "October 2026",
+     "source": {
+      "publisher": "BEA",
+      "dataset": "NIPA Table 2.8.6, line 2",
+      "series_id": "DGDSRX"
+     },
+     "importance": 2,
+     "cells": [
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": 0.0277,
+       "z": -1.5
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": -0.055,
+       "z": -1.64
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": 0.1969,
+       "z": -1.22
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": 0.8323,
+       "z": -0.16
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": 1.1388,
+       "z": 0.35
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": 1.1171,
+       "z": 0.31
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": 0.7677,
+       "z": -0.27
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": 1.0453,
+       "z": 0.19
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": 1.1629,
+       "z": 0.39
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": null,
+       "value": 1.4344,
+       "z": 0.84
+      },
+      {
+       "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-12",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    },
+    {
+     "series": "real_pce_services",
+     "label": "Real consumer spending on services (chained 2017 dollars), 3 months on the previous 3 months",
+     "short_label": "Services",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "pct_change_3m_on_3m",
+     "transform_label": "Percentage change, 3 months on the previous 3 months",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-10",
+      "label": null,
+      "name": "October 2026",
+      "column": "2026-10",
+      "value": 0.7302,
+      "z": 0.98
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 0.5068,
+      "sd": 0.2276,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 0.5068,
+       "sd": 0.2276,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 0.5089,
+       "sd": 0.207,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 0.4543,
+       "sd": 0.2532,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": null,
+      "next_release": "2026-12-23"
+     },
+     "data_through": "2026-10",
+     "data_through_label": "October 2026",
+     "source": {
+      "publisher": "BEA",
+      "dataset": "NIPA Table 2.8.6, line 13",
+      "series_id": "DSERRX"
+     },
+     "importance": 2,
+     "cells": [
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": 0.4191,
+       "z": -0.39
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": 0.252,
+       "z": -1.12
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": 0.1697,
+       "z": -1.48
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": 0.2387,
+       "z": -1.18
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": 0.5001,
+       "z": -0.03
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": 0.8443,
+       "z": 1.48
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": 1.0714,
+       "z": 2.48
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": 1.0914,
+       "z": 2.57
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": 0.9616,
+       "z": 2.0
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": null,
+       "value": 0.7302,
+       "z": 0.98
+      },
+      {
+       "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-12",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    },
+    {
+     "series": "real_pce_durables",
+     "label": "Real consumer spending on durable goods (chained 2017 dollars), 3 months on the previous 3 months",
+     "short_label": "Durables",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "pct_change_3m_on_3m",
+     "transform_label": "Percentage change, 3 months on the previous 3 months",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-10",
+      "label": null,
+      "name": "October 2026",
+      "column": "2026-10",
+      "value": 1.373,
+      "z": -0.03
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 1.4105,
+      "sd": 1.1857,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 1.4105,
+       "sd": 1.1857,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 1.4387,
+       "sd": 1.0957,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 1.5049,
+       "sd": 1.1726,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": null,
+      "next_release": "2026-12-23"
+     },
+     "data_through": "2026-10",
+     "data_through_label": "October 2026",
+     "source": {
+      "publisher": "BEA",
+      "dataset": "NIPA Table 2.8.6, line 3",
+      "series_id": "DDURRX"
+     },
+     "importance": 3,
+     "cells": [
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": 0.2027,
+       "z": -1.02
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": 0.0102,
+       "z": -1.18
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": 0.4104,
+       "z": -0.84
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": 1.4967,
+       "z": 0.07
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": 1.8651,
+       "z": 0.38
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": 1.7916,
+       "z": 0.32
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": 1.1429,
+       "z": -0.23
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": 1.2815,
+       "z": -0.11
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": 1.0274,
+       "z": -0.32
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": null,
+       "value": 1.373,
+       "z": -0.03
+      },
+      {
+       "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-12",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    },
+    {
+     "series": "real_pce_nondurables",
+     "label": "Real consumer spending on nondurable goods (chained 2017 dollars), 3 months on the previous 3 months",
+     "short_label": "Nondurables",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "pct_change_3m_on_3m",
+     "transform_label": "Percentage change, 3 months on the previous 3 months",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-10",
+      "label": null,
+      "name": "October 2026",
+      "column": "2026-10",
+      "value": 1.4647,
+      "z": 1.74
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 0.6902,
+      "sd": 0.4458,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 0.6902,
+       "sd": 0.4458,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 0.7175,
+       "sd": 0.4162,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 0.582,
+       "sd": 0.4478,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": null,
+      "next_release": "2026-12-23"
+     },
+     "data_through": "2026-10",
+     "data_through_label": "October 2026",
+     "source": {
+      "publisher": "BEA",
+      "dataset": "NIPA Table 2.8.6, line 8",
+      "series_id": "DNDGRX"
+     },
+     "importance": 3,
+     "cells": [
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": -0.0655,
+       "z": -1.7
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": -0.0898,
+       "z": -1.75
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": 0.0824,
+       "z": -1.36
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": 0.4749,
+       "z": -0.48
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": 0.7496,
+       "z": 0.13
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": 0.7572,
+       "z": 0.15
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": 0.5708,
+       "z": -0.27
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": 0.9214,
+       "z": 0.52
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": 1.2356,
+       "z": 1.22
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": null,
+       "value": 1.4647,
+       "z": 1.74
+      },
+      {
+       "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-12",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "government_and_trade",
+   "label": "Government and trade",
+   "folded": true,
+   "rows": [
+    {
+     "series": "gov_real",
+     "label": "Real government consumption expenditures and gross investment, quarter on quarter at an annual rate",
+     "short_label": "Government spending",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "Q",
+     "period_convention": "quarter",
+     "coloured": true,
+     "latest": {
+      "period": "2026-Q3",
+      "label": null,
+      "name": "July to September 2026",
+      "column": "2026-09",
+      "value": 5.7,
+      "z": 1.67
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 2.2687,
+      "sd": 2.0597,
+      "n": 16,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 2.2687,
+       "sd": 2.0597,
+       "n": 16,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 2.325,
+       "sd": 1.877,
+       "n": 20,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 0.275,
+       "sd": 2.8319,
+       "n": 40,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-12-02",
+      "next_release": "2026-12-23"
+     },
+     "data_through": "2026-Q3",
+     "data_through_label": "July to September 2026",
+     "source": {
+      "publisher": "BEA",
+      "dataset": "NIPA Table 1.1.1, line 22",
+      "series_id": "A822RL"
+     },
+     "importance": 2,
+     "cells": [
+      {
+       "period": "2026-01",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-02",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-Q1",
+       "label": null,
+       "value": 4.7,
+       "z": 1.18
+      },
+      {
+       "period": "2026-04",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-05",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-Q2",
+       "label": null,
+       "value": -0.1,
+       "z": -1.15
+      },
+      {
+       "period": "2026-07",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-08",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-Q3",
+       "label": null,
+       "value": 5.7,
+       "z": 1.67
+      },
+      {
+       "period": "2026-10",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-12",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    },
+    {
+     "series": "exports_real",
+     "label": "Real exports of goods and services, quarter on quarter at an annual rate",
+     "short_label": "Exports",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "Q",
+     "period_convention": "quarter",
+     "coloured": true,
+     "latest": {
+      "period": "2026-Q3",
+      "label": null,
+      "name": "July to September 2026",
+      "column": "2026-09",
+      "value": -5.4,
+      "z": -1.8
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 2.275,
+      "sd": 4.2542,
+      "n": 16,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 2.275,
+       "sd": 4.2542,
+       "n": 16,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 1.535,
+       "sd": 4.1578,
+       "n": 20,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 3.3725,
+       "sd": 4.507,
+       "n": 40,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-12-02",
+      "next_release": "2026-12-23"
+     },
+     "data_through": "2026-Q3",
+     "data_through_label": "July to September 2026",
+     "source": {
+      "publisher": "BEA",
+      "dataset": "NIPA Table 1.1.1, line 16",
+      "series_id": "A020RL"
+     },
+     "importance": 2,
+     "cells": [
+      {
+       "period": "2026-01",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-02",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-Q1",
+       "label": null,
+       "value": 13.9,
+       "z": 2.73
+      },
+      {
+       "period": "2026-04",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-05",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-Q2",
+       "label": null,
+       "value": 5.0,
+       "z": 0.64
+      },
+      {
+       "period": "2026-07",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-08",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-Q3",
+       "label": null,
+       "value": -5.4,
+       "z": -1.8
+      },
+      {
+       "period": "2026-10",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-12",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    },
+    {
+     "series": "imports_real",
+     "label": "Real imports of goods and services, quarter on quarter at an annual rate",
+     "short_label": "Imports",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "Q",
+     "period_convention": "quarter",
+     "coloured": true,
+     "latest": {
+      "period": "2026-Q3",
+      "label": null,
+      "name": "July to September 2026",
+      "column": "2026-09",
+      "value": 19.2,
+      "z": 4.01
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 2.3375,
+      "sd": 4.2052,
+      "n": 16,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 2.3375,
+       "sd": 4.2052,
+       "n": 16,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 2.53,
+       "sd": 3.8468,
+       "n": 20,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 3.7575,
+       "sd": 4.8653,
+       "n": 40,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-12-02",
+      "next_release": "2026-12-23"
+     },
+     "data_through": "2026-Q3",
+     "data_through_label": "July to September 2026",
+     "source": {
+      "publisher": "BEA",
+      "dataset": "NIPA Table 1.1.1, line 19",
+      "series_id": "A021RL"
+     },
+     "importance": 2,
+     "cells": [
+      {
+       "period": "2026-01",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-02",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-Q1",
+       "label": null,
+       "value": 11.5,
+       "z": 2.18
+      },
+      {
+       "period": "2026-04",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-05",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-Q2",
+       "label": null,
+       "value": 12.6,
+       "z": 2.44
+      },
+      {
+       "period": "2026-07",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-08",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-Q3",
+       "label": null,
+       "value": 19.2,
+       "z": 4.01
+      },
+      {
+       "period": "2026-10",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-12",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
       }
      ]
     }
@@ -1702,6 +7497,6 @@
  ],
  "data_through": "July to September 2026",
  "data_through_period": "2026-Q3",
- "content_hash": "sha256:d78b64e946491adee218b29040753b9be7b08556aefb6afefb58c1a37687801c",
- "generated_at": "2026-12-18T08:16:54Z"
+ "content_hash": "sha256:a24a70ad81db24a049104a5ba3babb166cfc309cf26f8ee73dae04344dd9cb18",
+ "generated_at": "2026-12-18T09:11:18Z"
 }

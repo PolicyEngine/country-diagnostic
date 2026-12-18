@@ -91,6 +91,10 @@
           "label": {
             "type": "string"
           },
+          "folded": {
+            "type": "boolean",
+            "description": "Shown folded (closed) by default: detail groups that follow the headline ones"
+          },
           "rows": {
             "type": "array",
             "minItems": 1,
@@ -452,6 +456,14 @@
                     "additionalProperties": false
                   },
                   "maxItems": 12
+                },
+                "importance": {
+                  "enum": [
+                    1,
+                    2,
+                    3
+                  ],
+                  "description": "1 headline, 2 supporting, 3 detail"
                 }
               },
               "required": [

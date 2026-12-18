@@ -44,6 +44,7 @@
   {
    "id": "rates",
    "label": "Rates",
+   "folded": false,
    "rows": [
     {
      "series": "fed_funds",
@@ -121,6 +122,7 @@
       "dataset": "H.15 Selected Interest Rates",
       "series_id": "RIFSPFF_N.M"
      },
+     "importance": 1,
      "cells": [
       {
        "period": "2025-12",
@@ -284,6 +286,7 @@
       "dataset": "H.15 Selected Interest Rates",
       "series_id": "RIFLGFCY02_N.M"
      },
+     "importance": 1,
      "cells": [
       {
        "period": "2025-12",
@@ -447,6 +450,7 @@
       "dataset": "H.15 Selected Interest Rates",
       "series_id": "RIFLGFCY10_N.M"
      },
+     "importance": 1,
      "cells": [
       {
        "period": "2025-12",
@@ -539,6 +543,7 @@
   {
    "id": "mortgages",
    "label": "Mortgages",
+   "folded": false,
    "rows": [
     {
      "series": "mort_30y",
@@ -616,6 +621,7 @@
       "dataset": "Primary Mortgage Market Survey",
       "series_id": "30-yr FRM"
      },
+     "importance": 1,
      "cells": [
       {
        "period": "2025-12",
@@ -779,6 +785,7 @@
       "dataset": "Charge-off and delinquency rates on loans and leases at commercial banks",
       "series_id": "STFBQDSS%STFBAILSS_XEOP_XDO_MA.Q"
      },
+     "importance": 1,
      "cells": [
       {
        "period": "2025-12",
@@ -871,6 +878,7 @@
   {
    "id": "credit",
    "label": "Credit",
+   "folded": false,
    "rows": [
     {
      "series": "consumer_credit",
@@ -948,6 +956,7 @@
       "dataset": "G.19 Consumer Credit",
       "series_id": "DTCTL.M"
      },
+     "importance": 1,
      "cells": [
       {
        "period": "2025-12",
@@ -1111,6 +1120,7 @@
       "dataset": "G.19 Consumer Credit",
       "series_id": "RIFSPBCICCI_N.M"
      },
+     "importance": 1,
      "cells": [
       {
        "period": "2025-12",
@@ -1274,6 +1284,7 @@
       "dataset": "H.8 Assets and Liabilities of Commercial Banks",
       "series_id": "B1020NCBAM"
      },
+     "importance": 1,
      "cells": [
       {
        "period": "2025-12",
@@ -1366,6 +1377,7 @@
   {
    "id": "housing",
    "label": "Housing",
+   "folded": false,
    "rows": [
     {
      "series": "hpi",
@@ -1443,6 +1455,7 @@
       "dataset": "HPI master file",
       "series_id": "traditional, purchase-only, monthly, USA"
      },
+     "importance": 1,
      "cells": [
       {
        "period": "2025-12",
@@ -1531,6 +1544,1503 @@
      ]
     }
    ]
+  },
+  {
+   "id": "rates_detail",
+   "label": "Rates detail",
+   "folded": true,
+   "rows": [
+    {
+     "series": "tsy_3m",
+     "label": "3-month Treasury yield (constant maturity, monthly average), change on a year earlier",
+     "short_label": "3-month Treasury",
+     "unit": "percent",
+     "decimals": 2,
+     "transform": "change_12m",
+     "transform_label": "Change on a year earlier",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-11",
+      "label": null,
+      "name": "November 2026",
+      "column": "2026-11",
+      "value": 0.35,
+      "z": -0.34
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 0.5127,
+      "sd": 0.483,
+      "n": 48,
+      "short": false,
+      "sd_floor": 0.25
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 0.5127,
+       "sd": 0.483,
+       "n": 48,
+       "short": false,
+       "sd_floor": 0.25,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 0.4143,
+       "sd": 0.4754,
+       "n": 60,
+       "short": false,
+       "sd_floor": 0.25,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 0.1953,
+       "sd": 0.4034,
+       "n": 120,
+       "short": false,
+       "sd_floor": 0.25,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": null,
+      "next_release": null
+     },
+     "data_through": "2026-11",
+     "data_through_label": "November 2026",
+     "source": {
+      "publisher": "Federal Reserve Board",
+      "dataset": "H.15 Selected Interest Rates",
+      "series_id": "RIFLGFCM03_N.M"
+     },
+     "importance": 2,
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": null,
+       "value": -0.71,
+       "z": -2.53
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": -0.67,
+       "z": -2.45
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": -0.64,
+       "z": -2.39
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": -0.62,
+       "z": -2.35
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": -0.62,
+       "z": -2.35
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": -0.67,
+       "z": -2.45
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": -0.61,
+       "z": -2.32
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": -0.54,
+       "z": -2.18
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": -0.42,
+       "z": -1.93
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": 0.02,
+       "z": -1.02
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": null,
+       "value": 0.25,
+       "z": -0.54
+      },
+      {
+       "period": "2026-11",
+       "source_period": "2026-11",
+       "label": null,
+       "value": 0.35,
+       "z": -0.34
+      }
+     ]
+    },
+    {
+     "series": "real_10y",
+     "label": "10-year TIPS yield (inflation-indexed, constant maturity, monthly average), change on a year earlier",
+     "short_label": "10-year real yield",
+     "unit": "percent",
+     "decimals": 2,
+     "transform": "change_12m",
+     "transform_label": "Change on a year earlier",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-11",
+      "label": null,
+      "name": "November 2026",
+      "column": "2026-11",
+      "value": 0.94,
+      "z": 2.23
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": -0.0121,
+      "sd": 0.4264,
+      "n": 48,
+      "short": false,
+      "sd_floor": 0.25
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": -0.0121,
+       "sd": 0.4264,
+       "n": 48,
+       "short": false,
+       "sd_floor": 0.25,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": -0.008,
+       "sd": 0.3994,
+       "n": 60,
+       "short": false,
+       "sd_floor": 0.25,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": -0.1253,
+       "sd": 0.6285,
+       "n": 120,
+       "short": false,
+       "sd_floor": 0.25,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": null,
+      "next_release": null
+     },
+     "data_through": "2026-11",
+     "data_through_label": "November 2026",
+     "source": {
+      "publisher": "Federal Reserve Board",
+      "dataset": "H.15 Selected Interest Rates",
+      "series_id": "RIFLGFCY10_XII_N.M"
+     },
+     "importance": 2,
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": null,
+       "value": -0.19,
+       "z": -0.42
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": -0.32,
+       "z": -0.72
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": -0.21,
+       "z": -0.46
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": -0.04,
+       "z": -0.07
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": -0.1,
+       "z": -0.21
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": -0.07,
+       "z": -0.14
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": 0.09,
+       "z": 0.24
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": 0.34,
+       "z": 0.83
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": 0.52,
+       "z": 1.25
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": 0.89,
+       "z": 2.12
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": null,
+       "value": 1.02,
+       "z": 2.42
+      },
+      {
+       "period": "2026-11",
+       "source_period": "2026-11",
+       "label": null,
+       "value": 0.94,
+       "z": 2.23
+      }
+     ]
+    },
+    {
+     "series": "curve_2s10s",
+     "label": "Yield curve: 10-year less 2-year Treasury yield (monthly averages)",
+     "short_label": "10-year less 2-year",
+     "unit": "percentage_points",
+     "decimals": 2,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-11",
+      "label": null,
+      "name": "November 2026",
+      "column": "2026-11",
+      "value": 0.29,
+      "z": -0.86
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 0.6235,
+      "sd": 0.3887,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 0.6235,
+       "sd": 0.3887,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 0.7888,
+       "sd": 0.4842,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 1.4438,
+       "sd": 0.808,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": null,
+      "next_release": null
+     },
+     "data_through": "2026-11",
+     "data_through_label": "November 2026",
+     "source": {
+      "publisher": "PolicyEngine from Federal Reserve H.15",
+      "dataset": "H.15",
+      "series_id": "RIFLGFCY10_N.M minus RIFLGFCY02_N.M"
+     },
+     "importance": 1,
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": null,
+       "value": 0.64,
+       "z": 0.04
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": 0.67,
+       "z": 0.12
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": 0.66,
+       "z": 0.09
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": 0.54,
+       "z": -0.21
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": 0.52,
+       "z": -0.27
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": 0.48,
+       "z": -0.37
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": 0.36,
+       "z": -0.68
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": 0.38,
+       "z": -0.63
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": 0.46,
+       "z": -0.42
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": 0.34,
+       "z": -0.73
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": null,
+       "value": 0.39,
+       "z": -0.6
+      },
+      {
+       "period": "2026-11",
+       "source_period": "2026-11",
+       "label": null,
+       "value": 0.29,
+       "z": -0.86
+      }
+     ]
+    },
+    {
+     "series": "curve_3m10y",
+     "label": "Yield curve: 10-year Treasury yield less 3-month Treasury yield (monthly averages)",
+     "short_label": "10-year less 3-month",
+     "unit": "percentage_points",
+     "decimals": 2,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-11",
+      "label": null,
+      "name": "November 2026",
+      "column": "2026-11",
+      "value": 0.68,
+      "z": -0.46
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 0.9706,
+      "sd": 0.632,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 0.9706,
+       "sd": 0.632,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 1.193,
+       "sd": 0.7234,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 1.8293,
+       "sd": 0.9235,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": null,
+      "next_release": null
+     },
+     "data_through": "2026-11",
+     "data_through_label": "November 2026",
+     "source": {
+      "publisher": "PolicyEngine from Federal Reserve H.15",
+      "dataset": "H.15",
+      "series_id": "RIFLGFCY10_N.M minus RIFLGFCM03_N.M"
+     },
+     "importance": 2,
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": null,
+       "value": 0.46,
+       "z": -0.81
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": 0.54,
+       "z": -0.68
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": 0.44,
+       "z": -0.84
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": 0.53,
+       "z": -0.7
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": 0.62,
+       "z": -0.55
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": 0.79,
+       "z": -0.29
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": 0.66,
+       "z": -0.49
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": 0.73,
+       "z": -0.38
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": 0.8,
+       "z": -0.27
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": 0.9,
+       "z": -0.11
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": null,
+       "value": 0.9,
+       "z": -0.11
+      },
+      {
+       "period": "2026-11",
+       "source_period": "2026-11",
+       "label": null,
+       "value": 0.68,
+       "z": -0.46
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "housing_construction",
+   "label": "Housing construction",
+   "folded": true,
+   "rows": [
+    {
+     "series": "permits",
+     "label": "Housing units authorized by building permits (seasonally adjusted annual rate, thousands), 12-month change",
+     "short_label": "Building permits",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "pct_change_12m",
+     "transform_label": "Percentage change on a year earlier",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-11",
+      "label": null,
+      "name": "November 2026",
+      "column": "2026-11",
+      "value": -15.7709,
+      "z": -2.95
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 4.3921,
+      "sd": 6.8438,
+      "n": 48,
+      "short": false,
+      "sd_floor": 1
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 4.3921,
+       "sd": 6.8438,
+       "n": 48,
+       "short": false,
+       "sd_floor": 1,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 5.9268,
+       "sd": 8.0931,
+       "n": 60,
+       "short": false,
+       "sd_floor": 1,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 9.7772,
+       "sd": 12.7578,
+       "n": 120,
+       "short": false,
+       "sd_floor": 1,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": null,
+      "next_release": "2027-01-20"
+     },
+     "data_through": "2026-11",
+     "data_through_label": "November 2026",
+     "source": {
+      "publisher": "Census Bureau",
+      "dataset": "New Residential Construction (permits_cust.xlsx, Seasonally Adjusted)",
+      "series_id": "United States, total"
+     },
+     "importance": 1,
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": null,
+       "value": 1.0225,
+       "z": -0.49
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": -4.7847,
+       "z": -1.34
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": 6.5007,
+       "z": 0.31
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": -8.6461,
+       "z": -1.91
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": -1.5225,
+       "z": -0.86
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": -0.4237,
+       "z": -0.7
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": -1.787,
+       "z": -0.9
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": 2.3571,
+       "z": -0.3
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": 4.1574,
+       "z": -0.03
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": -3.1856,
+       "z": -1.11
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": null,
+       "value": -8.5331,
+       "z": -1.89
+      },
+      {
+       "period": "2026-11",
+       "source_period": "2026-11",
+       "label": null,
+       "value": -15.7709,
+       "z": -2.95
+      }
+     ]
+    },
+    {
+     "series": "completions",
+     "label": "Housing completions (seasonally adjusted annual rate, thousands), 12-month change",
+     "short_label": "Completions",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "pct_change_12m",
+     "transform_label": "Percentage change on a year earlier",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-11",
+      "label": null,
+      "name": "November 2026",
+      "column": "2026-11",
+      "value": -23.1462,
+      "z": -3.53
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 7.2732,
+      "sd": 8.6158,
+      "n": 48,
+      "short": false,
+      "sd_floor": 1
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 7.2732,
+       "sd": 8.6158,
+       "n": 48,
+       "short": false,
+       "sd_floor": 1,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 7.7423,
+       "sd": 8.7753,
+       "n": 60,
+       "short": false,
+       "sd_floor": 1,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 5.7646,
+       "sd": 14.3395,
+       "n": 120,
+       "short": false,
+       "sd_floor": 1,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": null,
+      "next_release": "2027-01-20"
+     },
+     "data_through": "2026-11",
+     "data_through_label": "November 2026",
+     "source": {
+      "publisher": "Census Bureau",
+      "dataset": "New Residential Construction (comps_cust.xlsx, Seasonally Adjusted)",
+      "series_id": "United States, total"
+     },
+     "importance": 2,
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": null,
+       "value": -4.1284,
+       "z": -1.32
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": -12.682,
+       "z": -2.32
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": -15.3994,
+       "z": -2.63
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": -13.3207,
+       "z": -2.39
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": -1.6903,
+       "z": -1.04
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": -13.2026,
+       "z": -2.38
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": -1.9679,
+       "z": -1.07
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": -11.8819,
+       "z": -2.22
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": -23.9664,
+       "z": -3.63
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": -13.2756,
+       "z": -2.39
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": null,
+       "value": -10.7822,
+       "z": -2.1
+      },
+      {
+       "period": "2026-11",
+       "source_period": "2026-11",
+       "label": null,
+       "value": -23.1462,
+       "z": -3.53
+      }
+     ]
+    },
+    {
+     "series": "under_construction",
+     "label": "Housing units under construction (seasonally adjusted, thousands), 12-month change",
+     "short_label": "Under construction",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "pct_change_12m",
+     "transform_label": "Percentage change on a year earlier",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "latest": {
+      "period": "2026-11",
+      "label": null,
+      "name": "November 2026",
+      "column": "2026-11",
+      "value": -1.2298,
+      "z": -1.59
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 6.4358,
+      "sd": 4.809,
+      "n": 48,
+      "short": false,
+      "sd_floor": 1
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 6.4358,
+       "sd": 4.809,
+       "n": 48,
+       "short": false,
+       "sd_floor": 1,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 8.478,
+       "sd": 5.9607,
+       "n": 60,
+       "short": false,
+       "sd_floor": 1,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 7.5136,
+       "sd": 15.7729,
+       "n": 120,
+       "short": false,
+       "sd_floor": 1,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": null,
+      "next_release": "2027-01-20"
+     },
+     "data_through": "2026-11",
+     "data_through_label": "November 2026",
+     "source": {
+      "publisher": "Census Bureau",
+      "dataset": "New Residential Construction (under_cust.xlsx, Seasonally Adjusted)",
+      "series_id": "United States, total"
+     },
+     "importance": 2,
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": null,
+       "value": -10.4196,
+       "z": -3.5
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": null,
+       "value": -9.737,
+       "z": -3.36
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": null,
+       "value": -9.8652,
+       "z": -3.39
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": null,
+       "value": -9.8571,
+       "z": -3.39
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": null,
+       "value": -9.0387,
+       "z": -3.22
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": null,
+       "value": -8.1438,
+       "z": -3.03
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": null,
+       "value": -6.8249,
+       "z": -2.76
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": null,
+       "value": -5.5887,
+       "z": -2.5
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": null,
+       "value": -3.5034,
+       "z": -2.07
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": null,
+       "value": -4.1572,
+       "z": -2.2
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": null,
+       "value": -2.9726,
+       "z": -1.96
+      },
+      {
+       "period": "2026-11",
+       "source_period": "2026-11",
+       "label": null,
+       "value": -1.2298,
+       "z": -1.59
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "credit_detail",
+   "label": "Credit detail",
+   "folded": true,
+   "rows": [
+    {
+     "series": "cc_delinq",
+     "label": "Delinquency rate on credit card loans, all banks (seasonally adjusted)",
+     "short_label": "Credit card delinquency",
+     "unit": "percent",
+     "decimals": 2,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "Q",
+     "period_convention": "quarter",
+     "coloured": true,
+     "latest": {
+      "period": "2026-Q3",
+      "label": null,
+      "name": "July to September 2026",
+      "column": "2026-09",
+      "value": 2.83,
+      "z": 2.7
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 2.4581,
+      "sd": 0.1379,
+      "n": 16,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 2.4581,
+       "sd": 0.1379,
+       "n": 16,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 2.3935,
+       "sd": 0.1808,
+       "n": 20,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 2.8017,
+       "sd": 0.8359,
+       "n": 40,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": null,
+      "next_release": null
+     },
+     "data_through": "2026-Q3",
+     "data_through_label": "July to September 2026",
+     "source": {
+      "publisher": "Federal Reserve Board",
+      "dataset": "Charge-off and delinquency rates on loans and leases at commercial banks",
+      "series_id": "STFBQDCC%STFBAILCC_XEOP_MA.Q"
+     },
+     "importance": 1,
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-Q4",
+       "label": null,
+       "value": 2.94,
+       "z": 3.49
+      },
+      {
+       "period": "2026-01",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-02",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-Q1",
+       "label": null,
+       "value": 2.91,
+       "z": 3.28
+      },
+      {
+       "period": "2026-04",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-05",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-Q2",
+       "label": null,
+       "value": 2.85,
+       "z": 2.84
+      },
+      {
+       "period": "2026-07",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-08",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-Q3",
+       "label": null,
+       "value": 2.83,
+       "z": 2.7
+      },
+      {
+       "period": "2026-10",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    },
+    {
+     "series": "consumer_delinq",
+     "label": "Delinquency rate on all consumer loans, all banks (seasonally adjusted)",
+     "short_label": "Consumer loan delinquency",
+     "unit": "percent",
+     "decimals": 2,
+     "transform": "level",
+     "transform_label": "As published",
+     "frequency": "Q",
+     "period_convention": "quarter",
+     "coloured": true,
+     "latest": {
+      "period": "2026-Q3",
+      "label": null,
+      "name": "July to September 2026",
+      "column": "2026-09",
+      "value": 2.62,
+      "z": 3.44
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 2.2306,
+      "sd": 0.1132,
+      "n": 16,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 2.2306,
+       "sd": 0.1132,
+       "n": 16,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 2.1845,
+       "sd": 0.1382,
+       "n": 20,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 2.5765,
+       "sd": 0.6522,
+       "n": 40,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": null,
+      "next_release": null
+     },
+     "data_through": "2026-Q3",
+     "data_through_label": "July to September 2026",
+     "source": {
+      "publisher": "Federal Reserve Board",
+      "dataset": "Charge-off and delinquency rates on loans and leases at commercial banks",
+      "series_id": "STFBQDC%STFBAILC_XEOP_MA.Q"
+     },
+     "importance": 2,
+     "cells": [
+      {
+       "period": "2025-12",
+       "source_period": "2025-Q4",
+       "label": null,
+       "value": 2.63,
+       "z": 3.53
+      },
+      {
+       "period": "2026-01",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-02",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-Q1",
+       "label": null,
+       "value": 2.64,
+       "z": 3.62
+      },
+      {
+       "period": "2026-04",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-05",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-Q2",
+       "label": null,
+       "value": 2.63,
+       "z": 3.53
+      },
+      {
+       "period": "2026-07",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-08",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-Q3",
+       "label": null,
+       "value": 2.62,
+       "z": 3.44
+      },
+      {
+       "period": "2026-10",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
+      {
+       "period": "2026-11",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      }
+     ]
+    }
+   ]
   }
  ],
  "omitted_groups": [],
@@ -1552,6 +3062,6 @@
  ],
  "data_through": "November 2026",
  "data_through_period": "2026-11",
- "content_hash": "sha256:43e37fe073ad8f8ab7a0ecf278dbe534e6a21cddd592d1a58f7e441fb81ec52e",
- "generated_at": "2026-12-18T08:33:34Z"
+ "content_hash": "sha256:275646f46060aa1694007af72f58f4b9222082f778da7cfca7881175124ce434",
+ "generated_at": "2026-12-18T09:11:18Z"
 }
