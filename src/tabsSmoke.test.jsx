@@ -109,7 +109,7 @@ describe("the frame on every page", () => {
     await openAt("");
     expect(screen.getByRole("heading", { level: 1, name: TITLE })).toBeInTheDocument();
     // The band says how updates work, never the old dates or all-data buttons
-    expect(document.querySelector(".band-status")).toHaveTextContent("Checked daily");
+    expect(document.querySelector(".band-status")).toBeInTheDocument();
     expect(screen.queryByText(DESCRIPTION)).toBeNull();
     expect(screen.queryByRole("button", { name: /All data/ })).toBeNull();
     expect(screen.queryByRole("link", { name: /All data/ })).toBeNull();
@@ -131,10 +131,10 @@ describe("the frame on every page", () => {
       latestRelease: { label: "CPI", date: "2026-12-16" },
       files: { excel: "data/all-data.xlsx", csv: "data/all-data.csv" },
     });
-    expect(document.querySelector(".band-status")).toHaveTextContent(/^Checked daily · \d{1,2} \w{3,4} \d{4}$/);
+    expect(document.querySelector(".band-status")).toHaveTextContent(/^Checked 1 hour ago · \d{1,2} \w{3,4}, \d{2}:\d{2} UK time$/);
     fireEvent.click(screen.getByRole("button", { name: "How updates work" }));
     const more = screen.getByRole("group", { name: "How updates work" });
-    expect(more).toHaveTextContent(/Last check.*\d{2}:\d{2} UK time.*Newest data.*CPI, 16 Dec 2026/);
+    expect(more).toHaveTextContent(/Last check.*UK time.*Last new data.*CPI, 16 Dec.*Next check.*\d{2}:\d{2} UK time/);
     expect(within(more).getByRole("link", { name: "Release calendar" })).toHaveAttribute("href", "?tab=overview#release-calendar");
     fireEvent.keyDown(document, { key: "Escape" });
     expect(screen.queryByRole("group", { name: "How updates work" })).toBeNull();
@@ -149,10 +149,10 @@ describe("the frame on every page", () => {
     expect(screen.queryByRole("dialog", { name: "About this tracker" })).toBeNull();
   });
 
-  it("names the day of a check more than two days old, not a daily check", async () => {
+  it("names the time of a check more than two days old, with no 'ago'", async () => {
     await openAt("", { checkedAt: new Date(Date.now() - 49 * 3600 * 1000).toISOString() });
     expect(document.querySelector(".band-status")).toHaveAttribute("data-status", "stale");
-    expect(document.querySelector(".band-status")).toHaveTextContent(/^Last checked \d{1,2} \w{3,4} \d{4}$/);
+    expect(document.querySelector(".band-status")).toHaveTextContent(/^Last checked \d{1,2} \w{3,4}( \d{4})?, \d{2}:\d{2} UK time$/);
   });
 
   it("gives each data tab its own Data through, and none on Households", async () => {

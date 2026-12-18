@@ -27,6 +27,10 @@ export const UK = {
   // The release calendar's weeks start on Monday
   weekStart: 1,
   zone: { id: "Europe/London", label: "UK time" },
+  // When the data job runs, in the zone's clock (.github/workflows/refresh-data.yml):
+  // every day at `daily`, and on weekdays at the first of `afterRelease` at
+  // or after a release due that day
+  checks: { daily: "07:20", afterRelease: ["07:05", "07:30", "09:00", "09:35", "10:00", "12:00", "13:00"] },
   // Overview's heat map: each tab's headline rows (heatmap/<tab>.json series)
   overviewRows: {
     prices: ["cpi", "core_cpi", "cpi_services"],

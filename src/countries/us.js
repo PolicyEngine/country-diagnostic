@@ -198,6 +198,8 @@ export const US = {
   // The release calendar's weeks start on Sunday
   weekStart: 0,
   zone: { id: "America/New_York", label: "ET" },
+  // When the data job runs, in the zone's clock (.github/workflows/refresh-data.yml)
+  checks: { daily: "06:40", afterRelease: ["08:45", "10:20", "14:20"] },
   // Overview's heat map: each tab's headline rows (heatmap/<tab>.json series)
   overviewRows: {
     prices: ["cpi", "pce_price", "core_pce"],

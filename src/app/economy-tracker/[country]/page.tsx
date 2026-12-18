@@ -13,6 +13,8 @@ export const dynamic = 'force-static';
 type Manifest = {
   updated?: string;
   checked?: string;
+  // The data's version (left out: updated, checked and other stamps)
+  content_hash?: string;
   // Added by the data job: the newest release the tracker holds
   latest_release?: { label?: string; publisher?: string; date?: string; series?: string[] } | null;
   data_through?: { by_tab?: Record<string, string> } & Record<string, unknown>;
@@ -110,6 +112,8 @@ export default async function HomePage({ params }: { params: Promise<{ country: 
       updated={manifest.updated ? formatDate(manifest.updated) : null}
       checked={manifest.checked ? formatDate(manifest.checked) : null}
       checkedAt={manifest.checked ?? null}
+      updatedAt={manifest.updated ?? null}
+      dataVersion={manifest.content_hash ?? null}
       latestRelease={manifest.latest_release?.label ? { label: manifest.latest_release.label, date: manifest.latest_release.date ?? undefined } : null}
       dataThroughByTab={dataThroughByTab(manifest)}
       registry={readRegistry(DATA)}

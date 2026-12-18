@@ -6,10 +6,11 @@ import { VIEWS } from "./utils/views";
 
 it("prerenders the frame and the Overview tab without a browser or any figures", () => {
   expect(typeof window).toBe("undefined");
-  const html = renderToString(<App />);
+  const html = renderToString(<App checkedAt="2026-12-18T07:24:00Z" />);
   // The title, its country a menu button
   expect(html.match(/<h1>.*?<\/h1>/s)[0].replace(/<[^>]+>/g, "")).toBe(TITLE);
-  expect(html).toContain("Checked daily");
+  // The last check's time only: the reader's clock is not known yet
+  expect(html.replace(/<[^>]+>/g, "")).toContain("Checked 18 Dec, 07:24 UK time");
   for (const view of VIEWS) expect(html).toContain(view.label);
   // The default tab's panel is in the static HTML; no other tab's is
   expect(html).toContain('id="panel-overview"');

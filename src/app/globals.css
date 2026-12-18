@@ -2554,6 +2554,23 @@ svg.lucide {
   color: var(--band-ink);
 }
 
+/* A phone: "Checked 2 hours ago" only; the exact time is in the panel */
+@media (max-width: 480px) {
+  .band-status-stamp {
+    display: none;
+  }
+
+  /* With new data: the chip says it, and reload says enough */
+  .band-new-data {
+    padding-left: 4px;
+    border: 0;
+  }
+
+  .band-new-data-text {
+    display: none;
+  }
+}
+
 .band-status.is-stale .band-status-text {
   color: var(--band-ink-label);
   font-style: italic;
@@ -2579,6 +2596,46 @@ svg.lucide {
 }
 
 .band-status-info:focus-visible {
+  outline: 2px solid var(--band-ink);
+  outline-offset: 1px;
+}
+
+/* "New data is available · Reload": the data moved on while the page was
+   open (HeaderStatus.jsx useNewData). Quiet, in the band's own ink */
+.band-new-data {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  margin-left: 4px;
+  padding: 2px 4px 2px 10px;
+  border: 1px solid var(--band-ink-border);
+  border-radius: 999px;
+  font-size: var(--fs-caption);
+  white-space: nowrap;
+  color: var(--band-ink);
+}
+
+.band-new-data-reload {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--band-ink-hover);
+  font: inherit;
+  font-weight: 600;
+  color: var(--band-ink);
+  cursor: pointer;
+}
+
+.band-new-data-reload:hover {
+  background: var(--band-ink-active);
+}
+
+.band-new-data-reload:focus-visible {
   outline: 2px solid var(--band-ink);
   outline-offset: 1px;
 }

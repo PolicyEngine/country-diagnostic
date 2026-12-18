@@ -1,50 +1,116 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { useCountry } from "../utils/country";
-import { ArrowRight, ClockAlert, Download, Info, RefreshCw } from "lucide-react";
+import { ArrowRight, ClockAlert, Download, Info, RefreshCw, RotateCw } from "lucide-react";
 import { TabLink } from "../utils/methodLink";
 import { CALENDAR_ID } from "./overview/calendarLink";
-import { CHECK_EXPLAINER, formatCheck, isStale, newestData } from "../utils/updateStatus";
+import { CHECK_EXPLAINER, POLL_MS, checkLine, isStale, newestLine, nextCheck, slotText } from "../utils/updateStatus";
+import { useReleases } from "../utils/releases";
+import { zonedNow } from "../utils/releaseLists";
 
 /**
- * The title band's status line: "Checked daily · 18 Dec 2026", the day the
- * tracker last checked its sources. The info button shows, on hover or a tap, a small panel
- * with the rest: how the checks run, the check's time and the newest data,
- * with a link to Overview's release calendar. A last check more than two
- * days old reads "Last checked 14 Dec 2026". The age is worked out after
- * the page opens (the page itself is built once), so the static HTML
- * always shows the plain line.
+ * The title band's status line: how long ago the tracker last checked its
+ * sources and the check's exact time, "Checked 2 hours ago · 18 Dec, 07:24
+ * UK time" (ET for the US). The words keep up with the reader's clock,
+ * minute by minute. The info button shows, on hover or a tap, a small
+ * panel with the rest: how the checks run, the newest data, the next
+ * scheduled check, with a link to Overview's release calendar. A last
+ * check more than two days old reads "Last checked 14 Dec, 07:24 UK time".
+ *
+ * While the page is open it re-reads manifest.json every ten minutes (the
+ * file is served with max-age=0); if the data has changed since the page
+ * was built, a quiet "New data is available · Reload" shows instead of
+ * figures changing under the reader. Nothing here starts a data update:
+ * only the scheduled job does that.
+ *
+ * The page itself is built once, so the static HTML shows the time only.
  *
  * @param {Object} props
  * @param {string|null} [props.checked] - manifest.checked (ISO time)
+ * @param {string|null} [props.updated] - manifest.updated (ISO time): the data's last change
+ * @param {string|null} [props.version] - manifest.content_hash: the data's version
  * @param {{label: string, date?: string}|null} [props.latest] - manifest.latest_release
- * @param {Date} [props.now] - For tests: the time to compare with
+ * @param {Date} [props.now] - For tests: the time to compare with (no clock runs)
  */
-export function UpdateStatus({ checked = null, latest = null, now: fixedNow = null }) {
-  const { zone } = useCountry();
+export function UpdateStatus({ checked = null, updated = null, version = null, latest = null, now: fixedNow = null }) {
+  const { zone, base, checks } = useCountry();
+  const { releases = [] } = useReleases();
   const [now, setNow] = useState(fixedNow);
   useEffect(() => {
+    if (fixedNow) return undefined;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- the reader's clock, once the page is open
-    if (!fixedNow) setNow(new Date());
+    setNow(new Date());
+    const tick = setInterval(() => setNow(new Date()), 60 * 1000);
+    return () => clearInterval(tick);
   }, [fixedNow]);
-  const day = formatCheck(checked, { time: false, zone });
+  const fresh = useNewData(base, version);
+  const line = checkLine(checked, now, zone);
   const stale = isStale(checked, now);
+  const at = now ? zonedNow(now, zone) : null;
+  const next = at ? slotText(nextCheck(checks, releases, at), at.day) : null;
   const Icon = stale ? ClockAlert : RefreshCw;
   return (
-    <div className={`band-status${stale ? " is-stale" : ""}`} data-status={stale ? "stale" : day ? "ok" : "none"}>
+    <div className={`band-status${stale ? " is-stale" : ""}`} data-status={stale ? "stale" : line ? "ok" : "none"}>
       <Icon className="band-control-icon" size={15} aria-hidden="true" />
       <span className="band-status-text">
-        {stale ? (
-          `Last checked ${day}`
-        ) : (
-          <>
-            <span className="band-status-strong">Checked daily</span>
-            {day && ` · ${day}`}
-          </>
-        )}
+        {line &&
+          (stale ? (
+            `Last checked ${line.stamp}`
+          ) : (
+            <>
+              <span className="band-status-strong">Checked{line.ago ? ` ${line.ago}` : ""}</span>
+              {line.ago ? <span className="band-status-stamp">{` · ${line.stamp}`}</span> : ` ${line.stamp}`}
+            </>
+          ))}
       </span>
-      <StatusInfo when={formatCheck(checked, { zone })} zone={zone} newest={newestData(latest)} stale={stale} />
+      <StatusInfo when={line?.stamp ?? null} newest={newestLine(latest, updated, zone)} next={next ? `${next} ${zone.label}` : null} stale={stale} />
+      {fresh && (
+        <span className="band-new-data" role="status">
+          <span className="band-new-data-text">New data is available</span>
+          <button type="button" className="band-new-data-reload" aria-label="New data is available: reload the page" onClick={() => window.location.reload()}>
+            <RotateCw size={13} aria-hidden="true" />
+            Reload
+          </button>
+        </span>
+      )}
     </div>
   );
+}
+
+/**
+ * Whether the published data has moved on since the page was built: re-reads
+ * manifest.json every POLL_MS (and when the tab comes back into view after
+ * that long) and compares its content_hash with the page's. Stops once it
+ * has seen new data.
+ */
+export function useNewData(base, version) {
+  const [fresh, setFresh] = useState(false);
+  useEffect(() => {
+    if (!version || fresh) return undefined;
+    let last = Date.now();
+    let alive = true;
+    const look = async () => {
+      last = Date.now();
+      try {
+        const response = await fetch(`${base}/data/manifest.json`, { cache: "no-cache" });
+        if (!response.ok) return;
+        const manifest = await response.json();
+        if (alive && manifest?.content_hash && manifest.content_hash !== version) setFresh(true);
+      } catch {
+        // Offline or a failed read: try again at the next turn
+      }
+    };
+    const timer = setInterval(look, POLL_MS);
+    const onShow = () => {
+      if (document.visibilityState === "visible" && Date.now() - last >= POLL_MS) look();
+    };
+    document.addEventListener("visibilitychange", onShow);
+    return () => {
+      alive = false;
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", onShow);
+    };
+  }, [base, version, fresh]);
+  return fresh;
 }
 
 // How long the panel stays after the mouse leaves, to reach its link (ms)
@@ -54,7 +120,7 @@ const LEAVE_DELAY = 200;
  * The info button and its panel (a button, not a tip: the panel holds a
  * link). A mouse opens it by hovering; a tap or a key press toggles it.
  */
-function StatusInfo({ when, zone, newest, stale }) {
+function StatusInfo({ when, newest, next, stale }) {
   const id = useId();
   const [open, setOpen] = useState(false);
   const rootRef = useRef(null);
@@ -121,15 +187,19 @@ function StatusInfo({ when, zone, newest, stale }) {
             {when && (
               <div>
                 <dt>Last check</dt>
-                <dd>
-                  {when} {zone.label}
-                </dd>
+                <dd>{when}</dd>
               </div>
             )}
             {newest && (
               <div>
-                <dt>Newest data</dt>
+                <dt>Last new data</dt>
                 <dd>{newest}</dd>
+              </div>
+            )}
+            {next && (
+              <div>
+                <dt>Next check</dt>
+                <dd>{next}</dd>
               </div>
             )}
           </dl>
