@@ -241,6 +241,8 @@ describe("the heat map on real pipeline output (money and housing)", () => {
     fireEvent.click(screen.getByRole("radio", { name: "2010-19" }));
     await settle();
     expect(screen.getByRole("button", { name: /^Options:/ })).toHaveTextContent(/Baseline 2010-19/);
+    // The card's title follows the window
+    expect(screen.getByRole("heading", { level: 3 })).toHaveTextContent(/against 2010-19$/);
     fireEvent.click(screen.getByRole("button", { name: "Reset to baseline (2016-19)" }));
     await settle();
     expect(screen.getByRole("button", { name: /^Options:/ })).not.toHaveTextContent(/Baseline/);

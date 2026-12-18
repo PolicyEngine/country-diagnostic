@@ -765,7 +765,7 @@ export function FrozenCounts({ card }) {
       title={card.title}
       icon={card.icon}
       items={(counts.items ?? []).map((i) => ({ key: i.id, label: i.label, value: i.value != null ? `${(i.value / 1e6).toFixed(1)} million` : "—" }))}
-      info={{ shows: card.line, how: [counts.counterfactual], caveats: ["PolicyEngine estimates from survey data calibrated to official totals; IRS and SSA counts differ."], sources: [peSource(file.rows)] }}
+      info={{ shows: card.line, how: ["The number with the law as it is, less the number if each threshold had risen with CPI-U from the year it was set."], caveats: ["PolicyEngine estimates from survey data calibrated to official totals; IRS and SSA counts differ."], sources: [peSource(file.rows)] }}
     />
   );
 }
