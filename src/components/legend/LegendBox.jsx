@@ -6,9 +6,8 @@ import Tip from "../Tip";
 import "./LegendBox.css";
 
 /**
- * Every chart's legend: a small centred box below the chart, above the
- * card's foot (hairline border, 8px corners, soft background), holding
- * labels only. What the colours or lines mean goes in About this chart
+ * Every chart's legend: centred below the chart, above the card's foot,
+ * with no box around it, holding labels only. What the colours or lines mean goes in About this chart
  * ("How to read this").
  *
  * Items are swatches with labels. A toggleable item (a line the reader
@@ -18,7 +17,7 @@ import "./LegendBox.css";
  *
  * @param {Object} props
  * @param {Array<{key: string, label: string, title?: string, colour?: string, kind?: "line"|"dash"|"dot"|"hollow"|"band"|"bar"|"tick", dash?: string, pressed?: boolean, onToggle?: () => void, disabled?: boolean}>} [props.items]
- * @param {string} [props.label] - The box's accessible name
+ * @param {string} [props.label] - Its accessible name
  */
 export default function LegendBox({ items = [], label = "Legend", children = null, className = "" }) {
   if (!items.length && !children) return null;
@@ -58,7 +57,7 @@ export default function LegendBox({ items = [], label = "Legend", children = nul
 }
 
 /** A legend item's mark, drawn in SVG so it matches the chart's. */
-function Swatch({ item }) {
+export function Swatch({ item }) {
   const colour = item.colour ?? "currentColor";
   const kind = item.kind ?? "line";
   const on = item.onToggle ? item.pressed : true;

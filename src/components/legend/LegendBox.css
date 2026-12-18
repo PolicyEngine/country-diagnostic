@@ -1,5 +1,5 @@
-/* One legend for every chart (LegendBox.jsx): a small centred box below
-   the chart, labels only */
+/* One legend for every chart (LegendBox.jsx): centred below the chart,
+   labels only, with no border or background */
 .legend-box {
   display: flex;
   flex-direction: column;
@@ -8,14 +8,11 @@
   width: fit-content;
   max-width: 100%;
   margin: 12px auto 0;
-  padding: 8px 12px;
+  padding: 8px 0;
   box-sizing: border-box;
   font-size: var(--fs-caption);
   line-height: 1.35;
   color: var(--pe-gray-700);
-  background: var(--pe-gray-50);
-  border: 1px solid var(--card-border);
-  border-radius: 8px;
 }
 
 .legend-items {
