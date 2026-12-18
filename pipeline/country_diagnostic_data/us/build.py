@@ -19,7 +19,7 @@ from pathlib import Path
 import yaml
 
 from .. import baseline as bl
-from .. import display, periods, transforms
+from .. import decisions, display, periods, transforms
 from ..build import (
     NOT_DATA,
     Report,
@@ -260,6 +260,7 @@ def build_series(
     out_dir: Path,
     report: Report,
     releases: dict | None = None,
+    fomc_days: list[str] | None = None,
 ) -> dict[str, dict]:
     releases = releases or {}
     previous = {
@@ -392,6 +393,15 @@ def build_series(
                             "detail": f"{a} -> {b}",
                         }
                     )
+        if s.source["kind"] == "nyfed_effr":
+            f = fetched.get(s.id)
+            fresh = f is not None and f.status == "ok" and f.extra.get("points")
+            payload["decisions"] = decisions.merge(
+                (prev or {}).get("decisions"),
+                decisions.outcomes(f.extra["points"], fomc_days or [], same_day=False)
+                if fresh
+                else None,
+            )
         path = out_dir / "series" / f"{s.id}.json"
         # fetched_at: when the observations last changed, which is how the
         # calendar tells that a release is in the dashboard. A fetch that
@@ -968,7 +978,14 @@ def build_all(
     out_dir.mkdir(parents=True, exist_ok=True)
     moment = datetime.fromisoformat(now.replace("Z", "+00:00"))
     releases = series_releases(calendar, today, moment) if calendar else {}
-    payloads = build_series(registry, fetched, today, now, out_dir, report, releases)
+    fomc_days = [
+        r["date"]
+        for r in (calendar or {}).get("releases") or []
+        if r["publisher"] == "Federal Reserve"
+    ]
+    payloads = build_series(
+        registry, fetched, today, now, out_dir, report, releases, fomc_days
+    )
     heat = build_heatmaps(registry, payloads, out_dir, now, report)
     # A forecast source that fails keeps its committed files and is reported
     # as not updated; it does not stop the rest of the run

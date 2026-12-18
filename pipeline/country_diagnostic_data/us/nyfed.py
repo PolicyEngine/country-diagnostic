@@ -51,7 +51,21 @@ def parse_effr(data: dict) -> dict:
         for m, v in sorted(month_end.items())
     ]
     latest = rows[-1] if rows else None
-    return {"lower": lower, "upper": upper, "steps": steps, "latest": latest}
+    # every change, plus the first and the latest day: enough to read the
+    # range on any day (decisions.outcome)
+    ranged = [r for r in rows if r.get("targetRateFrom") is not None]
+    points = []
+    for r in ranged:
+        v = (r["targetRateFrom"], r["targetRateTo"])
+        if not points or points[-1][1] != v or r is ranged[-1]:
+            points.append((r["effectiveDate"], v))
+    return {
+        "lower": lower,
+        "upper": upper,
+        "steps": steps,
+        "latest": latest,
+        "points": points,
+    }
 
 
 def fetch_effr(fetcher, today: date) -> dict:

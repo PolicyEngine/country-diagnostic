@@ -259,6 +259,72 @@
     "fetched_at": {
       "type": "string",
       "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+    },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "date",
+          "effective",
+          "rate",
+          "previous",
+          "change",
+          "decision"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "effective": {
+            "type": "string",
+            "format": "date"
+          },
+          "rate": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              }
+            ]
+          },
+          "previous": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              }
+            ]
+          },
+          "change": {
+            "type": "number"
+          },
+          "decision": {
+            "enum": [
+              "held",
+              "raised",
+              "cut"
+            ]
+          }
+        }
+      },
+      "description": "Rate decisions read from the daily data (Bank Rate, FOMC target range)."
     }
   },
   "required": [

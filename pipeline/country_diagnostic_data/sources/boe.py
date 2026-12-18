@@ -63,6 +63,20 @@ def to_monthly(points: list[tuple[date, float]], aggregate: str) -> list[dict]:
     return out
 
 
+def latest_daily(points: list[tuple[date, float]]) -> dict | None:
+    """The newest daily value, dated. Only ``value`` is data: the dates are
+    left out of the content hash (``as_of``), so a new day with the same rate
+    is not a data change."""
+    if not points:
+        return None
+    day, value = max(points)
+    return {
+        "value": value,
+        "as_of": day.isoformat(),
+        "as_of_label": f"Bank Rate on {day.day} {day.strftime('%b %Y')}",
+    }
+
+
 def fetch_iadb(fetcher: Fetcher, codes: list[str]) -> dict[str, list]:
     text = fetcher.get_text(IADB.format(codes=",".join(codes)))
     return parse_iadb_csv(text)

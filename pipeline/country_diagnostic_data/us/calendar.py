@@ -511,6 +511,18 @@ def _reflected(r: dict, payloads: dict) -> tuple[str, datetime | None] | None:
     range as it was, and the Treasury statement, whose date here is a rule
     and can be a day out."""
     released_at = release_datetime(r)
+    if r["publisher"] == "Federal Reserve":
+        # held only once a day after the statement has been read (a change
+        # takes effect the next day; a hold counts too), not from the month
+        for sid in r.get("series") or []:
+            p = payloads.get(sid) or {}
+            for d in p.get("decisions") or []:
+                if d["date"] == r["date"]:
+                    return f"{sid}: range for {d['effective']} read", None
+            through = p.get("data_through") or ""
+            if p.get("decisions") is None and through > r["date"][:7]:
+                return f"{sid}: data through {through}", None
+        return None
     for sid in r.get("series") or []:
         p = payloads.get(sid) or {}
         fetched = p.get("fetched_at")
@@ -520,13 +532,21 @@ def _reflected(r: dict, payloads: dict) -> tuple[str, datetime | None] | None:
         if changed and changed >= released_at:
             return f"{sid}: data changed after the release ({_stamp(changed)})", changed
         if r["publisher"] == "Federal Reserve":
-            through = p.get("data_through") or ""
-            if through >= r["date"][:7]:
-                return f"{sid}: data through {through}", None
+            continue
         if r["publisher"] == "Treasury":
             through = p.get("data_through") or ""
             if through >= add_months(r["date"][:7], -1):
                 return f"{sid}: data through {through}", None
+    return None
+
+
+def fomc_outcome(r: dict, payloads: dict) -> dict | None:
+    """range, previous range, change (upper bound) and held/raised/cut."""
+    for d in (payloads.get("fed_target_upper") or {}).get("decisions") or []:
+        if d["date"] == r["date"]:
+            return {
+                k: d[k] for k in ("rate", "previous", "change", "decision", "effective")
+            }
     return None
 
 
@@ -541,11 +561,15 @@ def assign_status(
         r["alert_after_hours"] = 24 if tracked else None
         if release_datetime(r) > now:
             r.update(status="upcoming", reflected_at=None, reflected_by=None)
+            if r["publisher"] == "Federal Reserve":
+                r["outcome"] = None
             continue
         if not tracked:
             r.update(status="not_tracked", reflected_at=None, reflected_by=None)
             continue
         found = _reflected(r, payloads)
+        if r["publisher"] == "Federal Reserve":
+            r["outcome"] = fomc_outcome(r, payloads)
         old = before.get(r["id"]) or {}
         if found or old.get("status") == "in_dashboard":
             how, when = found or (old.get("reflected_by"), None)

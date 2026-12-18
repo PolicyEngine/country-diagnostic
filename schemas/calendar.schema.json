@@ -172,6 +172,71 @@
                 "type": "null"
               }
             ]
+          },
+          "outcome": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "required": [
+                  "rate",
+                  "previous",
+                  "change",
+                  "decision",
+                  "effective"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "rate": {
+                    "oneOf": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        },
+                        "minItems": 2,
+                        "maxItems": 2
+                      }
+                    ]
+                  },
+                  "previous": {
+                    "oneOf": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        },
+                        "minItems": 2,
+                        "maxItems": 2
+                      }
+                    ]
+                  },
+                  "change": {
+                    "type": "number"
+                  },
+                  "decision": {
+                    "enum": [
+                      "held",
+                      "raised",
+                      "cut"
+                    ]
+                  },
+                  "effective": {
+                    "type": "string",
+                    "format": "date"
+                  }
+                }
+              }
+            ],
+            "description": "A rate decision's outcome, from the daily data once a value dated on or after the day the new rate takes effect has been read; null until then."
           }
         },
         "required": [

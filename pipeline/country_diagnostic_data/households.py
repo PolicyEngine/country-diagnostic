@@ -78,6 +78,141 @@ def uc_act_path(
     return out
 
 
+FAMILY_LABELS = {
+    "employment_income": "Earnings",
+    "universal_credit": "Universal Credit",
+    "child_benefit": "Child Benefit",
+    "warm_home_discount": "Warm Home Discount",
+    "household_energy_payment": "Household energy payment",
+    "council_tax_benefit": "Council tax reduction",
+    "income_tax": "Income tax",
+    "national_insurance": "National Insurance (employee)",
+    "council_tax": "Council tax",
+}
+
+
+def hbai_parts() -> tuple[list[str], list[str]]:
+    """The variables policyengine-uk adds and takes away for HBAI household
+    net income (before housing costs)."""
+    import sys
+
+    from policyengine_uk import CountryTaxBenefitSystem
+
+    var = CountryTaxBenefitSystem().variables[
+        "hbai_household_net_income_before_reset_to_zero"
+    ]
+    mod = sys.modules[type(var).__module__]
+    return (
+        list(mod.HBAI_HOUSEHOLD_NET_INCOME_ADDS),
+        list(mod.HBAI_HOUSEHOLD_NET_INCOME_SUBTRACTS),
+    )
+
+
+def _amounts(result, names: list[str]) -> dict[str, float]:
+    """{variable: household total} for the non-zero ones, each read from its
+    own entity (a benefit unit's value is repeated on every person)."""
+    d = result.to_dict()
+    out = {}
+    for v in names:
+        if d["household"].get(v) is not None:
+            x = d["household"][v]
+        elif d["benunit"].get(v) is not None:
+            x = d["benunit"][v]
+        else:
+            x = sum(p.get(v) or 0 for p in d["person"])
+        if abs(float(x)) >= 0.005:
+            out[v] = round(float(x), 2)
+    return out
+
+
+def family_rows(totals: dict) -> list[dict]:
+    """One row per amount, signed (taxes negative), in both years; with
+    ``hbai_household_net_income`` last. Rows sum to it (validate)."""
+    years = sorted(totals)
+    signed: dict[str, dict] = {}
+    for y in years:
+        for sign, part in ((1, "adds"), (-1, "subtracts")):
+            for v, x in totals[y][part].items():
+                signed.setdefault(v, {"sign": sign, "values": {}})["values"][y] = x
+    rows = [
+        {
+            "variable": v,
+            "label": FAMILY_LABELS.get(v, v.replace("_", " ").capitalize()),
+            "kind": "income" if s["sign"] > 0 else "deduction",
+            **{y: round(s["sign"] * s["values"].get(y, 0.0), 2) for y in years},
+        }
+        for v, s in signed.items()
+    ]
+    rows.sort(
+        key=lambda r: (r["kind"] != "income", r["variable"] != "employment_income")
+    )
+    rows.append(
+        {
+            "variable": "hbai_household_net_income",
+            "label": "Net income",
+            "kind": "total",
+            **{
+                y: round(
+                    sum(totals[y]["adds"].values())
+                    - sum(totals[y]["subtracts"].values()),
+                    2,
+                )
+                for y in years
+            },
+        }
+    )
+    return rows
+
+
+def family_errors(family: dict | None) -> list[str]:
+    """The rows add up to the family's net income in every year."""
+    out = []
+    rows = (family or {}).get("rows") or []
+    for y in (family or {}).get("years") or {}:
+        if not rows:
+            break
+        parts = sum(r.get(y, 0) for r in rows if r["kind"] != "total")
+        net = family["years"][y]["hbai_household_net_income"]
+        if abs(parts - net) > 0.05:
+            out.append(
+                f"example family {y}: the rows add up to £{parts:,.2f}, net income is £{net:,.2f}; is an amount missing?"
+            )
+    return out
+
+
+def sa_param(key: str) -> str:
+    return f"gov.dwp.universal_credit.standard_allowance.amount.{key}"
+
+
+def uc_explanation(path: list[dict], published: dict, paid_before: float) -> dict:
+    """How the Universal Credit Act 2025 sets the year's single 25-or-over
+    standard allowance, in words and figures (s.1(2): Step 1 takes the
+    previous year's Step 2 amount, i.e. before that year's uplift)."""
+    last, before = path[-1], (path[-2] if len(path) > 1 else None)
+    after = published.get("uc_sa_single_old", last["amount_rounded"])
+    start = before["cpi_only"] if before else None
+    rise = round((after / paid_before - 1) * 100, 1)
+    text = (
+        f"Rises {rise}%, more than the {last['cpi']}% CPI rise. Under the Universal Credit Act 2025 "
+        f"the {last['year']} amount starts from {before['year']}'s amount before its {before['uplift']}% uplift "
+        f"(£{start:,.2f}), raised by September CPI ({last['cpi']}%) to £{last['cpi_only']:,.2f} and then by "
+        f"{last['uplift']}%: £{after:,.2f} a month, against £{paid_before:,.2f} in {before['year']}."
+        if before
+        else f"September CPI ({last['cpi']}%), then a {last['uplift']}% uplift."
+    )
+    return {
+        "year": last["year"],
+        "before": round(paid_before, 2),
+        "start": round(start, 2) if start is not None else None,
+        "after_cpi": round(last["cpi_only"], 2),
+        "after": after,
+        "rise_percent": rise,
+        "cpi": last["cpi"],
+        "uplift": last["uplift"],
+        "text": text,
+    }
+
+
 def uprating_state(
     today: date, april_year: int, cpi_known: bool, announced: str | None
 ) -> str:
@@ -440,20 +575,30 @@ def build(
         paths[key] = {"base_2025_26": base, "path": path}
 
     comparison = []
-    for item in cfg["dwp_rates_2027_28"]["items"]:
+    rates = cfg["dwp_rates_2027_28"]
+    for item in rates["items"]:
         pe_value = _param(params, item["parameter"], "2027-04-30")
         diff = round(pe_value - item["value"], 4)
         comparison.append(
             {
                 "id": item["id"],
                 "label": item["label"],
+                # the published figure: it is the one shown
                 "dwp": item["value"],
                 "policyengine": round(pe_value, 4),
                 "difference": diff,
-                "matches": abs(diff) < 0.05,
+                "matches": abs(diff) < 0.005,
                 "parameter": item["parameter"],
+                "published": True,
+                "source": item.get("source", rates["source"]),
+                "published_on": item.get("published", rates.get("published")),
             }
         )
+    uc_explain = uc_explanation(
+        paths["SINGLE_OLD"]["path"],
+        {i["id"]: i["value"] for i in rates["items"]},
+        _param(params, sa_param("SINGLE_OLD"), "2026-04-30"),
+    )
 
     fam_cfg = cfg["example_family"]
     family = {
@@ -468,6 +613,8 @@ def build(
         "universal_credit",
         "child_benefit",
     ]
+    income_adds, income_subtracts = hbai_parts()
+    totals = {}
     # The cap shown is Universal Credit's own Local Housing Allowance
     # (uc_LHA_cap): a monthly rate under the Rent Officers (Universal Credit
     # Functions) Order 2013 Sch 1. PolicyEngine's LHA_cap is Housing
@@ -481,8 +628,15 @@ def build(
             benunit={},
             household=fam_cfg["household"],
             year=y,
-            extra_variables=variables + [cap_variable, "hbai_household_net_income"],
+            extra_variables=variables
+            + [cap_variable, "hbai_household_net_income"]
+            + income_adds
+            + income_subtracts,
         )
+        totals[fiscal_year(y)] = {
+            "adds": _amounts(r, income_adds),
+            "subtracts": _amounts(r, income_subtracts),
+        }
         row = {v: round(float(getattr(r.benunit, v)), 2) for v in variables}
         row["LHA_cap"] = round(float(getattr(r.benunit, cap_variable)), 2)
         if fam_cfg["household"]["tenure_type"] == "RENT_PRIVATELY" and (
@@ -496,6 +650,12 @@ def build(
             ),
             "unit": "£ a year",
         }
+    family["rows"] = family_rows(totals)
+    family["rows_note"] = (
+        "Every amount PolicyEngine adds to or takes from the family's net income (HBAI definition, "
+        "before housing costs). Council tax is not counted: PolicyEngine has no council tax band for "
+        "this family, so council tax and council tax reduction are both £0."
+    )
     latest = family["years"][fiscal_year(int(current["april"]))]
     lha_month = round(latest["LHA_cap"] / 12, 2)
     shortfall = round(fam_cfg["household"]["rent"] / 12 - lha_month, 2)
@@ -544,10 +704,13 @@ def build(
                 "uplift_percent": act["uplift_percent"],
                 "rule": "Previous year's CPI-only amount, raised by September CPI, then by the year's uplift; the s.150 review does not apply (s.1(5)).",
                 "standard_allowance": paths,
+                "explanation": uc_explain,
             },
             "dwp_comparison": {
                 "year": "2027-28",
                 "source": cfg["dwp_rates_2027_28"]["source"],
+                "published": cfg["dwp_rates_2027_28"].get("published"),
+                "checked": cfg["dwp_rates_2027_28"].get("checked"),
                 "items": comparison,
             },
             "example_family": family,
