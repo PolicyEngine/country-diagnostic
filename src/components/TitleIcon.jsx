@@ -25,7 +25,9 @@ import {
   HandCoins,
   HandHeart,
   House,
+  HouseHeart,
   History,
+  Hourglass,
   Key,
   Landmark,
   Layers,
@@ -118,6 +120,8 @@ const ICONS = {
   gauge: Gauge,
   telescope: Telescope,
   history: History,
+  hourglass: Hourglass,
+  houseHeart: HouseHeart,
 };
 
 /** Whether a name is one of the set's icons. */

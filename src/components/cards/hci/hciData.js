@@ -8,10 +8,10 @@ import { formatPeriod } from "../../../utils/periods";
 
 /** The card's sections, in order: the chip that shows or hides each, its heading and icon, and whether its groups run in order (drawn joined). */
 export const HCI_SECTIONS = [
-  { key: "income", label: "Income tenth", chip: "Income tenths", icon: "coins", line: true },
+  { key: "income", label: "Income tenth", chip: "Income tenths", icon: "wallet", line: true },
   { key: "housing", label: "Housing", chip: "Housing tenure", icon: "house" },
-  { key: "retirement", label: "Retirement", chip: "Retired / not retired", icon: "armchair" },
-  { key: "children", label: "Children", chip: "With / without children", icon: "baby" },
+  { key: "retirement", label: "Retirement", chip: "Retired / not retired", icon: "hourglass" },
+  { key: "children", label: "Children", chip: "With / without children", icon: "users" },
 ];
 export const SECTION_KEYS = HCI_SECTIONS.map((s) => s.key);
 
@@ -24,12 +24,13 @@ export const groupName = (name) => {
 };
 
 /**
- * One ONS group in plain words: its short name, its section, the words a
- * sentence uses for it, and the series file that holds its history (only
- * five groups have one).
+ * One ONS group in plain words: its name, its shorter name in the chart
+ * where the panel says the rest ("Lowest" in the income tenths), its
+ * icon, its section, the words a sentence uses for it, and the series
+ * file that holds its history (only five groups have one).
  *
  * @param {string} name - ONS's name ("Income Decile 1", "Social and other renter")
- * @returns {{key: string, label: string, section: string|null, phrase: string, series: string|null, order: number}}
+ * @returns {{key: string, label: string, short?: string, icon?: string, section: string|null, phrase: string, series: string|null, order: number}}
  */
 export function groupInfo(name) {
   const text = String(name).trim().toLowerCase();
@@ -41,6 +42,7 @@ export function groupInfo(name) {
     return {
       key: `decile_${n}`,
       label,
+      short: n === 1 ? "Lowest" : n === 10 ? "Highest" : (ORDINALS[n] ?? `${n}th`),
       section: "income",
       phrase: n === 1 ? "the lowest-income tenth" : n === 10 ? "the highest-income tenth" : `the ${ORDINALS[n] ?? `${n}th`} income tenth`,
       series: n === 1 || n === 10 ? `hci_decile_${n}` : null,
@@ -48,19 +50,20 @@ export function groupInfo(name) {
     };
   }
   const named = [
-    [/^mortgagor/, "mortgagor", "Mortgagors", "housing", "mortgagors", null],
-    [/^outright owner/, "outright_owner", "Outright owners", "housing", "outright owners", null],
-    [/^private renter/, "private_renter", "Private renters", "housing", "private renters", "hci_private_renter"],
-    [/^social/, "social_renter", "Social renters", "housing", "social renters", null],
-    [/^retired$/, "retired", "Retired", "retirement", "retired households", "hci_retired"],
-    [/^non-?retired$|^not retired$/, "not_retired", "Not retired", "retirement", "households not retired", null],
-    [/^with children$/, "with_children", "With children", "children", "households with children", null],
-    [/^without children$/, "without_children", "Without children", "children", "households without children", null],
+    // A mortgage from a bank; owned outright, the keys; a rented flat; a social landlord's home
+    [/^mortgagor/, "mortgagor", "Mortgagors", "housing", "mortgagors", null, "landmark"],
+    [/^outright owner/, "outright_owner", "Outright owners", "housing", "outright owners", null, "key"],
+    [/^private renter/, "private_renter", "Private renters", "housing", "private renters", "hci_private_renter", "building"],
+    [/^social/, "social_renter", "Social renters", "housing", "social renters", null, "houseHeart"],
+    [/^retired$/, "retired", "Retired", "retirement", "retired households", "hci_retired", "armchair"],
+    [/^non-?retired$|^not retired$/, "not_retired", "Not retired", "retirement", "households not retired", null, "briefcase"],
+    [/^with children$/, "with_children", "With children", "children", "households with children", null, "baby"],
+    [/^without children$/, "without_children", "Without children", "children", "households without children", null, "user"],
   ];
   const hit = named.findIndex(([pattern]) => pattern.test(text));
   if (hit >= 0) {
-    const [, key, label, section, phrase, series] = named[hit];
-    return { key, label, section, phrase, series, order: 20 + hit };
+    const [, key, label, section, phrase, series, icon] = named[hit];
+    return { key, label, icon, section, phrase, series, order: 20 + hit };
   }
   return { key: text.replace(/\W+/g, "_"), label: groupName(name), section: null, phrase: text, series: null, order: 99 };
 }
