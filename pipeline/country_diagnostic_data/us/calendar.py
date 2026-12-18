@@ -69,6 +69,12 @@ BEA_RELEASES = [
 FOMC_PAGE = "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
 FOMC_SERIES = ["fed_target_lower", "fed_target_upper", "fed_funds"]
 
+MTS_PAGE = "https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/"
+MTS_SERIES = [
+    "mts_deficit", "mts_receipts", "mts_outlays", "mts_net_interest", "mts_customs",
+    "deficit_12m_pct_gdp", "receipts_12m_pct_gdp", "interest_12m_pct_gdp", "customs_12m",
+]  # fmt: skip
+
 
 def _slug(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
@@ -195,6 +201,78 @@ def parse_bea(text: str, year: int) -> list[dict]:
     return out
 
 
+def _nth_weekday(year: int, month: int, weekday: int, n: int) -> date:
+    """The n-th ``weekday`` (0 = Monday) of the month; n = -1 for the last."""
+    if n > 0:
+        d = date(year, month, 1)
+        d += timedelta(days=(weekday - d.weekday()) % 7)
+        return d + timedelta(weeks=n - 1)
+    d = date(year + month // 12, month % 12 + 1, 1) - timedelta(days=1)
+    return d - timedelta(days=(d.weekday() - weekday) % 7)
+
+
+def federal_holidays(year: int) -> set[date]:
+    """Federal holidays (5 U.S.C. 6103) as observed: a Saturday holiday is
+    observed on the Friday before, a Sunday holiday on the Monday after."""
+    fixed = [date(year, 1, 1), date(year, 6, 19), date(year, 7, 4)]
+    fixed += [date(year, 11, 11), date(year, 12, 25)]
+    out = set()
+    for d in fixed + [date(year + 1, 1, 1)]:
+        if d.weekday() == 5:
+            d -= timedelta(days=1)
+        elif d.weekday() == 6:
+            d += timedelta(days=1)
+        if d.year == year:
+            out.add(d)
+    out |= {
+        _nth_weekday(year, 1, 0, 3),  # Martin Luther King Jr. Day
+        _nth_weekday(year, 2, 0, 3),  # Washington's Birthday
+        _nth_weekday(year, 5, 0, -1),  # Memorial Day
+        _nth_weekday(year, 9, 0, 1),  # Labor Day
+        _nth_weekday(year, 10, 0, 2),  # Columbus Day
+        _nth_weekday(year, 11, 3, 4),  # Thanksgiving Day
+    }
+    return out
+
+
+def nth_business_day(year: int, month: int, n: int) -> date:
+    holidays = federal_holidays(year)
+    d = date(year, month, 1)
+    count = 0
+    while True:
+        if d.weekday() < 5 and d not in holidays:
+            count += 1
+            if count == n:
+                return d
+        d += timedelta(days=1)
+
+
+def treasury_mts(start: date, end: date) -> list[dict]:
+    """The Monthly Treasury Statement: by rule, the 8th business day of the
+    month at 2:00 pm ET (Fiscal Data's calendar API answered 404), so the
+    dates are provisional."""
+    out = []
+    y, m = start.year, start.month
+    while date(y, m, 1) <= end:
+        d = nth_business_day(y, m, 8)
+        prev = date(y, m, 1) - timedelta(days=1)
+        out.append(
+            _release(
+                "Treasury",
+                "Monthly Treasury Statement",
+                f"Monthly Treasury Statement: {MONTHS[prev.month - 1]} {prev.year}",
+                d.isoformat(),
+                "14:00",
+                ["public_finances"],
+                MTS_SERIES,
+                MTS_PAGE,
+                provisional=True,
+            )
+        )
+        y, m = (y + 1, 1) if m == 12 else (y, m + 1)
+    return out
+
+
 def parse_fomc(text: str) -> list[dict]:
     heads = sorted(
         (m.start(), int(m.group(1)))
@@ -302,6 +380,7 @@ def build_calendar(fetcher, today: date, previous: dict | None = None) -> dict:
         lambda: parse_bea(fetcher.get_text(BEA_PAGE, max_age=24 * 3600), today.year),
     )
     take("fomc", lambda: parse_fomc(fetcher.get_text(FOMC_PAGE, max_age=24 * 3600)))
+    take("treasury", lambda: treasury_mts(start, end))
     hand, hand_notes = hand_entered()
     releases.extend(hand)
     # a failed source keeps its releases from the previous calendar
@@ -312,6 +391,7 @@ def build_calendar(fetcher, today: date, previous: dict | None = None) -> dict:
                 "census": "Census Bureau",
                 "bea": "BEA",
                 "fomc": "Federal Reserve",
+                "treasury": "Treasury",
             }[name]
             releases.extend(
                 r for r in previous.get("releases", []) if r["publisher"] == pub

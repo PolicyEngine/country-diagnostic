@@ -34,7 +34,7 @@ SCHEMA_FOR = {
 }
 DIR_SCHEMA = {"series": "series", "heatmap": "heatmap", "vintages": "vintages"}
 BINARY = {"all-data.xlsx", "all-data.csv.zip"}
-# files other modules write into public/data/us (the public-finances / CBO module)
+# files other modules write into public/data/us (the CBO build, build --country us)
 FOREIGN_PREFIXES = ("cbo", "forecast_comparison", "public_finances")
 HARD_BOUNDS_FROM = "2010"
 # COLAs SSA announced (ssa.gov/oact/cola/colaseries.html), payable from January of the year
@@ -84,7 +84,7 @@ def check_schema(data_dir: Path = US_DATA) -> list[str]:
             errors.append(f"us/{rel}: no schema for this file")
             continue
         if name == "heatmap" and path.stem not in load().heatmap_tabs:
-            continue  # the public-finances heat map
+            continue  # a heat map another module writes
         if name == "vintages" and path.stem.startswith("deficit"):
             continue
         schema_path = US_SCHEMAS_DIR / f"{name}.schema.json"

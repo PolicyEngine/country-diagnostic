@@ -108,6 +108,52 @@ def _derived(raw: dict, meta: dict, fetched: dict, registry: USRegistry) -> None
                 "error": None,
                 "file": None,
             }
+    _public_finances(raw, meta, ids, status)
+
+
+# Public finances: {derived id: (input, rolling 12-month sum?)}; the ratios are
+# shares of 12-month nominal GDP (treasury.gdp_12m: the mean of four
+# quarterly values at annual rates, not their sum)
+PF_RATIOS = {
+    "deficit_12m_pct_gdp": ("mts_deficit", True),
+    "receipts_12m_pct_gdp": ("mts_receipts", True),
+    "interest_12m_pct_gdp": ("mts_net_interest", True),
+    "debt_pct_gdp": ("debt_public", False),
+}
+
+
+def _held_gdp_note(first_held: str, ngdp: list[dict]) -> str:
+    q = max(o["period"] for o in ngdp if o["value"] is not None)
+    last = f"{q[:4]} Q{q[-1]}"
+    return (
+        f"Nominal GDP is published to {last}; from "
+        f"{periods.describe_month(first_held)} the ratio uses the latest 12-month "
+        f"GDP (the mean of the four quarters to {last})."
+    )
+
+
+def _public_finances(raw: dict, meta: dict, ids: set, status) -> None:
+    from . import treasury
+
+    ngdp = raw.get("ngdp")
+    for sid, (src, rolling) in PF_RATIOS.items():
+        if sid not in ids or src not in raw or not ngdp:
+            continue
+        flow = treasury.rolling_sum(raw[src]) if rolling else raw[src]
+        raw[sid], held = treasury.pct_of_gdp(flow, ngdp)
+        meta[sid] = {
+            "status": status(src, "ngdp"),
+            "error": None,
+            "file": None,
+            "notes": [_held_gdp_note(held, ngdp)] if held else [],
+        }
+    if "customs_12m" in ids and "mts_customs" in raw:
+        raw["customs_12m"] = treasury.rolling_sum(raw["mts_customs"])
+        meta["customs_12m"] = {
+            "status": status("mts_customs"),
+            "error": None,
+            "file": None,
+        }
 
 
 def _gap_note(s, obs: list[dict]) -> str | None:
@@ -196,6 +242,7 @@ def build_series(
         gap = _gap_note(s, obs)
         if gap:
             notes.append(gap)
+        notes.extend(meta[s.id].get("notes") or [])
         if s.extra.get("note"):
             notes.append(s.extra["note"])
         if s.source["kind"] == "pmms":

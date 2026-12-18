@@ -17,7 +17,7 @@ from datetime import date
 
 from ..fetch import Fetched
 from ..http import FetchError
-from . import bea, bls, census, fed, files, nyfed
+from . import bea, bls, census, fed, files, nyfed, treasury
 from .paths import US_DATA
 from .registry import USRegistry, required_key
 
@@ -26,6 +26,13 @@ def _fail(error: Exception) -> Fetched:
     from .http import redact
 
     return Fetched(status="failed", error=redact(f"{type(error).__name__}: {error}"))
+
+
+def _once(cache: dict, key: str, fn, fetcher):
+    """``fn(fetcher)`` once per run (a table shared by several series)."""
+    if key not in cache:
+        cache[key] = fn(fetcher)
+    return cache[key]
 
 
 def _has_history(sid: str) -> bool:
@@ -154,6 +161,7 @@ def fetch_all(
 
         guarded([s.id for s in effr], run_effr)
 
+    tables: dict = {}
     simple = {
         "sce": lambda s, cache={}: cache.setdefault("x", nyfed.fetch_sce(fetcher))[
             s.id
@@ -165,6 +173,14 @@ def fetch_all(
         "census_api": lambda s: census.fetch(
             fetcher, s.source["program"], s.source["category"], s.source["data_type"]
         ),
+        # Treasury Fiscal Data: one request per table, shared by its series
+        "mts1": lambda s: _once(tables, "mts1", treasury.fetch_mts1, fetcher)[
+            s.source["field"]
+        ],
+        "mts9": lambda s: _once(tables, "mts9", treasury.fetch_mts9, fetcher)[
+            s.source["line"]
+        ],
+        "mspd": lambda s: treasury.fetch_mspd(fetcher),
     }
     for kind, fn in simple.items():
         for s in by_kind.get(kind, []):

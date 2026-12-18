@@ -315,3 +315,112 @@ def test_us_build_manifest_keeps_the_public_finances_block(tmp_path, monkeypatch
     after = json.loads((tmp_path / "manifest.json").read_text())
     assert after["public_finances"]["files"] == ["y.json"]
     assert after["content_hash"] == first["content_hash"]
+
+
+# --- Treasury (public finances) ---------------------------------------------------------
+
+
+def _mts1_row(date_, cid, desc, parent=None, rcpt="null", outly="null", dfct="null"):
+    return {
+        "record_date": date_,
+        "parent_id": parent or "null",
+        "classification_id": cid,
+        "classification_desc": desc,
+        "current_month_gross_rcpt_amt": rcpt,
+        "current_month_gross_outly_amt": outly,
+        "current_month_dfct_sur_amt": dfct,
+    }
+
+
+def test_mts_table1_maps_fiscal_years_and_latest_statement_wins():
+    from country_diagnostic_data.us import treasury
+
+    rows = [
+        # the October 2026 statement: FY 2026 September, FY 2027 October
+        _mts1_row("2026-10-31", "1", "FY 2026"),
+        _mts1_row("2026-10-31", "2", "September", "1", "550e9", "570e9", "20e9"),
+        _mts1_row("2026-10-31", "3", "Year-to-Date", "1", "5e12", "7e12", "2e12"),
+        _mts1_row("2026-10-31", "4", "FY 2027"),
+        _mts1_row("2026-10-31", "5", "October", "4", "360e9", "770e9", "410e9"),
+        # the November statement revises October and adds November (rows unordered)
+        _mts1_row("2026-11-30", "15", "November", "13", "357e9", "540e9", "183e9"),
+        _mts1_row("2026-11-30", "14", "October", "13", "369e9", "773e9", "404e9"),
+        _mts1_row("2026-11-30", "13", "FY 2027"),
+        _mts1_row("2026-11-30", "16", "Year-to-Date", "13", "726e9", "1313e9", "587e9"),
+    ]
+    out = treasury.parse_mts1(rows)
+    deficit = {o["period"]: o["value"] for o in out["deficit"]}
+    assert deficit == {"2026-09": 20.0, "2026-10": 404.0, "2026-11": 183.0}
+    assert {o["period"]: o["value"] for o in out["receipts"]}["2026-10"] == 369.0
+    assert out["outlays"][-1] == {"period": "2026-11", "value": 540.0, "label": None}
+
+
+def test_mts_table9_and_mspd():
+    from country_diagnostic_data.us import treasury
+
+    t9 = [
+        {"record_date": "2026-11-30", "classification_desc": "Net Interest", "current_month_rcpt_outly_amt": "107122909496.87"},
+        {"record_date": "2026-11-30", "classification_desc": "Customs Duties", "current_month_rcpt_outly_amt": "19903224272.34"},
+        {"record_date": "2026-07-31", "classification_desc": "Customs Duties", "current_month_rcpt_outly_amt": "null"},
+    ]  # fmt: skip
+    out = treasury.parse_mts9(t9)
+    assert out["net_interest"] == [
+        {"period": "2026-11", "value": 107.122909, "label": None}
+    ]
+    assert [o["value"] for o in out["customs"]] == [None, 19.903224]
+    debt = treasury.parse_mspd(
+        [{"record_date": "2026-11-30", "debt_held_public_mil_amt": "33083222.5792766"}]
+    )
+    assert debt == [{"period": "2026-11", "value": 33083.222579, "label": None}]
+
+
+def test_gdp_12m_is_the_mean_of_four_saar_quarters_not_the_sum():
+    from country_diagnostic_data.us import treasury
+
+    ngdp = [
+        {"period": "2025-Q4", "value": 31_000_000.0},
+        {"period": "2026-Q1", "value": 32_000_000.0},
+        {"period": "2026-Q2", "value": 33_000_000.0},
+        {"period": "2026-Q3", "value": 34_000_000.0},
+    ]
+    gdp, used = treasury.gdp_12m(ngdp, "2026-09")
+    assert gdp == 32_500_000.0 and used == "2026-Q3"  # mean, $32.5tn a year
+    # months after the latest quarter use the latest 12-month GDP
+    assert treasury.gdp_12m(ngdp, "2026-11") == (32_500_000.0, "2026-Q3")
+    # too few quarters: no ratio
+    assert treasury.gdp_12m(ngdp, "2026-06") == (None, None)
+    # $1,950bn over 12 months on a $32.5tn economy is 6%, not 1.5%
+    flows = [{"period": "2026-09", "value": 1950.0, "label": None}]
+    ratio, held = treasury.pct_of_gdp(flows, ngdp)
+    assert ratio[0]["value"] == 6.0 and held is None
+    ratio, held = treasury.pct_of_gdp(
+        [{"period": "2026-11", "value": 32500.0, "label": None}], ngdp
+    )
+    assert ratio[0]["value"] == 100.0 and held == "2026-11"
+
+
+def test_rolling_12m_sum_needs_every_month():
+    from country_diagnostic_data.us import treasury
+
+    obs = [
+        {"period": f"2026-{m:02d}", "value": float(m), "label": None}
+        for m in range(1, 13)
+    ]
+    obs.append({"period": "2027-01", "value": None, "label": None})
+    out = treasury.rolling_sum(obs)
+    assert out == [{"period": "2026-12", "value": 78.0, "label": None}]
+
+
+def test_treasury_mts_release_is_the_8th_business_day():
+    from datetime import date
+
+    assert calendar.nth_business_day(2026, 11, 8) == date(2026, 11, 12)  # Veterans Day
+    assert calendar.nth_business_day(2026, 12, 8) == date(2026, 12, 10)
+    assert calendar.nth_business_day(2027, 1, 8) == date(2027, 1, 13)  # New Year
+    out = calendar.treasury_mts(date(2026, 12, 1), date(2027, 1, 31))
+    assert [(r["date"], r["time"]) for r in out] == [
+        ("2026-12-10", "14:00"),
+        ("2027-01-13", "14:00"),
+    ]
+    assert out[0]["title"] == "Monthly Treasury Statement: November 2026"
+    assert "mts_deficit" in out[0]["series"] and out[0]["provisional"]
