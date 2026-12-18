@@ -83,14 +83,23 @@ describe("next January's COLA", () => {
 });
 
 describe("tax amounts and SNAP", () => {
-  const irs = { years: ["2030", "2031"], rows: [{ label: "Standard deduction, single", 2030: 1000, 2031: 1050 }] };
-  it("names the IRS only for published amounts", async () => {
-    await show(<IrsIndexing card={card} />, { indexing: { irs } });
-    expect(screen.getByText("PolicyEngine values")).toBeInTheDocument();
-    expect(screen.getByText("+$50 · +5.0%")).toBeInTheDocument();
+  const irs = HH.indexing.irs;
+  const [a, b] = irs.years;
+  const pctOf = (r) => `+${(((r[b] - r[a]) / r[a]) * 100).toFixed(1)}%`;
+
+  it("compares every amount's % change on one scale, with no headline repeating a row, and names the IRS only for published amounts", async () => {
+    await show(<IrsIndexing card={card} />, HH);
+    expect(document.querySelector(".answer")).toBeNull();
+    const items = [...document.querySelectorAll(".change-bars > li")];
+    expect(items).toHaveLength(irs.rows.length);
+    irs.rows.forEach((r, i) => expect(items[i]).toHaveTextContent(`${r.label}${a} ${usd(r[a])} → ${b} ${usd(r[b])} · ${plusUsd(r[b] - r[a])}${pctOf(r)}`));
+    const widths = [...document.querySelectorAll(".change-bars-fill")].map((f) => parseFloat(f.style.width));
+    expect(Math.max(...widths)).toBe(100);
+    expect(screen.getByRole("link", { name: /Published by the IRS/ })).toHaveAttribute("href", irs.source_url);
+    expect(document.querySelector(".date-tag")).toHaveTextContent(new RegExp(`^Amounts for ${b}$`));
     cleanup();
-    await show(<IrsIndexing card={card} />, { indexing: { irs: { ...irs, published: true, source_url: "https://example.org/irs" } } });
-    expect(screen.getByRole("link", { name: /Published by the IRS/ })).toHaveAttribute("href", "https://example.org/irs");
+    await show(<IrsIndexing card={card} />, { ...HH, indexing: { ...HH.indexing, irs: { ...irs, published: false } } });
+    expect(screen.getByText("PolicyEngine values")).toBeInTheDocument();
   });
 
   it("shows one household size at a time, four people first, and marks a projection per row", async () => {

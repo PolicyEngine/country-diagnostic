@@ -86,6 +86,36 @@ export function PairedBars({ rows, years }) {
   );
 }
 
+/**
+ * Amounts' percentage changes as zero-based bars on one scale, each with
+ * what it is and its two amounts.
+ *
+ * @param {Object} props
+ * @param {Array<{key: string, icon?: string, label: string, sub?: React.ReactNode, pct: number|null, pctText: string}>} props.rows
+ */
+export function ChangeBars({ rows }) {
+  const max = Math.max(0.1, ...rows.map((r) => Math.abs(r.pct ?? 0)));
+  return (
+    <ul className="change-bars">
+      {rows.map((r) => (
+        <li key={r.key}>
+          {r.icon && <TitleIcon name={r.icon} size={18} className="change-bars-icon" />}
+          <span className="change-bars-name">
+            {r.label}
+            {r.sub && <span className="change-bars-sub">{r.sub}</span>}
+          </span>
+          <span className="change-bars-mark">
+            <span className="change-bars-track" aria-hidden="true">
+              <span className="change-bars-fill" style={{ width: `${(Math.abs(r.pct ?? 0) / max) * 100}%` }} />
+            </span>
+            <span className="change-bars-value">{r.pctText}</span>
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 const STRIP_HEIGHT = 132;
 const index = (v) => v.toFixed(1);
 

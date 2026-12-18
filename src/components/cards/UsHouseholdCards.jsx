@@ -10,7 +10,7 @@ import CardState from "./CardState";
 import FigureCard from "./FigureCard";
 import TitleIcon from "../TitleIcon";
 import { Answer, Breakdown, MoneyRows, Part, StatusTag, Steps } from "./households/Answer";
-import { NotKnownYet, PairedBars, QuarterLine } from "./households/UsVisuals";
+import { ChangeBars, DataTag, NotKnownYet, PairedBars, QuarterLine } from "./households/UsVisuals";
 import { FamilyFacts } from "./households/HouseholdVisuals";
 import { familyFacts, frozenRows, usFamilyRows } from "./households/householdData";
 import { listText } from "./hci/hciData";
@@ -399,7 +399,6 @@ export function IrsIndexing({ card }) {
   if (!irs?.rows?.length) return wait(card, file);
   const [a, b] = irs.years;
   const rows = irs.rows.map((r) => ({ ...r, change: r[b] - r[a], pct: r[a] ? ((r[b] - r[a]) / r[a]) * 100 : null }));
-  const sd = rows.find((r) => /standard deduction, single/i.test(r.label)) ?? rows[0];
   // The data says whether next year's amounts are the IRS's own
   const status = irs.published === true ? { kind: "done", text: "Published by the IRS", href: irs.source_url } : { kind: "projected", text: "PolicyEngine values" };
   const csv = () =>
@@ -421,31 +420,42 @@ export function IrsIndexing({ card }) {
       title={card.title}
       icon={card.icon}
       download={{ filename: card.id, csv }}
-      dates={{ text: `Data through ${b} amounts`, series: [] }}
+      dates={{ text: `Amounts for ${b}`, series: [] }}
+      foot={<DataTag text={`Amounts for ${b}`} />}
       info={{
         shows: card.line,
+        read: [`Each bar is an amount's change from ${a} to ${b} in percent, from zero on one scale; its two amounts are beside it.`],
         how: [irs.rule],
         caveats: [irs.note],
         sources: [{ label: irs.source ?? "IRS, inflation adjustments (Revenue Procedures)", href: irs.source_url ?? "https://www.irs.gov/newsroom" }, peSource(file.rows)],
       }}
     >
       <div className="chart-plot figure-card-plot">
-        <Answer value={dollars(sd[b])} status={status}>
-          {sd.label.toLowerCase()}, in {b}: {signedDollars(sd.change)} on {a}
-        </Answer>
-        <Part title="Each amount" icon="receipt" note="$ a year">
-          <MoneyRows
-            years={[a, b]}
-            rows={rows.map((r) => ({
-              key: r.label,
-              icon: IRS_ICONS.find(([pattern]) => pattern.test(r.label))?.[1] ?? "receipt",
-              label: r.label,
-              from: dollars(r[a]),
-              to: dollars(r[b]),
-              change: `${signedDollars(r.change)}${r.pct == null ? "" : ` · ${formatValue(r.pct, "percent", { plus: true })}`}`,
-            }))}
-          />
-        </Part>
+        <p className="us-status-line">
+          <span>
+            Change from {a} to {b}, $ a year
+          </span>
+          <StatusTag kind={status.kind} href={status.href}>
+            {status.text}
+          </StatusTag>
+        </p>
+        <ChangeBars
+          rows={rows.map((r) => ({
+            key: r.label,
+            icon: IRS_ICONS.find(([pattern]) => pattern.test(r.label))?.[1] ?? "receipt",
+            label: r.label,
+            sub: (
+              <>
+                <span className="us-nowrap">
+                  {a} {dollars(r[a])} → {b} <strong>{dollars(r[b])}</strong>
+                </span>{" "}
+                <span className="us-nowrap">· {signedDollars(r.change)}</span>
+              </>
+            ),
+            pct: r.pct,
+            pctText: r.pct == null ? "—" : formatValue(r.pct, "percent", { plus: true }),
+          }))}
+        />
       </div>
     </ChartCard>
   );
