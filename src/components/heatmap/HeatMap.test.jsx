@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
-import HeatMap, { heatmapHeadline, orderRows, rowFlags, rowHasBaseline, shownColumns } from "./HeatMap";
+import HeatMap, { extraGroups, groupName, heatmapHeadline, orderRows, rowFlags, rowHasBaseline, shownColumns } from "./HeatMap";
 import { heatmapCsv, isProvisional, shortWhen } from "./heatmapRows";
 import { readHeatmap } from "../../utils/dataContract";
 import { RegistryContext } from "../../utils/registryContext";
@@ -456,6 +456,25 @@ describe("the heat map's download", () => {
     const [text] = downloadFile.mock.calls[0];
     expect(csvRows(text).slice(1).map((r) => r[0])).toEqual(["Headline", "Headline"]);
     expect(text).toMatch(/# Folded away, so left out: Expectations\./);
+  });
+});
+
+describe("the groups under More detail", () => {
+  const g = (id, label, n, folded) => ({ id, label, folded, rows: Array.from({ length: n }, (_, i) => ({ series: `${id}${i}` })) });
+
+  it("are those the file folds, else all after the first few of a long file", () => {
+    const marked = [g("a", "A", 2), g("b", "B detail", 2, true)];
+    expect([...extraGroups(marked, { rows: 30, groups: 3 })]).toEqual(["b"]);
+    expect([...extraGroups(marked, null)]).toEqual([]);
+    const plain = [g("a", "A", 20), g("b", "B", 20), g("c", "C", 2)];
+    expect([...extraGroups(plain, { rows: 30, groups: 2 })]).toEqual(["c"]);
+    expect([...extraGroups(plain, { rows: 50, groups: 2 })]).toEqual([]);
+  });
+
+  it('drop "detail" from a name unless a headline group has the rest of it', () => {
+    const groups = [g("earnings", "Earnings", 1), g("earnings_detail", "Earnings detail", 1, true), g("income_detail", "Income detail", 1, true)];
+    const extra = extraGroups(groups, { rows: 30, groups: 3 });
+    expect(groups.map((x) => groupName(x, groups, extra))).toEqual(["Earnings", "Earnings detail", "Income"]);
   });
 });
 

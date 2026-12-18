@@ -43,6 +43,8 @@ import {
   ChartPie,
   ChevronDown,
   ChevronRight,
+  ChevronsDownUp,
+  ChevronsUpDown,
   CircleDot,
   ClipboardCheck,
   ClipboardList,
@@ -59,6 +61,7 @@ import {
   KeyRound,
   Landmark,
   Layers,
+  ListPlus,
   ListTree,
   PackageSearch,
   Percent,
@@ -386,6 +389,14 @@ export function pickRows(files, picked, views) {
   return { ...first, tab: "overview", columns, groups, omittedGroups: [], dataThrough: null };
 }
 
+/** Where a tile's tooltip goes: over its middle, under it near the top, kept inside the plot. */
+function tipPlace(node, plot) {
+  const a = node.getBoundingClientRect();
+  const b = plot.getBoundingClientRect();
+  const x = a.left - b.left + a.width / 2;
+  return { x: b.width > 240 ? Math.min(Math.max(x, 110), b.width - 110) : x, y: a.top - b.top, below: a.top - b.top < 96 ? a.bottom - b.top : null };
+}
+
 /** The tab's heat map file, or Overview's rows picked from several. */
 function useHeatMapFile(tab, picked) {
   const { views } = useCountry();
@@ -398,6 +409,37 @@ function useHeatMapFile(tab, picked) {
 }
 
 const measures = (n) => `${n} ${n === 1 ? "measure" : "measures"}`;
+
+/**
+ * The groups under "More detail", folded away at first: those the file marks,
+ * else, in a long heat map, all after the first few (heatMapFoldAfter).
+ */
+export function extraGroups(groups, foldAfter) {
+  const filled = groups.filter((g) => g.rows.length);
+  if (!foldAfter) return new Set();
+  const marked = filled.filter((g) => g.folded).map((g) => g.id);
+  if (marked.length) return new Set(marked);
+  if (filled.reduce((n, g) => n + g.rows.length, 0) <= foldAfter.rows) return new Set();
+  return new Set(filled.slice(foldAfter.groups).map((g) => g.id));
+}
+
+/**
+ * A group's name on screen: "CPI detail" reads "CPI" under the "More
+ * detail" heading, unless a headline group on the tab already has that name.
+ */
+export function groupName(group, groups, extra) {
+  const short = group.label.replace(/ detail$/, "");
+  return extra.has(group.id) && !groups.some((g) => g !== group && g.label === short) ? short : group.label;
+}
+
+/** "28 more measures in 5 groups". */
+const moreCount = (sections) => {
+  const n = sections.reduce((sum, s) => sum + s.group.rows.length, 0);
+  return `${n} more ${n === 1 ? "measure" : "measures"} in ${sections.length} ${sections.length === 1 ? "group" : "groups"}`;
+};
+
+// A folded group's tiles on a phone, before "+N"
+const PHONE_TILES = 10;
 
 /**
  * A topic tab's heat map (PLAN.md section 5), as on EconHeatmap: one row
@@ -439,16 +481,13 @@ export default function HeatMap({ tab, label, title = "Heat map", picked = null 
   const data = useMemo(() => withWindow(file.rows, win), [file.rows, win]);
   // A long heat map opens with its first groups only (once, when it loads)
   const autoFolded = useRef(false);
+  const extra = useMemo(() => extraGroups(file.rows?.groups ?? [], heatMapFoldAfter), [file.rows, heatMapFoldAfter]);
   useEffect(() => {
-    if (autoFolded.current || !heatMapFoldAfter || !file.rows?.groups?.length) return;
+    if (autoFolded.current || !file.rows?.groups?.length) return;
     autoFolded.current = true;
-    const groups = file.rows.groups.filter((g) => g.rows.length);
-    // The file's own detail groups where it marks them, else all after the first few
-    const marked = groups.filter((g) => g.folded).map((g) => g.id);
-    if (!marked.length && groups.reduce((n, g) => n + g.rows.length, 0) <= heatMapFoldAfter.rows) return;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- once, when the file first arrives
-    setFolded(new Set(marked.length ? marked : groups.slice(heatMapFoldAfter.groups).map((g) => g.id)));
-  }, [file.rows, heatMapFoldAfter]);
+    if (extra.size) setFolded(new Set(extra));
+  }, [file.rows, extra]);
 
   const ordered = useMemo(() => (data ? orderRows(data.groups, sort) : []), [data, sort]);
   // The rows on screen, in order, and the group headers over them
@@ -457,14 +496,15 @@ export default function HeatMap({ tab, label, title = "Heat map", picked = null 
     if (sort !== "category") return { visible: ordered, sections: [{ group: null, start: 0, count: ordered.length }] };
     const rows = [];
     const parts = [];
-    for (const group of data.groups) {
+    // The headline groups, then those under "More detail"
+    for (const group of [...data.groups.filter((g) => !extra.has(g.id)), ...data.groups.filter((g) => extra.has(g.id))]) {
       if (!group.rows.length) continue;
       const isFolded = folded.has(group.id);
-      parts.push({ group, start: rows.length, count: isFolded ? 0 : group.rows.length, total: group.rows.length, folded: isFolded });
+      parts.push({ group, start: rows.length, count: isFolded ? 0 : group.rows.length, folded: isFolded });
       if (!isFolded) rows.push(...group.rows.map((row) => ({ row, group })));
     }
     return { visible: rows, sections: parts };
-  }, [data, sort, ordered, folded]);
+  }, [data, sort, ordered, folded, extra]);
   const columns = useMemo(() => shownColumns(data), [data]);
   const scrollRef = useRef(null);
   const plotRef = useRef(null);
@@ -535,9 +575,7 @@ export default function HeatMap({ tab, label, title = "Heat map", picked = null 
   const showTip = (r, c, node) => {
     const plot = plotRef.current;
     if (!plot || !node || c === 0) return setTip(null);
-    const a = node.getBoundingClientRect();
-    const b = plot.getBoundingClientRect();
-    setTip({ r, c, x: a.left - b.left + a.width / 2, y: a.top - b.top, below: a.top - b.top < 96 ? a.bottom - b.top : null });
+    setTip({ r, c, ...tipPlace(node, plot) });
   };
 
   // A key press moves focus to the new active cell once it has rendered
@@ -697,13 +735,48 @@ export default function HeatMap({ tab, label, title = "Heat map", picked = null 
   const omitted = data.omittedGroups ?? [];
   const omittedReason = omitted[0]?.reason && omitted.every((g) => g.reason === omitted[0].reason) ? ` ${omitted[0].reason}.` : "";
 
-  const toggleGroup = (id) =>
+  const toggleGroup = (id) => {
+    setTip(null);
     setFolded((prev) => {
       const next = new Set(prev);
       if (next.has(id)) next.delete(id);
       else next.add(id);
       return next;
     });
+  };
+
+  const extraFolded = [...extra].some((id) => folded.has(id));
+  const toggleExtra = () =>
+    setFolded((prev) => {
+      const next = new Set(prev);
+      for (const id of extra) {
+        if (extraFolded) next.delete(id);
+        else next.add(id);
+      }
+      return next;
+    });
+
+  // A folded group in small: one tile per measure, by its latest distance
+  const groupTiles = (group) => {
+    const shown = room.phone ? group.rows.slice(0, PHONE_TILES) : group.rows;
+    return (
+      <span className="heatmap-group-tiles" aria-hidden="true">
+        {shown.map((row) => {
+          const { tip: text, style } = describe(row, 1);
+          return (
+            <span
+              key={row.series}
+              className={`heatmap-mini${rowHasBaseline(row) ? "" : " is-uncoloured"}`}
+              style={style ? { background: style.backgroundVar } : undefined}
+              onMouseEnter={(event) => text && plotRef.current && setTip({ text, ...tipPlace(event.currentTarget, plotRef.current) })}
+              onMouseLeave={() => setTip(null)}
+            />
+          );
+        })}
+        {group.rows.length > shown.length && <span className="heatmap-mini-more">+{group.rows.length - shown.length}</span>}
+      </span>
+    );
+  };
 
   const renderRow = ({ row, group }, r) => {
     const dir = direction(row);
@@ -900,7 +973,7 @@ export default function HeatMap({ tab, label, title = "Heat map", picked = null 
           ],
         }}
       >
-        <div className="chart-plot heatmap-plot" ref={plotRef} onMouseLeave={() => setTip(null)}>
+        <div className="chart-plot heatmap-plot" ref={plotRef} style={room.width ? { "--grid-view": `${room.width}px` } : undefined} onMouseLeave={() => setTip(null)}>
           <div className="heatmap-scroll" ref={scrollRef} onScroll={() => setTip(null)}>
             <table
               className={`heatmap-grid${show === "sd" ? " shows-sd" : ""}`}
@@ -959,39 +1032,64 @@ export default function HeatMap({ tab, label, title = "Heat map", picked = null 
                 </tr>
               </thead>
               <tbody>
-                {sections.map(({ group, start, count, total, folded: isFolded }) => {
-                  const rows = visible.slice(start, start + count).map((item, i) => renderRow(item, start + i));
+                {sections.map(({ group, start, count, folded: isFolded }, i) => {
+                  const rows = visible.slice(start, start + count).map((item, k) => renderRow(item, start + k));
                   if (!group) return rows;
-                  if (group.tab) {
-                    return [
-                      <tr key={`g-${group.id}`} role="row" className="heatmap-group">
+                  const isExtra = extra.has(group.id);
+                  const head = [];
+                  if (isExtra && !extra.has(sections[i - 1]?.group?.id)) {
+                    head.push(
+                      <tr key="more" role="row" className="heatmap-more">
                         <th role="rowheader" scope="colgroup" colSpan={width} aria-colspan={width}>
-                          <span className="heatmap-group-label">
-                            <TabLink tab={group.tab} className="heatmap-group-toggle is-link" aria-label={`${group.label}: open the tab`}>
-                              <TitleIcon name={group.icon} size={14} className="heatmap-group-icon" />
-                              <span className="heatmap-group-name">{group.label}</span>
-                              <ChevronRight className="heatmap-group-go" size={14} strokeWidth={1.75} aria-hidden="true" />
-                            </TabLink>
-                          </span>
+                          <div className="heatmap-more-bar">
+                            <span className="heatmap-more-title">
+                              <ListPlus size={16} strokeWidth={1.75} aria-hidden="true" />
+                              More detail
+                            </span>{" "}
+                            <span className="heatmap-group-count">{moreCount(sections.filter((s) => extra.has(s.group.id)))}</span>
+                            <button type="button" className="heatmap-more-all" onClick={toggleExtra} data-export="skip">
+                              {extraFolded ? <ChevronsUpDown size={14} strokeWidth={1.75} aria-hidden="true" /> : <ChevronsDownUp size={14} strokeWidth={1.75} aria-hidden="true" />}
+                              {extraFolded ? "Open all" : "Close all"}
+                              <span className="policy-sr-only"> detail groups</span>
+                            </button>
+                          </div>
                         </th>
                       </tr>,
-                      ...rows,
-                    ];
+                    );
+                  }
+                  const name = groupName(group, data.groups, extra);
+                  if (group.tab) {
+                    head.push(
+                      <tr key={`g-${group.id}`} role="row" className="heatmap-group">
+                        <th role="rowheader" scope="colgroup" colSpan={width} aria-colspan={width}>
+                          <TabLink tab={group.tab} className="heatmap-group-bar is-link" aria-label={`${group.label}: open the tab`}>
+                            <span className="heatmap-group-title">
+                              <TitleIcon name={group.icon} size={14} className="heatmap-group-icon" />
+                              <span className="heatmap-group-name">{name}</span>
+                            </span>
+                            <ChevronRight className="heatmap-group-go" size={16} strokeWidth={1.75} aria-hidden="true" data-export="skip" />
+                          </TabLink>
+                        </th>
+                      </tr>,
+                    );
+                    return [...head, ...rows];
                   }
                   const GroupIcon = groupIcon(group);
                   return [
+                    ...head,
                     <tr key={`g-${group.id}`} role="row" className={`heatmap-group${isFolded ? " is-folded" : ""}`}>
                       <th role="rowheader" scope="colgroup" colSpan={width} aria-colspan={width}>
-                        <span className="heatmap-group-label">
-                          <button type="button" className="heatmap-group-toggle" aria-expanded={!isFolded} onClick={() => toggleGroup(group.id)}>
+                        <button type="button" className="heatmap-group-bar" aria-expanded={!isFolded} onClick={() => toggleGroup(group.id)}>
+                          <span className="heatmap-group-title">
                             <span className="heatmap-group-icon" aria-hidden="true">
                               <GroupIcon size={14} strokeWidth={1.75} />
                             </span>
-                            <span className="heatmap-group-name">{group.label}</span>{" "}
-                            <span className="heatmap-group-count">{measures(total)}</span>
-                            <ChevronDown className="heatmap-group-chevron" size={14} strokeWidth={1.75} aria-hidden="true" />
-                          </button>
-                        </span>
+                            <span className="heatmap-group-name">{name}</span>
+                          </span>{" "}
+                          <span className="heatmap-group-count">{measures(group.rows.length)}</span>
+                          {isFolded && groupTiles(group)}
+                          <ChevronDown className="heatmap-group-chevron" size={16} strokeWidth={1.75} aria-hidden="true" data-export="skip" />
+                        </button>
                       </th>
                     </tr>,
                     ...rows,
@@ -1000,8 +1098,8 @@ export default function HeatMap({ tab, label, title = "Heat map", picked = null 
               </tbody>
             </table>
           </div>
-          {tip && visible[tip.r] && (() => {
-            const d = describe(visible[tip.r].row, tip.c);
+          {tip && (tip.text || visible[tip.r]) && (() => {
+            const d = tip.text ? { tip: tip.text } : describe(visible[tip.r].row, tip.c);
             if (!d.tip && !d.detail) return null;
             return (
               <div className={`heatmap-tip${tip.below != null ? " is-below" : ""}`} style={{ left: tip.x, top: tip.below ?? tip.y }} aria-hidden="true" data-export="skip">

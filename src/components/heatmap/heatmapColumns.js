@@ -23,7 +23,7 @@ const AVERAGE = { wide: 88, tight: 74 };
 const NAME_MIN = 150;
 // Where the grid scrolls sideways the pinned name may not fill the window
 const NAME_PINNED_MAX = 208;
-const PHONE = { name: 120, latest: 74, average: 88, trend: 50, month: 50 };
+const PHONE = { name: 120, nameMax: 134, latest: 74, average: 88, trend: 50, month: 50 };
 
 /**
  * @param {Object} spec
@@ -46,8 +46,10 @@ export function heatmapColumns({ width, months, name, value, latest = 0, latestP
     const latestWidth = Math.max(PHONE.latest, Math.ceil(latestPhone + 2 * PAD_MIN + TILE_GAP));
     const month = Math.max(PHONE.month, monthFor(12, PAD_MIN));
     // Scrolled to its end, the grid shows the pinned pair, one whole month and the sparkline
-    const trend = Math.min(TREND.wide, Math.max(PHONE.trend, width - PHONE.name - latestWidth - month));
-    return done({ name: PHONE.name, latest: latestWidth, average: PHONE.average, trend, month, font: 12 });
+    // (the names take the spare room first, up to PHONE.nameMax)
+    const nameWidth = Math.min(PHONE.nameMax, Math.max(PHONE.name, width - latestWidth - month - PHONE.trend));
+    const trend = Math.min(TREND.wide, Math.max(PHONE.trend, width - nameWidth - latestWidth - month));
+    return done({ name: nameWidth, latest: latestWidth, average: PHONE.average, trend, month, font: 12 });
   }
   const latestWidth = Math.max(LATEST_MIN, Math.ceil(latest + 2 * PAD_MIN + TILE_GAP));
   const need = Math.max(NAME_MIN, Math.ceil(name));
