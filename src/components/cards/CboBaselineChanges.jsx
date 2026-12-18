@@ -25,6 +25,14 @@ export const REVISION_CLAMP = 10;
  */
 export const revisionTone = (pct) => (pct == null ? null : tileTone((Math.max(-REVISION_CLAMP, Math.min(REVISION_CLAMP, pct)) / REVISION_CLAMP) * 3));
 
+// Rows on a small base (Other income, $4-13bn), shown and coloured by
+// their $ billion change: their percentages run to hundreds and would
+// swamp the map. The percentage stays in the tooltip and the table
+export const DOLLAR_ROWS = new Set(["other_income"]);
+// A $ billion revision's colour deepens up to this size
+export const REVISION_ABS_CLAMP = 50;
+export const dollarTone = (abs) => (abs == null ? null : tileTone((Math.max(-REVISION_ABS_CLAMP, Math.min(REVISION_ABS_CLAMP, abs)) / REVISION_ABS_CLAMP) * 3));
+
 const MINUS = "\u2212";
 /** "+8.1%", "−0.6%", "0.0%". */
 export function formatPct(pct) {
@@ -100,12 +108,14 @@ function RevisionHeatMap({ file, years }) {
                   {years.map((y) => {
                     const c = byYear[y];
                     if (!c) return <td key={y} className="is-empty" aria-label={`${s.label}, ${yearLabel(y, s.period_type)}: not in both baselines`} />;
-                    const tone = revisionTone(c.pct);
-                    const words = `${s.label}, ${yearLabel(y, s.period_type)}: ${formatLevel(oldBy[y], s.unit)} in ${file.old.label}, ${formatLevel(newBy[y], s.unit)} in ${file.new.label} (${formatPct(c.pct)})`;
+                    const byDollars = DOLLAR_ROWS.has(s.id);
+                    const tone = byDollars ? dollarTone(c.abs) : revisionTone(c.pct);
+                    const shown = byDollars ? formatValue(c.abs, "usd_bn", { decimals: 0, plus: true }) : formatPct(c.pct);
+                    const words = `${s.label}, ${yearLabel(y, s.period_type)}: ${formatLevel(oldBy[y], s.unit)} in ${file.old.label}, ${formatLevel(newBy[y], s.unit)} in ${file.new.label} (${byDollars ? `${shown}, ${formatPct(c.pct)} on a small base` : formatPct(c.pct)})`;
                     return (
                       <td key={y} title={words}>
                         <span className="cbo-heatmap-tile" style={tone ? { background: tone.backgroundVar, color: tone.textVar } : undefined}>
-                          <span aria-hidden="true">{formatPct(c.pct)}</span>
+                          <span aria-hidden="true">{shown}</span>
                           <span className="policy-sr-only">{words}</span>
                         </span>
                       </td>
@@ -333,7 +343,9 @@ export default function CboBaselineChanges({ card }) {
         ].filter(Boolean),
         caveats: [
           "Income on tax returns is CBO's projection of amounts reported on individual income tax returns (its revenue detail tables), not national accounts income.",
-          "Other income and some other small lines start from a low base, so their percentage revisions can run to hundreds of per cent; the table gives the dollar change.",
+          `Other income starts from a low base ($4-13 billion a year), so its percentage revisions run to hundreds of per cent: its heat-map row shows and is coloured by the $ billion change (deepest at ±$${REVISION_ABS_CLAMP} billion); the tooltip and table keep the percentage.`,
+          "CBO's September 2025 update covered the economy only, so it has no budget figures to compare.",
+          "Customs duties are not shown: the January 2025 file has no separate line.",
           `The first year in each baseline is the one just ended, so the ${data.new.label} baseline's FY${Number(String(data.new.id).slice(0, 4)) - 1} is close to the outturn while the ${data.old.label} one projected it.`,
           "SNAP, SSI, unemployment compensation and Social Security are adjusted for shifts in payment dates, the version CBO published for both baselines.",
         ],
@@ -352,6 +364,10 @@ export default function CboBaselineChanges({ card }) {
         <div className="chart-plot cbo-changes">
           <RevisionLegend file={data} />
           <RevisionHeatMap file={data} years={years} />
+          <p className="cbo-note">
+            Other income is shown in $ billion: its base is small. CBO&apos;s September 2025 update covered the economy only, so it has no budget figures to
+            compare. Customs duties are not shown: the January 2025 file has no separate line.
+          </p>
           <h4 className="cbo-minis-heading">{groupLabel}: both baselines</h4>
           <div className="cbo-minis">
             {chosen.map((s) => (

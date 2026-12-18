@@ -24,6 +24,13 @@ const UNIT_ALIASES = {
   gbp_m: "gbp_m",
   usd_bn: "usd_bn",
   "$bn": "usd_bn",
+  dollars: "usd",
+  usd: "usd",
+  $: "usd",
+  millions_usd: "usd_m",
+  millions_usd_saar: "usd_m",
+  usd_m: "usd_m",
+  applications: "count",
   thousands: "thousands",
   count: "count",
   index: "index",
@@ -51,7 +58,7 @@ export function formatValue(value, unit, { decimals, plus = false } = {}) {
   if (value == null || !Number.isFinite(Number(value))) return "—";
   const v = Number(value);
   const u = unitOf(unit);
-  const dp = decimals ?? (u === "count" || u === "thousands" || u === "gbp" ? 0 : 1);
+  const dp = decimals ?? (u === "count" || u === "thousands" || u === "gbp" || u === "usd_m" ? 0 : u === "usd" ? 2 : 1);
   const abs = nf(dp).format(Math.abs(v));
   switch (u) {
     case "percent":
@@ -64,6 +71,10 @@ export function formatValue(value, unit, { decimals, plus = false } = {}) {
       return signed(`£${abs}m`, v, plus);
     case "usd_bn":
       return signed(`$${abs}bn`, v, plus);
+    case "usd_m":
+      return signed(`$${abs}m`, v, plus);
+    case "usd":
+      return signed(`$${abs}`, v, plus);
     case "gbp":
       return signed(`£${abs}`, v, plus);
     case "thousands":
@@ -83,6 +94,8 @@ export function unitWords(unit) {
       gbp_bn: "£ billion",
       gbp_m: "£ million",
       usd_bn: "$ billion",
+      usd_m: "$ million",
+      usd: "$",
       gbp: "£",
       thousands: "thousand",
       index: "index points",
@@ -102,6 +115,8 @@ export function formatChange(delta, unit, { decimals } = {}) {
   if (u === "percent" || u === "pp") return `${abs} percentage point${abs === "1.0" ? "" : "s"}`;
   if (u === "gbp_bn") return `£${abs} billion`;
   if (u === "gbp_m") return `£${abs} million`;
+  if (u === "usd_bn") return `$${abs} billion`;
+  if (u === "usd_m") return `$${abs} million`;
   return abs;
 }
 

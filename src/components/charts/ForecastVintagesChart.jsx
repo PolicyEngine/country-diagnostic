@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { CartesianGrid, Customized, Line, LineChart, ResponsiveContainer, XAxis, YAxis } from "recharts";
 import ChartCard from "../ChartCard";
 import ControlBar from "../ControlBar";
@@ -244,21 +244,55 @@ export function PillSwitch({ label, value, options, onChange }) {
 export default function ForecastVintagesChart({ card }) {
   const [measure, setMeasure] = useState(card.levelVariable ? "level" : "growth");
   const [levelUnit, setLevelUnit] = useState("index");
+  const country = useCountry();
+  // A card with `forecasters` (the US) offers a choice of forecaster: the
+  // first (CBO) by default, the other's files under "<variable>_<choice>",
+  // kept in the address as ?forecaster= so a shared link opens on it
+  const choices = card.forecasters?.length > 1 && country.forecasters ? card.forecasters.filter((f) => country.forecasters[f]) : [];
+  const [who, setWhoState] = useState(choices[0] ?? null);
+  // The address's choice, read after hydration (the prerendered page is the default's)
+  const choiceKey = choices.join(",");
+  useEffect(() => {
+    if (!choiceKey) return;
+    const asked = new URLSearchParams(window.location.search).get("forecaster");
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the address is only known in the browser
+    if (asked && choiceKey.split(",").includes(asked)) setWhoState(asked);
+  }, [choiceKey]);
+  const setWho = (value) => {
+    setWhoState(value);
+    if (typeof window === "undefined") return;
+    const url = new URL(window.location.href);
+    if (value === choices[0]) url.searchParams.delete("forecaster");
+    else url.searchParams.set("forecaster", value);
+    window.history.replaceState(window.history.state, "", url);
+  };
+  const suffix = who && who !== choices[0] ? `_${who}` : "";
+  const forecaster = who ? country.forecasters[who] : country.forecaster;
   // Both files load at once, so switching never unmounts the switches; a
   // missing or failed level file leaves the card on growth alone
-  const growthFile = useDataFile(FILES.vintages(card.variable), PARSE.vintages);
-  const levelFile = useDataFile(card.levelVariable ? FILES.vintages(card.levelVariable) : null, PARSE.vintages);
-  // The year so far comes from the monthly or quarterly series; a missing
-  // file only leaves the point out
-  const soFarId = SO_FAR_SERIES[card.variable] ?? null;
+  const growthFile = useDataFile(FILES.vintages(`${card.variable}${suffix}`), PARSE.vintages);
+  const levelFile = useDataFile(card.levelVariable ? FILES.vintages(`${card.levelVariable}${suffix}`) : null, PARSE.vintages);
+  // The year so far comes from the monthly or quarterly series (the UK's;
+  // US series files hold index levels, so the US cards leave it out); a
+  // missing file only leaves the point out
+  const soFarId = country.code === "uk" ? SO_FAR_SERIES[card.variable] ?? null : null;
   const soFarFile = useDataFile(soFarId ? FILES.series(soFarId) : null, PARSE.series);
   const soFarSeries = soFarFile.status === "ready" ? soFarFile.rows : null;
   const hasLevel = levelFile.status === "ready" && levelFile.rows?.vintages?.length > 0;
   const levelPending = Boolean(card.levelVariable) && levelFile.status === "loading";
   const isLevel = measure === "level" && hasLevel;
   const file = measure === "level" && levelPending ? levelFile : isLevel ? levelFile : growthFile;
+  const whoSwitch = choices.length ? (
+    <PillSwitch
+      label="Forecaster"
+      value={who}
+      onChange={setWho}
+      options={choices.map((c) => ({ value: c, label: country.forecasters[c].label ?? country.forecasters[c].short }))}
+    />
+  ) : null;
   const switches = hasLevel ? (
     <>
+      {whoSwitch}
       <PillSwitch
         label="Measure"
         value={measure}
@@ -275,16 +309,16 @@ export default function ForecastVintagesChart({ card }) {
           onChange={setLevelUnit}
           options={[
             { value: "index", label: `Index (${levelFile.rows?.index_base ?? "2019"} = 100)` },
-            { value: "gbp", label: "£ billion" },
+            { value: "gbp", label: country.currencyBillion ?? "£ billion" },
           ]}
         />
       )}
     </>
-  ) : null;
-  return <VintagesView card={card} file={file} level={isLevel ? levelUnit : null} switches={switches} soFarSeries={soFarSeries} />;
+  ) : whoSwitch;
+  return <VintagesView key={who ?? "one"} card={card} file={file} level={isLevel ? levelUnit : null} switches={switches} soFarSeries={soFarSeries} forecaster={forecaster} />;
 }
 
-function VintagesView({ card, file, level, switches, soFarSeries }) {
+function VintagesView({ card, file, level, switches, soFarSeries, forecaster: chosen = null }) {
   const [range, setRange] = useState("since2010");
   const [view, setView] = useState("chart");
   const [picked, setPicked] = useState(null);
@@ -293,8 +327,10 @@ function VintagesView({ card, file, level, switches, soFarSeries }) {
   const narrow = useNarrowViewport();
   const [plotRef, width] = useElementWidth();
   const { notes } = useReleases();
-  // The forecaster (OBR or CBO) and its words, from the page's country
-  const { forecaster } = useCountry();
+  // The forecaster (OBR, CBO or the professional forecasters) and its
+  // words: the card's choice, else the page's country's
+  const { forecaster: countryForecaster, currencyBillion = "£ billion" } = useCountry();
+  const forecaster = chosen ?? countryForecaster;
   const ranges = useMemo(() => VINTAGE_RANGES.map((r) => (r.value === "all" ? { ...r, description: forecaster.rangeAllDescription } : r)), [forecaster]);
   const data = useMemo(() => (level === "index" ? asIndex(file.rows) : file.rows), [file.rows, level]);
   const shown = useMemo(() => (data ? vintagesInRange(data.vintages, range, forecaster) : []), [data, range, forecaster]);
@@ -361,7 +397,7 @@ function VintagesView({ card, file, level, switches, soFarSeries }) {
 
   const csv = () =>
     buildChartCsv({
-      title: `${card.title}${level === "index" ? ", index" : level === "gbp" ? ", £ billion" : ""}`,
+      title: `${card.title}${level === "index" ? ", index" : level === "gbp" ? `, ${currencyBillion}` : ""}`,
       units: csvUnits,
       source: `${forecaster.csvSource}${soFarSource?.series_id ? `; ONS ${soFarSource.series_id} (year so far)` : ""}`,
       licence: data.licence ?? forecaster.licence ?? LICENCE,
@@ -436,7 +472,14 @@ function VintagesView({ card, file, level, switches, soFarSeries }) {
           soFarWords,
           range === "all" ? forecaster.allRangeNote : null,
         ].filter(Boolean),
-        caveats: [level === "gbp" && data.unit_label ? `In ${data.unit_label}: the OBR's own level tables use a different price base, so the £ billion lines differ from them by that base; the index does not.` : null].filter(Boolean),
+        caveats: [
+          level === "gbp" && data.unit_label && forecaster.short === "OBR" ? `In ${data.unit_label}: the OBR's own level tables use a different price base, so the £ billion lines differ from them by that base; the index does not.` : null,
+          level && forecaster.short !== "OBR" ? "Past forecasts are rescaled to today's 2019 level, so the gaps show growth errors, not data revisions." : null,
+          usFiscal && variable?.startsWith("deficit")
+            ? "These totals leave out Fannie Mae and Freddie Mac, as eval-projections does; the CBO baseline changes card counts them, so its FY2026 deficit differs by that line."
+            : null,
+          data.coverage_note && forecaster.short === "CBO" && !usFiscal ? data.coverage_note : null,
+        ].filter(Boolean),
         sources: [
           {
             label: forecaster.sourceLabel,

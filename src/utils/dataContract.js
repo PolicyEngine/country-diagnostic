@@ -49,9 +49,11 @@ export function readSeries(json) {
   const withValue = observations.filter((o) => o.value != null);
   return {
     id: json.id,
+    // The US page writes "% of GDP" with its sign (the UK's has none)
+    ...(json.country ? { country: json.country } : {}),
     label: json.label ?? json.id,
     short_label: json.short_label ?? json.label ?? json.id,
-    unit: json.unit ?? "",
+    unit: json.country === "us" ? usUnit(json.unit) ?? "" : json.unit ?? "",
     decimals: json.decimals ?? 1,
     frequency: json.frequency ?? null,
     transform: json.transform ?? null,
@@ -110,22 +112,63 @@ export function readHeatmap(json) {
     // Other baseline windows a reader can choose: { "2015-19": {start, end} }
     baselineWindows: json.baseline_windows ?? null,
     columns: asArray(json.columns).map(String),
-    groups: asArray(json.groups).map((g) => ({
-      id: g.id ?? g.label,
-      label: g.label ?? g.id,
-      rows: asArray(g.rows).map((r) => ({
-        ...r,
-        label: r.label ?? r.series,
-        latest: r.latest ? { ...r.latest, value: num(r.latest.value), z: num(r.latest.z) } : null,
-        baseline: r.baseline ?? null,
-        cells: asArray(r.cells).map(cell),
-        flags: asArray(r.flags),
+    groups: withNotYet(
+      asArray(json.groups).map((g) => ({
+        id: g.id ?? g.label,
+        label: g.label ?? g.id,
+        rows: asArray(g.rows).map((r) => ({
+          ...r,
+          ...(US_ROW.test(r.source?.publisher ?? "") ? { unit: usUnit(r.unit) } : {}),
+          label: r.label ?? r.series,
+          latest: r.latest ? { ...r.latest, value: num(r.latest.value), z: num(r.latest.z) } : null,
+          baseline: r.baseline ?? null,
+          cells: asArray(r.cells).map(cell),
+          flags: asArray(r.flags),
+        })),
       })),
-    })),
+      asArray(json.not_yet_available),
+    ),
     // Row groups the plan lists that have no series yet: [{id, label, reason}]
     omittedGroups: asArray(json.omitted_groups),
     dataThrough: json.data_through ?? null,
   };
+}
+
+// A US heat-map row (its file names no country): the US publishers
+const US_ROW = /^(BEA|BLS|Census Bureau|FHFA|Federal Reserve|Freddie Mac|University of Michigan|Treasury|PolicyEngine from (BLS|BEA|Treasury|Federal Reserve))/;
+/** A US unit as the page shows it: a share of GDP as a percentage. */
+const usUnit = (unit) => (unit === "percent_of_gdp" ? "percent" : unit);
+
+/**
+ * The rows a heat map lists as not yet available (the US rows that need a
+ * key nobody has set), each added at the end of its group as a row with no
+ * values: shown greyed with its reason, never coloured or opened. A file
+ * without the list (the UK's) is unchanged.
+ */
+function withNotYet(groups, notYet) {
+  if (!notYet.length) return groups;
+  const out = groups.map((g) => ({ ...g, rows: [...g.rows] }));
+  for (const n of notYet) {
+    const row = {
+      series: n.series,
+      label: `${n.label ?? n.series} (not yet available)`,
+      short_label: n.short_label ?? n.label ?? n.series,
+      unit: n.unit ?? "percent",
+      coloured: false,
+      latest: null,
+      baseline: null,
+      cells: [],
+      flags: [],
+      status: "not_yet_available",
+      notYet: n.reason ?? "Not yet available",
+      // Its publisher, so the row reads as a US one
+      source: { publisher: n.publisher ?? "Census Bureau" },
+    };
+    const group = out.find((g) => g.label === n.group || g.id === n.group);
+    if (group) group.rows.push(row);
+    else out.push({ id: n.group ?? "not_yet", label: n.group ?? "Not yet available", rows: [row] });
+  }
+  return out;
 }
 
 /**

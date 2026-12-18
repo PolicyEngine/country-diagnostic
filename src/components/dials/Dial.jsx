@@ -217,7 +217,7 @@ export default function Dial({ spec, dial, status = "ready" }) {
   const manifest = useManifest();
   const titleId = `dial-${spec.key}-title`;
   const seriesId = dial?.series ?? spec.series;
-  const measure = DIAL_MEASURES[spec.key] ?? displayLabel(seriesId, dial?.label ?? spec.title);
+  const measure = spec.measure ?? DIAL_MEASURES[spec.key] ?? displayLabel(seriesId, dial?.label ?? spec.title);
   const staleFrom = dial ? staleSource(spec.series, manifest, dial) : null;
   const throughText = dial && (dial.data_through_label || dial.data_through) ? `Data through ${dial.data_through_label ?? formatPeriod(dial.data_through)}` : null;
   const cardDates = useCardDates({
@@ -269,12 +269,19 @@ export default function Dial({ spec, dial, status = "ready" }) {
   const z = zOf(dial.value, base);
   const chip = zChipText(z);
   const segments = arcSegments(scale, base);
-  const ticks = (dial.references ?? []).filter((r) => ["target", "obr_forecast", "zero_line"].includes(r.kind) && (r.value != null || r.kind === "zero_line"));
+  const ticks = (dial.references ?? []).filter((r) => ["target", "obr_forecast", "cbo_projection", "zero_line"].includes(r.kind) && (r.value != null || r.kind === "zero_line"));
   const target = ticks.find((r) => r.kind === "target");
   const obr = ticks.find((r) => r.kind === "obr_forecast");
+  // The US dials' CBO projections (one or two: the measure, and potential
+  // growth or the noncyclical rate), drawn as the OBR forecast is
+  const cbo = ticks.filter((r) => r.kind === "cbo_projection");
+  // The US Prices dial's second reading (CPI-U beside the PCE needle): a
+  // hollow triangle outside the arc and a smaller line under the value
+  const second = dial.secondary?.value != null ? dial.secondary : null;
+  const secondAt = second ? Math.min(1, Math.max(0, (second.value - scale.min) / (scale.max - scale.min))) : null;
   const off = pinned ? `, beyond the ${pinned === "above" ? "top" : "bottom"} of the ${fmtEnd(scale.min)} to ${fmtEnd(scale.max)} scale` : "";
   const zText = z != null ? describeZ(z) : null;
-  const aria = `${spec.title}: ${definition}, ${fmt(dial.value)} in ${period}${off}. Scale ${fmtEnd(scale.min)} to ${fmtEnd(scale.max)}.${refs.length ? ` ${refs.join(". ")}.` : ""}${zText ? ` ${zText[0].toUpperCase()}${zText.slice(1)}.` : ""}`;
+  const aria = `${spec.title}: ${definition}, ${fmt(dial.value)} in ${period}${off}. Scale ${fmtEnd(scale.min)} to ${fmtEnd(scale.max)}.${refs.length ? ` ${refs.join(". ")}.` : ""}${zText ? ` ${zText[0].toUpperCase()}${zText.slice(1)}.` : ""}${second ? ` ${second.label} ${fmt(second.value)} in ${second.period_name ?? formatPeriod(second.period)}.` : ""}`;
   const [nx, ny] = point(t, R - TRACK / 2 - 5);
   const offset = windowOffset(dial);
   const sparkLabel = (p) => (offset == null ? formatPeriod(p, { short: true }) : windowLabel(p, offset) ?? formatPeriod(p, { short: true }));
@@ -327,18 +334,30 @@ export default function Dial({ spec, dial, status = "ready" }) {
           const v = ref.kind === "zero_line" ? 0 : ref.value;
           const at = (v - scale.min) / (scale.max - scale.min);
           if (at < 0 || at > 1) return null;
-          // The target crosses the arc; the OBR forecast stands outside it with a dot
-          const inner = ref.kind === "obr_forecast" ? R + TRACK / 2 : R - TRACK / 2 - 2;
-          const outer = ref.kind === "obr_forecast" ? R + TRACK / 2 + 7 : R + TRACK / 2 + 3;
+          // The target crosses the arc; a forecast stands outside it with a dot
+          const outside = ref.kind === "obr_forecast" || ref.kind === "cbo_projection";
+          const inner = outside ? R + TRACK / 2 : R - TRACK / 2 - 2;
+          const outer = outside ? R + TRACK / 2 + 7 : R + TRACK / 2 + 3;
           const [x0, y0] = point(at, inner);
           const [x1, y1] = point(at, outer);
           return (
             <g key={`${ref.kind}-${v}`} className={`dial-tick is-${ref.kind}`}>
               <line x1={x0} y1={y0} x2={x1} y2={y1} />
-              {ref.kind === "obr_forecast" && <circle cx={x1} cy={y1} r={2.2} />}
+              {outside && <circle cx={x1} cy={y1} r={2.2} />}
             </g>
           );
         })}
+        {second && (() => {
+          // A hollow triangle pointing at the arc from outside it
+          const [tx, ty] = point(secondAt, R + TRACK / 2 + 2);
+          const [bx, by] = point(secondAt, R + TRACK / 2 + 10);
+          const angle = (Math.atan2(by - ty, bx - tx) * 180) / Math.PI;
+          return (
+            <g className="dial-secondary" transform={`translate(${tx} ${ty}) rotate(${angle})`}>
+              <path d="M0,0 L8,-4.5 L8,4.5 Z" />
+            </g>
+          );
+        })()}
         <line className="dial-needle" x1={CX} y1={CY} x2={nx} y2={ny} />
         <circle className="dial-hub" cx={CX} cy={CY} r={5} />
         {pinned && (
@@ -371,7 +390,17 @@ export default function Dial({ spec, dial, status = "ready" }) {
           {change ? `, ${change}` : ""}.
         </span>
       </p>
-      <p className="dial-chip-row">
+
+      <p className={second ? "dial-chip-row has-second" : "dial-chip-row"}>
+        {/* The card's rows are a shared grid, so the second reading shares the chip's row */}
+        {second && (
+          <span className="dial-second">
+            <svg viewBox="0 0 10 10" width="10" height="10" aria-hidden="true" className="dial-second-mark">
+              <path d="M1,5 L9,1 L9,9 Z" />
+            </svg>
+            {second.label} {fmt(second.value)} ({shortPeriod(second.period_name ?? formatPeriod(second.period))})
+          </span>
+        )}
         {chip && (
           <span className="dial-chip" style={chipStyle(z)} data-step={zStep(z)} title={zText ?? undefined}>
             {chip}
@@ -389,6 +418,7 @@ export default function Dial({ spec, dial, status = "ready" }) {
           <div className="dial-how">
             <p>{definition}.</p>
             {fileDefinition && <p>{fileDefinition}</p>}
+            {dial.how_it_works?.secondary && <p>{dial.how_it_works.secondary}</p>}
             <p>
               The arc is coloured by distance from the {label} average, in standard deviations: blue below it, red above it, near-white close to it, deepest at 3 SD. The colours show distance, not good or bad. The needle marks the latest value.
             </p>
@@ -397,6 +427,16 @@ export default function Dial({ spec, dial, status = "ready" }) {
               {obr && (
                 <li>
                   Dark tick with a dot: {obr.label ?? "OBR forecast"}, {fmt(obr.value)}.
+                </li>
+              )}
+              {cbo.map((r) => (
+                <li key={r.label}>
+                  Dark tick with a dot: {r.label}, {fmt(r.value)}.
+                </li>
+              ))}
+              {second && (
+                <li>
+                  Hollow triangle: {second.label}, {fmt(second.value)} in {second.period_name ?? formatPeriod(second.period)} ({second.source}).
                 </li>
               )}
               {ticks.some((r) => r.kind === "zero_line") && <li>Grey tick: zero.</li>}

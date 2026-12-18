@@ -14,9 +14,9 @@ import {
   UpratingNow,
 } from "../cards/HouseholdCards";
 import MethodsContent from "../methods/MethodsContent";
-import UsMethodsContent from "../methods/UsMethodsContent";
 import CboBaselineChanges from "../cards/CboBaselineChanges";
-import { useCountry } from "../../utils/country";
+import { DeficitAgainstCbo, DeficitYearToDate, UsForecastComparisonTable } from "../cards/UsPublicFinanceCards";
+import { ChainedCpi, ColaHistory, ColaNow, FrozenCounts, FrozenThresholds, IrsIndexing, SnapAndPoverty, UsExampleFamily } from "../cards/UsHouseholdCards";
 import Placeholder from "./Placeholder";
 import { CardIconContext } from "../ChartCard";
 import TabReleaseLine from "./TabReleaseLine";
@@ -35,6 +35,12 @@ export const FULL_WIDTH_KINDS = new Set([
   "forecast_table",
   "fiscal_drag_counts",
   "cbo_baseline_changes",
+  // The US page's
+  "us_fytd_forecast",
+  "us_forecast_table",
+  "cola_now",
+  "us_example_family",
+  "frozen_thresholds",
 ]);
 
 /**
@@ -69,6 +75,17 @@ export const CARD_KINDS = {
   fiscal_drag_thresholds: FiscalDragThresholds,
   fiscal_drag_counts: FiscalDragCounts,
   cbo_baseline_changes: CboBaselineChanges,
+  us_fytd: DeficitYearToDate,
+  us_fytd_forecast: DeficitAgainstCbo,
+  us_forecast_table: UsForecastComparisonTable,
+  cola_now: ColaNow,
+  cola_history: ColaHistory,
+  irs_indexing: IrsIndexing,
+  snap_poverty: SnapAndPoverty,
+  chained_cpi: ChainedCpi,
+  us_example_family: UsExampleFamily,
+  frozen_thresholds: FrozenThresholds,
+  frozen_counts: FrozenCounts,
 };
 
 /** A card's element id from its tab and title ("prices-cpi-cpih-and-rpi"). */
@@ -92,8 +109,7 @@ export const cardId = (section, card) =>
  * @param {Object|null} [props.latest] - manifest.latest_release (Sources and methods)
  */
 export default function TopicContent({ section, tab = null, files = null, latest = null }) {
-  const { code } = useCountry();
-  if (section.value === "methods") return code === "us" ? <UsMethodsContent /> : <MethodsContent files={files} latest={latest} />;
+  if (section.value === "methods") return <MethodsContent files={files} latest={latest} />;
   const cards = section.cards ?? [];
   const render = (card) => {
     const Card = CARD_KINDS[card.kind];

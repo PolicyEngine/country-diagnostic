@@ -613,3 +613,11 @@
   text-decoration: none;
   cursor: default;
 }
+
+/* A month a row's own note explains (the US October 2025 shutdown gap) or a
+   row not built yet: faint hatching, the note in the tooltip and detail line */
+.heatmap-grid td.is-gap .heatmap-tile,
+td.heatmap-month.is-gap .heatmap-tile,
+td.heatmap-latest.is-gap .heatmap-tile {
+  background: repeating-linear-gradient(135deg, transparent 0 4px, var(--pe-gray-300) 4px 5px);
+}

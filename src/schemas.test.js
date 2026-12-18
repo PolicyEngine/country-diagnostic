@@ -10,15 +10,24 @@ const ROOT = resolve(__dirname, "..");
 const DATA = join(ROOT, "public", "data");
 const SCHEMAS = join(ROOT, "schemas");
 
-// US files whose shape differs from the UK file of the same name
-const US_SCHEMAS = { "manifest.json": "us_manifest" };
-
-/** The schema a data file follows, by its path under public/data ("uk/series/cpi.json"). */
+/**
+ * The schema a data file follows, by its path under public/data
+ * ("uk/series/cpi.json"). US files follow schemas/us/ (the US pipeline's
+ * contract, as us-validate checks it), except the CBO public-finances
+ * build's: the baseline changes and the deficit vintages follow the
+ * top-level schemas, as the UK validate checks them.
+ */
 function schemaFor(path) {
   const [country, ...rest] = path.split("/");
   const [first, second] = rest;
-  if (second) return { heatmap: "heatmap", series: "series", vintages: "vintages" }[first] ?? null;
-  if (country === "us" && US_SCHEMAS[first]) return US_SCHEMAS[first];
+  const dir = second ? { heatmap: "heatmap", series: "series", vintages: "vintages" }[first] ?? null : null;
+  if (country === "us") {
+    if (first === "cbo_baseline_changes.json") return "cbo_baseline_changes";
+    if (first === "vintages" && second?.startsWith("deficit")) return "vintages";
+    const name = second ? dir : first.replace(/\.json$/, "");
+    return name ? `us/${name}` : null;
+  }
+  if (second) return dir;
   return first.replace(/\.json$/, "");
 }
 
@@ -29,11 +38,11 @@ const walk = (dir) =>
   });
 
 const ajv = new Ajv2020({ allErrors: true, strict: false });
-const validators = Object.fromEntries(
-  readdirSync(SCHEMAS)
+const schemasIn = (dir, prefix = "") =>
+  readdirSync(dir)
     .filter((name) => name.endsWith(".schema.json"))
-    .map((name) => [name.replace(/\.schema\.json$/, ""), ajv.compile(JSON.parse(readFileSync(join(SCHEMAS, name), "utf8")))]),
-);
+    .map((name) => [`${prefix}${name.replace(/\.schema\.json$/, "")}`, ajv.compile(JSON.parse(readFileSync(join(dir, name), "utf8")))]);
+const validators = Object.fromEntries([...schemasIn(SCHEMAS), ...schemasIn(join(SCHEMAS, "us"), "us/")]);
 const files = walk(DATA).map((full) => relative(DATA, full).split("\\").join("/"));
 
 describe("public/data/<country> against schemas/", () => {

@@ -116,7 +116,7 @@ export default function SeriesCard({ card }) {
         .map((series) => {
           const wanted = typeof card.transform === "string" ? card.transform : card.transform?.[series.id];
           const { observations, unit, transformed } = applyTransform(series, wanted);
-          return { ...series, observations, unit, decimals: transformed ? 1 : series.decimals, transformedBy: transformed ? wanted : null };
+          return { ...series, observations, unit, decimals: transformed ? 1 : series.decimals, transformedBy: transformed ? (wanted === "as_file" ? series.transform : wanted) : null };
         }),
     [loaded, view.series, card.transform],
   );

@@ -32,6 +32,7 @@ import {
   seriesRows,
   seriesView,
 } from "./methodsData";
+import { UsCboSection, UsCredits } from "./UsMethodsContent";
 import "./MethodsContent.css";
 
 export { releaseLag } from "./methodsData";
@@ -92,8 +93,16 @@ export const METHOD_SECTIONS = [
   ["method-glossary", "Glossary", "book"],
   ["method-downloads", "Download all data", null],
 ];
-const TITLES = Object.fromEntries(METHOD_SECTIONS.map(([id, title]) => [id, title]));
-const ICONS = Object.fromEntries(METHOD_SECTIONS.map(([id, , icon]) => [id, icon]));
+// The US page's extra sections, after "What it shows": CBO's files and the credits
+export const US_METHOD_SECTIONS = [
+  ...METHOD_SECTIONS.slice(0, 1),
+  ["method-cbo", "CBO's projections", "telescope"],
+  ...METHOD_SECTIONS.slice(1, -1),
+  ["method-credits", "Credits", "users"],
+  ...METHOD_SECTIONS.slice(-1),
+];
+const TITLES = Object.fromEntries(US_METHOD_SECTIONS.map(([id, title]) => [id, title]));
+const ICONS = Object.fromEntries(US_METHOD_SECTIONS.map(([id, , icon]) => [id, icon]));
 
 /** Bring a section into view below the sticky bars and move focus to it. */
 function goTo(id) {
@@ -105,11 +114,11 @@ function goTo(id) {
 }
 
 /** The in-page nav: a sticky list of links on a wide screen, a select on a phone. */
-function MethodsNav({ active, onGo }) {
+function MethodsNav({ active, onGo, sections = METHOD_SECTIONS }) {
   return (
     <nav className="methods-nav" aria-label="Sources and methods sections">
       <ul className="methods-nav-list">
-        {METHOD_SECTIONS.map(([id, title]) => (
+        {sections.map(([id, title]) => (
           <li key={id}>
             <a
               href={`#${id}`}
@@ -128,7 +137,7 @@ function MethodsNav({ active, onGo }) {
       <label className="methods-nav-select">
         <span className="policy-sr-only">Jump to section</span>
         <select value={active} onChange={(event) => onGo(event.target.value)}>
-          {METHOD_SECTIONS.map(([id, title]) => (
+          {sections.map(([id, title]) => (
             <option key={id} value={id}>
               {title}
             </option>
@@ -140,25 +149,25 @@ function MethodsNav({ active, onGo }) {
 }
 
 /** The section in view, for the nav's highlight (the first, without IntersectionObserver). */
-function useActiveSection() {
-  const [active, setActive] = useState(METHOD_SECTIONS[0][0]);
+function useActiveSection(sections = METHOD_SECTIONS) {
+  const [active, setActive] = useState(sections[0][0]);
   useEffect(() => {
     if (typeof IntersectionObserver === "undefined") return undefined;
     const seen = new Map();
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) seen.set(entry.target.id, entry.isIntersecting);
-        const first = METHOD_SECTIONS.find(([id]) => seen.get(id));
+        const first = sections.find(([id]) => seen.get(id));
         if (first) setActive(first[0]);
       },
       { rootMargin: "-140px 0px -55% 0px" },
     );
-    for (const [id] of METHOD_SECTIONS) {
+    for (const [id] of sections) {
       const element = document.getElementById(id);
       if (element) observer.observe(element);
     }
     return () => observer.disconnect();
-  }, []);
+  }, [sections]);
   return [active, setActive];
 }
 
@@ -276,10 +285,12 @@ export default function MethodsContent({ files = null, latest: latestProp = null
   const { registry = [], updated, checked } = useRegistry();
   const { releases = [], notes = [], today, status: calendarStatus } = useReleases();
   const manifest = useManifest();
-  const { base: dataBase } = useCountry();
+  const { base: dataBase, code, methods: words = null } = useCountry();
+  const us = code === "us";
+  const sections = us ? US_METHOD_SECTIONS : METHOD_SECTIONS;
   const latest = latestProp ?? manifest?.latest_release ?? null;
   const base = baselineLabel(DEFAULT_BASELINE);
-  const [active, setActive] = useActiveSection();
+  const [active, setActive] = useActiveSection(sections);
   const onGo = (id) => {
     setActive(id);
     goTo(id);
@@ -313,7 +324,7 @@ export default function MethodsContent({ files = null, latest: latestProp = null
   const left = leftOut(manifest?.excluded);
   const [glossaryQuery, setGlossaryQuery] = useState("");
   const pe = manifest?.policyengine;
-  const versions = [pe?.version && `PolicyEngine ${pe.version}`, pe?.policyengine_uk && `PolicyEngine UK ${pe.policyengine_uk}`].filter(Boolean);
+  const versions = [pe?.version && `PolicyEngine ${pe.version}`, pe?.policyengine_uk && `PolicyEngine UK ${pe.policyengine_uk}`, pe?.policyengine_us && `PolicyEngine US ${pe.policyengine_us}`].filter(Boolean);
 
   const card = (id, props, children) => (
     <MethodCard id={id} title={TITLES[id]} icon={ICONS[id]} {...props}>
@@ -324,11 +335,11 @@ export default function MethodsContent({ files = null, latest: latestProp = null
   return (
     <div className="results-container methods-page">
       <div className="methods-layout">
-        <MethodsNav active={active} onGo={onGo} />
+        <MethodsNav active={active} onGo={onGo} sections={sections} />
         <div className="charts-stack methods-sections">
           {card(
             "method-shows",
-            { lead: `UK official statistics, as published, each against its own ${base} average.` },
+            { lead: `${us ? "US" : "UK"} official statistics, as published, each against its own ${base} average.` },
             <IconList
               items={[
                 { key: "topics", icon: Database, text: "Prices, jobs, pay and incomes, growth and spending, money and housing, and the public finances." },
@@ -337,11 +348,14 @@ export default function MethodsContent({ files = null, latest: latestProp = null
                 {
                   key: "households",
                   icon: Calculator,
-                  text: "The Households tab adds PolicyEngine UK calculations of benefit uprating, the triple lock and fiscal drag.",
+                  text: words?.households ?? "The Households tab adds PolicyEngine UK calculations of benefit uprating, the triple lock and fiscal drag.",
                 },
+                ...(words?.shows ?? []).map((text, i) => ({ key: `us-${i}`, icon: Ruler, text })),
               ]}
             />,
           )}
+
+          {us && card("method-cbo", { lead: "CBO plays the OBR's role: its projections are read from CBO's own GitHub repos at pinned commits." }, <UsCboSection />)}
 
           {card(
             "method-baseline",
@@ -390,7 +404,7 @@ export default function MethodsContent({ files = null, latest: latestProp = null
           {card(
             "method-calendar",
             {
-              lead: "The tracker checks every source each morning at 07:20 and again shortly after each scheduled release; new data goes live once all checks pass.",
+              lead: words?.calendar ?? "The tracker checks every source each morning at 07:20 and again shortly after each scheduled release; new data goes live once all checks pass.",
               download: { csv: () => releasesCsv(shownReleases, today), image: false },
             },
             <>
@@ -427,13 +441,17 @@ export default function MethodsContent({ files = null, latest: latestProp = null
                 </h4>
                 <ul className="methods-bullets">
                   <li>The latest published values, revisions included.</li>
-                  <li>
-                    Except where a rule uses the first-published figure: September CPI and the triple lock&apos;s earnings figure.{" "}
-                    <InfoTip
-                      label="First-published figures"
-                      content="Benefit uprating and the triple lock use September CPI as first published in October. The triple lock's earnings input is May to July average weekly earnings growth as published in ONS's October release, the figure DWP uses."
-                    />
-                  </li>
+                  {words?.revisions ? (
+                    <li>{words.revisions}</li>
+                  ) : (
+                    <li>
+                      Except where a rule uses the first-published figure: September CPI and the triple lock&apos;s earnings figure.{" "}
+                      <InfoTip
+                        label="First-published figures"
+                        content="Benefit uprating and the triple lock use September CPI as first published in October. The triple lock's earnings input is May to July average weekly earnings growth as published in ONS's October release, the figure DWP uses."
+                      />
+                    </li>
+                  )}
                 </ul>
               </div>
               <div className="methods-mini-card">
@@ -441,7 +459,7 @@ export default function MethodsContent({ files = null, latest: latestProp = null
                   <Calculator size={16} aria-hidden="true" />
                   Model
                 </h4>
-                <p className="methods-line">The Households tab&apos;s figures come from PolicyEngine UK.</p>
+                <p className="methods-line">{words?.model ?? "The Households tab's figures come from PolicyEngine UK."}</p>
                 {versions.length ? (
                   <p className="methods-version-chips">
                     {versions.map((v) => (
@@ -476,6 +494,8 @@ export default function MethodsContent({ files = null, latest: latestProp = null
             { download: { csv: () => glossaryCsv(GLOSSARY_TERMS.filter((t) => termMatches(t, glossaryQuery))) } },
             <GlossaryList query={glossaryQuery} onQuery={setGlossaryQuery} />,
           )}
+
+          {us && card("method-credits", { lead: "Where the tracker's ideas come from." }, <UsCredits />)}
 
           {card(
             "method-downloads",

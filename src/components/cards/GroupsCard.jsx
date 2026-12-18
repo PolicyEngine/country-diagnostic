@@ -13,6 +13,7 @@ import { dataThroughText, staleList } from "../../utils/headline";
 import { tickValue } from "./SeriesCard";
 import { observationLabel } from "../../utils/periods";
 import { formatValue } from "../../utils/values";
+import { applyTransform } from "../../utils/transforms";
 
 /**
  * The latest value of each group of a measure published by group (the
@@ -62,7 +63,11 @@ export default function GroupsCard({ card }) {
   const ids = Array.isArray(card.series) ? card.series : [card.series];
   const loaded = useDataFiles(ids.map((id) => FILES.series(id)), PARSE.series);
   const [view, setView] = useState("chart");
-  const seriesList = ids.map((id) => loaded.files[FILES.series(id)]).filter(Boolean);
+  // A card's `transform` ("as_file": the US files' own 12-month changes) applies to each group
+  const seriesList = ids
+    .map((id) => loaded.files[FILES.series(id)])
+    .filter(Boolean)
+    .map((s) => (card.transform ? { ...s, ...applyTransform(s, card.transform), decimals: 1 } : s));
   const manifest = useManifest();
   const series = seriesList[0];
   const rows = latestByGroup(seriesList);

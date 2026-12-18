@@ -45,6 +45,13 @@ export function applyTransform(series, wanted) {
   if (series.transform === wanted && series.transformed?.length) {
     return { observations: series.transformed, unit: series.transformed_unit || "percent", transformed: true };
   }
+  // "as_file": the pipeline's own percentage change where it wrote one
+  // (US files hold the index level in `observations`), else the level
+  if (wanted === "as_file") {
+    return /^pct_change/.test(series.transform ?? "") && series.transformed?.length
+      ? { observations: series.transformed, unit: series.transformed_unit || "percent", transformed: true }
+      : { observations: series.observations ?? [], unit: series.unit, transformed: false };
+  }
   const obs = series.observations ?? [];
   const quarterly = obs.length > 0 && periodKind(obs[0].period) === "quarter";
   let out;

@@ -33,9 +33,30 @@ export const DISPLAY_LABELS = {
   saving_rate_1y: "1-year fixed savings bond",
 };
 
+// The US page's short names. Some US ids match UK ones (cpi_energy, v_u),
+// so a US series or row never takes a UK name
+export const US_DISPLAY_LABELS = {
+  v_u: "Job openings per unemployed",
+  pce_price: "PCE prices",
+  core_pce: "Core PCE",
+  core_cpi: "Core CPI-U",
+  gdp_saar: "Real GDP, annual rate",
+  real_ahe: "Real hourly earnings",
+  customs_12m: "Customs (12 months)",
+};
+
+// The publishers of US series and heat-map rows (their files carry no country)
+const US_PUBLISHERS = /^(BEA|BLS|Census Bureau|FHFA|Federal Reserve|Freddie Mac|University of Michigan|Treasury|PolicyEngine from (BLS|BEA|Treasury|Federal Reserve))/;
+
+/** Whether a series file or heat-map row is the US page's. */
+const isUs = (x) => x?.country === "us" || US_PUBLISHERS.test(x?.source?.publisher ?? x?.publisher ?? "");
+
 /** The short name to show for a series (or row): the map, else its short_label, else its label. */
 export function displayLabel(seriesOrId, fallback = null) {
   const id = typeof seriesOrId === "string" ? seriesOrId : seriesOrId?.series ?? seriesOrId?.id;
+  if (seriesOrId && typeof seriesOrId === "object" && isUs(seriesOrId)) {
+    return (id && US_DISPLAY_LABELS[id]) ?? seriesOrId.short_label ?? seriesOrId.label ?? fallback;
+  }
   if (id && DISPLAY_LABELS[id]) return DISPLAY_LABELS[id];
   if (seriesOrId && typeof seriesOrId === "object") return seriesOrId.short_label ?? seriesOrId.label ?? fallback;
   return fallback ?? id ?? "";

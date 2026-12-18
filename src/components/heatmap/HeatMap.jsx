@@ -9,6 +9,7 @@ import LegendBox, { DeviationScale } from "../legend/LegendBox";
 import useDataFile from "../../hooks/useDataFile";
 import { useManifest } from "../../hooks/useManifest";
 import { useRegistry } from "../../utils/registryContext";
+import { useCountry } from "../../utils/country";
 import { staleList } from "../../utils/headline";
 import { FILES, PARSE } from "../../utils/dataContract";
 import { displayLabel } from "../../utils/displayLabels";
@@ -82,9 +83,17 @@ export function withWindow(data, win) {
   };
 }
 
-/** The rows in display order: by group (the file's order) or by the latest |z|, largest first. */
+/**
+ * The rows in display order: by group (the file's order), by the latest
+ * |z|, largest first, or by the latest release, newest first (rows with no
+ * release date last, in the file's order).
+ */
 export function orderRows(groups, sort) {
   const rows = groups.flatMap((g) => g.rows.map((row) => ({ row, group: g })));
+  if (sort === "release") {
+    const when = ({ row }) => row.release?.last_release ?? "";
+    return rows.map((r, i) => ({ r, i })).sort((a, b) => (when(b.r) > when(a.r) ? 1 : when(b.r) < when(a.r) ? -1 : a.i - b.i)).map(({ r }) => r);
+  }
   if (sort !== "distance") return rows;
   const size = ({ row }) => (rowHasBaseline(row) && row.latest?.z != null ? Math.abs(row.latest.z) : -1);
   return [...rows].sort((a, b) => size(b) - size(a));
@@ -247,6 +256,9 @@ export default function HeatMap({ tab, label }) {
   const file = useDataFile(FILES.heatmap(tab), PARSE.heatmap);
   const manifest = useManifest();
   const { registry = [] } = useRegistry();
+  // A country may offer more sorts (the US: by latest release) and fold a
+  // long heat map's later groups at first (heatMapFoldAfter groups)
+  const { code: country, heatMapSorts = [], heatMapFoldAfter = null } = useCountry();
   const [sort, setSort] = useState("category");
   const [shading, setShading] = useState("on");
   const [show, setShow] = useState("values");
@@ -260,6 +272,16 @@ export default function HeatMap({ tab, label }) {
   const [folded, setFolded] = useState(() => new Set());
   const cellRefs = useRef(new Map());
   const data = useMemo(() => withWindow(file.rows, win), [file.rows, win]);
+  // A long heat map opens with its first groups only (once, when it loads)
+  const autoFolded = useRef(false);
+  useEffect(() => {
+    if (autoFolded.current || !heatMapFoldAfter || !file.rows?.groups?.length) return;
+    autoFolded.current = true;
+    const groups = file.rows.groups.filter((g) => g.rows.length);
+    if (groups.reduce((n, g) => n + g.rows.length, 0) <= heatMapFoldAfter.rows) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- once, when the file first arrives
+    setFolded(new Set(groups.slice(heatMapFoldAfter.groups).map((g) => g.id)));
+  }, [file.rows, heatMapFoldAfter]);
 
   const ordered = useMemo(() => (data ? orderRows(data.groups, sort) : []), [data, sort]);
   // The rows on screen, in order, and the group headers over them
@@ -387,7 +409,7 @@ export default function HeatMap({ tab, label }) {
       case "Enter":
       case " ":
         event.preventDefault();
-        setOpened(visible[r].row);
+        if (!visible[r].row.notYet) setOpened(visible[r].row);
         return;
       default:
         return;
@@ -431,7 +453,16 @@ export default function HeatMap({ tab, label }) {
     const cell = c === 1 ? row.latest : cellsByColumn(row).get(columns[c - FIXED]);
     if (!cell || cell.value == null) {
       const when = c === 1 ? "latest" : formatPeriod(columns[c - FIXED]);
-      return { text: "—", aria: `${row.label}, ${when}: no value published`, detail: `${row.label}, ${when}: no value published` };
+      // A row not built yet (a missing key), or a month a row's flag
+      // explains (the October 2025 shutdown gap names the month it leaves empty)
+      const why = row.notYet
+        ? row.notYet
+        : c > 1
+          ? (row.flags ?? []).map((f) => (typeof f === "string" ? f : f?.text ?? "")).find((f) => /shutdown/i.test(f) && f.includes(when))
+          : null;
+      return why
+        ? { text: row.notYet && c === 1 ? "n/a" : "—", aria: `${row.label}, ${when}: ${why}`, detail: `${row.label}, ${when}: ${why}`, gap: true }
+        : { text: "—", aria: `${row.label}, ${when}: no value published`, detail: `${row.label}, ${when}: no value published` };
     }
     const period = observationLabel(cell);
     const value = formatValue(cell.value, unit, { decimals });
@@ -454,6 +485,9 @@ export default function HeatMap({ tab, label }) {
         `${row.label}, ${period}: ${value}`,
         distance,
         has ? `${bLabel} average ${formatValue(row.baseline.mean, unit, { decimals })}, SD ${formatValue(row.baseline.sd, unit === "percent" ? "pp" : unit, { decimals: 2 })}` : null,
+        has && country === "us" && row.baseline?.sd_floor != null && row.baseline.sd < row.baseline.sd_floor
+          ? `Scored with an SD floor of ${formatValue(row.baseline.sd_floor, unit === "percent" ? "pp" : unit, { decimals: 2 })}: its 2016-19 SD was smaller`
+          : null,
         row.transform && row.transform !== "level" ? `Scored on: ${row.transform.replace(/_/g, " ")}` : null,
         release ? `Released ${formatDate(release)}` : null,
       ]
@@ -511,7 +545,7 @@ export default function HeatMap({ tab, label }) {
             "aria-colindex": c + 1,
             onClick: () => {
               setActive({ r, c });
-              setOpened(row);
+              if (!row.notYet) setOpened(row);
             },
             onFocus: (event) => {
               if (event.target !== event.currentTarget) return;
@@ -558,7 +592,7 @@ export default function HeatMap({ tab, label }) {
             );
           }
           const kind = c === 1 ? "heatmap-latest" : c === 2 ? "heatmap-average" : "heatmap-month";
-          const classes = [kind, tone ? "is-tile" : null, hotCol === c ? "is-col-hot" : null, c === 1 && !has ? "is-uncoloured" : null].filter(Boolean).join(" ");
+          const classes = [kind, tone ? "is-tile" : null, hotCol === c ? "is-col-hot" : null, c === 1 && !has ? "is-uncoloured" : null, d.gap ? "is-gap" : null].filter(Boolean).join(" ");
           return (
             <td key={c} {...props} role="gridcell" className={classes}>
               <span className="heatmap-tile">
@@ -598,6 +632,7 @@ export default function HeatMap({ tab, label }) {
                 options: [
                   { value: "category", label: "By category" },
                   { value: "distance", label: "By distance from average" },
+                  ...heatMapSorts,
                 ],
               },
               {
