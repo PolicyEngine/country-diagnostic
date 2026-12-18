@@ -186,6 +186,104 @@ export function SwatchKey({ items }) {
   );
 }
 
+/**
+ * A waterfall of changes from zero: each step's bar starts where the last
+ * ended, up to the right or down to the left, on one zero-based scale; the
+ * last row is their total, from zero.
+ *
+ * @param {Object} props
+ * @param {Array<{key: string, icon?: string, label: string, change: number}>} props.steps
+ * @param {{label: string, change: number}} props.total
+ * @param {(v: number) => string} props.signed
+ */
+export function Waterfall({ steps, total, signed }) {
+  const placed = steps.reduce((out, s) => {
+    const from = out.at(-1)?.to ?? 0;
+    return [...out, { ...s, from, to: from + s.change }];
+  }, []);
+  const ends = [0, total.change, ...placed.flatMap((s) => [s.from, s.to])];
+  const lo = Math.min(...ends);
+  const span = Math.max(1, Math.max(...ends) - lo);
+  const left = (v) => ((v - lo) / span) * 100;
+  const bar = (from, to) => ({ left: `${left(Math.min(from, to))}%`, width: `${(Math.abs(to - from) / span) * 100}%` });
+  return (
+    <ol className="waterfall">
+      {placed.map((s) => (
+        <li key={s.key} className={s.change < 0 ? "is-down" : "is-up"}>
+          <span className="waterfall-name">
+            {s.icon && <TitleIcon name={s.icon} size={15} className="waterfall-icon" />}
+            {s.label}
+          </span>
+          <span className="waterfall-track" aria-hidden="true">
+            <span className="waterfall-zero" style={{ left: `${left(0)}%` }} />
+            <span className="waterfall-bar" style={bar(s.from, s.to)} />
+          </span>
+          <span className="waterfall-value">{signed(s.change)}</span>
+        </li>
+      ))}
+      <li className="is-total">
+        <span className="waterfall-name">{total.label}</span>
+        <span className="waterfall-track" aria-hidden="true">
+          <span className="waterfall-zero" style={{ left: `${left(0)}%` }} />
+          <span className="waterfall-bar" style={bar(0, total.change)} />
+        </span>
+        <span className="waterfall-value">{signed(total.change)}</span>
+      </li>
+    </ol>
+  );
+}
+
+const SHADES = 5;
+
+/**
+ * What a total is made of, as one zero-based bar: the amounts received
+ * side by side, the amounts paid hatched over their end, and the total
+ * marked where they leave it; a key under it with each amount.
+ *
+ * @param {Object} props
+ * @param {Array<{key: string, label: string, value: number}>} props.parts - Received positive, paid negative
+ * @param {{label: string, value: number}} props.total
+ * @param {(v: number) => string} props.money
+ * @param {string} props.label - The bar's text equivalent
+ */
+export function AddsUpBar({ parts, total, money, label }) {
+  const received = parts.filter((p) => p.value > 0);
+  const paid = parts.filter((p) => p.value < 0);
+  const gross = received.reduce((sum, p) => sum + p.value, 0);
+  const scale = Math.max(1, gross, total.value);
+  const share = (v) => `${(Math.abs(v) / scale) * 100}%`;
+  const paidTotal = paid.reduce((sum, p) => sum - p.value, 0);
+  return (
+    <div className="adds-up">
+      <div className="adds-up-bar" role="img" aria-label={label}>
+        {received.map((p, i) => (
+          <span key={p.key} className={`adds-up-part is-shade-${i % SHADES}`} style={{ width: share(p.value) }} />
+        ))}
+        {paidTotal > 0 && <span className="adds-up-paid" style={{ left: share(gross - paidTotal), width: share(paidTotal) }} />}
+        <span className="adds-up-total" style={{ left: share(total.value) }} />
+      </div>
+      <ul className="adds-up-key">
+        {received.map((p, i) => (
+          <li key={p.key}>
+            <span className={`adds-up-swatch is-shade-${i % SHADES}`} aria-hidden="true" />
+            {p.label} <strong>{money(p.value)}</strong>
+          </li>
+        ))}
+        {paid.map((p) => (
+          <li key={p.key}>
+            <span className="adds-up-swatch is-paid" aria-hidden="true" />
+            {p.label} <strong>−{money(-p.value)}</strong>
+          </li>
+        ))}
+        <li className="is-total">
+          <span className="adds-up-swatch is-total" aria-hidden="true" />
+          {total.label} <strong>{money(total.value)}</strong>
+        </li>
+      </ul>
+    </div>
+  );
+}
+
 const STRIP_HEIGHT = 132;
 const index = (v) => v.toFixed(1);
 

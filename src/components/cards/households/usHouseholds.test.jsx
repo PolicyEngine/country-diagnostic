@@ -2,7 +2,7 @@
 import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it } from "vitest";
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
-import { agencyShort, ColaNow, cpiWPoints, FrozenCounts, FrozenThresholds, IrsIndexing, SnapAndPoverty, UsExampleFamily } from "../UsHouseholdCards";
+import { agencyShort, ColaNow, cpiWPoints, familySteps, FrozenCounts, FrozenThresholds, IrsIndexing, SnapAndPoverty, UsExampleFamily } from "../UsHouseholdCards";
 import { addsUp, familyFacts, usFamilyRows } from "./householdData";
 import { serveFixtures, stopServing } from "../../../test/fixtureFetch";
 
@@ -173,9 +173,32 @@ describe("the US example family", () => {
     expect(addsUp(usFamilyRows(fam()))).toBe(false);
   });
 
-  it("leads with the change and the family in icons", async () => {
-    await show(<UsExampleFamily card={card} />, { example_family: fam() });
-    expect(document.querySelector(".answer")).toHaveTextContent("+$600 a year in net income: $38,700 in 2030, $39,300 in 2031");
+  it("leads with the net change, steps to it through the lines that change, shows next year adding up, and keeps every line for the table", async () => {
+    const f = HH.example_family;
+    const [a, b] = f.years;
+    const net = f.rows.find((r) => r.variable === "household_net_income");
+    const change = Math.round(net[b]) - Math.round(net[a]);
+    const rows = usFamilyRows(f);
+    const steps = familySteps(rows);
+    // The steps add up to the change, with no credit counted twice
+    expect(Math.abs(steps.reduce((sum, s) => sum + s.change, 0) - change)).toBeLessThanOrEqual(1);
+    expect(steps.some((s) => ["eitc", "ctc"].includes(s.key))).toBe(false);
+    await show(<UsExampleFamily card={card} />, HH);
+    expect(document.querySelector(".answer")).toHaveTextContent(`${plusUsd(change)} a year in net income: ${usd(net[a])} in ${a}, ${usd(net[b])} in ${b}`);
+    const items = [...document.querySelectorAll(".waterfall > li")];
+    expect(items).toHaveLength(steps.length + 1);
+    expect(items.at(-1)).toHaveTextContent(`Net income${plusUsd(change)}`);
+    // From zero: the total's bar starts at the left edge when nothing goes below zero
+    expect(items.at(-1).querySelector(".waterfall-bar").style.left).toBe("0%");
+    expect(document.querySelector(".adds-up-key")).toHaveTextContent(`Net income ${usd(net[b])}`);
+    expect(document.querySelector(".date-tag")).toHaveTextContent(new RegExp(`^Rules for ${a} and ${b}$`));
+    expect(screen.queryByRole("table")).toBeNull();
+    fireEvent.click(screen.getByRole("radio", { name: "Show as table" }));
+    expect(within(screen.getByRole("table")).getAllByRole("row")).toHaveLength(rows.length + 1);
+    expect(screen.getByRole("table")).toHaveTextContent("Ohio income tax");
+  });
+
+  it("reads the family in icons", () => {
     expect(familyFacts(fam().label).map((f) => f.text)).toEqual(["Married couple", "Children aged 5 and 8", "One earner, $30,000 a year", "Rent, $1,200 a month", "Columbus, Ohio"]);
   });
 });

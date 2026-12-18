@@ -10,7 +10,7 @@ import CardState from "./CardState";
 import FigureCard from "./FigureCard";
 import TitleIcon from "../TitleIcon";
 import { Answer, Breakdown, MoneyRows, Part, StatusTag, Steps } from "./households/Answer";
-import { ChangeBars, DataTag, NotKnownYet, PairedBars, QuarterLine, SizeAxis, SizeColumns, SwatchKey } from "./households/UsVisuals";
+import { AddsUpBar, ChangeBars, DataTag, NotKnownYet, PairedBars, QuarterLine, SizeAxis, SizeColumns, SwatchKey, Waterfall } from "./households/UsVisuals";
 import { FamilyFacts } from "./households/HouseholdVisuals";
 import { familyFacts, frozenRows, usFamilyRows } from "./households/householdData";
 import { listText } from "./hci/hciData";
@@ -702,14 +702,27 @@ export function ChainedCpi({ card }) {
   );
 }
 
-/** The Columbus family's net income this year and next, line by line, from policyengine-us. */
+/**
+ * The steps from one year's net income to the next: the family's lines
+ * (not the credits inside the federal tax, nor the total) whose whole-dollar
+ * amount changes, in their order.
+ */
+export const familySteps = (rows) =>
+  rows.filter((r) => !r.of && !r.total && Math.round(r.to) - Math.round(r.from) !== 0).map((r) => ({ key: r.key, icon: r.icon, label: r.label, change: Math.round(r.to) - Math.round(r.from) }));
+
+/** The Columbus family's net income this year and next: the change, the lines that make it, and what next year's adds up from. */
 export function UsExampleFamily({ card }) {
   const file = useHouseholds();
+  const [view, setView] = useState("chart");
   const fam = file.rows?.example_family;
   const rows = fam?.rows?.length ? usFamilyRows(fam) : [];
   if (!rows.length) return wait(card, file);
   const years = fam.years.map(String);
   const net = rows.at(-1);
+  const netChange = Math.round(net.to) - Math.round(net.from);
+  const steps = familySteps(rows);
+  const parts = rows.filter((r) => !r.of && !r.total && Math.round(r.to) !== 0).map((r) => ({ key: r.key, label: r.label, value: Math.round(r.to) }));
+  const dateText = `Rules for ${years[0]} and ${years[1]}`;
   const csv = () =>
     buildChartCsv({
       title: card.title,
@@ -729,23 +742,47 @@ export function UsExampleFamily({ card }) {
       id={card.id}
       title={card.title}
       icon={card.icon}
+      viewToggle={<ViewToggle value={view} onChange={setView} name={card.title} />}
       download={{ filename: card.id, csv }}
-      dates={{ text: `Data through ${years[1]} rules`, series: [] }}
+      dates={{ text: dateText, series: [] }}
+      foot={<DataTag text={dateText} />}
       info={{
         shows: `What one example family pays and gets this year and next: ${fam.label}.`,
-        read: ["Amounts the family receives are positive and amounts it pays are negative, so the lines add up to net income. The indented credits are already counted in the line above them."],
+        read: [
+          `The first bars are the lines whose amount changes from ${years[0]} to ${years[1]}, each starting where the last ended, from zero; the last bar is their total, the change in net income. Both are on one scale from zero, so nothing is cut off.`,
+          `The single bar is the family's ${years[1]} net income: what it receives side by side, what it pays hatched over the end, and net income marked where the two leave it.`,
+          "The table has every line in both years, including those that are $0 or do not change. Amounts the family receives are positive and amounts it pays are negative, so the lines add up to net income. The indented credits are already counted in the line above them.",
+        ],
         how: ["PolicyEngine US calculates each amount for the family under each year's rules, with the same earnings both years, so the change is the rules' alone. Amounts are $ a year, rounded to whole dollars."],
         caveats: [fam.note, "The family is an example; other families' changes differ."],
         sources: [peSource(file.rows)],
       }}
     >
-      <div className="chart-plot family-plot">
-        <FamilyFacts facts={familyFacts(fam.label)} />
-        <Answer value={signedDollars(net.to - net.from)}>
-          a year in net income: {dollars(net.from)} in {years[0]}, {dollars(net.to)} in {years[1]}
-        </Answer>
-        <Breakdown rows={rows} years={years} money={(v) => dollars(Math.round(v))} signed={signedDollars} unit="$ a year" />
-      </div>
+      {view === "table" ? (
+        <div className="chart-plot">
+          <Breakdown rows={rows} years={years} money={(v) => dollars(Math.round(v))} signed={signedDollars} unit="$ a year" />
+        </div>
+      ) : (
+        <div className="chart-plot family-plot">
+          <FamilyFacts facts={familyFacts(fam.label)} />
+          <Answer value={signedDollars(netChange)}>
+            a year in net income: {dollars(net.from)} in {years[0]}, {dollars(net.to)} in {years[1]}
+          </Answer>
+          {steps.length > 0 && (
+            <Part title="What changes" icon="bars" note={`$ a year, ${years[1]} against ${years[0]}`}>
+              <Waterfall steps={steps} total={{ label: "Net income", change: netChange }} signed={signedDollars} />
+            </Part>
+          )}
+          <Part title={`How ${years[1]}'s net income adds up`} icon="wallet" note="$ a year">
+            <AddsUpBar
+              parts={parts}
+              total={{ label: "Net income", value: Math.round(net.to) }}
+              money={dollars}
+              label={`${years[1]}: ${parts.map((p) => `${p.label} ${signedDollars(p.value)}`).join(", ")}; net income ${dollars(net.to)}`}
+            />
+          </Part>
+        </div>
+      )}
     </ChartCard>
   );
 }

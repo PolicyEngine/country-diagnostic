@@ -396,6 +396,183 @@
   background: var(--c-before);
 }
 
+/* A waterfall of changes from zero */
+.waterfall {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.waterfall > li {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr) 72px;
+  align-items: center;
+  column-gap: 12px;
+  padding: 6px 0;
+  font-size: var(--fs-small);
+  color: var(--pe-gray-900);
+}
+
+.waterfall > li.is-total {
+  margin-top: 2px;
+  font-weight: 600;
+  border-top: 1px solid var(--pe-gray-300);
+}
+
+.waterfall-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  line-height: 1.35;
+}
+
+.waterfall-icon {
+  display: inline-flex;
+  flex: none;
+  color: var(--pe-teal-700);
+}
+
+.waterfall-track {
+  position: relative;
+  height: 16px;
+}
+
+.waterfall-zero {
+  position: absolute;
+  top: -6px;
+  bottom: -6px;
+  width: 1px;
+  background: var(--c-zero-line);
+}
+
+.waterfall-bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 2px;
+  background: var(--c-after);
+}
+
+.waterfall > li.is-down .waterfall-bar {
+  background: var(--c-before);
+}
+
+.waterfall > li.is-total .waterfall-bar {
+  background: var(--c-highlight);
+}
+
+.waterfall-value {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* What a total is made of */
+.adds-up-bar {
+  position: relative;
+  display: flex;
+  height: 22px;
+  margin-top: 4px;
+}
+
+.adds-up-part {
+  height: 100%;
+  box-shadow: inset -1px 0 0 var(--pe-surface);
+}
+
+.adds-up-part.is-shade-0,
+.adds-up-swatch.is-shade-0 {
+  background: var(--c-highlight);
+}
+
+.adds-up-part.is-shade-1,
+.adds-up-swatch.is-shade-1,
+.adds-up-part.is-shade-2,
+.adds-up-swatch.is-shade-2,
+.adds-up-part.is-shade-3,
+.adds-up-swatch.is-shade-3,
+.adds-up-part.is-shade-4,
+.adds-up-swatch.is-shade-4 {
+  background: var(--c-after);
+}
+
+/* Lighter teals from the one brand teal, over the white card */
+.adds-up-part.is-shade-2,
+.adds-up-swatch.is-shade-2 {
+  opacity: 0.65;
+}
+
+.adds-up-part.is-shade-3,
+.adds-up-swatch.is-shade-3 {
+  opacity: 0.4;
+}
+
+.adds-up-part.is-shade-4,
+.adds-up-swatch.is-shade-4 {
+  opacity: 0.22;
+}
+
+.adds-up-paid,
+.adds-up-swatch.is-paid {
+  background: repeating-linear-gradient(135deg, var(--pe-surface) 0 3px, var(--c-hatch-line) 3px 5px);
+}
+
+.adds-up-paid {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+
+.adds-up-total {
+  position: absolute;
+  top: -5px;
+  bottom: -5px;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--c-ink);
+}
+
+.adds-up-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-caption);
+  color: var(--pe-gray-700);
+}
+
+.adds-up-key > li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.adds-up-key strong {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--pe-gray-900);
+}
+
+.adds-up-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+.adds-up-swatch.is-paid {
+  box-shadow: inset 0 0 0 1px var(--c-hatch-line);
+}
+
+.adds-up-swatch.is-total {
+  width: 2px;
+  height: 14px;
+  border-radius: 0;
+  background: var(--c-ink);
+}
+
 /* The slim line a figure is worked out from */
 .quarter-line {
   width: 100%;
@@ -404,6 +581,16 @@
 
 /* A phone, or a card half the page wide */
 @container answer (max-width: 420px) {
+  .waterfall > li {
+    grid-template-columns: minmax(0, 1fr) 64px;
+    row-gap: 4px;
+  }
+
+  .waterfall-track {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+
   .change-bars > li {
     grid-template-columns: 18px minmax(0, 1fr);
     row-gap: 6px;
