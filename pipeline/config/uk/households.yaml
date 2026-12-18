@@ -8,10 +8,15 @@ uprating_years:
     rates_published: "2026-11-11"
     source: "https://www.gov.uk/government/publications/benefit-and-pension-rates-2027-to-2028/proposed-benefit-and-pension-rates-2027-to-2028"
 
-# DWP proposed rates for 2027-28 (weekly for pensions; monthly for UC), read from
-# the DWP page above on 14 Dec 2026.
+# Published rates for 2027-28 (weekly for pensions and Child Benefit; monthly
+# for UC), read by hand from the pages named. They win over policyengine-uk;
+# us-validate's UK twin (validate sanity-bounds) warns where the two differ.
+# DWP's page: published 11 November 2026, every figure below re-read on
+# 18 December 2026. Child Benefit is HMRC's (not on DWP's page), provisional.
 dwp_rates_2027_28:
   source: "https://www.gov.uk/government/publications/benefit-and-pension-rates-2027-to-2028/proposed-benefit-and-pension-rates-2027-to-2028"
+  published: "2026-11-11"
+  checked: "2026-12-18"
   items:
     - { id: uc_sa_single_young, label: "UC standard allowance, single under 25 (monthly)", value: 353.87, parameter: "gov.dwp.universal_credit.standard_allowance.amount.SINGLE_YOUNG" }
     - { id: uc_sa_single_old, label: "UC standard allowance, single 25 or over (monthly)", value: 443.21, parameter: "gov.dwp.universal_credit.standard_allowance.amount.SINGLE_OLD" }
@@ -23,6 +28,8 @@ dwp_rates_2027_28:
     - { id: basic_state_pension, label: "Full basic State Pension (weekly)", value: 192.10, parameter: "gov.dwp.state_pension.basic_state_pension.amount" }
     - { id: pc_smg_single, label: "Pension Credit standard minimum guarantee, single (weekly)", value: 247.30, parameter: "gov.dwp.pension_credit.guarantee_credit.minimum_guarantee.SINGLE" }
     - { id: pc_smg_couple, label: "Pension Credit standard minimum guarantee, couple (weekly)", value: 377.40, parameter: "gov.dwp.pension_credit.guarantee_credit.minimum_guarantee.COUPLE" }
+    - { id: child_benefit_eldest, label: "Child Benefit, eldest or only child (weekly, provisional)", value: 28.00, parameter: "gov.hmrc.child_benefit.amount.eldest", source: "https://www.gov.uk/government/publications/rates-and-allowances-tax-credits-child-benefit-and-guardians-allowance/tax-credits-child-benefit-and-guardians-allowance", published: "2026-11-10" }
+    - { id: child_benefit_other, label: "Child Benefit, other children (weekly, provisional)", value: 18.55, parameter: "gov.hmrc.child_benefit.amount.additional", source: "https://www.gov.uk/government/publications/rates-and-allowances-tax-credits-child-benefit-and-guardians-allowance/tax-credits-child-benefit-and-guardians-allowance", published: "2026-11-10" }
 
 # Universal Credit Act 2025 (c. 22), section 1: the standard allowance for
 # 2026-27 to 2029-30 is the previous amount (on the CPI-only path) raised by

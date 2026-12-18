@@ -212,6 +212,10 @@ def check_sanity(data_dir: Path = PUBLIC_DATA, obr_dir: Path = OBR_INPUTS) -> li
             errors.append(
                 f"triple lock: computed £{cur['new_state_pension_after_computed']} != DWP £{cur['new_state_pension_after_dwp']}"
             )
+    if hh and hh.get("status") == "ok":
+        from .households import family_errors
+
+        errors += family_errors(hh["benefit_uprating"].get("example_family"))
     for vpath in sorted((data_dir / "vintages").glob("*.json")):
         check = (_load(vpath) or {}).get("reproduction_check")
         if check and not check["passed"]:
@@ -230,6 +234,20 @@ def check_sanity(data_dir: Path = PUBLIC_DATA, obr_dir: Path = OBR_INPUTS) -> li
                 f"data_inputs/obr/{f['name']}: sha256 differs from MANIFEST.json"
             )
     return errors
+
+
+def household_warnings(data_dir: Path = PUBLIC_DATA) -> list[str]:
+    """Where a published 2027-28 rate and policyengine-uk's differ (the
+    published one is shown)."""
+    hh = _load(data_dir / "households.json") or {}
+    items = ((hh.get("benefit_uprating") or {}).get("dwp_comparison") or {}).get(
+        "items"
+    ) or []
+    return [
+        f"households.json: {i['label']} is £{i['dwp']:,.2f} as published, £{i['policyengine']:,.2f} in policyengine-uk"
+        for i in items
+        if not i["matches"]
+    ]
 
 
 def _git(*args: str) -> str:
@@ -358,6 +376,7 @@ def run(
             errors = check_schema()
         elif check == "sanity-bounds":
             errors = check_sanity()
+            warnings += household_warnings()
         elif check == "stale-data":
             ref = base_ref if _ref_exists(base_ref) else None
             hard = touches_data(ref) if strict is None else strict
