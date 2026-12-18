@@ -189,12 +189,12 @@
   "ssi": {
    "year_before": 2026,
    "year": 2027,
-   "rule": "SSI federal benefit rates rise by the COLA; SSA rounds the monthly rate down to the dollar.",
+   "rule": "SSI federal benefit rates rise by the COLA. SSA applies it to the unrounded annual amount and rounds down, so the approximate figure can differ from SSA's by a dollar.",
    "rows": [
     {
      "label": "Individual, monthly",
      "before": 994.0,
-     "after_by_rule": 1029.0,
+     "after_approx": 1029.78,
      "policyengine": {
       "value": 1021.83,
       "projected": true
@@ -203,7 +203,7 @@
     {
      "label": "Couple, monthly",
      "before": 1491.0,
-     "after_by_rule": 1544.0,
+     "after_approx": 1544.68,
      "policyengine": {
       "value": 1532.75,
       "projected": true
@@ -1047,6 +1047,6 @@
   ],
   "note": "PolicyEngine calculation with policyengine-us; negative federal income tax means refundable credits exceed tax. Health coverage (Medicaid) is not counted in net income here."
  },
- "content_hash": "sha256:23380ae3813060e13b02336769ce42454ea914718b35258c661d54a20cc325e1",
- "generated_at": "2026-12-18T08:24:44Z"
+ "content_hash": "sha256:ba795f7ae2c53609891e812569be17bd47265df2edbafa8db1d82930669ff62b",
+ "generated_at": "2026-12-18T08:33:35Z"
 }

@@ -249,3 +249,27 @@ def test_bls_schedule_page_parse():
     spec = next(s for s in calendar.BLS_RELEASES if s["code"] == "cpi")
     out = calendar.parse_bls_page(html, spec)
     assert out[0]["date"] == "2027-01-13" and out[0]["time"] == "08:30"
+
+
+def test_transform_and_series_id_match_the_plan():
+    plan = {d["id"]: d for d in _plan()["data_sources"]}
+    problems = []
+    for s in us_registry.load().series:
+        d = plan.get(s.plan_id)
+        if d is None or s.plan_id != s.id:
+            continue
+        level_ok = s.transform == "level" and (
+            s.source["kind"] == "derived" or s.tab is None
+        )
+        if s.transform not in str(d.get("transform", "")) and not level_ok:
+            problems.append(
+                f"{s.id}: transform {s.transform} vs plan {d.get('transform')}"
+            )
+        sid = s.source.get("series_id")
+        if (
+            sid
+            and s.source["kind"] in ("bls", "bea")
+            and sid not in str(d.get("series_id", ""))
+        ):
+            problems.append(f"{s.id}: series_id {sid} vs plan {d.get('series_id')}")
+    assert not problems, problems

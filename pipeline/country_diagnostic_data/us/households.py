@@ -303,12 +303,12 @@ def build(
         ssi = {
             "year_before": y - 1,
             "year": y,
-            "rule": "SSI federal benefit rates rise by the COLA; SSA rounds the monthly rate down to the dollar.",
+            "rule": "SSI federal benefit rates rise by the COLA. SSA applies it to the unrounded annual amount and rounds down, so the approximate figure can differ from SSA's by a dollar.",
             "rows": [
                 {
                     "label": lab,
                     "before": p[key].get(str(y - 1)),
-                    "after_by_rule": float(int(p[key][str(y - 1)] * (1 + cola / 100)))
+                    "after_approx": round(p[key][str(y - 1)] * (1 + cola / 100), 2)
                     if str(y - 1) in p[key]
                     else None,
                     "policyengine": _amount(p[key].get(str(y))),
@@ -444,11 +444,40 @@ def build(
         "indexing": indexing,
         "example_family": example_family,
     }
+    previous = read_json(out_dir / "households.json")
+    if not pe and previous and previous.get("status") == "ok":
+        # no policyengine-us here: keep the committed policyengine parts, refresh the rest
+        payload["policyengine"] = previous["policyengine"]
+        payload["example_family"] = previous["example_family"]
+        for key in ("snap", "irs"):
+            payload["indexing"][key] = previous["indexing"].get(key)
+        payload["social_security"]["ssi"] = previous["social_security"].get("ssi")
+        cur, old = (
+            payload["social_security"]["current"],
+            previous["social_security"]["current"],
+        )
+        cur["policyengine_cola"] = old.get("policyengine_cola")
+        if "policyengine_note" in old:
+            cur["policyengine_note"] = old["policyengine_note"]
+        payload["status"] = "ok"
+        payload["status_note"] = previous.get(
+            "status_note"
+        )  # unchanged, so no churn between runs
+        print(
+            "policyengine-us not available: kept the previous policyengine parts",
+            file=sys.stderr,
+        )
     write_if_changed(
         out_dir / "households.json", payload, report, {"generated_at": now}
     )
 
     # --- frozen thresholds
+    prev_rows = {
+        r["id"]: r
+        for r in (read_json(out_dir / "frozen_thresholds.json") or {}).get(
+            "thresholds", []
+        )
+    }
     last12 = sorted(cpiu)[-12:]
     latest_avg = sum(cpiu[m] for m in last12) / len(last12)
     rows = []
@@ -456,6 +485,11 @@ def build(
         base = cpiu_annual[str(t["set_year"])]
         factor = latest_avg / base
         in_pe = {}
+        if not pe and t["id"] in prev_rows:
+            in_pe = {
+                a["filing"]: a.get("policyengine_2027")
+                for a in prev_rows[t["id"]]["amounts"]
+            }
         if pe:
             in_pe = {
                 k: pe["params"][key].get("2027") for k, key in t["pe_keys"].items()

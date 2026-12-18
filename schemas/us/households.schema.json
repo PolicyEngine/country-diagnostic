@@ -39,7 +39,7 @@
           "additionalProperties": false
         },
         "history": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["year", "q3_year", "q3_average", "base_year", "base_average", "rise_percent", "cola_percent"], "properties": {"year": {"type": "integer"}, "q3_year": {"type": "integer"}, "q3_average": {"type": "number"}, "base_year": {"type": "integer"}, "base_average": {"type": "number"}, "rise_percent": {"type": "number"}, "cola_percent": {"type": "number", "minimum": 0}}, "additionalProperties": false}},
-        "ssi": {"oneOf": [{"type": "null"}, {"type": "object", "required": ["year_before", "year", "rule", "rows"], "properties": {"year_before": {"type": "integer"}, "year": {"type": "integer"}, "rule": {"type": "string"}, "rows": {"type": "array", "items": {"type": "object", "required": ["label", "before", "after_by_rule", "policyengine"], "properties": {"label": {"type": "string"}, "before": {"type": ["number", "null"]}, "after_by_rule": {"type": ["number", "null"]}, "policyengine": {"$ref": "#/$defs/amount"}}, "additionalProperties": false}}}, "additionalProperties": false}]}
+        "ssi": {"oneOf": [{"type": "null"}, {"type": "object", "required": ["year_before", "year", "rule", "rows"], "properties": {"year_before": {"type": "integer"}, "year": {"type": "integer"}, "rule": {"type": "string"}, "rows": {"type": "array", "items": {"type": "object", "required": ["label", "before", "after_approx", "policyengine"], "properties": {"label": {"type": "string"}, "before": {"type": ["number", "null"]}, "after_approx": {"type": ["number", "null"]}, "policyengine": {"$ref": "#/$defs/amount"}}, "additionalProperties": false}}}, "additionalProperties": false}]}
       }
     },
     "indexing": {

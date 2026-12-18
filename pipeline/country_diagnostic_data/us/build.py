@@ -695,9 +695,7 @@ def build_manifest(
             )
         },
         "frozen_thresholds": {
-            "status": (read_json(out_dir / "frozen_thresholds.json") or {}).get(
-                "status", "missing"
-            )
+            "status": _file_status(out_dir / "frozen_thresholds.json")
         },
         "files": {"excel": "all-data.xlsx", "csv": "all-data.csv.zip"},
         "excluded": registry.excluded,
@@ -736,14 +734,21 @@ def refresh_manifest_status(out_dir: Path = US_DATA) -> None:
         ("households", "households.json"),
         ("frozen_thresholds", "frozen_thresholds.json"),
     ):
-        manifest[key] = {
-            "status": (read_json(out_dir / name) or {}).get("status", "missing")
-        }
+        status = (read_json(out_dir / name) or {}).get("status", "missing")
+        if key == "frozen_thresholds":
+            status = _file_status(out_dir / name)
+        manifest[key] = {"status": status}
     stamp = {k: manifest.pop(k) for k in ("updated", "checked") if k in manifest}
     manifest.pop("content_hash", None)
     manifest["content_hash"] = content_hash(manifest)
     manifest.update(stamp)
     path.write_text(json.dumps(manifest, indent=1, ensure_ascii=False) + "\n")
+
+
+def _file_status(path: Path) -> str:
+    """The manifest's word for a households-tab file: ready, pending or missing."""
+    status = (read_json(path) or {}).get("status", "missing")
+    return "ready" if status == "ok" else status
 
 
 def build_all(
