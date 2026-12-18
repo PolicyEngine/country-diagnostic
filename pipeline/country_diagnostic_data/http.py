@@ -20,7 +20,7 @@ from .paths import CACHE_DIR
 
 USER_AGENT = (
     "Mozilla/5.0 (compatible; PolicyEngine-economy-tracker/0.1; "
-    "+https://policyengine.org/uk/economy)"
+    "+https://policyengine.org/economy-tracker/uk)"
 )
 
 MIN_INTERVAL = {"default": 1.0}

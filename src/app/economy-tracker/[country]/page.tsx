@@ -38,9 +38,9 @@ type RegistryEntry = {
 };
 
 // Each country's data folder (public/data/<country>) and the address the
-// page serves it at (/<country>/economy/data, next.config.ts rewrites)
+// page serves it at (/economy-tracker/<country>/data, next.config.ts rewrites)
 const dataDir = (country: string) => path.join(process.cwd(), 'public', 'data', country);
-const basePath = (country: string) => `/${country}/economy`;
+const basePath = (country: string) => `/economy-tracker/${country}`;
 
 export const dynamicParams = false;
 export function generateStaticParams() {

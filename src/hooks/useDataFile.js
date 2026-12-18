@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useCountry } from "../utils/country";
 
 // The UK page's data address: the default for a caller that names no country
-const UK_BASE = "/uk/economy";
+const UK_BASE = "/economy-tracker/uk";
 
 // Each file is loaded once per page: every card and dial reads it
 const files = {};

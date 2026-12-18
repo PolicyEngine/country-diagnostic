@@ -31,7 +31,7 @@ describe("analytics", () => {
   });
 
   it("names a download by its file, and a post by its slug and where its link sits", () => {
-    expect(linkEvent(link('<a href="/uk/economy/data/all-data.csv" download>CSV</a>'))).toEqual(["report_downloaded", { file: "all-data.csv" }]);
+    expect(linkEvent(link('<a href="/economy-tracker/uk/data/all-data.csv" download>CSV</a>'))).toEqual(["report_downloaded", { file: "all-data.csv" }]);
     expect(linkEvent(link('<div id="panel-methods"><a href="https://www.policyengine.org/uk/research/triple-lock">Read</a></div>'))).toEqual([
       "policy_brief_opened",
       { slug: "triple-lock", placement: "methods" },
@@ -43,7 +43,7 @@ describe("analytics", () => {
       "outbound_click",
       { url: "https://www.ons.gov.uk/economy", target_hostname: "www.ons.gov.uk" },
     ]);
-    expect(linkEvent(link('<a href="/uk/economy?tab=jobs">Jobs</a>'))).toBeNull();
+    expect(linkEvent(link('<a href="/economy-tracker/uk?tab=jobs">Jobs</a>'))).toBeNull();
     expect(linkEvent(link('<a href="#methods">Sources and methods</a>'))).toBeNull();
     expect(linkEvent(link('<a href="mailto:hello@policyengine.org">Email</a>'))).toBeNull();
   });

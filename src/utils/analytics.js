@@ -1,7 +1,7 @@
 /**
  * Google Analytics 4, as policyengine.org's own pages send it: the same
  * property, so the dashboard's visits sit beside the site's (the page is
- * served at policyengine.org/uk/economy). The layout loads gtag
+ * served at policyengine.org/economy-tracker/uk). The layout loads gtag
  * in a production build only; in tests and `next dev` every call here does
  * nothing.
  *

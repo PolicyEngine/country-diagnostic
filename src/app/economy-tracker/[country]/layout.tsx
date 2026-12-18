@@ -6,12 +6,12 @@ import { notFound } from 'next/navigation';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
-import '../globals.css';
+import '../../globals.css';
 // The PolicyEngine tokens, bundled with the page instead of fetched from
 // unpkg. After globals.css: its spacing values win.
 import '@policyengine/ui-kit/legacy/tokens.css';
-import '../fonts.css';
-import '../siteHeader.css';
+import '../../fonts.css';
+import '../../siteHeader.css';
 import localFont from 'next/font/local';
 import SiteFooter from '@/components/SiteFooter';
 import { SITE_HEADER_STYLES } from '@/utils/siteNav';
@@ -26,7 +26,7 @@ import { CountryProvider } from '@/utils/country';
 // font. Preloaded, swapped in when it arrives, over an Arial fallback sized
 // to Inter's metrics so the swap does not move the text.
 const inter = localFont({
-  src: '../fonts/inter-latin-variable.woff2',
+  src: '../../fonts/inter-latin-variable.woff2',
   weight: '100 900',
   style: 'normal',
   display: 'swap',
@@ -43,10 +43,10 @@ export function generateStaticParams() {
 
 type Params = Promise<{ country: string }>;
 
-// The page icon: public/icon.svg, served at /<country>/economy/icon.svg
+// The page icon: public/icon.svg, served at /economy-tracker/<country>/icon.svg
 // (next.config.ts), with its content hash in the address so a new icon is
 // fetched afresh. (An icon file inside the [country] folder gets a broken
-// address from Next, "/-/economy/icon.svg".)
+// address from Next, "/economy-tracker/-/icon.svg".)
 const ICON_HASH = createHash('sha256')
   .update(readFileSync(path.join(process.cwd(), 'public', 'icon.svg')))
   .digest('hex')

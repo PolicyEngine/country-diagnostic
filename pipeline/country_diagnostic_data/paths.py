@@ -20,7 +20,7 @@ DATA_INPUTS = REPO_ROOT / "data_inputs"
 OBR_INPUTS = DATA_INPUTS / "obr"
 
 # Each country's data under public/data/<country>; the page serves it at
-# /<country>/economy/data/ (next.config.ts rewrites)
+# /economy-tracker/<country>/data/ (next.config.ts rewrites)
 PUBLIC_DATA_ROOT = REPO_ROOT / "public" / "data"
 PUBLIC_DATA = PUBLIC_DATA_ROOT / "uk"
 US_PUBLIC_DATA = PUBLIC_DATA_ROOT / "us"

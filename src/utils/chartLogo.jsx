@@ -5,12 +5,12 @@
 
 import { baseFromPath } from "./country";
 
-/** The logo's address under a country's base path ("/uk/economy"). */
+/** The logo's address under a country's base path ("/economy-tracker/uk"). */
 export const chartLogoHref = (base) => `${base}/assets/logos/policyengine-teal.png`;
 
 // Logo configuration - smaller, consistent size across all charts
 export const CHART_LOGO = {
-  // Under the open page's own base path (/uk/economy or /us/economy); the
+  // Under the open page's own base path (/economy-tracker/uk or /economy-tracker/us); the
   // UK's when there is no page (the server render)
   get href() {
     return chartLogoHref(baseFromPath(typeof window === "undefined" ? null : window.location.pathname));

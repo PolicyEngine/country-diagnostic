@@ -9,7 +9,7 @@ import { SITE_NAV_ITEMS } from "../utils/siteNav";
 export const UK = {
   code: "uk",
   name: "United Kingdom",
-  base: "/uk/economy",
+  base: "/economy-tracker/uk",
   lang: "en-GB",
   title: "UK economy tracker",
   description:
@@ -17,7 +17,7 @@ export const UK = {
   // The band's description and the overview drawer's intro
   intro:
     "Official statistics on UK prices, jobs, pay, growth, money, housing and the public finances, each compared with its 2016-19 average.",
-  canonical: "https://policyengine.org/uk/economy",
+  canonical: "https://policyengine.org/economy-tracker/uk",
   home: "https://policyengine.org/uk",
   homeLabel: "PolicyEngine UK home",
   views: VIEWS,

@@ -1,3 +1,4 @@
+import { UK } from "../../countries/uk";
 import { CalendarDays, ChartLine, History, House, Landmark, LayoutGrid, PanelsTopLeft, Percent, Diff as PlusMinus, Scale, TrendingUp } from "lucide-react";
 import useDataFile from "../../hooks/useDataFile";
 import { Points } from "./MethodsParts";
@@ -121,7 +122,7 @@ export function UsCredits() {
           lead: "Layout",
           text: (
             <>
-              The tabs, chart cards and downloads follow PolicyEngine&apos;s UK Autumn Budget 2026 dashboard and the UK economy tracker (<a href="/uk/economy">policyengine.org/uk/economy</a>).
+              The tabs, chart cards and downloads follow PolicyEngine&apos;s UK Autumn Budget 2026 dashboard and the UK economy tracker (<a href={UK.base}>policyengine.org/economy-tracker/uk</a>).
             </>
           ),
         },

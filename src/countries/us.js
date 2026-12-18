@@ -182,13 +182,13 @@ export const US_SITE_NAV = [
 export const US = {
   code: "us",
   name: "United States",
-  base: "/us/economy",
+  base: "/economy-tracker/us",
   lang: "en-US",
   title: "US economy tracker",
   description: "Official statistics on US prices, jobs, pay, growth, money, housing and the public finances, each against its recent history.",
   intro:
     "Official statistics on US prices, jobs, pay, growth, money, housing and the public finances, each compared with its 2016-19 average.",
-  canonical: "https://policyengine.org/us/economy",
+  canonical: "https://policyengine.org/economy-tracker/us",
   home: SITE,
   homeLabel: "PolicyEngine US home",
   views: US_VIEWS,

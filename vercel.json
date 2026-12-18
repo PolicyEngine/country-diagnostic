@@ -4,6 +4,42 @@
   "buildCommand": "bun run build",
   "headers": [
     {
+      "source": "/economy-tracker/uk/data/((?!manifest\\.json$).*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/economy-tracker/uk/data/manifest.json",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/economy-tracker/us/data/((?!manifest\\.json$).*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/economy-tracker/us/data/manifest.json",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
       "source": "/uk/economy/data/((?!manifest\\.json$).*)",
       "headers": [
         {

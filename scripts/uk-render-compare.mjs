@@ -33,7 +33,7 @@ async function capture(base, out) {
   mkdirSync(out, { recursive: true });
   for (const q of UK_PAGES) {
     const name = q.replace(/[?&=]/g, "_");
-    await page.goto(`${base}/uk/economy${q}`, { waitUntil: "networkidle" });
+    await page.goto(`${base}/economy-tracker/uk${q}`, { waitUntil: "networkidle" });
     await page.waitForTimeout(1500);
     // Every card revealed (scroll-reveal), so the screenshot shows them all
     await page.evaluate(async () => {

@@ -31,7 +31,7 @@ async function show(overrides = {}) {
   await settle();
 }
 
-beforeEach(() => window.history.replaceState({}, "", "/uk/economy?tab=prices"));
+beforeEach(() => window.history.replaceState({}, "", "/economy-tracker/uk?tab=prices"));
 afterEach(() => {
   cleanup();
   stopServing();
@@ -152,7 +152,7 @@ describe("Household Costs Indices card", () => {
   });
 
   it("opens from the address and shows the groups over time with the baseline band", async () => {
-    window.history.replaceState({}, "", "/uk/economy?tab=prices&hci-view=time&hci-show=children");
+    window.history.replaceState({}, "", "/economy-tracker/uk?tab=prices&hci-view=time&hci-show=children");
     await show();
     // Children have no history: only all households, and a note saying so
     expect(screen.getByText("No monthly history yet for with / without children.")).toBeInTheDocument();
@@ -163,11 +163,11 @@ describe("Household Costs Indices card", () => {
   });
 
   it("marks no group highest or lowest when all shown are level, and puts a value away from the all-households line", async () => {
-    window.history.replaceState({}, "", "/uk/economy?tab=prices&hci-show=children");
+    window.history.replaceState({}, "", "/economy-tracker/uk?tab=prices&hci-show=children");
     await show();
     // With and without children are both 3.9%
     expect(document.querySelector(".hci-dots-row.is-highest, .hci-dots-row.is-lowest")).toBeNull();
-    window.history.replaceState({}, "", "/uk/economy?tab=prices");
+    window.history.replaceState({}, "", "/economy-tracker/uk?tab=prices");
     cleanup();
     await show();
     // The highest-income tenth (3.6%) sits left of all households (3.9%): its value is on the left
@@ -176,7 +176,7 @@ describe("Household Costs Indices card", () => {
   });
 
   it("follows the selection in the table view", async () => {
-    window.history.replaceState({}, "", "/uk/economy?tab=prices&hci-show=retirement");
+    window.history.replaceState({}, "", "/economy-tracker/uk?tab=prices&hci-show=retirement");
     await show();
     fireEvent.click(screen.getByRole("radio", { name: /table/i }));
     await settle();

@@ -115,7 +115,7 @@ def xlsx_bytes(registry: Registry, payloads: dict) -> bytes:
     ws.title = "README"
     for line in [
         ["UK economy tracker: all data"],
-        ["PolicyEngine, https://policyengine.org/uk/economy"],
+        ["PolicyEngine, https://policyengine.org/economy-tracker/uk"],
         [
             "Values as published by each source, before the transform the page applies (see 'series')."
         ],

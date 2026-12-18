@@ -41,10 +41,10 @@ function walk(dir, prefix = "") {
 function addresses() {
   const root = process.cwd();
   const dataDir = existsSync(path.join(root, "public/data/uk/manifest.json")) ? "public/data/uk" : "public/data";
-  const data = walk(path.join(root, dataDir)).map((f) => ({ kind: "data", path: `/uk/economy/data/${f}` }));
-  const assets = walk(path.join(root, "public/assets")).map((f) => ({ kind: "asset", path: `/uk/economy/assets/${f}` }));
-  const pages = [{ kind: "page", path: "/uk/economy" }, ...UK_PAGES.map((q) => ({ kind: "page", path: `/uk/economy${q}` }))];
-  return [...pages, ...data, ...assets, { kind: "asset", path: "/uk/economy/icon.svg" }];
+  const data = walk(path.join(root, dataDir)).map((f) => ({ kind: "data", path: `/economy-tracker/uk/data/${f}` }));
+  const assets = walk(path.join(root, "public/assets")).map((f) => ({ kind: "asset", path: `/economy-tracker/uk/assets/${f}` }));
+  const pages = [{ kind: "page", path: "/economy-tracker/uk" }, ...UK_PAGES.map((q) => ({ kind: "page", path: `/economy-tracker/uk${q}` }))];
+  return [...pages, ...data, ...assets, { kind: "asset", path: "/economy-tracker/uk/icon.svg" }];
 }
 
 async function inventory(base) {

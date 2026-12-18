@@ -31,7 +31,7 @@ EXCLUDED_NOTE = (
 )
 README = [
     ["US economy tracker: all data"],
-    ["PolicyEngine, https://policyengine.org/us/economy"],
+    ["PolicyEngine, https://policyengine.org/economy-tracker/us"],
     [
         "Values as published by each source, before the transform the page applies (see 'series')."
     ],
