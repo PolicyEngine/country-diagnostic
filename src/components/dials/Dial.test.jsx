@@ -217,6 +217,33 @@ describe("a dial", () => {
   });
 });
 
+describe("the marks on a dial", () => {
+  it("names each mark in a tooltip on focus, hover or tap, in order, with a key of the marks used", () => {
+    render(<Dial spec={spec("prices")} dial={dials.prices} />);
+    const card = screen.getByRole("article", { name: "Prices" });
+    const layer = within(card).getByRole("group", { name: "Prices: the marks on the dial" });
+    const marks = within(layer).getAllByRole("button");
+    // Needle first, then the target, any forecast, and the arc last
+    expect(marks[0]).toHaveAccessibleName(/^Latest: 3\.6% \(Oct 2026\)/);
+    expect(marks[1]).toHaveAccessibleName(/^Bank of England's 2% target/);
+    expect(marks.at(-1)).toHaveAccessibleName(/^2016-19 average 1\.9%, ±1 SD band/);
+    for (const mark of marks) expect(mark).toHaveAttribute("tabindex", "0");
+    fireEvent.focus(marks[1]);
+    expect(within(card).getByRole("tooltip")).toHaveTextContent("Bank of England's 2% target");
+    fireEvent.blur(marks[1]);
+    expect(within(card).queryByRole("tooltip")).toBeNull();
+    fireEvent.mouseEnter(marks[0]);
+    expect(within(card).getByRole("tooltip")).toHaveTextContent("Latest: 3.6% (Oct 2026)");
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(within(card).queryByRole("tooltip")).toBeNull();
+    // The key lists only this dial's marks
+    const key = within(card).getByRole("list", { name: "Marks on the dial" });
+    expect(within(key).getAllByRole("listitem").map((li) => li.textContent)).toEqual(["Target", "OBR forecast"]);
+    // Still one image: the gauge
+    expect(within(card).getAllByRole("img")).toHaveLength(1);
+  });
+});
+
 describe("the dial strip", () => {
   it("draws the four dials from dials.json, with one colour legend under them", async () => {
     render(<DialStrip />);

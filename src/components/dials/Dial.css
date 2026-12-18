@@ -135,12 +135,155 @@
   flex: 0 0 auto;
 }
 
-.dial-gauge {
-  display: block;
+/* The gauge, its hover layer and its key, in the card's gauge row */
+.dial-plot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.dial-gauge-box {
+  position: relative;
   width: 100%;
   max-width: 220px;
   margin: 6px auto 0;
+}
+
+.dial-gauge {
+  display: block;
+  width: 100%;
   overflow: visible;
+}
+
+/* The invisible layer of hit areas over the gauge (DialMarks.jsx): each
+   mark about 28px across at full size, the arc 26 units deep */
+.dial-marks {
+  position: absolute;
+  inset: 0;
+}
+
+.dial-hits {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.dial-hit {
+  fill: transparent;
+  stroke: transparent;
+  cursor: help;
+  outline: none;
+}
+
+.dial-hit-line {
+  stroke-width: 24;
+  stroke-linecap: round;
+}
+
+.dial-hit-arc {
+  fill: none;
+  stroke-width: 26;
+}
+
+/* The keyboard's copy of the arc takes no pointer (the one under the marks does) */
+.dial-hit-arc.is-focus-only {
+  pointer-events: none;
+}
+
+/* Keyboard focus: a dark ring round the mark's area */
+.dial-hit:focus-visible {
+  stroke: var(--c-focus);
+  stroke-opacity: 0.35;
+}
+
+.dial-hit-mark:focus-visible,
+.dial-hit-line:focus-visible {
+  stroke-width: 2;
+  fill: var(--c-focus);
+  fill-opacity: 0.08;
+}
+
+.dial-hit-line:focus-visible {
+  stroke-width: 24;
+  stroke-opacity: 0.12;
+}
+
+.dial-tip {
+  position: absolute;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: max-content;
+  max-width: 220px;
+  padding: 6px 8px;
+  border: 1px solid var(--card-border);
+  border-radius: 6px;
+  background: var(--pe-surface);
+  box-shadow: 0 4px 12px var(--shadow-strong);
+  font-size: var(--fs-micro);
+  line-height: 1.35;
+  color: var(--pe-gray-700);
+  pointer-events: none;
+  transform: translate(-50%, calc(-100% - 8px));
+}
+
+.dial-tip.is-left {
+  transform: translate(-16px, calc(-100% - 8px));
+}
+
+.dial-tip.is-right {
+  transform: translate(calc(-100% + 16px), calc(-100% - 8px));
+}
+
+.dial-tip strong {
+  font-weight: 600;
+  color: var(--c-ink);
+}
+
+.dial-tip-source {
+  color: var(--pe-gray-500);
+}
+
+/* The key under the gauge: the marks this dial uses, glyph and word */
+.dial-key {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-micro);
+  color: var(--pe-gray-600);
+}
+
+.dial-key li {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.dial-key-glyph line {
+  stroke: var(--c-ink);
+  stroke-width: 2.25;
+}
+
+.dial-key-glyph circle {
+  fill: var(--c-ink);
+}
+
+.dial-key-glyph.is-zero line {
+  stroke: var(--pe-gray-500);
+  stroke-width: 1.5;
+}
+
+.dial-key-glyph.is-second path {
+  fill: var(--pe-surface);
+  stroke: var(--c-ink);
+  stroke-width: 1.4;
 }
 
 .dial-segment,
@@ -410,9 +553,22 @@
     white-space: normal;
   }
 
-  .dial-gauge {
+  .dial-gauge-box {
     max-width: 128px;
     margin-top: 2px;
+  }
+
+  /* Drawn 128px wide: the hit areas grow so each is still 24px or more */
+  .dial-hit-mark {
+    r: 19px;
+  }
+
+  .dial-hit-line {
+    stroke-width: 38;
+  }
+
+  .dial-hit-arc {
+    stroke-width: 38;
   }
 
   /* 19 of the gauge's 200 units, drawn 128px wide: about 12px on screen */

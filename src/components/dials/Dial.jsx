@@ -16,7 +16,8 @@ import { useCountry } from "../../utils/country";
 import { TabLink } from "../../utils/methodLink";
 import { buildChartCsv } from "../../utils/chartCsv";
 import { displayLabel } from "../../utils/displayLabels";
-import { DEFAULT_BASELINE, baselineLabel, describeZ, goodText, readGood, zStep } from "../../utils/deviation";
+import { DEFAULT_BASELINE, baselineLabel, describeZ, goodText, readGood, toneSide, zStep } from "../../utils/deviation";
+import { DialKey, DialMarks } from "./DialMarks";
 import { DIAL_MEASURES, arcSegments, bandBaseline, chipStyle, shortPeriod, zChipText, zOf } from "./dialScale";
 
 export { shortPeriod };
@@ -311,6 +312,72 @@ export default function Dial({ spec, dial, status = "ready" }) {
       ariaLabel={`Download ${spec.title}`}
     />
   );
+  // Each mark's words for its tooltip (DialMarks): what it is, its value, its source
+  const RANK = { target: 0, obr_forecast: 1, cbo_projection: 1, zero_line: 3 };
+  const markOf = (ref) => {
+    const v = ref.kind === "zero_line" ? 0 : ref.value;
+    const at = (v - scale.min) / (scale.max - scale.min);
+    if (at < 0 || at > 1) return null;
+    const outside = ref.kind === "obr_forecast" || ref.kind === "cbo_projection";
+    const inner = outside ? R + TRACK / 2 : R - TRACK / 2 - 2;
+    const outer = outside ? R + TRACK / 2 + 7 : R + TRACK / 2 + 3;
+    const label =
+      ref.kind === "target"
+        ? `${country === "us" ? "Fed's" : "Bank of England's"} ${ref.label ?? `${fmt(v)} target`}`
+        : ref.kind === "zero_line"
+          ? "Zero"
+          : `${ref.label ?? (ref.kind === "obr_forecast" ? "OBR forecast" : "CBO projection")}: ${fmt(v)}`;
+    return {
+      key: `${ref.kind}-${v}`,
+      rank: RANK[ref.kind] ?? 2,
+      label,
+      detail: ref.kind === "zero_line" ? `No change: ${fmtEnd(0)}` : null,
+      source: ref.source || null,
+      anchor: point(at, outer),
+      hit: { circle: point(at, (inner + outer) / 2) },
+    };
+  };
+  const marks = [
+    { key: "needle", rank: -1, label: `Latest: ${fmt(dial.value)} (${shortPeriod(period)})`, detail: dial.label ?? null, source, anchor: [nx, ny], hit: { line: [CX, CY, nx, ny] } },
+    ...ticks.map(markOf).filter(Boolean),
+    ...(second
+      ? [
+          {
+            key: "second",
+            rank: 2.5,
+            label: `${second.label}: ${fmt(second.value)}`,
+            detail: second.period_name ?? (second.period ? formatPeriod(second.period) : null),
+            source: second.source ?? null,
+            anchor: point(secondAt, R + TRACK / 2 + 10),
+            hit: { circle: point(secondAt, R + TRACK / 2 + 6) },
+          },
+        ]
+      : []),
+  ].sort((a, b) => a.rank - b.rank);
+  const bandSource = (dial.references ?? []).find((r) => r.kind === "baseline_band")?.source ?? null;
+  const bandText = base ? `${label} average ${fmt(base.mean)}, ±1 SD band ${fmt(base.low)} to ${fmt(base.high)}` : null;
+  const arcHover = {
+    d: arc(0, 1),
+    point: (share, r = R + TRACK / 2) => point(share, r),
+    focusText: base ? { label: bandText, detail: goodText(good), source: bandSource } : { label: `Scale ${fmtEnd(scale.min)} to ${fmtEnd(scale.max)}`, detail: `No ${label} average for this measure` },
+    at: (share) => {
+      const value = scale.min + share * (scale.max - scale.min);
+      const zHere = base ? zOf(value, base) : null;
+      if (zHere == null) return { label: fmt(value), detail: null };
+      const near = Math.abs(zHere) < 0.5;
+      const side = toneSide(zHere, good);
+      const meaning = near ? null : side === "better" ? "better than average" : side === "worse" ? "worse than average" : "neither better nor worse";
+      return { label: `${fmt(value)} here`, detail: [describeZ(zHere), meaning].filter(Boolean).join(", "), band: bandText, source: bandSource };
+    },
+  };
+  // The key under the gauge: only the marks this dial uses
+  const keyItems = [
+    ...(target ? [{ kind: "target", label: "Target" }] : []),
+    ...(obr ? [{ kind: "forecast", label: "OBR forecast" }] : []),
+    ...(cbo.length ? [{ kind: "forecast", label: "CBO projection" }] : []),
+    ...(second ? [{ kind: "second", label: second.label }] : []),
+    ...(ticks.some((r) => r.kind === "zero_line") ? [{ kind: "zero", label: "Zero" }] : []),
+  ];
   const infoRows = [
     ["Measure", dial.label],
     ["Definition", fileDefinition ? `${definition}. ${fileDefinition}` : definition],
@@ -329,61 +396,67 @@ export default function Dial({ spec, dial, status = "ready" }) {
           <InfoTip label={dial.label ?? measure} content={infoRows} />
         </span>
       </div>
-      <svg className="dial-gauge" viewBox="0 0 200 116" role="img" aria-label={aria}>
-        {/* A hairline edge round the arc, so its near-white middle still reads */}
-        <path className="dial-edge" d={arc(0, 1)} strokeWidth={TRACK + 2} />
-        {segments.length ? (
-          segments.map((s) => (
-            // Each piece a hair longer than its share, so no seams show
-            <path key={s.t0} className="dial-segment" d={arc(s.t0, Math.min(1, s.t1 + 0.004))} stroke={s.colour} strokeWidth={TRACK} data-z={s.z.toFixed(2)} />
-          ))
-        ) : (
-          <path className="dial-track" d={arc(0, 1)} strokeWidth={TRACK} />
-        )}
-        {ticks.map((ref) => {
-          const v = ref.kind === "zero_line" ? 0 : ref.value;
-          const at = (v - scale.min) / (scale.max - scale.min);
-          if (at < 0 || at > 1) return null;
-          // The target crosses the arc; a forecast stands outside it with a dot
-          const outside = ref.kind === "obr_forecast" || ref.kind === "cbo_projection";
-          const inner = outside ? R + TRACK / 2 : R - TRACK / 2 - 2;
-          const outer = outside ? R + TRACK / 2 + 7 : R + TRACK / 2 + 3;
-          const [x0, y0] = point(at, inner);
-          const [x1, y1] = point(at, outer);
-          return (
-            <g key={`${ref.kind}-${v}`} className={`dial-tick is-${ref.kind}`}>
-              <line x1={x0} y1={y0} x2={x1} y2={y1} />
-              {outside && <circle cx={x1} cy={y1} r={2.2} />}
-            </g>
-          );
-        })}
-        {second && (() => {
-          // A hollow triangle pointing at the arc from outside it
-          const [tx, ty] = point(secondAt, R + TRACK / 2 + 2);
-          const [bx, by] = point(secondAt, R + TRACK / 2 + 10);
-          const angle = (Math.atan2(by - ty, bx - tx) * 180) / Math.PI;
-          return (
-            <g className="dial-secondary" transform={`translate(${tx} ${ty}) rotate(${angle})`}>
-              <path d="M0,0 L8,-4.5 L8,4.5 Z" />
-            </g>
-          );
-        })()}
-        <line className="dial-needle" x1={CX} y1={CY} x2={nx} y2={ny} />
-        <circle className="dial-hub" cx={CX} cy={CY} r={5} />
-        {pinned && (
-          <path
-            className="dial-pin"
-            d={pinned === "above" ? "M182,104 l8,0 l-4,8 z" : "M10,104 l8,0 l-4,8 z"}
-            transform={pinned === "above" ? "rotate(-90 186 108)" : "rotate(90 14 108)"}
-          />
-        )}
-        <text className="dial-scale" x={CX - R} y={114} textAnchor="middle">
-          {fmtEnd(scale.min)}
-        </text>
-        <text className="dial-scale" x={CX + R} y={114} textAnchor="middle">
-          {fmtEnd(scale.max)}
-        </text>
-      </svg>
+      <div className="dial-plot">
+        <div className="dial-gauge-box">
+          <svg className="dial-gauge" viewBox="0 0 200 116" role="img" aria-label={aria}>
+            {/* A hairline edge round the arc, so its near-white middle still reads */}
+            <path className="dial-edge" d={arc(0, 1)} strokeWidth={TRACK + 2} />
+            {segments.length ? (
+              segments.map((s) => (
+                // Each piece a hair longer than its share, so no seams show
+                <path key={s.t0} className="dial-segment" d={arc(s.t0, Math.min(1, s.t1 + 0.004))} stroke={s.colour} strokeWidth={TRACK} data-z={s.z.toFixed(2)} />
+              ))
+            ) : (
+              <path className="dial-track" d={arc(0, 1)} strokeWidth={TRACK} />
+            )}
+            {ticks.map((ref) => {
+              const v = ref.kind === "zero_line" ? 0 : ref.value;
+              const at = (v - scale.min) / (scale.max - scale.min);
+              if (at < 0 || at > 1) return null;
+              // The target crosses the arc; a forecast stands outside it with a dot
+              const outside = ref.kind === "obr_forecast" || ref.kind === "cbo_projection";
+              const inner = outside ? R + TRACK / 2 : R - TRACK / 2 - 2;
+              const outer = outside ? R + TRACK / 2 + 7 : R + TRACK / 2 + 3;
+              const [x0, y0] = point(at, inner);
+              const [x1, y1] = point(at, outer);
+              return (
+                <g key={`${ref.kind}-${v}`} className={`dial-tick is-${ref.kind}`}>
+                  <line x1={x0} y1={y0} x2={x1} y2={y1} />
+                  {outside && <circle cx={x1} cy={y1} r={2.2} />}
+                </g>
+              );
+            })}
+            {second && (() => {
+              // A hollow triangle pointing at the arc from outside it
+              const [tx, ty] = point(secondAt, R + TRACK / 2 + 2);
+              const [bx, by] = point(secondAt, R + TRACK / 2 + 10);
+              const angle = (Math.atan2(by - ty, bx - tx) * 180) / Math.PI;
+              return (
+                <g className="dial-secondary" transform={`translate(${tx} ${ty}) rotate(${angle})`}>
+                  <path d="M0,0 L8,-4.5 L8,4.5 Z" />
+                </g>
+              );
+            })()}
+            <line className="dial-needle" x1={CX} y1={CY} x2={nx} y2={ny} />
+            <circle className="dial-hub" cx={CX} cy={CY} r={5} />
+            {pinned && (
+              <path
+                className="dial-pin"
+                d={pinned === "above" ? "M182,104 l8,0 l-4,8 z" : "M10,104 l8,0 l-4,8 z"}
+                transform={pinned === "above" ? "rotate(-90 186 108)" : "rotate(90 14 108)"}
+              />
+            )}
+            <text className="dial-scale" x={CX - R} y={114} textAnchor="middle">
+              {fmtEnd(scale.min)}
+            </text>
+            <text className="dial-scale" x={CX + R} y={114} textAnchor="middle">
+              {fmtEnd(scale.max)}
+            </text>
+          </svg>
+          <DialMarks marks={marks} arc={arcHover} name={spec.title} />
+        </div>
+        <DialKey items={keyItems} />
+      </div>
       <p className="dial-reading">
         <span className="dial-value">
           {fmt(dial.value)}
