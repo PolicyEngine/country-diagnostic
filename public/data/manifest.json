@@ -569,9 +569,9 @@
    "id": "retail",
    "label": "Retail sales volume, 3 months on the previous 3 months (Great Britain)",
    "publisher": "ONS",
-   "last_release": "2026-11-20",
-   "next_release": "2026-12-18",
-   "data_through": "2026-10",
+   "last_release": "2026-12-18",
+   "next_release": "2027-01-22",
+   "data_through": "2026-11",
    "status": "ok",
    "error": null
   },
@@ -953,22 +953,20 @@
   }
  ],
  "latest_release": {
-  "label": "Private rents and house prices",
-  "publisher": "ONS",
-  "date": "2026-12-16",
-  "series": [
-   "hpi",
-   "afford",
-   "pipr"
-  ]
- },
- "next_release": {
   "label": "Retail sales",
   "publisher": "ONS",
   "date": "2026-12-18",
-  "time": "07:00"
+  "series": [
+   "retail"
+  ]
  },
- "content_hash": "sha256:7ba587656e0d272ab76b08937ae94f91deb7b81df5bb75d5137eb62aeafd657c",
- "updated": "2026-12-17T15:02:51Z",
- "checked": "2026-12-17T15:02:51Z"
+ "next_release": {
+  "label": "Company insolvencies",
+  "publisher": "Insolvency Service",
+  "date": "2026-12-18",
+  "time": "09:30"
+ },
+ "content_hash": "sha256:bd35bd02abf60da0d31246fc9206591fb0c4cfd259713a7d8f75e8c7e0c4546f",
+ "updated": "2026-12-18T07:15:32Z",
+ "checked": "2026-12-18T07:15:32Z"
 }
