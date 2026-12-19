@@ -260,7 +260,7 @@
    "publisher": "University of Michigan Surveys of Consumers",
    "last_release": null,
    "next_release": null,
-   "data_through": "2026-11",
+   "data_through": "2026-12",
    "status": "ok",
    "error": null,
    "in_downloads": false
@@ -271,7 +271,7 @@
    "publisher": "University of Michigan Surveys of Consumers",
    "last_release": null,
    "next_release": null,
-   "data_through": "2026-11",
+   "data_through": "2026-12",
    "status": "ok",
    "error": null,
    "in_downloads": false
@@ -1130,8 +1130,8 @@
    "last_release": null,
    "next_release": null,
    "data_through": "2026-11",
-   "status": "ok",
-   "error": null,
+   "status": "failed",
+   "error": "FetchError: HTTP 403 for https://fred.stlouisfed.org/graph/fredgraph.csv?id=TRMMEANCPIM159SFRBCLE",
    "in_downloads": false
   },
   {
@@ -1141,8 +1141,8 @@
    "last_release": null,
    "next_release": null,
    "data_through": "2026-11",
-   "status": "ok",
-   "error": null,
+   "status": "failed",
+   "error": "FetchError: HTTP 403 for https://fred.stlouisfed.org/graph/fredgraph.csv?id=CORESTICKM159SFRBATL",
    "in_downloads": false
   },
   {
@@ -1152,8 +1152,8 @@
    "last_release": null,
    "next_release": null,
    "data_through": "2026-11",
-   "status": "ok",
-   "error": null,
+   "status": "failed",
+   "error": "FetchError: HTTP 403 for https://fred.stlouisfed.org/graph/fredgraph.csv?id=FLEXCPIM159SFRBATL",
    "in_downloads": false
   },
   {
@@ -1911,8 +1911,8 @@
    "last_release": null,
    "next_release": null,
    "data_through": "2026-11",
-   "status": "ok",
-   "error": null,
+   "status": "failed",
+   "error": "FetchError: HTTP 403 for https://fred.stlouisfed.org/graph/fredgraph.csv?id=CCSA",
    "in_downloads": true
   },
   {
@@ -2428,8 +2428,8 @@
    "last_release": null,
    "next_release": null,
    "data_through": "2026-10",
-   "status": "ok",
-   "error": null,
+   "status": "failed",
+   "error": "FetchError: HTTP 403 for https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGORDER",
    "in_downloads": true
   },
   {
@@ -2439,8 +2439,8 @@
    "last_release": null,
    "next_release": null,
    "data_through": "2026-10",
-   "status": "ok",
-   "error": null,
+   "status": "failed",
+   "error": "FetchError: HTTP 403 for https://fred.stlouisfed.org/graph/fredgraph.csv?id=NEWORDER",
    "in_downloads": true
   },
   {
@@ -2450,8 +2450,8 @@
    "last_release": null,
    "next_release": null,
    "data_through": "2026-10",
-   "status": "ok",
-   "error": null,
+   "status": "failed",
+   "error": "FetchError: HTTP 403 for https://fred.stlouisfed.org/graph/fredgraph.csv?id=ANXAVS",
    "in_downloads": true
   },
   {
@@ -2549,8 +2549,8 @@
    "last_release": null,
    "next_release": null,
    "data_through": "2026-10",
-   "status": "ok",
-   "error": null,
+   "status": "failed",
+   "error": "FetchError: HTTP 403 for https://fred.stlouisfed.org/graph/fredgraph.csv?id=CFNAIMA3",
    "in_downloads": false
   },
   {
@@ -2592,7 +2592,7 @@
    "publisher": "University of Michigan Surveys of Consumers",
    "last_release": null,
    "next_release": null,
-   "data_through": "2026-11",
+   "data_through": "2026-12",
    "status": "ok",
    "error": null,
    "in_downloads": false
@@ -2603,7 +2603,7 @@
    "publisher": "University of Michigan Surveys of Consumers",
    "last_release": null,
    "next_release": null,
-   "data_through": "2026-11",
+   "data_through": "2026-12",
    "status": "ok",
    "error": null,
    "in_downloads": false
@@ -2614,7 +2614,7 @@
    "publisher": "University of Michigan Surveys of Consumers",
    "last_release": null,
    "next_release": null,
-   "data_through": "2026-11",
+   "data_through": "2026-12",
    "status": "ok",
    "error": null,
    "in_downloads": false
@@ -2748,13 +2748,6 @@
    "period": "2026-10",
    "detail": "z = 6.3; no |z| above 6 in the previous 12 observations",
    "acknowledged": true
-  },
-  {
-   "series": "umich_1y",
-   "kind": "jump",
-   "period": "2026-11",
-   "detail": "change -1 is more than 5 times the 2016-19 SD of changes (0.169)",
-   "acknowledged": true
   }
  ],
  "vintages": {
@@ -2846,9 +2839,9 @@
   "date": "2026-12-23",
   "time": "08:30"
  },
- "content_hash": "sha256:fe3461c8e372e1b67c3bcbe437126b4a088209760e2287c69eaba889dd378579",
- "updated": "2026-12-18T12:45:00Z",
- "checked": "2026-12-18T09:12:02Z",
+ "content_hash": "sha256:89b21bc187105a99f1b7c4ef363a3cc9d730f9af41e5b25ebe3a1953150f5517",
+ "updated": "2026-12-19T11:44:46Z",
+ "checked": "2026-12-19T11:44:46Z",
  "public_finances": {
   "sources": [
    {
