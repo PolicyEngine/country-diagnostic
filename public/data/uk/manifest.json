@@ -732,8 +732,8 @@
    "last_release": null,
    "next_release": null,
    "data_through": "2026-10",
-   "status": "ok",
-   "error": null
+   "status": "failed",
+   "error": "FetchError: UK HPI CSV: missing columns, got ['Name', 'URI', 'Region GSS code', 'Period', 'Sales volume', 'Reporting period', 'Pris cyfartalog Pob math o eiddo', 'Pris cyfartalog Tai ar wahân', 'Pris cyfartalog Tai pâr', 'Pris cyfartalog Tai teras', 'Pris cyfartalog Fflatiau a fflatiau deulawr', 'Pivotable date']"
   },
   {
    "id": "afford",
@@ -742,7 +742,7 @@
    "last_release": null,
    "next_release": null,
    "data_through": "2026-10",
-   "status": "ok",
+   "status": "failed",
    "error": null
   },
   {
@@ -908,7 +908,7 @@
   "status": "ok"
  },
  "fiscal_drag": {
-  "status": "pending"
+  "status": "partial"
  },
  "files": {
   "excel": "all-data.xlsx",
@@ -966,7 +966,7 @@
   "date": "2026-12-22",
   "time": "07:00"
  },
- "content_hash": "sha256:d0fb8c4a9d59d3d451b81bca49d2de23f2f00c406144d11277f83faaacb6d697",
- "updated": "2026-12-18T12:42:26Z",
- "checked": "2026-12-18T12:42:26Z"
+ "content_hash": "sha256:20fff4e522c8d692fdbc69dc2fa349be57446c65632640941ae2361f58aa4b53",
+ "updated": "2026-12-19T07:26:01Z",
+ "checked": "2026-12-19T07:26:01Z"
 }
