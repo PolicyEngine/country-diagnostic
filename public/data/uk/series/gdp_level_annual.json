@@ -14,11 +14,12 @@
   "dataset": "PN2",
   "series_id": "ABMI",
   "url": "https://api.beta.ons.gov.uk/v1/data?uri=/economy/grossdomesticproductgdp/timeseries/abmi/pn2",
-  "licence": "OGL-UK-3.0"
+  "licence": "OGL-UK-3.0",
+  "method": "First estimate (PN2) or quarterly national accounts (QNA), whichever ONS released last"
  },
  "release": {
-  "last_release": "2026-11-12",
-  "next_release": "2026-12-22"
+  "last_release": "2026-12-22",
+  "next_release": "2027-02-12"
  },
  "typical_lag": "~6 weeks after Q4",
  "transform": "level",
@@ -412,7 +413,7 @@
   },
   {
    "period": "2025",
-   "value": 2940195.0,
+   "value": 2940046.0,
    "label": "2025"
   }
  ],
@@ -727,7 +728,7 @@
   },
   {
    "period": "2025",
-   "value": 2940195.0
+   "value": 2940046.0
   }
  ],
  "data_through": "2025",
@@ -735,6 +736,6 @@
  "status": "ok",
  "status_note": null,
  "notes": [],
- "content_hash": "sha256:d8b1d173089f8953c5e186ad0445923b9dac0f78fc62535ca3594b6a7ae939f9",
- "fetched_at": "2026-12-14T13:59:17Z"
+ "content_hash": "sha256:809b52f5aac0127139a58fc493ce643b71d2bcdf988e34a3818bd79d970851c8",
+ "fetched_at": "2026-12-25T22:55:09Z"
 }

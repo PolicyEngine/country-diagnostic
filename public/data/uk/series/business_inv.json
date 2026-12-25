@@ -14,11 +14,12 @@
   "dataset": "PN2",
   "series_id": "NPEL",
   "url": "https://api.beta.ons.gov.uk/v1/data?uri=/economy/grossdomesticproductgdp/timeseries/npel/pn2",
-  "licence": "OGL-UK-3.0"
+  "licence": "OGL-UK-3.0",
+  "method": "First estimate (PN2) or quarterly national accounts (QNA), whichever ONS released last"
  },
  "release": {
-  "last_release": "2026-11-12",
-  "next_release": "2026-12-22"
+  "last_release": "2026-12-22",
+  "next_release": "2027-02-12"
  },
  "typical_lag": "~6 weeks",
  "transform": "pct_change_4q",
@@ -587,37 +588,37 @@
   },
   {
    "period": "2025-Q1",
-   "value": 80636.0,
+   "value": 80235.0,
    "label": "2025 Q1"
   },
   {
    "period": "2025-Q2",
-   "value": 79437.0,
+   "value": 79494.0,
    "label": "2025 Q2"
   },
   {
    "period": "2025-Q3",
-   "value": 81421.0,
+   "value": 80929.0,
    "label": "2025 Q3"
   },
   {
    "period": "2025-Q4",
-   "value": 79702.0,
+   "value": 79466.0,
    "label": "2025 Q4"
   },
   {
    "period": "2026-Q1",
-   "value": 82094.0,
+   "value": 82243.0,
    "label": "2026 Q1"
   },
   {
    "period": "2026-Q2",
-   "value": 83534.0,
+   "value": 83400.0,
    "label": "2026 Q2"
   },
   {
    "period": "2026-Q3",
-   "value": 83897.0,
+   "value": 85408.0,
    "label": "2026 Q3"
   }
  ],
@@ -1056,31 +1057,31 @@
   },
   {
    "period": "2025-Q1",
-   "value": 5.7938
+   "value": 5.2676
   },
   {
    "period": "2025-Q2",
-   "value": 2.2132
+   "value": 2.2865
   },
   {
    "period": "2025-Q3",
-   "value": 4.2042
+   "value": 3.5745
   },
   {
    "period": "2025-Q4",
-   "value": 3.5198
+   "value": 3.2133
   },
   {
    "period": "2026-Q1",
-   "value": 1.8081
+   "value": 2.5026
   },
   {
    "period": "2026-Q2",
-   "value": 5.1575
+   "value": 4.9136
   },
   {
    "period": "2026-Q3",
-   "value": 3.041
+   "value": 5.5345
   }
  ],
  "data_through": "2026-Q3",
@@ -1088,6 +1089,6 @@
  "status": "ok",
  "status_note": null,
  "notes": [],
- "content_hash": "sha256:8a46f747f6a7cb02c1a8b064deb4506a0b6a97f65734fd58f45150cb1e9728b7",
- "fetched_at": "2026-12-14T12:31:46Z"
+ "content_hash": "sha256:d207482ebafd91bb2fd8b691d6a47d2b5ad7be9479e126d0685c9ec00a44982b",
+ "fetched_at": "2026-12-25T22:55:09Z"
 }

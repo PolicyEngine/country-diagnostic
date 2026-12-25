@@ -7,7 +7,7 @@
   "pay": "August to October 2026",
   "growth": "October 2026",
   "money_housing": "November 2026",
-  "public_finances": "October 2026"
+  "public_finances": "November 2026"
  },
  "data_through_period": {
   "prices": "2026-11",
@@ -15,7 +15,7 @@
   "pay": "2026-10",
   "growth": "2026-10",
   "money_housing": "2026-11",
-  "public_finances": "2026-10"
+  "public_finances": "2026-11"
  },
  "baseline": {
   "default": "2016-19",
@@ -449,9 +449,9 @@
    "id": "rhdi_ph",
    "label": "Real household disposable income per head, change on a year earlier",
    "publisher": "ONS",
-   "last_release": "2026-09-29",
-   "next_release": "2026-12-22",
-   "data_through": "2026-Q2",
+   "last_release": "2026-12-22",
+   "next_release": "2027-03-25",
+   "data_through": "2026-Q3",
    "status": "ok",
    "error": null
   },
@@ -459,9 +459,9 @@
    "id": "saving_ratio",
    "label": "Household saving ratio",
    "publisher": "ONS",
-   "last_release": "2026-09-29",
-   "next_release": "2026-12-22",
-   "data_through": "2026-Q2",
+   "last_release": "2026-12-22",
+   "next_release": "2027-03-25",
+   "data_through": "2026-Q3",
    "status": "ok",
    "error": null
   },
@@ -519,8 +519,8 @@
    "id": "gdp_qoq",
    "label": "Real GDP, quarter on quarter",
    "publisher": "ONS",
-   "last_release": "2026-11-12",
-   "next_release": "2026-12-22",
+   "last_release": "2026-12-22",
+   "next_release": "2027-02-12",
    "data_through": "2026-Q3",
    "status": "ok",
    "error": null
@@ -529,8 +529,8 @@
    "id": "gdp_level",
    "label": "Real GDP, chained volume measure (£ million)",
    "publisher": "ONS",
-   "last_release": "2026-11-12",
-   "next_release": "2026-12-22",
+   "last_release": "2026-12-22",
+   "next_release": "2027-02-12",
    "data_through": "2026-Q3",
    "status": "ok",
    "error": null
@@ -539,8 +539,8 @@
    "id": "gdp_annual",
    "label": "Real GDP, calendar-year growth",
    "publisher": "ONS",
-   "last_release": "2026-11-12",
-   "next_release": "2026-12-22",
+   "last_release": "2026-12-22",
+   "next_release": "2027-02-12",
    "data_through": "2025",
    "status": "ok",
    "error": null
@@ -549,8 +549,8 @@
    "id": "gdp_level_annual",
    "label": "Real GDP, calendar-year level, chained volume measures (£ million, reference-year prices)",
    "publisher": "ONS",
-   "last_release": "2026-11-12",
-   "next_release": "2026-12-22",
+   "last_release": "2026-12-22",
+   "next_release": "2027-02-12",
    "data_through": "2025",
    "status": "ok",
    "error": null
@@ -559,8 +559,8 @@
    "id": "gdp_ph",
    "label": "Real GDP per head, quarter on quarter",
    "publisher": "ONS",
-   "last_release": "2026-11-12",
-   "next_release": "2026-12-22",
+   "last_release": "2026-12-22",
+   "next_release": "2027-02-12",
    "data_through": "2026-Q3",
    "status": "ok",
    "error": null
@@ -579,8 +579,8 @@
    "id": "hh_consumption",
    "label": "Household consumption, chained volume, change on a year earlier",
    "publisher": "ONS",
-   "last_release": "2026-11-12",
-   "next_release": "2026-12-22",
+   "last_release": "2026-12-22",
+   "next_release": "2027-02-12",
    "data_through": "2026-Q3",
    "status": "ok",
    "error": null
@@ -589,8 +589,8 @@
    "id": "business_inv",
    "label": "Business investment, chained volume, change on a year earlier",
    "publisher": "ONS",
-   "last_release": "2026-11-12",
-   "next_release": "2026-12-22",
+   "last_release": "2026-12-22",
+   "next_release": "2027-02-12",
    "data_through": "2026-Q3",
    "status": "ok",
    "error": null
@@ -732,8 +732,8 @@
    "last_release": null,
    "next_release": null,
    "data_through": "2026-10",
-   "status": "failed",
-   "error": "FetchError: UK HPI CSV: missing columns, got ['Name', 'URI', 'Region GSS code', 'Period', 'Sales volume', 'Reporting period', 'Pris cyfartalog Pob math o eiddo', 'Pris cyfartalog Tai ar wahân', 'Pris cyfartalog Tai pâr', 'Pris cyfartalog Tai teras', 'Pris cyfartalog Fflatiau a fflatiau deulawr', 'Pivotable date']"
+   "status": "ok",
+   "error": null
   },
   {
    "id": "afford",
@@ -742,7 +742,7 @@
    "last_release": null,
    "next_release": null,
    "data_through": "2026-10",
-   "status": "failed",
+   "status": "ok",
    "error": null
   },
   {
@@ -769,8 +769,8 @@
    "id": "ngdp",
    "label": "Nominal GDP, current prices, seasonally adjusted (£ million)",
    "publisher": "ONS",
-   "last_release": "2026-11-12",
-   "next_release": "2026-12-22",
+   "last_release": "2026-12-22",
+   "next_release": "2027-02-12",
    "data_through": "2026-Q3",
    "status": "ok",
    "error": null
@@ -779,9 +779,9 @@
    "id": "psnb",
    "label": "Public sector net borrowing excluding public sector banks, 12 months to date, % of GDP",
    "publisher": "ONS",
-   "last_release": "2026-11-20",
-   "next_release": "2026-12-22",
-   "data_through": "2026-10",
+   "last_release": "2026-12-22",
+   "next_release": "2027-01-22",
+   "data_through": "2026-11",
    "status": "ok",
    "error": null
   },
@@ -789,9 +789,9 @@
    "id": "psnb_j5ii",
    "label": "Public sector net borrowing excluding public sector banks, J5II sign (£ million)",
    "publisher": "ONS",
-   "last_release": "2026-11-20",
-   "next_release": "2026-12-22",
-   "data_through": "2026-10",
+   "last_release": "2026-12-22",
+   "next_release": "2027-01-22",
+   "data_through": "2026-11",
    "status": "ok",
    "error": null
   },
@@ -799,9 +799,9 @@
    "id": "psnb_fytd",
    "label": "Public sector net borrowing, financial year to date (£ million)",
    "publisher": "PolicyEngine from ONS",
-   "last_release": "2026-11-20",
-   "next_release": "2026-12-22",
-   "data_through": "2026-10",
+   "last_release": "2026-12-22",
+   "next_release": "2027-01-22",
+   "data_through": "2026-11",
    "status": "ok",
    "error": null
   },
@@ -809,9 +809,9 @@
    "id": "debt_interest_fytd",
    "label": "Central government net interest payable, financial year to date (£ million)",
    "publisher": "PolicyEngine from ONS",
-   "last_release": "2026-11-20",
-   "next_release": "2026-12-22",
-   "data_through": "2026-10",
+   "last_release": "2026-12-22",
+   "next_release": "2027-01-22",
+   "data_through": "2026-11",
    "status": "ok",
    "error": null
   },
@@ -819,9 +819,9 @@
    "id": "psnd_ex_boe",
    "label": "Public sector net debt excluding public sector banks and the Bank of England, % of GDP",
    "publisher": "ONS",
-   "last_release": "2026-11-20",
-   "next_release": "2026-12-22",
-   "data_through": "2026-10",
+   "last_release": "2026-12-22",
+   "next_release": "2027-01-22",
+   "data_through": "2026-11",
    "status": "ok",
    "error": null
   },
@@ -829,9 +829,9 @@
    "id": "psnd_ex",
    "label": "Public sector net debt excluding public sector banks, % of GDP",
    "publisher": "ONS",
-   "last_release": "2026-11-20",
-   "next_release": "2026-12-22",
-   "data_through": "2026-10",
+   "last_release": "2026-12-22",
+   "next_release": "2027-01-22",
+   "data_through": "2026-11",
    "status": "ok",
    "error": null
   },
@@ -839,9 +839,9 @@
    "id": "psnfl",
    "label": "Public sector net financial liabilities, % of GDP",
    "publisher": "ONS",
-   "last_release": "2026-11-20",
-   "next_release": "2026-12-22",
-   "data_through": "2026-10",
+   "last_release": "2026-12-22",
+   "next_release": "2027-01-22",
+   "data_through": "2026-11",
    "status": "ok",
    "error": null
   },
@@ -849,9 +849,9 @@
    "id": "debt_interest",
    "label": "Central government net interest payable, 12 months to date, % of GDP",
    "publisher": "ONS",
-   "last_release": "2026-11-20",
-   "next_release": "2026-12-22",
-   "data_through": "2026-10",
+   "last_release": "2026-12-22",
+   "next_release": "2027-01-22",
+   "data_through": "2026-11",
    "status": "ok",
    "error": null
   },
@@ -859,9 +859,9 @@
    "id": "receipts_total",
    "label": "Public sector current receipts, 12 months to date, % of GDP",
    "publisher": "ONS",
-   "last_release": "2026-11-20",
-   "next_release": "2026-12-22",
-   "data_through": "2026-10",
+   "last_release": "2026-12-22",
+   "next_release": "2027-01-22",
+   "data_through": "2026-11",
    "status": "ok",
    "error": null
   },
@@ -869,9 +869,9 @@
    "id": "receipts_income_tax",
    "label": "HMRC receipts: income tax, 12 months to date, change on a year earlier",
    "publisher": "HMRC",
-   "last_release": "2026-11-20",
+   "last_release": "2026-12-22",
    "next_release": null,
-   "data_through": "2026-10",
+   "data_through": "2026-11",
    "status": "ok",
    "error": null
   },
@@ -879,9 +879,9 @@
    "id": "receipts_nics",
    "label": "HMRC receipts: National Insurance contributions, 12 months to date, change on a year earlier",
    "publisher": "HMRC",
-   "last_release": "2026-11-20",
+   "last_release": "2026-12-22",
    "next_release": null,
-   "data_through": "2026-10",
+   "data_through": "2026-11",
    "status": "ok",
    "error": null
   },
@@ -889,14 +889,29 @@
    "id": "receipts_vat",
    "label": "HMRC receipts: VAT, 12 months to date, change on a year earlier",
    "publisher": "HMRC",
-   "last_release": "2026-11-20",
+   "last_release": "2026-12-22",
    "next_release": null,
-   "data_through": "2026-10",
+   "data_through": "2026-11",
    "status": "ok",
    "error": null
   }
  ],
- "flags": [],
+ "flags": [
+  {
+   "series": "debt_interest",
+   "kind": "revision",
+   "period": "2026-01",
+   "detail": "1502.0 -> 2750.0",
+   "acknowledged": true
+  },
+  {
+   "series": "debt_interest",
+   "kind": "revision",
+   "period": "2026-02",
+   "detail": "12959.0 -> 11707.0",
+   "acknowledged": true
+  }
+ ],
  "vintages": {
   "gdp": "2026-10",
   "gdp_level": "2026-10",
@@ -953,20 +968,29 @@
   }
  ],
  "latest_release": {
-  "label": "Company insolvencies",
-  "publisher": "Insolvency Service",
-  "date": "2026-12-18",
-  "series": [
-   "insolvencies"
-  ]
- },
- "next_release": {
   "label": "GDP quarterly national accounts",
   "publisher": "ONS",
   "date": "2026-12-22",
+  "series": [
+   "rhdi_ph",
+   "saving_ratio",
+   "gdp_qoq",
+   "gdp_level",
+   "gdp_annual",
+   "gdp_level_annual",
+   "gdp_ph",
+   "hh_consumption",
+   "business_inv",
+   "ngdp"
+  ]
+ },
+ "next_release": {
+  "label": "Monthly GDP",
+  "publisher": "ONS",
+  "date": "2027-01-15",
   "time": "07:00"
  },
- "content_hash": "sha256:20fff4e522c8d692fdbc69dc2fa349be57446c65632640941ae2361f58aa4b53",
- "updated": "2026-12-21T07:28:46Z",
- "checked": "2026-12-21T07:28:46Z"
+ "content_hash": "sha256:dc8e931d418e27366af23aa407a69b414283996ff4d737e9c4191ce30004cc06",
+ "updated": "2026-12-25T22:55:09Z",
+ "checked": "2026-12-25T22:55:09Z"
 }

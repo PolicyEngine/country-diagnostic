@@ -14,11 +14,12 @@
   "dataset": "PN2",
   "series_id": "IHYQ",
   "url": "https://api.beta.ons.gov.uk/v1/data?uri=/economy/grossdomesticproductgdp/timeseries/ihyq/pn2",
-  "licence": "OGL-UK-3.0"
+  "licence": "OGL-UK-3.0",
+  "method": "First estimate (PN2) or quarterly national accounts (QNA), whichever ONS released last"
  },
  "release": {
-  "last_release": "2026-11-12",
-  "next_release": "2026-12-22"
+  "last_release": "2026-12-22",
+  "next_release": "2027-02-12"
  },
  "typical_lag": "~6 weeks (first estimate)",
  "transform": "level",
@@ -1437,7 +1438,7 @@
   },
   {
    "period": "2025-Q4",
-   "value": 0.0,
+   "value": 0.1,
    "label": "2025 Q4"
   },
   {
@@ -1452,7 +1453,7 @@
   },
   {
    "period": "2026-Q3",
-   "value": 0.7,
+   "value": 0.6,
    "label": "2026 Q3"
   }
  ],
@@ -2587,7 +2588,7 @@
   },
   {
    "period": "2025-Q4",
-   "value": 0.0
+   "value": 0.1
   },
   {
    "period": "2026-Q1",
@@ -2599,7 +2600,7 @@
   },
   {
    "period": "2026-Q3",
-   "value": 0.7
+   "value": 0.6
   }
  ],
  "data_through": "2026-Q3",
@@ -2607,6 +2608,6 @@
  "status": "ok",
  "status_note": null,
  "notes": [],
- "content_hash": "sha256:2eeb28c9c4c0509d9286f85cd6fb87a740ec6407da6e8460353af5041a632655",
- "fetched_at": "2026-12-14T12:31:46Z"
+ "content_hash": "sha256:8bb490a3c21c5197c69b5ad3188c5e074e457b98ae5a32b5d65226fd06808166",
+ "fetched_at": "2026-12-25T22:55:09Z"
 }

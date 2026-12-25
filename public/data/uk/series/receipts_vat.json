@@ -15,10 +15,10 @@
   "series_id": "NS_Table Receipts_Monthly: 'Value Added Tax'",
   "url": "https://www.gov.uk/government/statistics/hmrc-tax-and-nics-receipts-for-the-uk",
   "licence": "OGL-UK-3.0",
-  "file": "https://assets.publishing.service.gov.uk/media/6af706889be17c68c69ca800/NS_Table.ods"
+  "file": "https://assets.publishing.service.gov.uk/media/6b28f573963d6bb841d0cb3c/NS_Table.ods"
  },
  "release": {
-  "last_release": "2026-11-20",
+  "last_release": "2026-12-22",
   "next_release": null
  },
  "typical_lag": "~3 weeks",
@@ -600,6 +600,11 @@
    "period": "2026-10",
    "value": 20172.0,
    "label": "October 2026"
+  },
+  {
+   "period": "2026-11",
+   "value": 17361.0,
+   "label": "November 2026"
   }
  ],
  "transformed": [
@@ -970,15 +975,19 @@
   {
    "period": "2026-10",
    "value": 4.2594
+  },
+  {
+   "period": "2026-11",
+   "value": 5.9442
   }
  ],
- "data_through": "2026-10",
- "data_through_label": "October 2026",
+ "data_through": "2026-11",
+ "data_through_label": "November 2026",
  "status": "ok",
  "status_note": null,
  "notes": [
   "HMRC's monthly table starts in April 2017, so 12-month sums start in March 2018: too few months before 2020 for a 2016-19 baseline."
  ],
- "content_hash": "sha256:f27c2d977a039078f00c850243323a31751590d2c4b46c10ea4a238c3eddb390",
- "fetched_at": "2026-12-14T12:31:46Z"
+ "content_hash": "sha256:417e98070fa3b5475634a528389146baf577cf33f7d2f8cfd88ae7919c04d49d",
+ "fetched_at": "2026-12-25T22:55:09Z"
 }
