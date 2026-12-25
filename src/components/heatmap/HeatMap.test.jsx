@@ -21,10 +21,18 @@ async function renderHeatMap() {
 }
 
 // Choose an option in the card's Options popover
+// Options closes itself a moment after a pick (ControlBar's PICK_CLOSE_MS), which
+// on a slow machine can be before the next step: open it again, as a reader would.
+async function inOptions(role, name) {
+  for (let i = 0; i < 3 && !screen.queryByRole(role, { name }); i += 1) {
+    fireEvent.click(screen.getByRole("button", { name: /^Options:/ }));
+    await settle();
+  }
+  return screen.getByRole(role, { name });
+}
+
 async function choose(name) {
-  if (!screen.queryByRole("radio", { name })) fireEvent.click(screen.getByRole("button", { name: /^Options:/ }));
-  await settle();
-  fireEvent.click(screen.getByRole("radio", { name }));
+  fireEvent.click(await inOptions("radio", name));
   await settle();
 }
 
@@ -260,12 +268,11 @@ describe("the heat map on real pipeline output (money and housing)", () => {
     await settle();
     expect(screen.getByText("Advanced options")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Reset to baseline (2016-19)" })).toBeDisabled();
-    fireEvent.click(screen.getByRole("radio", { name: "2010-19" }));
-    await settle();
+    await choose("2010-19");
     expect(screen.getByRole("button", { name: /^Options:/ })).toHaveTextContent(/Baseline 2010-19/);
     // The card's title follows the window
     expect(screen.getByRole("heading", { level: 3 })).toHaveTextContent(/against 2010-19$/);
-    fireEvent.click(screen.getByRole("button", { name: "Reset to baseline (2016-19)" }));
+    fireEvent.click(await inOptions("button", "Reset to baseline (2016-19)"));
     await settle();
     expect(screen.getByRole("button", { name: /^Options:/ })).not.toHaveTextContent(/Baseline/);
   });
@@ -275,18 +282,13 @@ describe("the heat map on real pipeline output (money and housing)", () => {
     const gilt = () => within(grid).getAllByRole("gridcell").find((c) => /^2-year gilt yield/.test(c.getAttribute("aria-label")));
     await choose("Off");
     expect(gilt()).not.toHaveAttribute("data-step");
-    const reset = await screen.findByRole("button", { name: "Reset to baseline (2016-19)" });
+    const reset = await inOptions("button", "Reset to baseline (2016-19)");
     // The baseline is still the default, but shading is off: Reset is live
     expect(reset).toBeEnabled();
     fireEvent.click(reset);
     await settle();
     expect(gilt()).toHaveAttribute("data-step", "3");
-    // (the popover may close as the button, now disabled, drops focus)
-    if (!screen.queryByRole("button", { name: "Reset to baseline (2016-19)" })) {
-      fireEvent.click(screen.getByRole("button", { name: /^Options:/ }));
-      await settle();
-    }
-    expect(await screen.findByRole("button", { name: "Reset to baseline (2016-19)" })).toBeDisabled();
+    expect(await inOptions("button", "Reset to baseline (2016-19)")).toBeDisabled();
   });
 
   it("flags a row whose series is not updated on time, from the manifest", async () => {

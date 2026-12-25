@@ -35,10 +35,18 @@ async function openAbout() {
   await settle();
 }
 
+// Options closes itself a moment after a pick (ControlBar's PICK_CLOSE_MS), which
+// on a slow machine can be before the next step: open it again, as a reader would.
+async function inOptions(role, name) {
+  for (let i = 0; i < 3 && !screen.queryByRole(role, { name }); i += 1) {
+    fireEvent.click(screen.getByRole("button", { name: /^Options:/ }));
+    await settle();
+  }
+  return screen.getByRole(role, { name });
+}
+
 async function choose(name) {
-  if (!screen.queryByRole("radio", { name })) fireEvent.click(screen.getByRole("button", { name: /^Options:/ }));
-  await settle();
-  fireEvent.click(screen.getByRole("radio", { name }));
+  fireEvent.click(await inOptions("radio", name));
   await settle();
 }
 
