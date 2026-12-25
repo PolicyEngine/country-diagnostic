@@ -16,7 +16,7 @@ import localFont from 'next/font/local';
 import SiteFooter from '@/components/SiteFooter';
 import { SITE_HEADER_STYLES } from '@/utils/siteNav';
 import Script from 'next/script';
-import { GA_INIT_SCRIPT, GA_MEASUREMENT_ID } from '@/utils/analytics';
+import { GA_MEASUREMENT_ID, gaInitScript } from '@/utils/analytics';
 import { COUNTRIES, ENABLED_COUNTRIES } from '@/countries';
 import { CountryProvider } from '@/utils/country';
 
@@ -105,7 +105,7 @@ export default async function RootLayout({
           <>
             <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`} strategy="afterInteractive" />
             <Script id="google-analytics" strategy="afterInteractive">
-              {GA_INIT_SCRIPT}
+              {gaInitScript(config.code)}
             </Script>
           </>
         )}

@@ -1,19 +1,18 @@
 import { useEffect, useState } from "react";
 import { PanelLeftOpen } from "lucide-react";
 import mark from "@/assets/policyengine-white-square.svg";
+import { useCountry } from "../utils/country";
 import "./HomeButton.css";
-
-/** Where the band's mark leads: PolicyEngine's UK home page */
-export const POLICYENGINE_HOME = "https://policyengine.org/uk";
 
 /**
  * PolicyEngine's mark, left of the band's title: a link to PolicyEngine's
- * home page, in the same tab, as the site header's logo is. The way to
+ * home page for the open country, in the same tab, as the site header's logo is. The way to
  * the dashboard's overview is the About tab (EdgeAboutTab) and its drawer.
  */
 export default function TitleMark() {
+  const { home } = useCountry();
   return (
-    <a href={POLICYENGINE_HOME} className="title-mark-link" aria-label="PolicyEngine home">
+    <a href={home} className="title-mark-link" aria-label="PolicyEngine home">
       <Mark className="title-mark" hidden />
     </a>
   );

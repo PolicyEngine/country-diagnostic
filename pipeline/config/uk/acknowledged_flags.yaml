@@ -7,4 +7,20 @@
 #   period: "2026-10"
 #   checked_by: vahid-ahmadi
 #   note: "Real: debt interest has been 5-6.5 SD above its 2016-19 average all year"
-[]
+#
+# Give a revision's `detail` ("old -> new") too, so a later change to the same
+# month is checked again. Only revisions larger than the series' usual move
+# between periods are flagged (build.py needs_review).
+# ONS public sector finances, November 2026 (released 22 December 2026)
+- series: debt_interest
+  kind: revision
+  period: "2026-01"
+  detail: "1502.0 -> 2750.0"
+  checked_by: Claude for Vahid, 25 Dec 2026
+  note: "Matches ONS NMFX, PUSF, released 22 December 2026. The two months' changes offset each other."
+- series: debt_interest
+  kind: revision
+  period: "2026-02"
+  detail: "12959.0 -> 11707.0"
+  checked_by: Claude for Vahid, 25 Dec 2026
+  note: "Matches ONS NMFX, PUSF, released 22 December 2026. The two months' changes offset each other."

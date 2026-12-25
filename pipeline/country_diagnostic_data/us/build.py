@@ -28,10 +28,13 @@ from ..build import (
     content_hash,
     data_through,
     heat_row,
+    is_acknowledged,
+    needs_review,
     read_json,
     series_payload,
     soft_flags,
     staleness,
+    typical_change,
     write_if_changed,
 )
 from ..fetch import Fetched
@@ -364,6 +367,7 @@ def build_series(
             ]
             if new_periods:
                 report.new_observations[s.id] = new_periods
+            typical = typical_change(list(old.values()))
             for o in obs:
                 a = old.get(o["period"])
                 b = o["value"]
@@ -379,12 +383,7 @@ def build_series(
                     or periods.months_between(o["period"], through) <= 3
                 ):
                     continue
-                big = (
-                    abs(b - a) > 0.3
-                    if s.unit == "percent"
-                    else (a != 0 and abs(b / a - 1) > 0.01)
-                )
-                if big:
+                if needs_review(a, b, s.unit, typical):
                     report.flags.append(
                         {
                             "series": s.id,
@@ -849,11 +848,6 @@ def build_manifest(
 
     ack = load_acknowledged()
 
-    def is_ack(f):
-        return any(
-            all(a.get(k) == f.get(k) for k in ("series", "kind", "period")) for a in ack
-        )
-
     sources = []
     for s in registry.series:
         p = payloads.get(s.id)
@@ -887,7 +881,7 @@ def build_manifest(
         },
         "policyengine": policyengine_versions(),
         "sources": sources,
-        "flags": [dict(f, acknowledged=is_ack(f)) for f in report.flags],
+        "flags": [dict(f, acknowledged=is_acknowledged(f, ack)) for f in report.flags],
         "vintages": vintages,
         "households": {
             "status": (read_json(out_dir / "households.json") or {}).get(

@@ -139,6 +139,34 @@ def add_working_days(d: date, n: int) -> date:
     return d
 
 
+def typical_change(values: list[float | None]) -> float:
+    """The median size of a series' move from one period to the next."""
+    known = [v for v in values if v is not None]
+    moves = [abs(b - a) for a, b in zip(known, known[1:], strict=False)]
+    return statistics.median(moves) if moves else 0.0
+
+
+def needs_review(old: float, new: float, unit: str, typical: float) -> bool:
+    """Whether a revision to an older period stops the refresh until a person
+    has checked it: it must be large for its unit (over 0.3 points, or over 1%)
+    and larger than the series' usual move between periods. Statistics offices
+    revise monthly borrowing and activity indexes at every release, and 1% of
+    a value near zero is nothing; a wrong unit or a wrong series passes both."""
+    size = abs(new - old)
+    large = size > 0.3 if unit == "percent" else old != 0 and abs(new / old - 1) > 0.01
+    return large and size > typical
+
+
+def is_acknowledged(flag: dict, entries: list[dict]) -> bool:
+    """An entry covers a flag of the same series, kind and period and, where
+    the entry gives a ``detail`` ("old -> new"), only that very change."""
+    return any(
+        all(e.get(k) == flag.get(k) for k in ("series", "kind", "period"))
+        and e.get("detail") in (None, flag.get("detail"))
+        for e in entries
+    )
+
+
 def staleness(
     s: Series, through: str | None, release: dict, previous: dict | None, today: date
 ) -> tuple[str, str | None]:
@@ -162,7 +190,9 @@ def staleness(
         )
     if previous:
         prev_next = (previous.get("release") or {}).get("next_release")
-        if prev_next and previous.get("data_through") == through:
+        # a second estimate or a set of accounts comes out without a new period
+        published = prev_next and (release.get("last_release") or "") >= prev_next
+        if prev_next and not published and previous.get("data_through") == through:
             due = add_working_days(date.fromisoformat(prev_next), 2)
             if today > due:
                 return "stale", f"no new observation since the release due {prev_next}"
@@ -422,7 +452,7 @@ def build_series(
             ]
             if new_periods:
                 report.new_observations[s.id] = new_periods
-            cutoff_q = through
+            typical = typical_change(list(old.values()))
             for o in obs:
                 if (
                     o["period"] not in old
@@ -439,11 +469,7 @@ def build_series(
                 if periods.months_between(o["period"], through) <= 3:
                     continue
                 a, b = old[o["period"]], o["value"]
-                if s.unit == "percent":
-                    big = abs(b - a) > 0.3
-                else:
-                    big = a != 0 and abs(b / a - 1) > 0.01
-                if big:
+                if needs_review(a, b, s.unit, typical):
                     report.flags.append(
                         {
                             "series": s.id,
@@ -452,7 +478,6 @@ def build_series(
                             "detail": f"{a} -> {b}",
                         }
                     )
-            del cutoff_q
         f = fetched.get(s.id)
         if s.source.get("aggregate") == "month_last":
             fresh = f is not None and f.status == "ok" and f.extra
@@ -1650,13 +1675,9 @@ def build_manifest(
 
     acknowledged = load_acknowledged()
 
-    def is_ack(f):
-        return any(
-            all(a.get(k) == f.get(k) for k in ("series", "kind", "period"))
-            for a in acknowledged
-        )
-
-    flags = [dict(f, acknowledged=is_ack(f)) for f in report.flags]
+    flags = [
+        dict(f, acknowledged=is_acknowledged(f, acknowledged)) for f in report.flags
+    ]
     sources = []
     for s in registry.series:
         p = payloads.get(s.id)

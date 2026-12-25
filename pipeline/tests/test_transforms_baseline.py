@@ -123,7 +123,37 @@ def test_staleness_with_a_frozen_clock():
         build.staleness(s, "2026-10", release, previous, date(2026, 12, 21))[0]
         == "stale"
     )
+    # a release that came out with no new period (GDP's second estimate) is not late
+    second = {"last_release": "2026-12-16", "next_release": "2027-01-20"}
+    assert (
+        build.staleness(s, "2026-10", second, previous, date(2026, 12, 21))[0] == "ok"
+    )
     # per-frequency limit: a monthly series more than 100 days old
     assert (
         build.staleness(s, "2026-06", release, None, date(2026, 12, 14))[0] == "stale"
     )
+
+
+def test_only_revisions_larger_than_usual_moves_need_review():
+    # the Chicago Fed index: 0.33 -> 0.32 is 3%, but nothing on its scale
+    activity = build.typical_change([0.33, 0.22, 0.11, 0.0, -0.11])
+    assert not build.needs_review(0.33, 0.32, "index", activity)
+    # borrowing moves by billions from month to month
+    borrowing = build.typical_change([12000.0, 15500.0, 12200.0, 9000.0])
+    assert not build.needs_review(12827.0, 10618.0, "gbp_m", borrowing)
+    # a wrong unit, and a revision bigger than any usual move, still stop it
+    assert build.needs_review(12827.0, 12.827, "gbp_m", borrowing)
+    assert build.needs_review(12959.0, 8000.0, "gbp_m", borrowing)
+    # an index level that hardly moves: 1.4% is far more than a usual month
+    assert build.needs_review(144.9, 147.0, "index", 0.4)
+    # percentages keep their own limit of 0.3 points
+    assert not build.needs_review(4.7, 4.9, "percent", 0.1)
+    assert build.needs_review(4.7, 5.2, "percent", 0.1)
+
+
+def test_an_acknowledgement_with_a_detail_covers_only_that_change():
+    flag = {"series": "x", "kind": "revision", "period": "2026-01", "detail": "1 -> 2"}
+    entry = {"series": "x", "kind": "revision", "period": "2026-01"}
+    assert build.is_acknowledged(flag, [entry])
+    assert build.is_acknowledged(flag, [entry | {"detail": "1 -> 2"}])
+    assert not build.is_acknowledged(flag, [entry | {"detail": "1 -> 3"}])

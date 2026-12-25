@@ -5,7 +5,7 @@
  * in a production build only; in tests and `next dev` every call here does
  * nothing.
  *
- * Every event, the page view included, carries `tool_name` (TOOL_NAME), as
+ * Every event, the page view included, carries `tool_name` (toolName), as
  * every PolicyEngine tool's does: Teamverse's Tools performance report
  * groups the property's events by it, so without it the dashboard's visits
  * and actions don't show there.
@@ -22,26 +22,29 @@
 
 export const GA_MEASUREMENT_ID = "G-2YHG89FY0N";
 
-/** The dashboard's name in the property's tool_name dimension. */
-export const TOOL_NAME = "uk-economy-tracker";
+/** A country's tracker in the property's tool_name dimension ("us-economy-tracker"). */
+export const toolName = (code) => `${code}-economy-tracker`;
+
+/** The open page's tracker, from its address; the UK's elsewhere (tests). */
+const openTool = () => toolName(/^\/economy-tracker\/(uk|us)(?=\/|$)/.exec(window.location.pathname)?.[1] ?? "uk");
 
 /** The inline script that starts gtag once its library has loaded. */
-export const GA_INIT_SCRIPT = [
+export const gaInitScript = (code) => [
   "window.dataLayer = window.dataLayer || [];",
   "function gtag(){dataLayer.push(arguments);}",
   "window.gtag = gtag;",
   "gtag('js', new Date());",
-  `gtag('config', '${GA_MEASUREMENT_ID}', { tool_name: '${TOOL_NAME}' });`,
+  `gtag('config', '${GA_MEASUREMENT_ID}', { tool_name: '${toolName(code)}' });`,
 ].join("\n");
 
 /** Send one event, if gtag is on the page. */
 export function trackEvent(name, params) {
   if (typeof window !== "undefined" && typeof window.gtag === "function") {
-    window.gtag("event", name, { ...params, tool_name: TOOL_NAME });
+    window.gtag("event", name, { ...params, tool_name: openTool() });
   }
 }
 
-const RESEARCH_PATH = /\/uk\/research\/([a-z0-9-]+)/;
+const RESEARCH_PATH = /\/(?:uk|us)\/research\/([a-z0-9-]+)/;
 
 /** The event, if any, a click on this link sends. */
 export function linkEvent(link) {

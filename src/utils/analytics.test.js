@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { GA_INIT_SCRIPT, GA_MEASUREMENT_ID, TOOL_NAME, linkEvent, trackEngagement, trackEvent, trackLinkClicks } from "./analytics";
+import { GA_MEASUREMENT_ID, gaInitScript, linkEvent, trackEngagement, trackEvent, trackLinkClicks } from "./analytics";
 
 afterEach(() => {
   delete window.gtag;
@@ -16,8 +16,9 @@ const link = (html) => {
 describe("analytics", () => {
   it("configures policyengine.org's GA property, with the page view tagged as this tool", () => {
     expect(GA_MEASUREMENT_ID).toBe("G-2YHG89FY0N");
-    expect(TOOL_NAME).toBe("uk-economy-tracker");
-    expect(GA_INIT_SCRIPT).toContain(`gtag('config', '${GA_MEASUREMENT_ID}', { tool_name: '${TOOL_NAME}' })`);
+    for (const code of ["uk", "us"]) {
+      expect(gaInitScript(code)).toContain(`gtag('config', '${GA_MEASUREMENT_ID}', { tool_name: '${code}-economy-tracker' })`);
+    }
   });
 
   it("sends nothing, and does not throw, without gtag on the page", () => {
@@ -28,6 +29,14 @@ describe("analytics", () => {
     window.gtag = vi.fn();
     trackEvent("view_opened", { view: "prices" });
     expect(window.gtag).toHaveBeenCalledWith("event", "view_opened", { view: "prices", tool_name: "uk-economy-tracker" });
+  });
+
+  it("tags the US page's events as the US tracker's", () => {
+    window.gtag = vi.fn();
+    window.history.replaceState(null, "", "/economy-tracker/us?tab=prices");
+    trackEvent("view_opened", { view: "prices" });
+    window.history.replaceState(null, "", "/");
+    expect(window.gtag).toHaveBeenCalledWith("event", "view_opened", { view: "prices", tool_name: "us-economy-tracker" });
   });
 
   it("names a download by its file, and a post by its slug and where its link sits", () => {
