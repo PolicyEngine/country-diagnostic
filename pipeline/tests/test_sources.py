@@ -44,6 +44,38 @@ class FakeFetcher:
         return self.pages[url.split("uri=")[-1]]
 
 
+def test_gdp_comes_from_the_dataset_ons_released_last():
+    """PN2 keeps the first estimate after QNA has published the revised one."""
+
+    def page(dataset, released, value):
+        return {
+            "description": {
+                "cdid": "IHYQ",
+                "datasetId": dataset,
+                "releaseDate": f"{released}T00:00:00.000Z",
+            },
+            "quarters": [{"date": "2026 Q3", "value": value, "year": "2026"}],
+        }
+
+    folder = "/economy/timeseries/ihyq"
+    source = {
+        "series_id": "IHYQ",
+        "dataset": "PN2",
+        "uri": f"{folder}/pn2",
+        "also_datasets": ["QNA"],
+    }
+    first = page("PN2", "2026-11-12", "0.7")
+    accounts = page("QNA", "2026-12-22", "0.6")
+    pages = {f"{folder}/pn2": first, f"{folder}/qna": accounts}
+    assert ons.fetch_latest(FakeFetcher(pages), source) is accounts
+    # the next quarter's first estimate takes over again
+    pages[f"{folder}/pn2"] = page("PN2", "2027-02-12", "0.6")
+    assert ons.fetch_latest(FakeFetcher(pages), source) is pages[f"{folder}/pn2"]
+    # without other datasets, the pinned one only
+    del source["also_datasets"]
+    assert ons.fetch_latest(FakeFetcher({f"{folder}/pn2": first}), source) is first
+
+
 def _snapshot(months):
     names = {"OCT": "October", "NOV": "November", "DEC": "December"}
     return {

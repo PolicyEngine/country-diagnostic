@@ -1294,7 +1294,7 @@ def build_gdp_level_vintages(
             "period": p,
             "value": _r(x, 3),
             "index": _r(x / base * 100, 3),
-            "source": "ONS ABMI (PN2), £ million / 1,000",
+            "source": "ONS ABMI, £ million / 1,000",
         }
         for p, x in sorted(levels.items())
     ]

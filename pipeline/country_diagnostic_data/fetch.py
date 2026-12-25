@@ -56,10 +56,7 @@ def fetch_all(
     for s in by_kind.get("ons", []):
 
         def one(s=s):
-            data = ons.fetch_timeseries(fetcher, s.source["uri"])
-            ons.check_pin(
-                data, s.source["series_id"], s.source["dataset"], s.source["uri"]
-            )
+            data = ons.fetch_latest(fetcher, s.source)
             out[s.id] = Fetched(
                 observations=ons.parse_timeseries(data, s.frequency),
                 release=ons.release_info(data),

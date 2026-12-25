@@ -117,6 +117,27 @@ def fetch_timeseries(fetcher: Fetcher, uri: str) -> dict:
         return fetcher.get_json(WEBSITE + uri + "/data")
 
 
+def fetch_latest(fetcher: Fetcher, source: dict) -> dict:
+    """The series from its pinned dataset or, if ONS released it later there,
+    from one of ``also_datasets``.
+
+    ONS publishes quarterly GDP in two datasets: PN2 with the first estimate,
+    then QNA with the full accounts some six weeks later. Each keeps its own
+    figures until its next release, so the current ones are in whichever came
+    out last. If another dataset can't be read the fetch fails, rather than
+    show a superseded figure as the current one.
+    """
+    uris = [(source["dataset"], source["uri"])]
+    folder = source["uri"].rsplit("/", 1)[0]
+    uris += [(d, f"{folder}/{d.lower()}") for d in source.get("also_datasets") or []]
+    found = []
+    for dataset, uri in uris:
+        data = fetch_timeseries(fetcher, uri)
+        check_pin(data, source["series_id"], dataset, uri)
+        found.append(data)
+    return max(found, key=lambda d: release_info(d)["last_release"] or "")
+
+
 def first_published(
     fetcher: Fetcher,
     uri: str,
