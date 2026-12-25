@@ -1,14 +1,15 @@
 {
- "today": "2026-12-21",
- "from": "2026-11-30",
- "to": "2027-02-04",
+ "today": "2026-12-25",
+ "from": "2026-12-04",
+ "to": "2027-02-08",
  "timezone": "America/New_York",
  "source_status": {
   "bls": "ok",
   "census": "ok",
   "bea": "ok",
   "fomc": "ok",
-  "treasury": "ok"
+  "treasury": "ok",
+  "bea_note": "BEA's schedule page lists only the current year; next year's dates appear when BEA posts them."
  },
  "hand_entered": [
   {
@@ -63,33 +64,6 @@
   }
  ],
  "releases": [
-  {
-   "date": "2026-12-01",
-   "time": "10:00",
-   "label": "Job Openings and Labor Turnover Survey",
-   "title": "Job Openings and Labor Turnover Survey: October 2026",
-   "publisher": "BLS",
-   "tabs": [
-    "jobs"
-   ],
-   "series": [
-    "openings",
-    "openings_rate",
-    "quits_rate",
-    "layoffs_rate",
-    "v_u",
-    "hires_rate",
-    "separations_rate",
-    "private_openings_rate"
-   ],
-   "provisional": false,
-   "source": "https://www.bls.gov/schedule/news_release/jolts.htm",
-   "id": "bls-job-openings-and-labor-turnover-survey-2026-12-01",
-   "alert_after_hours": 24,
-   "status": "in_dashboard",
-   "reflected_at": "2026-12-18T08:15:19Z",
-   "reflected_by": "openings: data changed after the release (2026-12-18T08:15:19Z)"
-  },
   {
    "date": "2026-12-04",
    "time": "08:30",
@@ -402,9 +376,9 @@
    "source": "https://www.bea.gov/news/schedule/full",
    "id": "bea-gross-domestic-product-2026-12-23",
    "alert_after_hours": 24,
-   "status": "upcoming",
-   "reflected_at": null,
-   "reflected_by": null
+   "status": "in_dashboard",
+   "reflected_at": "2026-12-25T22:59:05Z",
+   "reflected_by": "gdp_level: data changed after the release (2026-12-25T22:59:05Z)"
   },
   {
    "date": "2026-12-23",
@@ -450,9 +424,9 @@
    "source": "https://www.bea.gov/news/schedule/full",
    "id": "bea-personal-income-and-outlays-2026-12-23",
    "alert_after_hours": 24,
-   "status": "upcoming",
-   "reflected_at": null,
-   "reflected_by": null
+   "status": "in_dashboard",
+   "reflected_at": "2026-12-25T22:59:05Z",
+   "reflected_by": "pce_price: data changed after the release (2026-12-25T22:59:05Z)"
   },
   {
    "date": "2027-01-05",
@@ -909,8 +883,86 @@
    "status": "upcoming",
    "reflected_at": null,
    "reflected_by": null
+  },
+  {
+   "date": "2027-02-05",
+   "time": "08:30",
+   "label": "Employment Situation",
+   "title": "Employment Situation: January 2027",
+   "publisher": "BLS",
+   "tabs": [
+    "jobs",
+    "pay"
+   ],
+   "series": [
+    "payrolls",
+    "epop_prime",
+    "unemp_rate",
+    "u6",
+    "unemp_youth",
+    "unemp_black",
+    "lt_unemp_share",
+    "unemp_level",
+    "lfpr",
+    "lfpr_prime",
+    "pter",
+    "ahe",
+    "ahe_pns",
+    "epop",
+    "epop_prime_men",
+    "epop_prime_women",
+    "hh_employment",
+    "full_time",
+    "avg_hours",
+    "mfg_hours",
+    "agg_hours",
+    "unemp_prime",
+    "u1",
+    "u2",
+    "u4",
+    "u5",
+    "unemp_men",
+    "unemp_women",
+    "unemp_white",
+    "unemp_hispanic",
+    "unemp_asian",
+    "unemp_teen",
+    "unemp_less_hs",
+    "unemp_hs",
+    "unemp_some_college",
+    "unemp_bachelor",
+    "unemp_mean_weeks",
+    "unemp_median_weeks",
+    "job_losers_share",
+    "job_leavers_share",
+    "reentrants_share",
+    "new_entrants_share",
+    "want_job",
+    "discouraged",
+    "awe",
+    "awe_pns",
+    "ahe_06",
+    "ahe_08",
+    "ahe_10",
+    "ahe_20",
+    "ahe_30",
+    "ahe_40",
+    "ahe_50",
+    "ahe_55",
+    "ahe_60",
+    "ahe_65",
+    "ahe_70",
+    "ahe_80"
+   ],
+   "provisional": false,
+   "source": "https://www.bls.gov/schedule/news_release/empsit.htm",
+   "id": "bls-employment-situation-2027-02-05",
+   "alert_after_hours": 24,
+   "status": "upcoming",
+   "reflected_at": null,
+   "reflected_by": null
   }
  ],
- "content_hash": "sha256:65bb3382e12a807c16326c2a48a93c9343f5b499012ca5582a6d56f5d6b4cec3",
- "generated_at": "2026-12-21T11:44:31Z"
+ "content_hash": "sha256:2d80840e3b06221074fbad6fc14e420afa0403204a0b39a2d11ade509b078e9f",
+ "generated_at": "2026-12-25T22:59:05Z"
 }

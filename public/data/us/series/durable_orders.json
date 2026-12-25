@@ -2107,7 +2107,12 @@
   },
   {
    "period": "2026-10",
-   "value": 346848.0,
+   "value": 346253.0,
+   "label": null
+  },
+  {
+   "period": "2026-11",
+   "value": 340567.0,
    "label": null
   }
  ],
@@ -3758,16 +3763,20 @@
   },
   {
    "period": "2026-10",
-   "value": 2.3538
+   "value": 2.2948
+  },
+  {
+   "period": "2026-11",
+   "value": 1.8919
   }
  ],
- "data_through": "2026-10",
- "data_through_label": "October 2026",
- "status": "failed",
- "status_note": "FetchError: HTTP 403 for https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGORDER",
+ "data_through": "2026-11",
+ "data_through_label": "November 2026",
+ "status": "ok",
+ "status_note": null,
  "notes": [
   "Nominal dollars"
  ],
- "content_hash": "sha256:333f4da33518f4ae78042adfb29058fd87629add11aab39dcd019326ac62dc3a",
- "fetched_at": "2026-12-18T09:11:18Z"
+ "content_hash": "sha256:a5f0166ffa644893a3eb640eb4dcc9daaf1f0c4dfe271c4bee115fa1e1ff5145",
+ "fetched_at": "2026-12-25T22:59:05Z"
 }
