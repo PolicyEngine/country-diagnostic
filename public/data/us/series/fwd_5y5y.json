@@ -13,7 +13,7 @@
   "publisher": "PolicyEngine from Federal Reserve H.15",
   "dataset": "H.15",
   "series_id": "from breakeven_5y and breakeven_10y",
-  "url": "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H15&filetype=zip",
+  "url": "https://www.federalreserve.gov/releases/h15/data/FRB_h15_xml.zip",
   "licence": "Federal Reserve Board data, public domain",
   "method": "((1 + b10)^10 / (1 + b5)^5)^(1/5) - 1, with b5 and b10 the monthly-average breakevens (as FRED's T5YIFR, which uses daily yields)"
  },
@@ -2617,6 +2617,6 @@
  "status": "ok",
  "status_note": null,
  "notes": [],
- "content_hash": "sha256:042cccffd2f8f847f14273ce7e36bd98681a787690c2615447a31fc371de0fbd",
+ "content_hash": "sha256:0341afa8ae35ed2d92f1c712d734eeef273e335ce5c1734b670a69f5bf26e56a",
  "fetched_at": "2026-12-18T09:11:18Z"
 }
