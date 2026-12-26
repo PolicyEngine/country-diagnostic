@@ -163,6 +163,16 @@ def test_fed_sdmx_zip_drops_missing():
     ]
 
 
+def test_fed_files_come_from_the_release_pages():
+    """The Data Download Program's packages go on 31 March 2027."""
+    sources = [s.source for s in us_registry.load().series]
+    fed_sources = [s for s in sources if s["kind"] == "fed"]
+    assert fed_sources
+    for s in fed_sources:
+        assert s["url"] == fed.url(s["rel"])
+    assert not [s for s in sources if "datadownload" in (s.get("url") or "")]
+
+
 def test_nyfed_effr_target_range():
     data = {
         "refRates": [

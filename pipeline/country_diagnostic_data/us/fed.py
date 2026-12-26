@@ -1,10 +1,14 @@
-"""Federal Reserve Board Data Download Program: one zip of SDMX XML per
-release (H.15, H.8, G.17, G.19, CHGDEL), keyless.
+"""Federal Reserve Board statistical releases: one zip of SDMX XML per
+release (H.15, H.8, G.17, G.19, CHGDEL), keyless, from the release's own page.
+
+The Board removes the same packages from its Data Download Program on
+31 March 2027 and that page on 1 July 2027, and says the XML files stay on the
+release pages. Every series the tracker uses was identical in the two files on
+26 December 2026. The Board also lists the FRED id of each series
+(federalreserve.gov/data/data-download-fred-information.htm).
 
 The XML is streamed and only the wanted series are kept. Observations with
-status ``ND`` or value ``-9999`` (no data) are dropped. The Board says the
-preformatted packages retire on 31 March 2027 and the page on 1 July 2027
-(the H.15 file header, 17 December 2026): PLAN-US.md risks.
+status ``ND`` or value ``-9999`` (no data) are dropped.
 """
 
 from __future__ import annotations
@@ -13,7 +17,18 @@ import io
 import xml.etree.ElementTree as ET
 import zipfile
 
-URL = "https://www.federalreserve.gov/datadownload/Output.aspx?rel={rel}&filetype=zip"
+BASE = "https://www.federalreserve.gov/releases/"
+FILES = {
+    "G17": "g17/data/FRB_g17_xml.zip",
+    "G19": "g19/data/FRB_g19_xml.zip",
+    "H8": "h8/data/FRB_h8_xml.zip",
+    "H15": "h15/data/FRB_h15_xml.zip",
+    "CHGDEL": "chargeoff/data/FRB_CHGDEL_xml.zip",
+}
+
+
+def url(rel: str) -> str:
+    return BASE + FILES[rel]
 
 
 def _period(time_period: str, frequency: str) -> str:
@@ -69,5 +84,5 @@ def parse_zip(raw: bytes, rel: str, wanted: dict[str, str]) -> dict[str, list[di
 
 
 def fetch(fetcher, rel: str, wanted: dict[str, str]) -> dict[str, list[dict]]:
-    raw = fetcher.get_bytes(URL.format(rel=rel), max_age=6 * 3600)
+    raw = fetcher.get_bytes(url(rel), max_age=6 * 3600)
     return parse_zip(raw, rel, wanted)
