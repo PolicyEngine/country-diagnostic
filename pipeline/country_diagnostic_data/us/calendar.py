@@ -10,8 +10,9 @@ Sources, each parsed on every run (a failing source is reported in
 - Census: the economic indicator calendar list view; each row's hidden id
   ``AYYYYMMDDHHMM`` encodes the date and time.
 - BEA: the full schedule page. It gives month and day but no year and shows
-  only the current year, so its rows are dated in the current year and the
-  next year's releases appear once BEA posts them.
+  only the current year, so its rows are dated in the current year. BEA's
+  file of release dates (``release_dates.json``) has the dates after those,
+  next year's included.
 - FOMC: the meeting calendar; the statement comes at 2:00 pm on the
   meeting's last day, and meetings marked * carry projections.
 - Hand-entered: ``pipeline/config/us/release_dates.yaml`` (SSA, IRS, USDA,
@@ -62,6 +63,7 @@ CENSUS_RELEASES = {
 KEYED = {"retail_sales"}  # needs CENSUS_API_KEY
 
 BEA_PAGE = "https://www.bea.gov/news/schedule/full"
+BEA_DATES = "https://apps.bea.gov/API/signup/release_dates.json"
 BEA_RELEASES = [
     {"match": "Personal Income and Outlays", "label": "Personal income and outlays", "tabs": ["prices", "pay", "growth"], "series": ["pce_price", "core_pce", "rdpi_pc", "saving_rate", "real_pce"]},
     {"match": "GDP", "label": "Gross domestic product", "tabs": ["growth"], "series": ["gdp_saar", "gdp_level", "gdi_real", "gdp_pc", "nonres_inv", "res_inv", "ngdp"]},
@@ -208,6 +210,32 @@ def parse_bea(text: str, year: int) -> list[dict]:
                 BEA_PAGE,
             )
         )
+    return out
+
+
+def parse_bea_dates(data: dict, after: str) -> list[dict]:
+    """The releases dated later than ``after`` (ISO) in BEA's file of dates:
+    ``{release name: {"release_dates": [UTC timestamps]}}``."""
+    out = []
+    for name, entry in data.items():
+        spec = next((b for b in BEA_RELEASES if name == b["match"]), None)
+        if spec is None:
+            continue
+        for stamp in entry.get("release_dates") or []:
+            when = datetime.fromisoformat(stamp).astimezone(ET)
+            if when.date().isoformat() > after:
+                out.append(
+                    _release(
+                        "BEA",
+                        spec["label"],
+                        name,
+                        when.date().isoformat(),
+                        when.strftime("%H:%M"),
+                        spec["tabs"],
+                        spec["series"],
+                        BEA_PAGE,
+                    )
+                )
     return out
 
 
@@ -402,6 +430,14 @@ def build_calendar(fetcher, today: date, previous: dict | None = None) -> dict:
         "bea",
         lambda: parse_bea(fetcher.get_text(BEA_PAGE, max_age=24 * 3600), today.year),
     )
+    # past the page's last date (or all of them, when the page gave none)
+    listed = max((r["date"] for r in releases if r["publisher"] == "BEA"), default="")
+    take(
+        "bea_dates",
+        lambda: parse_bea_dates(
+            fetcher.get_json(BEA_DATES, max_age=24 * 3600), after=listed
+        ),
+    )
     take("fomc", lambda: parse_fomc(fetcher.get_text(FOMC_PAGE, max_age=24 * 3600)))
     take("treasury", lambda: treasury_mts(start, end))
     hand, hand_notes = hand_entered()
@@ -413,6 +449,7 @@ def build_calendar(fetcher, today: date, previous: dict | None = None) -> dict:
                 "bls": "BLS",
                 "census": "Census Bureau",
                 "bea": "BEA",
+                "bea_dates": "BEA",
                 "fomc": "Federal Reserve",
                 "treasury": "Treasury",
             }[name]
@@ -445,9 +482,7 @@ def build_calendar(fetcher, today: date, previous: dict | None = None) -> dict:
         r["publisher"] == "BEA" and r["date"] > today.isoformat()
         for r in unique.values()
     ):
-        status["bea_note"] = (
-            "BEA's schedule page lists only the current year; next year's dates appear when BEA posts them."
-        )
+        status["bea_note"] = "BEA has posted no release dates in the weeks shown."
     return {
         "today": today.isoformat(),
         "from": start.isoformat(),

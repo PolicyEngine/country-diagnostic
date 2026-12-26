@@ -236,6 +236,25 @@ def test_bea_breakdowns_and_last_years_page_are_left_out():
     assert calendar.parse_bea(page, 2027) == []
 
 
+def test_bea_dates_file_adds_the_dates_after_the_page():
+    data = {
+        "Gross Domestic Product": {
+            "release_dates": ["2026-12-23T13:30:00+00:00", "2027-01-28T13:30:00+00:00"]
+        },
+        "Personal Income and Outlays": {"release_dates": ["2027-03-31T12:30:00+00:00"]},
+        "Gross Domestic Product by County": {
+            "release_dates": ["2027-12-01T13:30:00+00:00"]
+        },
+        "Arts and Cultural Production Satellite Account": {"release_dates": []},
+    }
+    got = calendar.parse_bea_dates(data, after="2026-12-23")
+    # 8:30 in Washington, in winter and summer time alike
+    assert [(r["label"], r["date"], r["time"]) for r in got] == [
+        ("Gross domestic product", "2027-01-28", "08:30"),
+        ("Personal income and outlays", "2027-03-31", "08:30"),
+    ]
+
+
 def test_retail_sales_never_alerts_without_a_census_key(monkeypatch):
     class Offline:
         def get_text(self, url, max_age=None):

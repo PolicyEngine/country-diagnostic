@@ -258,15 +258,21 @@ jobs:
 
       - name: Stale data sources
         if: always()
+        env:
+          JOB_STATUS: ${{ job.status }}
         run: |
           [ -s "$RUNNER_TEMP/summary.json" ] || exit 0
           stale=$(jq -r '.stale_sources | to_entries | map("- `\(.key)`: \(.value)") | join("\n")' "$RUNNER_TEMP/summary.json")
-          [ -n "$stale" ] || exit 0
           title="Stale data sources"
           if [ "$COUNTRY" = us ]; then title="US stale data sources"; fi
-          body=$(printf 'Sources not updated when expected (run %s):\n\n%s\n' "$RUN_URL" "$stale")
           issue=$(gh issue list --state open --search "in:title \"$title\"" --json number,title --jq "map(select(.title == \"$title\"))[0].number")
-          if [ -z "$issue" ]; then gh issue create --title "$title" --body "$body"; else gh issue comment "$issue" --body "$body"; fi
+          if [ -n "$stale" ]; then
+            body=$(printf 'Sources not updated when expected (run %s):\n\n%s\n' "$RUN_URL" "$stale")
+            if [ -z "$issue" ]; then gh issue create --title "$title" --body "$body"; else gh issue comment "$issue" --body "$body"; fi
+          elif [ -n "$issue" ] && [ "$JOB_STATUS" = success ]; then
+            # not after a failed step: its summary may be incomplete
+            gh issue close "$issue" --comment "Every source is up to date again (run $RUN_URL)."
+          fi
 
       - name: Data refresh blocked
         if: failure() || steps.checks.outputs.blocked == 'true'

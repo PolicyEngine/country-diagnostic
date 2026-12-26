@@ -23,6 +23,13 @@ EXCLUDED_NOTE = (
     "with citation, not under the Open Government Licence, and redistribution is an "
     "open question (PLAN.md)."
 )
+# The page's red (worse) and blue (better) follow this; blank where no
+# direction has been set, or neither is clearly better
+BETTER_WHEN = {"higher": "Higher", "lower": "Lower"}
+BETTER_WHEN_NOTE = (
+    "'better_when' says which direction the page shows as better (blue rather than red). "
+    "It is blank where neither is clearly better or no direction has been set."
+)
 
 
 def _rows(registry: Registry, payloads: dict):
@@ -52,6 +59,7 @@ def _rows(registry: Registry, payloads: dict):
                 src.get("licence") or "",
                 p["data_through"] or "",
                 p["status"],
+                BETTER_WHEN.get(s.good, ""),
             ]
         )
         for o in p["observations"]:
@@ -83,6 +91,7 @@ META_HEADER = [
     "licence",
     "data_through",
     "status",
+    "better_when",
 ]
 OBS_HEADER = ["series", "period", "publisher_label", "value", "first_published"]
 
@@ -122,6 +131,7 @@ def xlsx_bytes(registry: Registry, payloads: dict) -> bytes:
         [
             "Each publisher's own period label is kept in 'publisher_label' (e.g. ONS dates a Labour Force Survey quarter by its middle month)."
         ],
+        [BETTER_WHEN_NOTE],
         [EXCLUDED_NOTE],
         [
             "Licences: see the 'licence' column. ONS, HMRC, MHCLG, HM Land Registry, Insolvency Service and OBR data: Open Government Licence v3.0. Bank of England data: Bank of England terms of use."
@@ -164,6 +174,8 @@ def csv_zip_bytes(registry: Registry, payloads: dict) -> bytes:
                 "README.txt",
                 (
                     "UK economy tracker: all data (PolicyEngine).\n"
+                    + BETTER_WHEN_NOTE
+                    + "\n"
                     + EXCLUDED_NOTE
                     + "\n"
                 ).encode(),

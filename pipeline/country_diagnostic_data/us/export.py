@@ -13,6 +13,7 @@ from openpyxl import Workbook
 from openpyxl.styles import Font
 
 from ..export import (
+    BETTER_WHEN_NOTE,
     FIXED_ZIP_TIME,
     META_HEADER,
     OBS_HEADER,
@@ -35,6 +36,7 @@ README = [
     [
         "Values as published by each source, before the transform the page applies (see 'series')."
     ],
+    [BETTER_WHEN_NOTE],
     [EXCLUDED_NOTE],
     [
         "Licences: see the 'licence' column. BLS, BEA, Census Bureau, FHFA and Federal Reserve Board data are "
@@ -85,6 +87,8 @@ def csv_zip_bytes(registry: USRegistry, payloads: dict) -> bytes:
                 "README.txt",
                 (
                     "US economy tracker: all data (PolicyEngine).\n"
+                    + BETTER_WHEN_NOTE
+                    + "\n"
                     + EXCLUDED_NOTE
                     + "\n"
                 ).encode(),

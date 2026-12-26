@@ -514,6 +514,14 @@
   margin-top: 10px;
 }
 
+/* Four narrow cards: both links stay on one line in every card */
+@media (min-width: 901px) and (max-width: 1140px) {
+  .dial-history {
+    gap: 4px;
+    padding: 4px 5px;
+  }
+}
+
 @media (max-width: 900px) {
   .dial-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

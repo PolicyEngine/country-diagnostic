@@ -43,6 +43,19 @@ def test_downloads_are_reproducible():
     )
 
 
+def test_downloads_say_which_direction_is_better():
+    r = registry.load()
+    payloads = {
+        s.id: read_json(PUBLIC_DATA / "series" / f"{s.id}.json") for s in r.series
+    }
+    meta, _ = export._rows(r, payloads)
+    column = export.META_HEADER.index("better_when")
+    better = {row[0]: row[column] for row in meta}
+    assert better["cpi"] == "Lower"
+    assert better["gdp_qoq"] == "Higher"
+    assert better["gilt_2y"] == ""  # neutral: neither is clearly better
+
+
 def test_stale_today_fails_a_data_pr_and_warns_on_a_code_pr():
     """Six months on, sources are stale while their files still say ok: a
     data-refresh PR fails, a code PR only warns (a late source never blocks
