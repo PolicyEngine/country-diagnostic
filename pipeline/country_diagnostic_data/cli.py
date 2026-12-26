@@ -4,6 +4,7 @@ fetch       download every source into the local cache and print a status table
 build       fetch (cache allowing) and write public/data
 validate    the CI checks: schema, sanity-bounds, stale-data, data-only
 households  benefit uprating and triple lock (needs the 'households' extra)
+reviews     the hand-kept dates and amounts due a check, and CBO's repos
 """
 
 from __future__ import annotations
@@ -162,6 +163,26 @@ def cmd_refresh_commit(args) -> int:
     return 0
 
 
+def cmd_reviews(args) -> int:
+    """Print what is due a check by hand. With --body, also write it to a file
+    for the issue; $GITHUB_OUTPUT gets needed=true|false."""
+    import os
+
+    from . import reviews
+
+    result = reviews.review(_today(args.today))
+    text = reviews.markdown(result)
+    print(text, end="")
+    if args.body:
+        with open(args.body, "w") as f:
+            f.write(text)
+    out = os.environ.get("GITHUB_OUTPUT")
+    if out:
+        with open(out, "a") as f:
+            f.write(f"needed={'true' if result.needed else 'false'}\n")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="country-diagnostic-data")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -219,6 +240,10 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--today")
     p.add_argument("--offline", action="store_true")
     p.set_defaults(fn=cmd_households)
+    p = sub.add_parser("reviews")
+    p.add_argument("--today", help="override today's date (YYYY-MM-DD)")
+    p.add_argument("--body", help="write the issue's text here (review-due workflow)")
+    p.set_defaults(fn=cmd_reviews)
     from .us.cli import register as register_us
 
     register_us(sub)
