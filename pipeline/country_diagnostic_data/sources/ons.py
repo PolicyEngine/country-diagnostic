@@ -138,6 +138,16 @@ def fetch_latest(fetcher: Fetcher, source: dict) -> dict:
     return max(found, key=lambda d: release_info(d)["last_release"] or "")
 
 
+def released_in(data: dict, source: dict) -> dict | None:
+    """``{dataset, url}`` when ``fetch_latest`` could have picked another
+    dataset than the pinned one, so the page links to the figures it shows."""
+    if not source.get("also_datasets"):
+        return None
+    dataset = data["description"]["datasetId"].upper()
+    folder = source["uri"].rsplit("/", 1)[0]
+    return {"dataset": dataset, "url": f"{API}{folder}/{dataset.lower()}"}
+
+
 def first_published(
     fetcher: Fetcher,
     uri: str,

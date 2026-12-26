@@ -68,6 +68,11 @@ def test_gdp_comes_from_the_dataset_ons_released_last():
     accounts = page("QNA", "2026-12-22", "0.6")
     pages = {f"{folder}/pn2": first, f"{folder}/qna": accounts}
     assert ons.fetch_latest(FakeFetcher(pages), source) is accounts
+    # and the page links to the dataset the figure came from
+    assert ons.released_in(accounts, source) == {
+        "dataset": "QNA",
+        "url": f"{ons.API}{folder}/qna",
+    }
     # the next quarter's first estimate takes over again
     pages[f"{folder}/pn2"] = page("PN2", "2027-02-12", "0.6")
     assert ons.fetch_latest(FakeFetcher(pages), source) is pages[f"{folder}/pn2"]

@@ -47,7 +47,7 @@ const PE_SOURCE = (hh) => ({
   label: `PolicyEngine UK${hh?.policyengine?.policyengine_uk ? ` ${hh.policyengine.policyengine_uk}` : ""}, household simulation`,
   href: "https://policyengine.org/uk",
 });
-const DWP_RATES = { label: "DWP, benefit and pension rates", href: "https://www.gov.uk/government/collections/benefit-and-pension-rates" };
+const DWP_RATES = { label: "DWP, benefit and pension rates", href: "https://www.gov.uk/government/publications/benefit-and-pension-rates-2027-to-2028" };
 
 /** Read households.json; a card for each part, or its waiting state. */
 function useHouseholds() {

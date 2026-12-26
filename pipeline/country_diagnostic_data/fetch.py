@@ -61,6 +61,7 @@ def fetch_all(
                 observations=ons.parse_timeseries(data, s.frequency),
                 release=ons.release_info(data),
                 raw=data,
+                extra={"released_in": ons.released_in(data, s.source)},
             )
 
         guarded([s.id], one)

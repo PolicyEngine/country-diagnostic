@@ -230,6 +230,7 @@ def series_payload(
     source_file: str | None,
     gdp_monthly: dict | None,
     extra_notes: list[str],
+    released_in: dict | None = None,
 ) -> dict:
     tr = (
         transforms.apply(s.transform, obs, s.frequency, gdp_monthly)
@@ -252,6 +253,9 @@ def series_payload(
         k: s.source.get(k)
         for k in ("publisher", "dataset", "series_id", "url", "licence")
     }
+    if released_in:
+        # the dataset the figures came from (ons.fetch_latest), not the pinned one
+        src.update(released_in)
     if source_file:
         src["file"] = source_file
     if s.source.get("method"):
@@ -318,12 +322,19 @@ def build_series(
                 "file": f.source_file,
                 "status": "ok",
                 "error": None,
+                "released_in": f.extra.get("released_in"),
             }
         elif prev is not None:
             raw[s.id] = [dict(o) for o in prev["observations"]]
             meta[s.id] = {
                 "release": prev.get("release") or {},
                 "file": (prev.get("source") or {}).get("file"),
+                "released_in": {
+                    k: prev["source"][k]
+                    for k in ("dataset", "url")
+                    if s.source.get("also_datasets")
+                    and (prev.get("source") or {}).get(k)
+                },
                 "status": "failed",
                 "error": f.error if f else "not fetched this run",
             }
@@ -439,7 +450,15 @@ def build_series(
                 s, through, m["release"], previous.get(s.id), today
             )
         payload = series_payload(
-            s, obs, m["release"], status, note, m["file"], gdp_monthly, notes
+            s,
+            obs,
+            m["release"],
+            status,
+            note,
+            m["file"],
+            gdp_monthly,
+            notes,
+            m.get("released_in"),
         )
         # new observations and revisions against the committed file
         prev = previous.get(s.id)
