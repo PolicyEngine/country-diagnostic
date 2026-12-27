@@ -29,6 +29,10 @@ export const FRAME_WIDTH = 1200;
 // The plot is scaled to fill the frame's width, a half-width card's plot
 // as much as a full-width one's, unless that makes it taller than this
 export const MAX_PLOT_HEIGHT = 1000;
+// ... and unless that height would shrink it to less than this share of its
+// size on the page (a long table: five years of months), which is too small
+// to read: it is then drawn at its page size, as tall as it needs
+export const MIN_PLOT_SCALE = 0.5;
 const PAD = 32;
 const TITLE_SIZE = 24;
 const SUBTITLE_SIZE = 15;
@@ -245,11 +249,15 @@ async function logoDataUrl(href) {
 /**
  * How much the plot is scaled: to the frame's inner width, whatever the
  * card's width on the page, unless that makes it taller than
- * MAX_PLOT_HEIGHT; the aspect ratio is kept.
+ * MAX_PLOT_HEIGHT; the aspect ratio is kept. A plot so long that the
+ * height would take it below MIN_PLOT_SCALE keeps its page size instead (or
+ * the frame's width, if narrower).
  */
 export function plotScale(built, inner = FRAME_WIDTH - PAD * 2) {
   if (!(built?.width > 0) || !(built?.height > 0)) return 1;
-  return Math.min(inner / built.width, MAX_PLOT_HEIGHT / built.height);
+  const fill = inner / built.width;
+  const capped = MAX_PLOT_HEIGHT / built.height;
+  return Math.min(fill, capped < MIN_PLOT_SCALE ? 1 : capped);
 }
 
 /**
