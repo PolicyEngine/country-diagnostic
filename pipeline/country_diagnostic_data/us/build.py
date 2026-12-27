@@ -710,13 +710,18 @@ def build_dials(
             ]
         if s.dial == "growth":
             shown = (held.get(s.dial) or {}).get("references", [])
-            mark = gdpnow.reference(
-                nowcast,
-                next((r for r in shown if r["kind"] == gdpnow.KIND), None),
-                last["period"],
-                calendar,
-                datetime.fromisoformat(now.replace("Z", "+00:00")),
-            )
+            try:
+                mark = gdpnow.reference(
+                    nowcast,
+                    next((r for r in shown if r["kind"] == gdpnow.KIND), None),
+                    last["period"],
+                    calendar,
+                    datetime.fromisoformat(now.replace("Z", "+00:00")),
+                )
+            except (KeyError, TypeError, ValueError) as error:
+                # one mark is never worth holding the update back for
+                print(f"NOTE GDPNow mark left out: {type(error).__name__}: {error}")
+                mark = None
             refs += [mark] if mark else []
         secondary = None
         if spec["secondary"] and spec["secondary"] in payloads:
