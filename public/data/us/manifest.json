@@ -255,28 +255,6 @@
    "in_downloads": true
   },
   {
-   "id": "umich_1y",
-   "label": "Expected inflation, next 12 months (median, University of Michigan)",
-   "publisher": "University of Michigan Surveys of Consumers",
-   "last_release": null,
-   "next_release": null,
-   "data_through": "2026-12",
-   "status": "ok",
-   "error": null,
-   "in_downloads": false
-  },
-  {
-   "id": "umich_5y",
-   "label": "Expected inflation, 5 to 10 years (median, University of Michigan)",
-   "publisher": "University of Michigan Surveys of Consumers",
-   "last_release": null,
-   "next_release": null,
-   "data_through": "2026-12",
-   "status": "ok",
-   "error": null,
-   "in_downloads": false
-  },
-  {
    "id": "sce_1y",
    "label": "Expected inflation, 1 year ahead (median, New York Fed SCE)",
    "publisher": "Federal Reserve Bank of New York",
@@ -990,28 +968,6 @@
    "status": "ok",
    "error": null,
    "in_downloads": true
-  },
-  {
-   "id": "mort_30y",
-   "label": "30-year fixed mortgage rate (monthly average of the weekly survey), change on a year earlier",
-   "publisher": "Freddie Mac",
-   "last_release": null,
-   "next_release": null,
-   "data_through": "2026-11",
-   "status": "ok",
-   "error": null,
-   "in_downloads": false
-  },
-  {
-   "id": "mort_15y",
-   "label": "15-year fixed mortgage rate (monthly average of the weekly survey)",
-   "publisher": "Freddie Mac",
-   "last_release": null,
-   "next_release": null,
-   "data_through": "2026-11",
-   "status": "ok",
-   "error": null,
-   "in_downloads": false
   },
   {
    "id": "mort_delinq",
@@ -2587,39 +2543,6 @@
    "in_downloads": false
   },
   {
-   "id": "umich_sentiment",
-   "label": "Index of consumer sentiment (University of Michigan, 1966 = 100)",
-   "publisher": "University of Michigan Surveys of Consumers",
-   "last_release": null,
-   "next_release": null,
-   "data_through": "2026-12",
-   "status": "ok",
-   "error": null,
-   "in_downloads": false
-  },
-  {
-   "id": "umich_current",
-   "label": "Index of current economic conditions (University of Michigan)",
-   "publisher": "University of Michigan Surveys of Consumers",
-   "last_release": null,
-   "next_release": null,
-   "data_through": "2026-12",
-   "status": "ok",
-   "error": null,
-   "in_downloads": false
-  },
-  {
-   "id": "umich_expectations",
-   "label": "Index of consumer expectations (University of Michigan)",
-   "publisher": "University of Michigan Surveys of Consumers",
-   "last_release": null,
-   "next_release": null,
-   "data_through": "2026-12",
-   "status": "ok",
-   "error": null,
-   "in_downloads": false
-  },
-  {
    "id": "gscpi",
    "label": "Global Supply Chain Pressure Index (New York Fed; standard deviations from its average)",
    "publisher": "Federal Reserve Bank of New York",
@@ -2792,6 +2715,34 @@
   {
    "plan_id": "ssa_cpiw_q3",
    "reason": "Households input: computed by us/households.py from CPI-W"
+  },
+  {
+   "plan_id": "umich_1y",
+   "reason": "Licence: the University of Michigan's data agreement (data.sca.isr.umich.edu/agreement.php) needs a licence to show its data on a website or dashboard"
+  },
+  {
+   "plan_id": "umich_5y",
+   "reason": "Licence: the University of Michigan's data agreement (data.sca.isr.umich.edu/agreement.php) needs a licence to show its data on a website or dashboard"
+  },
+  {
+   "plan_id": "umich_sentiment",
+   "reason": "Licence: the University of Michigan's data agreement (data.sca.isr.umich.edu/agreement.php) needs a licence to show its data on a website or dashboard"
+  },
+  {
+   "plan_id": "umich_current",
+   "reason": "Licence: the University of Michigan's data agreement (data.sca.isr.umich.edu/agreement.php) needs a licence to show its data on a website or dashboard"
+  },
+  {
+   "plan_id": "umich_expectations",
+   "reason": "Licence: the University of Michigan's data agreement (data.sca.isr.umich.edu/agreement.php) needs a licence to show its data on a website or dashboard"
+  },
+  {
+   "plan_id": "mort_30y",
+   "reason": "Licence: Freddie Mac's site terms (freddiemac.com/terms) do not allow its data to be republished, or collected automatically, without written consent"
+  },
+  {
+   "plan_id": "mort_15y",
+   "reason": "Licence: Freddie Mac's site terms (freddiemac.com/terms) do not allow its data to be republished, or collected automatically, without written consent"
   },
   {
    "plan_id": "fpg",
