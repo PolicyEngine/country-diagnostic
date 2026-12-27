@@ -90,9 +90,10 @@ def first_annual_growth(
     """[{period, value, published}]: each year's growth in the first
     publication that has its fourth quarter, to one decimal as ONS states it.
 
-    A year is left out, not approximated, if that publication is the
-    database's first, lacks one of the eight quarters, or is not dated in the
-    first half of the next year.
+    Years already in the database's first column are left out: when they
+    were first published is not known. Any other year whose first publication
+    lacks one of the eight quarters, or is not dated in the first half of the
+    next year, is an error, so a mistyped label is seen, not a year dropped.
     """
     seen = set(columns[0]["values"]) if columns else set()
     out = []
@@ -107,7 +108,10 @@ def first_annual_growth(
             published = column["published"] or ""
             in_time = f"{year + 1}-01" <= published <= f"{year + 1}-06"
             if growth is None or not in_time:
-                continue
+                raise FetchError(
+                    f"GDP real-time database: no first estimate for {year} in the "
+                    f"publication dated {published or 'with an unreadable label'}"
+                )
             # + 0.0: 2012 was -0.03%, which ONS gave as 0.0%, not -0.0%
             value = round(growth, 1) + 0.0
             out.append({"period": str(year), "value": value, "published": published})

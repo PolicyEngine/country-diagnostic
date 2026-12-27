@@ -63,14 +63,21 @@ def test_growth_is_from_the_first_publication_with_the_fourth_quarter():
     assert str(rows[0]["value"]) == "0.0"  # -0.025% is 0.0, never -0.0
 
 
-def test_a_year_without_its_own_first_publication_is_left_out():
+def test_years_published_before_the_database_began_are_left_out():
     # the database's first column holds years published before it began
     assert [r["period"] for r in rt.first_annual_growth(COLUMNS[1:])] == ["2013"]
-    # a column dated in the wrong year, or missing a quarter, gives no figure
-    wrong_date = [COLUMNS[0], dict(COLUMNS[1], published="2003-01")]
-    assert rt.first_annual_growth(wrong_date) == []
+
+
+@pytest.mark.parametrize("published", [None, "2003-01", "2013-09"])
+def test_a_first_estimate_with_a_wrong_date_is_an_error_not_a_gap(published):
+    with pytest.raises(FetchError, match="no first estimate for 2012"):
+        rt.first_annual_growth([COLUMNS[0], dict(COLUMNS[1], published=published)])
+
+
+def test_a_first_estimate_missing_a_quarter_is_an_error():
     gap = {k: v for k, v in COLUMNS[1]["values"].items() if k != "2011-Q2"}
-    assert rt.first_annual_growth([COLUMNS[0], dict(COLUMNS[1], values=gap)]) == []
+    with pytest.raises(FetchError, match="no first estimate for 2012"):
+        rt.first_annual_growth([COLUMNS[0], dict(COLUMNS[1], values=gap)])
 
 
 def test_columns_are_read_across_the_sheets(monkeypatch):
@@ -97,7 +104,8 @@ def test_columns_are_read_across_the_sheets(monkeypatch):
 
 def test_committed_first_estimates_match_what_ons_announced():
     """The annual growth ONS stated in each year's first quarterly GDP bulletin
-    (25 January 2013, 27 January 2015, then February 2021 and 2023 to 2026)."""
+    (27 January 2015, then February 2021 and 2023 to 2026), and for 2012 as
+    the press quoted the 25 January 2013 release: "flat"."""
     data = build.read_json(PUBLIC_DATA / "vintages" / "gdp.json")
     first = {o["period"]: o["value"] for o in data["outturn_first_release"]}
     announced = {
