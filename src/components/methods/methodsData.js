@@ -294,6 +294,21 @@ const LEFT_OUT = {
   r_cpi_e: { name: "Consumer prices for older Americans (R-CPI-E)", tag: "Planned", reason: "A research index from BLS, not added yet." },
   atl_wgt: { name: "Atlanta Fed Wage Growth Tracker", tag: "Planned", reason: "The Atlanta Fed's data file could not be found at its published address." },
   gdpnow: { name: "Atlanta Fed GDPNow", tag: "Planned", reason: "An estimate of GDP before it is published, not an official figure." },
+  umich_1y: {
+    name: "University of Michigan expected inflation (1 year; 5 to 10 years)",
+    tag: "Needs permission",
+    reason: "The University of Michigan asks for a licence before its data is shown on a website or dashboard.",
+  },
+  umich_sentiment: {
+    name: "University of Michigan consumer sentiment, current conditions and expectations",
+    tag: "Needs permission",
+    reason: "The University of Michigan asks for a licence before its data is shown on a website or dashboard.",
+  },
+  mort_30y: {
+    name: "Freddie Mac 30-year and 15-year mortgage rates",
+    tag: "Needs permission",
+    reason: "Freddie Mac's terms do not allow its data to be republished without its written consent.",
+  },
   cbo_econ_history: {
     name: "CBO economic projections before February 2024",
     tag: "Planned",

@@ -21,7 +21,7 @@ export const US_VIEWS = [
       { title: "Inflation: CPI-U and PCE", icon: "percent", line: "Each index's change on a year earlier, with the Federal Reserve's 2% goal.", kind: "series", series: ["cpi", "pce_price", "core_cpi", "core_pce"], transform: "as_file", name: "CPI-U inflation", target: { value: 2, label: "2% goal (applies to PCE)" }, subtitle: "12-month changes. The FOMC's 2% goal is defined on PCE inflation, not CPI-U." },
       { title: "Inflation in food, energy, shelter, services and goods", icon: "cart", line: "Food at home, energy, shelter, and services and goods excluding food and energy.", kind: "series", series: ["cpi_food_home", "cpi_energy", "cpi_shelter", "cpi_services_less_energy", "cpi_core_goods"], transform: "as_file", name: "Food-at-home inflation", subtitle: "Each component's own 12-month change, not its contribution to the headline rate." },
       { title: "Inflation by price index and region", icon: "users", line: "CPI-W, chained CPI-U and the four Census regions, latest month.", kind: "groups", series: ["cpi", "cpi_w", "c_cpi_u", "cpi_northeast", "cpi_midwest", "cpi_south", "cpi_west"], labels: { cpi: "CPI-U", c_cpi_u: "Chained CPI-U", cpi_northeast: "Northeast" }, base: "cpi", sections: [{ key: "index", label: "Price index", icon: "scale", series: ["cpi", "cpi_w", "c_cpi_u"] }, { key: "region", label: "Census region", icon: "map", series: ["cpi_northeast", "cpi_midwest", "cpi_south", "cpi_west"] }], transform: "as_file", subtitle: "12-month changes, latest month. CPI-W sets the Social Security COLA; chained CPI-U the IRS's tax amounts." },
-      { title: "Expected inflation: households and markets", icon: "telescope", line: "Households (Michigan, New York Fed) and markets (5-year breakeven).", kind: "series", series: ["umich_1y", "umich_5y", "sce_1y", "sce_3y", "breakeven_5y"], name: "Expected inflation a year ahead", subtitle: "Medians of each survey; the breakeven is the gap between Treasury and TIPS yields." },
+      { title: "Expected inflation: households and markets", icon: "telescope", line: "Households (New York Fed) and markets (5-year breakeven).", kind: "series", series: ["sce_1y", "sce_3y", "breakeven_5y"], name: "Expected inflation a year ahead", subtitle: "Medians of the New York Fed's survey; the breakeven is the gap between Treasury and TIPS yields." },
       { title: "CPI-U inflation: past forecasts and what happened", icon: "telescope", line: "Each CBO projection against the outturn, with professional forecasters as an option.", kind: "vintages", variable: "cpi", measure: "CPI-U inflation", forecasters: ["cbo", "spf"] },
       { title: "PCE inflation: past forecasts and what happened", icon: "telescope", line: "Each CBO projection against the outturn, with professional forecasters as an option.", kind: "vintages", variable: "pce", measure: "PCE inflation", forecasters: ["cbo", "spf"] },
     ],
@@ -70,7 +70,7 @@ export const US_VIEWS = [
     heatMap: ["Rates", "Mortgages", "Credit", "Housing"],
     cards: [
       { title: "Gap between 10-year and 2-year Treasury yields", icon: "percent", line: "10-year and 2-year Treasury yields and the federal funds rate, and the gap between the two yields.", kind: "yield_gap", series: ["fed_funds", "tsy_2y", "tsy_10y"], recessions: true, how: "Each rate is the monthly average of its daily values (Federal Reserve H.15).", caveat: "The heat map scores these rates on their change on a year earlier." },
-      { title: "Mortgage rates", icon: "key", line: "30-year and 15-year fixed rates, and mortgage delinquencies.", kind: "series", series: ["mort_30y", "mort_15y"], name: "The 30-year fixed mortgage rate", extra: ["mort_delinq"], extraLabel: "Delinquencies", mainLabel: "Rates", subtitle: "Freddie Mac's weekly survey, averaged by month." },
+      { title: "Mortgage delinquencies", icon: "key", line: "Delinquency rate on home loans at all commercial banks.", kind: "series", series: ["mort_delinq"], name: "The mortgage delinquency rate", subtitle: "Residential real estate loans. Quarterly, seasonally adjusted (Federal Reserve)." },
       { title: "House prices and rents", icon: "house", line: "FHFA purchase-only index and CPI rent, change on a year earlier.", kind: "series", series: ["hpi", "cpi_rent"], transform: "as_file", name: "House price inflation", subtitle: "Change on a year earlier. House prices are revised for several months after first release." },
       { title: "Consumer credit and bank lending", icon: "handCoins", line: "Change on a year earlier, with the credit card interest rate.", kind: "series", series: ["consumer_credit", "bank_loans"], transform: "as_file", name: "Consumer credit growth", extra: ["cc_rate"], extraLabel: "Card rate", mainLabel: "Growth", subtitle: "Federal Reserve G.19 and H.8, seasonally adjusted." },
     ],
@@ -206,7 +206,7 @@ export const US = {
     jobs: ["unemp_rate", "payrolls", "openings"],
     pay: ["ahe", "real_ahe"],
     growth: ["gdp_saar", "real_pce"],
-    money_housing: ["fed_funds", "mort_30y", "hpi"],
+    money_housing: ["fed_funds", "hpi"],
   },
   siteNav: US_SITE_NAV,
   footerLinks: [

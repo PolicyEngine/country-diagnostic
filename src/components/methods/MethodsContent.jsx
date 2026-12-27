@@ -81,9 +81,9 @@ const SHOWS_ICONS = { pce: ChartColumn, floor: Ruler, shutdown: CalendarOff };
 // Each baseline window's icon: the default, the one-year-longer window, the decade
 const WINDOW_ICONS = { "2015-19": CalendarRange, "2010-19": History };
 
-/** A left-out series' icon, by its reason: planned, a paid licence or no history. */
+/** A left-out series' icon, by its reason: planned, a licence or permission, or no history. */
 export function leftOutIcon(tag) {
-  if (/licen[cs]e/i.test(tag ?? "")) return KeyRound;
+  if (/licen[cs]e|permission/i.test(tag ?? "")) return KeyRound;
   if (/^No history/i.test(tag ?? "")) return ArchiveX;
   return Hourglass;
 }

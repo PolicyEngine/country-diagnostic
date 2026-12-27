@@ -1,6 +1,6 @@
 """Keyless files from the regional Federal Reserve Banks, the Census Bureau's
-construction history, the Survey of Professional Forecasters, the
-University of Michigan and policyuncertainty.com.
+construction history, the Survey of Professional Forecasters and
+policyuncertainty.com.
 
 Each parser takes the file's rows (or text) and returns monthly or quarterly
 observations, oldest first. Units are as published unless the docstring
@@ -41,10 +41,6 @@ CLEV_IE = "https://www.clevelandfed.org/-/media/files/webcharts/inflationexpecta
 GSCPI = "https://www.newyorkfed.org/medialibrary/research/interactives/gscpi/downloads/gscpi_data.xlsx"
 MBOS = "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/Historical-Data/Diffusion-Indexes/bos_dif.csv"
 EPU = "https://www.policyuncertainty.com/media/US_Policy_Uncertainty_Data.xlsx"
-UMICH_FILES = {
-    "sentiment": "https://www.sca.isr.umich.edu/files/tbmics.csv",
-    "components": "https://www.sca.isr.umich.edu/files/tbmiccice.csv",
-}
 MONTH_ABBR = [m[:3] for m in MONTH_NAMES]
 
 
@@ -176,22 +172,6 @@ def parse_nrc(rows: list[list], column: int = 1) -> list[dict]:
     return _sorted(out)
 
 
-def parse_umich(text: str, column: str) -> list[dict]:
-    out = []
-    for r in csv.DictReader(io.StringIO(text)):
-        name = (r.get("Month") or "").strip()
-        v = _num(r.get(column))
-        if name in MONTH_NAMES and v is not None:
-            out.append(
-                {
-                    "period": f"{int(r['YYYY'])}-{MONTH_NAMES.index(name) + 1:02d}",
-                    "value": v,
-                    "label": None,
-                }
-            )
-    return _sorted(out)
-
-
 def parse_spf_long(rows: list[list], var: str) -> list[dict]:
     """One value per quarterly survey."""
     header = [str(h).strip() for h in rows[0]]
@@ -238,10 +218,6 @@ def fetch(fetcher, s) -> list[dict]:
             src.get("sheet", "Seasonally Adjusted"),
         )
         return parse_nrc(rows, int(src.get("column", 1)))
-    if which in UMICH_FILES:
-        return parse_umich(
-            fetcher.get_text(UMICH_FILES[which], max_age=age), src["column"]
-        )
     if which == "spf":
         from .spf import URL as SPF_URL
 

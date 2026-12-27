@@ -342,10 +342,6 @@ def build_series(
         notes.extend(meta[s.id].get("notes") or [])
         if s.extra.get("note"):
             notes.append(s.extra["note"])
-        if s.source["kind"] == "pmms":
-            notes.append(
-                "Monthly average of Freddie Mac's weekly survey; completed months only."
-            )
         m = meta[s.id]
         release = releases.get(s.id) or {"last_release": None, "next_release": None}
         through = data_through(obs, s.frequency)
