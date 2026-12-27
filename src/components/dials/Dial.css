@@ -275,6 +275,13 @@
   fill: var(--c-ink);
 }
 
+.dial-key-glyph.is-nowcast circle,
+.dial-tick.is-nowcast circle {
+  fill: var(--pe-surface);
+  stroke: var(--c-ink);
+  stroke-width: 1.4;
+}
+
 .dial-key-glyph.is-zero line {
   stroke: var(--pe-gray-500);
   stroke-width: 1.5;

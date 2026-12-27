@@ -118,6 +118,12 @@ function KeyGlyph({ kind }) {
           <circle cx="7" cy="3" r="2.2" />
         </>
       )}
+      {kind === "nowcast" && (
+        <>
+          <line x1="7" y1="13.5" x2="7" y2="5.8" />
+          <circle cx="7" cy="3.4" r="2.4" />
+        </>
+      )}
       {kind === "second" && <path d="M2,7 L12,2 L12,12 Z" />}
       {kind === "zero" && <line x1="7" y1="1" x2="7" y2="13" />}
     </svg>
@@ -126,10 +132,11 @@ function KeyGlyph({ kind }) {
 
 /**
  * The tiny key under a dial: only the marks it uses, each a glyph and a
- * word ("Target", "OBR forecast", "CBO projection", "CPI-U", "Zero"), so
+ * word ("Target", "OBR forecast", "CBO projection", "Atlanta Fed GDPNow, Q4",
+ * "CPI-U", "Zero"), so
  * the dial reads without hovering.
  *
- * @param {{items: Array<{kind: "target"|"forecast"|"second"|"zero", label: string}>}} props
+ * @param {{items: Array<{kind: "target"|"forecast"|"nowcast"|"second"|"zero", label: string}>}} props
  */
 export function DialKey({ items }) {
   if (!items.length) return null;
