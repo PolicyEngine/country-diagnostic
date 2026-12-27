@@ -540,6 +540,17 @@
      "period": "2026",
      "label": "CBO real potential GDP growth, 2026",
      "source": "CBO, February 2026 economic projections (US-CBO/cbo-data data/economic/economic_projections/calendar_2026-02.csv)"
+    },
+    {
+     "kind": "nowcast",
+     "value": 0.8,
+     "period": "2026-Q4",
+     "label": "Atlanta Fed GDPNow for Q4 2026 (model estimate, 23 Dec 2026)",
+     "source": "Federal Reserve Bank of Atlanta, GDPNow",
+     "url": "https://www.atlantafed.org/research-and-data/data/gdpnow",
+     "date": "2026-12-23",
+     "next_update": "2027-01-04",
+     "expires": "2027-01-13T05:00:00Z"
     }
    ],
    "sparkline": [
@@ -643,11 +654,11 @@
    "status": "ok",
    "how_it_works": {
     "definition": "Real GDP, quarter on quarter at an annual rate. BEA, series A191RL (NIPA Table 1.1.1, line 1).",
-    "references": "2016-19 average ± 1 standard deviation. CBO projection for 2026 (calendar-year growth). CBO real potential GDP growth, 2026.",
+    "references": "2016-19 average ± 1 standard deviation. CBO projection for 2026 (calendar-year growth). CBO real potential GDP growth, 2026. Atlanta Fed GDPNow for Q4 2026 (model estimate, 23 Dec 2026).",
     "source": "https://apps.bea.gov/national/Release/TXT/NipaDataQ.txt"
    }
   }
  ],
- "content_hash": "sha256:0b8eb1c78b5b75838e1f6e4d592a8a06d7a1ff3413afcf63a3712450e0323839",
- "generated_at": "2026-12-25T22:59:05Z"
+ "content_hash": "sha256:2ad8852cf2c6d1f5f820c7b6db88570dc73623ad8ca51548a12113e9a3466e3d",
+ "generated_at": "2026-12-27T09:20:47Z"
 }

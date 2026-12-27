@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import Dial, { changeBadge, dialCsv, dialPosition, referenceTexts, shortPeriod } from "./Dial";
 import DialStrip from "./DialStrip";
@@ -6,6 +6,8 @@ import { arcSegments, bandBaseline, windowBaseline, zChipText, zOf } from "./dia
 import { readDials } from "../../utils/dataContract";
 import { tileTone } from "../../utils/deviation";
 import { DIALS } from "../../utils/views";
+import { US_DIALS } from "../../countries/us";
+import { CountryProvider } from "../../utils/country";
 import { fixture, serveFixtures, stopServing } from "../../test/fixtureFetch";
 
 const dials = readDials(fixture("dials.json"));
@@ -271,5 +273,87 @@ describe("3-month window labels", () => {
     expect(windowLabel("2026-01", 1)).toBe("Dec-Feb 2026");
     expect(windowOffset({ period: "2026-10", period_name: "August to October 2026" })).toBe(0);
     expect(windowOffset({ period: "2026-10", period_name: "October 2026" })).toBeNull();
+  });
+});
+
+describe("the US Growth dial's GDPNow mark", () => {
+  const mark = {
+    kind: "nowcast",
+    value: 0.8,
+    period: "2026-Q4",
+    label: "Atlanta Fed GDPNow for Q4 2026 (model estimate, 23 Dec 2026)",
+    source: "Federal Reserve Bank of Atlanta, GDPNow",
+    url: "https://www.atlantafed.org/research-and-data/data/gdpnow",
+    date: "2026-12-23",
+    next_update: "2027-01-04",
+    expires: "2027-01-13T05:00:00Z",
+  };
+  const file = (nowcast) => [
+    {
+      id: "growth",
+      series: "gdp_saar",
+      label: "Real GDP, quarter on quarter at an annual rate",
+      good: "higher",
+      unit: "percent",
+      decimals: 1,
+      value: 4.3,
+      period: "2026-Q3",
+      period_name: "July to September 2026",
+      scale: { min: -4, max: 8 },
+      references: [
+        { kind: "baseline_band", value: 2.675, low: 1.6095, high: 3.7405, label: "2016-19 average ± 1 standard deviation", source: "x" },
+        { kind: "zero_line", value: 0, label: "Zero", source: null },
+        { kind: "cbo_projection", value: 2.36, period: "2026", label: "CBO projection for 2026 (calendar-year growth)", source: "CBO" },
+        ...(nowcast ? [nowcast] : []),
+      ],
+      sparkline: [],
+      how_it_works: {},
+    },
+  ];
+  const show = (nowcast) =>
+    render(
+      <CountryProvider country="us">
+        <Dial spec={US_DIALS.find((d) => d.key === "growth")} dial={readDials(file(nowcast)).growth} />
+      </CountryProvider>,
+    );
+
+  beforeEach(() => vi.spyOn(Date, "now").mockReturnValue(Date.parse("2026-12-27T12:00:00Z")));
+  afterEach(() => vi.restoreAllMocks());
+
+  it("is a ringed tick with its own words, and the needle stays the official figure", () => {
+    const { container } = show(mark);
+    expect(container.querySelectorAll(".dial-tick.is-nowcast")).toHaveLength(1);
+    expect(container.querySelector(".dial-value").textContent).toBe("4.3%");
+    expect(screen.getByText("GDPNow model estimate, Q4")).toBeTruthy();
+    expect(screen.getByRole("button", { name: `${mark.label}: 0.8%. Source: ${mark.source}` })).toBeTruthy();
+    expect(screen.getByRole("img", { name: /Growth: .* 4\.3% in July to September 2026.*GDPNow for Q4 2026 \(model estimate, 23 Dec 2026\): 0\.8%/ })).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "How it works" }));
+    expect(screen.getByText(/Longer tick with a ring/).textContent).toContain(mark.label);
+    expect(screen.getByText(/not an official forecast of the/)).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Federal Reserve Bank of Atlanta" }).getAttribute("href")).toBe(mark.url);
+  });
+
+  it("moves nothing else on the dial and stays out of its CSV", () => {
+    const parts = (c) => [".dial-needle", ".dial-segment", ".dial-chip", ".dial-scale", ".is-cbo_projection", ".is-zero_line"].flatMap((q) => [...c.querySelectorAll(q)].map((n) => n.outerHTML));
+    const without = show(null);
+    const before = parts(without.container);
+    expect(screen.queryByText(/GDPNow/)).toBeNull();
+    without.unmount();
+    expect(parts(show(mark).container)).toEqual(before);
+    expect(dialCsv({ dial: readDials(file(mark)).growth, title: "Growth", measure: "GDP", base: null, country: "us" })).not.toMatch(/GDPNow|Atlanta/);
+  });
+
+  it("goes when it expires, however old the file is", () => {
+    Date.now.mockReturnValue(Date.parse(mark.expires));
+    const { container } = show(mark);
+    expect(container.querySelector(".is-nowcast")).toBeNull();
+    expect(container.textContent).not.toContain("GDPNow");
+  });
+
+  it("beyond the scale is not drawn, and How it works says so", () => {
+    const { container } = show({ ...mark, value: -5.2 });
+    expect(container.querySelector(".is-nowcast")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "How it works" }));
+    expect(screen.getByText(/Off the scale, so not drawn/).textContent).toContain("5.2%");
   });
 });

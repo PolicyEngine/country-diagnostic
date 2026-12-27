@@ -98,6 +98,16 @@ export function dialSubtitle(template, dial) {
   return month ? template.replace("{month}", month) : template.replace(", 3 months to {month}", ", 3-month averages");
 }
 
+/** Whether a mark stands outside the arc (a forecast) or crosses it (the target, zero). */
+const outsideArc = (kind) => ["obr_forecast", "cbo_projection", "nowcast"].includes(kind);
+
+/** The radii a mark's tick runs between. */
+const tickSpan = (kind) => {
+  const edge = R + TRACK / 2;
+  if (!outsideArc(kind)) return [R - TRACK / 2 - 2, edge + 3];
+  return [edge, edge + (kind === "nowcast" ? 13 : 7)];
+};
+
 /** The references in words, one per mark, for the gauge's text equivalent. */
 export function referenceTexts(dial, fmt) {
   return (dial.references ?? [])
@@ -278,12 +288,17 @@ export default function Dial({ spec, dial, status = "ready" }) {
   // Which way is better (dials.json good): the arc and chip are blue on the better side, red on the worse
   const good = readGood(dial.good);
   const segments = arcSegments(scale, base, good);
-  const ticks = (dial.references ?? []).filter((r) => ["target", "obr_forecast", "cbo_projection", "zero_line"].includes(r.kind) && (r.value != null || r.kind === "zero_line"));
+  const ticks = (dial.references ?? []).filter((r) => ["target", "obr_forecast", "cbo_projection", "nowcast", "zero_line"].includes(r.kind) && (r.value != null || r.kind === "zero_line"));
   const target = ticks.find((r) => r.kind === "target");
   const obr = ticks.find((r) => r.kind === "obr_forecast");
   // The US dials' CBO projections (one or two: the measure, and potential
   // growth or the noncyclical rate), drawn as the OBR forecast is
   const cbo = ticks.filter((r) => r.kind === "cbo_projection");
+  // The US Growth dial's GDPNow: a model estimate for the quarter after the
+  // needle's, drawn as a longer tick with a ring so it is told apart from
+  // the needle and from CBO's dots, even at the same value
+  const nowcast = ticks.find((r) => r.kind === "nowcast");
+  const nowcastDrawn = nowcast != null && nowcast.value >= scale.min && nowcast.value <= scale.max;
   // The US Prices dial's second reading (CPI-U beside the PCE needle): a
   // hollow triangle outside the arc and a smaller line under the value
   const second = dial.secondary?.value != null ? dial.secondary : null;
@@ -313,14 +328,12 @@ export default function Dial({ spec, dial, status = "ready" }) {
     />
   );
   // Each mark's words for its tooltip (DialMarks): what it is, its value, its source
-  const RANK = { target: 0, obr_forecast: 1, cbo_projection: 1, zero_line: 3 };
+  const RANK = { target: 0, obr_forecast: 1, cbo_projection: 1, nowcast: 2, zero_line: 3 };
   const markOf = (ref) => {
     const v = ref.kind === "zero_line" ? 0 : ref.value;
     const at = (v - scale.min) / (scale.max - scale.min);
     if (at < 0 || at > 1) return null;
-    const outside = ref.kind === "obr_forecast" || ref.kind === "cbo_projection";
-    const inner = outside ? R + TRACK / 2 : R - TRACK / 2 - 2;
-    const outer = outside ? R + TRACK / 2 + 7 : R + TRACK / 2 + 3;
+    const [inner, outer] = tickSpan(ref.kind);
     const label =
       ref.kind === "target"
         ? `${country === "us" ? "Fed's" : "Bank of England's"} ${ref.label ?? `${fmt(v)} target`}`
@@ -375,6 +388,7 @@ export default function Dial({ spec, dial, status = "ready" }) {
     ...(target ? [{ kind: "target", label: "Target" }] : []),
     ...(obr ? [{ kind: "forecast", label: "OBR forecast" }] : []),
     ...(cbo.length ? [{ kind: "forecast", label: "CBO projection" }] : []),
+    ...(nowcastDrawn ? [{ kind: "nowcast", label: `GDPNow model estimate, ${nowcast.period.slice(-2)}` }] : []),
     ...(second ? [{ kind: "second", label: second.label }] : []),
     ...(ticks.some((r) => r.kind === "zero_line") ? [{ kind: "zero", label: "Zero" }] : []),
   ];
@@ -414,15 +428,13 @@ export default function Dial({ spec, dial, status = "ready" }) {
               const at = (v - scale.min) / (scale.max - scale.min);
               if (at < 0 || at > 1) return null;
               // The target crosses the arc; a forecast stands outside it with a dot
-              const outside = ref.kind === "obr_forecast" || ref.kind === "cbo_projection";
-              const inner = outside ? R + TRACK / 2 : R - TRACK / 2 - 2;
-              const outer = outside ? R + TRACK / 2 + 7 : R + TRACK / 2 + 3;
+              const [inner, outer] = tickSpan(ref.kind);
               const [x0, y0] = point(at, inner);
               const [x1, y1] = point(at, outer);
               return (
                 <g key={`${ref.kind}-${v}`} className={`dial-tick is-${ref.kind}`}>
                   <line x1={x0} y1={y0} x2={x1} y2={y1} />
-                  {outside && <circle cx={x1} cy={y1} r={2.2} />}
+                  {outsideArc(ref.kind) && <circle cx={x1} cy={y1} r={ref.kind === "nowcast" ? 2.8 : 2.2} />}
                 </g>
               );
             })}
@@ -524,6 +536,11 @@ export default function Dial({ spec, dial, status = "ready" }) {
                   Dark tick with a dot: {r.label}, {fmt(r.value)}.
                 </li>
               ))}
+              {nowcast && (
+                <li>
+                  {nowcastDrawn ? "Longer tick with a ring" : "Off the scale, so not drawn"}: {nowcast.label}, {fmt(nowcast.value)}.
+                </li>
+              )}
               {second && (
                 <li>
                   Hollow triangle: {second.label}, {fmt(second.value)} in {second.period_name ?? formatPeriod(second.period)} ({second.source}).
@@ -537,6 +554,16 @@ export default function Dial({ spec, dial, status = "ready" }) {
               )}
               {!target && <li>This measure has no official target.</li>}
             </ul>
+            {nowcast && (
+              <p>
+                GDPNow is the Atlanta Fed&apos;s model estimate of growth in a quarter whose official figure is not out yet. It is updated as new data come in, with no judgment added. It is not an official forecast of the
+                Atlanta Fed, its president, the Federal Reserve System or the FOMC. Source:{" "}
+                <a href={nowcast.url} target="_blank" rel="noreferrer">
+                  Federal Reserve Bank of Atlanta
+                </a>
+                .
+              </p>
+            )}
             {cardDates && (cardDates.through || cardDates.updated || cardDates.nextLong || cardDates.staleLines.length > 0) && (
               <dl className="dial-dates">
                 {cardDates.through && (

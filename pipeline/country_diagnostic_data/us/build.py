@@ -38,6 +38,7 @@ from ..build import (
     write_if_changed,
 )
 from ..fetch import Fetched
+from . import gdpnow
 from .paths import REPO_ROOT, US_ACKNOWLEDGED_FLAGS_FILE, US_DATA
 from .registry import USRegistry, in_downloads
 
@@ -622,6 +623,20 @@ def _reading(s, p: dict) -> list[dict]:
     ]
 
 
+def _without_nowcast(dials: list[dict]) -> list[dict]:
+    """The dials less GDPNow's mark and the sentence that names the marks."""
+    return [
+        dict(
+            d,
+            references=[r for r in d["references"] if r["kind"] != gdpnow.KIND],
+            how_it_works={
+                k: v for k, v in d["how_it_works"].items() if k != "references"
+            },
+        )
+        for d in dials
+    ]
+
+
 def build_dials(
     registry: USRegistry,
     payloads: dict,
@@ -629,6 +644,8 @@ def build_dials(
     out_dir: Path,
     now: str,
     report: Report,
+    nowcast: dict | None = None,
+    calendar: dict | None = None,
 ) -> None:
     dials = []
     held = {
@@ -705,6 +722,21 @@ def build_dials(
                 for r in (held.get(s.dial) or {}).get("references", [])
                 if r["kind"] == "cbo_projection" and r["period"] == year
             ]
+        if s.dial == "growth":
+            shown = (held.get(s.dial) or {}).get("references", [])
+            try:
+                mark = gdpnow.reference(
+                    nowcast,
+                    next((r for r in shown if r["kind"] == gdpnow.KIND), None),
+                    last["period"],
+                    calendar,
+                    datetime.fromisoformat(now.replace("Z", "+00:00")),
+                )
+            except (KeyError, TypeError, ValueError) as error:
+                # one mark is never worth holding the update back for
+                print(f"NOTE GDPNow mark left out: {type(error).__name__}: {error}")
+                mark = None
+            refs += [mark] if mark else []
         secondary = None
         if spec["secondary"] and spec["secondary"] in payloads:
             s2 = registry.get(spec["secondary"])
@@ -788,9 +820,13 @@ def build_dials(
         dials.append(dial)
     order = ["prices", "jobs", "pay", "growth"]
     dials.sort(key=lambda d: order.index(d["id"]))
-    write_if_changed(
-        out_dir / "dials.json", {"dials": dials}, report, {"generated_at": now}
-    )
+    path = out_dir / "dials.json"
+    before = (read_json(path) or {}).get("dials", [])
+    if write_if_changed(path, {"dials": dials}, report, {"generated_at": now}):
+        # GDPNow moves six or seven times a month. On its own it is saved but
+        # does not move the page's "data updated" day.
+        if _without_nowcast(before) == _without_nowcast(dials):
+            report.changed.remove(str(path.relative_to(REPO_ROOT)))
 
 
 # --- manifest and downloads -------------------------------------------------------------
@@ -1002,7 +1038,21 @@ def build_all(
                 "status": "failed",
                 "error": f"{type(error).__name__}: {error}",
             }
-    build_dials(registry, payloads, cbo, out_dir, now, report)
+    # GDPNow is one tick on the Growth dial: without it the tick already shown
+    # stays only while it is current (gdpnow.reference)
+    nowcast = None
+    if fetcher is not None:
+        try:
+            nowcast = gdpnow.fetch(fetcher, moment)
+        except Exception as error:  # noqa: BLE001
+            report.statuses["Atlanta Fed GDPNow"] = {
+                "status": "failed",
+                "error": f"{type(error).__name__}: {error}",
+            }
+    build_dials(
+        registry, payloads, cbo, out_dir, now, report, nowcast,
+        calendar if calendar is not None else read_json(out_dir / "calendar.json"),
+    )  # fmt: skip
     if calendar is not None:
         assign_status(
             calendar,

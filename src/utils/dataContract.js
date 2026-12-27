@@ -178,7 +178,7 @@ function withNotYet(groups, notYet) {
  * dials.json (plan.yaml schemas.dial): an array of dials, or { dials: [] }.
  * Each: id, series, value, period, label?, data_through, previous {value,
  * period, label?}, change_text, scale {min, max}, references [{kind,
- * value, low, high, label, source}], sparkline [{period, value}],
+ * value, low, high, label, source, expires?}], sparkline [{period, value}],
  * how_it_works {definition, references, source}. Keyed by id and series.
  */
 export function readDials(json) {
@@ -190,7 +190,8 @@ export function readDials(json) {
       ...d,
       value: num(d.value),
       previous: d.previous ? { ...d.previous, value: num(d.previous.value) } : null,
-      references: asArray(d.references),
+      // A mark with an end (GDPNow) goes when it passes, however old the file
+      references: asArray(d.references).filter((r) => !r?.expires || Date.now() < Date.parse(r.expires)),
       sparkline: asArray(d.sparkline).filter((p) => p && p.period != null).sort(byPeriod),
     };
     for (const key of [d.id, d.series, String(d.id ?? "").replace(/^dial-/, "")]) if (key) byKey[key] = dial;

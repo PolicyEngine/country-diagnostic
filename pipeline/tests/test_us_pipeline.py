@@ -35,6 +35,7 @@ def test_every_plan_source_is_a_series_excluded_or_public_finances():
         {s.plan_id for s in r.series}
         | {e["plan_id"] for e in r.excluded}
         | set(r.public_finances_ids)
+        | set(r.dial_mark_ids)
     )
     missing = plan_ids - covered
     assert not missing, sorted(missing)
