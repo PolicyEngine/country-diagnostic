@@ -14,8 +14,9 @@ export const useDownloadContext = () => useContext(DownloadContext);
 /**
  * The Options choices of the card a download menu sits in, as its pills
  * read: from the menu up to the largest element that holds no other
- * download menu (the card), its control bars' text. Read when a download
- * runs, so it is what the reader sees.
+ * download menu (the card), its control bars' text; of a switch of pills
+ * (Level | Growth), the pressed one's. Read when a download runs, so it is
+ * what the reader sees.
  */
 export function cardSelection(menuNode) {
   if (!menuNode) return "";
@@ -31,7 +32,8 @@ export function cardSelection(menuNode) {
   card.querySelectorAll(".control-bar").forEach((bar) => {
     bar.querySelectorAll(":scope > *").forEach((child) => {
       const summary = child.querySelector?.(".control-bar-summary");
-      const text = (summary ?? child).textContent.replace(/\s+/g, " ").trim();
+      const pressed = child.matches('[role="group"]') ? child.querySelectorAll('[aria-pressed="true"]') : [];
+      const text = (summary ?? (pressed.length === 1 ? pressed[0] : child)).textContent.replace(/\s+/g, " ").trim();
       if (text) parts.push(text);
     });
   });
