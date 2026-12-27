@@ -1105,6 +1105,19 @@ def _released(payload: dict | None) -> str:
     return f"the ONS release of {day.day} {day.strftime('%B %Y')}"
 
 
+# The headers of the "£PSNB" sheets in the OBR's historical forecasts database
+# (the second marks December 2012 to March 2014 with the footnote), its
+# contents page, and the OBR's March 2012 outlook (Cm 8303), para 1.5 and table 4.29:
+# £92 billion for 2012-13, £120 billion excluding the Royal Mail transfer.
+PSNB_DEFINITIONS_NOTE = (
+    "Each forecast uses the definitions of its time, so part of a gap can be a change of "
+    "definition: the March 2012 forecast for 2012-13 counts a one-off £28 billion reduction from "
+    "the transfer of Royal Mail's historic pension deficit, the OBR marks its December 2012 to March 2014 "
+    "forecasts as including Royal Mail and Asset Purchase Facility transfers, and its figures "
+    "prior to November 1994 are the public sector borrowing requirement."
+)
+
+
 def vintage_outturn_note(var: str, payloads: dict) -> str:
     """What each outturn line is, and whether ONS revises it."""
     if var == "gdp":
@@ -1144,7 +1157,8 @@ def vintage_outturn_note(var: str, payloads: dict) -> str:
             "summed over each financial year, as in the latest public sector finances "
             f"release ({_released(payloads.get('psnb')).removeprefix('the ONS release of ')}). "
             "ONS revises borrowing for several years after the first estimate, most of all "
-            "for the latest year, so the figures each forecast was made against differed."
+            "for the latest year, so the figures each forecast was made against differed. "
+            + PSNB_DEFINITIONS_NOTE
         )
     raise ValueError(var)
 
