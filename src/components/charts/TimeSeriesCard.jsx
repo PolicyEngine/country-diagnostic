@@ -50,6 +50,8 @@ export default function TimeSeriesCard({
   rows,
   series,
   xKey = "period",
+  // The CSV's heading for the periods
+  periodLabel = "Period",
   xFormat = String,
   yFormat = (v) => String(v),
   valueFormat = yFormat,
@@ -101,7 +103,7 @@ export default function TimeSeriesCard({
       units,
       source: sourceText || undefined,
       licence,
-      columns: [{ key: xKey, label: "Period" }, ...visible.map((s) => ({ key: s.key, label: s.title ?? s.label, decimals: csvDecimals }))],
+      columns: [{ key: xKey, label: periodLabel }, ...visible.map((s) => ({ key: s.key, label: s.title ?? s.label, decimals: csvDecimals }))],
       rows,
       notes: csvNotes,
     });

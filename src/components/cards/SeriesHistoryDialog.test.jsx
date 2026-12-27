@@ -165,7 +165,7 @@ describe("the history dialog's helpers", () => {
 
   it("plots the heat map's transformed values for a transformed series", () => {
     const series = { transform: "pct_change_12m", unit: "gbp", transformed_unit: "percent", observations: [{ period: "2025-01", value: 1 }], transformed: [{ period: "2025-01", value: 2.5 }] };
-    expect(shownValues(series)).toEqual({ points: [{ period: "2025-01", value: 2.5 }], unit: "percent", transformed: true });
+    expect(shownValues(series)).toEqual({ points: [{ period: "2025-01", value: 2.5 }], unit: "percent", transformed: true, offset: null });
     expect(shownValues({ ...series, transform: "level" }).unit).toBe("gbp");
   });
 

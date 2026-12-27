@@ -18,11 +18,12 @@ import { CHART_COLOURS, REFERENCE_DASH, useViewportMatch } from "../../utils/cha
 import { CHART_LOGO } from "../../utils/chartLogo";
 import { DEFAULT_BASELINE, baselineLabel, describeZ, goodText } from "../../utils/deviation";
 import { dataThroughText, seriesHeadline, staleList } from "../../utils/headline";
-import { observationLabel, periodOrdinal } from "../../utils/periods";
+import { observationLabel, periodHeading, periodOrdinal, windowName, windowOffset, withWindow } from "../../utils/periods";
 import { changeTag, changeUnit, formatValue, unitWords, usSpelling } from "../../utils/values";
 import { useCountry } from "../../utils/country";
 import { fillPeriods, gapCaveats, gapLabel, gapNote, withBridges } from "../../utils/gaps";
 import { DIALS } from "../../utils/views";
+import { floorText } from "../heatmap/heatmapRows";
 import { chipStyle, shortPeriod, windowBaseline, zChipText, zOf } from "../dials/dialScale";
 import "./SeriesHistoryDialog.css";
 
@@ -56,13 +57,18 @@ const TRANSFORM_WORDS = {
 /**
  * The values the heat map shows: the pipeline's transformed values when
  * the series is transformed (house prices as change on a year earlier),
- * else the published observations (with their labels).
+ * else the published observations (with their labels). `offset` is the
+ * 3-month window's, where each value covers one (periods.windowOffset).
  */
 export function shownValues(series) {
-  if (!series) return { points: [], unit: "", transformed: false };
+  if (!series) return { points: [], unit: "", transformed: false, offset: null };
   const transformed = Boolean(series.transform && series.transform !== "level" && series.transformed?.length > 0);
-  const points = (transformed ? series.transformed : series.observations).filter((o) => o.value != null && Number.isFinite(periodOrdinal(o.period)));
-  return { points, unit: transformed ? changeUnit(series.transform, series.transformed_unit ?? series.unit) : series.unit, transformed };
+  const offset = windowOffset(series.period_convention, transformed ? series.transform : null);
+  const points = withWindow(
+    (transformed ? series.transformed : series.observations).filter((o) => o.value != null && Number.isFinite(periodOrdinal(o.period))),
+    offset,
+  );
+  return { points, unit: transformed ? changeUnit(series.transform, series.transformed_unit ?? series.unit) : series.unit, transformed, offset };
 }
 
 /**
@@ -162,7 +168,7 @@ export default function SeriesHistoryDialog({ seriesId, title, icon = null, base
   const dials = useDataFile(FILES.dials, PARSE.dials);
   const manifest = useManifest();
   const series = file.status === "ready" ? file.rows : null;
-  const { points, unit, transformed } = useMemo(() => shownValues(series), [series]);
+  const { points, unit, transformed, offset } = useMemo(() => shownValues(series), [series]);
   const decimals = series?.decimals ?? 1;
   // "Fed funds rate, 12-month change": the line's name where the short one reads as a level
   const shortName = [series?.short_label ?? title, transformed ? changeTag(series.transform, series.unit) : null].filter(Boolean).join(", ");
@@ -198,7 +204,7 @@ export default function SeriesHistoryDialog({ seriesId, title, icon = null, base
   // The dial's icon for a dial's series, else a line (a heat-map row's
   // topic icon, if HeatMap passes it)
   const iconName = icon ?? DIALS.find((d) => d.series === seriesId)?.icon ?? "line";
-  const cardDates = useCardDates(series ? { text: dataThroughText([series]), series: [seriesId], stale: staleList([series], manifest) } : null);
+  const cardDates = useCardDates(series ? { text: dataThroughText([{ ...series, observations: points }]), series: [seriesId], stale: staleList([series], manifest) } : null);
   const fullTitle = `${title}: history`;
   const zWords = z != null ? describeZ(z) : null;
 
@@ -220,7 +226,7 @@ export default function SeriesHistoryDialog({ seriesId, title, icon = null, base
       source: [series?.source?.publisher, series?.source?.dataset, series?.source?.series_id].filter(Boolean).join(", ") || undefined,
       licence: series?.source?.licence ?? null,
       columns: [
-        { key: "period", label: "Period" },
+        { key: "period", label: periodHeading(offset) },
         { key: "value", label: series?.label ?? title, decimals: 4 },
         { key: "z", label: `Distance from the ${label} average (SD)`, decimals: 2 },
         { key: "mean", label: `${label} average`, decimals: 4 },
@@ -254,8 +260,9 @@ export default function SeriesHistoryDialog({ seriesId, title, icon = null, base
     how: [
       transformed ? usSpelling(TRANSFORM_WORDS[series.transform], countryCode) ?? series.transform_label ?? null : null,
       base ? "The average and the sample standard deviation are taken over January 2016 to December 2019." : null,
+      floorText({ baseline, unit }, label),
     ].filter(Boolean),
-    caveats: [...gapCaveats(bridged.periods, country), series.period_convention === "middle_month_of_rolling_quarter" ? "ONS dates a 3-month window by its middle month; the chart and table use ONS's dates." : null].filter(Boolean),
+    caveats: [...gapCaveats(bridged.periods, country), series.period_convention === "middle_month_of_rolling_quarter" ? "Each value covers 3 months. ONS dates it by the middle month, which is where the chart places it and the date in the CSV." : null].filter(Boolean),
     sources: [sourceEntry(series)],
   };
 
@@ -334,6 +341,7 @@ export default function SeriesHistoryDialog({ seriesId, title, icon = null, base
                     latestZ={z}
                     good={good}
                     latestPeriod={latestPeriod}
+                    periodName={(p) => windowName(p, offset)}
                     name={shortName}
                     label={plotLabel}
                     baseline={DEFAULT_BASELINE}
@@ -355,7 +363,7 @@ export default function SeriesHistoryDialog({ seriesId, title, icon = null, base
                       <tbody>
                         {[...bridged.rows].reverse().map((p) => (
                           <tr key={p.period}>
-                            <td className="is-text">{observationLabel(shown.find((o) => o.period === p.period) ?? p)}</td>
+                            <td className="is-text">{observationLabel(shown.find((o) => o.period === p.period) ?? { ...p, window_offset: offset })}</td>
                             <td>{p.value == null ? <span title={gapNote(p.period, country)}>–</span> : fmt(p.value)}</td>
                             <td>{sdText(zOf(p.value, base))}</td>
                           </tr>

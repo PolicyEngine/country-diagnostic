@@ -11,7 +11,7 @@
  * plan.yaml does not give yet (calendar.json, households.json,
  * fiscal_drag.json) follow the shapes documented on their readers below.
  */
-import { byPeriod, periodOrdinal } from "./periods";
+import { byPeriod, periodOrdinal, windowOffset, withWindow } from "./periods";
 import { DEFAULT_BASELINE } from "./deviation";
 import { changeUnit } from "./values";
 
@@ -125,9 +125,9 @@ export function readHeatmap(json) {
           ...r,
           unit: changeUnit(r.transform, isUs ? usUnit(r.unit) : r.unit),
           label: r.label ?? r.series,
-          latest: r.latest ? { ...r.latest, value: num(r.latest.value), z: num(r.latest.z) } : null,
+          latest: r.latest ? withWindow([{ ...r.latest, value: num(r.latest.value), z: num(r.latest.z) }], windowOffset(r.period_convention, r.transform))[0] : null,
           baseline: r.baseline ?? null,
-          cells: asArray(r.cells).map(cell),
+          cells: withWindow(asArray(r.cells).map(cell), windowOffset(r.period_convention, r.transform)),
           flags: asArray(r.flags),
         })),
       })),

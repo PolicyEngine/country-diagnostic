@@ -131,9 +131,48 @@ export function formatPublisherLabel(label, { short = false } = {}) {
   return text;
 }
 
-/** An observation's period as the page shows it: the publisher's label when given. */
-export const observationLabel = (obs, options) =>
-  obs?.label ? formatPublisherLabel(obs.label, options) : formatPeriod(obs?.period, options);
+// Transforms whose monthly values each cover the 3 months to their month
+const THREE_MONTH_TRANSFORMS = new Set(["pct_change_3m_on_3m", "pct_change_12m_3m_sum"]);
+const WINDOW_OFFSET = { middle_month_of_rolling_quarter: 1, end_month_of_3m_average: 0 };
+
+/**
+ * For monthly values that each cover 3 months, how many months after its
+ * dated month the window ends: 1 where ONS dates it by the middle month (the
+ * Labour Force Survey), 0 where it is dated by its last (average weekly
+ * earnings, GDP or retail sales on the previous 3 months). Null where a
+ * value covers its own period.
+ *
+ * @param {string|null} [convention] - The series' period_convention
+ * @param {string|null} [transform] - The transform of the values shown, if any
+ */
+export function windowOffset(convention, transform = null) {
+  return WINDOW_OFFSET[convention] ?? (THREE_MONTH_TRANSFORMS.has(transform) ? 0 : null);
+}
+
+/**
+ * The 3 months a dated value covers: "2026-09" with offset 1 is "August to
+ * October 2026" ("Aug-Oct 2026" when `short`). Without an offset, or for a
+ * quarter, the period itself.
+ */
+export function windowName(period, offset, { short = false } = {}) {
+  if (offset == null || periodKind(period) !== "month") return formatPeriod(period, { short });
+  const end = periodOrdinal(period) + offset;
+  const [from, to] = [end - 2, end].map((at) => formatPeriod(monthFromOrdinal(at), { short }));
+  return from.slice(-4) === to.slice(-4) ? `${from.slice(0, -5)}${short ? "-" : " to "}${to}` : `${from} to ${to}`;
+}
+
+/** Observations marked with their window, so observationLabel names all 3 months. */
+export const withWindow = (observations, offset) =>
+  offset == null ? observations : observations.map((o) => (periodKind(o.period) === "month" ? { ...o, window_offset: offset } : o));
+
+/** A CSV's period heading: it keeps the files' dates, so it says which month of a window they are. */
+export const periodHeading = (offset) => (offset == null ? "Period" : `Period (3-month windows by their ${offset ? "middle" : "last"} month)`);
+
+/** An observation's period as the page shows it: its 3-month window, else the publisher's label when given. */
+export const observationLabel = (obs, options) => {
+  if (obs?.window_offset != null) return windowName(obs.period, obs.window_offset, options);
+  return obs?.label ? formatPublisherLabel(obs.label, options) : formatPeriod(obs?.period, options);
+};
 
 /**
  * The month column a value sits under in the heat map (PLAN.md section 5):
