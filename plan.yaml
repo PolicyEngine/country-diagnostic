@@ -1021,12 +1021,12 @@ data_sources:
     label: "Net consumer credit lending (£m, SA)"
     publisher: "Bank of England"
     dataset: "IADB"
-    series_id: "LPMB3PS (flow); LPMBI2O (stock)"
+    series_id: "LPMB4TC (12-month growth); LPMB3PS (flow); LPMBI2O (stock)"
     frequency: "M"
     typical_lag: "~4 weeks"
-    endpoint: "https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp?csv.x=yes&Datefrom=01/Jan/2010&Dateto=now&SeriesCodes=LPMB3PS,LPMBI2O&CSVF=TN&UsingCodes=Y&VPD=Y&VFD=N"
-    transform: "12-month % growth of the stock"
-    latest_seen_2026_12_14: "Oct 2026 = £1,917m; stock £262,587m"
+    endpoint: "https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp?csv.x=yes&Datefrom=01/Jan/2010&Dateto=now&SeriesCodes=LPMB4TC,LPMB3PS,LPMBI2O&CSVF=TN&UsingCodes=Y&VPD=Y&VFD=N"
+    transform: "level of the Bank's 12-month growth rate"
+    latest_seen_2026_12_14: "Oct 2026 = £1,917m; stock £262,587m; growth 9.8% (read 2026-12-27)"
     status: verified
     licence: "OGL (BoE legal page)"
   - id: saving_rates

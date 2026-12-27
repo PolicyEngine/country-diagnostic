@@ -1677,20 +1677,50 @@ series:
   hard_bounds:
   - 0
   - 10
-- id: cons_credit
+# The Bank's own growth rate, not the change in the stock below: the Bank
+# compounds monthly net lending over the stock, so write-offs and breaks in the
+# stock do not count as falls in borrowing (October 2026: 9.8% against 7.4%)
+- id: cons_credit_growth
   plan_id: cons_credit
   typical_lag: "~4 weeks"
   tab: money_housing
   group: Credit and saving
-  label: Consumer credit outstanding, change on a year earlier
+  label: Consumer credit (excluding student loans), 12-month growth rate
   short_label: Consumer credit
+  unit: percent
+  decimals: 1
+  frequency: M
+  period_convention: point
+  transform: level
+  heatmap: true
+  good: neutral
+  source:
+    kind: boe_iadb
+    publisher: Bank of England
+    dataset: IADB
+    series_id: LPMB4TC
+    codes:
+    - LPMB4TC
+    aggregate: none
+    url: https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp?csv.x=yes&Datefrom=01/Jan/2000&Dateto=now&SeriesCodes=LPMB4TC&CSVF=TN&UsingCodes=Y&VPD=Y&VFD=N
+    licence: OGL-UK-3.0
+  sd_floor: null
+  hard_bounds:
+  - -20
+  - 30
+- id: cons_credit
+  plan_id: cons_credit
+  typical_lag: "~4 weeks"
+  tab: money_housing
+  group: null
+  label: Consumer credit outstanding, excluding student loans (£ million, seasonally adjusted)
+  short_label: Consumer credit outstanding
   unit: gbp_m
   decimals: 0
   frequency: M
   period_convention: point
-  transform: pct_change_12m
-  heatmap: true
-  good: neutral
+  transform: level
+  heatmap: false
   source:
     kind: boe_iadb
     publisher: Bank of England
