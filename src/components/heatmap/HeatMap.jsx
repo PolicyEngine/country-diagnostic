@@ -18,7 +18,7 @@ import { FILES, PARSE } from "../../utils/dataContract";
 import { displayLabel } from "../../utils/displayLabels";
 import { twoLevelMonths } from "../../utils/monthTicks";
 import { formatDate, formatPeriod, observationLabel } from "../../utils/periods";
-import { formatValue, isChangeUnit, isFlat, spreadUnit, unitOf, usSpelling } from "../../utils/values";
+import { formatValue, isChangeUnit, isFlat, labelWithTag, spreadUnit, unitOf, usSpelling } from "../../utils/values";
 import { baselineLabel, describeZ, deviationStyle, formatZ, legendGradient, legendSentence, readGood } from "../../utils/deviation";
 import HeatMapRowName, { NoBaselineMark } from "./HeatMapRowName";
 import { heatmapColumns } from "./heatmapColumns";
@@ -391,6 +391,8 @@ function AdvancedBaseline({ windows, value, defaultValue, onChange, isDefault, o
  */
 export function pickRows(files, picked, views) {
   const groups = [];
+  const starts = [];
+  const months = new Set();
   let first = null;
   for (const [tab, series] of Object.entries(picked)) {
     const file = files[FILES.heatmap(tab)];
@@ -399,11 +401,18 @@ export function pickRows(files, picked, views) {
     const all = file.groups.flatMap((g) => g.rows);
     const chosen = series.map((id) => all.find((row) => row.series === id)).filter((row) => row?.latest);
     const rows = chosen.length ? chosen : file.groups.find((g) => g.rows.length)?.rows ?? [];
+    // The months this tab can show: its grid's, and the earlier ones its rows hold
+    const covered = [...file.columns, ...rows.flatMap((row) => [...cellsByColumn(row).keys()])].sort();
+    if (covered.length) starts.push(covered[0]);
+    for (const month of covered) months.add(month);
     const view = views.find((v) => v.value === tab);
     groups.push({ id: tab, label: view?.label ?? tab, tab, icon: view?.icon, rows: rows.map((row) => ({ ...row, homeTab: tab })) });
   }
   if (!first) return null;
-  const columns = [...new Set(Object.values(files).flatMap((file) => file?.columns ?? []))].sort();
+  // Tabs can end in different months: start where every tab has its values,
+  // so no month reads as empty because one tab's file starts after it
+  const from = starts.sort().at(-1);
+  const columns = [...months].filter((month) => month >= from).sort();
   return { ...first, tab: "overview", columns, groups, omittedGroups: [], dataThrough: null };
 }
 
@@ -666,7 +675,9 @@ export default function HeatMap({ tab, label, subject = label, picked = null }) 
   };
 
   // Each cell's text, label and style, by row and column index
-  const describe = (row, c) => {
+  const describe = (given, c) => {
+    // A change in a rate or an amount says so wherever its value is read out
+    const row = { ...given, label: labelWithTag(given.label, rowTag(given, registry)) };
     const unit = row.unit;
     const decimals = row.decimals;
     const has = rowHasBaseline(row);
@@ -700,9 +711,12 @@ export default function HeatMap({ tab, label, subject = label, picked = null }) 
         : c > 1
           ? (row.flags ?? []).map((f) => (typeof f === "string" ? f : f?.text ?? "")).find((f) => /shutdown/i.test(f) && f.includes(when))
           : null;
+      // A month the file does not hold is not a month without a figure
+      const held = c === 1 || cell || !(row.latest?.column >= columns[c - FIXED]);
+      const empty = held ? "no value published" : "not in this table; open the measure's history for it";
       return why
         ? { text: row.notYet && c === 1 ? "n/a" : "—", aria: `${row.label}, ${when}: ${why}`, detail: `${row.label}, ${when}: ${why}`, gap: true }
-        : { text: "—", aria: `${row.label}, ${when}: no value published`, detail: `${row.label}, ${when}: no value published` };
+        : { text: "—", aria: `${row.label}, ${when}: ${empty}`, detail: `${row.label}, ${when}: ${empty}` };
     }
     const period = observationLabel(cell);
     const value = formatValue(cell.value, unit, { decimals });
@@ -1184,7 +1198,7 @@ export default function HeatMap({ tab, label, subject = label, picked = null }) 
       {opened && (
         <SeriesHistoryDialog
           seriesId={opened.series}
-          title={opened.label}
+          title={labelWithTag(opened.label, rowTag(opened, registry))}
           good={opened.good}
           baseline={opened.baseline ?? null}
           icon={VIEW_BY_KEY[opened.homeTab ?? tab]?.icon ?? undefined}
