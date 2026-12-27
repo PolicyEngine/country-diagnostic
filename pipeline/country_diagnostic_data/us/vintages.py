@@ -307,7 +307,7 @@ OUTTURN_NOTES = {
     "gdp": "Outturn is real GDP growth in the calendar-year average (BEA A191RX, mean of the four quarters at annual rates), as BEA publishes it today. BEA revises GDP, so the figures each forecast was made against differed.",
     "gdp_level": "Outturn is real GDP (BEA A191RX, mean of the four quarters at annual rates), $ billion in chained 2017 dollars and as an index with 2019 = 100.",
     "cpi": "Outturn is the change in the calendar-year average CPI-U (BLS CUUR0000SA0 annual averages). BLS does not revise the unadjusted CPI-U once published, so this is the figure each forecast was made against. BLS published a 2025 annual average despite the missing October 2025 figure.",
-    "unemployment": "Outturn is the calendar-year average of the monthly unemployment rate (BLS LNS14000000, Current Population Survey). 2025 averages 11 months: BLS did not collect October 2025 (federal shutdown).",
+    "unemployment": "Outturn is the calendar-year average of the monthly unemployment rate (BLS LNS14000000, Current Population Survey). 2025 averages 11 months: BLS did not collect October 2025 (federal shutdown). The outturn shown here starts in 2007.",
     "pce": "Outturn is the change in the calendar-year average PCE price index (BEA DPCERG), as BEA publishes it today; BEA revises it.",
     "cpi_q4": "Outturn is CPI-U inflation, fourth quarter on fourth quarter (BLS CUSR0000SA0, seasonally adjusted, quarterly averages), the definition SPF forecasters use. The fourth quarter of 2025 averages November and December only (no October 2025 figure).",
     "pce_q4": "Outturn is PCE price inflation, fourth quarter on fourth quarter (BEA DPCERG quarterly averages), the definition SPF forecasters use.",

@@ -310,7 +310,7 @@ export const US = {
       noun: "forecasts",
       start: "2010-01",
       otherPublisher: null,
-      rangeAllDescription: "Every survey since the series began (1968 for GDP and unemployment, 1981 for CPI, 2007 for PCE)",
+      rangeAllDescription: "Every survey since the series began (1981 for GDP, unemployment and CPI, 2007 for PCE)",
       allRangeNote: "The Philadelphia Fed's Survey of Professional Forecasters asks about 40 forecasters each quarter; the lines are the median forecasts.",
       sourceLabel: "Federal Reserve Bank of Philadelphia, Survey of Professional Forecasters (median forecasts)",
       sourceHref: "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/survey-of-professional-forecasters",
