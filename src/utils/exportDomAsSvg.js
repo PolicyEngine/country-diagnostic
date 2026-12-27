@@ -14,11 +14,13 @@
  * Null where nothing can be measured (jsdom, a hidden card).
  */
 
-// Never drawn: hover tips, the card's logo, its Download, screen-reader text
+// Never drawn: hover tips, the card's logo, its Download, the key's lines
+// that are switched off, screen-reader text
 const SKIP = [
   "[role='tooltip']",
   ".chart-logo",
   ".chart-download",
+  ".legend-chip.is-off",
   "[data-export='skip']",
   "script",
   "style",

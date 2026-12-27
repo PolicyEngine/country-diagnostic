@@ -126,6 +126,12 @@ describe("an image redrawn from the page", () => {
     expect(draw(html(" open")).svg).toContain("Earnings");
   });
 
+  it("names no line that is switched off", () => {
+    const { svg } = draw('<ul><li><button class="legend-chip is-on">Openings</button></li><li><button class="legend-chip is-off">Quits</button></li></ul>');
+    expect(svg).toContain("Openings");
+    expect(svg).not.toContain("Quits");
+  });
+
   it("keeps a label's outline under its letters", () => {
     // jsdom's computed styles know no paint-order
     const real = window.getComputedStyle;
