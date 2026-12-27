@@ -280,7 +280,7 @@ describe("the heat map on real pipeline output (money and housing)", () => {
   it("resets shading too, and offers Reset whenever either differs from the default", async () => {
     const grid = await renderMoney();
     const gilt = () => within(grid).getAllByRole("gridcell").find((c) => /^2-year gilt yield/.test(c.getAttribute("aria-label")));
-    await choose("Off");
+    await choose("Shading off");
     expect(gilt()).not.toHaveAttribute("data-step");
     const reset = await inOptions("button", "Reset to baseline (2016-19)");
     // The baseline is still the default, but shading is off: Reset is live

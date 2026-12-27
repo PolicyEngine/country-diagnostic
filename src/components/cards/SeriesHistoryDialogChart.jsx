@@ -215,11 +215,13 @@ export default function SeriesHistoryDialogChart({ rows, unit, decimals, base, t
           allowDataOverflow
         />
         <Tooltip
+          // A month without a value still says why; recharts hides the box otherwise
+          filterNull={false}
           content={(props) => (
             <ChartTooltip
               {...props}
               // The value as the headline prints it: a change carries its own sign, and no change is a reading too
-              payload={props.payload?.filter((p) => p.dataKey === "value").map((p) => ({ ...p, text: fmt(p.value) }))}
+              payload={props.payload?.filter((p) => p.dataKey === "value" && p.value != null).map((p) => ({ ...p, text: fmt(p.value) }))}
               showZero
               format={(v) => fmt(v)}
               labelFormat={(v) => formatPeriod(gapAt.get(v) ?? rows.find((r) => r.x === v)?.period ?? monthFromOrdinal(v))}

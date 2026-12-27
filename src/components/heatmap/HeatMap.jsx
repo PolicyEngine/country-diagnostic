@@ -931,8 +931,8 @@ export default function HeatMap({ tab, label, subject = label, picked = null }) 
                 value: shading,
                 onChange: setShading,
                 options: [
-                  { value: "on", label: "On" },
-                  { value: "off", label: "Off" },
+                  { value: "on", label: "Shading on" },
+                  { value: "off", label: "Shading off" },
                 ],
               },
               ...(windows.length > 1
