@@ -271,6 +271,8 @@ export function readManifest(json) {
     files: json.files && typeof json.files === "object" ? json.files : null,
     latest_release: json.latest_release ?? null,
     next_release: json.next_release ?? null,
+    // The US public finances build's block: { sources [{id, repo, commit}], … }
+    public_finances: json.public_finances && typeof json.public_finances === "object" ? json.public_finances : null,
   };
 }
 
