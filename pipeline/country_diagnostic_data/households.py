@@ -364,7 +364,7 @@ def example_households(cfg: dict, years: list[int], calculate, parts) -> list[di
             out.append(example_household(h, cfg, years, calculate, parts))
         except Exception as exc:
             print(
-                f"warning: example household {h['id']} left out: {type(exc).__name__}: {exc}",
+                f"::warning::example household {h['id']} left out: {type(exc).__name__}: {exc}",
                 file=sys.stderr,
             )
     return out

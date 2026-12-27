@@ -168,7 +168,15 @@ def _config() -> dict:
     return yaml.safe_load(hh.HOUSEHOLDS_CONFIG.read_text())
 
 
+def _file_years() -> tuple[str, ...]:
+    """The two years in the committed file; they move on each October, when
+    September CPI is out, before the next year's rates are in the config."""
+    return tuple(_households_json()["benefit_uprating"]["example_family"]["years"])
+
+
 def _example(household_id: str) -> dict:
+    if _file_years() != YEARS:
+        pytest.skip(f"worked out by hand for {YEARS}; the file has {_file_years()}")
     found = {
         h["id"]: h for h in _households_json()["benefit_uprating"]["example_households"]
     }
@@ -230,11 +238,11 @@ def test_single_parent_by_hand():
     assert lha["uncovered_rent_monthly"] == 0
 
 
-def test_living_wage_worker_by_hand():
+def test_minimum_wage_worker_by_hand():
     """35 hours x 52 weeks: £23,132.20, then £24,042.20, the £910 a year rise
     Budget 2026 gives. Tax 20% and National Insurance 8% above £12,570. UC is
     nil: 55% of net pay is more than the allowance and a shared-home rent."""
-    worker = _example("living_wage_worker")
+    worker = _example("minimum_wage_worker")
     shared_rate = 347.62  # Leeds shared accommodation rate, monthly
     pay = {}
     for year, hourly, allowance, energy in (
@@ -265,10 +273,14 @@ def test_example_households_checked_against_published_rates():
     assert rates["2027-28"]["new_state_pension"] == 250.70
     configured = {h["id"]: h for h in _config()["example_households"]}
     published = _households_json()["benefit_uprating"]["example_households"]
-    assert [h["id"] for h in published] == list(configured)
+    ids = [h["id"] for h in published]
+    if _file_years() == YEARS:
+        assert ids == list(configured)
+    # later years: one without its published rates yet is left out
+    assert set(ids) <= set(configured)
     for h in published:
         checks = configured[h["id"]]["checks"]
-        assert len(h["published_check"]) == len(checks) * len(YEARS)
+        assert len(h["published_check"]) == len(checks) * len(_file_years())
         by_label = {c["label"]: c for c in checks}
         for c in h["published_check"]:
             spec = by_label[c["label"]]
@@ -289,15 +301,21 @@ def test_example_households_keep_the_internal_marker_out_of_the_file():
 
 def test_example_household_that_cannot_be_computed_is_left_out(capsys):
     """A year with no published rate yet never stops the refresh."""
-    out = hh.example_households(_config(), [2027, 2028], None, ([], []))
+    out = hh.example_households(_config(), [2098, 2099], None, ([], []))
     assert out == []
-    assert "example household single_pensioner left out" in capsys.readouterr().err
+    err = capsys.readouterr().err
+    for h in _config()["example_households"]:
+        assert (
+            f"::warning::example household {h['id']} left out: KeyError: '2098-99'"
+            in err
+        )
 
 
 @pytest.mark.policyengine
 def test_example_households_match_a_fresh_calculation():
     pe = pytest.importorskip("policyengine")
+    years = [int(y[:4]) for y in _file_years()]
     fresh = hh.example_households(
-        _config(), [2026, 2027], pe.uk.calculate_household, hh.hbai_parts()
+        _config(), years, pe.uk.calculate_household, hh.hbai_parts()
     )
     assert fresh == _households_json()["benefit_uprating"]["example_households"]

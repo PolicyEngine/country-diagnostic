@@ -264,6 +264,18 @@ describe("example households", () => {
     expect(within(screen.getByRole("table")).getByRole("row", { name: /Net income/ })).toHaveTextContent(`${wholePounds(total[b])}${signedPounds(Math.round(total[b]) - Math.round(total[a]))}`);
   });
 
+  it("shows the family without a selector where the file has no other households", async () => {
+    const raw = structuredClone(FIXTURE);
+    raw.benefit_uprating.example_households = [];
+    await show(<ExampleFamily card={card} />, { "households.json": raw });
+    expect(screen.queryByRole("radiogroup", { name: "Household" })).toBeNull();
+    expect(screen.getByRole("list", { name: "The family" })).toBeInTheDocument();
+    expect(document.querySelector(".uk-fall")).not.toBeNull();
+    expect(document.querySelector(".rent-cap")).not.toBeNull();
+    await openAbout();
+    expect(document.body.textContent).not.toMatch(/Choose the household/);
+  });
+
   it("moves between households with the arrow keys", async () => {
     await show(<ExampleFamily card={card} />);
     const group = screen.getByRole("radiogroup", { name: "Household" });
