@@ -132,7 +132,7 @@ function KeyGlyph({ kind }) {
 
 /**
  * The tiny key under a dial: only the marks it uses, each a glyph and a
- * word ("Target", "OBR forecast", "CBO projection", "Atlanta Fed GDPNow, Q4",
+ * word ("Target", "OBR forecast", "CBO projection", "GDPNow, Q4",
  * "CPI-U", "Zero"), so
  * the dial reads without hovering.
  *
