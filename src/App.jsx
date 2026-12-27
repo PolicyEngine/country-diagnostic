@@ -74,9 +74,6 @@ function ViewContent({ value, active, files, latest, viewByKey }) {
   return <TopicContent section={view} files={files} latest={latest} />;
 }
 
-// Tabs with no period of their own: the band leaves out "Data through"
-const TABS_WITHOUT_DATA_THROUGH = new Set(["overview", "households", "methods"]);
-
 /**
  * The page, the same frame on every tab (PLAN.md section 4): the sticky
  * title band (the dashboard's name, the data's dates and the all-data
@@ -90,7 +87,7 @@ const TABS_WITHOUT_DATA_THROUGH = new Set(["overview", "households", "methods"])
  * @param {string|null} [props.dataVersion] - manifest.content_hash, to notice newer data while the page is open
  * @param {{label: string, date?: string}|null} [props.latestRelease] - The newest release the tracker holds
  * @param {Record<string, string>} [props.dataThroughByTab] - Each tab's latest
- *   period, in words; the band shows the open tab's
+ *   period, in words, for the foot of each tab's first card
  * @param {Array<Object>} [props.registry] - Every series file's metadata, for
  *   the Sources and methods tab
  * @param {{excel?: string|null, csv?: string|null}} [props.files] - The
@@ -106,11 +103,6 @@ function App({ updated = null, dataVersion = null, checked = null, checkedAt = n
   const { views, defaultView } = country;
   const viewByKey = useMemo(() => Object.fromEntries(views.map((view) => [view.value, view])), [views]);
   const [activeTab, setActiveTab] = useState(defaultView);
-  // The band's "Data through" is the open tab's. Households (model
-  // calculations) and Sources and methods have none, so the band leaves it
-  // out there; a data tab without one yet reads "—".
-  const showThrough = !TABS_WITHOUT_DATA_THROUGH.has(activeTab);
-  const dataThrough = showThrough ? dataThroughByTab[activeTab] ?? null : null;
   const registryContext = useMemo(() => ({ registry, updated, checked }), [registry, updated, checked]);
   const [locationReady, setLocationReady] = useState(false);
   // Cards fade and rise in as they scroll into view
