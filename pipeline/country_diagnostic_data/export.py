@@ -174,6 +174,8 @@ def csv_zip_bytes(registry: Registry, payloads: dict) -> bytes:
                 "README.txt",
                 (
                     "UK economy tracker: all data (PolicyEngine).\n"
+                    "Values as published by each source, before the transform the page "
+                    "applies (see 'transform_on_page' in series.csv).\n"
                     + BETTER_WHEN_NOTE
                     + "\n"
                     + EXCLUDED_NOTE
