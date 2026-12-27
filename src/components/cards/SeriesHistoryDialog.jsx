@@ -146,9 +146,11 @@ const sdText = (z) => {
  *   (else the dial's for this series, if any)
  * @param {"higher"|"lower"|"neutral"|null} [props.good] - Which way is better
  *   (the heat-map row's or dial's), for the chip's and latest dot's colour
+ * @param {number|null} [props.changeDecimals] - The decimals the heat-map row or dial
+ *   prints with, for a transformed series (1 by default): the file's own are its level's
  * @param {() => void} props.onClose
  */
-export default function SeriesHistoryDialog({ seriesId, title, icon = null, baseline = null, target = null, good = null, onClose }) {
+export default function SeriesHistoryDialog({ seriesId, title, icon = null, baseline = null, target = null, good = null, changeDecimals = null, onClose }) {
   const country = useCountry();
   const countryCode = country.code;
   const [range, setRange] = useState(DEFAULT_RANGE);
@@ -184,11 +186,13 @@ export default function SeriesHistoryDialog({ seriesId, title, icon = null, base
     return ref ? { value: ref.value, label: ref.label ?? `Target ${formatValue(ref.value, dial.unit)}` } : null;
   }, [dials.rows, seriesId]);
   const line = target ?? dialTarget;
-  const fmt = (v) => formatValue(v, unit, { decimals });
+  // A change is printed as where it was opened from prints it, not with the level's decimals
+  const shownDecimals = transformed ? changeDecimals ?? 1 : decimals;
+  const fmt = (v) => formatValue(v, unit, { decimals: shownDecimals });
   const latest = points.at(-1) ?? null;
   const z = latest ? zOf(latest.value, base) : null;
   const chip = zChipText(z, { signed: true });
-  const headline = series ? seriesHeadline({ name: title, observations: points, unit, decimals, flatThreshold: series.flat_threshold }) : null;
+  const headline = series ? seriesHeadline({ name: title, observations: points, unit, decimals: shownDecimals, flatThreshold: series.flat_threshold }) : null;
   const shown = pointsInRange(points, range);
   // Every month (or quarter) in the range: a missing one is a break, joined by a dotted line
   const bridged = withBridges(fillPeriods(shown.map((p) => ({ period: p.period, value: p.value }))), [{ key: "value" }]);
@@ -328,7 +332,7 @@ export default function SeriesHistoryDialog({ seriesId, title, icon = null, base
                   <SeriesHistoryDialogChart
                     rows={rows}
                     unit={unit}
-                    decimals={decimals}
+                    decimals={shownDecimals}
                     base={base}
                     target={line}
                     latestZ={z}

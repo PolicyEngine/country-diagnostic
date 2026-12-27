@@ -218,7 +218,9 @@ export default function SeriesHistoryDialogChart({ rows, unit, decimals, base, t
           content={(props) => (
             <ChartTooltip
               {...props}
-              payload={props.payload?.filter((p) => p.dataKey === "value")}
+              // The value as the headline prints it: a change carries its own sign, and no change is a reading too
+              payload={props.payload?.filter((p) => p.dataKey === "value").map((p) => ({ ...p, text: fmt(p.value) }))}
+              showZero
               format={(v) => fmt(v)}
               labelFormat={(v) => formatPeriod(gapAt.get(v) ?? rows.find((r) => r.x === v)?.period ?? monthFromOrdinal(v))}
               labelNote={gapAt.has(props.label) ? gaps.note(gapAt.get(props.label)) : null}
