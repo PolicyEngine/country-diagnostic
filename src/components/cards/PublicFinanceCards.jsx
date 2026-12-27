@@ -19,6 +19,7 @@ import { formatPeriod, observationLabel, periodOrdinal } from "../../utils/perio
 import { isFlat, unitOf } from "../../utils/values";
 import { dataThroughText, staleList, staleSource } from "../../utils/headline";
 import { useReleases } from "../../utils/releases";
+import { levelLabel } from "../../utils/displayLabels";
 import { DIALS } from "../../utils/views";
 import "./cards.css";
 
@@ -35,6 +36,21 @@ export function inBillions(series) {
  */
 export const fytdHeadline = (rows, years, lastMonthLabel) =>
   headline(rows, years, lastMonthLabel, (before, now) => isFlat(before, now, "gbp_bn", { level: before }));
+
+/** The monthly borrowing these cards add up: £ million as published, where the file's label names the heat map's share of GDP. */
+const monthlySource = (series) => sourceEntry({ ...series, label: levelLabel(series) });
+
+/**
+ * Where the full-year forecast is read from: the latest forecast's own
+ * workbook (the borrowing vintages file names it) and its table. Not
+ * obr_comparison.json's `publication`, which is the economy workbook.
+ */
+export function forecastSource(vintages, psnb) {
+  const workbook = vintages?.source_files?.findLast((f) => /detailed forecast tables/i.test(f?.publication ?? ""))?.publication;
+  if (!workbook) return null;
+  const table = /^Table [\d.]*\d/.exec(psnb?.forecast_source ?? "")?.[0];
+  return [workbook, table].filter(Boolean).join(", ");
+}
 
 /** The OBR's hand-entered calendar note ("No date for the next OBR forecast…"), if any. */
 function useObrNote() {
@@ -84,7 +100,7 @@ export function BorrowingYearToDate({ card }) {
         read: ["The solid line is this financial year; the dashed line the same months of last year."],
         how: ["Each month's borrowing added up from April, the start of the financial year. Not seasonally adjusted."],
         caveats: ["Monthly borrowing is first published as an estimate and revised for several months, most for the latest month."],
-        sources: [sourceEntry(series)],
+        sources: [monthlySource(series)],
       }}
     >
       {view === "table" ? (
@@ -210,8 +226,8 @@ export function BorrowingAgainstForecast({ card }) {
           obrNote,
         ],
         sources: [
-          ...(series ? [sourceEntry(series)] : []),
-          { label: comparison.rows?.publication ?? `Office for Budget Responsibility, Economic and fiscal outlook${figures.vintage ? `, ${figures.vintage}` : ""}`, href: "https://obr.uk/" },
+          ...(series ? [monthlySource(series)] : []),
+          { label: forecastSource(forecasts.rows, obr) ?? `Office for Budget Responsibility, Economic and fiscal outlook${figures.vintage ? `, ${figures.vintage}` : ""}`, href: "https://obr.uk/" },
         ],
       }}
     >
