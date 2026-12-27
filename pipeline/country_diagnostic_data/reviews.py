@@ -35,8 +35,9 @@ from .sources.cbo import (
 )
 from .us_build import NEW_BASELINE
 
-# Due once the last check is more than this many days ago
-CALENDAR_DAYS = 7
+# Due once the last check is more than this many days ago. The job runs on
+# Mondays, so 6 lists an entry checked last Monday again this Monday.
+CALENDAR_DAYS = 6
 AMOUNTS_DAYS = 31
 
 CALENDAR_FILES = ("release_dates.yaml",)

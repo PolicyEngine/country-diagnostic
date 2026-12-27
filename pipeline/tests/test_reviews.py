@@ -66,8 +66,8 @@ def test_nothing_due(tmp_path):
 @pytest.mark.parametrize(
     ("kind", "days", "is_due"),
     [
-        ("calendar", 7, False),
-        ("calendar", 8, True),
+        ("calendar", 6, False),
+        ("calendar", 7, True),
         ("amounts", 31, False),
         ("amounts", 32, True),
     ],

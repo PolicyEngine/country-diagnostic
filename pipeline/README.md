@@ -26,6 +26,7 @@ make test-python   # ruff + pytest (fixtures only, no network)
 | `country-diagnostic-data us-build` | US: fetch every source and write `public/data/us/`. Run it before the next two |
 | `country-diagnostic-data build --country us` | US: CBO's budget files (`vintages/deficit*.json`, `cbo_baseline_changes.json`) and the manifest's `public_finances` block |
 | `country-diagnostic-data us-households` | US: `households.json` and `frozen_thresholds.json`. Without `policyengine-us` (or `PE_US_PYTHON`) the committed PolicyEngine amounts stay |
+| `country-diagnostic-data reviews` | Hand-entered release dates and amounts due for another look, and whether CBO's repos have moved (`review-due.yml`, Mondays) |
 | `country-diagnostic-data us-validate` | The US checks. `stale-data` also fails if a file lost data it had on the base ref |
 
 `--offline` uses the cache only; `--only cpi,unemp_rate` limits a run;
