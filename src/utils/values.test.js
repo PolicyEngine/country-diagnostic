@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { changeTag, changeUnit, formatValue, spreadUnit, unitWords, usSpelling } from "./values";
+import { changeTag, changeUnit, formatValue, labelWithTag, spreadUnit, unitWords, usSpelling } from "./values";
 
 describe("usSpelling", () => {
   it("writes the US page's words in American spelling and leaves names and other pages alone", () => {
     expect(usSpelling("Colours show per cent; not coloured. Paid licence.", "us")).toBe("Colors show percent; not colored. Paid license.");
+    expect(usSpelling("A judgement (grey), least moved by ageing", "us")).toBe("A judgment (gray), least moved by aging");
     expect(usSpelling("Open Government Licence v3.0", "us")).toBe("Open Government Licence v3.0");
     expect(usSpelling("Colours show per cent", "uk")).toBe("Colours show per cent");
   });
@@ -38,5 +39,13 @@ describe("changeTag", () => {
     expect(changeTag("pct_change_12m", "dollars")).toBeNull();
     expect(changeTag("level", "thousands")).toBeNull();
     expect(changeTag("pct_change_12m", undefined)).toBeNull();
+  });
+});
+
+describe("labelWithTag", () => {
+  it("adds the row's tag unless the label already names a change", () => {
+    expect(labelWithTag("Effective federal funds rate (monthly average)", "12-month change")).toBe("Effective federal funds rate (monthly average), 12-month change");
+    expect(labelWithTag("Bank Rate, change on a year earlier", "12-month change")).toBe("Bank Rate, change on a year earlier");
+    expect(labelWithTag("Unemployment rate", null)).toBe("Unemployment rate");
   });
 });
