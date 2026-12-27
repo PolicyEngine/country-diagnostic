@@ -672,7 +672,7 @@ export default function HeatMap({ tab, label, subject = label, picked = null }) 
     const has = rowHasBaseline(row);
     if (c === 0) {
       const marks = [isProvisional(row) ? "provisional" : null, has ? null : usSpelling("not coloured: no pre-2020 baseline", country)].filter(Boolean);
-      return { text: displayLabel(row), aria: `${row.label}${marks.length ? ` (${marks.join("; ")})` : ""}. Press Enter for its history.` };
+      return { text: displayLabel(row), aria: `${row.label}${marks.length ? ` (${marks.join("; ")})` : ""}.${row.notYet ? "" : " Press Enter for its history."}` };
     }
     if (c === trendCol) {
       const sentence = sparkSentence(row, columns);
@@ -1188,6 +1188,7 @@ export default function HeatMap({ tab, label, subject = label, picked = null }) 
           good={opened.good}
           baseline={opened.baseline ?? null}
           icon={VIEW_BY_KEY[opened.homeTab ?? tab]?.icon ?? undefined}
+          changeDecimals={opened.decimals}
           onClose={() => setOpened(null)}
         />
       )}

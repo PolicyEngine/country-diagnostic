@@ -774,6 +774,9 @@
   align-items: center;
   gap: 6px;
   align-self: flex-start;
+  /* 24px to tap, in the room of the 21px line */
+  min-height: 24px;
+  margin-block: -1.5px;
   padding: 0;
   border: 0;
   background: none;
