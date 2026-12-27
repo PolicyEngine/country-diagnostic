@@ -6,6 +6,7 @@
  */
 import { formatChange } from "./values";
 import { periodOrdinal } from "./periods";
+import { readVintages } from "./dataContract";
 
 /** The vintage ranges a reader can choose; "since2010" is the default. */
 export const VINTAGE_RANGES = [
@@ -17,6 +18,48 @@ export const VINTAGE_RANGES = [
 // The UK's forecaster, the default (countries/uk.js `forecaster`): the
 // OBR's first forecast was the June 2010 Budget; the Treasury's before it
 const UK_FORECASTER = { short: "OBR", start: "2010-06", otherPublisher: "HM Treasury" };
+
+/**
+ * What the outturn line shows, where a file holds both (UK GDP growth):
+ * today's estimate of each year, or the figure ONS first published for it.
+ */
+export const OUTTURN_BASES = [
+  { value: "latest", label: "Latest estimate" },
+  { value: "first", label: "As first published" },
+];
+
+/** Where the first published figures come from. */
+export const FIRST_RELEASE_SOURCE = {
+  label: "ONS, real-time database for UK GDP (ABMI)",
+  href: "https://www.ons.gov.uk/economy/grossdomesticproductgdp/datasets/realtimedatabaseforukgdpabmi",
+};
+
+/**
+ * A vintages file's text, with the outturn as first published where the file
+ * has one (outturn_first_release [{period, value, published}] and its note).
+ */
+export function parseVintages(text) {
+  const json = JSON.parse(text);
+  const file = readVintages(json);
+  if (!file || !Array.isArray(json.outturn_first_release)) return file;
+  const first = json.outturn_first_release.filter((o) => o?.period != null && Number.isFinite(o.value)).map((o) => ({ ...o, period: String(o.period) }));
+  return { ...file, outturn_first_release: first, outturn_first_release_note: json.outturn_first_release_note ?? null };
+}
+
+/** Whether a vintages file can show its outturn as first published. */
+export const hasFirstRelease = (file) => (file?.outturn_first_release?.length ?? 0) > 0;
+
+/**
+ * A vintages file with the first published figures as its outturn, so the
+ * lines, headline, table and download all compare forecasts with them.
+ * `outturn_basis` tells the words which figures they are about.
+ */
+export function asFirstRelease(file) {
+  if (!hasFirstRelease(file)) return file;
+  return { ...file, outturn: file.outturn_first_release, outturn_note: file.outturn_first_release_note, outturn_basis: "first" };
+}
+
+const isFirst = (file) => file?.outturn_basis === "first";
 
 /** What a forecaster's outputs are called: the OBR's "forecasts", CBO's "projections". */
 const nounOf = (forecaster) => forecaster.noun ?? "forecasts";
@@ -105,7 +148,8 @@ export function vintagesHeadline(file, { measure, range = "since2010", forecaste
   const { count, meanAbs, rows } = forecastDifferences(file, { range, forecaster });
   if (!count) return null;
   const { lead, verb, tail } = headlineFrame(rows, count, range, forecaster);
-  return `${lead} ${measure} ${verb} ${gapWords(meanAbs, file.unit)} ${tail}.`;
+  const against = isFirst(file) ? ", against the figures first published" : "";
+  return `${lead} ${measure} ${verb} ${gapWords(meanAbs, file.unit)} ${tail}${against}.`;
 }
 
 /**
@@ -137,8 +181,9 @@ export function vintagesMethod(file, { range = "since2010", level = false, forec
   const usFiscal = file.period_type === "fiscal_year_us";
   const year = file.period_type === "fiscal_year" ? "financial year" : usFiscal ? "fiscal year" : "calendar year";
   const excluded = file.period_type === "fiscal_year" ? "2020-21 and 2021-22" : usFiscal ? "FY2020 and FY2021" : "2020 and 2021";
+  const against = isFirst(file) ? "the figure first published" : "the latest estimate";
   const gap = level ? "the gap, as a share of the latest estimate," : "the gap";
-  return `The headline is the average size of ${gap} between each of ${which} for the next ${year} and the latest estimate for that year, leaving out ${excluded}.`;
+  return `The headline is the average size of ${gap} between each of ${which} for the next ${year} and ${against} for that year, leaving out ${excluded}.`;
 }
 
 /**
@@ -265,12 +310,13 @@ const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "Ju
  * The year so far, as a hollow point after the last annual outturn: the
  * year after it, from `series` (a series file, SO_FAR_SERIES), by the
  * file's own definition; null when that year already has an outturn or
- * the series has none of it.
+ * the series has none of it, or when the outturn is as first published
+ * (part of a year has no first annual figure, and the series is revised).
  *
  * @returns {{period: string, value: number, months: string, label: string}|null}
  */
 export function yearSoFar(file, series) {
-  if (!file || !series || file.period_type === "fiscal_year") return null;
+  if (!file || !series || file.period_type === "fiscal_year" || isFirst(file)) return null;
   const method = file.variable;
   if (!SO_FAR_SERIES[method]) return null;
   const last = (file.outturn ?? []).filter((o) => o.value != null).at(-1);

@@ -42,7 +42,7 @@ The data model is country-neutral (series, groups, tabs and dials are configurat
 | Version | Contents |
 |---|---|
 | v1 | Template chrome (PolicyEngine header, teal title band, sticky tabs and sub-tabs, white cards on grey). Four dials with History and How it works. Heat map on tabs 1-6. History chart cards on every tab. Households tab items a-c: benefit uprating, triple lock, fiscal drag. Forecast vintages chart for GDP growth, CPI, unemployment and borrowing. "Updated" and "Data through" on the band and every card. All data (Excel and CSV) at the top; CSV, PNG, SVG and text downloads on every card. Next releases strip. Latest outturn against the OBR October 2026 forecast. Advanced options on the heat map (baseline window, Reset to baseline). Sources and methods tab. |
-| v1.1 | Forecast vintages against first-release outturn (toggle) and a real GDP level version. OBR in-year monthly borrowing profile. Ofgem price cap and the National Living Wage bite, which have no confirmed machine-readable source yet. |
+| v1.1 | Forecast vintages against first-release outturn (toggle, built for GDP growth) and a real GDP level version. OBR in-year monthly borrowing profile. Ofgem price cap and the National Living Wage bite, which have no confirmed machine-readable source yet. |
 | v2 | Real household income nowcast by income decile, and poverty nowcasts for children, working-age adults and pensioners, from PolicyEngine UK microsimulation with the latest CPI and earnings. PolicyEngine's macro tools (`forecast_uk`, `svar_inflation_incidence` in PolicyEngine/macro) could supply the inputs. A chart builder page like EconHeatmap's Chart Genie. US and Canada versions. |
 | Not planned | GfK consumer confidence and S&P Global PMIs need licences. Free substitutes for later: the Decision Maker Panel's uncertainty series (sheet "Overall uncertainty" in the monthly file I opened) and the Bank of England Agents' summary of business conditions (quarterly text). |
 
@@ -257,7 +257,7 @@ A real household income nowcast by income decile, and poverty nowcasts for child
 - Unemployment: average of MGSX's four calendar-quarter values.
 - Borrowing: financial-year sum of DZLS.
 
-Subtitle: "Outturn is the latest ONS estimate. ONS revises GDP, so the figures each forecast was made against differed." A first-release comparison, built from ONS's past series versions, comes in v1.1 as a toggle.
+Subtitle: "Outturn is the latest ONS estimate. ONS revises GDP, so the figures each forecast was made against differed." A toggle on GDP growth ("Latest estimate", the default, or "As first published") compares the forecasts with the first published figures instead. They come from ONS's real-time database for GDP (ABMI), one column per publication: each year's four quarters over the four before, both from the first column that has the year's fourth quarter. ONS's past series versions start in December 2015, too late for the forecasts since 2010.
 
 **Design** (in the template's chart card):
 

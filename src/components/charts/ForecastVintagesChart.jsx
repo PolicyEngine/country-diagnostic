@@ -18,10 +18,15 @@ import { AXIS_LINE, CHART_COLOURS, GRID_PROPS, TICK_STYLE, tickDecimals, useNarr
 import { useReleases } from "../../utils/releases";
 import { useCountry } from "../../utils/country";
 import {
+  FIRST_RELEASE_SOURCE,
+  OUTTURN_BASES,
   OUTTURN_SERIES,
   SO_FAR_SERIES,
   VINTAGE_RANGES,
+  asFirstRelease,
+  hasFirstRelease,
   levelHeadline,
+  parseVintages,
   soFarAsIndex,
   vintageRows,
   vintageStarts,
@@ -317,7 +322,7 @@ function ClipMarks({ xAxisMap, offset, marks, label }) {
 }
 
 /** The outturn, the year so far and the hovered or selected forecast at one period. */
-function VintageTooltip({ active, payload, label, focus, vintages, fmt, soFar, starts, periodLabel }) {
+function VintageTooltip({ active, payload, label, focus, vintages, fmt, soFar, starts, periodLabel, outturnLabel }) {
   if (!active || !payload?.length) return null;
   const row = payload[0].payload;
   const vintage = vintages.find((v) => v.id === focus);
@@ -329,7 +334,9 @@ function VintageTooltip({ active, payload, label, focus, vintages, fmt, soFar, s
       {row.outturn != null && (
         <div className="chart-tooltip-row">
           <span className="chart-tooltip-swatch" style={{ background: CHART_COLOURS.ink }} />
-          <span>Outturn: {fmt(row.outturn)}</span>
+          <span>
+            {outturnLabel}: {fmt(row.outturn)}
+          </span>
         </div>
       )}
       {soFar && row.period === soFar.period && (
@@ -354,7 +361,7 @@ function VintageTooltip({ active, payload, label, focus, vintages, fmt, soFar, s
 
 /**
  * A row of pill buttons, one pressed: the Level / Growth and £bn / Index
- * switches on a level-and-growth card.
+ * switches on a level-and-growth card, and which outturn a card compares with.
  */
 export function PillSwitch({ label, value, options, onChange }) {
   return (
@@ -376,8 +383,10 @@ export function PillSwitch({ label, value, options, onChange }) {
  * the year so far as a hollow point. A card with a `levelVariable` (real
  * GDP) opens on the level each forecast implied, as an index (2019 = 100)
  * or in £ billion, with a switch to growth; any other shows its one
- * variable. The headline is one sentence on how far forecasts of the next
- * year have been from the latest estimate; the rest is in About this chart.
+ * variable. Growth whose file has the first published figures (UK GDP) also
+ * has a switch from the latest estimate to those. The headline is one
+ * sentence on how far forecasts of the next year have been from the outturn
+ * shown; the rest is in About this chart.
  *
  * @param {Object} props
  * @param {Object} props.card - views.js spec: { id, title, variable, measure, line, levelVariable?, levelMeasure? }
@@ -385,6 +394,7 @@ export function PillSwitch({ label, value, options, onChange }) {
 export default function ForecastVintagesChart({ card }) {
   const [measure, setMeasure] = useState(card.levelVariable ? "level" : "growth");
   const [levelUnit, setLevelUnit] = useState("index");
+  const [basis, setBasis] = useState("latest");
   const country = useCountry();
   // A card with `forecasters` (the US) offers a choice of forecaster: the
   // first (CBO) by default, the other's files under "<variable>_<choice>",
@@ -411,8 +421,8 @@ export default function ForecastVintagesChart({ card }) {
   const forecaster = who ? country.forecasters[who] : country.forecaster;
   // Both files load at once, so switching never unmounts the switches; a
   // missing or failed level file leaves the card on growth alone
-  const growthFile = useDataFile(FILES.vintages(`${card.variable}${suffix}`), PARSE.vintages);
-  const levelFile = useDataFile(card.levelVariable ? FILES.vintages(`${card.levelVariable}${suffix}`) : null, PARSE.vintages);
+  const growthFile = useDataFile(FILES.vintages(`${card.variable}${suffix}`), parseVintages);
+  const levelFile = useDataFile(card.levelVariable ? FILES.vintages(`${card.levelVariable}${suffix}`) : null, parseVintages);
   // The year so far comes from the monthly or quarterly series (the UK's;
   // US series files hold index levels, so the US cards leave it out); a
   // missing file only leaves the point out
@@ -422,7 +432,12 @@ export default function ForecastVintagesChart({ card }) {
   const hasLevel = levelFile.status === "ready" && levelFile.rows?.vintages?.length > 0;
   const levelPending = Boolean(card.levelVariable) && levelFile.status === "loading";
   const isLevel = measure === "level" && hasLevel;
-  const file = measure === "level" && levelPending ? levelFile : isLevel ? levelFile : growthFile;
+  const showsGrowth = !isLevel && !(measure === "level" && levelPending);
+  const firstRows = useMemo(() => asFirstRelease(growthFile.rows), [growthFile.rows]);
+  const file = !showsGrowth ? levelFile : basis === "first" ? { ...growthFile, rows: firstRows } : growthFile;
+  // Only for growth, and only where the file has both outturns
+  const basisSwitch =
+    showsGrowth && hasFirstRelease(growthFile.rows) ? <PillSwitch label="Outturn" value={basis} onChange={setBasis} options={OUTTURN_BASES} /> : null;
   const whoSwitch = choices.length ? (
     <PillSwitch
       label="Forecaster"
@@ -454,8 +469,14 @@ export default function ForecastVintagesChart({ card }) {
           ]}
         />
       )}
+      {basisSwitch}
     </>
-  ) : whoSwitch;
+  ) : (
+    <>
+      {whoSwitch}
+      {basisSwitch}
+    </>
+  );
   return <VintagesView key={who ?? "one"} card={card} file={file} level={isLevel ? levelUnit : null} switches={switches} soFarSeries={soFarSeries} forecaster={forecaster} />;
 }
 
@@ -528,34 +549,43 @@ function VintagesView({ card, file, level, switches, soFarSeries, forecaster: ch
   const markLabel = (m) => clipLabel(m, clipWords);
   const note = clipped ? clipNote(marks, axis.domain, { fmt: tickFmt, periodLabel }) : null;
 
+  // The first published figures in place of today's (the UK's GDP growth)
+  const first = data.outturn_basis === "first";
+  const outturnLabel = first ? "Outturn, as first published" : "Outturn";
+
   // Where the lines start: the forecaster's own estimate, or today's
   const from = new Set([...starts.values()].map((s) => s.from));
+  const beforeWords = first ? "the first published figure" : "today's estimate";
   const startWords = level
     ? "Each line starts from today's estimate of GDP in the year before its forecast."
     : from.has("base") && from.has("outturn")
-      ? "Lines start from the forecaster's own estimate of the year before each forecast, where published, otherwise from today's estimate."
+      ? `Lines start from the forecaster's own estimate of the year before each forecast, where published, otherwise from ${beforeWords}.`
       : from.has("base")
         ? "Lines start from the forecaster's own estimate of the year before each forecast."
-        : "Lines start from today's estimate of the year before each forecast.";
+        : `Lines start from ${beforeWords} of the year before each forecast.`;
   const obrNote = forecaster.short === "OBR" ? (notes ?? []).find((n) => /budget responsibility|\bOBR\b/i.test(`${n.publisher ?? ""} ${n.label ?? ""}`))?.note ?? null : null;
   const soFarWords = soFar ? `${soFar.label}: ${SO_FAR_HOW[variable] ?? "the months so far"}.` : null;
   // The outturn note, less the method it repeats (a level file's)
   const outturnNote = data.method_note ? outturnSubtitle(data, card.measure).replace(data.method_note, "").trim() : outturnSubtitle(data, card.measure);
+  const firstWords =
+    first && lastOutturn
+      ? `The first published figures run to ${lastOutturn.period}. A later year is added once ONS's real-time database has its fourth quarter; the year so far is shown with the latest estimate.`
+      : null;
   const throughText = soFar ? `Data through ${soFar.months.split(" to ").pop()} ${soFar.period}` : lastOutturn ? `Data through ${periodLabel(lastOutturn.period)}` : null;
 
   const csv = () =>
     buildChartCsv({
-      title: `${card.title}${level === "index" ? ", index" : level === "gbp" ? `, ${currencyBillion}` : ""}`,
+      title: `${card.title}${level === "index" ? ", index" : level === "gbp" ? `, ${currencyBillion}` : first ? ", against the outturn as first published" : ""}`,
       units: csvUnits,
       source: `${forecaster.csvSource}${soFarSource?.series_id ? `; ONS ${soFarSource.series_id} (year so far)` : ""}`,
       licence: data.licence ?? forecaster.licence ?? LICENCE,
       columns: [{ key: "vintage", label: "Forecast" }, ...periods.map((p) => ({ key: p, label: p, decimals: 2 }))],
       rows: [
-        { vintage: "Outturn (latest estimate)", ...Object.fromEntries(rows.map((r) => [r.period, r.outturn])) },
+        { vintage: first ? "Outturn (as first published)" : "Outturn (latest estimate)", ...Object.fromEntries(rows.map((r) => [r.period, r.outturn])) },
         ...(soFar ? [{ vintage: soFar.label, [soFar.period]: soFar.value }] : []),
         ...shown.map((v) => ({ vintage: `${v.label} (${v.publisher ?? forecaster.short})`, ...Object.fromEntries(rows.map((r) => [r.period, r[v.id]])) })),
       ],
-      notes: [startWords, soFarWords, outturnSubtitle(data, card.measure)].filter(Boolean),
+      notes: [startWords, soFarWords, firstWords, outturnSubtitle(data, card.measure)].filter(Boolean),
     });
 
   // Drawn last on top: the earlier forecasts, then the latest, then the chosen or hovered one
@@ -563,7 +593,7 @@ function VintagesView({ card, file, level, switches, soFarSeries, forecaster: ch
   const lines = [...shown.filter((v) => v.id !== focus && v.id !== latest.id), ...(latest.id !== focus ? [latest] : []), ...(focused ? [focused] : [])];
 
   const legendItems = [
-    { key: "outturn", label: "Outturn", colour: CHART_COLOURS.ink, kind: "line" },
+    { key: "outturn", label: outturnLabel, colour: CHART_COLOURS.ink, kind: "line" },
     ...(soFar ? [{ key: "so-far", label: `${soFar.period} so far`, title: soFar.label, colour: CHART_COLOURS.ink, kind: "hollow" }] : []),
     { key: "latest", label: `Latest forecast, ${latest.label}`, colour: CHART_COLOURS.after, kind: "line" },
     ...(selected.id !== latest.id ? [{ key: "chosen", label: `${selected.label} forecast`, colour: CHART_COLOURS.highlight, kind: "dash", dash: CHOSEN_DASH }] : []),
@@ -611,7 +641,7 @@ function VintagesView({ card, file, level, switches, soFarSeries, forecaster: ch
       info={{
         shows: `${card.line} Each dashed line is one forecast; the latest, ${latest.label}, is in teal.`,
         read: [
-          markedItem({ kind: "line", colour: CHART_COLOURS.ink }, "Dark line: the outturn, today's estimate for each year."),
+          markedItem({ kind: "line", colour: CHART_COLOURS.ink }, first ? "Dark line: the outturn, the figure ONS first published for each year." : "Dark line: the outturn, today's estimate for each year."),
           soFar ? markedItem({ kind: "hollow", colour: CHART_COLOURS.ink }, `Hollow point: ${soFar.label}.`) : null,
           markedItem({ kind: "line", colour: CHART_COLOURS.brand }, `Teal line: the latest forecast, ${latest.label}. Grey dashed lines: earlier forecasts; the slider highlights one.`),
           startWords,
@@ -621,6 +651,7 @@ function VintagesView({ card, file, level, switches, soFarSeries, forecaster: ch
           vintagesMethod(file.rows, { range, level: Boolean(level), forecaster }),
           level ? data.method_note ?? "Each line applies that forecast's growth rates to today's estimate of GDP in the year before it." : null,
           soFarWords,
+          firstWords,
           range === "all" ? forecaster.allRangeNote : null,
         ].filter(Boolean),
         caveats: [
@@ -637,7 +668,7 @@ function VintagesView({ card, file, level, switches, soFarSeries, forecaster: ch
             href: forecaster.sourceHref,
             note: obrNote ?? undefined,
           },
-          { label: "Outturn", note: outturnNote },
+          first ? { label: `Outturn: ${FIRST_RELEASE_SOURCE.label}`, href: FIRST_RELEASE_SOURCE.href, note: outturnNote } : { label: "Outturn", note: outturnNote },
           ...(soFarSource
             ? [{ label: `Year so far: ${[soFarSource.publisher, soFarSource.dataset, soFarSource.series_id].filter(Boolean).join(", ")}`, href: soFarSource.url && /^https?:/.test(soFarSource.url) ? soFarSource.url : undefined }]
             : []),
@@ -661,7 +692,7 @@ function VintagesView({ card, file, level, switches, soFarSeries, forecaster: ch
             </thead>
             <tbody>
               <tr className="is-outturn">
-                <th scope="row">Outturn</th>
+                <th scope="row">{outturnLabel}</th>
                 {rows.map((r) => (
                   <td key={r.period}>{r.outturn != null ? fmt(r.outturn) : soFar && r.period === soFar.period ? `${fmt(soFar.value)} so far` : "—"}</td>
                 ))}
@@ -702,7 +733,7 @@ function VintagesView({ card, file, level, switches, soFarSeries, forecaster: ch
                 tickMargin={6}
               />
               <YAxis domain={axis.domain} allowDataOverflow={clipped} ticks={axis.ticks} tickFormatter={tickFmt} tick={TICK_STYLE} axisLine={false} tickLine={false} width={yWidth} />
-              <Tooltip {...TOOLTIP_PROPS} content={(props) => <VintageTooltip {...props} focus={focus} vintages={shown} fmt={fmt} soFar={soFar} starts={starts} periodLabel={periodLabel} />} />
+              <Tooltip {...TOOLTIP_PROPS} content={(props) => <VintageTooltip {...props} focus={focus} vintages={shown} fmt={fmt} soFar={soFar} starts={starts} periodLabel={periodLabel} outturnLabel={outturnLabel} />} />
               {lines.map((v) => {
                 const isFocus = v.id === focus;
                 const isLatest = v.id === latest.id;
@@ -745,7 +776,7 @@ function VintagesView({ card, file, level, switches, soFarSeries, forecaster: ch
                   isAnimationActive={false}
                 />
               )}
-              <Line {...LINE_STYLE} dataKey="outturn" name="Outturn" stroke={CHART_COLOURS.ink} activeDot={ACTIVE_DOT} connectNulls={false} />
+              <Line {...LINE_STYLE} dataKey="outturn" name={outturnLabel} stroke={CHART_COLOURS.ink} activeDot={ACTIVE_DOT} connectNulls={false} />
               {marks.length > 0 && <Customized component={<ClipMarks marks={marks} label={markLabel} />} />}
               {unitTitle && <Customized component={<ChartUnitLabel text={unitTitle} horizontal />} />}
             </LineChart>
