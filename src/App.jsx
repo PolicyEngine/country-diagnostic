@@ -544,8 +544,8 @@ function App({ updated = null, dataVersion = null, checked = null, checkedAt = n
 
   // The views with sub-tabs open into their band (SubTabs)
   const hasSubTabs = Boolean(viewByKey[activeTab]?.subTabs?.length);
-  // Every download names the data's dates (exportFrame)
-  const downloadContext = useMemo(() => ({ updated, dataThrough }), [updated, dataThrough]);
+  // Every download names when the data was updated (exportFrame)
+  const downloadContext = useMemo(() => ({ updated }), [updated]);
 
   return (
     <DownloadContext.Provider value={downloadContext}>

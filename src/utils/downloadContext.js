@@ -1,13 +1,13 @@
 import { createContext, useContext } from "react";
 
 /**
- * What every downloaded file says about the data beyond its own card: the
- * latest period it covers (`dataThrough`) and when it was last refreshed
- * (`updated`), from the data job's manifest; null until published. The
- * page provides it; ChartDownloadMenu reads it into the file's frame
- * (exportFrame).
+ * What every downloaded file says about the data beyond its own card: when
+ * it was last refreshed (`updated`), from the data job's manifest; null
+ * until published. The page provides it; ChartDownloadMenu reads it into
+ * the file's frame (exportFrame). The period the data runs to is the
+ * card's own (ChartDownloadMenu's `dataThrough`), not the tab's.
  */
-export const DownloadContext = createContext({ updated: null, dataThrough: null });
+export const DownloadContext = createContext({ updated: null });
 
 export const useDownloadContext = () => useContext(DownloadContext);
 
