@@ -1,7 +1,7 @@
 """US all-data downloads (public/data/us/all-data.xlsx and all-data.csv.zip),
 byte-for-byte reproducible like the UK files. Series marked
-``downloads: false`` (University of Michigan, Freddie Mac: terms not read)
-are left out."""
+``downloads: false`` (University of Michigan, Freddie Mac: terms not read;
+the Atlanta Fed: non-commercial reproduction only) are left out."""
 
 from __future__ import annotations
 
@@ -28,7 +28,8 @@ from .registry import USRegistry, in_downloads
 
 EXCLUDED_NOTE = (
     "University of Michigan inflation expectations and Freddie Mac mortgage rates are left out: "
-    "their terms of reuse have not been confirmed (PLAN-US.md section 9). They are on the page."
+    "their terms of reuse have not been confirmed (PLAN-US.md section 9). The Atlanta Fed Wage Growth Tracker "
+    "is left out because the Bank allows reproduction only when it is not for commercial gain. They are on the page."
 )
 README = [
     ["US economy tracker: all data"],
