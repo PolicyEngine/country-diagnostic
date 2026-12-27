@@ -1153,8 +1153,11 @@ FIRST_RELEASE_NOTE = (
     "Outturn is real GDP growth as ONS first published it: each year's four quarters over "
     "the four before, both from the first release with that year's fourth quarter (ONS "
     "real-time database, ABMI). For 2002 to 2017 that was January's preliminary "
-    "estimate; since 2018 it has been February's first quarterly estimate."
+    "estimate; before and since, mostly February's estimate."
 )
+
+
+FIRST_RELEASE_NAME = "GDP as first published"
 
 
 def gdp_first_release(
@@ -1162,7 +1165,9 @@ def gdp_first_release(
 ) -> dict:
     """The outturn_first_release block of vintages/gdp.json. If the source
     failed, or returned fewer years than the file holds, the file's own block
-    stays: a first estimate never changes, so an old one is never wrong."""
+    stays; a year the file holds keeps its figure whatever the source now says.
+    A first estimate never changes, so an old one is never wrong. Each problem
+    is a note that starts with FIRST_RELEASE_NAME, which cmd_build reports."""
     key = "outturn_first_release"
     kept = {
         k: previous[k] for k in (key, f"{key}_note") if previous and previous.get(k)
@@ -1178,10 +1183,23 @@ def gdp_first_release(
             if fetched
             else "not fetched this run"
         )
-        report.notes.append(f"GDP as first published: last data kept ({reason})")
+        report.notes.append(f"{FIRST_RELEASE_NAME}: last data kept ({reason})")
         return kept
+    held = {o["period"]: o for o in kept.get(key, [])}
+    changed = [
+        o["period"]
+        for o in rows
+        if o["period"] in held and held[o["period"]]["value"] != o["value"]
+    ]
+    if changed:
+        report.notes.append(
+            f"{FIRST_RELEASE_NAME}: the source's figures for {', '.join(changed)} "
+            "differ from the ones held, which are kept"
+        )
     return {
-        key: [dict(o, source=ons_realtime.SOURCE) for o in rows],
+        key: [
+            held.get(o["period"]) or dict(o, source=ons_realtime.SOURCE) for o in rows
+        ],
         f"{key}_note": FIRST_RELEASE_NOTE,
     }
 

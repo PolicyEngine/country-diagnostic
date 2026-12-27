@@ -68,7 +68,7 @@ def cmd_build_us(args) -> int:
 def cmd_build(args) -> int:
     if getattr(args, "country", "uk") == "us":
         return cmd_build_us(args)
-    from .build import build_all, read_json
+    from .build import FIRST_RELEASE_NAME, build_all, read_json
     from .calendar import build_calendar
     from .fetch import add_first_published, fetch_all
 
@@ -103,6 +103,11 @@ def cmd_build(args) -> int:
         },
         "notes": report.notes,
     }
+    # not a registry series, so its problems come as notes
+    for note in report.notes:
+        name, _, why = note.partition(": ")
+        if name == FIRST_RELEASE_NAME:
+            summary["stale_sources"][name] = why
     if args.summary:
         with open(args.summary, "w") as f:
             json.dump(summary, f, indent=1)

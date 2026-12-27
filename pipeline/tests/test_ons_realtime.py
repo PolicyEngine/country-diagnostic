@@ -165,3 +165,41 @@ def test_a_file_cut_short_keeps_the_last_data():
     assert "years missing: 1982" in report.notes[0] and report.errors == []
     # nothing fetched and nothing held: no list, so the page shows no toggle
     assert build.gdp_first_release(None, None, report) == {}
+
+
+def test_a_first_estimate_held_is_never_changed():
+    committed = build.read_json(PUBLIC_DATA / "vintages" / "gdp.json")
+    held = committed["outturn_first_release"]
+    rows = [{k: o[k] for k in ("period", "value", "published")} for o in held]
+    rows[-1]["value"] += 1
+    rows.append({"period": "2026", "value": 1.2, "published": "2027-02"})
+    report = build.Report()
+    out = build.gdp_first_release(fetch.Fetched(observations=rows), committed, report)[
+        "outturn_first_release"
+    ]
+    assert out[:-1] == held and out[-1]["value"] == 1.2
+    assert len(report.notes) == 1 and held[-1]["period"] in report.notes[0]
+
+
+def test_a_problem_is_reported_for_the_stale_data_issue(tmp_path, monkeypatch):
+    import json
+    from types import SimpleNamespace
+
+    from country_diagnostic_data import calendar, cli
+
+    report = build.Report()
+    monkeypatch.setattr(fetch, "fetch_all", lambda *a, **k: {})
+    monkeypatch.setattr(fetch, "add_first_published", lambda *a, **k: None)
+    monkeypatch.setattr(calendar, "build_calendar", lambda *a, **k: {})
+    monkeypatch.setattr(build, "build_all", lambda *a, **k: report)
+    out = tmp_path / "summary.json"
+    args = SimpleNamespace(
+        country="uk", today="2026-12-27", max_age=0, offline=True, summary=str(out)
+    )
+    assert cli.cmd_build(args) == 0
+    assert json.loads(out.read_text())["stale_sources"] == {}
+    build.gdp_first_release(fetch._fail(FetchError("HTTP 503")), None, report)
+    assert cli.cmd_build(args) == 0
+    stale = json.loads(out.read_text())["stale_sources"]
+    assert list(stale) == ["GDP as first published"]
+    assert "HTTP 503" in stale["GDP as first published"]
