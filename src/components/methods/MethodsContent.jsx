@@ -60,6 +60,7 @@ import {
   seriesView,
 } from "./methodsData";
 import { UsCboSection, UsCredits } from "./UsMethodsContent";
+import { UsDataCredits } from "./UsDataCredits";
 import "./MethodsContent.css";
 
 export { releaseLag } from "./methodsData";
@@ -527,7 +528,15 @@ export default function MethodsContent({ files = null, latest: latestProp = null
           <GlossaryList query={glossaryQuery} onQuery={setGlossaryQuery} terms={glossaryTerms} />,
         )}
 
-        {us && card("method-credits", { lead: "Where the tracker's ideas come from." }, <UsCredits />)}
+        {us &&
+          card(
+            "method-credits",
+            { lead: "Where the tracker's ideas come from, and the credits its data publishers ask for." },
+            <>
+              <UsCredits />
+              <UsDataCredits />
+            </>,
+          )}
 
         {card(
           "method-downloads",
