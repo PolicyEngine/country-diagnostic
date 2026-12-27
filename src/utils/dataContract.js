@@ -87,6 +87,22 @@ export function readSeries(json) {
 }
 
 /**
+ * A value's distance from its row's average in SD, unrounded. The file's z
+ * is this rounded to two decimals, and rounding that again to one for the
+ * page can print 1.3 for a 1.249 the dial and the history print as 1.2.
+ * The file's own z where it has none (not compared) or where its value and
+ * baseline do not give it.
+ */
+function fullZ(value, z, baseline) {
+  const fileZ = num(z);
+  if (fileZ == null || value == null || baseline?.mean == null) return fileZ;
+  const sd = Math.max(Number(baseline.sd) || 0, Number(baseline.sd_floor) || 0);
+  if (!(sd > 0)) return fileZ;
+  const exact = (value - Number(baseline.mean)) / sd;
+  return Math.abs(exact - fileZ) < 0.01 ? exact : fileZ;
+}
+
+/**
  * A heat map file (plan.yaml schemas.heatmap): tab, baseline {start, end},
  * columns ["2025-11", …], groups [{id, label, rows [{series, label, unit,
  * transform, period_convention?, decimals?, latest {period, value, z,
@@ -100,12 +116,12 @@ export function readHeatmap(json) {
   if (!json || typeof json !== "object") return null;
   // The pipeline writes each cell's `period` as its month column and keeps
   // the observation's own period in `source_period`
-  const cell = (c) => ({
+  const cell = (c, baseline) => ({
     ...c,
     column: c.column ?? (c.source_period !== undefined ? String(c.period) : undefined),
     period: c.source_period ?? c.period,
     value: num(c.value),
-    z: num(c.z),
+    z: fullZ(num(c.value), c.z, baseline),
   });
   // A US file: the US pipeline lists its not-yet-available rows (the UK's has no such list)
   const isUs = json.country === "us" || Array.isArray(json.not_yet_available);
@@ -125,9 +141,9 @@ export function readHeatmap(json) {
           ...r,
           unit: changeUnit(r.transform, isUs ? usUnit(r.unit) : r.unit),
           label: r.label ?? r.series,
-          latest: r.latest ? { ...r.latest, value: num(r.latest.value), z: num(r.latest.z) } : null,
+          latest: r.latest ? { ...r.latest, value: num(r.latest.value), z: fullZ(num(r.latest.value), r.latest.z, r.baseline) } : null,
           baseline: r.baseline ?? null,
-          cells: asArray(r.cells).map(cell),
+          cells: asArray(r.cells).map((c) => cell(c, r.baseline)),
           flags: asArray(r.flags),
         })),
       })),
