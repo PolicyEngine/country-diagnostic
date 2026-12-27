@@ -2,6 +2,7 @@ import { useState } from "react";
 import { CartesianGrid, Line, LineChart, ReferenceArea, ReferenceDot, ReferenceLine, ResponsiveContainer, XAxis, YAxis } from "recharts";
 import ChartCard from "../ChartCard";
 import ViewToggle from "../ViewToggle";
+import { Segmented } from "../ControlBar";
 import LegendBox from "../legend/LegendBox";
 import { ChartRows, HistoryChart, lineAxis } from "../charts/HistoryChart";
 import { Tooltip } from "../ViewportTooltip";
@@ -10,10 +11,10 @@ import CardState from "./CardState";
 import FigureCard from "./FigureCard";
 import { Answer, Breakdown, MoneyRows, Part, QuietNote, StatusTag } from "./households/Answer";
 import TitleIcon from "../TitleIcon";
-import { FamilyFacts, RentCap } from "./households/HouseholdVisuals";
+import { CountedLists, FamilyFacts, RentCap } from "./households/HouseholdVisuals";
 import { BreakdownDisclosure, MoneyTiles, NetWaterfall, NextChip, PensionTicket, TripleRace, UcStaircase } from "./households/UkVisuals";
 import { Banknote, Calculator, ChartBarBig, ShoppingCart, TrendingUp, Wallet } from "lucide-react";
-import { change, familyFacts, familySteps, frozenRuns, ratePounds, signedPounds, suspendedInputs, ucUplift, ukFamilyRows, upratingSentence, wholePounds, yearsText } from "./households/householdData";
+import { change, exampleHouseholds, familyFacts, familySteps, frozenRuns, publishedCheckText, ratePounds, signedPounds, suspendedInputs, ucUplift, ukFamilyRows, upratingSentence, wholePounds, yearsText } from "./households/householdData";
 import useDataFile from "../../hooks/useDataFile";
 import useElementWidth from "../../hooks/useElementWidth";
 import { FILES, PARSE } from "../../utils/dataContract";
@@ -442,16 +443,20 @@ function UpratingMarks({ history, series, axis, runs }) {
 }
 
 /**
- * The example family's net income this year and next (PLAN.md section
+ * An example household's net income this year and next (PLAN.md section
  * 7a), as the US family's card: the change first, the lines that make it
  * as a waterfall, what next year's net income adds up from, and their rent
- * against the housing cap; every line, £0 ones too, in the table.
+ * against the housing cap; every line, £0 ones too, in the table. The
+ * selector switches between the family and the file's other households;
+ * the chart, table, download and About this chart follow it.
  */
 export function ExampleFamily({ card }) {
   const file = useHouseholds();
   const [view, setView] = useState("chart");
-  const family = file.rows?.benefit_uprating?.example_family;
-  const rows = family?.rows?.length || family?.lines?.length ? ukFamilyRows(family) : [];
+  const [chosen, setChosen] = useState("family");
+  const households = exampleHouseholds(file.rows?.benefit_uprating);
+  const family = households.find((h) => h.id === chosen) ?? households[0];
+  const rows = family ? ukFamilyRows(family) : [];
   if (!rows.length) return wait(card, file);
   const years = family.years ?? ["This year", "Next year"];
   const net = rows.at(-1);
@@ -459,7 +464,9 @@ export function ExampleFamily({ card }) {
   const steps = familySteps(rows);
   const parts = rows.filter((r) => !r.of && !r.total && Math.round(r.to) !== 0).map((r) => ({ key: r.key, label: r.label, value: Math.round(r.to) }));
   const lha = family.lha;
-  const facts = familyFacts(family.description, { area: lha?.area });
+  const isFamily = family.id === "family";
+  const noun = isFamily ? "family" : "household";
+  const facts = family.facts ?? familyFacts(family.description, { area: lha?.area });
   const csv = () =>
     buildChartCsv({
       title: card.title,
@@ -474,7 +481,10 @@ export function ExampleFamily({ card }) {
       ],
       rows: rows.map((r) => ({ ...r, ...change(r.from, r.to), section: r.of ? "Universal Credit" : "" })),
       notes: [
-        family.description ? `Family: ${family.description}` : null,
+        family.description ? `${isFamily ? "Family" : "Household"}: ${family.description}` : null,
+        family.basis ?? null,
+        ...(family.counted ?? []).map((t) => `Counted: ${t}`),
+        ...(family.not_counted ?? []).map((t) => `Not counted: ${t}`),
         lha?.cap != null ? `Rent ${ratePounds(lha.rent)} a month; Local Housing Allowance cap ${ratePounds(lha.cap)} a month; not covered ${ratePounds(lha.uncovered)} a month` : null,
       ].filter(Boolean),
     });
@@ -484,25 +494,51 @@ export function ExampleFamily({ card }) {
       title={card.title}
       icon={card.icon}
       viewToggle={<ViewToggle value={view} onChange={setView} name={card.title} />}
-      download={{ filename: card.id, csv }}
+      controls={
+        households.length > 1 ? (
+          <div className="family-choice">
+            <Segmented
+              group={{
+                label: "Household",
+                value: family.id,
+                onChange: setChosen,
+                options: households.map((h) => ({
+                  value: h.id,
+                  ariaLabel: h.label,
+                  label: (
+                    <>
+                      <TitleIcon name={h.icon} bare size={14} />
+                      {h.label}
+                    </>
+                  ),
+                })),
+              }}
+            />
+          </div>
+        ) : null
+      }
+      download={{ filename: isFamily ? card.id : `${card.id}-${family.id.replaceAll("_", "-")}`, title: isFamily ? undefined : `${card.title}: ${family.label.toLowerCase()}`, csv }}
       dates={{ text: years.length ? `Data through ${years.at(-1)} rates` : null, series: [] }}
       info={{
-        shows: "What one example family gets and pays, and its net income, this year and next.",
+        shows: `What one example ${noun} gets and pays, and its net income, this year and next.${households.length > 1 ? " Choose the household above the chart; the download is for the one shown." : ""}`,
         read: [
           steps.length
-            ? `The waterfall starts at the family's ${years[0]} net income, adds each amount that changes (teal up, grey down), each starting where the last ended, and ends at ${years[1]}'s. Its scale starts near the totals, not at zero, as the break in the total bars marks, so the changes show.`
+            ? `The waterfall starts at the ${noun}'s ${years[0]} net income, adds each amount that changes (teal up, grey down), each starting where the last ended, and ends at ${years[1]}'s. Its scale starts near the totals, not at zero, as the break in the total bars marks, so the changes show.`
             : null,
-          "Show the full breakdown lists every amount in the family's net income next year; the table has every amount in both years, including those that are £0 or do not change. Amounts received are positive and amounts paid negative. The indented lines make up the Universal Credit above them.",
+          `Show the full breakdown lists every amount in the ${noun}'s net income next year; the table has every amount in both years, including those that are £0 or do not change. Amounts received are positive and amounts paid negative.${rows.some((r) => r.of) ? " The indented lines make up the Universal Credit above them." : ""}`,
         ],
         how: [
           family.rows_note,
-          "PolicyEngine UK calculates each amount for the family under each year's rules, with the same earnings both years. Amounts are £ a year, rounded to whole pounds.",
+          family.basis ?? null,
+          `PolicyEngine UK calculates each amount for the ${noun} under each year's rules${isFamily ? ", with the same earnings both years" : ""}. Amounts are £ a year, rounded to whole pounds.`,
+          publishedCheckText(family.published_check),
           "Change: next year's amount minus this year's, in pounds and per cent.",
           lha?.cap != null ? "Universal Credit's housing element pays rent up to the Local Housing Allowance cap for the area and household size; rent above it is not covered." : null,
         ],
-        caveats: [lha?.caveat?.text ?? family.note, "The family is an example; other families' changes differ."],
+        caveats: [lha?.caveat?.text ?? family.note, isFamily ? "The family is an example; other families' changes differ." : "The household is an example; other households' changes differ."],
         sources: [
           PE_SOURCE(file.rows),
+          ...(family.sources ?? []),
           ...(lha?.source ? [{ label: "DWP, Universal Credit Local Housing Allowance rates", href: lha.source }] : []),
           ...(lha?.caveat?.url ? [{ label: lha.caveat.title ?? "Local Housing Allowance freeze", href: lha.caveat.url }] : []),
         ],
@@ -514,7 +550,7 @@ export function ExampleFamily({ card }) {
         </div>
       ) : (
         <div className="chart-plot family-plot uk-stack">
-          <FamilyFacts facts={facts} />
+          <FamilyFacts facts={facts} label={isFamily ? "The family" : "The household"} />
           <div className="uk-hero is-inline">
             <span className="answer-value">{signedPounds(netChange)}</span>
             <p className="uk-hero-line">
@@ -555,6 +591,7 @@ export function ExampleFamily({ card }) {
               tip={lha.caveat?.text ?? null}
             />
           )}
+          <CountedLists counted={family.counted ?? []} notCounted={family.not_counted ?? []} />
         </div>
       )}
     </ChartCard>

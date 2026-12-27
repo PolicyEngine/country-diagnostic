@@ -129,7 +129,7 @@ export const VIEWS = [
         cards: [
           { title: "April's benefit rise", icon: "handHeart", line: "The CPI rate that sets most benefits' April rise.", kind: "uprating_now" },
           { title: "Benefit rises each April and the CPI behind them", icon: "bars", line: "Each year from 2012.", kind: "uprating_history" },
-          { title: "An example family's benefits and net income", icon: "usersRound", line: "Universal Credit, Child Benefit and net income this year and next, from PolicyEngine UK.", kind: "example_family" },
+          { title: "Example households: benefits and net income", icon: "usersRound", line: "What example households in Leeds receive and pay this year and next, from PolicyEngine UK.", kind: "example_family" },
         ],
       },
       {

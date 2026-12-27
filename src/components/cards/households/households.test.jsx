@@ -1,9 +1,10 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { ExampleFamily, TripleLockHistory, TripleLockNow, UpratingHistory, UpratingNow, frozenLabel, tripleLockHeadline } from "../HouseholdCards";
-import { addsUp, familyFacts, frozenRuns, ratePounds, signedPct, signedPounds, suspendedInputs, ukFamilyRows, upratingSentence, wholePounds, yearsText } from "./householdData";
+import { addsUp, exampleHouseholds, familyFacts, frozenRuns, publishedCheckText, ratePounds, signedPct, signedPounds, suspendedInputs, ukFamilyRows, upratingSentence, wholePounds, yearsText } from "./householdData";
 import { serveFixtures, stopServing } from "../../../test/fixtureFetch";
 import FIXTURE from "../../../test/fixtures/households.json";
+import { PARSE } from "../../../utils/dataContract";
 
 const settle = async () => {
   for (let i = 0; i < 3; i += 1) await act(() => new Promise((resolve) => setTimeout(resolve, 0)));
@@ -222,6 +223,80 @@ describe("example family", () => {
     await openAbout();
     expect(screen.getByText(/held at their April 2024 level since April 2025/)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Modification\) Order 2026/ })).toHaveAttribute("href", "https://www.legislation.gov.uk/uksi/2026/5/made");
+  });
+});
+
+describe("example households", () => {
+  const card = { id: "fam", title: "Example households", line: "x" };
+  const others = FIXTURE.benefit_uprating.example_households;
+  const read = () => PARSE.households(JSON.stringify(FIXTURE)).benefit_uprating;
+  const choose = async (name) => {
+    fireEvent.click(within(screen.getByRole("radiogroup", { name: "Household" })).getByRole("radio", { name }));
+    await settle();
+  };
+
+  it("starts on the family, with a radio and an icon for each household", async () => {
+    await show(<ExampleFamily card={card} />);
+    const radios = within(screen.getByRole("radiogroup", { name: "Household" })).getAllByRole("radio");
+    expect(radios.map((r) => r.textContent)).toEqual(["Family of four", ...others.map((h) => h.label)]);
+    expect(radios.map((r) => r.getAttribute("aria-checked"))).toEqual(["true", "false", "false", "false"]);
+    for (const r of radios) expect(r.querySelector("svg")).not.toBeNull();
+    expect(screen.queryByRole("region", { name: "Counted" })).toBeNull();
+  });
+
+  it.each(others.map((h) => [h.label, h]))("shows %s: its change, facts and what is counted", async (label, h) => {
+    await show(<ExampleFamily card={card} />);
+    await choose(label);
+    const total = h.rows.find((r) => r.kind === "total");
+    const [a, b] = Object.keys(h.years);
+    expect(document.querySelector(".uk-hero")).toHaveTextContent(`${signedPounds(Math.round(total[b]) - Math.round(total[a]))}a year in net income: ${wholePounds(total[a])} in ${a}, ${wholePounds(total[b])} in ${b}`);
+    const facts = screen.getByRole("list", { name: "The household" });
+    for (const f of h.facts) expect(within(facts).getByText(f.text)).toBeInTheDocument();
+    for (const [name, items] of [["Counted", h.counted], ["Not counted", h.not_counted]]) {
+      const list = screen.getByRole("region", { name });
+      for (const t of items) expect(within(list).getByText(t)).toBeInTheDocument();
+    }
+    expect(Boolean(document.querySelector(".rent-cap"))).toBe(Boolean(h.lha));
+    // The choice stays when the view changes
+    fireEvent.click(screen.getByRole("radio", { name: /as table/i }));
+    await settle();
+    expect(screen.getByRole("radio", { name: label })).toHaveAttribute("aria-checked", "true");
+    expect(within(screen.getByRole("table")).getByRole("row", { name: /Net income/ })).toHaveTextContent(wholePounds(total[b]));
+  });
+
+  it("moves between households with the arrow keys", async () => {
+    await show(<ExampleFamily card={card} />);
+    const group = screen.getByRole("radiogroup", { name: "Household" });
+    fireEvent.keyDown(group, { key: "ArrowRight" });
+    await settle();
+    expect(within(group).getByRole("radio", { name: others[0].label })).toHaveAttribute("aria-checked", "true");
+    expect(within(group).getAllByRole("radio").filter((r) => r.tabIndex === 0)).toHaveLength(1);
+  });
+
+  it("never passes the internal marker on, from the family or the others", async () => {
+    expect(FIXTURE.benefit_uprating.example_family.open_question).toBeTruthy();
+    expect(JSON.stringify(read())).not.toMatch(/open_question|confirmation|PLAN\.md/);
+    await show(<ExampleFamily card={card} />);
+    for (const h of others) {
+      await choose(h.label);
+      expect(document.body.textContent).not.toMatch(/confirmation|PLAN\.md/);
+    }
+  });
+
+  it("reads lines that add up to net income, and shows only the family where the file has no others", () => {
+    const u = read();
+    expect(exampleHouseholds(u)).toHaveLength(4);
+    for (const h of exampleHouseholds(u)) expect(addsUp(ukFamilyRows(h))).toBe(true);
+    expect(exampleHouseholds({ ...u, example_households: undefined }).map((h) => h.id)).toEqual(["family"]);
+  });
+
+  it("says which amounts differ from the published rates, and by how much", () => {
+    const [pensioner, parent] = read().example_households;
+    expect(publishedCheckText(pensioner.published_check)).toBe("Checked against the published rates: all 2 amounts match to the penny.");
+    expect(publishedCheckText(parent.published_check)).toBe(
+      "Checked against the published rates: 4 of 6 amounts match to the penny. Universal Credit child element, 2027-28: £314.58 a month × 12 is £3,774.96; PolicyEngine UK has £3,774.93, £0.03 less. Child Benefit, eldest or only child, 2027-28: £28.00 a week × 52 is £1,456.00; PolicyEngine UK has £1,455.83, £0.17 less.",
+    );
+    expect(publishedCheckText([])).toBeNull();
   });
 });
 
