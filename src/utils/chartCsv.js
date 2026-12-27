@@ -2,7 +2,8 @@
  * CSV downloads of what a chart plots, for the current selection and year.
  *
  * Every file has the same shape: a UTF-8 byte-order mark (so spreadsheets
- * read £ signs), a "# title" line, one "# Units: ... | Source: ..." line,
+ * read £ signs), a "# title" line, one "# Units: ... | Source: ..." line
+ * ("# Source: ..." where there are no units),
  * the header row and the data rows. The values are the chart's own data,
  * rounded only to remove floating-point noise.
  */
@@ -32,7 +33,8 @@ export function formatCsvNumber(value, decimals = 4) {
  *
  * @param {Object} spec
  * @param {string} spec.title - What the file holds, e.g. "Consumer price inflation"
- * @param {string} spec.units - The units of the value columns
+ * @param {string} [spec.units] - The units of the value columns; empty or
+ *   "None" leaves them out of the file
  * @param {string} [spec.source] - Where the figures come from
  * @param {Array<{key: string, label: string, decimals?: number}>} spec.columns
  *   - Columns in order; a column with `decimals` is numeric
@@ -58,7 +60,7 @@ export function buildChartCsv({
   };
   const lines = [
     csvField(`# ${title}`),
-    words(`# Units: ${units} | Source: ${source}`),
+    words(hasUnits(units) ? `# Units: ${units} | Source: ${source}` : `# Source: ${source}`),
     ...(licence ? [words(`# Licence: ${licenceText(licence)}`)] : []),
     columns.map((column) => words(column.label)).join(","),
     ...rows.map((row) => columns.map((column) => cell(column, row)).join(",")),
@@ -66,6 +68,9 @@ export function buildChartCsv({
   ];
   return `﻿${lines.join("\r\n")}\r\n`;
 }
+
+/** Whether there are units to name: not for a list of words ("None") or a plain ratio. */
+const hasUnits = (units) => !/^(none)?$/i.test(String(units ?? "").trim());
 
 /** A licence code as words: "OGL-UK-3.0" -> "Open Government Licence v3.0 (OGL-UK-3.0)". */
 export function licenceText(code) {

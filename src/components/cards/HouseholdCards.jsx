@@ -154,24 +154,26 @@ export function UpratingNow({ card }) {
   const monthly = rates.every((v) => v != null) ? { from: rates[0], to: rates[1] } : null;
   const status = statusOf(u.state, u.source);
   const tiles = upratingTiles(u, { year, fiscal, cpi: cpi.value });
+  const csvUnit = (tile) => `£ ${tile.unit}`.trim();
   const csv = () =>
     buildChartCsv({
       title: card.title,
-      units: "Per cent; £ a month",
+      units: [...new Set(["Per cent", ...tiles.map(csvUnit), ...(monthly ? ["£ a month"] : [])])].filter(Boolean).join("; "),
       columns: [
         { key: "label", label: "Figure" },
-        { key: "value", label: "Per cent", decimals: 2 },
+        { key: "unit", label: "Unit" },
+        { key: "value", label: "Value", decimals: 2 },
       ],
       rows: [
-        { label: `CPI, 12 months to ${cpiWhen}`, value: cpi.value },
-        { label: `Rise in most benefits from ${april}`, value: rise },
-        ...tiles.map((t) => ({ label: `${t.csvLabel}, ${year}`, value: t.value })),
-        ...(uc?.uplift != null ? [{ label: `Universal Credit Act 2025 uplift, ${fiscal}`, value: uc.uplift }] : []),
-        ...(uc?.rise != null ? [{ label: `Universal Credit standard allowance, rise from ${april}`, value: uc.rise }] : []),
+        { label: `CPI, 12 months to ${cpiWhen}`, unit: "Per cent", value: cpi.value },
+        { label: `Rise in most benefits from ${april}`, unit: "Per cent", value: rise },
+        ...tiles.map((t) => ({ label: `${t.csvLabel}, ${year}`, unit: csvUnit(t), value: t.value })),
+        ...(uc?.uplift != null ? [{ label: `Universal Credit Act 2025 uplift, ${fiscal}`, unit: "Per cent", value: uc.uplift }] : []),
+        ...(uc?.rise != null ? [{ label: `Universal Credit standard allowance, rise from ${april}`, unit: "Per cent", value: uc.rise }] : []),
         ...(monthly
           ? [
-              { label: `Universal Credit standard allowance, single 25 or over, £ a month, ${year - 1}`, value: monthly.from },
-              { label: `Universal Credit standard allowance, single 25 or over, £ a month, ${year}`, value: monthly.to },
+              { label: `Universal Credit standard allowance, single 25 or over, £ a month, ${year - 1}`, unit: "£ a month", value: monthly.from },
+              { label: `Universal Credit standard allowance, single 25 or over, £ a month, ${year}`, unit: "£ a month", value: monthly.to },
             ]
           : []),
       ],
@@ -312,7 +314,7 @@ export function UpratingHistory({ card }) {
       icon={card.icon}
       summary={summary}
       viewToggle={<ViewToggle value={view} onChange={setView} name={card.title} />}
-      download={{ filename: card.id, csv, legendItems: legendItems.map((i) => ({ label: i.label, color: i.colour })) }}
+      download={{ filename: card.id, csv, legendItems: legendItems.map((i) => ({ label: i.label, color: i.colour, type: i.key === "basic_state_pension" ? "diamond" : i.kind })) }}
       dates={{ text: latest?.september_cpi_period ? `Data through ${formatPeriod(latest.september_cpi_period)}` : null, series: [] }}
       info={{
         shows: "September CPI against the actual April rise in the Universal Credit standard allowance and the basic State Pension, each year.",
