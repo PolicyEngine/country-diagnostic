@@ -320,7 +320,6 @@ series:
 - {id: "consumer_delinq", plan_id: null, tab: "money_housing", group: "Credit detail", label: "Delinquency rate on all consumer loans, all banks (seasonally adjusted)", short_label: "Consumer loan delinquency", unit: "percent", decimals: 2, frequency: "Q", period_convention: "quarter", transform: "level", heatmap: true, good: lower, typical_lag: "~8 weeks", hard_bounds: [0.5, 15], importance: 2, source: {kind: "fed", rel: "CHGDEL", series_name: "STFBQDC%STFBAILC_XEOP_MA.Q", publisher: "Federal Reserve Board", dataset: "Charge-off and delinquency rates on loans and leases at commercial banks", series_id: "STFBQDC%STFBAILC_XEOP_MA.Q", url: "https://www.federalreserve.gov/releases/chargeoff/data/FRB_CHGDEL_xml.zip", licence: "Federal Reserve Board data, public domain"}}
 excluded:
 - {plan_id: r_cpi_e, reason: "UNVERIFIED in the plan: BLS research file; v1.1"}
-- {plan_id: gdpnow, reason: "UNVERIFIED in the plan: Atlanta Fed workbook path to resolve; a model nowcast, not an outturn; v1.1"}
 - {plan_id: cbo_econ_vintages, reason: "Not a series: read by us/cbo_econ.py for the forecast vintages and dial references"}
 - {plan_id: cbo_econ_history, reason: "UNVERIFIED: cbo.gov blocks scripts; hand download into data_inputs/us/cbo/ still to do"}
 - {plan_id: spf, reason: "Not a series: read by us/spf.py for the forecast vintages toggle"}
@@ -330,5 +329,7 @@ excluded:
 - {plan_id: release_cal_fomc, reason: "Calendar source: us/calendar.py"}
 - {plan_id: release_cal_bea, reason: "Calendar source: us/calendar.py"}
 - {plan_id: release_cal_bls, reason: "Calendar source: us/calendar.py (the per-release schedule pages answer an identifying User-Agent)"}
+# plan ids shown only as a mark on a dial, not as a series (gdpnow: us/gdpnow.py)
+dial_mark_ids: [gdpnow]
 # plan ids for Public finances measures not built as registry series (yet)
 public_finances_ids: [deficit_fytd, rcpt_individual, rcpt_corporate, interest_expense, avg_rate_marketable, cbo_budget_vintages]

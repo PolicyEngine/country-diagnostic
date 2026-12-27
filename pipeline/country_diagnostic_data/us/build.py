@@ -38,6 +38,7 @@ from ..build import (
     write_if_changed,
 )
 from ..fetch import Fetched
+from . import gdpnow
 from .paths import REPO_ROOT, US_ACKNOWLEDGED_FLAGS_FILE, US_DATA
 from .registry import USRegistry, in_downloads
 
@@ -629,6 +630,8 @@ def build_dials(
     out_dir: Path,
     now: str,
     report: Report,
+    nowcast: dict | None = None,
+    calendar: dict | None = None,
 ) -> None:
     dials = []
     held = {
@@ -705,6 +708,16 @@ def build_dials(
                 for r in (held.get(s.dial) or {}).get("references", [])
                 if r["kind"] == "cbo_projection" and r["period"] == year
             ]
+        if s.dial == "growth":
+            shown = (held.get(s.dial) or {}).get("references", [])
+            mark = gdpnow.reference(
+                nowcast,
+                next((r for r in shown if r["kind"] == gdpnow.KIND), None),
+                last["period"],
+                calendar,
+                datetime.fromisoformat(now.replace("Z", "+00:00")),
+            )
+            refs += [mark] if mark else []
         secondary = None
         if spec["secondary"] and spec["secondary"] in payloads:
             s2 = registry.get(spec["secondary"])
@@ -1002,7 +1015,21 @@ def build_all(
                 "status": "failed",
                 "error": f"{type(error).__name__}: {error}",
             }
-    build_dials(registry, payloads, cbo, out_dir, now, report)
+    # GDPNow is one tick on the Growth dial: without it the tick already shown
+    # stays only while it is current (gdpnow.reference)
+    nowcast = None
+    if fetcher is not None:
+        try:
+            nowcast = gdpnow.fetch(fetcher, moment)
+        except Exception as error:  # noqa: BLE001
+            report.statuses["Atlanta Fed GDPNow"] = {
+                "status": "failed",
+                "error": f"{type(error).__name__}: {error}",
+            }
+    build_dials(
+        registry, payloads, cbo, out_dir, now, report, nowcast,
+        calendar if calendar is not None else read_json(out_dir / "calendar.json"),
+    )  # fmt: skip
     if calendar is not None:
         assign_status(
             calendar,

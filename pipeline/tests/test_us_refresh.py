@@ -364,14 +364,17 @@ def test_with_every_source_down_the_data_stay_and_nothing_is_held(us_copy):
         dials["dials"], json.loads((us_copy / "dials.json").read_text())["dials"],
         strict=True,
     ):  # fmt: skip
-        assert a["references"] == b["references"]
+        # all but GDPNow's tick, which goes when it may be out of date
+        assert [r for r in a["references"] if r["kind"] != "nowcast"] == b["references"]
     assert validate.check_lost("HEAD", us_copy) == []
 
     from country_diagnostic_data.us.cli import not_updated
 
     stale = not_updated(reg, report.statuses, cal)
     assert any(k.startswith("BLS (") for k in stale)
-    assert {"CBO economic projections", "forecast vintages"} <= set(stale)
+    assert {
+        "CBO economic projections", "forecast vintages", "Atlanta Fed GDPNow",
+    } <= set(stale)  # fmt: skip
     assert "release calendar: bls" in stale
 
 
