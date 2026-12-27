@@ -123,7 +123,17 @@ def parse_headline(path: Path) -> tuple[tuple[str, str], float]:
     )
     if use is None:
         raise FetchError(f"Ofgem {sheet}: no dual-fuel column at typical use")
-    total = _row(rows, head, col, "GB average, inc VAT", sheet)
+    # Some editions add the rate: "GB average, inc VAT (at 5%)"
+    total = next(
+        (
+            i
+            for i in range(head, len(rows))
+            if norm(rows[i][col]).startswith("GB average, inc VAT")
+        ),
+        None,
+    )
+    if total is None:
+        raise FetchError(f"Ofgem {sheet}: no 'GB average, inc VAT' row")
     value = cell_number(rows[total][use])
     if value is None:
         raise FetchError(f"Ofgem {sheet}: the headline level is blank")

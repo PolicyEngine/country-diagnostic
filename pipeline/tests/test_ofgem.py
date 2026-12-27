@@ -153,6 +153,17 @@ def test_history_must_end_on_the_headline(tmp_path):
         ofgem.fetch_cap(FakeFetcher(path), TODAY)
 
 
+def test_the_headline_row_may_state_the_vat_rate(workbook):
+    wb = load_workbook(workbook)
+    for row in wb[ofgem.HEADLINE_SHEET].iter_rows():
+        for c in row:
+            if c.value == "GB average, inc VAT":
+                c.value = "GB average, inc VAT (at 5%)"
+    wb.save(workbook)
+    cap = ofgem.fetch_cap(FakeFetcher(workbook), TODAY)
+    assert cap["observations"][-1]["value"] == 2166.36
+
+
 def test_a_page_without_the_current_cap_fails(workbook):
     with pytest.raises(FetchError, match="after 2027-03"):
         ofgem.fetch_cap(FakeFetcher(workbook), date(2027, 4, 1))
