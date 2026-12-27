@@ -734,8 +734,9 @@ def build(
                 ),
                 4,
             )
-            # DWP's rate, which can differ by a penny from the Act's
-            # arithmetic; None for a year without one entered
+            # DWP's rate, which can differ from the Act's arithmetic (2026-27: a
+            # penny for a couple, £1.99 for a single person under 25); None for
+            # a year without one entered
             row["published"] = published.get(row["year"], {}).get(
                 f"uc_sa_{key.lower()}"
             )
