@@ -173,6 +173,16 @@ describe("the US example family", () => {
     expect(addsUp(usFamilyRows(fam()))).toBe(false);
   });
 
+  it("lists the credits the family receives: together they are its tax refund, as it owes no tax before credits", () => {
+    const { example_family: family } = HH;
+    const rows = usFamilyRows(family);
+    const line = (key) => rows.find((r) => r.key === key);
+    expect(rows.filter((r) => r.of).map((r) => r.label)).toEqual(["Earned income tax credit", "Child tax credit"]);
+    for (const y of family.years) expect(family.totals[y].income_tax_before_credits).toBe(0);
+    for (const key of ["from", "to"]) expect(line("eitc")[key] + line("ctc_value")[key]).toBe(line("income_tax")[key]);
+    expect(family.note).toContain("the part this family receives");
+  });
+
   it("leads with the net change, steps to it through the lines that change, shows next year adding up, and keeps every line for the table", async () => {
     const f = HH.example_family;
     const [a, b] = f.years;
@@ -182,7 +192,7 @@ describe("the US example family", () => {
     const steps = familySteps(rows);
     // The steps add up to the change, with no credit counted twice
     expect(Math.abs(steps.reduce((sum, s) => sum + s.change, 0) - change)).toBeLessThanOrEqual(1);
-    expect(steps.some((s) => ["eitc", "ctc"].includes(s.key))).toBe(false);
+    expect(steps.some((s) => ["eitc", "ctc_value"].includes(s.key))).toBe(false);
     await show(<UsExampleFamily card={card} />, HH);
     expect(document.querySelector(".answer")).toHaveTextContent(`${plusUsd(change)} a year in net income: ${usd(net[a])} in ${a}, ${usd(net[b])} in ${b}`);
     const items = [...document.querySelectorAll(".waterfall > li")];

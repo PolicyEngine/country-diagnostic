@@ -110,12 +110,14 @@ SIGNS = {
     "employee_payroll_tax": -1,
     "state_income_tax": -1,
 }
-INSIDE_INCOME_TAX = {"eitc", "ctc"}
+INSIDE_INCOME_TAX = {"eitc", "ctc_value"}
 
 
 def family_errors(family: dict | None) -> list[str]:
-    """Market income + benefits + refundable credits - taxes is net income, and
-    the listed rows account for all of it (within whole-dollar rounding)."""
+    """Market income + benefits + refundable credits - taxes is net income, the
+    listed rows account for all of it, and the listed credits account for all of
+    the gap between income tax before and after credits (within whole-dollar
+    rounding)."""
     errors = []
     for y in (family or {}).get("years", []):
         t = family["totals"][y]
@@ -139,5 +141,12 @@ def family_errors(family: dict | None) -> list[str]:
         if abs(listed - net) > 0.5 * (len(rows) + 1):
             errors.append(
                 f"example family {y}: the listed rows add up to {listed:,.0f}, net income is {net:,.0f}; is a benefit or tax missing from FAMILY_VARS in pe_run.py?"
+            )
+        row = {r["variable"]: r[y] for r in family["rows"]}
+        credits = sum(row.get(v, 0) for v in INSIDE_INCOME_TAX)
+        used = t["income_tax_before_credits"] - row["income_tax"]
+        if abs(credits - used) > 0.5 * (len(INSIDE_INCOME_TAX) + 1):
+            errors.append(
+                f"example family {y}: the listed credits add up to {credits:,.0f}, but credits take {used:,.0f} off federal income tax; is a credit shown before its limits?"
             )
     return errors

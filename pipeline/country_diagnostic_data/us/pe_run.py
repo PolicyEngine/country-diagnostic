@@ -31,19 +31,23 @@ FAMILY_VARS = [
     ("employment_income", "Earnings"),
     ("income_tax", "Federal income tax (after credits)"),
     ("eitc", "Earned income tax credit"),
-    ("ctc", "Child tax credit"),
+    # the credit received: what is used against tax plus the refundable part
+    # (`ctc` is the credit before either limit)
+    ("ctc_value", "Child tax credit"),
     ("employee_payroll_tax", "Payroll tax (employee)"),
     ("state_income_tax", "Ohio income tax"),
     ("snap", "SNAP"),
     ("free_school_meals", "Free school meals"),
     ("household_net_income", "Net income"),
 ]
-# what net income is made of, to check that the rows above account for it
+# what net income is made of, and the tax the credits come off, to check that
+# the rows above account for both
 FAMILY_TOTALS = [
     "household_market_income",
     "household_benefits",
     "household_refundable_tax_credits",
     "household_tax_before_refundable_credits",
+    "income_tax_before_credits",
     "household_net_income",
 ]
 PARAMS = {

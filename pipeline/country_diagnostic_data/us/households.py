@@ -523,7 +523,7 @@ def build(
             "totals": {
                 y: {k: _r(v, 2) for k, v in t.items()} for y, t in fam["totals"].items()
             },
-            "note": "PolicyEngine calculation with policyengine-us; negative federal income tax means refundable credits exceed tax. The earned income tax credit and the child tax credit are already counted in the federal income tax line. Health coverage (Medicaid) is not counted in net income here.",
+            "note": "PolicyEngine calculation with policyengine-us; negative federal income tax means refundable credits exceed tax. The earned income tax credit and the child tax credit are already counted in the federal income tax line. The child tax credit shown is the part this family receives; the full credit can be larger, because the part paid beyond the tax owed is limited. Health coverage (Medicaid) is not counted in net income here.",
         }
         status = "ok"
     else:
@@ -633,8 +633,8 @@ def build(
         "thresholds": rows,
         "counts": {
             "status": "pending",
-            "counterfactual": "each threshold rises with CPI-U from the year it was set (decided 17 December 2026)",
-            "note": "Extra tax units paying tax on Social Security benefits and the net investment income tax need a policyengine-us microsimulation on populace_us_2024; not run yet.",
+            "counterfactual": "each threshold rises with CPI-U from the year it was set",
+            "note": "This file does not include an estimate of how many more tax units pay tax on Social Security benefits or the net investment income tax because the thresholds are fixed.",
         },
     }
     write_if_changed(
