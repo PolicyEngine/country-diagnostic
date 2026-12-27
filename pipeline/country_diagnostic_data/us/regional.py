@@ -10,6 +10,11 @@ says otherwise.
 - Cleveland Fed median CPI (``mcpi_revised.xlsx``, a CSV despite the name):
   monthly changes only, so the 12-month change is built by chaining them
   into an index (the Bank's 12-month figure is the change in that index).
+- Cleveland Fed 16% trimmed-mean CPI (``trim_revised.csv``): monthly changes
+  only as well; the 12-month change is compounded from them, in percent.
+- Atlanta Fed sticky- and flexible-price CPI (``sticky-price.xlsx``, sheet
+  "Data"): the "12mo" column of the measure's block. The file's address is
+  read from the Bank's page on every run, since the Bank has moved it before.
 - Cleveland Fed inflation expectations (``inflation-expectations.xlsx``):
   sheet "Expected Inflation", decimals (0.033), returned in percent.
 - New York Fed Global Supply Chain Pressure Index (``gscpi_data.xlsx``).
@@ -28,15 +33,25 @@ says otherwise.
 from __future__ import annotations
 
 import csv
+import html
 import io
+import math
+import re
 from datetime import date, datetime
+from urllib.parse import urljoin, urlparse
 
+from ..http import FetchError
+from ..periods import add_months
 from .files import MONTH_NAMES, _num
 
 DALLAS_TRIM = "https://www.dallasfed.org/-/media/Documents/research/pce/pcehist.xlsx"
 CLEV_MEDIAN = (
     "https://www.clevelandfed.org/-/media/files/webcharts/mediancpi/mcpi_revised.xlsx"
 )
+CLEV_TRIM = (
+    "https://www.clevelandfed.org/-/media/files/webcharts/mediancpi/trim_revised.csv"
+)
+ATL_STICKY_PAGE = "https://www.atlantafed.org/research-and-data/data/sticky-price-cpi"
 CLEV_IE = "https://www.clevelandfed.org/-/media/files/webcharts/inflationexpectations/inflation-expectations.xlsx"
 GSCPI = "https://www.newyorkfed.org/medialibrary/research/interactives/gscpi/downloads/gscpi_data.xlsx"
 MBOS = "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/Historical-Data/Diffusion-Indexes/bos_dif.csv"
@@ -85,9 +100,9 @@ def parse_dallas(rows: list[list]) -> list[dict]:
     return _sorted(out)
 
 
-def parse_cleveland_median(text: str) -> list[dict]:
-    """An index (first month = 100) chained from the monthly changes."""
-    out, level = [], 100.0
+def _cleveland_changes(text: str) -> list[tuple[str, float]]:
+    """[(month, one-month change as a fraction)]"""
+    out = []
     reader = csv.reader(io.StringIO(text))
     next(reader, None)
     for r in reader:
@@ -98,10 +113,68 @@ def parse_cleveland_median(text: str) -> list[dict]:
         except ValueError:
             continue
         chg = _num(r[1])
-        if chg is None:
-            continue
+        if chg is not None:
+            out.append((f"{y}-{m:02d}", chg))
+    return sorted(out)
+
+
+def parse_cleveland_median(text: str) -> list[dict]:
+    """An index (first month = 100) chained from the monthly changes."""
+    out, level = [], 100.0
+    for p, chg in _cleveland_changes(text):
         level *= 1 + chg
-        out.append({"period": f"{y}-{m:02d}", "value": round(level, 6), "label": None})
+        out.append({"period": p, "value": round(level, 6), "label": None})
+    return out
+
+
+def parse_cleveland_trim(text: str) -> list[dict]:
+    """The 12-month change in percent, compounded from the monthly changes; a
+    month without all twelve is left out."""
+    if "trim_monthly_chg" not in text[:200]:
+        raise FetchError("Cleveland Fed trimmed mean: not the expected CSV")
+    changes = dict(_cleveland_changes(text))
+    out = []
+    for p in changes:
+        year = [changes.get(add_months(p, -k)) for k in range(12)]
+        if None in year:
+            continue
+        level = math.prod(1 + c for c in year)
+        out.append({"period": p, "value": round((level - 1) * 100, 6), "label": None})
+    return out
+
+
+def sticky_workbook_url(page: str) -> str:
+    """The sticky-price workbook's address, from the links on the Bank's page."""
+    links = {
+        urljoin(ATL_STICKY_PAGE, html.unescape(h))
+        for h in re.findall(r"""href\s*=\s*["']([^"']+)["']""", page)
+    }
+    found = sorted(
+        u
+        for u in links
+        if urlparse(u).netloc == urlparse(ATL_STICKY_PAGE).netloc
+        and re.search(r"/sticky-price[^/]*\.xlsx$", urlparse(u).path, re.I)
+    )
+    if len(found) != 1:
+        raise FetchError(
+            f"expected one sticky-price workbook linked from {ATL_STICKY_PAGE}, found {found}"
+        )
+    return found[0]
+
+
+def parse_atlanta_sticky(rows: list[list], measure: str) -> list[dict]:
+    """The 12-month change of ``measure`` ("Core Sticky CPI (monthly)"): four
+    columns a measure, the monthly change first and "12mo" last."""
+    header = [str(c).strip() for c in rows[0]] if rows else []
+    j = header.index(measure) + 3 if measure in header else None
+    if j is None or j >= len(header) or header[j] != "12mo":
+        raise FetchError(f"Atlanta Fed: no 12mo column for {measure!r}")
+    out = []
+    for r in rows[1:]:
+        p = _ym(r[0]) if r else None
+        v = _num(r[j]) if p and j < len(r) else None
+        if p and v is not None:
+            out.append({"period": p, "value": round(v, 6), "label": None})
     return _sorted(out)
 
 
@@ -223,6 +296,12 @@ def fetch(fetcher, s) -> list[dict]:
         return parse_dallas(_sheet(fetcher.get_file(DALLAS_TRIM, max_age=age)))
     if which == "cleveland_median":
         return parse_cleveland_median(fetcher.get_text(CLEV_MEDIAN, max_age=age))
+    if which == "cleveland_trim":
+        return parse_cleveland_trim(fetcher.get_text(CLEV_TRIM, max_age=age))
+    if which == "atlanta_sticky":
+        url = sticky_workbook_url(fetcher.get_text(ATL_STICKY_PAGE, max_age=age))
+        rows = _sheet(fetcher.get_file(url, max_age=age), "Data")
+        return parse_atlanta_sticky(rows, src["column"])
     if which == "cleveland_ie":
         rows = _sheet(fetcher.get_file(CLEV_IE, max_age=age), "Expected Inflation")
         return parse_cleveland_ie(rows, int(src["horizon"]))

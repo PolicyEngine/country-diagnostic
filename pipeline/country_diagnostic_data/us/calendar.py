@@ -56,6 +56,8 @@ BLS_RELEASES = [
 CENSUS_PAGE = "https://www.census.gov/economic-indicators/calendar-listview.html"
 CENSUS_RELEASES = {
     "Advance Monthly Sales for Retail and Food Services": {"label": "Retail sales", "tabs": ["growth"], "series": ["retail_sales"]},
+    # the advance report alone: the full report a week later can leave these three as they were
+    "Advance Report on Durable Goods": {"label": "Durable goods orders", "tabs": ["growth"], "series": ["durable_orders", "core_capex_orders", "core_capex_shipments"]},
     "New Residential Construction": {"label": "Housing starts", "tabs": ["money_housing"], "series": ["housing_starts"]},
     "New Residential Sales": {"label": "New home sales", "tabs": ["money_housing"], "series": ["new_home_sales"]},
     "Business Formation Statistics": {"label": "Business formation", "tabs": ["growth"], "series": ["business_apps", "business_apps_hp"]},
