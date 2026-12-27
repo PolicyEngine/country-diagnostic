@@ -1,7 +1,7 @@
 {
- "today": "2026-12-26",
- "from": "2026-12-05",
- "to": "2027-02-09",
+ "today": "2026-12-27",
+ "from": "2026-12-06",
+ "to": "2027-02-10",
  "timezone": "America/New_York",
  "source_status": {
   "bls": "ok",
@@ -970,8 +970,57 @@
    "status": "upcoming",
    "reflected_at": null,
    "reflected_by": null
+  },
+  {
+   "date": "2027-02-10",
+   "time": "10:00",
+   "label": "Business formation",
+   "title": "Business Formation Statistics: January 2027",
+   "publisher": "Census Bureau",
+   "tabs": [
+    "growth"
+   ],
+   "series": [
+    "business_apps",
+    "business_apps_hp"
+   ],
+   "provisional": false,
+   "source": "https://www.census.gov/economic-indicators/calendar-listview.html",
+   "id": "census-bureau-business-formation-2027-02-10",
+   "alert_after_hours": 24,
+   "status": "upcoming",
+   "reflected_at": null,
+   "reflected_by": null
+  },
+  {
+   "date": "2027-02-10",
+   "time": "14:00",
+   "label": "Monthly Treasury Statement",
+   "title": "Monthly Treasury Statement: January 2027",
+   "publisher": "Treasury",
+   "tabs": [
+    "public_finances"
+   ],
+   "series": [
+    "mts_deficit",
+    "mts_receipts",
+    "mts_outlays",
+    "mts_net_interest",
+    "mts_customs",
+    "deficit_12m_pct_gdp",
+    "receipts_12m_pct_gdp",
+    "interest_12m_pct_gdp",
+    "customs_12m"
+   ],
+   "provisional": true,
+   "source": "https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/",
+   "id": "treasury-monthly-treasury-statement-2027-02-10",
+   "alert_after_hours": 24,
+   "status": "upcoming",
+   "reflected_at": null,
+   "reflected_by": null
   }
  ],
- "content_hash": "sha256:3d8fbcc1037d8eb30903a255cab9df2b3f3412fa01c3091ae4db4c2f6b3f59cd",
- "generated_at": "2026-12-26T05:06:18Z"
+ "content_hash": "sha256:cfaea043536f1e87c62aed931778fcd57bd14e5a9e1b06186e792931471917e8",
+ "generated_at": "2026-12-27T11:44:20Z"
 }
