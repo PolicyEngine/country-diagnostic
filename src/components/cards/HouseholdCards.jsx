@@ -1081,38 +1081,40 @@ export function FiscalDragThresholds({ card }) {
         sources: [{ label: "PolicyEngine UK", href: "https://policyengine.org/uk" }, { label: "ONS, average weekly earnings (KAB9)", href: "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kab9/lms" }, ...INDEXATION_LAW],
       }}
     >
-      {lost != null && (
-        <Answer value={`${lost}%`} status={{ kind: "computed", text: "Worked out from the thresholds and CPI" }}>
-          of the income tax thresholds&apos; value lost to prices by {year}: they have been frozen since {rows[0].year}
-        </Answer>
-      )}
-      {now && cf && (
-        <Part title="What it means in pounds" icon="banknote" note="a year">
-          <MoneyRows
-            years={["Frozen", "Raised with prices"]}
-            rows={[
-              { key: "pa", icon: "wallet", label: "Personal allowance", from: wholePounds(now.personal_allowance_gbp), to: wholePounds(cf.personal_allowance_gbp), change: signedPounds(cf.personal_allowance_gbp - now.personal_allowance_gbp) },
-              { key: "hr", icon: "landmark", label: "Higher-rate threshold", from: wholePounds(now.higher_rate_gbp), to: wholePounds(cf.higher_rate_gbp), change: signedPounds(cf.higher_rate_gbp - now.higher_rate_gbp) },
-            ]}
+      <div className="answer-scope">
+        {lost != null && (
+          <Answer value={`${lost}%`} status={{ kind: "computed", text: "Worked out from the thresholds and CPI" }}>
+            of the income tax thresholds&apos; value lost to prices by {year}: they have been frozen since {rows[0].year}
+          </Answer>
+        )}
+        {now && cf && (
+          <Part title="What it means in pounds" icon="banknote" note="a year">
+            <MoneyRows
+              years={["Frozen", "Raised with prices"]}
+              rows={[
+                { key: "pa", icon: "wallet", label: "Personal allowance", from: wholePounds(now.personal_allowance_gbp), to: wholePounds(cf.personal_allowance_gbp), change: signedPounds(cf.personal_allowance_gbp - now.personal_allowance_gbp) },
+                { key: "hr", icon: "landmark", label: "Higher-rate threshold", from: wholePounds(now.higher_rate_gbp), to: wholePounds(cf.higher_rate_gbp), change: signedPounds(cf.higher_rate_gbp - now.higher_rate_gbp) },
+              ]}
+            />
+          </Part>
+        )}
+        <Part title="Against prices and average earnings" icon="trend" note="2021-22 = 100">
+          <HistoryChart
+            data={rows}
+            series={series}
+            xKey="year"
+            xFormat={String}
+            yFormat={(v) => String(v)}
+            yDomain={axis.domain}
+            yTicks={axis.ticks}
+            legend={false}
+            marks={marks}
+            forecastRegion={firstPlan ? { from: firstPlan.year, to: lastRow.year, label: "Frozen in law" } : null}
+            tooltipNote={note}
           />
+          <LegendBox items={legend} label={`${card.title} legend`} />
         </Part>
-      )}
-      <Part title="Against prices and average earnings" icon="trend" note="2021-22 = 100">
-        <HistoryChart
-          data={rows}
-          series={series}
-          xKey="year"
-          xFormat={String}
-          yFormat={(v) => String(v)}
-          yDomain={axis.domain}
-          yTicks={axis.ticks}
-          legend={false}
-          marks={marks}
-          forecastRegion={firstPlan ? { from: firstPlan.year, to: lastRow.year, label: "Frozen in law" } : null}
-          tooltipNote={note}
-        />
-        <LegendBox items={legend} label={`${card.title} legend`} />
-      </Part>
+      </div>
     </ChartCard>
   );
 }
