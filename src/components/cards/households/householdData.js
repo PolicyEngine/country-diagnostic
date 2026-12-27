@@ -188,6 +188,13 @@ export function publishedCheckText(checks) {
   return [lead, ...off.map((c) => `${c.label}, ${c.year}: ${pence(c.rate)} ${c.unit} × ${c.periods} is ${pence(c.published)}; PolicyEngine UK has ${pence(c.policyengine)}, ${pence(c.difference)} ${c.difference < 0 ? "less" : "more"}.`)].join(" ");
 }
 
+/**
+ * A household's lines in whole pounds, so the change in the table and the
+ * CSV is the one the chart shows (19,703 to 19,999 is +296 in all three).
+ * The parts nested in a line, which only the table shows, stay as they are.
+ */
+export const wholeLines = (rows) => rows.map((r) => (r.of ? r : { ...r, from: Math.round(r.from), to: Math.round(r.to) }));
+
 const NEAR = 1;
 
 /**

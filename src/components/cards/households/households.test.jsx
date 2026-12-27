@@ -261,7 +261,7 @@ describe("example households", () => {
     fireEvent.click(screen.getByRole("radio", { name: /as table/i }));
     await settle();
     expect(screen.getByRole("radio", { name: label })).toHaveAttribute("aria-checked", "true");
-    expect(within(screen.getByRole("table")).getByRole("row", { name: /Net income/ })).toHaveTextContent(wholePounds(total[b]));
+    expect(within(screen.getByRole("table")).getByRole("row", { name: /Net income/ })).toHaveTextContent(`${wholePounds(total[b])}${signedPounds(Math.round(total[b]) - Math.round(total[a]))}`);
   });
 
   it("moves between households with the arrow keys", async () => {

@@ -14,7 +14,7 @@ import TitleIcon from "../TitleIcon";
 import { CountedLists, FamilyFacts, RentCap } from "./households/HouseholdVisuals";
 import { BreakdownDisclosure, MoneyTiles, NetWaterfall, NextChip, PensionTicket, TripleRace, UcStaircase } from "./households/UkVisuals";
 import { Banknote, Calculator, ChartBarBig, ShoppingCart, TrendingUp, Wallet } from "lucide-react";
-import { change, exampleHouseholds, familyFacts, familySteps, frozenRuns, publishedCheckText, ratePounds, signedPounds, suspendedInputs, ucUplift, ukFamilyRows, upratingSentence, wholePounds, yearsText } from "./households/householdData";
+import { change, exampleHouseholds, familyFacts, familySteps, frozenRuns, publishedCheckText, ratePounds, signedPounds, suspendedInputs, ucUplift, ukFamilyRows, upratingSentence, wholeLines, wholePounds, yearsText } from "./households/householdData";
 import useDataFile from "../../hooks/useDataFile";
 import useElementWidth from "../../hooks/useElementWidth";
 import { FILES, PARSE } from "../../utils/dataContract";
@@ -456,7 +456,7 @@ export function ExampleFamily({ card }) {
   const [chosen, setChosen] = useState("family");
   const households = exampleHouseholds(file.rows?.benefit_uprating);
   const family = households.find((h) => h.id === chosen) ?? households[0];
-  const rows = family ? ukFamilyRows(family) : [];
+  const rows = family ? wholeLines(ukFamilyRows(family)) : [];
   if (!rows.length) return wait(card, file);
   const years = family.years ?? ["This year", "Next year"];
   const net = rows.at(-1);
