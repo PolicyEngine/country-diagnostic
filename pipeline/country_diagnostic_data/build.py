@@ -1111,7 +1111,8 @@ def vintage_outturn_note(var: str, payloads: dict) -> str:
         return (
             "Outturn is real GDP growth (ONS IHYP) as in "
             f"{_released(payloads.get('gdp_annual'))}. ONS revises GDP, so the figures each "
-            "forecast was made against differed."
+            "forecast was made against differed. The OBR says its "
+            "forecast figures prior to 1998 relate to GDP at factor cost."
         )
     if var == "cpi":
         cpi = (payloads.get("cpi") or {}).get("observations", [])
