@@ -140,7 +140,7 @@ COUNTERFACTUAL = (
     "what the Income Tax Act 2007's indexation rules would have given from 2021-22. Each April they raise the "
     "personal allowance by the previous September's CPI, rounded up to £10 (s.57), and the basic rate limit by the "
     "same rate, rounded up to £100 (s.21); the higher-rate threshold is the two added together. Finance Act 2021 "
-    "s.5 sets both amounts in law and switches those rules off for 2022-23 to 2030-31"
+    "s.5 (as amended) sets both amounts in law and switches those rules off for 2022-23 to 2030-31"
 )
 
 
