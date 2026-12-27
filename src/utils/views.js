@@ -42,10 +42,12 @@ export const VIEWS = [
     cards: [
       { title: "Inflation: CPI, CPIH and RPI", icon: "percent", line: "Each index's change on a year earlier, with the 2% target.", kind: "series", series: ["cpi", "cpih", "rpi"], name: "CPI inflation", target: { value: 2, label: "2% target" }, subtitle: "12-month rates. The Bank of England's 2% target applies to CPI only." },
       { title: "Inflation in food, energy, services and goods", icon: "cart", line: "Food, energy, services and goods.", kind: "series", series: ["cpi_food", "cpi_energy", "cpi_services", "cpi_goods"], name: "Food price inflation", subtitle: "Each component's own 12-month rate, not its contribution to the headline rate." },
+      { title: "Inflation by household group (Household Costs Indices)", icon: "users", line: "By income decile, tenure, retirement and children, latest period.", kind: "hci_groups", subtitle: "12-month rates, latest period; the latest figures are provisional. The HCIs include mortgage interest, which CPI leaves out." },
+      { title: "CPI inflation: past forecasts and what happened", icon: "telescope", line: "Each OBR forecast against the outturn.", kind: "vintages", variable: "cpi", measure: "CPI inflation" },
       {
-        title: "Energy price cap: typical dual-fuel bill, paying by Direct Debit, at today's typical use",
+        title: "Energy price cap for a typical home",
         icon: "bolt",
-        line: "Ofgem's price cap in £ a year for a home in Great Britain with typical use of gas and electricity, VAT included.",
+        line: "Ofgem's price cap in £ a year for a home in Great Britain that pays by Direct Debit, with today's typical use of gas and electricity, VAT included.",
         kind: "series",
         series: ["ofgem_cap"],
         name: "The energy price cap for typical use",
@@ -58,8 +60,6 @@ export const VIEWS = [
           "Values from April 2024 include the levelisation allowance, which evens out standing charges between Direct Debit and prepayment. No VAT is charged on electricity from October 2026, which lowers the cap from then.",
         ],
       },
-      { title: "Inflation by household group (Household Costs Indices)", icon: "users", line: "By income decile, tenure, retirement and children, latest period.", kind: "hci_groups", subtitle: "12-month rates, latest period; the latest figures are provisional. The HCIs include mortgage interest, which CPI leaves out." },
-      { title: "CPI inflation: past forecasts and what happened", icon: "telescope", line: "Each OBR forecast against the outturn.", kind: "vintages", variable: "cpi", measure: "CPI inflation" },
     ],
   },
   {
