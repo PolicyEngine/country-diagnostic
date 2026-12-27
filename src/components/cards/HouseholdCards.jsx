@@ -305,7 +305,7 @@ export function UpratingHistory({ card }) {
       rows: history.map((h) => ({ ...h, april: h.year })),
     });
   // The freeze is named once, on its band, not in the key
-  const legendItems = series.map((s) => ({ key: s.key, label: s.name, colour: s.colour, kind: s.key === "september_cpi" ? "line" : "dot" }));
+  const legendItems = series.map((s) => ({ key: s.key, label: s.name, colour: s.colour, kind: { september_cpi: "line", basic_state_pension: "diamond" }[s.key] ?? "dot" }));
   return (
     <ChartCard
       id={card.id}

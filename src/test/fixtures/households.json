@@ -621,7 +621,6 @@
   },
   "example_family": {
    "description": "Couple, two children aged 8 and 5, one adult earning £20,000 a year, renting privately for £950 a month in Leeds",
-   "open_question": "Composition awaits Vahid's confirmation (PLAN.md open questions)",
    "years": {
     "2026-27": {
      "uc_standard_allowance": 8003.64,
@@ -702,7 +701,7 @@
      "2027-28": 38861.65
     }
    ],
-   "rows_note": "Every amount PolicyEngine adds to or takes from the family's net income (HBAI definition, before housing costs). Council tax is not counted: PolicyEngine has no council tax band for this family, so council tax and council tax reduction are both £0.",
+   "rows_note": "Every amount PolicyEngine adds to or takes from the family's net income (HBAI definition, before housing costs). Council tax is not counted: PolicyEngine has no council tax band for this family, so council tax and council tax reduction are both £0. Income tax is after the Marriage Allowance (£252 a year), which PolicyEngine assumes the couple claims.",
    "note": "Rent is capped at Universal Credit's Local Housing Allowance for Leeds, 2 bedrooms (a couple with two children under 10 who share): £775.00 a month, held at the April 2024 determination by the 2025 and 2026 Modification Orders. PolicyEngine assumes it stays frozen in 2027-28 (announced, no order made yet). The rent above the cap (£175.00 a month) is not covered.",
    "lha": {
     "brma": "Leeds",

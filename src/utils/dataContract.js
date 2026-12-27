@@ -415,10 +415,7 @@ function readUprating(u) {
   };
 }
 
-/**
- * An example household's amounts in both years. Only what the card draws is
- * read: internal markers in the file (open_question) stop here.
- */
+/** An example household's amounts in both years: only what the card draws. */
 function readFamily(family) {
   const years = family?.years && typeof family.years === "object" ? Object.keys(family.years) : [];
   if (!years.length) return null;

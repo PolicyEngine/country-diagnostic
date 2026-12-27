@@ -16,7 +16,7 @@ import "./LegendBox.css";
  * scale).
  *
  * @param {Object} props
- * @param {Array<{key: string, label: string, title?: string, colour?: string, kind?: "line"|"dash"|"dot"|"hollow"|"band"|"bar"|"tick", dash?: string, pressed?: boolean, onToggle?: () => void, disabled?: boolean}>} [props.items]
+ * @param {Array<{key: string, label: string, title?: string, colour?: string, kind?: "line"|"dash"|"dot"|"diamond"|"hollow"|"band"|"bar"|"tick", dash?: string, pressed?: boolean, onToggle?: () => void, disabled?: boolean}>} [props.items]
  * @param {string} [props.label] - Its accessible name
  */
 export default function LegendBox({ items = [], label = "Legend", children = null, className = "" }) {
@@ -66,6 +66,7 @@ export function Swatch({ item }) {
       {kind === "band" && <rect x="1" y="2" width="16" height="8" rx="2" fill={colour} opacity="0.35" />}
       {kind === "bar" && <rect x="3" y="1" width="12" height="10" rx="2" fill={on ? colour : "none"} stroke={colour} strokeWidth="1.5" />}
       {kind === "dot" && <circle cx="9" cy="6" r="4" fill={on ? colour : "none"} stroke={colour} strokeWidth="1.5" />}
+      {kind === "diamond" && <path d="M9 1 L14 6 L9 11 L4 6 Z" fill={on ? colour : "none"} stroke={colour} strokeWidth="1.5" strokeLinejoin="round" />}
       {kind === "hollow" && <circle cx="9" cy="6" r="3.5" fill="none" stroke={colour} strokeWidth="1.75" />}
       {kind === "tick" && <line x1="9" y1="1" x2="9" y2="11" stroke={colour} strokeWidth="2" />}
       {(kind === "line" || kind === "dash") && (

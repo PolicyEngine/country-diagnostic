@@ -277,8 +277,7 @@ def rate_checks(checks: list[dict], rates: dict, amounts: dict) -> list[dict]:
 
 def example_household(h: dict, cfg: dict, years: list[int], calculate, parts) -> dict:
     """One of the config's ``example_households``, computed as the example
-    family is: PolicyEngine UK under each year's rules. ``open_question`` is
-    an internal marker and is not written out."""
+    family is: PolicyEngine UK under each year's rules."""
     rates = published_rates(cfg)
     adds, subtracts = parts
     totals, by_year, amounts = {}, {}, {}
@@ -760,7 +759,6 @@ def build(
     fam_cfg = cfg["example_family"]
     family = {
         "description": fam_cfg["description"],
-        "open_question": fam_cfg["open_question"],
         "years": {},
     }
     variables = [
@@ -811,7 +809,8 @@ def build(
     family["rows_note"] = (
         "Every amount PolicyEngine adds to or takes from the family's net income (HBAI definition, "
         "before housing costs). Council tax is not counted: PolicyEngine has no council tax band for "
-        "this family, so council tax and council tax reduction are both £0."
+        "this family, so council tax and council tax reduction are both £0. Income tax is after the "
+        "Marriage Allowance (£252 a year), which PolicyEngine assumes the couple claims."
     )
     latest = family["years"][fiscal_year(int(current["april"]))]
     lha_month = round(latest["LHA_cap"] / 12, 2)

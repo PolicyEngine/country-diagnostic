@@ -152,6 +152,8 @@ describe("benefit uprating cards", () => {
     expect(screen.getByText("UC rose with September CPI in 6 of the last 12 years; it was frozen in 2016-19 and rose faster in 2026 and 2027.")).toBeInTheDocument();
     const legend = screen.getByRole("group", { name: /legend/ });
     for (const name of ["September CPI", "UC standard allowance", "Basic State Pension"]) expect(within(legend).getByText(name)).toBeInTheDocument();
+    // the pension's key is the diamond the chart draws
+    expect(within(legend).getByText("Basic State Pension").parentElement.querySelector(".legend-swatch.is-diamond")).toBeTruthy();
     // The freeze is named once, on its shaded band, not again in the key
     expect(within(legend).queryByText(/frozen/)).toBeNull();
     expect(document.body.textContent).not.toMatch(/Per cent/);
@@ -285,8 +287,7 @@ describe("example households", () => {
     expect(within(group).getAllByRole("radio").filter((r) => r.tabIndex === 0)).toHaveLength(1);
   });
 
-  it("never passes the internal marker on, from the family or the others", async () => {
-    expect(FIXTURE.benefit_uprating.example_family.open_question).toBeTruthy();
+  it("shows no internal note, from the family or the others", async () => {
     expect(JSON.stringify(read())).not.toMatch(/open_question|confirmation|PLAN\.md/);
     await show(<ExampleFamily card={card} />);
     for (const h of others) {

@@ -1,5 +1,7 @@
 """Triple lock and Universal Credit uprating rules."""
 
+import json
+
 import pytest
 from country_diagnostic_data import households as hh
 
@@ -291,12 +293,19 @@ def test_example_households_checked_against_published_rates():
         assert hh.family_errors(h, h["id"]) == []
 
 
-def test_example_households_keep_the_internal_marker_out_of_the_file():
-    for h in _config()["example_households"]:
-        assert h["open_question"]
-    for h in _households_json()["benefit_uprating"]["example_households"]:
-        assert "open_question" not in h
-        assert "Vahid" not in str(h) and "PLAN.md" not in str(h)
+def test_no_internal_notes_in_the_public_file():
+    text = json.dumps(_households_json(), ensure_ascii=False)
+    for word in ("open_question", "PLAN.md", "Vahid"):
+        assert word not in text
+
+
+def test_the_familys_income_tax_is_after_the_marriage_allowance_its_note_names():
+    family = _households_json()["benefit_uprating"]["example_family"]
+    assert "Marriage Allowance (£252 a year)" in family["rows_note"]
+    rows = {r["variable"]: r for r in family["rows"]}
+    for fy in family["years"]:
+        before = (rows["employment_income"][fy] - 12_570) * 0.2
+        assert rows["income_tax"][fy] == -(before - 252)
 
 
 def test_example_household_that_cannot_be_computed_is_left_out(capsys):
