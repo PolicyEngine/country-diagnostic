@@ -129,7 +129,7 @@ export function DeviationScale({ label = "2016-19", compact = false, neutral = t
         </span>
       </div>
       {neutral && (
-        <p className="deviation-neutral" role="img" aria-label={`Measures with neither direction better: teal above the ${label} average, grey below it`}>
+        <p className="deviation-neutral" role="img" aria-label={usSpelling(`Measures with neither direction better: teal above the ${label} average, grey below it`, code)}>
           <span>Neither better nor worse:</span>{" "}
           <span className="deviation-neutral-item">
             <span className="deviation-neutral-swatch is-high" aria-hidden="true" />

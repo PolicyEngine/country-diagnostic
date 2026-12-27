@@ -35,7 +35,7 @@ export const US_VIEWS = [
       { title: "Unemployment, official and broad (U-6)", icon: "user", line: "Current Population Survey, monthly.", kind: "series", series: ["unemp_rate", "u6"], name: "The unemployment rate", subtitle: "Seasonally adjusted." },
       { title: "Payroll jobs, change on a year earlier", icon: "users", line: "Nonfarm payrolls, change on a year earlier.", kind: "series", series: ["payrolls"], transform: "as_file", name: "Payroll employment growth", subtitle: "Establishment survey, seasonally adjusted. The latest two months are revised." },
       { title: "Job openings and quits", icon: "userPlus", line: "Openings per unemployed person and the quits rate.", kind: "series", series: ["v_u", "quits_rate", "openings_rate"], panels: [{ series: ["v_u"], label: "Openings per unemployed person" }, { series: ["quits_rate", "openings_rate"], label: "Rate, %" }], name: "Job openings per unemployed person", subtitle: "JOLTS, a month behind the jobs report." },
-      { title: "Employment and participation at prime age (25 to 54)", icon: "briefcase", line: "People aged 25 to 54, the measure least moved by ageing.", kind: "series", series: ["epop_prime", "lfpr_prime", "lfpr"], name: "The prime-age employment rate", subtitle: "Shares of the population, seasonally adjusted." },
+      { title: "Employment and participation at prime age (25 to 54)", icon: "briefcase", line: "People aged 25 to 54, the measure least moved by aging.", kind: "series", series: ["epop_prime", "lfpr_prime", "lfpr"], name: "The prime-age employment rate", subtitle: "Shares of the population, seasonally adjusted." },
       { title: "Unemployment: past forecasts and what happened", icon: "telescope", line: "Each CBO projection against the outturn, with professional forecasters as an option.", kind: "vintages", variable: "unemployment", measure: "the unemployment rate", forecasters: ["cbo", "spf"] },
     ],
   },
@@ -47,7 +47,7 @@ export const US_VIEWS = [
     cards: [
       { title: "Hourly earnings growth before and after inflation", icon: "banknote", line: "Average hourly earnings, before and after CPI-U inflation.", kind: "series", series: ["ahe", "real_ahe", "ahe_pns"], transform: "as_file", name: "Average hourly earnings growth", subtitle: "12-month changes. Real earnings are deflated by CPI-U." },
       { title: "Growth in wages and compensation (Employment Cost Index)", icon: "building", line: "Wages and total compensation, fixed job mix.", kind: "series", series: ["eci_wages", "eci_comp"], transform: "as_file", name: "Private wages and salaries growth", subtitle: "Quarterly, change on a year earlier. The ECI holds the mix of jobs fixed, so it is not moved by who is working." },
-      { title: "Household income and saving", icon: "piggy", line: "Real disposable income per person and the saving rate.", kind: "series", series: ["rdpi_pc", "saving_rate"], transform: "as_file", name: "Real disposable income per person", subtitle: "Monthly. Income per person on a year earlier; the saving rate as a share of disposable income." },
+      { title: "Household income and saving", icon: "piggy", line: "Real disposable income per person and the saving rate.", kind: "series", series: ["rdpi_pc", "saving_rate"], transform: "as_file", name: "Growth in real disposable income per person", subtitle: "Monthly. Income per person on a year earlier; the saving rate as a share of disposable income." },
       { title: "The federal minimum wage in today's dollars", icon: "scale", line: "$7.25 an hour since July 2009, in today's dollars.", kind: "series", series: ["min_wage_real"], name: "The federal minimum wage in today's dollars", subtitle: "Deflated by CPI-U. Many states and cities set higher minimums." },
     ],
   },
@@ -252,7 +252,7 @@ export const US = {
       {
         key: "pce",
         lead: "Two price measures",
-        text: "PCE inflation, the measure the Federal Reserve's 2% goal is defined on, and CPI-U, which comes first, is not revised and sets Social Security, tax brackets and TIPS. In 2016-19 CPI-U ran about 0.35 points above PCE.",
+        text: "PCE inflation, the measure the Federal Reserve's 2% goal is defined on, and CPI-U, which comes first, is not revised and sets the inflation adjustment on TIPS. CPI-W sets the Social Security COLA and chained CPI-U the tax brackets. In 2016-19 CPI-U ran about 0.35 points above PCE.",
       },
       {
         key: "floor",
@@ -270,7 +270,7 @@ export const US = {
     // What the tracker leaves out whatever its manifest says
     leftOut: ["pmi", "nowcasts"],
     revisions:
-      "The Social Security COLA uses BLS's CPI-W, which BLS does not revise, and the IRS's amounts use chained CPI-U as published each August.",
+      "The Social Security COLA uses BLS's CPI-W, which BLS does not revise, and the IRS's amounts use chained CPI-U as it stands when BLS first publishes the August figure, in September.",
     model: "The Households tab's example family and benefit amounts come from PolicyEngine US.",
   },
   forecaster: {
@@ -278,8 +278,8 @@ export const US = {
     noun: "projections",
     start: "2010-01",
     otherPublisher: null,
-    rangeAllDescription: "Every CBO baseline since 1982",
-    allRangeNote: "CBO has published a baseline every year since 1982, usually in January or February, often with a summer update.",
+    rangeAllDescription: "Every CBO baseline since February 1984",
+    allRangeNote: "CBO's file of past baselines starts in February 1984 and has one for every year since, usually in January or February, often with a summer update.",
     sourceLabel: "Congressional Budget Office, eval-projections repository (baselines.csv, actuals.csv), public domain",
     sourceHref: "https://github.com/US-CBO/eval-projections",
     csvSource: "Congressional Budget Office, US-CBO/eval-projections (baselines and actuals)",
