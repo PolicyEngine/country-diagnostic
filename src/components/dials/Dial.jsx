@@ -176,13 +176,15 @@ export function dialCsv({ dial, title, measure, base, country = "uk" }) {
     obr: obr?.value ?? null,
   }));
   const label = baselineLabel(DEFAULT_BASELINE);
+  // The rows keep the file's dates, so a 3-month window says which of its months they are
+  const offset = windowOffset(dial);
   return buildChartCsv({
     title: `${title}: ${measure}`,
     units: usSpelling(unitWords(dial.unit ?? "percent"), country) || dial.unit || "",
     source: sourceWords(dial) ?? dial.how_it_works?.source ?? undefined,
     licence: dial.source?.licence ?? dial.licence ?? null,
     columns: [
-      { key: "period", label: "Period" },
+      { key: "period", label: offset == null ? "Period" : `Period (3-month windows by their ${["last", "middle", "first"][offset]} month)` },
       { key: "value", label: dial.label ?? measure, decimals: 4 },
       { key: "z", label: `Distance from the ${label} average (SD)`, decimals: 2 },
       { key: "mean", label: `${label} average`, decimals: 4 },
@@ -606,6 +608,7 @@ export default function Dial({ spec, dial, status = "ready" }) {
           baseline={base}
           target={target ? { value: target.value, label: target.label ?? `Target ${fmt(target.value)}` } : null}
           good={good}
+          changeDecimals={dial.decimals}
           onClose={() => setHistory(false)}
         />
       )}
