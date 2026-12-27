@@ -55,7 +55,7 @@ export const VIEWS = [
           "Ofgem works out every period at the same typical use, so earlier values are lower than the figures announced at the time, which assumed more use.",
           "The cap began in January 2019. It was set for 6 months at a time from April 2019 and for 3 months from October 2022; each level is shown in every quarter it covers.",
           "From October 2022 to June 2023 the government's Energy Price Guarantee held rates below the cap, so households paid less than the level shown.",
-          "Values from April 2024 include the levelisation allowance, which evens out standing charges between Direct Debit and prepayment. VAT on electricity is 0% from October 2026 to March 2027.",
+          "Values from April 2024 include the levelisation allowance, which evens out standing charges between Direct Debit and prepayment. No VAT is charged on electricity from October 2026, which lowers the cap from then.",
         ],
       },
       { title: "Inflation by household group (Household Costs Indices)", icon: "users", line: "By income decile, tenure, retirement and children, latest period.", kind: "hci_groups", subtitle: "12-month rates, latest period; the latest figures are provisional. The HCIs include mortgage interest, which CPI leaves out." },
