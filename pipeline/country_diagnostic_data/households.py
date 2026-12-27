@@ -819,15 +819,13 @@ def build(
     family["rows"] = family_rows(totals)
     # A year without its published rates yet has no check
     needed = {i for c in fam_cfg["checks"] for i in rate_ids(c)}
-    family["published_check"] = rate_checks(
-        fam_cfg["checks"],
-        published,
-        {
-            y: row
-            for y, row in family["years"].items()
-            if needed <= set(published.get(y, {}))
-        },
-    )
+    checked = {
+        y: row
+        for y, row in family["years"].items()
+        if needed <= set(published.get(y, {}))
+    }
+    if checked:
+        family["published_check"] = rate_checks(fam_cfg["checks"], published, checked)
     family["rows_note"] = (
         "Every amount PolicyEngine adds to or takes from the family's net income (HBAI definition, "
         "before housing costs). Council tax is not counted: PolicyEngine has no council tax band for "

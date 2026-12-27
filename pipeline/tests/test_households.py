@@ -298,7 +298,7 @@ def test_the_familys_child_benefit_is_checked_against_the_published_rates():
     2027-28 as the 2026-27 rates raised by 3.5% CPI, not rounded to 5p."""
     family = _households_json()["benefit_uprating"]["example_family"]
     rates = hh.published_rates(_config())
-    checks = {c["year"]: c for c in family["published_check"]}
+    checks = {c["year"]: c for c in family.get("published_check", [])}
     for year, eldest, other in (("2026-27", 27.05, 17.90), ("2027-28", 28.00, 18.55)):
         assert rates[year]["child_benefit_eldest"] == eldest
         assert rates[year]["child_benefit_other"] == other
