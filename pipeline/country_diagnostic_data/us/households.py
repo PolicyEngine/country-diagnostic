@@ -634,7 +634,7 @@ def build(
         "counts": {
             "status": "pending",
             "counterfactual": "each threshold rises with CPI-U from the year it was set",
-            "note": "This file does not include an estimate of how many more tax units pay tax on Social Security benefits or the net investment income tax because the thresholds are fixed.",
+            "note": "Fixed thresholds bring more tax units into tax on Social Security benefits and the net investment income tax over time. This file does not include an estimate of how many.",
         },
     }
     write_if_changed(

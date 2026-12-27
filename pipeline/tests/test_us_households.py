@@ -129,8 +129,9 @@ def test_the_family_credits_are_the_ones_it_receives(hh):
 
 
 def test_credits_used_against_tax_count_too():
-    """The same family on $45,000 in 2026: $1,280 of tax before credits, all of
-    it met by the child tax credit, and the rest of the credits paid out."""
+    """policyengine-us's tax lines for the same family on $45,000 in 2026, with
+    benefits left out: $1,280 of tax before credits, all of it met by the child
+    tax credit, and the rest of the credits paid out."""
     fam = {
         "years": ["2026"],
         "rows": [
