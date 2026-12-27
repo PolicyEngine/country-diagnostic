@@ -46,7 +46,48 @@ async function imageToBase64(url) {
 const CONTENT_PAD = 4;
 
 /**
- * The bounding box of everything an SVG draws (getBBox: its axes, tick
+ * An SVG's getBBox, with each clipped part (a line cut off at the axis)
+ * counted only as far as its clip shows it: getBBox itself ignores clips,
+ * which would leave a blank band where the hidden part runs.
+ */
+function drawnBox(svgElement) {
+  const clipped = Array.from(svgElement.querySelectorAll?.("[clip-path]") ?? []).filter(
+    (part) => !part.parentElement?.closest("[clip-path]"),
+  );
+  if (!clipped.length) return svgElement.getBBox();
+  // What is not clipped, measured with the clipped parts out for the moment
+  const displays = clipped.map((part) => part.style.display);
+  let rest;
+  try {
+    clipped.forEach((part) => (part.style.display = "none"));
+    rest = svgElement.getBBox();
+  } finally {
+    clipped.forEach((part, i) => (part.style.display = displays[i]));
+  }
+  let { x: left, y: top } = rest;
+  let right = left + rest.width;
+  let bottom = top + rest.height;
+  for (const part of clipped) {
+    const box = part.getBBox();
+    const id = /url\(["']?#([^"')]+)/.exec(part.getAttribute("clip-path"))?.[1];
+    const clip = Array.from(svgElement.querySelectorAll("clipPath")).find((c) => c.id === id)?.querySelector("rect");
+    const edge = (name) => Number(clip.getAttribute(name)) || 0;
+    const shown = clip ? { left: edge("x"), top: edge("y"), right: edge("x") + edge("width"), bottom: edge("y") + edge("height") } : null;
+    const partLeft = shown ? Math.max(box.x, shown.left) : box.x;
+    const partTop = shown ? Math.max(box.y, shown.top) : box.y;
+    const partRight = shown ? Math.min(box.x + box.width, shown.right) : box.x + box.width;
+    const partBottom = shown ? Math.min(box.y + box.height, shown.bottom) : box.y + box.height;
+    if (partRight < partLeft || partBottom < partTop) continue;
+    left = Math.min(left, partLeft);
+    top = Math.min(top, partTop);
+    right = Math.max(right, partRight);
+    bottom = Math.max(bottom, partBottom);
+  }
+  return { x: left, y: top, width: right - left, height: bottom - top };
+}
+
+/**
+ * The bounding box of everything an SVG draws (its axes, tick
  * labels and axis titles included, in its own units), or null where it
  * cannot be measured (jsdom, a hidden chart).
  *
@@ -55,7 +96,7 @@ const CONTENT_PAD = 4;
  */
 export function contentBox(svgElement) {
   try {
-    const box = svgElement.getBBox?.();
+    const box = svgElement.getBBox && drawnBox(svgElement);
     if (!box || !(box.width > 0) || !(box.height > 0)) return null;
     return { x: box.x, y: box.y, width: box.width, height: box.height };
   } catch {
@@ -215,6 +256,13 @@ function calculateLegendLayout(items, maxWidth) {
   return rows;
 }
 
+// The marks of a chart drawn with points, by legend type, centred at (x, y)
+const LEGEND_MARKS = {
+  dot: (cx, cy, fill) => createSvgElement("circle", { cx, cy, r: 5, fill }),
+  hollow: (cx, cy, stroke) => createSvgElement("circle", { cx, cy, r: 4, fill: "none", stroke, "stroke-width": 2 }),
+  diamond: (cx, cy, fill) => createSvgElement("path", { d: `M${cx} ${cy - 6}L${cx + 6} ${cy}L${cx} ${cy + 6}L${cx - 6} ${cy}Z`, fill }),
+};
+
 /**
  * Create an SVG legend from legend items with multi-row support.
  *
@@ -264,6 +312,8 @@ function createLegend(items, maxWidth, yPosition, options = {}) {
           dash: item.dash,
         });
         itemGroup.appendChild(line);
+      } else if (LEGEND_MARKS[item.type]) {
+        itemGroup.appendChild(LEGEND_MARKS[item.type](currentX + legendIconSize / 2, currentY, item.color));
       } else {
         const rect = createSvgRect({
           x: currentX,

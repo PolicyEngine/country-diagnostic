@@ -173,7 +173,7 @@ export default function YieldGapCard({ card }) {
       summary={gapHeadline(all, names)}
       controls={controls}
       viewToggle={<ViewToggle value={view} onChange={setView} name={card.title} />}
-      download={{ filename: card.id, csv, legendItems: legendItems.map((i) => ({ label: i.label, color: i.colour, type: i.kind === "band" ? "rect" : "line", dash: i.dash })) }}
+      download={{ filename: card.id, csv, legendItems: legendItems.map((i) => ({ label: i.label, color: i.colour, type: i.kind === "band" ? "rect" : "line", dash: i.dash })), html: true }}
       dates={{ text: dataThroughText(seriesList), series: card.series }}
       info={{
         shows: card.line,
