@@ -623,6 +623,20 @@ def _reading(s, p: dict) -> list[dict]:
     ]
 
 
+def _without_nowcast(dials: list[dict]) -> list[dict]:
+    """The dials less GDPNow's mark and the sentence that names the marks."""
+    return [
+        dict(
+            d,
+            references=[r for r in d["references"] if r["kind"] != gdpnow.KIND],
+            how_it_works={
+                k: v for k, v in d["how_it_works"].items() if k != "references"
+            },
+        )
+        for d in dials
+    ]
+
+
 def build_dials(
     registry: USRegistry,
     payloads: dict,
@@ -806,9 +820,13 @@ def build_dials(
         dials.append(dial)
     order = ["prices", "jobs", "pay", "growth"]
     dials.sort(key=lambda d: order.index(d["id"]))
-    write_if_changed(
-        out_dir / "dials.json", {"dials": dials}, report, {"generated_at": now}
-    )
+    path = out_dir / "dials.json"
+    before = (read_json(path) or {}).get("dials", [])
+    if write_if_changed(path, {"dials": dials}, report, {"generated_at": now}):
+        # GDPNow moves six or seven times a month. On its own it is saved but
+        # does not move the page's "data updated" day.
+        if _without_nowcast(before) == _without_nowcast(dials):
+            report.changed.remove(str(path.relative_to(REPO_ROOT)))
 
 
 # --- manifest and downloads -------------------------------------------------------------

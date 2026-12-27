@@ -324,7 +324,7 @@ describe("the US Growth dial's GDPNow mark", () => {
     const { container } = show(mark);
     expect(container.querySelectorAll(".dial-tick.is-nowcast")).toHaveLength(1);
     expect(container.querySelector(".dial-value").textContent).toBe("4.3%");
-    expect(screen.getByText("GDPNow, Q4")).toBeTruthy();
+    expect(screen.getByText("GDPNow model estimate, Q4")).toBeTruthy();
     expect(screen.getByRole("button", { name: `${mark.label}: 0.8%. Source: ${mark.source}` })).toBeTruthy();
     expect(screen.getByRole("img", { name: /Growth: .* 4\.3% in July to September 2026.*GDPNow for Q4 2026 \(model estimate, 23 Dec 2026\): 0\.8%/ })).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "How it works" }));

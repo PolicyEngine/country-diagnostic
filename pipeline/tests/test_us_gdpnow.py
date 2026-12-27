@@ -10,7 +10,8 @@ import pytest
 from country_diagnostic_data.http import FetchError
 from country_diagnostic_data.us import gdpnow
 from country_diagnostic_data.us import registry as us_registry
-from country_diagnostic_data.us.paths import US_SCHEMAS_DIR
+from country_diagnostic_data.us.build import _without_nowcast
+from country_diagnostic_data.us.paths import US_DATA, US_SCHEMAS_DIR
 from jsonschema import Draft202012Validator
 
 NY = ZoneInfo("America/New_York")
@@ -196,3 +197,17 @@ def test_it_is_a_mark_and_not_a_series():
     assert reg.dial_mark_ids == ["gdpnow"]
     assert "gdpnow" not in {s.plan_id for s in reg.series}
     assert "gdpnow" not in {e["plan_id"] for e in reg.excluded}
+
+
+def test_a_new_estimate_on_its_own_is_not_a_data_update():
+    dials = json.loads((US_DATA / "dials.json").read_text())["dials"]
+    moved = json.loads(json.dumps(dials))
+    growth = next(d for d in moved if d["id"] == "growth")
+    growth["references"] = [
+        r for r in growth["references"] if r["kind"] != "nowcast"
+    ] + [{**SHOWN, "value": 2.2}]
+    growth["how_it_works"]["references"] = "Other words."
+    assert moved != dials
+    assert _without_nowcast(moved) == _without_nowcast(dials)
+    growth["value"] += 0.1  # the official figure is
+    assert _without_nowcast(moved) != _without_nowcast(dials)

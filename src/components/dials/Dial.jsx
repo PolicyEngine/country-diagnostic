@@ -388,7 +388,7 @@ export default function Dial({ spec, dial, status = "ready" }) {
     ...(target ? [{ kind: "target", label: "Target" }] : []),
     ...(obr ? [{ kind: "forecast", label: "OBR forecast" }] : []),
     ...(cbo.length ? [{ kind: "forecast", label: "CBO projection" }] : []),
-    ...(nowcastDrawn ? [{ kind: "nowcast", label: `GDPNow, ${nowcast.period.slice(-2)}` }] : []),
+    ...(nowcastDrawn ? [{ kind: "nowcast", label: `GDPNow model estimate, ${nowcast.period.slice(-2)}` }] : []),
     ...(second ? [{ kind: "second", label: second.label }] : []),
     ...(ticks.some((r) => r.kind === "zero_line") ? [{ kind: "zero", label: "Zero" }] : []),
   ];
