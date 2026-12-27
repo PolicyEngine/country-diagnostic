@@ -25,6 +25,7 @@ const { DownloadContext, cardSelection } = await import("./utils/downloadContext
 const { buildDomSvg } = await import("./utils/exportDomAsSvg");
 const { buildChartSvg, contentBox } = await import("./utils/exportChartAsSvg");
 const { buildChartCsv, unpublishedCsv } = await import("./utils/chartCsv");
+const { CHART_COLOURS } = await import("./utils/chartTheme");
 const { serveFixtures, stopServing } = await import("./test/fixtureFetch");
 
 const settle = async (rounds = 6) => {
@@ -142,7 +143,7 @@ describe("an image redrawn from the page", () => {
         get: (target, name) => (name === "getPropertyValue" ? (prop) => (prop === "paint-order" ? value : target.getPropertyValue(prop)) : target[name]),
       });
     });
-    expect(draw('<div><svg><text style="paint-order: stroke; stroke: white">Start</text></svg></div>').svg).toContain("paint-order: stroke");
+    expect(draw('<div><svg><text style="paint-order: stroke">Start</text></svg></div>').svg).toContain("paint-order: stroke");
   });
 
   it("is as tall as what it draws, and as wide as the card, where a neighbour stretches the card", () => {
@@ -185,7 +186,7 @@ describe("a chart image's plot", () => {
     container.innerHTML = '<div class="recharts-wrapper"><svg></svg></div>';
     const key = async (type) =>
       new DOMParser()
-        .parseFromString((await buildChartSvg({ current: container }, { legendItems: [{ label: "Mark", color: "teal", type }] })).svg, "image/svg+xml")
+        .parseFromString((await buildChartSvg({ current: container }, { legendItems: [{ label: "Mark", color: CHART_COLOURS.brand, type }] })).svg, "image/svg+xml")
         .querySelector(".exported-legend g")
         .firstElementChild.tagName;
     expect(await key("dot")).toBe("circle");
