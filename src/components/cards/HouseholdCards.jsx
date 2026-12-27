@@ -955,6 +955,13 @@ const fiscalWait = (card, file) => <CardState title={card.title} icon={card.icon
 
 const FISCAL_CAVEAT = "PolicyEngine estimates from survey data reweighted to official totals; HMRC's own taxpayer projections differ.";
 
+// The indexation rules, and the Act that sets the thresholds in their place
+const INDEXATION_LAW = [
+  { label: "Income Tax Act 2007, s.57 (indexation of allowances)", href: "https://www.legislation.gov.uk/ukpga/2007/3/section/57" },
+  { label: "Income Tax Act 2007, s.21 (indexation of the basic rate limit)", href: "https://www.legislation.gov.uk/ukpga/2007/3/section/21" },
+  { label: "Finance Act 2021, s.5 (basic rate limit and personal allowance to 2030-31)", href: "https://www.legislation.gov.uk/ukpga/2021/26/section/5" },
+];
+
 /**
  * The thresholds' rows for the chart: the frozen thresholds as an index
  * (2021-22 = 100) split into years in force and years only legislated
@@ -1066,12 +1073,12 @@ export function FiscalDragThresholds({ card }) {
         shows: card.line,
         read: [
           "Each line is indexed to 100 in 2021-22: a line at 120 is 20% above its 2021-22 level. The tooltip gives the pounds.",
-          "The personal allowance and the higher-rate threshold have both been frozen since 2021-22, so they share one line.",
+          "The personal allowance and the higher-rate threshold have both been frozen since 2021-22, so they share one line. The line raised with prices is the personal allowance's; the higher-rate threshold's is close to it.",
           firstPlan ? `From ${firstPlan.year} the thresholds are as frozen in law, not yet in force: shaded and dashed.` : null,
         ].filter(Boolean),
         how: [d.counterfactual ? `Raised with prices: ${d.counterfactual}.` : null, lost != null ? `Value lost: one less the frozen amount over the amount raised with prices, in ${year}.` : null].filter(Boolean),
         caveats: [d.caveat, ...partial.map((r) => `Average earnings in ${r.year}: partial year, ${r.earnings_months} ${r.earnings_months === 1 ? "month" : "months"}.`)].filter(Boolean),
-        sources: [{ label: "PolicyEngine UK", href: "https://policyengine.org/uk" }, { label: "ONS, average weekly earnings (KAB9)", href: "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kab9/lms" }],
+        sources: [{ label: "PolicyEngine UK", href: "https://policyengine.org/uk" }, { label: "ONS, average weekly earnings (KAB9)", href: "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kab9/lms" }, ...INDEXATION_LAW],
       }}
     >
       {lost != null && (

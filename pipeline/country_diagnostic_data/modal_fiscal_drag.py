@@ -66,12 +66,19 @@ OUT = (
 )
 
 
-def cpi_uprated(base: float, september_cpi: list[float]) -> float:
-    """Income Tax Act 2007 s.57 style indexation: raise by each September CPI
-    and round up to the next multiple of £10."""
+# Income Tax Act 2007: the personal allowance rounds up to £10 (s.57(3)), the
+# basic rate limit to £100 (s.21(3)). Finance Act 2021 s.5 disapplies both
+# sections, and sets £12,570 and £37,700, for 2022-23 to 2030-31.
+PA_STEP = 10
+BAND_STEP = 100
+
+
+def cpi_uprated(base: float, september_cpi: list[float], step: int) -> float:
+    """Raise by each September CPI, rounding up to a multiple of ``step``."""
     value = base
     for rate in september_cpi:
-        value = math.ceil(value * (1 + rate / 100) / 10) * 10
+        # round() first: a float a hair over a multiple must not gain a step
+        value = math.ceil(round(value * (1 + rate / 100) / step, 6)) * step
     return float(value)
 
 
@@ -129,7 +136,12 @@ THRESHOLD_FILES = {
     "personal_allowance": "parameters/gov/hmrc/income_tax/allowances/personal_allowance/amount.yaml",
     "basic_band": "parameters/gov/hmrc/income_tax/rates/uk.yaml",
 }
-COUNTERFACTUAL = "Personal allowance and basic-rate band raised each April by the previous September's CPI from 2021-22, rounded up to £10 (Income Tax Act 2007 s.57)"
+COUNTERFACTUAL = (
+    "what the Income Tax Act 2007's indexation rules would have given from 2021-22. Each April they raise the "
+    "personal allowance by the previous September's CPI, rounded up to £10 (s.57), and the basic rate limit by the "
+    "same rate, rounded up to £100 (s.21); the higher-rate threshold is the two added together. Finance Act 2021 "
+    "s.5 sets both amounts in law and switches those rules off for 2022-23 to 2030-31"
+)
 
 
 def legislated_until() -> int:
@@ -156,7 +168,8 @@ def counterfactual_rows(
             cpi = september_cpi.get(str(year - 1))
             if cpi is None:
                 break
-            pa, band = cpi_uprated(pa, [cpi]), cpi_uprated(band, [cpi])
+            pa = cpi_uprated(pa, [cpi], PA_STEP)
+            band = cpi_uprated(band, [cpi], BAND_STEP)
         rows.append(
             {
                 "year": fiscal_label(year),
@@ -311,8 +324,8 @@ def compute(september_cpi: dict[str, float], kab9: list[dict], tax_year: int) ->
     pa = {y: pa_at(y) for y in years}
     hrt = {y: pa_at(y) + band_at(y) for y in years}
     cpis = [september_cpi[str(y - 1)] for y in range(FIRST_YEAR + 1, tax_year + 1)]
-    pa_cf = cpi_uprated(pa_at(FIRST_YEAR), cpis)
-    band_cf = cpi_uprated(band_at(FIRST_YEAR), cpis)
+    pa_cf = cpi_uprated(pa_at(FIRST_YEAR), cpis, PA_STEP)
+    band_cf = cpi_uprated(band_at(FIRST_YEAR), cpis, BAND_STEP)
 
     def counts(simulation) -> dict:
         tax = simulation.calculate("income_tax", tax_year)
@@ -340,7 +353,7 @@ def compute(september_cpi: dict[str, float], kab9: list[dict], tax_year: int) ->
             "personal_allowance_gbp": pa_cf,
             "higher_rate_gbp": pa_cf + band_cf,
         },
-        "counterfactual": "Personal allowance and basic-rate band raised each April by the previous September's CPI from 2021-22",
+        "counterfactual": COUNTERFACTUAL,
         "caveat": "PolicyEngine estimates from survey data reweighted to official totals; HMRC's own taxpayer projections differ. Higher-rate taxpayers include additional-rate (and Scottish higher, advanced and top rate) taxpayers.",
         "dataset": "certified default (managed_microsimulation)",
         "policyengine": {

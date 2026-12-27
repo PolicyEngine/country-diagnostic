@@ -115,7 +115,7 @@
   }
  ],
  "extra": null,
- "counterfactual": "Personal allowance and basic-rate band raised each April by the previous September's CPI from 2021-22, rounded up to £10 (Income Tax Act 2007 s.57)",
+ "counterfactual": "what the Income Tax Act 2007's indexation rules would have given from 2021-22. Each April they raise the personal allowance by the previous September's CPI, rounded up to £10 (s.57), and the basic rate limit by the same rate, rounded up to £100 (s.21); the higher-rate threshold is the two added together. Finance Act 2021 s.5 sets both amounts in law and switches those rules off for 2022-23 to 2030-31",
  "caveat": "Thresholds as legislated (policyengine-uk parameters). Scottish income tax bands differ.",
  "dataset": null,
  "policyengine": {
@@ -126,7 +126,7 @@
  "counterfactual_thresholds": {
   "tax_year": "2026-27",
   "personal_allowance_gbp": 16080.0,
-  "higher_rate_gbp": 64300.0,
+  "higher_rate_gbp": 64480.0,
   "by_year": [
    {
     "year": "2021-22",
@@ -138,40 +138,40 @@
     "year": "2022-23",
     "september_cpi": 3.1,
     "personal_allowance_gbp": 12960.0,
-    "higher_rate_gbp": 51830.0
+    "higher_rate_gbp": 51860.0
    },
    {
     "year": "2023-24",
     "september_cpi": 10.1,
     "personal_allowance_gbp": 14270.0,
-    "higher_rate_gbp": 57070.0
+    "higher_rate_gbp": 57170.0
    },
    {
     "year": "2024-25",
     "september_cpi": 6.7,
     "personal_allowance_gbp": 15230.0,
-    "higher_rate_gbp": 60900.0
+    "higher_rate_gbp": 61030.0
    },
    {
     "year": "2025-26",
     "september_cpi": 1.7,
     "personal_allowance_gbp": 15490.0,
-    "higher_rate_gbp": 61940.0
+    "higher_rate_gbp": 62090.0
    },
    {
     "year": "2026-27",
     "september_cpi": 3.8,
     "personal_allowance_gbp": 16080.0,
-    "higher_rate_gbp": 64300.0
+    "higher_rate_gbp": 64480.0
    },
    {
     "year": "2027-28",
     "september_cpi": 3.5,
     "personal_allowance_gbp": 16650.0,
-    "higher_rate_gbp": 66560.0
+    "higher_rate_gbp": 66750.0
    }
   ]
  },
- "content_hash": "sha256:48779e9e92a41a0d5b690ed4e7298422a8e49090761ffd39535ef0a52ac60eb3",
- "generated_at": "2026-12-18T13:01:29Z"
+ "content_hash": "sha256:57ecd72488d23ee5065bf0f7b948397dc307be73839050f47d099e254ca231b9",
+ "generated_at": "2026-12-27T10:43:34Z"
 }
