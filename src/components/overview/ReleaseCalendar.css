@@ -179,7 +179,7 @@
 }
 
 .release-grid th.is-weekend {
-  color: var(--pe-gray-400);
+  color: var(--pe-gray-500);
 }
 
 /* The height lets a day's button fill its row, however tall the row grows */
@@ -218,11 +218,7 @@
 
 .release-cell.is-weekend {
   background: var(--pe-gray-50);
-  color: var(--pe-gray-400);
-}
-
-.release-cell.is-past .release-cell-day {
-  opacity: 0.55;
+  color: var(--pe-gray-500);
 }
 
 .release-cell.is-past .release-cell-marks {
@@ -261,6 +257,11 @@
 .release-cell.has-releases .release-cell-day {
   font-weight: 600;
   color: var(--pe-gray-900);
+}
+
+/* A past day is quieter by its colour, not faded, so its number still reads */
+.release-cell.is-past .release-cell-day {
+  color: var(--pe-gray-500);
 }
 
 /* Today: the day's number ringed in teal */
@@ -586,8 +587,8 @@
   box-shadow: inset 0 0 0 1.5px var(--pe-teal-600);
 }
 
-.release-week-day.is-past {
-  opacity: 0.65;
+.release-week-day.is-past .release-week-chips {
+  opacity: 0.85;
 }
 
 .release-week-date {
@@ -602,6 +603,11 @@
   font-size: 1.125rem;
   line-height: 1.2;
   color: var(--c-ink);
+}
+
+.release-week-day.is-past .release-week-date,
+.release-week-day.is-past .release-week-date strong {
+  color: var(--pe-gray-500);
 }
 
 .release-week-day.is-today .release-week-date strong {

@@ -1998,6 +1998,14 @@ svg.lucide {
   gap: 12px 32px;
 }
 
+/* 24px to tap, in the room of the logo's own height */
+.site-footer-logo {
+  display: flex;
+  align-items: center;
+  min-height: 24px;
+  margin-block: -1px;
+}
+
 .site-footer-logo img {
   display: block;
   height: 22px;
@@ -2041,6 +2049,10 @@ svg.lucide {
   .site-footer-inner {
     padding: 12px 16px 8px;
     gap: 4px 12px;
+  }
+
+  .site-footer-logo {
+    margin-block: -3px;
   }
 
   .site-footer-logo img {
