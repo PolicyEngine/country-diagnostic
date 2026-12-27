@@ -40,7 +40,8 @@ make test-python   # ruff + pytest (fixtures only, no network)
   dates once announced), each with its source page. ONS dates come from the
   ONS release calendar API on each run.
 - `pipeline/config/households.yaml`: DWP 2027-28 rates, the Universal Credit
-  Act 2025 uplifts, the April 2022 triple-lock exception and the example family.
+  Act 2025 uplifts, the April 2022 triple-lock exception, the example family and
+  the other example households (with the published rates they use).
 - `pipeline/config/acknowledged_flags.yaml`: review flags a person has checked.
 - `data_inputs/obr/`: OBR workbooks, downloaded by hand (see its README).
 - `schemas/`: JSON Schema (2020-12) for every file in `public/data/`.

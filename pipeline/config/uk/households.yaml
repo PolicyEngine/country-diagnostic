@@ -66,6 +66,117 @@ example_family:
     url: "https://www.legislation.gov.uk/uksi/2026/5/made"
     rates_url: "https://www.gov.uk/government/publications/universal-credit-local-housing-allowance-rates"
 
+# Three more households for the example card's selector, all in Leeds as the
+# family above, computed the same way: PolicyEngine UK under each year's rules.
+# Weekly and hourly rates the inputs and checks need. 2027-28 benefit rates are
+# dwp_rates_2027_28 above; 2026-27 is the same DWP page's earlier column and
+# GOV.UK's Child Benefit page. All read on 26 December 2026.
+household_rates:
+  "2026-27":
+    new_state_pension: 241.30
+    uc_sa_single_old: 424.90
+    uc_child: 303.94
+    child_benefit_eldest: 27.05       # https://www.gov.uk/child-benefit/what-youll-get
+    national_living_wage: 12.71
+  "2027-28":
+    national_living_wage: 13.21       # also Budget 2026: up 3.9% (£910 a year full time)
+
+example_households:
+  - id: single_pensioner
+    label: "Single pensioner"
+    icon: armchair
+    description: "Single pensioner aged 70 on the full new State Pension with no other income, owning their home outright in Leeds"
+    open_question: "Composition awaits Vahid's confirmation (PLAN.md open questions)"
+    facts:
+      - { icon: user, text: "1 adult aged 70" }
+      - { icon: landmark, text: "Full new State Pension, no other income" }
+      - { icon: house, text: "Owns their home outright" }
+      - { icon: pin, text: "Leeds" }
+    people:
+      - { age: 70, state_pension_reported: { rate: new_state_pension, times: [52] } }
+    household: { region: YORKSHIRE, tenure_type: OWNED_OUTRIGHT, brma: LEEDS }
+    basis: "The State Pension is the full weekly rate times 52."
+    checks:
+      - { rate: new_state_pension, label: "Full new State Pension", variable: state_pension, periods: 52, unit: "a week" }
+    counted:
+      - "State Pension: the full new rate for 52 weeks."
+      - "Winter Fuel Payment: £200 for a pensioner under 80 living alone, usually paid without a claim. Regulations set the same amount for both years."
+      - "Household energy payment: £100 in 2026-27 only, for homes in council tax bands A to D. The home is assumed to be in one of those bands."
+      - "Income tax: £0 in both years. In 2027-28 the State Pension is £466.40 above the Personal Allowance, and the Pension Tax Allowance, announced in Budget 2026 and not yet law, takes off the £93.28 of tax due."
+    not_counted:
+      - "Pension Credit: none is due. The full new State Pension is above its minimum guarantee in both years (£238.00 a week in 2026-27, £247.30 in 2027-28)."
+      - "Council tax, and council tax reduction, which has to be claimed from the council."
+      - "Warm Home Discount: it goes to households on means-tested benefits, and this pensioner receives none."
+    sources:
+      - { label: "DWP, proposed benefit and pension rates 2027 to 2028", url: "https://www.gov.uk/government/publications/benefit-and-pension-rates-2027-to-2028/proposed-benefit-and-pension-rates-2027-to-2028" }
+      - { label: "HM Treasury, Pension Tax Allowance explainer", url: "https://www.gov.uk/government/publications/pension-tax-allowance-explainer/pension-tax-allowance-explainer" }
+      - { label: "GOV.UK, Winter Fuel Payment", url: "https://www.gov.uk/winter-fuel-payment/how-much-youll-get" }
+
+  - id: single_parent
+    label: "Single parent"
+    icon: baby
+    description: "Single parent aged 30 with one child aged 3, not working, renting privately for £775 a month in Leeds"
+    open_question: "Composition awaits Vahid's confirmation (PLAN.md open questions)"
+    facts:
+      - { icon: user, text: "1 adult aged 30, not working" }
+      - { icon: baby, text: "1 child aged 3" }
+      - { icon: key, text: "Private rent, £775 a month" }
+      - { icon: pin, text: "Leeds" }
+    people:
+      - { age: 30 }
+      - { age: 3 }
+    # £775.00 a month: DWP's Universal Credit LHA rate for Leeds, 2 bedrooms
+    # (one for the parent, one for the child), england-rates-2026-to-2027.csv
+    household: { region: YORKSHIRE, rent: 9300, tenure_type: RENT_PRIVATELY, brma: LEEDS }
+    lha:
+      category: "2 bedrooms"
+      source: "https://www.gov.uk/government/publications/universal-credit-local-housing-allowance-rates-2026-to-2027"
+    basis: "The rent is set at Universal Credit's Local Housing Allowance rate for a 2-bedroom home in Leeds, £775.00 a month, so Universal Credit covers it in full. Many private rents are higher."
+    checks:
+      - { rate: uc_sa_single_old, label: "Universal Credit standard allowance, single 25 or over", variable: uc_standard_allowance, periods: 12, unit: "a month" }
+      - { rate: uc_child, label: "Universal Credit child element", variable: uc_child_element, periods: 12, unit: "a month" }
+      - { rate: child_benefit_eldest, label: "Child Benefit, eldest or only child", variable: child_benefit, periods: 52, unit: "a week" }
+    counted:
+      - "Universal Credit and Child Benefit: both have to be claimed, and the parent is assumed to claim them. Together they are below the benefit cap for a single parent outside London (£22,020 a year)."
+      - "Warm Home Discount: £150 off the electricity bill for households on Universal Credit, usually applied without a claim."
+      - "Household energy payment: £100 in 2026-27 only, for homes in council tax bands A to D. The home is assumed to be in one of those bands."
+    not_counted:
+      - "Healthy Start: a parent on Universal Credit with a child under 4 can apply for help with milk, fruit and vegetables."
+      - "Council tax, and council tax reduction, which has to be claimed from the council."
+      - "Funded childcare hours: a service, not income."
+    sources:
+      - { label: "DWP, proposed benefit and pension rates 2027 to 2028", url: "https://www.gov.uk/government/publications/benefit-and-pension-rates-2027-to-2028/proposed-benefit-and-pension-rates-2027-to-2028" }
+      - { label: "GOV.UK, Child Benefit rates", url: "https://www.gov.uk/child-benefit/what-youll-get" }
+      - { label: "GOV.UK, benefit cap amounts", url: "https://www.gov.uk/benefit-cap/benefit-cap-amounts" }
+      - { label: "GOV.UK, Healthy Start", url: "https://www.gov.uk/healthy-start" }
+
+  - id: living_wage_worker
+    label: "Living wage worker"
+    icon: briefcase
+    description: "Single adult aged 30 working 35 hours a week at the National Living Wage, with no rent counted, in Leeds"
+    open_question: "Composition awaits Vahid's confirmation (PLAN.md open questions)"
+    facts:
+      - { icon: user, text: "1 adult aged 30" }
+      - { icon: briefcase, text: "35 hours a week at the National Living Wage" }
+      - { icon: pin, text: "Leeds" }
+    people:
+      - { age: 30, employment_income: { rate: national_living_wage, times: [35, 52] } }
+    household: { region: YORKSHIRE, brma: LEEDS }
+    basis: "Annual pay is the National Living Wage for each year (£12.71 an hour from April 2026, £13.21 from April 2027) times 35 hours times 52 paid weeks. Pay therefore differs between the two years."
+    checks:
+      - { rate: national_living_wage, label: "National Living Wage, 35 hours a week", variable: employment_income, periods: 1820, unit: "an hour" }
+    counted:
+      - "Pay for 35 hours in each of 52 weeks, holiday included, at each year's National Living Wage."
+      - "Income tax and employee National Insurance. The Personal Allowance and the National Insurance threshold are £12,570 in both years."
+      - "Household energy payment: £100 in 2026-27 only, for homes in council tax bands A to D. The home is assumed to be in one of those bands."
+    not_counted:
+      - "Universal Credit: none is due in either year at this level of pay, including with rent at the Leeds rate for a room in a shared home."
+      - "Workplace pension contributions: automatic enrolment would usually take some from pay."
+      - "Council tax, and council tax reduction, which has to be claimed from the council."
+    sources:
+      - { label: "GOV.UK, National Minimum Wage and National Living Wage rates", url: "https://www.gov.uk/national-minimum-wage-rates" }
+      - { label: "HM Treasury, Budget 2026", url: "https://www.gov.uk/government/publications/budget-2026-document/budget-2026-html" }
+
 # Actual April uprating by year (benefit_uprating.uprating_by_year). Rates come
 # from policyengine-uk parameters (DWP benefit and pension rates, each year's
 # publication) and, for the April being announced, from dwp_rates_2027_28.
