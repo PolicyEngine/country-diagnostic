@@ -6,7 +6,7 @@ import CardState from "./CardState";
 import { useDataFiles } from "../../hooks/useDataFile";
 import { FILES, PARSE } from "../../utils/dataContract";
 import { applyTransform } from "../../utils/transforms";
-import { formatPeriod, periodHeading, periodKind, periodOrdinal, windowName, windowOffset, withWindow } from "../../utils/periods";
+import { formatPeriod, monthFromOrdinal, periodHeading, periodKind, periodOrdinal, windowName, windowOffset, withWindow } from "../../utils/periods";
 import { formatValue, unitWords, usSpelling } from "../../utils/values";
 import { useCountry } from "../../utils/country";
 import { fillPeriods, gapCaveats, withBridges } from "../../utils/gaps";
@@ -172,7 +172,9 @@ export default function SeriesCard({ card }) {
   const offsets = [...new Set(seriesList.filter((s) => s.observations.some((o) => periodKind(o.period) === "month")).map((s) => s.offset))];
   const offset = offsets.length === 1 ? offsets[0] : null;
   const xFormat = (p) => windowName(p, offset, { short: true });
-  const periodText = rows.length ? `${xFormat(rows[0].period)} to ${xFormat(rows.at(-1).period)}` : "";
+  // The span in single months, a window by the month it ends in
+  const endMonth = (p) => formatPeriod(offset ? monthFromOrdinal(periodOrdinal(p) + offset) : p, { short: true });
+  const periodText = rows.length ? `${endMonth(rows[0].period)} to ${endMonth(rows.at(-1).period)}` : "";
 
   // Lines in different units or on different scales: a panel each (card.panels)
   const panels =
