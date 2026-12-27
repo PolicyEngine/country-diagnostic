@@ -315,6 +315,8 @@
 /* A long name takes another line rather than being cut short */
 .release-chip-text {
   min-width: 0;
+  /* A long word in a narrow day takes a hyphen */
+  hyphens: auto;
   overflow-wrap: anywhere;
 }
 
