@@ -18,11 +18,12 @@ import { CHART_COLOURS, REFERENCE_DASH, useViewportMatch } from "../../utils/cha
 import { CHART_LOGO } from "../../utils/chartLogo";
 import { DEFAULT_BASELINE, baselineLabel, describeZ, goodText } from "../../utils/deviation";
 import { dataThroughText, seriesHeadline, staleList } from "../../utils/headline";
-import { observationLabel, periodHeading, periodOrdinal, windowName, windowOffset, withWindow } from "../../utils/periods";
+import { observationLabel, periodOrdinal } from "../../utils/periods";
 import { changeTag, changeUnit, formatValue, unitWords, usSpelling } from "../../utils/values";
 import { useCountry } from "../../utils/country";
 import { fillPeriods, gapCaveats, gapLabel, gapNote, withBridges } from "../../utils/gaps";
 import { DIALS } from "../../utils/views";
+import { periodHeading, windowName, windowOffset, withWindow } from "../../utils/periods";
 import { floorText } from "../heatmap/heatmapRows";
 import { chipStyle, shortPeriod, windowBaseline, zChipText, zOf } from "../dials/dialScale";
 import "./SeriesHistoryDialog.css";
