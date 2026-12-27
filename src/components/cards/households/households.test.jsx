@@ -173,7 +173,8 @@ describe("example family", () => {
     const [a, b] = Object.keys(fam.years);
     const total = fam.rows.find((r) => r.kind === "total");
     const net = Math.round(total[b]) - Math.round(total[a]);
-    expect(document.querySelector(".uk-hero")).toHaveTextContent(`${signedPounds(net)}a year in net income: ${wholePounds(total[a])} in ${a}, ${wholePounds(total[b])} in ${b}`);
+    expect(document.querySelector(".uk-hero")).toHaveTextContent(`${signedPounds(net)}a year in net income: ${wholePounds(total[a])} in ${a}, ${wholePounds(total[b])} in ${b}, in cash terms, not adjusted for inflation`);
+    expect(screen.getByText("Illustrations, not typical households. The family's pay is the same in both years.")).toBeInTheDocument();
     const facts = screen.getByRole("list", { name: "The family" });
     expect(within(facts).getByText("2 children aged 5 and 8")).toBeInTheDocument();
     expect(within(facts).getByText("Leeds")).toBeInTheDocument();
@@ -251,7 +252,8 @@ describe("example households", () => {
     await choose(label);
     const total = h.rows.find((r) => r.kind === "total");
     const [a, b] = Object.keys(h.years);
-    expect(document.querySelector(".uk-hero")).toHaveTextContent(`${signedPounds(Math.round(total[b]) - Math.round(total[a]))}a year in net income: ${wholePounds(total[a])} in ${a}, ${wholePounds(total[b])} in ${b}`);
+    expect(document.querySelector(".uk-hero")).toHaveTextContent(`${signedPounds(Math.round(total[b]) - Math.round(total[a]))}a year in net income: ${wholePounds(total[a])} in ${a}, ${wholePounds(total[b])} in ${b}, in cash terms, not adjusted for inflation`);
+    expect(screen.getByText("Illustrations, not typical households.")).toBeInTheDocument();
     const facts = screen.getByRole("list", { name: "The household" });
     for (const f of h.facts) expect(within(facts).getByText(f.text)).toBeInTheDocument();
     for (const [name, items] of [["Counted", h.counted], ["Not counted", h.not_counted]]) {

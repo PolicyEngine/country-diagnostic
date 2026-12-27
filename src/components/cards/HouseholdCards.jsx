@@ -483,6 +483,8 @@ export function ExampleFamily({ card }) {
       notes: [
         family.description ? `${isFamily ? "Family" : "Household"}: ${family.description}` : null,
         family.basis ?? null,
+        `Amounts are in cash terms, not adjusted for inflation.${isFamily ? " The family's pay is the same in both years." : ""}`,
+        "An illustration, not a typical household.",
         ...(family.counted ?? []).map((t) => `Counted: ${t}`),
         ...(family.not_counted ?? []).map((t) => `Not counted: ${t}`),
         lha?.cap != null ? `Rent ${ratePounds(lha.rent)} a month; Local Housing Allowance cap ${ratePounds(lha.cap)} a month; not covered ${ratePounds(lha.uncovered)} a month` : null,
@@ -514,6 +516,7 @@ export function ExampleFamily({ card }) {
                 })),
               }}
             />
+            <p className="family-choice-note">Illustrations, not typical households{isFamily ? ". The family's pay is the same in both years." : "."}</p>
           </div>
         ) : null
       }
@@ -532,7 +535,7 @@ export function ExampleFamily({ card }) {
           family.basis ?? null,
           `PolicyEngine UK calculates each amount for the ${noun} under each year's rules${isFamily ? ", with the same earnings both years" : ""}. Amounts are £ a year, rounded to whole pounds.`,
           publishedCheckText(family.published_check),
-          "Change: next year's amount minus this year's, in pounds and per cent.",
+          "Change: next year's amount minus this year's, in pounds and per cent, in cash terms (not adjusted for inflation).",
           lha?.cap != null ? "Universal Credit's housing element pays rent up to the Local Housing Allowance cap for the area and household size; rent above it is not covered." : null,
         ],
         caveats: [lha?.caveat?.text ?? family.note, isFamily ? "The family is an example; other families' changes differ." : "The household is an example; other households' changes differ."],
@@ -556,7 +559,7 @@ export function ExampleFamily({ card }) {
             <p className="uk-hero-line">
               <Wallet size={15} aria-hidden="true" />
               <span>
-                a year in net income: {wholePounds(net.from)} in {years[0]}, {wholePounds(net.to)} in {years[1]}
+                a year in net income: {wholePounds(net.from)} in {years[0]}, {wholePounds(net.to)} in {years[1]}, in cash terms, not adjusted for inflation
               </span>
             </p>
           </div>
