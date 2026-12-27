@@ -111,6 +111,8 @@ def cmd_build(args) -> int:
     )
     for e in report.errors:
         print("ERROR", e)
+    for n in report.notes:
+        print("NOTE", n)
     for k, v in summary["failed_sources"].items():
         print("FAILED", k, v)
     for k, v in summary["stale_sources"].items():

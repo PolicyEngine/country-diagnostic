@@ -23,10 +23,10 @@ import yaml
 
 from . import baseline as bl
 from . import decisions, display, periods, transforms
-from .fetch import Fetched
+from .fetch import GDP_FIRST_RELEASE, Fetched
 from .paths import ACKNOWLEDGED_FLAGS_FILE, OBR_INPUTS, PUBLIC_DATA, REPO_ROOT
 from .registry import GROUPS, TAB_LABELS, TABS, Registry, Series
-from .sources import obr
+from .sources import obr, ons_realtime
 
 # Left out of content hashes. calendar.json's "from"/"to" move every day; the
 # page filters releases by today's date itself.
@@ -1149,6 +1149,43 @@ def vintage_outturn_note(var: str, payloads: dict) -> str:
     raise ValueError(var)
 
 
+FIRST_RELEASE_NOTE = (
+    "Outturn is real GDP growth as ONS first published it: each year's four quarters over "
+    "the four before, both from the first release with that year's fourth quarter (ONS "
+    "real-time database, ABMI). For 2002 to 2017 that was January's preliminary "
+    "estimate; since 2018 it has been February's first quarterly estimate."
+)
+
+
+def gdp_first_release(
+    fetched: Fetched | None, previous: dict | None, report: Report
+) -> dict:
+    """The outturn_first_release block of vintages/gdp.json. If the source
+    failed, or returned fewer years than the file holds, the file's own block
+    stays: a first estimate never changes, so an old one is never wrong."""
+    key = "outturn_first_release"
+    kept = {
+        k: previous[k] for k in (key, f"{key}_note") if previous and previous.get(k)
+    }
+    failed = fetched is None or fetched.status != "ok"
+    rows = [] if failed else fetched.observations
+    lost = {o["period"] for o in kept.get(key, [])} - {o["period"] for o in rows}
+    if failed or lost:
+        reason = (
+            f"years missing: {', '.join(sorted(lost))}"
+            if not failed
+            else fetched.error
+            if fetched
+            else "not fetched this run"
+        )
+        report.notes.append(f"GDP as first published: last data kept ({reason})")
+        return kept
+    return {
+        key: [dict(o, source=ons_realtime.SOURCE) for o in rows],
+        f"{key}_note": FIRST_RELEASE_NOTE,
+    }
+
+
 GDP_LEVEL_INDEX_BASE = "2019"
 GDP_LEVEL_METHOD = (
     "Implied level path: each forecast's growth rates applied to today's estimate of GDP in "
@@ -1388,6 +1425,7 @@ def build_vintages(
     today: date,
     report: Report,
     obr_dir: Path = OBR_INPUTS,
+    first_release: Fetched | None = None,
 ) -> dict:
     files = obr_files(obr_dir)
     if "historical_forecasts_database" not in files:
@@ -1536,9 +1574,10 @@ def build_vintages(
             "source_files": var_files,
             "licence": "OGL-UK-3.0",
         }
-        write_if_changed(
-            out_dir / "vintages" / f"{var}.json", payload, report, {"generated_at": now}
-        )
+        path = out_dir / "vintages" / f"{var}.json"
+        if var == "gdp":
+            payload.update(gdp_first_release(first_release, read_json(path), report))
+        write_if_changed(path, payload, report, {"generated_at": now})
         summary[var] = payload["latest_vintage"]
         if var == "gdp":
             summary["gdp_level"] = build_gdp_level_vintages(
@@ -1810,7 +1849,15 @@ def build_all(
     build_dials(registry, payloads, efo, out_dir, now, report)
     vintages = {}
     try:
-        vintages = build_vintages(payloads, efo, out_dir, now, today, report)
+        vintages = build_vintages(
+            payloads,
+            efo,
+            out_dir,
+            now,
+            today,
+            report,
+            first_release=fetched.get(GDP_FIRST_RELEASE),
+        )
     except Exception as error:  # noqa: BLE001
         report.errors.append(f"forecast vintages: {error}")
     build_obr_comparison(payloads, efo, out_dir, now, report)
