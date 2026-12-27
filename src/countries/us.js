@@ -217,7 +217,7 @@ export const US = {
     { label: "Privacy policy", href: `${SITE}/privacy` },
     { label: "Terms and conditions", href: `${SITE}/terms` },
   ],
-  licenceLine: "Federal statistics are works of the US Government, in the public domain within the United States (17 U.S.C. 105). Survey and market series from the University of Michigan, Freddie Mac, the Atlanta Fed and the Philadelphia Fed are shown on the page but left out of the downloads.",
+  licenceLine: "Federal statistics are works of the US Government, in the public domain within the United States (17 U.S.C. 105). Series from the University of Michigan, Freddie Mac, policyuncertainty.com and the Atlanta, Chicago, Cleveland, Dallas and Philadelphia Feds, and the New York Fed's supply chain index, are shown on the page but left out of the downloads.",
   hasDials: true,
   // The heat map: a sort by latest release, and long maps open with their first groups
   heatMapSorts: [
