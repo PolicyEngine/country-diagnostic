@@ -2207,9 +2207,29 @@ series:
   hard_bounds:
   - -10000
   - 100000
+# No hard_bounds: a breach would stop the refresh. sources/ofgem.py refuses an
+# implausible level instead, which fails this series alone
+- id: ofgem_cap
+  plan_id: ofgem_cap
+  typical_lag: "announced ~5 weeks before each quarter"
+  tab: prices
+  group: Essentials
+  label: Energy price cap, typical dual-fuel bill paid by Direct Debit at today's typical use (£ a year)
+  short_label: Energy price cap
+  unit: gbp
+  decimals: 0
+  frequency: Q
+  period_convention: quarter
+  transform: level
+  heatmap: false
+  source:
+    kind: ofgem
+    publisher: Ofgem
+    dataset: Final levelised cap rates model (Annex 9)
+    series_id: 'Sheet 1c: Other Payment Method, dual fuel, typical consumption, total inc VAT'
+    url: https://www.ofgem.gov.uk/energy-regulation/domestic-and-non-domestic/energy-pricing-rules/energy-price-cap/energy-price-cap-default-tariff-levels
+    licence: OGL-UK-3.0
 excluded:
-- plan_id: ofgem_cap
-  reason: 'UNVERIFIED in the plan: no machine-readable source; v1.1'
 - plan_id: nlw_bite
   reason: 'UNVERIFIED in the plan: no machine-readable source; v1.1'
 - plan_id: incorporations

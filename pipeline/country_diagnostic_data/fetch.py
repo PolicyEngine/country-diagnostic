@@ -14,7 +14,7 @@ from datetime import date
 from . import decisions, periods
 from .http import Fetcher, FetchError
 from .registry import Registry, Series
-from .sources import boe, files, ons
+from .sources import boe, files, ofgem, ons
 
 
 @dataclass
@@ -232,6 +232,19 @@ def fetch_all(
             )
 
         guarded([s.id], run_dmp)
+
+    for s in by_kind.get("ofgem", []):
+
+        def run_ofgem(s=s):
+            cap = ofgem.fetch_cap(fetcher, today)
+            out[s.id] = Fetched(
+                observations=cap["observations"],
+                release=cap["release"],
+                source_file=cap["source_file"],
+                extra={"notes": cap["notes"]},
+            )
+
+        guarded([s.id], run_ofgem)
 
     return out
 
