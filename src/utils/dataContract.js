@@ -62,6 +62,7 @@ export function readSeries(json) {
     flat_threshold: json.flat_threshold ?? null,
     source: json.source ?? {},
     release: json.release ?? {},
+    notes: asArray(json.notes),
     observations,
     // The pipeline's values after its transform (`transform`), in
     // `transformed_unit`; observations stay as published

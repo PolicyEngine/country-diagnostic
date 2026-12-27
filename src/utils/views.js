@@ -11,7 +11,9 @@
  *   (TopicContent CARD_KINDS); the rest of the card is that component's spec:
  *   - series: series [ids] (the first is the headline's), name (the
  *     headline's subject), transform (one name, or { id: name }), target
- *     { value, label }, extra [ids] (a second view, e.g. approvals);
+ *     { value, label }, extra [ids] (a second view, e.g. approvals), verb
+ *     (the headline's, "is" for a level set in advance), caveats [more
+ *     lines for "About this chart"];
  *   - groups: series (one id whose file has a `breakdown`, or a list of ids);
  *   - hci_groups: no series; reads hci_groups.json;
  *   - vintages: variable (vintages/<variable>.json), measure (in the headline);
@@ -40,6 +42,22 @@ export const VIEWS = [
     cards: [
       { title: "Inflation: CPI, CPIH and RPI", icon: "percent", line: "Each index's change on a year earlier, with the 2% target.", kind: "series", series: ["cpi", "cpih", "rpi"], name: "CPI inflation", target: { value: 2, label: "2% target" }, subtitle: "12-month rates. The Bank of England's 2% target applies to CPI only." },
       { title: "Inflation in food, energy, services and goods", icon: "cart", line: "Food, energy, services and goods.", kind: "series", series: ["cpi_food", "cpi_energy", "cpi_services", "cpi_goods"], name: "Food price inflation", subtitle: "Each component's own 12-month rate, not its contribution to the headline rate." },
+      {
+        title: "Energy price cap: typical dual-fuel bill, paying by Direct Debit, at today's typical use",
+        icon: "bolt",
+        line: "Ofgem's price cap in £ a year for a home in Great Britain with typical use of gas and electricity, VAT included.",
+        kind: "series",
+        series: ["ofgem_cap"],
+        name: "The energy price cap for typical use",
+        verb: "is",
+        subtitle: "The cap limits unit rates and standing charges, not the total bill: a home that uses more pays more.",
+        caveats: [
+          "Ofgem works out every period at the same typical use, so earlier values are lower than the figures announced at the time, which assumed more use.",
+          "The cap began in January 2019. It was set for 6 months at a time from April 2019 and for 3 months from October 2022; each level is shown in every quarter it covers.",
+          "From October 2022 to June 2023 the government's Energy Price Guarantee held rates below the cap, so households paid less than the level shown.",
+          "Values from April 2024 include the levelisation allowance, which evens out standing charges between Direct Debit and prepayment. VAT on electricity is 0% from October 2026 to March 2027.",
+        ],
+      },
       { title: "Inflation by household group (Household Costs Indices)", icon: "users", line: "By income decile, tenure, retirement and children, latest period.", kind: "hci_groups", subtitle: "12-month rates, latest period; the latest figures are provisional. The HCIs include mortgage interest, which CPI leaves out." },
       { title: "CPI inflation: past forecasts and what happened", icon: "telescope", line: "Each OBR forecast against the outturn.", kind: "vintages", variable: "cpi", measure: "CPI inflation" },
     ],
