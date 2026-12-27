@@ -142,6 +142,8 @@ def family_errors(family: dict | None) -> list[str]:
             errors.append(
                 f"example family {y}: the listed rows add up to {listed:,.0f}, net income is {net:,.0f}; is a benefit or tax missing from FAMILY_VARS in pe_run.py?"
             )
+        if "income_tax_before_credits" not in t:  # a file from before this total
+            continue
         row = {r["variable"]: r[y] for r in family["rows"]}
         credits = sum(row.get(v, 0) for v in INSIDE_INCOME_TAX)
         used = t["income_tax_before_credits"] - row["income_tax"]
