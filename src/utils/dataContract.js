@@ -403,9 +403,9 @@ function readUprating(u) {
     dwp_comparison: u.dwp_comparison ?? null,
     // The Universal Credit Act 2025 rise in words, as the pipeline wrote it
     uc_explanation: u.uc_act_2025?.explanation?.text ? readUcExplanation(u.uc_act_2025) : null,
-    // Each standard allowance's path under the Act: { SINGLE_OLD: [{year, amount_rounded}], ... }
+    // Each standard allowance's path under the Act: { SINGLE_OLD: [{year, amount}], ... }, DWP's published rate where there is one
     uc_paths: Object.fromEntries(
-      Object.entries(u.uc_act_2025?.standard_allowance ?? {}).map(([k, v]) => [k, asArray(v?.path).map((p) => ({ year: String(p.year), amount: num(p.amount_rounded) }))]),
+      Object.entries(u.uc_act_2025?.standard_allowance ?? {}).map(([k, v]) => [k, asArray(v?.path).map((p) => ({ year: String(p.year), amount: num(p.published ?? p.amount_rounded) }))]),
     ),
     announced: u.dates?.announced ?? null,
     source: u.dates?.source ?? u.dwp_comparison?.source ?? null,
@@ -425,6 +425,10 @@ function readFamily(family) {
     lha: readLha(family.lha),
     years,
     rows_note: family.rows_note ?? null,
+    // PolicyEngine's amounts next to the published rates
+    published_check: asArray(family.published_check)
+      .filter((c) => c?.label && num(c.published) != null && num(c.policyengine) != null)
+      .map((c) => ({ year: String(c.year), label: String(c.label), rate: num(c.rate), unit: c.unit ?? "", periods: num(c.periods), published: num(c.published), policyengine: num(c.policyengine), difference: num(c.difference) ?? 0 })),
     // Every amount added to or taken from net income, itemised by the pipeline
     lines: asArray(family.rows)
       .filter((r) => r && r.label && years.every((y) => num(r[y]) != null))
@@ -453,9 +457,6 @@ function readHousehold(h) {
     basis: h.basis ?? null,
     counted: words(h.counted),
     not_counted: words(h.not_counted),
-    published_check: asArray(h.published_check)
-      .filter((c) => c?.label && num(c.published) != null && num(c.policyengine) != null)
-      .map((c) => ({ year: String(c.year), label: String(c.label), rate: num(c.rate), unit: c.unit ?? "", periods: num(c.periods), published: num(c.published), policyengine: num(c.policyengine), difference: num(c.difference) ?? 0 })),
     sources: asArray(h.sources).filter((x) => x?.label && x?.url).map((x) => ({ label: String(x.label), href: String(x.url) })),
   };
 }

@@ -293,6 +293,38 @@ def test_example_households_checked_against_published_rates():
         assert hh.family_errors(h, h["id"]) == []
 
 
+def test_the_familys_child_benefit_is_checked_against_the_published_rates():
+    """HMRC's weekly rates for two children times 52. PolicyEngine projects
+    2027-28 as the 2026-27 rates raised by 3.5% CPI, not rounded to 5p."""
+    family = _households_json()["benefit_uprating"]["example_family"]
+    rates = hh.published_rates(_config())
+    checks = {c["year"]: c for c in family["published_check"]}
+    for year, eldest, other in (("2026-27", 27.05, 17.90), ("2027-28", 28.00, 18.55)):
+        assert rates[year]["child_benefit_eldest"] == eldest
+        assert rates[year]["child_benefit_other"] == other
+        if year in checks:
+            c = checks[year]
+            assert c["rate"] == pytest.approx(eldest + other)
+            assert c["published"] == pytest.approx((eldest + other) * 52)
+            assert c["policyengine"] == family["years"][year]["child_benefit"]
+            assert c["difference"] == round(c["policyengine"] - c["published"], 2)
+            assert abs(c["difference"]) < 1.5
+
+
+def test_standard_allowance_paths_carry_dwps_published_rate():
+    """The Act's arithmetic gives £666.96 for a couple in 2026-27; DWP's rate
+    is £666.97, and the published one is shown."""
+    paths = _households_json()["benefit_uprating"]["uc_act_2025"]["standard_allowance"]
+    published = {
+        k: {r["year"]: r["published"] for r in p["path"]} for k, p in paths.items()
+    }
+    assert published["COUPLE_OLD"]["2026-27"] == 666.97
+    assert published["SINGLE_OLD"]["2026-27"] == 424.90
+    for k, rows in published.items():
+        item = f"uc_sa_{k.lower()}"
+        assert rows["2027-28"] == hh.published_rates(_config())["2027-28"][item]
+
+
 def test_no_internal_notes_in_the_public_file():
     text = json.dumps(_households_json(), ensure_ascii=False)
     for word in ("open_question", "PLAN.md", "Vahid"):

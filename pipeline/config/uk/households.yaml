@@ -64,7 +64,11 @@ example_family:
     text: "Universal Credit Local Housing Allowance rates have been held at their April 2024 level since April 2025, by the Rent Officers (Housing Benefit and Universal Credit Functions) (Modification) Orders 2025 and 2026. No order has been made yet for 2027-28; PolicyEngine assumes the rates stay frozen."
     title: "The Rent Officers (Housing Benefit and Universal Credit Functions) (Modification) Order 2026 (SI 2026/5)"
     url: "https://www.legislation.gov.uk/uksi/2026/5/made"
-    rates_url: "https://www.gov.uk/government/publications/universal-credit-local-housing-allowance-rates"
+    # Leeds, 2 bedrooms: £775.00 a month (england-rates-2026-to-2027.csv)
+    rates_url: "https://www.gov.uk/government/publications/universal-credit-local-housing-allowance-rates-2026-to-2027"
+  # Child Benefit for the two children, next to the published weekly rates
+  checks:
+    - { rate: [child_benefit_eldest, child_benefit_other], label: "Child Benefit, two children", variable: child_benefit, periods: 52, unit: "a week" }
 
 # Three more households for the example card's selector, all in Leeds as the
 # family above, computed the same way: PolicyEngine UK under each year's rules.
@@ -74,9 +78,13 @@ example_family:
 household_rates:
   "2026-27":
     new_state_pension: 241.30
+    uc_sa_single_young: 338.58
     uc_sa_single_old: 424.90
+    uc_sa_couple_young: 528.34
+    uc_sa_couple_old: 666.97
     uc_child: 303.94
     child_benefit_eldest: 27.05       # https://www.gov.uk/child-benefit/what-youll-get
+    child_benefit_other: 17.90
     national_living_wage: 12.71
   "2027-28":
     national_living_wage: 13.21       # also Budget 2026: up 3.9% (£910 a year full time)

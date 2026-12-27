@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
-import { ExampleFamily, TripleLockHistory, TripleLockNow, UpratingHistory, UpratingNow, frozenLabel, tripleLockHeadline } from "../HouseholdCards";
+import { ExampleFamily, TripleLockHistory, TripleLockNow, UpratingHistory, UpratingNow, frozenLabel, tripleLockHeadline, upratingTiles } from "../HouseholdCards";
 import { addsUp, exampleHouseholds, familyFacts, frozenRuns, publishedCheckText, ratePounds, signedPct, signedPounds, suspendedInputs, ukFamilyRows, upratingSentence, wholePounds, yearsText } from "./householdData";
 import { serveFixtures, stopServing } from "../../../test/fixtureFetch";
 import FIXTURE from "../../../test/fixtures/households.json";
@@ -309,7 +309,16 @@ describe("example households", () => {
     expect(publishedCheckText(parent.published_check)).toBe(
       "Checked against the published rates: 4 of 6 amounts match to the penny. Universal Credit child element, 2027-28: £314.58 a month × 12 is £3,774.96; PolicyEngine UK has £3,774.93, £0.03 less. Child Benefit, eldest or only child, 2027-28: £28.00 a week × 52 is £1,456.00; PolicyEngine UK has £1,455.83, £0.17 less.",
     );
+    expect(publishedCheckText(read().example_family.published_check)).toBe(
+      "Checked against the published rates: 1 of 2 amounts match to the penny. Child Benefit, two children, 2027-28: £46.55 a week × 52 is £2,420.60; PolicyEngine UK has £2,419.21, £1.39 less.",
+    );
     expect(publishedCheckText([])).toBeNull();
+  });
+
+  it("shows DWP's published rate for last year, not the Act's unrounded arithmetic", () => {
+    const u = read();
+    const couple = upratingTiles(u, { year: 2027, fiscal: "2027-28", cpi: 3.5 }).find((t) => t.key === "uc_sa_couple_old");
+    expect([couple.from, couple.to, couple.change]).toEqual(["£666.97", "£695.71", "+£28.74"]);
   });
 });
 

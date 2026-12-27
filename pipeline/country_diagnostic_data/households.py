@@ -251,13 +251,18 @@ def household_people(people: list[dict], rates: dict[str, float]) -> list[dict]:
     return out
 
 
+def rate_ids(check: dict) -> list[str]:
+    """A check's ``rate``: one rate id, or several to add up."""
+    return check["rate"] if isinstance(check["rate"], list) else [check["rate"]]
+
+
 def rate_checks(checks: list[dict], rates: dict, amounts: dict) -> list[dict]:
     """Each published rate over the year next to PolicyEngine's amount.
     ``amounts``: {year: {variable: £ a year}}."""
     out = []
     for y in sorted(amounts):
         for c in checks:
-            rate = rates[y][c["rate"]]
+            rate = float(sum(Decimal(str(rates[y][i])) for i in rate_ids(c)))
             annual = float(Decimal(str(rate)) * c["periods"])
             pe_value = amounts[y][c["variable"]]
             out.append(
@@ -712,6 +717,7 @@ def build(
         fiscal_year(int(h["april"])): h["cpi_september"]["value_used"] for h in history
     }
     paths = {}
+    published = published_rates(cfg)
     for key in ("SINGLE_YOUNG", "SINGLE_OLD", "COUPLE_YOUNG", "COUPLE_OLD"):
         base = _param(
             params,
@@ -727,6 +733,11 @@ def build(
                     f"{row['year'][:4]}-04-30",
                 ),
                 4,
+            )
+            # DWP's rate, which can differ by a penny from the Act's
+            # arithmetic; None for a year without one entered
+            row["published"] = published.get(row["year"], {}).get(
+                f"uc_sa_{key.lower()}"
             )
         paths[key] = {"base_2025_26": base, "path": path}
 
@@ -806,6 +817,17 @@ def build(
             "unit": "£ a year",
         }
     family["rows"] = family_rows(totals)
+    # A year without its published rates yet has no check
+    needed = {i for c in fam_cfg["checks"] for i in rate_ids(c)}
+    family["published_check"] = rate_checks(
+        fam_cfg["checks"],
+        published,
+        {
+            y: row
+            for y, row in family["years"].items()
+            if needed <= set(published.get(y, {}))
+        },
+    )
     family["rows_note"] = (
         "Every amount PolicyEngine adds to or takes from the family's net income (HBAI definition, "
         "before housing costs). Council tax is not counted: PolicyEngine has no council tax band for "
