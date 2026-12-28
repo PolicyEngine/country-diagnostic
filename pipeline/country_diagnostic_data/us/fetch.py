@@ -17,7 +17,19 @@ from datetime import date
 
 from ..fetch import Fetched
 from ..http import FetchError
-from . import bea, bls, breadth, census, fed, files, fred, nyfed, regional, treasury
+from . import (
+    atlanta,
+    bea,
+    bls,
+    breadth,
+    census,
+    fed,
+    files,
+    fred,
+    nyfed,
+    regional,
+    treasury,
+)
 from .paths import US_DATA
 from .registry import USRegistry, required_key
 
@@ -196,6 +208,7 @@ def fetch_all(
         "census_bfs": lambda s: files.fetch_bfs(fetcher, s.source["bfs_series"]),
         "umich": lambda s: files.fetch_umich(fetcher, s.source["column"]),
         "pmms": lambda s: files.fetch_pmms(fetcher, s.source["column"], today),
+        "atlanta": lambda s: atlanta.fetch(fetcher),
         "regional": lambda s: regional.fetch(fetcher, s),
         "fred": lambda s: fred.fetch(
             fetcher, s.source["series_id"], s.source.get("monthly", "first"), today
