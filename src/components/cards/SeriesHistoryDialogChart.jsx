@@ -135,13 +135,14 @@ function DialogGapLabel({ viewBox, text, right }) {
  * @param {number|null} props.latestZ
  * @param {"higher"|"lower"|"neutral"|null} [props.good] - Which way is better, for the latest dot's colour
  * @param {string} [props.latestPeriod] - The latest period, short ("Oct 2026", "Aug-Oct 2026")
+ * @param {(period: string) => string} [props.periodName] - A period in full, for the tooltip ("August to October 2026")
  * @param {string} props.name - The line's name, for the tooltip
  * @param {string} props.label - The plot's text equivalent
  * @param {{start: string, end: string}} props.baseline
  * @param {string} props.baselineText - "2016-19"
  * @param {boolean} [props.animate]
  */
-export default function SeriesHistoryDialogChart({ rows, unit, decimals, base, target, latestZ, good = null, latestPeriod, name, label, baseline, baselineText, animate = true, gaps = null }) {
+export default function SeriesHistoryDialogChart({ rows, unit, decimals, base, target, latestZ, good = null, latestPeriod, periodName = formatPeriod, name, label, baseline, baselineText, animate = true, gaps = null }) {
   const [ref, measured] = useElementWidth();
   const phone = useViewportMatch("(max-width: 600px)");
   // jsdom measures nothing: lay out at a usual dialog width
@@ -220,7 +221,7 @@ export default function SeriesHistoryDialogChart({ rows, unit, decimals, base, t
               {...props}
               payload={props.payload?.filter((p) => p.dataKey === "value")}
               format={(v) => fmt(v)}
-              labelFormat={(v) => formatPeriod(gapAt.get(v) ?? rows.find((r) => r.x === v)?.period ?? monthFromOrdinal(v))}
+              labelFormat={(v) => periodName(gapAt.get(v) ?? rows.find((r) => r.x === v)?.period ?? monthFromOrdinal(v))}
               labelNote={gapAt.has(props.label) ? gaps.note(gapAt.get(props.label)) : null}
             />
           )}

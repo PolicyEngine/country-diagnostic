@@ -139,8 +139,8 @@ describe("the methods helpers", () => {
     expect(row.code).toBe("MM23 D7G7");
     const sorted = sortRows([...rows, { ...rows[0], id: "x", name: "X", through: null }], "through", 1);
     expect(sorted.at(-1).id).toBe("x");
-    // Quarterly and monthly periods sort together
-    expect(sortRows(rows, "through", 1).map((r) => r.id)).toEqual(["gdp_ph", "unemp_rate", "cpi", "mort_2y"]);
+    // Quarterly and monthly periods sort together, a 3-month window by its last month
+    expect(sortRows(rows, "through", 1).map((r) => r.id)).toEqual(["gdp_ph", "cpi", "unemp_rate", "mort_2y"]);
   });
 
   it("filters a view by topic and publisher", () => {

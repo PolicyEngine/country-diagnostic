@@ -23,7 +23,7 @@ import { baselineLabel, describeZ, deviationStyle, formatZ, legendGradient, lege
 import HeatMapRowName, { NoBaselineMark } from "./HeatMapRowName";
 import { heatmapColumns } from "./heatmapColumns";
 import { measureTextWidth } from "../../utils/textMeasure";
-import { cellsByColumn, heatmapCsv, isProvisional, rowHasBaseline, rowTag, shortWhen, sparkSentence, sparkTrend } from "./heatmapRows";
+import { cellsByColumn, floorText, heatmapCsv, isProvisional, rowHasBaseline, rowTag, shortWhen, sparkSentence, sparkTrend } from "./heatmapRows";
 import {
   Activity,
   ArrowDownRight,
@@ -100,11 +100,15 @@ const FIXED = 3;
 /**
  * The heat map against another baseline window ("2015-19"): each row takes
  * that window's mean, SD and colouring from its `baselines`, and every z is
- * recomputed from them. The file's own window keeps the file's z values.
+ * recomputed from them, with the series' SD floor as the pipeline applies
+ * it (baseline.py). The file's own window keeps the file's z values.
  */
 export function withWindow(data, win) {
   if (!data || !win || win === baselineLabel(data.baseline) || !data.baselineWindows?.[win]) return data;
-  const z = (value, b) => (value == null || !b || !(Number(b.sd) > 0) ? null : (value - Number(b.mean)) / Number(b.sd));
+  const z = (value, b) => {
+    const sd = Math.max(Number(b?.sd ?? 0), Number(b?.sd_floor ?? 0));
+    return value == null || !(sd > 0) ? null : (value - Number(b.mean)) / sd;
+  };
   return {
     ...data,
     baseline: { ...data.baseline, ...data.baselineWindows[win] },
@@ -697,7 +701,7 @@ export default function HeatMap({ tab, label, subject = label, picked = null }) 
         text: has ? gridValue(row, mean, { month: true }) : "—",
         aria: has ? `${row.label}, ${bLabel} average: ${formatValue(mean, unit, { decimals })}` : `${row.label}: no ${bLabel} average`,
         detail: has
-          ? `${row.label}: ${bLabel} average ${formatValue(mean, unit, { decimals })}, standard deviation ${formatValue(row.baseline.sd, spreadUnit(unit), { decimals: 2 })}${row.baseline.n ? ` (${row.baseline.n} observations)` : ""}`
+          ? `${row.label}: ${bLabel} average ${formatValue(mean, unit, { decimals })}, standard deviation ${formatValue(row.baseline.sd, spreadUnit(unit), { decimals: 2 })}${row.baseline.n ? ` (${row.baseline.n} observations)` : ""}${floorText(row, bLabel) ? `. ${floorText(row, bLabel)}` : ""}`
           : `${row.label}: too few observations before 2020 to compare`,
       };
     }
@@ -739,9 +743,7 @@ export default function HeatMap({ tab, label, subject = label, picked = null }) 
         `${row.label}, ${period}: ${value}`,
         distance,
         has ? `${bLabel} average ${formatValue(row.baseline.mean, unit, { decimals })}, SD ${formatValue(row.baseline.sd, spreadUnit(unit), { decimals: 2 })}` : null,
-        has && country === "us" && row.baseline?.sd_floor != null && row.baseline.sd < row.baseline.sd_floor
-          ? `Scored with an SD floor of ${formatValue(row.baseline.sd_floor, spreadUnit(unit), { decimals: 2 })}: its 2016-19 SD was smaller`
-          : null,
+        has ? floorText(row, bLabel) : null,
         row.transform && row.transform !== "level" ? `Scored on: ${row.transform.replace(/_/g, " ")}` : null,
         release ? `Released ${formatDate(release)}` : null,
       ]

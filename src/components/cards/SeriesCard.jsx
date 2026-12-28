@@ -6,7 +6,7 @@ import CardState from "./CardState";
 import { useDataFiles } from "../../hooks/useDataFile";
 import { FILES, PARSE } from "../../utils/dataContract";
 import { applyTransform } from "../../utils/transforms";
-import { formatPeriod, periodKind, periodOrdinal } from "../../utils/periods";
+import { formatPeriod, monthFromOrdinal, periodHeading, periodKind, periodOrdinal, windowName, windowOffset, withWindow } from "../../utils/periods";
 import { formatValue, unitWords, usSpelling } from "../../utils/values";
 import { useCountry } from "../../utils/country";
 import { fillPeriods, gapCaveats, withBridges } from "../../utils/gaps";
@@ -14,7 +14,7 @@ import { CHART_COLOURS } from "../../utils/chartTheme";
 import { dataThroughText, seriesHeadline } from "../../utils/headline";
 import { DEFAULT_BASELINE, baselineLabel } from "../../utils/deviation";
 import { useManifest } from "../../hooks/useManifest";
-import { displayLabel } from "../../utils/displayLabels";
+import { displayLabel, levelLabel } from "../../utils/displayLabels";
 import "./cards.css";
 
 /** The ranges a history card offers, newest data last. */
@@ -122,7 +122,17 @@ export default function SeriesCard({ card }) {
         .map((series) => {
           const wanted = typeof card.transform === "string" ? card.transform : card.transform?.[series.id];
           const { observations, unit, transformed } = applyTransform(series, wanted);
-          return { ...series, observations, unit, decimals: transformed ? 1 : series.decimals, transformedBy: transformed ? (wanted === "as_file" ? series.transform : wanted) : null };
+          const transformedBy = transformed ? (wanted === "as_file" ? series.transform : wanted) : null;
+          const offset = windowOffset(series.period_convention, transformedBy);
+          return {
+            ...series,
+            label: transformed ? series.label : levelLabel(series),
+            observations: withWindow(observations, offset),
+            offset,
+            unit,
+            decimals: transformed ? 1 : series.decimals,
+            transformedBy,
+          };
         }),
     [loaded, view.series, card.transform],
   );
@@ -158,7 +168,13 @@ export default function SeriesCard({ card }) {
   const headline = shortHeadline(fullHeadline);
   const labelled = seriesList.map((s) => ({ id: s.id, short: displayLabel(s), full: s.label }));
   const stale = seriesList.filter((s) => manifest?.sources?.[s.id]?.status === "stale").map((s) => ({ series: s, source: manifest.sources[s.id] }));
-  const periodText = rows.length ? `${formatPeriod(rows[0].period, { short: true })} to ${formatPeriod(rows.at(-1).period, { short: true })}` : "";
+  // The 3-month window the card's monthly values cover, where they all share one
+  const offsets = [...new Set(seriesList.filter((s) => s.observations.some((o) => periodKind(o.period) === "month")).map((s) => s.offset))];
+  const offset = offsets.length === 1 ? offsets[0] : null;
+  const xFormat = (p) => windowName(p, offset, { short: true });
+  // The span in single months, a window by the month it ends in
+  const endMonth = (p) => formatPeriod(offset ? monthFromOrdinal(periodOrdinal(p) + offset) : p, { short: true });
+  const periodText = rows.length ? `${endMonth(rows[0].period)} to ${endMonth(rows.at(-1).period)}` : "";
 
   // Lines in different units or on different scales: a panel each (card.panels)
   const panels =
@@ -199,7 +215,9 @@ export default function SeriesCard({ card }) {
       // at the other's periods: join across them. The chip shows the short
       // name; the full one is in its tooltip, the chart's tooltip and the CSV
       series={labelled.map((s) => ({ key: s.id, label: s.short, title: s.full, connect: mixed }))}
-      xFormat={(p) => formatPeriod(p, { short: true })}
+      xFormat={xFormat}
+      xTickFormat={(p) => formatPeriod(p, { short: true })}
+      periodLabel={periodHeading(offset)}
       monthAxis
       yFormat={(v) => tickValue(v, unit)}
       valueFormat={fmt}
@@ -227,7 +245,7 @@ export default function SeriesCard({ card }) {
           card.subtitle,
           ...breakNotes,
           seriesList.some((s) => s.period_convention === "middle_month_of_rolling_quarter")
-            ? "ONS dates a 3-month window by its middle month; the chart and table use ONS's dates."
+            ? "Each value covers 3 months. ONS dates it by the middle month, which is where the chart places it and the date in the CSV."
             : null,
         ].filter(Boolean),
         sources: seriesList.map(sourceEntry),

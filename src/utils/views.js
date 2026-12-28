@@ -52,7 +52,7 @@ export const VIEWS = [
     cards: [
       { title: "Unemployment and inactivity rates", icon: "user", line: "Labour Force Survey, 3-month averages.", kind: "series", series: ["unemp_rate", "inact_rate"], name: "The unemployment rate", subtitle: "Labour Force Survey, 3-month windows. ONS has flagged the survey's low response rates." },
       { title: "Vacancies per unemployed person", icon: "userPlus", line: "How tight the labour market is.", kind: "series", series: ["v_u"], name: "Vacancies per unemployed person", subtitle: "Vacancies over unemployed people for the same 3-month window." },
-      { title: "Payrolled employees, change on a year earlier", icon: "users", line: "Change on a year earlier, from HMRC's PAYE records.", kind: "series", series: ["payrolled"], name: "The number of payrolled employees", transform: "pct_change_12m", subtitle: "Change on a year earlier. The latest month is an early estimate and is often revised." },
+      { title: "Payrolled employees, change on a year earlier", icon: "users", line: "Change on a year earlier, from HMRC's PAYE records.", kind: "series", series: ["payrolled"], name: "Growth in payrolled employees", transform: "pct_change_12m", subtitle: "Change on a year earlier. The latest month is an early estimate and is often revised." },
       { title: "Unemployment: past forecasts and what happened", icon: "telescope", line: "Each OBR forecast against the outturn.", kind: "vintages", variable: "unemployment", measure: "the unemployment rate" },
     ],
   },
@@ -64,7 +64,7 @@ export const VIEWS = [
     cards: [
       { title: "Pay growth before and after inflation", icon: "banknote", line: "Average weekly earnings, before and after inflation.", kind: "series", series: ["awe_regular", "real_regular", "awe_total", "real_total"], name: "Regular pay growth", subtitle: "3-month averages on a year earlier. Real pay is deflated by CPIH." },
       { title: "Pay growth in the public and private sectors", icon: "building", line: "Regular pay growth in each sector.", kind: "series", series: ["awe_private", "awe_public"], name: "Private sector regular pay growth", subtitle: "3-month averages on a year earlier, before inflation." },
-      { title: "Household income and saving", icon: "piggy", line: "Real household disposable income per head and the saving ratio.", kind: "series", series: ["rhdi_ph", "saving_ratio"], name: "Real household disposable income per head", transform: { rhdi_ph: "pct_change_4q" }, subtitle: "Quarterly. Income per head on a year earlier; the saving ratio as a share of income." },
+      { title: "Household income and saving", icon: "piggy", line: "Real household disposable income per head and the saving ratio.", kind: "series", series: ["rhdi_ph", "saving_ratio"], name: "Growth in real household disposable income per head", transform: { rhdi_ph: "pct_change_4q" }, subtitle: "Quarterly. Income per head on a year earlier; the saving ratio as a share of income." },
     ],
   },
   {
@@ -73,8 +73,8 @@ export const VIEWS = [
     icon: "trend",
     heatMap: ["Output", "Spending", "Business"],
     cards: [
-      { title: "GDP growth by sector", icon: "trend", line: "3 months on the previous 3 months, with services, production and construction.", kind: "series", series: ["gdp_3m3m", "services", "production", "construction"], name: "GDP", transform: { services: "pct_change_3m_on_3m", production: "pct_change_3m_on_3m", construction: "pct_change_3m_on_3m" }, subtitle: "Gross value added, 3 months on the previous 3 months. Monthly estimates are revised." },
-      { title: "Growth in retail sales and household spending", icon: "cart", line: "Volumes, change on a year earlier.", kind: "series", series: ["retail", "hh_consumption"], name: "Retail sales volume growth", transform: { retail: "pct_change_3m_on_3m", hh_consumption: "pct_change_4q" }, subtitle: "Retail sales: 3 months on the previous 3. Consumption: quarter on the same quarter a year earlier." },
+      { title: "GDP growth by sector", icon: "trend", line: "3 months on the previous 3 months, with services, production and construction.", kind: "series", series: ["gdp_3m3m", "services", "production", "construction"], name: "GDP growth", transform: { services: "pct_change_3m_on_3m", production: "pct_change_3m_on_3m", construction: "pct_change_3m_on_3m" }, subtitle: "Gross value added, 3 months on the previous 3 months. Monthly estimates are revised." },
+      { title: "Growth in retail sales and household spending", icon: "cart", line: "Volumes: retail sales over 3 months on the previous 3, household spending on a year earlier.", kind: "series", series: ["retail", "hh_consumption"], name: "Retail sales volume growth", transform: { retail: "pct_change_3m_on_3m", hh_consumption: "pct_change_4q" }, subtitle: "Retail sales: 3 months on the previous 3. Consumption: quarter on the same quarter a year earlier." },
       { title: "GDP: past forecasts and what happened", icon: "telescope", line: "Each OBR forecast against the outturn.", kind: "vintages", variable: "gdp", measure: "GDP growth", levelVariable: "gdp_level", levelMeasure: "real GDP" },
     ],
   },
