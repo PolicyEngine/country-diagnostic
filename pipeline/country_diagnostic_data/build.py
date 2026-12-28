@@ -598,6 +598,25 @@ def _slug(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "_", text.lower()).strip("_")
 
 
+# A tab's grid shows the 12 months to its own latest reading. Each row also
+# holds this many months before them: the page's Overview puts rows of several
+# tabs side by side, and a tab that ends later than the others would otherwise
+# have no value for the first months shown.
+GRID_MONTHS = 12
+EARLIER_MONTHS = 6
+
+
+def grid_columns(last: str | None) -> tuple[list[str], list[str]]:
+    """(the tab's month columns, the months its rows' cells cover)."""
+    if not last:
+        return [], []
+    months = [
+        periods.add_months(last, -k)
+        for k in range(GRID_MONTHS + EARLIER_MONTHS - 1, -1, -1)
+    ]
+    return months[-GRID_MONTHS:], months
+
+
 def heat_row(s: Series, payload: dict) -> dict:
     tr = payload["transformed"]
     labels = {o["period"]: o.get("label") for o in payload["observations"]}
@@ -738,9 +757,7 @@ def build_heatmaps(
             if r["latest"] and r["latest"]["column"]
         ]
         last = max(latest_cols) if latest_cols else None
-        columns = (
-            [periods.add_months(last, -k) for k in range(11, -1, -1)] if last else []
-        )
+        columns, cell_months = grid_columns(last)
         for r in all_rows:
             by_col = {}
             for o in r["_tr"]:
@@ -749,7 +766,7 @@ def build_heatmaps(
                     by_col[c] = o
             cells = []
             base = r["baselines"][bl.DEFAULT_WINDOW]
-            for c in columns:
+            for c in cell_months:
                 o = by_col.get(c)
                 cells.append(
                     {

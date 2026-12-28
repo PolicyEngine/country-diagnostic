@@ -76,7 +76,9 @@ BEA_RELEASES = [
 BEA_BREAKDOWN = re.compile(r"(GDP|Gross Domestic Product) by ", re.I)
 
 FOMC_PAGE = "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
-FOMC_SERIES = ["fed_target_lower", "fed_target_upper", "fed_funds"]
+# The target range alone: the monthly fed funds rate is in the H.15 release,
+# which the Fed posts every weekday, so the page gives it no release date
+FOMC_SERIES = ["fed_target_lower", "fed_target_upper"]
 
 MTS_PAGE = "https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/"
 MTS_SERIES = [

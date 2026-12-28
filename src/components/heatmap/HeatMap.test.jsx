@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
-import HeatMap, { extraGroups, groupName, heatmapHeadline, orderRows, rowFlags, rowHasBaseline, shownColumns } from "./HeatMap";
+import HeatMap, { extraGroups, groupName, heatmapHeadline, orderRows, pickRows, rowFlags, rowHasBaseline, shownColumns } from "./HeatMap";
 import { heatmapCsv, isProvisional, shortWhen } from "./heatmapRows";
 import { readHeatmap } from "../../utils/dataContract";
 import { RegistryContext } from "../../utils/registryContext";
@@ -514,6 +514,49 @@ describe("shownColumns", () => {
     expect(shown.at(-1)).toBe("2025-12");
     expect(shown).toHaveLength(12);
     expect(shownColumns({ columns, groups: [{ rows: [row(14)] }] }).at(-1)).toBe("2026-02");
+  });
+});
+
+describe("Overview rows from tabs that end in different months", () => {
+  const month = (i) => `${2025 + Math.floor(i / 12)}-${String((i % 12) + 1).padStart(2, "0")}`;
+  const span = (from, to) => Array.from({ length: to - from + 1 }, (_, k) => month(from + k));
+  // A tab whose grid is 12 months to `end`, with `earlier` more months in its cells, and a row with values to `through`
+  const file = (series, end, through, earlier) => ({
+    columns: span(end - 11, end),
+    groups: [
+      {
+        id: "g",
+        label: "G",
+        rows: [
+          {
+            series,
+            label: series,
+            period_convention: "point",
+            latest: { period: month(through), column: month(through), value: through },
+            cells: span(end - 11 - earlier, end).map((period, k) => ({ period, value: end - 11 - earlier + k <= through ? k + 1 : null })),
+          },
+        ],
+      },
+    ],
+  });
+  // Prices ends in December 2026 on an early survey, but its picked row and Jobs reach November
+  const overview = (earlier) => pickRows({ "heatmap/prices.json": file("cpi", 23, 22, earlier), "heatmap/jobs.json": file("unemp", 22, 22, earlier) }, { prices: ["cpi"], jobs: ["unemp"] }, []);
+  const empty = (data) => shownColumns(data).filter((col) => data.groups.some((g) => g.rows.some((r) => r.cells.find((c) => c.period === col)?.value == null)));
+
+  it("show 12 months, each with its value", () => {
+    const data = overview(6);
+    expect(shownColumns(data)).toEqual(span(11, 22));
+    expect(empty(data)).toEqual([]);
+  });
+
+  it("start a month later, not on an empty month, with files that hold only their own 12", () => {
+    const data = overview(0);
+    expect(shownColumns(data)).toEqual(span(12, 22));
+    expect(empty(data)).toEqual([]);
+  });
+
+  it("leave a single tab's months as they were", () => {
+    for (const earlier of [0, 6]) expect(shownColumns(file("cpi", 23, 23, earlier))).toEqual(span(12, 23));
   });
 });
 

@@ -19,7 +19,7 @@ import { CHART_LOGO } from "../../utils/chartLogo";
 import { DEFAULT_BASELINE, baselineLabel, describeZ, goodText } from "../../utils/deviation";
 import { dataThroughText, seriesHeadline, staleList } from "../../utils/headline";
 import { observationLabel, periodOrdinal } from "../../utils/periods";
-import { changeTag, changeUnit, formatValue, unitWords, usSpelling } from "../../utils/values";
+import { changeTag, changeUnit, formatValue, labelWithTag, unitWords, usSpelling } from "../../utils/values";
 import { useCountry } from "../../utils/country";
 import { fillPeriods, gapCaveats, gapLabel, gapNote, withBridges } from "../../utils/gaps";
 import { DIALS } from "../../utils/views";
@@ -158,7 +158,13 @@ export default function SeriesHistoryDialog({ seriesId, title, icon = null, base
   // to go back to on close: the dialog has no Radix trigger of its own
   const [returnTo] = useState(() => (typeof document === "undefined" ? null : document.activeElement));
   const reduced = useViewportMatch("(prefers-reduced-motion: reduce)");
-  const file = useDataFile(FILES.series(seriesId), PARSE.series);
+  const loaded = useDataFile(FILES.series(seriesId), PARSE.series);
+  // The dialog shows a transformed series' changes, so its label says so
+  const file = useMemo(() => {
+    const s = loaded.rows;
+    if (loaded.status !== "ready" || !s || !shownValues(s).transformed) return loaded;
+    return { ...loaded, rows: { ...s, label: labelWithTag(s.label, changeTag(s.transform, s.unit)) } };
+  }, [loaded]);
   const dials = useDataFile(FILES.dials, PARSE.dials);
   const manifest = useManifest();
   const series = file.status === "ready" ? file.rows : null;
