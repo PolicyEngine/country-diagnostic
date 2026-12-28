@@ -102,6 +102,12 @@ function fullZ(value, z, baseline) {
   return Math.abs(exact - fileZ) < 0.01 ? exact : fileZ;
 }
 
+/** A heat map row whose latest value and cells carry their unrounded distances. */
+const withFullZ = (row) => {
+  const full = (c) => ({ ...c, z: fullZ(num(c.value), c.z, row.baseline) });
+  return { ...row, latest: row.latest ? full(row.latest) : row.latest, cells: asArray(row.cells).map(full) };
+};
+
 /**
  * A heat map file (plan.yaml schemas.heatmap): tab, baseline {start, end},
  * columns ["2025-11", …], groups [{id, label, rows [{series, label, unit,
@@ -116,12 +122,12 @@ export function readHeatmap(json) {
   if (!json || typeof json !== "object") return null;
   // The pipeline writes each cell's `period` as its month column and keeps
   // the observation's own period in `source_period`
-  const cell = (c, baseline) => ({
+  const cell = (c) => ({
     ...c,
     column: c.column ?? (c.source_period !== undefined ? String(c.period) : undefined),
     period: c.source_period ?? c.period,
     value: num(c.value),
-    z: fullZ(num(c.value), c.z, baseline),
+    z: num(c.z),
   });
   // A US file: the US pipeline lists its not-yet-available rows (the UK's has no such list)
   const isUs = json.country === "us" || Array.isArray(json.not_yet_available);
@@ -137,13 +143,13 @@ export function readHeatmap(json) {
         label: g.label ?? g.id,
         // A detail group the page opens folded (the US files mark them)
         folded: g.folded === true,
-        rows: asArray(g.rows).map((r) => ({
+        rows: asArray(g.rows).map(withFullZ).map((r) => ({
           ...r,
           unit: changeUnit(r.transform, isUs ? usUnit(r.unit) : r.unit),
           label: r.label ?? r.series,
-          latest: r.latest ? { ...r.latest, value: num(r.latest.value), z: fullZ(num(r.latest.value), r.latest.z, r.baseline) } : null,
+          latest: r.latest ? { ...r.latest, value: num(r.latest.value), z: num(r.latest.z) } : null,
           baseline: r.baseline ?? null,
-          cells: asArray(r.cells).map((c) => cell(c, r.baseline)),
+          cells: asArray(r.cells).map(cell),
           flags: asArray(r.flags),
         })),
       })),
