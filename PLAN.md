@@ -657,7 +657,7 @@ The data layer departs from the plan in these ways. The coordinator accepted eac
 8. **The shape of `fiscal_drag.json`.** The file matches the page's reader (`readFiscalDrag` in `src/utils/dataContract.js`):
    - `thresholds[]` holds `{year, personal_allowance, higher_rate, earnings_index}`. Each value is indexed to 2021-22 = 100, and earnings are the financial-year average of AWE total pay (KAB9). The £ values sit alongside.
    - `extra{}` holds `{taxpayers, higher_rate_taxpayers}` for the current tax year.
-   - The counterfactual raises the personal allowance and the basic-rate band by each previous September's CPI, rounded up to £10. Scottish bands stay as legislated.
+   - The counterfactual raises the personal allowance and the basic-rate band by each previous September's CPI, rounded up to £10 (Income Tax Act 2007 s.57) and £100 (s.21). Scottish bands stay as legislated.
    - Higher-rate taxpayers are those whose top band is higher or additional.
    - The job is still undeployed. Until it runs, the file is the pending placeholder.
 9. **The example family's housing cap.** The cap shown is Universal Credit's own Local Housing Allowance (PolicyEngine's `uc_LHA_cap`). For Leeds, 2 bedrooms, it is £775.00 a month, which is £9,300 a year. The cap first shown, £9,274.72, was Housing Benefit's weekly rate (£178.36 × 52), which UC does not use. The housing element was right; the comparison was wrong.
