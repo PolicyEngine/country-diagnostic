@@ -9,6 +9,7 @@ household calculations (imported lazily: ``uv sync --extra households``).
 from __future__ import annotations
 
 import json
+import sys
 from datetime import date, datetime, timezone
 from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
@@ -85,6 +86,8 @@ FAMILY_LABELS = {
     "warm_home_discount": "Warm Home Discount",
     "household_energy_payment": "Household energy payment",
     "council_tax_benefit": "Council tax reduction",
+    "state_pension": "State Pension",
+    "winter_fuel_allowance": "Winter Fuel Payment",
     "income_tax": "Income tax",
     "national_insurance": "National Insurance (employee)",
     "council_tax": "Council tax",
@@ -94,8 +97,6 @@ FAMILY_LABELS = {
 def hbai_parts() -> tuple[list[str], list[str]]:
     """The variables policyengine-uk adds and takes away for HBAI household
     net income (before housing costs)."""
-    import sys
-
     from policyengine_uk import CountryTaxBenefitSystem
 
     var = CountryTaxBenefitSystem().variables[
@@ -164,8 +165,8 @@ def family_rows(totals: dict) -> list[dict]:
     return rows
 
 
-def family_errors(family: dict | None) -> list[str]:
-    """The rows add up to the family's net income in every year."""
+def family_errors(family: dict | None, name: str = "example family") -> list[str]:
+    """The rows add up to the household's net income in every year."""
     out = []
     rows = (family or {}).get("rows") or []
     for y in (family or {}).get("years") or {}:
@@ -175,7 +176,7 @@ def family_errors(family: dict | None) -> list[str]:
         net = family["years"][y]["hbai_household_net_income"]
         if abs(parts - net) > 0.05:
             out.append(
-                f"example family {y}: the rows add up to £{parts:,.2f}, net income is £{net:,.2f}; is an amount missing?"
+                f"{name} {y}: the rows add up to £{parts:,.2f}, net income is £{net:,.2f}; is an amount missing?"
             )
     return out
 
@@ -211,6 +212,166 @@ def uc_explanation(path: list[dict], published: dict, paid_before: float) -> dic
         "uplift": last["uplift"],
         "text": text,
     }
+
+
+# --- the other example households ----------------------------------------------------
+
+FAMILY_VARIABLES = [
+    "uc_standard_allowance",
+    "uc_child_element",
+    "uc_housing_costs_element",
+    "universal_credit",
+    "child_benefit",
+]
+
+
+def published_rates(cfg: dict) -> dict[str, dict[str, float]]:
+    """{financial year: {rate id: published amount}}: the DWP and HMRC rates
+    for 2027-28 with the rates the example households add to them."""
+    out = {y: dict(r) for y, r in cfg["household_rates"].items()}
+    for i in cfg["dwp_rates_2027_28"]["items"]:
+        out.setdefault("2027-28", {})[i["id"]] = i["value"]
+    return out
+
+
+def household_people(people: list[dict], rates: dict[str, float]) -> list[dict]:
+    """The people as PolicyEngine takes them: an input written as
+    ``{rate, times}`` is the year's published rate times each number."""
+    out = []
+    for person in people:
+        row = {}
+        for k, v in person.items():
+            if isinstance(v, dict):
+                amount = Decimal(str(rates[v["rate"]]))
+                for n in v["times"]:
+                    amount *= n
+                v = float(amount)
+            row[k] = v
+        out.append(row)
+    return out
+
+
+def rate_ids(check: dict) -> list[str]:
+    """A check's ``rate``: one rate id, or several to add up."""
+    return check["rate"] if isinstance(check["rate"], list) else [check["rate"]]
+
+
+def rate_checks(checks: list[dict], rates: dict, amounts: dict) -> list[dict]:
+    """Each published rate over the year next to PolicyEngine's amount.
+    ``amounts``: {year: {variable: £ a year}}."""
+    out = []
+    for y in sorted(amounts):
+        for c in checks:
+            rate = float(sum(Decimal(str(rates[y][i])) for i in rate_ids(c)))
+            annual = float(Decimal(str(rate)) * c["periods"])
+            pe_value = amounts[y][c["variable"]]
+            out.append(
+                {
+                    "year": y,
+                    "label": c["label"],
+                    "rate": rate,
+                    "unit": c["unit"],
+                    "periods": c["periods"],
+                    "published": round(annual, 2),
+                    "policyengine": pe_value,
+                    "difference": round(pe_value - annual, 2),
+                }
+            )
+    return out
+
+
+def example_household(h: dict, cfg: dict, years: list[int], calculate, parts) -> dict:
+    """One of the config's ``example_households``, computed as the example
+    family is: PolicyEngine UK under each year's rules."""
+    rates = published_rates(cfg)
+    adds, subtracts = parts
+    totals, by_year, amounts = {}, {}, {}
+    checked = [c["variable"] for c in h["checks"]]
+    lha = h.get("lha")
+    for y in years:
+        fy = fiscal_year(y)
+        r = calculate(
+            people=household_people(h["people"], rates[fy]),
+            benunit={},
+            household=h["household"],
+            year=y,
+            extra_variables=list(
+                dict.fromkeys(
+                    FAMILY_VARIABLES
+                    + ["uc_LHA_cap", "hbai_household_net_income"]
+                    + adds
+                    + subtracts
+                    + checked
+                )
+            ),
+        )
+        totals[fy] = {
+            "adds": _amounts(r, adds),
+            "subtracts": _amounts(r, subtracts),
+        }
+        found = _amounts(r, checked)
+        amounts[fy] = {v: found.get(v, 0.0) for v in checked}
+        row = {v: round(float(getattr(r.benunit, v)), 2) for v in FAMILY_VARIABLES}
+        if lha:
+            row["LHA_cap"] = round(float(r.benunit.uc_LHA_cap), 2)
+            if row["uc_housing_costs_element"] > row["LHA_cap"] + 0.01:
+                raise ValueError(f"{fy}: housing element above the UC LHA cap")
+        by_year[fy] = {
+            **row,
+            "hbai_household_net_income": round(
+                float(r.household.hbai_household_net_income), 2
+            ),
+            "unit": "£ a year",
+        }
+    out = {
+        **{k: h[k] for k in ("id", "label", "icon", "description", "facts", "basis")},
+        "years": by_year,
+        "rows": family_rows(totals),
+        "rows_note": (
+            "Every amount PolicyEngine adds to or takes from the household's net income "
+            "(HBAI definition, before housing costs). Council tax is not counted."
+        ),
+        "counted": h["counted"],
+        "not_counted": h["not_counted"],
+        "published_check": rate_checks(h["checks"], rates, amounts),
+        "sources": h["sources"],
+    }
+    if lha:
+        latest = fiscal_year(years[-1])
+        cap = round(by_year[latest]["LHA_cap"] / 12, 2)
+        rent = round(h["household"]["rent"] / 12, 2)
+        freeze = cfg["example_family"]["lha_freeze"]
+        out["lha"] = {
+            "brma": "Leeds",
+            "category": lha["category"],
+            "uc_monthly_rate": cap,
+            "source": lha["source"],
+            "year": latest,
+            "cap_monthly": cap,
+            "rent_monthly": rent,
+            "uncovered_rent_monthly": round(max(0.0, rent - cap), 2),
+            "freeze_caveat": {k: freeze[k] for k in ("text", "title", "url")},
+        }
+    errors = family_errors(out, h["id"])
+    if errors:
+        raise ValueError("; ".join(errors))
+    return out
+
+
+def example_households(cfg: dict, years: list[int], calculate, parts) -> list[dict]:
+    """Every configured household that can be computed. One that cannot (a
+    year without its published rate) is left out with a warning, so it never
+    stops the daily refresh."""
+    out = []
+    for h in cfg.get("example_households") or []:
+        try:
+            out.append(example_household(h, cfg, years, calculate, parts))
+        except Exception as exc:
+            print(
+                f"::warning::example household {h['id']} left out: {type(exc).__name__}: {exc}",
+                file=sys.stderr,
+            )
+    return out
 
 
 def uprating_state(
@@ -556,6 +717,7 @@ def build(
         fiscal_year(int(h["april"])): h["cpi_september"]["value_used"] for h in history
     }
     paths = {}
+    published = published_rates(cfg)
     for key in ("SINGLE_YOUNG", "SINGLE_OLD", "COUPLE_YOUNG", "COUPLE_OLD"):
         base = _param(
             params,
@@ -571,6 +733,12 @@ def build(
                     f"{row['year'][:4]}-04-30",
                 ),
                 4,
+            )
+            # DWP's rate, which can differ from the Act's arithmetic (2026-27: a
+            # penny for a couple, £1.99 for a single person under 25); None for
+            # a year without one entered
+            row["published"] = published.get(row["year"], {}).get(
+                f"uc_sa_{key.lower()}"
             )
         paths[key] = {"base_2025_26": base, "path": path}
 
@@ -603,7 +771,6 @@ def build(
     fam_cfg = cfg["example_family"]
     family = {
         "description": fam_cfg["description"],
-        "open_question": fam_cfg["open_question"],
         "years": {},
     }
     variables = [
@@ -651,10 +818,20 @@ def build(
             "unit": "£ a year",
         }
     family["rows"] = family_rows(totals)
+    # A year without its published rates yet has no check
+    needed = {i for c in fam_cfg["checks"] for i in rate_ids(c)}
+    checked = {
+        y: row
+        for y, row in family["years"].items()
+        if needed <= set(published.get(y, {}))
+    }
+    if checked:
+        family["published_check"] = rate_checks(fam_cfg["checks"], published, checked)
     family["rows_note"] = (
         "Every amount PolicyEngine adds to or takes from the family's net income (HBAI definition, "
         "before housing costs). Council tax is not counted: PolicyEngine has no council tax band for "
-        "this family, so council tax and council tax reduction are both £0."
+        "this family, so council tax and council tax reduction are both £0. Income tax is after the "
+        "Marriage Allowance (£252 a year), which PolicyEngine assumes the couple claims."
     )
     latest = family["years"][fiscal_year(int(current["april"]))]
     lha_month = round(latest["LHA_cap"] / 12, 2)
@@ -682,6 +859,13 @@ def build(
             "url": freeze_cfg["url"],
         },
     }
+
+    households = example_households(
+        cfg,
+        [int(current["april"]) - 1, int(current["april"])],
+        pe.uk.calculate_household,
+        (income_adds, income_subtracts),
+    )
 
     state = uprating_state(today, int(current["april"]), True, up_cfg.get("announced"))
     payload = {
@@ -714,6 +898,7 @@ def build(
                 "items": comparison,
             },
             "example_family": family,
+            "example_households": households,
             "dates": up_cfg,
         },
         "triple_lock": {

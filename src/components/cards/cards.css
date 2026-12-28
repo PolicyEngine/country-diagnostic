@@ -465,6 +465,54 @@
 }
 
 
+/* The example card's household selector: its icons sit beside the names,
+   and on a phone the four options are two rows of two */
+.family-choice .control-bar-segment {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+@media (max-width: 600px) {
+  .family-choice {
+    width: 100%;
+  }
+
+  .family-choice .control-bar-segments {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .family-choice .control-bar-segment {
+    padding: 0 6px;
+  }
+}
+
+.family-choice-note {
+  margin: 6px 0 0;
+  font-size: var(--fs-micro);
+  color: var(--pe-gray-600);
+}
+
+/* What a household's net income counts and leaves out, side by side */
+.family-counted {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 16px 24px;
+}
+
+.family-counted ul {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding-left: 18px;
+  font-size: var(--fs-small);
+  line-height: 1.45;
+  color: var(--pe-gray-700);
+}
+
 .rent-cap {
   display: flex;
   flex-direction: column;

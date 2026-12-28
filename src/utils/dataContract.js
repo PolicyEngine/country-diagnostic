@@ -397,8 +397,6 @@ function readUprating(u) {
   const now = rows.find((r) => String(r.april) === String(u.april)) ?? rows.at(-1);
   const year = fiscalOf(u.april);
   const uplift = num(u.uc_act_2025?.uplift_percent?.[year]);
-  const family = u.example_family;
-  const familyYears = family?.years && typeof family.years === "object" ? Object.keys(family.years) : [];
   return {
     april: u.april ?? null,
     state: u.state ?? null,
@@ -430,29 +428,61 @@ function readUprating(u) {
     dwp_comparison: u.dwp_comparison ?? null,
     // The Universal Credit Act 2025 rise in words, as the pipeline wrote it
     uc_explanation: u.uc_act_2025?.explanation?.text ? readUcExplanation(u.uc_act_2025) : null,
-    // Each standard allowance's path under the Act: { SINGLE_OLD: [{year, amount_rounded}], ... }
+    // Each standard allowance's path under the Act: { SINGLE_OLD: [{year, amount}], ... }, DWP's published rate where there is one
     uc_paths: Object.fromEntries(
-      Object.entries(u.uc_act_2025?.standard_allowance ?? {}).map(([k, v]) => [k, asArray(v?.path).map((p) => ({ year: String(p.year), amount: num(p.amount_rounded) }))]),
+      Object.entries(u.uc_act_2025?.standard_allowance ?? {}).map(([k, v]) => [k, asArray(v?.path).map((p) => ({ year: String(p.year), amount: num(p.published ?? p.amount_rounded) }))]),
     ),
     announced: u.dates?.announced ?? null,
     source: u.dates?.source ?? u.dwp_comparison?.source ?? null,
-    example_family:
-      familyYears.length > 0
-        ? {
-            description: family.description ?? null,
-            note: family.note ?? null,
-            lha: readLha(family.lha),
-            years: familyYears,
-            rows_note: family.rows_note ?? null,
-            // Every amount added to or taken from net income, itemised by the pipeline
-            lines: asArray(family.rows)
-              .filter((r) => r && r.label && familyYears.every((y) => num(r[y]) != null))
-              .map((r) => ({ variable: String(r.variable ?? r.label), label: String(r.label), kind: r.kind ?? "income", values: familyYears.map((y) => num(r[y])) })),
-            rows: Object.entries(FAMILY_ITEMS)
-              .filter(([key]) => familyYears.some((y) => family.years[y]?.[key] != null))
-              .map(([key, item]) => ({ item, unit: "gbp_year", values: familyYears.map((y) => num(family.years[y]?.[key])) })),
-          }
-        : null,
+    example_family: readFamily(u.example_family),
+    // The other example households, in the file's order (the pipeline leaves out one it cannot compute)
+    example_households: asArray(u.example_households).map(readHousehold).filter(Boolean),
+  };
+}
+
+/** An example household's amounts in both years: only what the card draws. */
+function readFamily(family) {
+  const years = family?.years && typeof family.years === "object" ? Object.keys(family.years) : [];
+  if (!years.length) return null;
+  return {
+    description: family.description ?? null,
+    note: family.note ?? null,
+    lha: readLha(family.lha),
+    years,
+    rows_note: family.rows_note ?? null,
+    // PolicyEngine's amounts next to the published rates
+    published_check: asArray(family.published_check)
+      .filter((c) => c?.label && num(c.published) != null && num(c.policyengine) != null)
+      .map((c) => ({ year: String(c.year), label: String(c.label), rate: num(c.rate), unit: c.unit ?? "", periods: num(c.periods), published: num(c.published), policyengine: num(c.policyengine), difference: num(c.difference) ?? 0 })),
+    // Every amount added to or taken from net income, itemised by the pipeline
+    lines: asArray(family.rows)
+      .filter((r) => r && r.label && years.every((y) => num(r[y]) != null))
+      .map((r) => ({ variable: String(r.variable ?? r.label), label: String(r.label), kind: r.kind ?? "income", values: years.map((y) => num(r[y])) })),
+    rows: Object.entries(FAMILY_ITEMS)
+      .filter(([key]) => years.some((y) => family.years[y]?.[key] != null))
+      .map(([key, item]) => ({ item, unit: "gbp_year", values: years.map((y) => num(family.years[y]?.[key])) })),
+  };
+}
+
+/**
+ * One of example_households: as the example family, with its name and icon
+ * for the selector, its facts, how its inputs are set (`basis`), what is
+ * counted and not, and PolicyEngine's amounts against the published rates.
+ */
+function readHousehold(h) {
+  const family = readFamily(h);
+  if (!family || !h.id || !h.label) return null;
+  const words = (list) => asArray(list).filter((t) => typeof t === "string" && t);
+  return {
+    ...family,
+    id: String(h.id),
+    label: String(h.label),
+    icon: h.icon ?? null,
+    facts: asArray(h.facts).filter((f) => f?.text).map((f, i) => ({ key: `${f.icon ?? "fact"}-${i}`, icon: f.icon ?? null, text: String(f.text) })),
+    basis: h.basis ?? null,
+    counted: words(h.counted),
+    not_counted: words(h.not_counted),
+    sources: asArray(h.sources).filter((x) => x?.label && x?.url).map((x) => ({ label: String(x.label), href: String(x.url) })),
   };
 }
 
