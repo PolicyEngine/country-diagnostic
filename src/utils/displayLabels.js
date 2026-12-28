@@ -51,6 +51,17 @@ const US_PUBLISHERS = /^(BEA|BLS|Census Bureau|FHFA|Federal Reserve|Treasury|Pol
 /** Whether a series file or heat-map row is the US page's. */
 const isUs = (x) => x?.country === "us" || US_PUBLISHERS.test(x?.source?.publisher ?? x?.publisher ?? "");
 
+// The end of a full label that names the series' transform, before any bracket
+const TRANSFORM_CLAUSE =
+  /, (?:12 months to date, % of GDP|12 months to date, change on a year earlier|3 months to date on a year earlier|change on a year earlier|12-month change|4-quarter change|3 months on the previous 3 months)(?: \(percentage points\))?(?=(?: \([^()]*\))?$)/;
+
+/**
+ * A series' full label where its published values are shown: files whose
+ * heat-map row is a change say so in the label ("Bank Rate, change on a year
+ * earlier"), which is wrong beside the level ("Bank Rate").
+ */
+export const levelLabel = (series) => (!series?.transform || series.transform === "level" ? series?.label : String(series.label ?? "").replace(TRANSFORM_CLAUSE, ""));
+
 /** The short name to show for a series (or row): the map, else its short_label, else its label. */
 export function displayLabel(seriesOrId, fallback = null) {
   const id = typeof seriesOrId === "string" ? seriesOrId : seriesOrId?.series ?? seriesOrId?.id;

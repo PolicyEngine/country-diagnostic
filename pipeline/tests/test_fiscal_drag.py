@@ -11,9 +11,13 @@ SCHEMA = Draft202012Validator(
 )
 
 
-def test_cpi_indexation_rounds_up_to_ten_pounds():
-    # £12,570 raised by September 2021 CPI (3.1%) = £12,959.67 -> £12,960
-    assert fd.cpi_uprated(12570, [3.1]) == 12960
+def test_cpi_indexation_rounds_up_as_each_section_says():
+    # s.57: £12,570 raised by September 2021 CPI (3.1%) = £12,959.67 -> £12,960
+    assert fd.cpi_uprated(12570, [3.1], fd.PA_STEP) == 12960
+    # s.21: £37,700 raised by 3.1% = £38,868.70 -> £38,900
+    assert fd.cpi_uprated(37700, [3.1], fd.BAND_STEP) == 38900
+    # an exact multiple stays: £10,000 raised by 10% is £11,000
+    assert fd.cpi_uprated(10000, [10.0], fd.BAND_STEP) == 11000
 
 
 def test_threshold_rows_are_indexed_to_2021_22():
@@ -85,7 +89,16 @@ def test_partial_payload_without_modal():
     cf = p["counterfactual_thresholds"]
     # 12570 -> 12960 (3.1%) -> 14270 (10.1%) -> 15230 -> 15490 -> 16080
     assert cf["personal_allowance_gbp"] == 16080
-    assert cf["higher_rate_gbp"] == 64300
+    # basic rate limit 37700 -> 38900 -> 42900 -> 45800 -> 46600 -> 48400
+    assert [r["higher_rate_gbp"] for r in cf["by_year"]] == [
+        50270,
+        51860,
+        57170,
+        61030,
+        62090,
+        64480,
+    ]
+    assert cf["higher_rate_gbp"] == 64480
     assert cf["by_year"][-1]["year"] == "2026-27"  # no September 2026 CPI given
     assert list(
         SCHEMA.iter_errors(
@@ -104,7 +117,7 @@ def test_merge_keeps_modal_result_and_partial_fields():
         "counts": {},
         "counterfactual_thresholds": {
             "personal_allowance_gbp": 16080,
-            "higher_rate_gbp": 64300,
+            "higher_rate_gbp": 64480,
         },
         "dataset": "certified default",
     }

@@ -85,6 +85,7 @@ def test_each_vintage_file_has_its_own_outturn_note():
         assert code in notes[v]
     assert "does not revise CPI" in notes["cpi"]
     assert "GDP" not in notes["unemployment"] + notes["psnb"]
+    assert "Royal Mail" in notes["psnb"] and "borrowing requirement" in notes["psnb"]
 
 
 def test_calendar_has_every_tracked_ons_topic():

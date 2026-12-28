@@ -14,6 +14,8 @@ const UNIT_ALIASES = {
   pct: "percent",
   "%": "percent",
   per_cent: "percent",
+  // A share of GDP, which the series' label names
+  percent_of_gdp: "percent",
   percentage_points: "pp",
   // A change in a rate, "+0.96 pts" (changeUnit)
   "change:percent": "pts",

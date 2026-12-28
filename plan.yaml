@@ -1021,12 +1021,12 @@ data_sources:
     label: "Net consumer credit lending (£m, SA)"
     publisher: "Bank of England"
     dataset: "IADB"
-    series_id: "LPMB3PS (flow); LPMBI2O (stock)"
+    series_id: "LPMB4TC (12-month growth); LPMB3PS (flow); LPMBI2O (stock)"
     frequency: "M"
     typical_lag: "~4 weeks"
-    endpoint: "https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp?csv.x=yes&Datefrom=01/Jan/2010&Dateto=now&SeriesCodes=LPMB3PS,LPMBI2O&CSVF=TN&UsingCodes=Y&VPD=Y&VFD=N"
-    transform: "12-month % growth of the stock"
-    latest_seen_2026_12_14: "Oct 2026 = £1,917m; stock £262,587m"
+    endpoint: "https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp?csv.x=yes&Datefrom=01/Jan/2010&Dateto=now&SeriesCodes=LPMB4TC,LPMB3PS,LPMBI2O&CSVF=TN&UsingCodes=Y&VPD=Y&VFD=N"
+    transform: "level of the Bank's 12-month growth rate"
+    latest_seen_2026_12_14: "Oct 2026 = £1,917m; stock £262,587m; growth 9.8% (read 2026-12-27)"
     status: verified
     licence: "OGL (BoE legal page)"
   - id: saving_rates
@@ -1384,7 +1384,7 @@ scope:
     - "Advanced options on the heat map: baseline window (2016-19 default, 2015-19, 2010-19), Show distance in SD, and Reset to baseline"
     - "Sources and methods tab"
   v1_1:
-    - "Forecast vintages: compare against first-release outturn (ONS 'previous versions' endpoint) as a toggle; real GDP level version (needs quarterly level vintages; the historical database has growth only)"
+    - "Forecast vintages: compare against first-release outturn (ONS real-time database for GDP) as a toggle, built for GDP growth; real GDP level version (needs quarterly level vintages; the historical database has growth only)"
     - "OBR in-year monthly PSNB profile (source UNVERIFIED) to replace the year-to-date approximation"
     - "Ofgem price cap table and NLW bite (UNVERIFIED endpoints)"
   v2:
@@ -1476,7 +1476,7 @@ forecast_vintages_chart:
   verified_content: "Local copy Historical_official_forecasts_database_Spring_2026.xlsx (131 sheets). UKGDP: real GDP growth, calendar years 1982-2030, vintages Nov 1983 - Mar 2026 (pre-June 2010 rows are Treasury forecasts). CPI and Unemplrate: calendar-year, vintages June 2010 - March 2026. £PSNB: fiscal years 1970-71 to 2030-31, vintages April 1970 - March 2026. Each sheet has an 'Outturn data*' row ('as available at last forecast'). Duplicate '(2)' sheets must be skipped."
   latest_vintage: "October 2026 from the EFO economy tables (template copy verified); a post-October HFD release may exist but could not be fetched (obr.uk returns a Cloudflare challenge to scripts)."
   licence: "OGL v3 (stated in the EFO); HFD page not readable to confirm"
-  outturn_choice: "Latest ONS outturn (IHYP for GDP growth, percentage change in the annual-average CPI index D7BT for CPI, average of MGSX's four calendar-quarter values for unemployment, financial-year DZLS for PSNB). Subtitle: 'Outturn is the latest ONS estimate; ONS revises GDP, so the figures each forecast was made against differed.' First-release comparison = v1.1 toggle."
+  outturn_choice: "Latest ONS outturn (IHYP for GDP growth, percentage change in the annual-average CPI index D7BT for CPI, average of MGSX's four calendar-quarter values for unemployment, financial-year DZLS for PSNB). Subtitle: 'Outturn is the latest ONS estimate; ONS revises GDP, so the figures each forecast was made against differed.' First-release comparison for GDP growth = toggle, from ONS's real-time database for GDP (ABMI)."
   default_range: "Since June 2010 (OBR forecasts only); options: last 10, all (labelled 'includes Treasury forecasts before 2010')"
   headline_rule: "Factual: 'Across the 32 OBR forecasts since June 2010, the forecast for GDP growth in the following calendar year differed from the latest estimate by 1.2 percentage points on average, excluding 2020 and 2021' (numbers computed at build). Never 'got it wrong'."
   placement: ["Growth and spending: real GDP growth", "Prices: CPI", "Jobs: unemployment", "Public finances / Against the forecast: PSNB (£bn, fiscal years)"]

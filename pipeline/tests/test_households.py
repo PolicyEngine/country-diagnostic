@@ -1,5 +1,7 @@
 """Triple lock and Universal Credit uprating rules."""
 
+import json
+
 import pytest
 from country_diagnostic_data import households as hh
 
@@ -153,3 +155,208 @@ def test_example_family_lha_fields():
         lha["rent_monthly"] - lha["cap_monthly"]
     )
     assert lha["freeze_caveat"]["url"].startswith("https://www.legislation.gov.uk/")
+
+
+# --- the other example households: worked out by hand from published rates ---
+
+YEARS = ("2026-27", "2027-28")
+PERSONAL_ALLOWANCE = 12570  # frozen; also the annual National Insurance threshold
+UC_TAPER = 0.55
+
+
+def _config() -> dict:
+    import yaml
+
+    return yaml.safe_load(hh.HOUSEHOLDS_CONFIG.read_text())
+
+
+def _file_years() -> tuple[str, ...]:
+    """The two years in the committed file; they move on each October, when
+    September CPI is out, before the next year's rates are in the config."""
+    return tuple(_households_json()["benefit_uprating"]["example_family"]["years"])
+
+
+def _example(household_id: str) -> dict:
+    if _file_years() != YEARS:
+        pytest.skip(f"worked out by hand for {YEARS}; the file has {_file_years()}")
+    found = {
+        h["id"]: h for h in _households_json()["benefit_uprating"]["example_households"]
+    }
+    return found[household_id]
+
+
+def _rows(household: dict, year: str) -> dict[str, float]:
+    return {r["variable"]: r[year] for r in household["rows"]}
+
+
+def test_single_pensioner_by_hand():
+    """State Pension x 52. 2026-27: £12,547.60 is under the Personal Allowance.
+    2027-28: £13,036.40 is £466.40 over, £93.28 of tax, all removed by the
+    Pension Tax Allowance (HM Treasury explainer, example "Steph"). Above the
+    Pension Credit guarantee in both years, so none is due."""
+    pensioner = _example("single_pensioner")
+    for year, weekly, guarantee, energy in (
+        ("2026-27", 241.30, 238.00, 100),
+        ("2027-28", 250.70, 247.30, 0),
+    ):
+        pension = round(weekly * 52, 2)
+        assert weekly > guarantee
+        tax = max(0.0, pension - PERSONAL_ALLOWANCE) * 0.20
+        pension_tax_allowance = tax  # total income is the full new State Pension
+        rows = _rows(pensioner, year)
+        assert rows["state_pension"] == pension
+        assert rows["winter_fuel_allowance"] == 200
+        assert rows.get("household_energy_payment", 0) == energy
+        assert not {"income_tax", "pension_credit", "warm_home_discount"} & set(rows)
+        assert rows["hbai_household_net_income"] == pytest.approx(
+            pension - tax + pension_tax_allowance + 200 + energy, abs=0.01
+        )
+    assert (13036.40 - PERSONAL_ALLOWANCE) * 0.20 == pytest.approx(93.28)
+
+
+def test_single_parent_by_hand():
+    """UC is the standard allowance, one child element and rent at the Leeds
+    2-bedroom LHA (£775 a month), with nothing taken off for earnings; with
+    Child Benefit it is under the £22,020 benefit cap."""
+    parent = _example("single_parent")
+    for year, allowance, child, benefit, energy in (
+        ("2026-27", 424.90, 303.94, 27.05, 100),
+        ("2027-28", 443.21, 314.58, 28.00, 0),
+    ):
+        uc = (allowance + child + 775) * 12
+        child_benefit = benefit * 52
+        assert uc + child_benefit < 22020
+        rows = _rows(parent, year)
+        # 2027-28: PolicyEngine's rates are unrounded, pence apart (shown on the card)
+        assert rows["universal_credit"] == pytest.approx(uc, abs=0.05)
+        assert rows["child_benefit"] == pytest.approx(child_benefit, abs=0.2)
+        assert rows["warm_home_discount"] == 150
+        assert rows.get("household_energy_payment", 0) == energy
+        assert rows["hbai_household_net_income"] == pytest.approx(
+            uc + child_benefit + 150 + energy, abs=0.25
+        )
+    lha = parent["lha"]
+    assert (lha["cap_monthly"], lha["rent_monthly"]) == (775.00, 775.00)
+    assert lha["uncovered_rent_monthly"] == 0
+
+
+def test_minimum_wage_worker_by_hand():
+    """35 hours x 52 weeks: £23,132.20, then £24,042.20, the £910 a year rise
+    Budget 2026 gives. Tax 20% and National Insurance 8% above £12,570. UC is
+    nil: 55% of net pay is more than the allowance and a shared-home rent."""
+    worker = _example("minimum_wage_worker")
+    shared_rate = 347.62  # Leeds shared accommodation rate, monthly
+    pay = {}
+    for year, hourly, allowance, energy in (
+        ("2026-27", 12.71, 424.90, 100),
+        ("2027-28", 13.21, 443.21, 0),
+    ):
+        pay[year] = round(hourly * 35 * 52, 2)
+        tax = (pay[year] - PERSONAL_ALLOWANCE) * 0.20
+        ni = (pay[year] - PERSONAL_ALLOWANCE) * 0.08
+        net = pay[year] - tax - ni
+        assert UC_TAPER * net / 12 > allowance + shared_rate
+        rows = _rows(worker, year)
+        assert rows["employment_income"] == pay[year]
+        assert rows["income_tax"] == pytest.approx(-tax, abs=0.01)
+        assert rows["national_insurance"] == pytest.approx(-ni, abs=0.01)
+        assert "universal_credit" not in rows
+        assert rows.get("household_energy_payment", 0) == energy
+        assert rows["hbai_household_net_income"] == pytest.approx(
+            net + energy, abs=0.02
+        )
+    assert pay["2027-28"] - pay["2026-27"] == pytest.approx(910)
+
+
+def test_example_households_checked_against_published_rates():
+    """Every check is the config's published rate times its periods, and the
+    difference written out is PolicyEngine's amount less that."""
+    rates = hh.published_rates(_config())
+    assert rates["2027-28"]["new_state_pension"] == 250.70
+    configured = {h["id"]: h for h in _config()["example_households"]}
+    published = _households_json()["benefit_uprating"]["example_households"]
+    ids = [h["id"] for h in published]
+    if _file_years() == YEARS:
+        assert ids == list(configured)
+    # later years: one without its published rates yet is left out
+    assert set(ids) <= set(configured)
+    for h in published:
+        checks = configured[h["id"]]["checks"]
+        assert len(h["published_check"]) == len(checks) * len(_file_years())
+        by_label = {c["label"]: c for c in checks}
+        for c in h["published_check"]:
+            spec = by_label[c["label"]]
+            assert c["rate"] == rates[c["year"]][spec["rate"]]
+            assert c["published"] == round(c["rate"] * c["periods"], 2)
+            assert c["difference"] == round(c["policyengine"] - c["published"], 2)
+            assert abs(c["difference"]) < 0.25
+        assert hh.family_errors(h, h["id"]) == []
+
+
+def test_the_familys_child_benefit_is_checked_against_the_published_rates():
+    """HMRC's weekly rates for two children times 52. PolicyEngine projects
+    2027-28 as the 2026-27 rates raised by 3.5% CPI, not rounded to 5p."""
+    family = _households_json()["benefit_uprating"]["example_family"]
+    rates = hh.published_rates(_config())
+    checks = {c["year"]: c for c in family.get("published_check", [])}
+    for year, eldest, other in (("2026-27", 27.05, 17.90), ("2027-28", 28.00, 18.55)):
+        assert rates[year]["child_benefit_eldest"] == eldest
+        assert rates[year]["child_benefit_other"] == other
+        if year in checks:
+            c = checks[year]
+            assert c["rate"] == pytest.approx(eldest + other)
+            assert c["published"] == pytest.approx((eldest + other) * 52)
+            assert c["policyengine"] == family["years"][year]["child_benefit"]
+            assert c["difference"] == round(c["policyengine"] - c["published"], 2)
+            assert abs(c["difference"]) < 1.5
+
+
+def test_standard_allowance_paths_carry_dwps_published_rate():
+    """The Act's arithmetic gives £666.96 for a couple in 2026-27; DWP's rate
+    is £666.97, and the published one is shown."""
+    paths = _households_json()["benefit_uprating"]["uc_act_2025"]["standard_allowance"]
+    published = {
+        k: {r["year"]: r["published"] for r in p["path"]} for k, p in paths.items()
+    }
+    assert published["COUPLE_OLD"]["2026-27"] == 666.97
+    assert published["SINGLE_OLD"]["2026-27"] == 424.90
+    for k, rows in published.items():
+        item = f"uc_sa_{k.lower()}"
+        assert rows["2027-28"] == hh.published_rates(_config())["2027-28"][item]
+
+
+def test_no_internal_notes_in_the_public_file():
+    text = json.dumps(_households_json(), ensure_ascii=False)
+    for word in ("open_question", "PLAN.md", "Vahid"):
+        assert word not in text
+
+
+def test_the_familys_income_tax_is_after_the_marriage_allowance_its_note_names():
+    family = _households_json()["benefit_uprating"]["example_family"]
+    assert "Marriage Allowance (£252 a year)" in family["rows_note"]
+    rows = {r["variable"]: r for r in family["rows"]}
+    for fy in family["years"]:
+        before = (rows["employment_income"][fy] - 12_570) * 0.2
+        assert rows["income_tax"][fy] == -(before - 252)
+
+
+def test_example_household_that_cannot_be_computed_is_left_out(capsys):
+    """A year with no published rate yet never stops the refresh."""
+    out = hh.example_households(_config(), [2098, 2099], None, ([], []))
+    assert out == []
+    err = capsys.readouterr().err
+    for h in _config()["example_households"]:
+        assert (
+            f"::warning::example household {h['id']} left out: KeyError: '2098-99'"
+            in err
+        )
+
+
+@pytest.mark.policyengine
+def test_example_households_match_a_fresh_calculation():
+    pe = pytest.importorskip("policyengine")
+    years = [int(y[:4]) for y in _file_years()]
+    fresh = hh.example_households(
+        _config(), years, pe.uk.calculate_household, hh.hbai_parts()
+    )
+    assert fresh == _households_json()["benefit_uprating"]["example_households"]

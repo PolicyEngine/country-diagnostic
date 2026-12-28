@@ -1,6 +1,6 @@
 import { staleSource, staleText } from "../../utils/headline";
 import { buildChartCsv, csvSource } from "../../utils/chartCsv";
-import { columnOf, formatPeriod, periodKind } from "../../utils/periods";
+import { columnOf, formatPeriod, observationLabel, periodKind } from "../../utils/periods";
 import { changeTag, formatValue, isFlat, spreadUnit, unitOf, unitWords, usSpelling } from "../../utils/values";
 import { baselineLabel, goodShort, legendSentence } from "../../utils/deviation";
 import { displayLabel } from "../../utils/displayLabels";
@@ -26,6 +26,8 @@ const flagCode = (f) => (typeof f === "string" ? f : f?.code);
 /**
  * Whether a row is coloured: it has a baseline with a positive SD and at
  * least 24 monthly or 8 quarterly observations in it (PLAN.md section 5).
+ * The row's own frequency says which: a quarterly survey may date its
+ * values by month ("2026-11").
  * A row without is printed, uncoloured, and marked "No pre-2020 baseline".
  */
 export function rowHasBaseline(row) {
@@ -33,7 +35,7 @@ export function rowHasBaseline(row) {
   const b = row.baseline;
   if (!b || !Number.isFinite(Number(b.sd)) || Number(b.sd) <= 0 || b.insufficient) return false;
   if ((row.flags ?? []).some((f) => flagCode(f) === "no_baseline")) return false;
-  const kind = periodKind(row.latest?.period ?? row.cells?.[0]?.period);
+  const kind = { Q: "quarter", M: "month" }[row.frequency] ?? periodKind(row.latest?.period ?? row.cells?.[0]?.period);
   const min = MIN_BASELINE[kind] ?? MIN_BASELINE.month;
   return b.n == null || Number(b.n) >= min;
 }
@@ -126,10 +128,12 @@ export function cellsByColumn(row) {
  */
 export function sparkSentence(row, columns) {
   const byCol = cellsByColumn(row);
-  const shown = columns.map((col) => ({ col, v: byCol.get(col)?.value ?? null })).filter((p) => p.v != null);
+  const shown = columns.map((col) => ({ col, cell: byCol.get(col), v: byCol.get(col)?.value ?? null })).filter((p) => p.v != null);
   if (shown.length < 2) return null;
+  // A 3-month window in full, any other value by its column's month
+  const when = ({ col, cell }) => (cell.window_offset != null ? observationLabel(cell) : formatPeriod(col));
   const f = (v) => formatValue(v, row.unit, { decimals: row.decimals });
-  return `from ${f(shown[0].v)} in ${formatPeriod(shown[0].col)} to ${f(shown.at(-1).v)} in ${formatPeriod(shown.at(-1).col)}`;
+  return `from ${f(shown[0].v)} in ${when(shown[0])} to ${f(shown.at(-1).v)} in ${when(shown.at(-1))}`;
 }
 
 /**
@@ -147,13 +151,25 @@ export function sparkTrend(row, columns) {
 }
 
 /**
+ * Why a row's distance is not its change over the printed SD: its SD in the
+ * baseline was below the series' floor (sd_floor), so the floor was used.
+ * Null where the floor does not bind.
+ */
+export function floorText(row, label) {
+  const { sd, sd_floor: floor } = row.baseline ?? {};
+  if (floor == null || sd == null || !(Number(sd) < Number(floor))) return null;
+  return `Scored with an SD floor of ${formatValue(floor, spreadUnit(row.unit), { decimals: 2 })}: its ${label} SD was smaller`;
+}
+
+/**
  * A row's baseline in words, for its tooltip: its average and SD, a short
  * window named, or why it is not coloured.
  */
 export function baselineNote(row, baseline) {
   if (!rowHasBaseline(row)) return "No pre-2020 baseline, so not coloured";
   const b = row.baseline;
-  const numbers = `average ${formatValue(b.mean, row.unit, { decimals: row.decimals })}, SD ${formatValue(b.sd, spreadUnit(row.unit), { decimals: 2 })}`;
+  const floor = floorText(row, baselineLabel(baseline));
+  const numbers = `average ${formatValue(b.mean, row.unit, { decimals: row.decimals })}, SD ${formatValue(b.sd, spreadUnit(row.unit), { decimals: 2 })}${floor ? `. ${floor}` : ""}`;
   const given = (row.flags ?? []).map((f) => (typeof f === "string" ? f : f?.text ?? "")).find((f) => /^short baseline/i.test(f));
   if (given || b.short) {
     const window = { start: b.start ?? baseline.start, end: b.end ?? baseline.end };
@@ -219,7 +235,7 @@ export function heatmapCsv({ title, rows, columns, baseline, manifest = null, re
   const data = rows.map(({ row, group }) => {
     const byCol = cellsByColumn(row);
     const has = rowHasBaseline(row);
-    const notes = [isProvisional(row) ? "Provisional" : null, ...rowFlags(row, baseline, manifest)].filter(Boolean);
+    const notes = [isProvisional(row) ? "Provisional" : null, ...rowFlags(row, baseline, manifest), has ? floorText(row, bLabel) : null].filter(Boolean);
     return {
       group: group?.label ?? "",
       name: [displayLabel(row), rowTag(row, registry)].filter(Boolean).join(", "),
@@ -227,7 +243,7 @@ export function heatmapCsv({ title, rows, columns, baseline, manifest = null, re
       unit: usSpelling(unitLabel(row.unit), country) ?? "",
       better_when: goodShort(row.good),
       source: sourceText(row.source) ?? "",
-      latest_period: row.latest?.period ?? "",
+      latest_period: row.latest?.window_offset != null ? observationLabel(row.latest) : row.latest?.period ?? "",
       latest: row.latest?.value,
       latest_z: has ? row.latest?.z : null,
       mean: has ? row.baseline?.mean : null,

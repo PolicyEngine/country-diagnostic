@@ -48,11 +48,12 @@ function DownloadIcon() {
  * Every format is called with the file's frame (exportFrame.downloadFrame),
  * composed when the download runs: the title (the export title, else
  * `chartTitle`, with `period` added when it names no year), the card's
- * Options choices as its pills read, Data through and Updated
+ * Options choices as its pills read, the period its own data runs to
+ * (`dataThrough`, left out where the card gives none), Updated
  * (DownloadContext) and the date. The image formats draw it round the
  * plot, the CSV writes it as "#" lines, and the file is named after it.
  */
-function ChartDownloadMenu({ formats: formatsProp, download, chartTitle, period, ariaLabel, disabledReason }) {
+function ChartDownloadMenu({ formats: formatsProp, download, chartTitle, period, dataThrough = null, ariaLabel, disabledReason }) {
   const formats = formatsProp ?? (download ? chartDownloads(download) : null);
   const context = useDownloadContext();
   const [open, setOpen] = useState(false);
@@ -126,7 +127,7 @@ function ChartDownloadMenu({ formats: formatsProp, download, chartTitle, period,
         title: chartTitle ?? download?.exportOptions?.title,
         period,
         selection: cardSelection(rootRef.current),
-        dataThrough: context.dataThrough,
+        dataThrough,
         updated: context.updated,
       });
       await formats[format](frame);

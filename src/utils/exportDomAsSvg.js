@@ -14,11 +14,13 @@
  * Null where nothing can be measured (jsdom, a hidden card).
  */
 
-// Never drawn: hover tips, the card's logo, its Download, screen-reader text
+// Never drawn: hover tips, the card's logo, its Download, the key's lines
+// that are switched off, screen-reader text
 const SKIP = [
   "[role='tooltip']",
   ".chart-logo",
   ".chart-download",
+  ".legend-chip.is-off",
   "[data-export='skip']",
   "script",
   "style",
@@ -43,6 +45,8 @@ const SVG_PROPS = [
   "font-family",
   "text-anchor",
   "dominant-baseline",
+  // A label's outline goes under its fill, or it covers thin letters
+  "paint-order",
 ];
 
 // Inter's ascent less half its content height: the baseline sits this many
@@ -120,6 +124,9 @@ function radius(value, size) {
 function isHidden(element, style, rect) {
   if (style.display === "none") return true;
   if (element.matches?.(SKIP)) return true;
+  // The folded part of a closed <details>, which browsers still lay out
+  const folded = element.parentElement?.matches?.("details:not([open])") ? element.parentElement : null;
+  if (folded && element !== folded.querySelector(":scope > summary")) return true;
   // Screen-reader-only text: a 1px clipped box
   if (style.position === "absolute" && rect.width <= 1 && rect.height <= 1) return true;
   if (style.clip && /rect\(0(px)?,? 0(px)?,? 0(px)?,? 0(px)?\)/.test(style.clip)) return true;
@@ -432,7 +439,10 @@ export function buildDomSvg(elements) {
   for (const root of roots) {
     const box = boxOf(root);
     if (!(box.width > 0 && box.height > 0)) continue;
-    grow(box);
+    // The page's width, so the scale is the card's; the height only of what
+    // is drawn, as a card beside a taller one is stretched to match it
+    bounds.left = Math.min(bounds.left, box.left);
+    bounds.right = Math.max(bounds.right, box.right);
     tops.push(box.top);
     drawn.push(walk(root, 1, NO_CLIP));
   }

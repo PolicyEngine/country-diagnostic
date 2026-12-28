@@ -44,6 +44,11 @@ def not_updated(registry, statuses: dict, calendar: dict) -> dict[str, str]:
     for name, st in (calendar.get("source_status") or {}).items():
         if st.startswith("failed"):
             out[f"release calendar: {name}"] = st
+    # the UK calendar keeps one status for each of its two publishers
+    for name in ("ONS", "GOV.UK"):
+        st = calendar.get(f"{name.lower().replace('.', '')}_status") or ""
+        if st.startswith("failed"):
+            out[f"release calendar: {name}"] = st
     return out
 
 

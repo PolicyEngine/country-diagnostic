@@ -2,6 +2,7 @@ import { useState } from "react";
 import { CartesianGrid, Line, LineChart, ReferenceArea, ReferenceDot, ReferenceLine, ResponsiveContainer, XAxis, YAxis } from "recharts";
 import ChartCard from "../ChartCard";
 import ViewToggle from "../ViewToggle";
+import { Segmented } from "../ControlBar";
 import LegendBox from "../legend/LegendBox";
 import { ChartRows, HistoryChart, lineAxis } from "../charts/HistoryChart";
 import { Tooltip } from "../ViewportTooltip";
@@ -10,10 +11,10 @@ import CardState from "./CardState";
 import FigureCard from "./FigureCard";
 import { Answer, Breakdown, MoneyRows, Part, QuietNote, StatusTag } from "./households/Answer";
 import TitleIcon from "../TitleIcon";
-import { FamilyFacts, RentCap } from "./households/HouseholdVisuals";
+import { CountedLists, FamilyFacts, RentCap } from "./households/HouseholdVisuals";
 import { BreakdownDisclosure, MoneyTiles, NetWaterfall, NextChip, PensionTicket, TripleRace, UcStaircase } from "./households/UkVisuals";
 import { Banknote, Calculator, ChartBarBig, ShoppingCart, TrendingUp, Wallet } from "lucide-react";
-import { change, familyFacts, familySteps, frozenRuns, ratePounds, signedPounds, suspendedInputs, ucUplift, ukFamilyRows, upratingSentence, wholePounds, yearsText } from "./households/householdData";
+import { change, exampleHouseholds, familyFacts, familySteps, frozenRuns, publishedCheckText, ratePounds, signedPounds, suspendedInputs, ucUplift, ukFamilyRows, upratingSentence, wholeLines, wholePounds, yearsText } from "./households/householdData";
 import useDataFile from "../../hooks/useDataFile";
 import useElementWidth from "../../hooks/useElementWidth";
 import { FILES, PARSE } from "../../utils/dataContract";
@@ -154,24 +155,26 @@ export function UpratingNow({ card }) {
   const monthly = rates.every((v) => v != null) ? { from: rates[0], to: rates[1] } : null;
   const status = statusOf(u.state, u.source);
   const tiles = upratingTiles(u, { year, fiscal, cpi: cpi.value });
+  const csvUnit = (tile) => `£ ${tile.unit}`.trim();
   const csv = () =>
     buildChartCsv({
       title: card.title,
-      units: "Per cent; £ a month",
+      units: [...new Set(["Per cent", ...tiles.map(csvUnit), ...(monthly ? ["£ a month"] : [])])].filter(Boolean).join("; "),
       columns: [
         { key: "label", label: "Figure" },
-        { key: "value", label: "Per cent", decimals: 2 },
+        { key: "unit", label: "Unit" },
+        { key: "value", label: "Value", decimals: 2 },
       ],
       rows: [
-        { label: `CPI, 12 months to ${cpiWhen}`, value: cpi.value },
-        { label: `Rise in most benefits from ${april}`, value: rise },
-        ...tiles.map((t) => ({ label: `${t.csvLabel}, ${year}`, value: t.value })),
-        ...(uc?.uplift != null ? [{ label: `Universal Credit Act 2025 uplift, ${fiscal}`, value: uc.uplift }] : []),
-        ...(uc?.rise != null ? [{ label: `Universal Credit standard allowance, rise from ${april}`, value: uc.rise }] : []),
+        { label: `CPI, 12 months to ${cpiWhen}`, unit: "Per cent", value: cpi.value },
+        { label: `Rise in most benefits from ${april}`, unit: "Per cent", value: rise },
+        ...tiles.map((t) => ({ label: `${t.csvLabel}, ${year}`, unit: csvUnit(t), value: t.value })),
+        ...(uc?.uplift != null ? [{ label: `Universal Credit Act 2025 uplift, ${fiscal}`, unit: "Per cent", value: uc.uplift }] : []),
+        ...(uc?.rise != null ? [{ label: `Universal Credit standard allowance, rise from ${april}`, unit: "Per cent", value: uc.rise }] : []),
         ...(monthly
           ? [
-              { label: `Universal Credit standard allowance, single 25 or over, £ a month, ${year - 1}`, value: monthly.from },
-              { label: `Universal Credit standard allowance, single 25 or over, £ a month, ${year}`, value: monthly.to },
+              { label: `Universal Credit standard allowance, single 25 or over, £ a month, ${year - 1}`, unit: "£ a month", value: monthly.from },
+              { label: `Universal Credit standard allowance, single 25 or over, £ a month, ${year}`, unit: "£ a month", value: monthly.to },
             ]
           : []),
       ],
@@ -304,7 +307,7 @@ export function UpratingHistory({ card }) {
       rows: history.map((h) => ({ ...h, april: h.year })),
     });
   // The freeze is named once, on its band, not in the key
-  const legendItems = series.map((s) => ({ key: s.key, label: s.name, colour: s.colour, kind: s.key === "september_cpi" ? "line" : "dot" }));
+  const legendItems = series.map((s) => ({ key: s.key, label: s.name, colour: s.colour, kind: { september_cpi: "line", basic_state_pension: "diamond" }[s.key] ?? "dot" }));
   return (
     <ChartCard
       id={card.id}
@@ -312,7 +315,7 @@ export function UpratingHistory({ card }) {
       icon={card.icon}
       summary={summary}
       viewToggle={<ViewToggle value={view} onChange={setView} name={card.title} />}
-      download={{ filename: card.id, csv, legendItems: legendItems.map((i) => ({ label: i.label, color: i.colour })) }}
+      download={{ filename: card.id, csv, legendItems: legendItems.map((i) => ({ label: i.label, color: i.colour, type: i.key === "basic_state_pension" ? "diamond" : i.kind })) }}
       dates={{ text: latest?.september_cpi_period ? `Data through ${formatPeriod(latest.september_cpi_period)}` : null, series: [] }}
       info={{
         shows: "September CPI against the actual April rise in the Universal Credit standard allowance and the basic State Pension, each year.",
@@ -442,16 +445,20 @@ function UpratingMarks({ history, series, axis, runs }) {
 }
 
 /**
- * The example family's net income this year and next (PLAN.md section
+ * An example household's net income this year and next (PLAN.md section
  * 7a), as the US family's card: the change first, the lines that make it
  * as a waterfall, what next year's net income adds up from, and their rent
- * against the housing cap; every line, £0 ones too, in the table.
+ * against the housing cap; every line, £0 ones too, in the table. The
+ * selector switches between the family and the file's other households;
+ * the chart, table, download and About this chart follow it.
  */
 export function ExampleFamily({ card }) {
   const file = useHouseholds();
   const [view, setView] = useState("chart");
-  const family = file.rows?.benefit_uprating?.example_family;
-  const rows = family?.rows?.length || family?.lines?.length ? ukFamilyRows(family) : [];
+  const [chosen, setChosen] = useState("family");
+  const households = exampleHouseholds(file.rows?.benefit_uprating);
+  const family = households.find((h) => h.id === chosen) ?? households[0];
+  const rows = family ? wholeLines(ukFamilyRows(family)) : [];
   if (!rows.length) return wait(card, file);
   const years = family.years ?? ["This year", "Next year"];
   const net = rows.at(-1);
@@ -459,7 +466,9 @@ export function ExampleFamily({ card }) {
   const steps = familySteps(rows);
   const parts = rows.filter((r) => !r.of && !r.total && Math.round(r.to) !== 0).map((r) => ({ key: r.key, label: r.label, value: Math.round(r.to) }));
   const lha = family.lha;
-  const facts = familyFacts(family.description, { area: lha?.area });
+  const isFamily = family.id === "family";
+  const noun = isFamily ? "family" : "household";
+  const facts = family.facts ?? familyFacts(family.description, { area: lha?.area });
   const csv = () =>
     buildChartCsv({
       title: card.title,
@@ -474,7 +483,12 @@ export function ExampleFamily({ card }) {
       ],
       rows: rows.map((r) => ({ ...r, ...change(r.from, r.to), section: r.of ? "Universal Credit" : "" })),
       notes: [
-        family.description ? `Family: ${family.description}` : null,
+        family.description ? `${isFamily ? "Family" : "Household"}: ${family.description}` : null,
+        family.basis ?? null,
+        `Amounts are in cash terms, not adjusted for inflation.${isFamily ? " The family's pay is the same in both years." : ""}`,
+        "An illustration, not a typical household.",
+        ...(family.counted ?? []).map((t) => `Counted: ${t}`),
+        ...(family.not_counted ?? []).map((t) => `Not counted: ${t}`),
         lha?.cap != null ? `Rent ${ratePounds(lha.rent)} a month; Local Housing Allowance cap ${ratePounds(lha.cap)} a month; not covered ${ratePounds(lha.uncovered)} a month` : null,
       ].filter(Boolean),
     });
@@ -484,25 +498,52 @@ export function ExampleFamily({ card }) {
       title={card.title}
       icon={card.icon}
       viewToggle={<ViewToggle value={view} onChange={setView} name={card.title} />}
-      download={{ filename: card.id, csv }}
+      controls={
+        households.length > 1 ? (
+          <div className="family-choice">
+            <Segmented
+              group={{
+                label: "Household",
+                value: family.id,
+                onChange: setChosen,
+                options: households.map((h) => ({
+                  value: h.id,
+                  ariaLabel: h.label,
+                  label: (
+                    <>
+                      <TitleIcon name={h.icon} bare size={14} />
+                      {h.label}
+                    </>
+                  ),
+                })),
+              }}
+            />
+            <p className="family-choice-note">Illustrations, not typical households{isFamily ? ". The family's pay is the same in both years." : "."}</p>
+          </div>
+        ) : null
+      }
+      download={{ filename: isFamily ? card.id : `${card.id}-${family.id.replaceAll("_", "-")}`, title: isFamily ? undefined : `${card.title}: ${family.label.toLowerCase()}`, csv }}
       dates={{ text: years.length ? `Data through ${years.at(-1)} rates` : null, series: [] }}
       info={{
-        shows: "What one example family gets and pays, and its net income, this year and next.",
+        shows: `What one example ${noun} gets and pays, and its net income, this year and next.${households.length > 1 ? " Choose the household above the chart; the download is for the one shown." : ""}`,
         read: [
           steps.length
-            ? `The waterfall starts at the family's ${years[0]} net income, adds each amount that changes (teal up, grey down), each starting where the last ended, and ends at ${years[1]}'s. Its scale starts near the totals, not at zero, as the break in the total bars marks, so the changes show.`
+            ? `The waterfall starts at the ${noun}'s ${years[0]} net income, adds each amount that changes (teal up, grey down), each starting where the last ended, and ends at ${years[1]}'s. Its scale starts near the totals, not at zero, as the break in the total bars marks, so the changes show.`
             : null,
-          "Show the full breakdown lists every amount in the family's net income next year; the table has every amount in both years, including those that are £0 or do not change. Amounts received are positive and amounts paid negative. The indented lines make up the Universal Credit above them.",
+          `Show the full breakdown lists every amount in the ${noun}'s net income next year; the table has every amount in both years, including those that are £0 or do not change. Amounts received are positive and amounts paid negative.${rows.some((r) => r.of) ? " The indented lines make up the Universal Credit above them." : ""}`,
         ],
         how: [
           family.rows_note,
-          "PolicyEngine UK calculates each amount for the family under each year's rules, with the same earnings both years. Amounts are £ a year, rounded to whole pounds.",
-          "Change: next year's amount minus this year's, in pounds and per cent.",
+          family.basis ?? null,
+          `PolicyEngine UK calculates each amount for the ${noun} under each year's rules${isFamily ? ", with the same earnings both years" : ""}. Amounts are £ a year, rounded to whole pounds.`,
+          publishedCheckText(family.published_check),
+          "Change: next year's amount minus this year's, in pounds and per cent, in cash terms (not adjusted for inflation).",
           lha?.cap != null ? "Universal Credit's housing element pays rent up to the Local Housing Allowance cap for the area and household size; rent above it is not covered." : null,
         ],
-        caveats: [lha?.caveat?.text ?? family.note, "The family is an example; other families' changes differ."],
+        caveats: [lha?.caveat?.text ?? family.note, isFamily ? "The family is an example; other families' changes differ." : "The household is an example; other households' changes differ."],
         sources: [
           PE_SOURCE(file.rows),
+          ...(family.sources ?? []),
           ...(lha?.source ? [{ label: "DWP, Universal Credit Local Housing Allowance rates", href: lha.source }] : []),
           ...(lha?.caveat?.url ? [{ label: lha.caveat.title ?? "Local Housing Allowance freeze", href: lha.caveat.url }] : []),
         ],
@@ -514,13 +555,13 @@ export function ExampleFamily({ card }) {
         </div>
       ) : (
         <div className="chart-plot family-plot uk-stack">
-          <FamilyFacts facts={facts} />
+          <FamilyFacts facts={facts} label={isFamily ? "The family" : "The household"} />
           <div className="uk-hero is-inline">
             <span className="answer-value">{signedPounds(netChange)}</span>
             <p className="uk-hero-line">
               <Wallet size={15} aria-hidden="true" />
               <span>
-                a year in net income: {wholePounds(net.from)} in {years[0]}, {wholePounds(net.to)} in {years[1]}
+                a year in net income: {wholePounds(net.from)} in {years[0]}, {wholePounds(net.to)} in {years[1]}, in cash terms, not adjusted for inflation
               </span>
             </p>
           </div>
@@ -555,6 +596,7 @@ export function ExampleFamily({ card }) {
               tip={lha.caveat?.text ?? null}
             />
           )}
+          <CountedLists counted={family.counted ?? []} notCounted={family.not_counted ?? []} />
         </div>
       )}
     </ChartCard>
@@ -955,6 +997,13 @@ const fiscalWait = (card, file) => <CardState title={card.title} icon={card.icon
 
 const FISCAL_CAVEAT = "PolicyEngine estimates from survey data reweighted to official totals; HMRC's own taxpayer projections differ.";
 
+// The indexation rules, and the Act that sets the thresholds in their place
+const INDEXATION_LAW = [
+  { label: "Income Tax Act 2007, s.57 (indexation of allowances)", href: "https://www.legislation.gov.uk/ukpga/2007/3/section/57" },
+  { label: "Income Tax Act 2007, s.21 (indexation of the basic rate limit)", href: "https://www.legislation.gov.uk/ukpga/2007/3/section/21" },
+  { label: "Finance Act 2021, s.5 (basic rate limit and personal allowance to 2030-31)", href: "https://www.legislation.gov.uk/ukpga/2021/26/section/5" },
+];
+
 /**
  * The thresholds' rows for the chart: the frozen thresholds as an index
  * (2021-22 = 100) split into years in force and years only legislated
@@ -1066,46 +1115,48 @@ export function FiscalDragThresholds({ card }) {
         shows: card.line,
         read: [
           "Each line is indexed to 100 in 2021-22: a line at 120 is 20% above its 2021-22 level. The tooltip gives the pounds.",
-          "The personal allowance and the higher-rate threshold have both been frozen since 2021-22, so they share one line.",
+          "The personal allowance and the higher-rate threshold have both been frozen since 2021-22, so they share one line. The line raised with prices is the personal allowance's; the higher-rate threshold's is close to it.",
           firstPlan ? `From ${firstPlan.year} the thresholds are as frozen in law, not yet in force: shaded and dashed.` : null,
         ].filter(Boolean),
         how: [d.counterfactual ? `Raised with prices: ${d.counterfactual}.` : null, lost != null ? `Value lost: one less the frozen amount over the amount raised with prices, in ${year}.` : null].filter(Boolean),
         caveats: [d.caveat, ...partial.map((r) => `Average earnings in ${r.year}: partial year, ${r.earnings_months} ${r.earnings_months === 1 ? "month" : "months"}.`)].filter(Boolean),
-        sources: [{ label: "PolicyEngine UK", href: "https://policyengine.org/uk" }, { label: "ONS, average weekly earnings (KAB9)", href: "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kab9/lms" }],
+        sources: [{ label: "PolicyEngine UK", href: "https://policyengine.org/uk" }, { label: "ONS, average weekly earnings (KAB9)", href: "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kab9/lms" }, ...INDEXATION_LAW],
       }}
     >
-      {lost != null && (
-        <Answer value={`${lost}%`} status={{ kind: "computed", text: "Worked out from the thresholds and CPI" }}>
-          of the income tax thresholds&apos; value lost to prices by {year}: they have been frozen since {rows[0].year}
-        </Answer>
-      )}
-      {now && cf && (
-        <Part title="What it means in pounds" icon="banknote" note="a year">
-          <MoneyRows
-            years={["Frozen", "Raised with prices"]}
-            rows={[
-              { key: "pa", icon: "wallet", label: "Personal allowance", from: wholePounds(now.personal_allowance_gbp), to: wholePounds(cf.personal_allowance_gbp), change: signedPounds(cf.personal_allowance_gbp - now.personal_allowance_gbp) },
-              { key: "hr", icon: "landmark", label: "Higher-rate threshold", from: wholePounds(now.higher_rate_gbp), to: wholePounds(cf.higher_rate_gbp), change: signedPounds(cf.higher_rate_gbp - now.higher_rate_gbp) },
-            ]}
+      <div className="answer-scope">
+        {lost != null && (
+          <Answer value={`${lost}%`} status={{ kind: "computed", text: "Worked out from the thresholds and CPI" }}>
+            of the income tax thresholds&apos; value lost to prices by {year}: they have been frozen since {rows[0].year}
+          </Answer>
+        )}
+        {now && cf && (
+          <Part title="What it means in pounds" icon="banknote" note="a year">
+            <MoneyRows
+              years={["Frozen", "Raised with prices"]}
+              rows={[
+                { key: "pa", icon: "wallet", label: "Personal allowance", from: wholePounds(now.personal_allowance_gbp), to: wholePounds(cf.personal_allowance_gbp), change: signedPounds(cf.personal_allowance_gbp - now.personal_allowance_gbp) },
+                { key: "hr", icon: "landmark", label: "Higher-rate threshold", from: wholePounds(now.higher_rate_gbp), to: wholePounds(cf.higher_rate_gbp), change: signedPounds(cf.higher_rate_gbp - now.higher_rate_gbp) },
+              ]}
+            />
+          </Part>
+        )}
+        <Part title="Against prices and average earnings" icon="trend" note="2021-22 = 100">
+          <HistoryChart
+            data={rows}
+            series={series}
+            xKey="year"
+            xFormat={String}
+            yFormat={(v) => String(v)}
+            yDomain={axis.domain}
+            yTicks={axis.ticks}
+            legend={false}
+            marks={marks}
+            forecastRegion={firstPlan ? { from: firstPlan.year, to: lastRow.year, label: "Frozen in law" } : null}
+            tooltipNote={note}
           />
+          <LegendBox items={legend} label={`${card.title} legend`} />
         </Part>
-      )}
-      <Part title="Against prices and average earnings" icon="trend" note="2021-22 = 100">
-        <HistoryChart
-          data={rows}
-          series={series}
-          xKey="year"
-          xFormat={String}
-          yFormat={(v) => String(v)}
-          yDomain={axis.domain}
-          yTicks={axis.ticks}
-          legend={false}
-          marks={marks}
-          forecastRegion={firstPlan ? { from: firstPlan.year, to: lastRow.year, label: "Frozen in law" } : null}
-          tooltipNote={note}
-        />
-        <LegendBox items={legend} label={`${card.title} legend`} />
-      </Part>
+      </div>
     </ChartCard>
   );
 }

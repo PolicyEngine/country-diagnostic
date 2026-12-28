@@ -40,11 +40,11 @@
   max-width: 100%;
 }
 
+/* A label longer than its line (a phone) wraps; a shorter one keeps to one
+   line, as the items move to the next row before any of them shrinks */
 .legend-label {
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 .legend-swatch {

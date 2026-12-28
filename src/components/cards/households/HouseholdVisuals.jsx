@@ -1,24 +1,51 @@
-import { Baby, Briefcase, Home, MapPin, Users } from "lucide-react";
+import { Baby, Briefcase, Check, Home, MapPin, Minus, Users } from "lucide-react";
 import InfoTip from "../../InfoTip";
+import TitleIcon from "../../TitleIcon";
 import { ratePounds } from "./householdData";
 
 const FACT_ICONS = { adults: Users, children: Baby, earner: Briefcase, rent: Home, place: MapPin };
 
-/** The example family in short facts, an icon each. */
-export function FamilyFacts({ facts }) {
+/** An example household in short facts, an icon each: a fact kind above, or one of the icon set's names. */
+export function FamilyFacts({ facts, label = "The family" }) {
   if (!facts.length) return null;
   return (
-    <ul className="family-facts" aria-label="The family">
+    <ul className="family-facts" aria-label={label}>
       {facts.map((f) => {
         const Icon = FACT_ICONS[f.icon];
         return (
           <li key={f.key}>
-            {Icon && <Icon size={14} aria-hidden="true" />}
+            {Icon ? <Icon size={14} aria-hidden="true" /> : <TitleIcon name={f.icon} bare size={14} />}
             {f.text}
           </li>
         );
       })}
     </ul>
+  );
+}
+
+/** What a household's net income counts and what it leaves out, claims and assumptions included, as two short lists. */
+export function CountedLists({ counted, notCounted }) {
+  const lists = [
+    { key: "in", title: "Counted", icon: Check, items: counted },
+    { key: "out", title: "Not counted", icon: Minus, items: notCounted },
+  ].filter((l) => l.items.length);
+  if (!lists.length) return null;
+  return (
+    <div className="family-counted">
+      {lists.map((l) => (
+        <section key={l.key} aria-label={l.title}>
+          <h4 className="uk-side-title">
+            <l.icon size={15} aria-hidden="true" />
+            {l.title}
+          </h4>
+          <ul>
+            {l.items.map((text) => (
+              <li key={text}>{text}</li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
   );
 }
 

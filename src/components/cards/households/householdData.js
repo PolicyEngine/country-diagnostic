@@ -169,6 +169,32 @@ export function suspendedInputs(h, keys = ["earnings", "cpi", "floor"]) {
   return keys.filter((k) => !kept.includes(k));
 }
 
+/** The example card's selector: the family, then the file's other households. */
+export function exampleHouseholds(u) {
+  const family = u?.example_family;
+  const drawn = (h) => h.lines?.length || h.rows?.length;
+  return [...(family ? [{ ...family, id: "family", label: "Family of four", icon: "usersRound" }] : []), ...(u?.example_households ?? [])].filter(drawn);
+}
+
+/**
+ * PolicyEngine's amounts against the published rates, in a sentence: those
+ * that match to the penny, then each that does not, with its difference.
+ */
+export function publishedCheckText(checks) {
+  if (!checks?.length) return null;
+  const pence = (v) => `£${nf(2).format(Math.abs(v))}`;
+  const off = checks.filter((c) => Math.abs(c.difference) >= 0.005);
+  const lead = `Checked against the published rates: ${off.length ? `${checks.length - off.length} of ${checks.length}` : `all ${checks.length}`} amounts match to the penny.`;
+  return [lead, ...off.map((c) => `${c.label}, ${c.year}: ${pence(c.rate)} ${c.unit} × ${c.periods} is ${pence(c.published)}; PolicyEngine UK has ${pence(c.policyengine)}, ${pence(c.difference)} ${c.difference < 0 ? "less" : "more"}.`)].join(" ");
+}
+
+/**
+ * A household's lines in whole pounds, so the change in the table and the
+ * CSV is the one the chart shows (19,703 to 19,999 is +296 in all three).
+ * The parts nested in a line, which only the table shows, stay as they are.
+ */
+export const wholeLines = (rows) => rows.map((r) => (r.of ? r : { ...r, from: Math.round(r.from), to: Math.round(r.to) }));
+
 const NEAR = 1;
 
 /**
@@ -198,7 +224,7 @@ export function addsUp(rows) {
   return ["from", "to"].every((key) => Math.abs(rows.filter((r) => !r.of && !r.total).reduce((sum, r) => sum + r[key], 0) - net[key]) <= NEAR);
 }
 
-const US_CREDITS = new Set(["eitc", "ctc", "refundable_ctc"]);
+const US_CREDITS = new Set(["eitc", "ctc_value"]);
 const US_ICONS = { employment_income: "briefcase", income_tax: "landmark", employee_payroll_tax: "receipt", state_income_tax: "map", snap: "cart", household_net_income: "wallet" };
 
 /**
@@ -245,6 +271,8 @@ const UK_ICONS = {
   employment_income: "briefcase",
   universal_credit: "handCoins",
   child_benefit: "baby",
+  state_pension: "armchair",
+  winter_fuel_allowance: "fuel",
   warm_home_discount: "flame",
   household_energy_payment: "bolt",
   income_tax: "landmark",

@@ -23,10 +23,10 @@ import yaml
 
 from . import baseline as bl
 from . import decisions, display, periods, transforms
-from .fetch import Fetched
+from .fetch import GDP_FIRST_RELEASE, Fetched
 from .paths import ACKNOWLEDGED_FLAGS_FILE, OBR_INPUTS, PUBLIC_DATA, REPO_ROOT
 from .registry import GROUPS, TAB_LABELS, TABS, Registry, Series
-from .sources import obr
+from .sources import obr, ons_realtime
 
 # Left out of content hashes. calendar.json's "from"/"to" move every day; the
 # page filters releases by today's date itself.
@@ -441,6 +441,14 @@ def build_series(
         if s.period_convention == "middle_month_of_rolling_quarter":
             notes.append(
                 "Labour Force Survey figures are 3-month averages; ONS dates each by its middle month."
+            )
+        if s.source["kind"] == "ofgem":
+            # read from the workbook; a failed run keeps the file's own
+            read = s.id in fetched and fetched[s.id].status == "ok"
+            notes.extend(
+                fetched[s.id].extra["notes"]
+                if read
+                else (previous.get(s.id) or {}).get("notes", [])
             )
         m = meta[s.id]
         through = data_through(obs, s.frequency)
@@ -1122,13 +1130,27 @@ def _released(payload: dict | None) -> str:
     return f"the ONS release of {day.day} {day.strftime('%B %Y')}"
 
 
+# The headers of the "£PSNB" sheets in the OBR's historical forecasts database
+# (the second marks December 2012 to March 2014 with the footnote), its
+# contents page, and the OBR's March 2012 outlook (Cm 8303), para 1.5 and table 4.29:
+# £92 billion for 2012-13, £120 billion excluding the Royal Mail transfer.
+PSNB_DEFINITIONS_NOTE = (
+    "Each forecast uses the definitions of its time, so part of a gap can be a change of "
+    "definition: the March 2012 forecast for 2012-13 counts a one-off £28 billion reduction from "
+    "the transfer of Royal Mail's historic pension deficit, the OBR marks its December 2012 to March 2014 "
+    "forecasts as including Royal Mail and Asset Purchase Facility transfers, and its figures "
+    "prior to November 1994 are the public sector borrowing requirement."
+)
+
+
 def vintage_outturn_note(var: str, payloads: dict) -> str:
     """What each outturn line is, and whether ONS revises it."""
     if var == "gdp":
         return (
             "Outturn is real GDP growth (ONS IHYP) as in "
             f"{_released(payloads.get('gdp_annual'))}. ONS revises GDP, so the figures each "
-            "forecast was made against differed."
+            "forecast was made against differed. The OBR says its "
+            "forecast figures prior to 1998 relate to GDP at factor cost."
         )
     if var == "cpi":
         cpi = (payloads.get("cpi") or {}).get("observations", [])
@@ -1161,9 +1183,65 @@ def vintage_outturn_note(var: str, payloads: dict) -> str:
             "summed over each financial year, as in the latest public sector finances "
             f"release ({_released(payloads.get('psnb')).removeprefix('the ONS release of ')}). "
             "ONS revises borrowing for several years after the first estimate, most of all "
-            "for the latest year, so the figures each forecast was made against differed."
+            "for the latest year, so the figures each forecast was made against differed. "
+            + PSNB_DEFINITIONS_NOTE
         )
     raise ValueError(var)
+
+
+FIRST_RELEASE_NOTE = (
+    "Outturn is real GDP growth as ONS first published it: each year's four quarters over "
+    "the four before, both from the first release with that year's fourth quarter (ONS "
+    "real-time database, ABMI). For 2002 to 2017 that was January's preliminary "
+    "estimate; before and since, mostly February's estimate."
+)
+
+
+FIRST_RELEASE_NAME = "GDP as first published"
+
+
+def gdp_first_release(
+    fetched: Fetched | None, previous: dict | None, report: Report
+) -> dict:
+    """The outturn_first_release block of vintages/gdp.json. If the source
+    failed, or returned fewer years than the file holds, the file's own block
+    stays; a year the file holds keeps its figure whatever the source now says.
+    A first estimate never changes, so an old one is never wrong. Each problem
+    is a note that starts with FIRST_RELEASE_NAME, which cmd_build reports."""
+    key = "outturn_first_release"
+    kept = {
+        k: previous[k] for k in (key, f"{key}_note") if previous and previous.get(k)
+    }
+    failed = fetched is None or fetched.status != "ok"
+    rows = [] if failed else fetched.observations
+    lost = {o["period"] for o in kept.get(key, [])} - {o["period"] for o in rows}
+    if failed or lost:
+        reason = (
+            f"years missing: {', '.join(sorted(lost))}"
+            if not failed
+            else fetched.error
+            if fetched
+            else "not fetched this run"
+        )
+        report.notes.append(f"{FIRST_RELEASE_NAME}: last data kept ({reason})")
+        return kept
+    held = {o["period"]: o for o in kept.get(key, [])}
+    changed = [
+        o["period"]
+        for o in rows
+        if o["period"] in held and held[o["period"]]["value"] != o["value"]
+    ]
+    if changed:
+        report.notes.append(
+            f"{FIRST_RELEASE_NAME}: the source's figures for {', '.join(changed)} "
+            "differ from the ones held, which are kept"
+        )
+    return {
+        key: [
+            held.get(o["period"]) or dict(o, source=ons_realtime.SOURCE) for o in rows
+        ],
+        f"{key}_note": FIRST_RELEASE_NOTE,
+    }
 
 
 GDP_LEVEL_INDEX_BASE = "2019"
@@ -1405,6 +1483,7 @@ def build_vintages(
     today: date,
     report: Report,
     obr_dir: Path = OBR_INPUTS,
+    first_release: Fetched | None = None,
 ) -> dict:
     files = obr_files(obr_dir)
     if "historical_forecasts_database" not in files:
@@ -1553,9 +1632,10 @@ def build_vintages(
             "source_files": var_files,
             "licence": "OGL-UK-3.0",
         }
-        write_if_changed(
-            out_dir / "vintages" / f"{var}.json", payload, report, {"generated_at": now}
-        )
+        path = out_dir / "vintages" / f"{var}.json"
+        if var == "gdp":
+            payload.update(gdp_first_release(first_release, read_json(path), report))
+        write_if_changed(path, payload, report, {"generated_at": now})
         summary[var] = payload["latest_vintage"]
         if var == "gdp":
             summary["gdp_level"] = build_gdp_level_vintages(
@@ -1827,7 +1907,15 @@ def build_all(
     build_dials(registry, payloads, efo, out_dir, now, report)
     vintages = {}
     try:
-        vintages = build_vintages(payloads, efo, out_dir, now, today, report)
+        vintages = build_vintages(
+            payloads,
+            efo,
+            out_dir,
+            now,
+            today,
+            report,
+            first_release=fetched.get(GDP_FIRST_RELEASE),
+        )
     except Exception as error:  # noqa: BLE001
         report.errors.append(f"forecast vintages: {error}")
     build_obr_comparison(payloads, efo, out_dir, now, report)

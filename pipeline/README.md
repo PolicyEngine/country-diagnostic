@@ -26,6 +26,7 @@ make test-python   # ruff + pytest (fixtures only, no network)
 | `country-diagnostic-data us-build` | US: fetch every source and write `public/data/us/`. Run it before the next two |
 | `country-diagnostic-data build --country us` | US: CBO's budget files (`vintages/deficit*.json`, `cbo_baseline_changes.json`) and the manifest's `public_finances` block |
 | `country-diagnostic-data us-households` | US: `households.json` and `frozen_thresholds.json`. Without `policyengine-us` (or `PE_US_PYTHON`) the committed PolicyEngine amounts stay |
+| `country-diagnostic-data reviews` | Hand-entered release dates and amounts due for another look, and whether CBO's repos have moved (`review-due.yml`, Mondays) |
 | `country-diagnostic-data us-validate` | The US checks. `stale-data` also fails if a file lost data it had on the base ref |
 
 `--offline` uses the cache only; `--only cpi,unemp_rate` limits a run;
@@ -40,7 +41,8 @@ make test-python   # ruff + pytest (fixtures only, no network)
   dates once announced), each with its source page. ONS dates come from the
   ONS release calendar API on each run.
 - `pipeline/config/households.yaml`: DWP 2027-28 rates, the Universal Credit
-  Act 2025 uplifts, the April 2022 triple-lock exception and the example family.
+  Act 2025 uplifts, the April 2022 triple-lock exception, the example family and
+  the other example households (with the published rates they use).
 - `pipeline/config/acknowledged_flags.yaml`: review flags a person has checked.
 - `data_inputs/obr/`: OBR workbooks, downloaded by hand (see its README).
 - `schemas/`: JSON Schema (2020-12) for every file in `public/data/`.
@@ -93,7 +95,7 @@ time through the weeks when only one country has changed its clocks.
   `config/us/published_amounts.yaml` first if the IRS, SSA or USDA has published.
 
   ```
-  uv venv --python 3.13 /tmp/pe-us && uv pip install --python /tmp/pe-us/bin/python policyengine-us==2.238.11
+  uv venv --python 3.13 /tmp/pe-us && uv pip install --python /tmp/pe-us/bin/python policyengine-us==2.238.11 pydantic
   uv pip install --python /tmp/pe-us/bin/python --no-deps policyengine==6.28.3
   PE_US_PYTHON=/tmp/pe-us/bin/python uv run country-diagnostic-data us-households
   ```

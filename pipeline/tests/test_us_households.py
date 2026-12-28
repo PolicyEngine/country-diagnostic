@@ -110,3 +110,47 @@ def test_the_family_rows_account_for_its_net_income(hh):
     assert len(published.family_errors(fam)) == 2
     fam["totals"]["2027"]["household_benefits"] -= 100
     assert len(published.family_errors(fam)) == 3
+
+
+def test_the_family_credits_are_the_ones_it_receives(hh):
+    """It owes no tax before credits, so the EITC and the child tax credit paid
+    out are its whole negative federal income tax."""
+    fam = hh["example_family"]
+    row = {r["variable"]: r for r in fam["rows"]}
+    assert row["ctc_value"]["label"] == "Child tax credit"
+    assert fam["years"] == ["2026", "2027"]
+    for y in fam["years"]:
+        assert fam["totals"][y]["income_tax_before_credits"] == 0
+        assert row["eitc"][y] + row["ctc_value"][y] == -row["income_tax"][y]
+    # the credit before its limits does not pass
+    row["ctc_value"]["2026"] = 4400.0
+    (error,) = published.family_errors(fam)
+    assert error.startswith("example family 2026: the listed credits add up to 11,716")
+
+
+def test_credits_used_against_tax_count_too():
+    """policyengine-us's tax lines for the same family on $45,000 in 2026, with
+    benefits left out: $1,280 of tax before credits, all of it met by the child
+    tax credit, and the rest of the credits paid out."""
+    fam = {
+        "years": ["2026"],
+        "rows": [
+            {"variable": "employment_income", "2026": 45000.0},
+            {"variable": "income_tax", "2026": -7521.0},
+            {"variable": "eitc", "2026": 4401.0},
+            {"variable": "ctc_value", "2026": 4400.0},
+            {"variable": "employee_payroll_tax", "2026": 3443.0},
+            {"variable": "household_net_income", "2026": 49079.0},
+        ],
+        "totals": {
+            "2026": {
+                "household_market_income": 45000.0,
+                "household_benefits": 0.0,
+                "household_refundable_tax_credits": 7521.3,
+                "household_tax_before_refundable_credits": 3442.5,
+                "income_tax_before_credits": 1280.0,
+                "household_net_income": 49078.8,
+            }
+        },
+    }
+    assert published.family_errors(fam) == []

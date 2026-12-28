@@ -4,7 +4,7 @@
  * tracker leaves out, and each card's CSV.
  */
 import { buildChartCsv } from "../../utils/chartCsv";
-import { formatDate, formatPeriod, periodOrdinal } from "../../utils/periods";
+import { formatDate, periodOrdinal, windowName, windowOffset } from "../../utils/periods";
 import { nextReleaseFor, releaseState } from "../../utils/releases";
 import { changeUnit, unitWords, usSpelling } from "../../utils/values";
 import { displayLabel } from "../../utils/displayLabels";
@@ -116,7 +116,9 @@ export function seriesRows(registry, { releases = [], today = null, country = "u
       code: sourceCode(source),
       frequency: FREQUENCY[entry.frequency] ?? entry.frequency ?? null,
       through: entry.data_through ?? null,
-      throughText: entry.data_through ? formatPeriod(entry.data_through, { short: true }) : null,
+      // The month the data runs to, for the sort: a window dated by its middle month ends one later
+      throughEnd: entry.data_through ? periodOrdinal(entry.data_through) + (windowOffset(entry.period_convention) ?? 0) : null,
+      throughText: entry.data_through ? windowName(entry.data_through, windowOffset(entry.period_convention), { short: true }) : null,
       next,
       nextText: next ? formatDate(next) : null,
       lag: releaseLag(entry),
@@ -141,7 +143,7 @@ export function matchesSearch(row, query) {
 export const SORTS = {
   name: { label: "Name", key: (r) => r.name?.toLowerCase() ?? null },
   publisher: { label: "Publisher", key: (r) => r.publisherShort?.toLowerCase() ?? null },
-  through: { label: "Data through", key: (r) => (r.through ? periodOrdinal(r.through) : null) },
+  through: { label: "Data through", key: (r) => (r.through ? r.throughEnd : null) },
   next: { label: "Next release", key: (r) => r.next },
 };
 

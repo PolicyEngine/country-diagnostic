@@ -4,6 +4,7 @@ fetch       download every source into the local cache and print a status table
 build       fetch (cache allowing) and write public/data
 validate    the CI checks: schema, sanity-bounds, stale-data, data-only
 households  benefit uprating and triple lock (needs the 'households' extra)
+reviews     the hand-kept dates and amounts due a check, and CBO's repos
 """
 
 from __future__ import annotations
@@ -68,9 +69,10 @@ def cmd_build_us(args) -> int:
 def cmd_build(args) -> int:
     if getattr(args, "country", "uk") == "us":
         return cmd_build_us(args)
-    from .build import build_all, read_json
+    from .build import FIRST_RELEASE_NAME, build_all, read_json
     from .calendar import build_calendar
     from .fetch import add_first_published, fetch_all
+    from .us.cli import not_updated
 
     r = reg.load()
     today = _today(args.today)
@@ -98,11 +100,16 @@ def cmd_build(args) -> int:
         "failed_sources": {
             k: v["error"] for k, v in report.statuses.items() if v["status"] == "failed"
         },
-        "stale_sources": {
-            k: v["error"] for k, v in report.statuses.items() if v["status"] == "stale"
-        },
+        # everything the dashboard still shows from an earlier run, failed
+        # fetches included: refresh-data.yml opens an issue for these
+        "stale_sources": not_updated(r, report.statuses, calendar),
         "notes": report.notes,
     }
+    # not a registry series, so its problems come as notes
+    for note in report.notes:
+        name, _, why = note.partition(": ")
+        if name == FIRST_RELEASE_NAME:
+            summary["stale_sources"][name] = why
     if args.summary:
         with open(args.summary, "w") as f:
             json.dump(summary, f, indent=1)
@@ -111,6 +118,8 @@ def cmd_build(args) -> int:
     )
     for e in report.errors:
         print("ERROR", e)
+    for n in report.notes:
+        print("NOTE", n)
     for k, v in summary["failed_sources"].items():
         print("FAILED", k, v)
     for k, v in summary["stale_sources"].items():
@@ -159,6 +168,26 @@ def cmd_refresh_commit(args) -> int:
     if out:
         with open(out, "a") as f:
             f.write(f"kind={kind}\nmessage={msg}\n")
+    return 0
+
+
+def cmd_reviews(args) -> int:
+    """Print what is due a check by hand. With --body, also write it to a file
+    for the issue; $GITHUB_OUTPUT gets needed=true|false."""
+    import os
+
+    from . import reviews
+
+    result = reviews.review(_today(args.today))
+    text = reviews.markdown(result)
+    print(text, end="")
+    if args.body:
+        with open(args.body, "w") as f:
+            f.write(text)
+    out = os.environ.get("GITHUB_OUTPUT")
+    if out:
+        with open(out, "a") as f:
+            f.write(f"needed={'true' if result.needed else 'false'}\n")
     return 0
 
 
@@ -219,6 +248,10 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--today")
     p.add_argument("--offline", action="store_true")
     p.set_defaults(fn=cmd_households)
+    p = sub.add_parser("reviews")
+    p.add_argument("--today", help="override today's date (YYYY-MM-DD)")
+    p.add_argument("--body", help="write the issue's text here (review-due workflow)")
+    p.set_defaults(fn=cmd_reviews)
     from .us.cli import register as register_us
 
     register_us(sub)

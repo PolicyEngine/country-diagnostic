@@ -1,6 +1,15 @@
 .figure-card-plot,
-.family-plot {
+.family-plot,
+.answer-scope {
   container: answer / inline-size;
+}
+
+/* A card that has these parts straight in its body */
+.answer-scope {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
 }
 
 /* The Households cards' shared parts (Answer.jsx): the answer, how it is
@@ -489,6 +498,7 @@ a.status-tag:focus-visible {
   }
 
   .money-rows-amounts {
+    flex-wrap: wrap;
     grid-row: 2;
     grid-column: 2 / -1;
   }

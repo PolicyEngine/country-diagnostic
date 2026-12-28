@@ -50,6 +50,8 @@ export default function TimeSeriesCard({
   rows,
   series,
   xKey = "period",
+  // The CSV's heading for the periods
+  periodLabel = "Period",
   xFormat = String,
   yFormat = (v) => String(v),
   valueFormat = yFormat,
@@ -101,7 +103,7 @@ export default function TimeSeriesCard({
       units,
       source: sourceText || undefined,
       licence,
-      columns: [{ key: xKey, label: "Period" }, ...visible.map((s) => ({ key: s.key, label: s.title ?? s.label, decimals: csvDecimals }))],
+      columns: [{ key: xKey, label: periodLabel }, ...visible.map((s) => ({ key: s.key, label: s.title ?? s.label, decimals: csvDecimals }))],
       rows,
       notes: csvNotes,
     });
@@ -166,7 +168,8 @@ export default function TimeSeriesCard({
   if (panels) {
     const heights = panels.map((_, i) => (narrow ? 150 : 180) + (i === panels.length - 1 ? 30 : 0));
     return (
-      <ChartCard {...common} download={{ filename: id, legendItems: legendAll, csv }}>
+      // html: every panel is in the image, not the first chart alone
+      <ChartCard {...common} download={{ filename: id, legendItems: legendAll, csv, html: true }}>
         <ChartRows height={heights.reduce((a, b) => a + b, 0)} legend={false} keyContent={chips}>
           <div className="ls-panels">
             {panels.map((p, i) => {

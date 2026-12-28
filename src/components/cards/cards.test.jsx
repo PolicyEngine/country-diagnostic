@@ -48,6 +48,30 @@ describe("series cards", () => {
     expect(screen.getByText("Coming soon")).toBeInTheDocument();
   });
 
+  it("words a level set in advance as is, and mentions no shaded average for a series without one", async () => {
+    const cap = {
+      id: "ofgem_cap",
+      label: "Energy price cap in full",
+      short_label: "Energy price cap",
+      unit: "gbp",
+      decimals: 0,
+      frequency: "Q",
+      notes: ["Use read from the file."],
+      observations: [
+        { period: "2026-Q4", value: 1723.36, label: "2026 OCT-DEC" },
+        { period: "2027-Q1", value: 2166.36, label: "2027 JAN-MAR" },
+      ],
+    };
+    const spec = { id: "cap", title: "Energy price cap", line: "x", series: ["ofgem_cap"], name: "The energy price cap for typical use", verb: "is", caveats: ["Not the total bill."] };
+    await show(<SeriesCard card={spec} />, { "series/ofgem_cap.json": cap });
+    expect(screen.getByText("The energy price cap for typical use is £2,166 in January to March 2027, up from £1,723.")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /About this chart/ }));
+    await settle();
+    expect(screen.getByText("Not the total bill.")).toBeInTheDocument();
+    expect(screen.getByText("Use read from the file.")).toBeInTheDocument();
+    expect(screen.queryByText(/The shaded years are/)).toBeNull();
+  });
+
   it("shows each group's latest rate", async () => {
     await show(<GroupsCard card={{ id: "hci", title: "Household Costs Indices", series: "hci_decile", line: "x" }} />);
     expect(screen.getByText("In July to September 2026, the 12-month rate ranged from 3.2% to 4.3% across groups.")).toBeInTheDocument();

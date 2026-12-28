@@ -1,6 +1,6 @@
 import { formatValue, usSpelling } from "./values";
 import { displayLabel } from "./displayLabels";
-import { formatPeriod, shortThrough } from "./periods";
+import { formatPeriod, observationLabel, shortThrough } from "./periods";
 
 /**
  * Overview's release calendar and lists: what comes next and what is new, worked
@@ -147,5 +147,5 @@ export function headlineReading(release, rowsById, featured = [], code = "uk") {
   if (!row) return null;
   const name = usSpelling(displayLabel(row), code);
   const value = formatValue(row.latest.value, row.unit, { decimals: row.decimals });
-  return { name, value: `${value}${/% of GDP/.test(row.label ?? "") && !/GDP/.test(value) ? " of GDP" : ""}`, since: since(row), period: row.latest.name ?? null, label: row.label };
+  return { name, value: `${value}${/% of GDP/.test(row.label ?? "") && !/GDP/.test(value) ? " of GDP" : ""}`, since: since(row), period: row.latest.window_offset != null ? observationLabel(row.latest) : row.latest.name ?? null, label: row.label };
 }

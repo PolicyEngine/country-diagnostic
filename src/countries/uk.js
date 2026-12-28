@@ -48,6 +48,16 @@ export const UK = {
     { label: "Terms and conditions", href: "https://policyengine.org/uk/terms" },
   ],
   licenceLine: "Contains public sector information licensed under the Open Government Licence v3.0.",
+  // Sources and methods: the UK page's own points
+  methods: {
+    shows: [
+      {
+        key: "floor",
+        lead: "A floor for interest rates",
+        text: "Bank Rate, gilt yields, and mortgage and savings rates are scored with a floor of 0.25 percentage points on their 2016-19 standard deviation: most barely moved in those years, so without it small moves would read as extreme.",
+      },
+    ],
+  },
   // Whether the page has dials and a heat map colour key in the overview
   hasDials: true,
   // The forecaster in the forecast vintages charts (utils/vintages.js)

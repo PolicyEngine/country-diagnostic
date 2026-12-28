@@ -19,6 +19,7 @@ import { cardSelection } from "./downloadContext";
 import { chartDownloads } from "./chartDownloads";
 import { CHART_COLOURS, TICK_STYLE } from "./chartTheme";
 import * as downloadFile from "./downloadFile";
+import { pngScale } from "./rasteriseSvg";
 
 const NOW = new Date("2026-10-27T12:00:00Z");
 
@@ -58,6 +59,16 @@ describe("a downloaded chart's frame", () => {
           <div class="control-bar"><div class="control-bar-options"><button><span class="control-bar-summary">Gini</span></button></div></div></div>
       </div>`;
     expect(cardSelection(document.getElementById("one"))).toBe("£ per household");
+  });
+
+  it("reads the pressed pill of a switch, not every pill", () => {
+    document.body.innerHTML = `
+      <div class="results-container"><div class="card"><div class="chart-download" id="one"></div>
+        <div class="control-bar">
+          <div role="group" aria-label="Measure"><button aria-pressed="false">Level</button><button aria-pressed="true">Growth</button></div>
+          <div role="group" aria-label="Outturn"><button aria-pressed="false">Latest estimate</button><button aria-pressed="true">As first published</button></div>
+        </div></div></div>`;
+    expect(cardSelection(document.getElementById("one"))).toBe("Growth · As first published");
   });
 });
 
@@ -132,6 +143,24 @@ describe("the framed image", () => {
   it("keeps the aspect ratio and caps the height of a tall plot", () => {
     expect(plotScale({ width: 500, height: 410 })).toBeCloseTo(1136 / 500);
     expect(plotScale({ width: 400, height: 800 }) * 800).toBeCloseTo(MAX_PLOT_HEIGHT);
+  });
+
+  it("draws a long table at its page size, not shrunk to the height cap", () => {
+    // US job openings as a table on a half-width card: five years of months, then all
+    expect(plotScale({ width: 506, height: 3495 })).toBe(1);
+    expect(plotScale({ width: 506, height: 13504 })).toBe(1);
+    // Wider than the frame: the frame's width still holds
+    expect(plotScale({ width: 2272, height: 9000 })).toBeCloseTo(0.5);
+    // Tall but readable (the US prices heat map): capped as before
+    expect(plotScale({ width: 1078, height: 1821 }) * 1821).toBeCloseTo(MAX_PLOT_HEIGHT);
+  });
+
+  it("keeps a PNG within what every browser's canvas holds", () => {
+    expect(pngScale(1200, 1177)).toBe(2);
+    const tall = pngScale(1200, 13700);
+    expect(tall).toBeGreaterThan(1);
+    expect(1200 * tall * 13700 * tall).toBeLessThanOrEqual(4096 * 4096 + 1);
+    expect(40000 * pngScale(200, 40000)).toBeLessThanOrEqual(16384);
   });
 
   it("embeds the page's Inter faces as data URLs, under next/font's name and as Inter", async () => {

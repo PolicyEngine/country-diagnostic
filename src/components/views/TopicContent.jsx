@@ -135,6 +135,9 @@ export default function TopicContent({ section, tab = null, files = null, latest
       <Placeholder key={spec.id} title={card.title} icon={spec.icon} line={card.line} />
     );
   };
+  // Each run of cards is a landmark, so two on a tab are told apart by number
+  const runs = cardRuns(cards);
+  const runName = (i) => `${section.label}: charts${runs.length > 1 ? `, part ${i + 1} of ${runs.length}` : ""}`;
   return (
     <div className="results-container">
       {section.heatMap?.length > 0 && (
@@ -144,13 +147,13 @@ export default function TopicContent({ section, tab = null, files = null, latest
           </TabDatesContext.Provider>
         </section>
       )}
-      {cardRuns(cards).map((run, i) =>
+      {runs.map((run, i) =>
         run.wide ? (
-          <section key={i} className="report-section charts-stack" aria-label={`${section.label}: charts`}>
+          <section key={i} className="report-section charts-stack" aria-label={runName(i)}>
             {run.cards.map(render)}
           </section>
         ) : (
-          <section key={i} className="report-section charts-grid" aria-label={`${section.label}: charts`}>
+          <section key={i} className="report-section charts-grid" aria-label={runName(i)}>
             {run.cards.map(render)}
           </section>
         ),

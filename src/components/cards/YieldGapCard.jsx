@@ -19,6 +19,7 @@ import { fillPeriods } from "../../utils/gaps";
 import { formatPeriod, periodOrdinal } from "../../utils/periods";
 import { formatValue } from "../../utils/values";
 import { dataThroughText } from "../../utils/headline";
+import { levelLabel } from "../../utils/displayLabels";
 import { NBER_RECESSIONS, NBER_SOURCE } from "../../config/nberRecessions";
 import "./cards.css";
 
@@ -105,7 +106,11 @@ export default function YieldGapCard({ card }) {
   const [policy, short, long] = card.series;
   const names = card.names ?? { short: "2-year", long: "10-year" };
   const loaded = useDataFiles(useMemo(() => card.series.map(FILES.series), [card.series]), PARSE.series);
-  const seriesList = card.series.map((id) => loaded.files[FILES.series(id)]).filter(Boolean);
+  // The card draws the rates themselves, where their files' labels name the heat map's change
+  const seriesList = card.series
+    .map((id) => loaded.files[FILES.series(id)])
+    .filter(Boolean)
+    .map((s) => ({ ...s, label: levelLabel(s) }));
   const all = useMemo(() => (seriesList.length === card.series.length ? gapRows(seriesList, { short, long }) : []), [seriesList, card.series.length, short, long]);
   if (loaded.status !== "ready" || !all.length) {
     return <CardState title={card.title} icon={card.icon} status={loaded.status} line={card.line} />;
@@ -173,7 +178,7 @@ export default function YieldGapCard({ card }) {
       summary={gapHeadline(all, names)}
       controls={controls}
       viewToggle={<ViewToggle value={view} onChange={setView} name={card.title} />}
-      download={{ filename: card.id, csv, legendItems: legendItems.map((i) => ({ label: i.label, color: i.colour, type: i.kind === "band" ? "rect" : "line", dash: i.dash })) }}
+      download={{ filename: card.id, csv, legendItems: legendItems.map((i) => ({ label: i.label, color: i.colour, type: i.kind === "band" ? "rect" : "line", dash: i.dash })), html: true }}
       dates={{ text: dataThroughText(seriesList), series: card.series }}
       info={{
         shows: card.line,

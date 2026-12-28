@@ -287,6 +287,78 @@ describe("the pandemic years on the scale", () => {
   });
 });
 
+describe("GDP growth against the outturn as first published", () => {
+  const gdpCard = { ...card, id: "growth-vintages-gdp", title: "GDP: past forecasts and what happened", variable: "gdp", measure: "GDP growth", levelVariable: "gdp_level", levelMeasure: "real GDP" };
+  const gdp = publicFile("vintages/gdp.json");
+  const withFirst = { "vintages/gdp.json": gdp, "series/gdp_level.json": publicFile("series/gdp_level.json") };
+  const show = async (overrides = withFirst) => {
+    serveFixtures(overrides);
+    render(<ForecastVintagesChart card={gdpCard} />);
+    await settle();
+  };
+  const press = async (name) => {
+    fireEvent.click(screen.getByRole("button", { name }));
+    await settle();
+  };
+  const firstOf = (year) => gdp.outturn_first_release.find((o) => o.period === year).value;
+
+  it("offers the choice on growth, on the latest estimate, and never on the level", async () => {
+    await show();
+    expect(screen.queryByRole("group", { name: "Outturn" })).toBeNull();
+    await press("Growth");
+    const group = screen.getByRole("group", { name: "Outturn" });
+    expect(within(group).getAllByRole("button").map((b) => [b.textContent, b.getAttribute("aria-pressed")])).toEqual([["Latest estimate", "true"], ["As first published", "false"]]);
+    expect(screen.getByText(/^OBR forecasts of next year's GDP growth have been off by \d\.\d points on average since 2010\.$/)).toBeInTheDocument();
+    await press("As first published");
+    await press("Level");
+    expect(screen.queryByRole("group", { name: "Outturn" })).toBeNull();
+    expect(screen.getByText(/real GDP level have been off by \d\.\d% on average since 2010\.$/)).toBeInTheDocument();
+    expect(screen.queryByText("Outturn, as first published")).toBeNull();
+  });
+
+  it("offers no choice where the file has no first published figures", async () => {
+    const { outturn_first_release: _list, outturn_first_release_note: _note, ...without } = gdp;
+    await show({ ...withFirst, "vintages/gdp.json": without });
+    await press("Growth");
+    expect(screen.queryByRole("group", { name: "Outturn" })).toBeNull();
+  });
+
+  it("moves the headline, legend, year so far, table and notes together", async () => {
+    await show();
+    await press("Growth");
+    expect(document.querySelectorAll("circle.vintages-so-far")).toHaveLength(1);
+    await press("As first published");
+    // The average is worked out here from the file, not by the page's code
+    const actual = new Map(gdp.outturn_first_release.map((o) => [o.period, o.value]));
+    const gaps = gdp.vintages.flatMap((v) => {
+      const year = String(Number(v.id.slice(0, 4)) + 1);
+      const forecast = v.values.find((p) => p.period === year)?.value;
+      return v.id < "2010-06" || ["2020", "2021"].includes(year) || forecast == null || !actual.has(year) ? [] : [Math.abs(forecast - actual.get(year))];
+    });
+    const mean = (gaps.reduce((a, b) => a + b, 0) / gaps.length).toFixed(1);
+    expect(screen.getByText(`OBR forecasts of next year's GDP growth have been off by ${mean} points on average since 2010, against the figures first published.`)).toBeInTheDocument();
+    expect(within(document.querySelector(".chart-legend .legend-box")).getByText("Outturn, as first published")).toBeInTheDocument();
+    expect(document.querySelectorAll("circle.vintages-so-far")).toHaveLength(0);
+    await openAbout();
+    expect(screen.getByText(new RegExp(`between each of the ${gaps.length} OBR forecasts since June 2010 for the next calendar year and the figure first published for that year, leaving out 2020 and 2021`))).toBeInTheDocument();
+    expect(screen.getByText(new RegExp(`^The first published figures run to ${gdp.outturn_first_release.at(-1).period}\\.`))).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /real-time database for UK GDP/ })).toBeInTheDocument();
+    expect(document.body.textContent).not.toMatch(/today's estimate/);
+    fireEvent.click(screen.getByRole("radio", { name: /table/i }));
+    await settle();
+    const cells = () => {
+      const heads = within(screen.getByRole("table")).getAllByRole("columnheader").map((h) => h.textContent).slice(1);
+      const row = screen.getByRole("rowheader", { name: /^Outturn/ }).closest("tr");
+      return Object.fromEntries(within(row).getAllByRole("cell").map((c, i) => [heads[i], c.textContent]));
+    };
+    expect(cells()["2012"]).toBe(`${firstOf("2012").toFixed(1)}%`);
+    expect(cells()["2026"]).toBe("—");
+    await press("Latest estimate");
+    expect(cells()["2012"]).toBe(`${gdp.outturn.find((o) => o.period === "2012").value.toFixed(1)}%`);
+    expect(cells()["2026"]).toMatch(/so far$/);
+  });
+});
+
 describe("the borrowing chart's axes", () => {
   const psnb = readVintages(publicFile("vintages/psnb.json"));
   const shown = vintagesInRange(psnb.vintages, "since2010");

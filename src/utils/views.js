@@ -11,7 +11,9 @@
  *   (TopicContent CARD_KINDS); the rest of the card is that component's spec:
  *   - series: series [ids] (the first is the headline's), name (the
  *     headline's subject), transform (one name, or { id: name }), target
- *     { value, label }, extra [ids] (a second view, e.g. approvals);
+ *     { value, label }, extra [ids] (a second view, e.g. approvals), verb
+ *     (the headline's, "is" for a level set in advance), caveats [more
+ *     lines for "About this chart"];
  *   - groups: series (one id whose file has a `breakdown`, or a list of ids);
  *   - hci_groups: no series; reads hci_groups.json;
  *   - vintages: variable (vintages/<variable>.json), measure (in the headline);
@@ -42,6 +44,22 @@ export const VIEWS = [
       { title: "Inflation in food, energy, services and goods", icon: "cart", line: "Food, energy, services and goods.", kind: "series", series: ["cpi_food", "cpi_energy", "cpi_services", "cpi_goods"], name: "Food price inflation", subtitle: "Each component's own 12-month rate, not its contribution to the headline rate." },
       { title: "Inflation by household group (Household Costs Indices)", icon: "users", line: "By income decile, tenure, retirement and children, latest period.", kind: "hci_groups", subtitle: "12-month rates, latest period; the latest figures are provisional. The HCIs include mortgage interest, which CPI leaves out." },
       { title: "CPI inflation: past forecasts and what happened", icon: "telescope", line: "Each OBR forecast against the outturn.", kind: "vintages", variable: "cpi", measure: "CPI inflation" },
+      {
+        title: "Energy price cap for a typical home",
+        icon: "bolt",
+        line: "Ofgem's price cap in £ a year for a home in Great Britain that pays by Direct Debit, with today's typical use of gas and electricity, VAT included.",
+        kind: "series",
+        series: ["ofgem_cap"],
+        name: "The energy price cap for typical use",
+        verb: "is",
+        subtitle: "The cap limits unit rates and standing charges, not the total bill: a home that uses more pays more.",
+        caveats: [
+          "Ofgem works out every period at the same typical use, so most earlier values are lower than the figures announced at the time, which assumed more use.",
+          "The cap began in January 2019. It was set for 6 months at a time from April 2019 and for 3 months from October 2022; each level is shown in every quarter it covers.",
+          "From October 2022 to June 2023 the government's Energy Price Guarantee held rates below the cap, so households paid less than the level shown.",
+          "Values from April 2024 include the levelisation allowance, which evens out standing charges between Direct Debit and prepayment. From October 2026 the government has temporarily removed VAT from household electricity (gas still carries 5%), so values from then are not directly comparable with earlier ones.",
+        ],
+      },
     ],
   },
   {
@@ -52,7 +70,7 @@ export const VIEWS = [
     cards: [
       { title: "Unemployment and inactivity rates", icon: "user", line: "Labour Force Survey, 3-month averages.", kind: "series", series: ["unemp_rate", "inact_rate"], name: "The unemployment rate", subtitle: "Labour Force Survey, 3-month windows. ONS has flagged the survey's low response rates." },
       { title: "Vacancies per unemployed person", icon: "userPlus", line: "How tight the labour market is.", kind: "series", series: ["v_u"], name: "Vacancies per unemployed person", subtitle: "Vacancies over unemployed people for the same 3-month window." },
-      { title: "Payrolled employees, change on a year earlier", icon: "users", line: "Change on a year earlier, from HMRC's PAYE records.", kind: "series", series: ["payrolled"], name: "The number of payrolled employees", transform: "pct_change_12m", subtitle: "Change on a year earlier. The latest month is an early estimate and is often revised." },
+      { title: "Payrolled employees, change on a year earlier", icon: "users", line: "Change on a year earlier, from HMRC's PAYE records.", kind: "series", series: ["payrolled"], name: "Growth in payrolled employees", transform: "pct_change_12m", subtitle: "Change on a year earlier. The latest month is an early estimate and is often revised." },
       { title: "Unemployment: past forecasts and what happened", icon: "telescope", line: "Each OBR forecast against the outturn.", kind: "vintages", variable: "unemployment", measure: "the unemployment rate" },
     ],
   },
@@ -64,7 +82,7 @@ export const VIEWS = [
     cards: [
       { title: "Pay growth before and after inflation", icon: "banknote", line: "Average weekly earnings, before and after inflation.", kind: "series", series: ["awe_regular", "real_regular", "awe_total", "real_total"], name: "Regular pay growth", subtitle: "3-month averages on a year earlier. Real pay is deflated by CPIH." },
       { title: "Pay growth in the public and private sectors", icon: "building", line: "Regular pay growth in each sector.", kind: "series", series: ["awe_private", "awe_public"], name: "Private sector regular pay growth", subtitle: "3-month averages on a year earlier, before inflation." },
-      { title: "Household income and saving", icon: "piggy", line: "Real household disposable income per head and the saving ratio.", kind: "series", series: ["rhdi_ph", "saving_ratio"], name: "Real household disposable income per head", transform: { rhdi_ph: "pct_change_4q" }, subtitle: "Quarterly. Income per head on a year earlier; the saving ratio as a share of income." },
+      { title: "Household income and saving", icon: "piggy", line: "Real household disposable income per head and the saving ratio.", kind: "series", series: ["rhdi_ph", "saving_ratio"], name: "Growth in real household disposable income per head", transform: { rhdi_ph: "pct_change_4q" }, subtitle: "Quarterly. Income per head on a year earlier; the saving ratio as a share of income." },
     ],
   },
   {
@@ -73,8 +91,8 @@ export const VIEWS = [
     icon: "trend",
     heatMap: ["Output", "Spending", "Business"],
     cards: [
-      { title: "GDP growth by sector", icon: "trend", line: "3 months on the previous 3 months, with services, production and construction.", kind: "series", series: ["gdp_3m3m", "services", "production", "construction"], name: "GDP", transform: { services: "pct_change_3m_on_3m", production: "pct_change_3m_on_3m", construction: "pct_change_3m_on_3m" }, subtitle: "Gross value added, 3 months on the previous 3 months. Monthly estimates are revised." },
-      { title: "Growth in retail sales and household spending", icon: "cart", line: "Volumes, change on a year earlier.", kind: "series", series: ["retail", "hh_consumption"], name: "Retail sales volume growth", transform: { retail: "pct_change_3m_on_3m", hh_consumption: "pct_change_4q" }, subtitle: "Retail sales: 3 months on the previous 3. Consumption: quarter on the same quarter a year earlier." },
+      { title: "GDP growth by sector", icon: "trend", line: "3 months on the previous 3 months, with services, production and construction.", kind: "series", series: ["gdp_3m3m", "services", "production", "construction"], name: "GDP growth", transform: { services: "pct_change_3m_on_3m", production: "pct_change_3m_on_3m", construction: "pct_change_3m_on_3m" }, subtitle: "Gross value added, 3 months on the previous 3 months. Monthly estimates are revised." },
+      { title: "Growth in retail sales and household spending", icon: "cart", line: "Volumes: retail sales over 3 months on the previous 3, household spending on a year earlier.", kind: "series", series: ["retail", "hh_consumption"], name: "Retail sales volume growth", transform: { retail: "pct_change_3m_on_3m", hh_consumption: "pct_change_4q" }, subtitle: "Retail sales: 3 months on the previous 3. Consumption: quarter on the same quarter a year earlier." },
       { title: "GDP: past forecasts and what happened", icon: "telescope", line: "Each OBR forecast against the outturn.", kind: "vintages", variable: "gdp", measure: "GDP growth", levelVariable: "gdp_level", levelMeasure: "real GDP" },
     ],
   },
@@ -129,7 +147,7 @@ export const VIEWS = [
         cards: [
           { title: "April's benefit rise", icon: "handHeart", line: "The CPI rate that sets most benefits' April rise.", kind: "uprating_now" },
           { title: "Benefit rises each April and the CPI behind them", icon: "bars", line: "Each year from 2012.", kind: "uprating_history" },
-          { title: "An example family's benefits and net income", icon: "usersRound", line: "Universal Credit, Child Benefit and net income this year and next, from PolicyEngine UK.", kind: "example_family" },
+          { title: "Example households: benefits and net income", icon: "usersRound", line: "What example households in Leeds receive and pay this year and next, from PolicyEngine UK.", kind: "example_family" },
         ],
       },
       {
