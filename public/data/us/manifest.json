@@ -585,6 +585,17 @@
    "in_downloads": true
   },
   {
+   "id": "atl_wgt",
+   "label": "Median wage growth of the same people over 12 months, not adjusted for inflation (Atlanta Fed Wage Growth Tracker, unweighted, 3-month average)",
+   "publisher": "Federal Reserve Bank of Atlanta",
+   "last_release": null,
+   "next_release": null,
+   "data_through": "2026-11",
+   "status": "ok",
+   "error": null,
+   "in_downloads": false
+  },
+  {
    "id": "real_ahe",
    "label": "Real average hourly earnings, all private employees (1982-84 dollars), 12-month change",
    "publisher": "BLS",
@@ -729,7 +740,7 @@
   },
   {
    "id": "retail_sales",
-   "label": "Retail and food services sales (advance, seasonally adjusted), 3 months on the previous 3 months",
+   "label": "Retail and food services sales in nominal dollars (advance, seasonally adjusted), 3 months on the previous 3 months",
    "publisher": "Census Bureau",
    "last_release": null,
    "next_release": null,
@@ -905,7 +916,7 @@
   },
   {
    "id": "customs_12m",
-   "label": "Customs duties over the last 12 months, change on a year earlier",
+   "label": "Customs duties over the last 12 months",
    "publisher": "PolicyEngine from Treasury (MTS)",
    "last_release": "2026-12-10",
    "next_release": "2027-01-13",
@@ -916,10 +927,10 @@
   },
   {
    "id": "fed_funds",
-   "label": "Effective federal funds rate (monthly average), change on a year earlier",
+   "label": "Effective federal funds rate (monthly average)",
    "publisher": "Federal Reserve Board",
-   "last_release": "2026-12-09",
-   "next_release": "2027-01-27",
+   "last_release": null,
+   "next_release": null,
    "data_through": "2026-11",
    "status": "ok",
    "error": null,
@@ -949,7 +960,7 @@
   },
   {
    "id": "tsy_2y",
-   "label": "2-year Treasury yield (constant maturity, monthly average), change on a year earlier",
+   "label": "2-year Treasury yield (constant maturity, monthly average)",
    "publisher": "Federal Reserve Board",
    "last_release": null,
    "next_release": null,
@@ -960,7 +971,7 @@
   },
   {
    "id": "tsy_10y",
-   "label": "10-year Treasury yield (constant maturity, monthly average), change on a year earlier",
+   "label": "10-year Treasury yield (constant maturity, monthly average)",
    "publisher": "Federal Reserve Board",
    "last_release": null,
    "next_release": null,
@@ -2382,7 +2393,7 @@
    "label": "New orders for durable goods (seasonally adjusted), 3 months on the previous 3 months",
    "publisher": "Census Bureau",
    "last_release": null,
-   "next_release": null,
+   "next_release": "2027-01-27",
    "data_through": "2026-11",
    "status": "ok",
    "error": null,
@@ -2393,7 +2404,7 @@
    "label": "New orders for nondefense capital goods excluding aircraft ('core capital goods', seasonally adjusted), 3 months on the previous 3 months",
    "publisher": "Census Bureau",
    "last_release": null,
-   "next_release": null,
+   "next_release": "2027-01-27",
    "data_through": "2026-11",
    "status": "ok",
    "error": null,
@@ -2404,7 +2415,7 @@
    "label": "Shipments of nondefense capital goods excluding aircraft (seasonally adjusted), 3 months on the previous 3 months",
    "publisher": "Census Bureau",
    "last_release": null,
-   "next_release": null,
+   "next_release": "2027-01-27",
    "data_through": "2026-11",
    "status": "ok",
    "error": null,
@@ -2555,7 +2566,7 @@
   },
   {
    "id": "tsy_3m",
-   "label": "3-month Treasury yield (constant maturity, monthly average), change on a year earlier",
+   "label": "3-month Treasury yield (constant maturity, monthly average)",
    "publisher": "Federal Reserve Board",
    "last_release": null,
    "next_release": null,
@@ -2566,7 +2577,7 @@
   },
   {
    "id": "real_10y",
-   "label": "10-year TIPS yield (inflation-indexed, constant maturity, monthly average), change on a year earlier",
+   "label": "10-year TIPS yield (inflation-indexed, constant maturity, monthly average)",
    "publisher": "Federal Reserve Board",
    "last_release": null,
    "next_release": null,
@@ -2682,10 +2693,6 @@
    "reason": "UNVERIFIED in the plan: BLS research file; v1.1"
   },
   {
-   "plan_id": "atl_wgt",
-   "reason": "UNVERIFIED in the plan: Atlanta Fed file paths return 404; v1.1"
-  },
-  {
    "plan_id": "gdpnow",
    "reason": "UNVERIFIED in the plan: Atlanta Fed workbook path to resolve; a model nowcast, not an outturn; v1.1"
   },
@@ -2707,31 +2714,31 @@
   },
   {
    "plan_id": "umich_1y",
-   "reason": "Licence: the University of Michigan's data agreement (data.sca.isr.umich.edu/agreement.php) needs a licence to show its data on a website or dashboard"
+   "reason": "Licence: the University of Michigan's data agreement (data.sca.isr.umich.edu/agreement.php) needs a licence to redistribute its data on a platform or dashboard"
   },
   {
    "plan_id": "umich_5y",
-   "reason": "Licence: the University of Michigan's data agreement (data.sca.isr.umich.edu/agreement.php) needs a licence to show its data on a website or dashboard"
+   "reason": "Licence: the University of Michigan's data agreement (data.sca.isr.umich.edu/agreement.php) needs a licence to redistribute its data on a platform or dashboard"
   },
   {
    "plan_id": "umich_sentiment",
-   "reason": "Licence: the University of Michigan's data agreement (data.sca.isr.umich.edu/agreement.php) needs a licence to show its data on a website or dashboard"
+   "reason": "Licence: the University of Michigan's data agreement (data.sca.isr.umich.edu/agreement.php) needs a licence to redistribute its data on a platform or dashboard"
   },
   {
    "plan_id": "umich_current",
-   "reason": "Licence: the University of Michigan's data agreement (data.sca.isr.umich.edu/agreement.php) needs a licence to show its data on a website or dashboard"
+   "reason": "Licence: the University of Michigan's data agreement (data.sca.isr.umich.edu/agreement.php) needs a licence to redistribute its data on a platform or dashboard"
   },
   {
    "plan_id": "umich_expectations",
-   "reason": "Licence: the University of Michigan's data agreement (data.sca.isr.umich.edu/agreement.php) needs a licence to show its data on a website or dashboard"
+   "reason": "Licence: the University of Michigan's data agreement (data.sca.isr.umich.edu/agreement.php) needs a licence to redistribute its data on a platform or dashboard"
   },
   {
    "plan_id": "mort_30y",
-   "reason": "Licence: Freddie Mac's site terms (freddiemac.com/terms) do not allow its data to be republished, or collected automatically, without written consent"
+   "reason": "Licence: Freddie Mac's site terms (freddiemac.com/terms) bar automated collection, and republishing without written consent unless otherwise noted; its survey page (freddiemac.com/pmms) allows use with attribution"
   },
   {
    "plan_id": "mort_15y",
-   "reason": "Licence: Freddie Mac's site terms (freddiemac.com/terms) do not allow its data to be republished, or collected automatically, without written consent"
+   "reason": "Licence: Freddie Mac's site terms (freddiemac.com/terms) bar automated collection, and republishing without written consent unless otherwise noted; its survey page (freddiemac.com/pmms) allows use with attribution"
   },
   {
    "plan_id": "fpg",
@@ -2792,9 +2799,9 @@
   "date": "2027-01-05",
   "time": "10:00"
  },
- "content_hash": "sha256:6088ca4ab715fab7a2363ecdb2f09810116f70ab5d0379ef5528fdf233ee5371",
- "updated": "2026-12-26T05:19:25Z",
- "checked": "2026-12-27T11:44:20Z",
+ "content_hash": "sha256:c20833cd228c8be182a6dd3add8d9b3b4b9708a10ded6a07aa8709ec02df0969",
+ "updated": "2026-12-28T14:59:27Z",
+ "checked": "2026-12-28T14:59:27Z",
  "public_finances": {
   "sources": [
    {

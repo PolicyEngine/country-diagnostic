@@ -1,7 +1,7 @@
 {
- "today": "2026-12-27",
- "from": "2026-12-06",
- "to": "2027-02-10",
+ "today": "2026-12-28",
+ "from": "2026-12-07",
+ "to": "2027-02-11",
  "timezone": "America/New_York",
  "source_status": {
   "bls": "ok",
@@ -100,8 +100,7 @@
    ],
    "series": [
     "fed_target_lower",
-    "fed_target_upper",
-    "fed_funds"
+    "fed_target_upper"
    ],
    "provisional": false,
    "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
@@ -687,6 +686,28 @@
   },
   {
    "date": "2027-01-27",
+   "time": "08:30",
+   "label": "Durable goods orders",
+   "title": "Advance Report on Durable Goods--Manufacturers' Shipments, Inventories, and Orders: December 2026",
+   "publisher": "Census Bureau",
+   "tabs": [
+    "growth"
+   ],
+   "series": [
+    "durable_orders",
+    "core_capex_orders",
+    "core_capex_shipments"
+   ],
+   "provisional": false,
+   "source": "https://www.census.gov/economic-indicators/calendar-listview.html",
+   "id": "census-bureau-durable-goods-orders-2027-01-27",
+   "alert_after_hours": 24,
+   "status": "upcoming",
+   "reflected_at": null,
+   "reflected_by": null
+  },
+  {
+   "date": "2027-01-27",
    "time": "10:00",
    "label": "New home sales",
    "title": "New Residential Sales: December 2026",
@@ -716,8 +737,7 @@
    ],
    "series": [
     "fed_target_lower",
-    "fed_target_upper",
-    "fed_funds"
+    "fed_target_upper"
    ],
    "provisional": false,
    "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
@@ -1019,8 +1039,73 @@
    "status": "upcoming",
    "reflected_at": null,
    "reflected_by": null
+  },
+  {
+   "date": "2027-02-11",
+   "time": "08:30",
+   "label": "Consumer Price Index",
+   "title": "Consumer Price Index: January 2027",
+   "publisher": "BLS",
+   "tabs": [
+    "prices",
+    "households"
+   ],
+   "series": [
+    "cpi",
+    "cpi_sa",
+    "core_cpi",
+    "cpi_services_less_energy",
+    "cpi_core_goods",
+    "cpi_shelter",
+    "cpi_food_home",
+    "cpi_food_away",
+    "cpi_energy",
+    "cpi_gasoline",
+    "cpi_electricity",
+    "cpi_rent",
+    "cpi_medical",
+    "cpi_used_cars",
+    "cpi_w",
+    "c_cpi_u",
+    "cpi_northeast",
+    "cpi_midwest",
+    "cpi_south",
+    "cpi_west",
+    "cpi_ex_shelter",
+    "cpi_oer",
+    "cpi_food",
+    "cpi_services",
+    "cpi_services_ex_rent"
+   ],
+   "provisional": false,
+   "source": "https://www.bls.gov/schedule/news_release/cpi.htm",
+   "id": "bls-consumer-price-index-2027-02-11",
+   "alert_after_hours": 24,
+   "status": "upcoming",
+   "reflected_at": null,
+   "reflected_by": null
+  },
+  {
+   "date": "2027-02-11",
+   "time": "08:30",
+   "label": "Real Earnings",
+   "title": "Real Earnings: January 2027",
+   "publisher": "BLS",
+   "tabs": [
+    "pay"
+   ],
+   "series": [
+    "real_ahe"
+   ],
+   "provisional": false,
+   "source": "https://www.bls.gov/schedule/news_release/realer.htm",
+   "id": "bls-real-earnings-2027-02-11",
+   "alert_after_hours": 24,
+   "status": "upcoming",
+   "reflected_at": null,
+   "reflected_by": null
   }
  ],
- "content_hash": "sha256:cfaea043536f1e87c62aed931778fcd57bd14e5a9e1b06186e792931471917e8",
- "generated_at": "2026-12-27T11:44:20Z"
+ "content_hash": "sha256:9a00ed05d3fa2313003e21379b4cda388995ca7dacc548a8c33b007bfaa0f2ac",
+ "generated_at": "2026-12-28T11:44:37Z"
 }
