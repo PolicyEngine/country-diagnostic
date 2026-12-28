@@ -7,7 +7,7 @@
 #   downloads: false    left out of the all-data downloads (publisher terms not read)
 #   requires_key: NAME  skipped cleanly when the environment variable is not set (retail_sales)
 # source.kind: bls | bea | bea_breadth | fed | fred | regional | nyfed_effr | sce | fhfa |
-#              census_bfs | census_api | umich | pmms | mts1 | mts9 | mspd | derived
+#              census_bfs | census_api | mts1 | mts9 | mspd | derived
 #   importance: 1 | 2 | 3       heat-map row: headline, supporting, detail (default 1)
 #   calendar_release: LABEL     adds the series to that release in us/calendar.py
 # Two more source kinds: census_m3 (Census M3 bulk files) and dol_claims (weekly claims report).
