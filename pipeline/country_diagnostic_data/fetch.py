@@ -30,6 +30,10 @@ class Fetched:
     extra: dict = field(default_factory=dict)
 
 
+# Not a registry series: GDP growth as first published, for vintages/gdp.json
+GDP_FIRST_RELEASE = "gdp_first_release"
+
+
 def _fail(error: Exception) -> Fetched:
     return Fetched(status="failed", error=f"{type(error).__name__}: {error}")
 
@@ -65,6 +69,18 @@ def fetch_all(
             )
 
         guarded([s.id], one)
+
+    if only is None or GDP_FIRST_RELEASE in only:
+
+        def run_first_release():
+            from .sources import ons_realtime
+
+            rows, release, url = ons_realtime.fetch_first_annual_growth(fetcher)
+            out[GDP_FIRST_RELEASE] = Fetched(
+                observations=rows, release=release, source_file=url
+            )
+
+        guarded([GDP_FIRST_RELEASE], run_first_release)
 
     # Bank of England IADB: one call for every code
     iadb = by_kind.get("boe_iadb", [])

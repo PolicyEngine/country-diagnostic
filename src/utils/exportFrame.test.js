@@ -60,6 +60,16 @@ describe("a downloaded chart's frame", () => {
       </div>`;
     expect(cardSelection(document.getElementById("one"))).toBe("£ per household");
   });
+
+  it("reads the pressed pill of a switch, not every pill", () => {
+    document.body.innerHTML = `
+      <div class="results-container"><div class="card"><div class="chart-download" id="one"></div>
+        <div class="control-bar">
+          <div role="group" aria-label="Measure"><button aria-pressed="false">Level</button><button aria-pressed="true">Growth</button></div>
+          <div role="group" aria-label="Outturn"><button aria-pressed="false">Latest estimate</button><button aria-pressed="true">As first published</button></div>
+        </div></div></div>`;
+    expect(cardSelection(document.getElementById("one"))).toBe("Growth · As first published");
+  });
 });
 
 describe("the CSV's frame lines", () => {

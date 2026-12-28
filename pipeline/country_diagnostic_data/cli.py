@@ -69,7 +69,7 @@ def cmd_build_us(args) -> int:
 def cmd_build(args) -> int:
     if getattr(args, "country", "uk") == "us":
         return cmd_build_us(args)
-    from .build import build_all, read_json
+    from .build import FIRST_RELEASE_NAME, build_all, read_json
     from .calendar import build_calendar
     from .fetch import add_first_published, fetch_all
     from .us.cli import not_updated
@@ -105,6 +105,11 @@ def cmd_build(args) -> int:
         "stale_sources": not_updated(r, report.statuses, calendar),
         "notes": report.notes,
     }
+    # not a registry series, so its problems come as notes
+    for note in report.notes:
+        name, _, why = note.partition(": ")
+        if name == FIRST_RELEASE_NAME:
+            summary["stale_sources"][name] = why
     if args.summary:
         with open(args.summary, "w") as f:
             json.dump(summary, f, indent=1)
@@ -113,6 +118,8 @@ def cmd_build(args) -> int:
     )
     for e in report.errors:
         print("ERROR", e)
+    for n in report.notes:
+        print("NOTE", n)
     for k, v in summary["failed_sources"].items():
         print("FAILED", k, v)
     for k, v in summary["stale_sources"].items():
