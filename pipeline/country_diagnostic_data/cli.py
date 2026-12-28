@@ -71,6 +71,7 @@ def cmd_build(args) -> int:
     from .build import build_all, read_json
     from .calendar import build_calendar
     from .fetch import add_first_published, fetch_all
+    from .us.cli import not_updated
 
     r = reg.load()
     today = _today(args.today)
@@ -98,9 +99,9 @@ def cmd_build(args) -> int:
         "failed_sources": {
             k: v["error"] for k, v in report.statuses.items() if v["status"] == "failed"
         },
-        "stale_sources": {
-            k: v["error"] for k, v in report.statuses.items() if v["status"] == "stale"
-        },
+        # everything the dashboard still shows from an earlier run, failed
+        # fetches included: refresh-data.yml opens an issue for these
+        "stale_sources": not_updated(r, report.statuses, calendar),
         "notes": report.notes,
     }
     if args.summary:

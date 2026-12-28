@@ -315,3 +315,46 @@ def test_late_release_fails_stale_data_only_under_strict(monkeypatch, tmp_path, 
     out = json.loads(report.read_text())
     assert out["awaiting_releases"] == [] and len(out["warnings"]) == 1
     assert "::warning title=stale-data::" in capsys.readouterr().out
+
+
+def test_failed_uk_sources_are_reported_on_the_first_run(monkeypatch, tmp_path):
+    # refresh-data.yml opens an issue for the summary's stale_sources
+    from types import SimpleNamespace
+
+    from country_diagnostic_data import build, cli, fetch
+
+    registry = reg.load()
+    one, two = (s.id for s in registry.series[:2])
+    ok = {"status": "ok", "error": None}
+    statuses = {s.id: ok for s in registry.series}
+    report = SimpleNamespace(
+        statuses=statuses,
+        changed=[],
+        errors=[],
+        flags=[],
+        new_observations={},
+        notes=[],
+    )
+    cal = {"ons_status": "ok", "govuk_status": "ok"}
+    monkeypatch.setattr(fetch, "fetch_all", lambda *a, **k: {})
+    monkeypatch.setattr(fetch, "add_first_published", lambda *a, **k: None)
+    monkeypatch.setattr(calendar, "build_calendar", lambda *a, **k: cal)
+    monkeypatch.setattr(build, "build_all", lambda *a, **k: report)
+    out = tmp_path / "summary.json"
+    args = SimpleNamespace(
+        country="uk", today="2026-12-27", max_age=0, offline=True, summary=str(out)
+    )
+
+    def stale():
+        assert cli.cmd_build(args) == 0  # a failed source never blocks the update
+        return json.loads(out.read_text())["stale_sources"]
+
+    assert stale() == {}
+    statuses[one] = {"status": "failed", "error": "HTTP 503"}
+    statuses[two] = {"status": "stale", "error": "no new observation"}
+    cal["govuk_status"] = "failed: timed out"
+    assert stale() == {
+        one: "HTTP 503",
+        two: "no new observation",
+        "release calendar: GOV.UK": "failed: timed out",
+    }
