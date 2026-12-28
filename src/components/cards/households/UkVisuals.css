@@ -596,6 +596,9 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  /* 24px to tap, in the room of the 21px line */
+  min-height: 24px;
+  margin-block: -1.5px;
   font-size: var(--fs-small);
   font-weight: 600;
   color: var(--pe-teal-700);

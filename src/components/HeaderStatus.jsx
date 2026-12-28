@@ -214,7 +214,7 @@ function StatusInfo({ when, newest, next, stale }) {
 
 // The two all-data files: [format, label, detail]
 export const ALL_DATA_FORMATS = [
-  ["excel", "Excel workbook", "Every series, one sheet each (.xlsx)"],
+  ["excel", "Excel workbook", "Every series on one sheet (.xlsx)"],
   ["csv", "CSV files", "Every series as CSV, zipped (.zip)"],
 ];
 

@@ -1,6 +1,6 @@
 import { UK } from "../../countries/uk";
 import { CalendarDays, ChartLine, History, House, Landmark, LayoutGrid, PanelsTopLeft, Percent, Diff as PlusMinus, Scale, TrendingUp } from "lucide-react";
-import useDataFile from "../../hooks/useDataFile";
+import { useManifest } from "../../hooks/useManifest";
 import { Points } from "./MethodsParts";
 
 /**
@@ -8,15 +8,13 @@ import { Points } from "./MethodsParts";
  * them for the US): how CBO's files are read, and the credits.
  */
 
-const parseJson = (text) => JSON.parse(text);
-
 const CREDIT_URL = "https://cbo-baseline-tracker.vercel.app";
 
-/** A repo and commit as a link to that commit's tree. */
+/** A repo and commit as a link to that commit's tree, or to the repo when the commit is not known. */
 function CommitLink({ repo, commit }) {
   if (!repo) return null;
   return (
-    <a href={`https://github.com/${repo}/tree/${commit}`} target="_blank" rel="noopener noreferrer">
+    <a href={`https://github.com/${repo}${commit ? `/tree/${commit}` : ""}`} target="_blank" rel="noopener noreferrer">
       {repo}
       {commit ? ` at ${String(commit).slice(0, 12)}` : ""}
     </a>
@@ -26,7 +24,7 @@ function CommitLink({ repo, commit }) {
 /** CBO's projections: which repo each chart reads, and how its figures are read. */
 export function UsCboSection() {
   // The Public finances build's block of the shared US manifest
-  const manifest = useDataFile("manifest.json", parseJson).rows?.public_finances;
+  const manifest = useManifest()?.public_finances;
   const sources = Object.fromEntries((manifest?.sources ?? []).map((s) => [s.id, s]));
   return (
     <Points

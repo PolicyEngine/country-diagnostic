@@ -87,6 +87,28 @@ export function readSeries(json) {
 }
 
 /**
+ * A value's distance from its row's average in SD, unrounded. The file's z
+ * is this rounded to two decimals, and rounding that again to one for the
+ * page can print 1.3 for a 1.249 the dial and the history print as 1.2.
+ * The file's own z where it has none (not compared) or where its value and
+ * baseline do not give it.
+ */
+function fullZ(value, z, baseline) {
+  const fileZ = num(z);
+  if (fileZ == null || value == null || baseline?.mean == null) return fileZ;
+  const sd = Math.max(Number(baseline.sd) || 0, Number(baseline.sd_floor) || 0);
+  if (!(sd > 0)) return fileZ;
+  const exact = (value - Number(baseline.mean)) / sd;
+  return Math.abs(exact - fileZ) < 0.01 ? exact : fileZ;
+}
+
+/** A heat map row whose latest value and cells carry their unrounded distances. */
+const withFullZ = (row) => {
+  const full = (c) => ({ ...c, z: fullZ(num(c.value), c.z, row.baseline) });
+  return { ...row, latest: row.latest ? full(row.latest) : row.latest, cells: asArray(row.cells).map(full) };
+};
+
+/**
  * A heat map file (plan.yaml schemas.heatmap): tab, baseline {start, end},
  * columns ["2025-11", …], groups [{id, label, rows [{series, label, unit,
  * transform, period_convention?, decimals?, latest {period, value, z,
@@ -121,7 +143,7 @@ export function readHeatmap(json) {
         label: g.label ?? g.id,
         // A detail group the page opens folded (the US files mark them)
         folded: g.folded === true,
-        rows: asArray(g.rows).map((r) => ({
+        rows: asArray(g.rows).map(withFullZ).map((r) => ({
           ...r,
           unit: changeUnit(r.transform, isUs ? usUnit(r.unit) : r.unit),
           label: r.label ?? r.series,
@@ -271,6 +293,8 @@ export function readManifest(json) {
     files: json.files && typeof json.files === "object" ? json.files : null,
     latest_release: json.latest_release ?? null,
     next_release: json.next_release ?? null,
+    // The US public finances build's block: { sources [{id, repo, commit}], … }
+    public_finances: json.public_finances && typeof json.public_finances === "object" ? json.public_finances : null,
   };
 }
 

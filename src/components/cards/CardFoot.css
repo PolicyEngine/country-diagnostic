@@ -72,6 +72,9 @@ a.date-tag.is-next:hover {
   display: inline-flex;
   align-items: center;
   gap: 4px;
+  /* 24px to tap, in the room of the 19.5px line */
+  min-height: 24px;
+  margin-block: -2.25px;
   padding: 0;
   border: 0;
   border-radius: 4px;
