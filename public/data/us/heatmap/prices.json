@@ -5156,8 +5156,8 @@
      "data_through_label": "November 2026",
      "source": {
       "publisher": "Federal Reserve Bank of Cleveland",
-      "dataset": "16% Trimmed-Mean CPI, percent change from year ago (via FRED, Federal Reserve Bank of St. Louis)",
-      "series_id": "TRMMEANCPIM159SFRBCLE"
+      "dataset": "16% Trimmed-Mean CPI (trim_revised)",
+      "series_id": "trim_monthly_chg, compounded over 12 months"
      },
      "importance": 2,
      "cells": [
@@ -5321,8 +5321,8 @@
      "data_through_label": "November 2026",
      "source": {
       "publisher": "Federal Reserve Bank of Atlanta",
-      "dataset": "Sticky Price CPI less Food and Energy, percent change from year ago (via FRED, Federal Reserve Bank of St. Louis)",
-      "series_id": "CORESTICKM159SFRBATL"
+      "dataset": "Sticky-Price CPI",
+      "series_id": "Core Sticky CPI, 12mo"
      },
      "importance": 2,
      "cells": [
@@ -5486,8 +5486,8 @@
      "data_through_label": "November 2026",
      "source": {
       "publisher": "Federal Reserve Bank of Atlanta",
-      "dataset": "Flexible Price CPI, percent change from year ago (via FRED, Federal Reserve Bank of St. Louis)",
-      "series_id": "FLEXCPIM159SFRBATL"
+      "dataset": "Sticky-Price CPI",
+      "series_id": "Flexible CPI, 12mo"
      },
      "importance": 3,
      "cells": [
