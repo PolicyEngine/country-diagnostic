@@ -1,0 +1,69 @@
+name: Review due
+
+# Every Monday: which hand-entered release dates were last checked 7 or more
+# days ago, which published amounts more than 31 days ago, and whether CBO's
+# GitHub repos have moved past the commits the dashboard reads
+# (pipeline/country_diagnostic_data/reviews.py).
+#
+# One issue, "Review due": opened or rewritten while anything is due or a repo
+# could not be checked, and closed when nothing is. It stays open until the
+# `checked:` dates are updated on main. This job changes no file and no pin.
+
+on:
+  schedule:
+    - cron: "17 8 * * 1"   # Mondays, 08:17 UTC
+  workflow_dispatch:
+
+concurrency:
+  group: review-due
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+
+      - name: Install
+        run: uv sync --locked
+
+      - name: What is due
+        id: due
+        run: uv run country-diagnostic-data reviews --body "$RUNNER_TEMP/review.md"
+
+      # Text from the config files and from GitHub's API reaches gh as a file,
+      # never as part of a command. If the step above fails, this one does not
+      # run, so an open issue stays open.
+      - name: Open, rewrite or close the issue
+        env:
+          NEEDED: ${{ steps.due.outputs.needed }}
+        run: |
+          body="$RUNNER_TEMP/review.md"
+          title="Review due"
+          issue=$(gh issue list --state open --search "in:title \"$title\"" --json number,title --jq "map(select(.title == \"$title\"))[0].number")
+          if [ "$NEEDED" = true ]; then
+            printf '\nRun: %s\n' "$RUN_URL" >> "$body"
+            if [ -z "$issue" ]; then
+              gh issue create --title "$title" --assignee vahid-ahmadi --body-file "$body"
+            else
+              gh issue edit "$issue" --body-file "$body"
+            fi
+          elif [ "$NEEDED" = false ] && [ -n "$issue" ]; then
+            gh issue close "$issue" --comment "Nothing is due (run $RUN_URL)."
+          fi
