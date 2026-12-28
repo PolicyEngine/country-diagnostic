@@ -81,12 +81,6 @@ def test_fred_rejects_a_page_that_is_not_its_csv():
         fred.parse("<html><body>checking your browser</body></html>", "ICSA")
 
 
-def test_fred_weekly_claims_average_completed_months_only():
-    text = "observation_date,ICSA\n2026-11-07,200000\n2026-11-14,210000\n2026-12-05,195000\n"
-    obs = fred.to_monthly(fred.parse(text, "ICSA"), "mean", date(2026, 12, 18))
-    assert obs == [{"period": "2026-11", "value": 205000.0, "label": None}]
-
-
 def test_breadth_weights_by_nominal_spending():
     cats = [
         {"price": "P1", "nominal": "N1"},

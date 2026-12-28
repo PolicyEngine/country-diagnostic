@@ -11,10 +11,10 @@
  "group": "Alternative core measures",
  "source": {
   "publisher": "Federal Reserve Bank of Cleveland",
-  "dataset": "16% Trimmed-Mean CPI, percent change from year ago (via FRED, Federal Reserve Bank of St. Louis)",
-  "series_id": "TRMMEANCPIM159SFRBCLE",
-  "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=TRMMEANCPIM159SFRBCLE",
-  "licence": "Federal Reserve Bank of Cleveland terms not read: shown on the page, left out of the all-data downloads"
+  "dataset": "16% Trimmed-Mean CPI (trim_revised)",
+  "series_id": "trim_monthly_chg, compounded over 12 months",
+  "url": "https://www.clevelandfed.org/-/media/files/webcharts/mediancpi/trim_revised.csv",
+  "licence": "Federal Reserve Bank of Cleveland, CC BY-SA 4.0; left out of the all-data downloads"
  },
  "release": {
   "last_release": null,
@@ -2785,7 +2785,7 @@
   },
   {
    "period": "1987-08",
-   "value": 3.9605
+   "value": 3.9604
   },
   {
    "period": "1987-09",
@@ -3865,7 +3865,7 @@
   },
   {
    "period": "2010-02",
-   "value": 0.9499
+   "value": 0.9498
   },
   {
    "period": "2010-03",
@@ -4676,7 +4676,9 @@
  "data_through_label": "November 2026",
  "status": "ok",
  "status_note": null,
- "notes": [],
- "content_hash": "sha256:fa88d603830a227ffecc83c4bb4099dc77f1cba79fb8d638b212af80ab2d00b7",
+ "notes": [
+  "The Bank publishes the monthly changes; the 12-month change is compounded from them"
+ ],
+ "content_hash": "sha256:da2b904c23dbc73cc737b4972809cfd7b1f41d79655fd0b8184190257b3c546c",
  "fetched_at": "2026-12-18T09:11:18Z"
 }

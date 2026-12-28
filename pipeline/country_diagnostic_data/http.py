@@ -23,7 +23,10 @@ USER_AGENT = (
     "+https://policyengine.org/economy-tracker/uk)"
 )
 
-MIN_INTERVAL = {"default": 1.0}
+MIN_INTERVAL = {
+    "default": 1.0,
+    "www.census.gov": 3.0,  # its robots.txt asks for a 3-second crawl delay
+}
 
 
 class FetchError(RuntimeError):
