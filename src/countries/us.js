@@ -46,6 +46,7 @@ export const US_VIEWS = [
     heatMap: ["Earnings", "Real pay", "Productivity", "Household income"],
     cards: [
       { title: "Hourly earnings growth before and after inflation", icon: "banknote", line: "Average hourly earnings, before and after CPI-U inflation.", kind: "series", series: ["ahe", "real_ahe", "ahe_pns"], transform: "as_file", name: "Average hourly earnings growth", subtitle: "12-month changes. Real earnings are deflated by CPI-U." },
+      { title: "Wage growth of the same people, before inflation", icon: "users", line: "Median change in the hourly wage of people interviewed 12 months apart, not adjusted for inflation (Atlanta Fed Wage Growth Tracker).", kind: "series", series: ["atl_wgt"], name: "Median wage growth of the same people", subtitle: "Nominal, 3-month average, not weighted to match the workforce. It follows the same people over 12 months, so changes in who is working affect it less. Where a month has no figure, the average uses the three latest months available." },
       { title: "Growth in wages and compensation (Employment Cost Index)", icon: "building", line: "Wages and total compensation, fixed job mix.", kind: "series", series: ["eci_wages", "eci_comp"], transform: "as_file", name: "Private wages and salaries growth", subtitle: "Quarterly, change on a year earlier. The ECI holds the mix of jobs fixed, so it is not moved by who is working." },
       { title: "Household income and saving", icon: "piggy", line: "Real disposable income per person and the saving rate.", kind: "series", series: ["rdpi_pc", "saving_rate"], transform: "as_file", name: "Growth in real disposable income per person", subtitle: "Monthly. Income per person on a year earlier; the saving rate as a share of disposable income." },
       { title: "The federal minimum wage in today's dollars", icon: "scale", line: "$7.25 an hour since July 2009, in today's dollars.", kind: "series", series: ["min_wage_real"], name: "The federal minimum wage in today's dollars", subtitle: "Deflated by CPI-U. Many states and cities set higher minimums." },
@@ -216,7 +217,7 @@ export const US = {
     { label: "Privacy policy", href: `${SITE}/privacy` },
     { label: "Terms and conditions", href: `${SITE}/terms` },
   ],
-  licenceLine: "Federal statistics are works of the US Government, in the public domain within the United States (17 U.S.C. 105). Survey and market series from the University of Michigan, Freddie Mac and the Philadelphia Fed are shown on the page but left out of the downloads.",
+  licenceLine: "Federal statistics are works of the US Government, in the public domain within the United States (17 U.S.C. 105). Series from policyuncertainty.com and the Atlanta, Cleveland, Dallas and Philadelphia Feds, and the New York Fed's supply chain index, are shown on the page but left out of the downloads.",
   hasDials: true,
   // The heat map: a sort by latest release, and long maps open with their first groups
   heatMapSorts: [
