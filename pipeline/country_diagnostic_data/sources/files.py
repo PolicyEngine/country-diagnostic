@@ -269,10 +269,11 @@ def parse_mhclg_222(path: Path) -> list[dict]:
 
 # --- HM Land Registry UK HPI ------------------------------------------------
 
+# lang=en: without it the site sometimes answers with Welsh column names
 HPI_CSV = (
     "https://landregistry.data.gov.uk/app/ukhpi/download/new.csv?from=2000-01-01"
     "&to={to}&location=http%3A%2F%2Flandregistry.data.gov.uk%2Fid%2Fregion%2Funited-kingdom"
-    "&thm%5B%5D=property_type&in%5B%5D=avg"
+    "&thm%5B%5D=property_type&in%5B%5D=avg&lang=en"
 )
 
 
