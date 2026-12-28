@@ -264,3 +264,8 @@ def test_release_calendar_with_no_tracked_releases_fails_and_keeps_previous(fixt
     assert set(calendar.missing_core_topics(bare["releases"])) == set(
         calendar.CORE_TOPICS
     )
+
+
+def test_hpi_download_asks_for_english():
+    # the site sometimes sends Welsh column names when the language is not given
+    assert files.HPI_CSV.endswith("&lang=en")
