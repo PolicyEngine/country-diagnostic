@@ -14,7 +14,7 @@ const NY_FED_TERMS = "https://www.newyorkfed.org/privacy/termsofuse";
 
 /**
  * The credits US data publishers ask for, in their own form of words where
- * they set one (each publisher's terms were read on 27 December 2026).
+ * they set one (each publisher's terms were read on 27 or 28 December 2026).
  */
 export function UsDataCredits() {
   return (
@@ -73,7 +73,19 @@ export function UsDataCredits() {
             <>
               Federal Reserve Bank of Cleveland: <Out href="https://doi.org/10.26509/frbc-mediancpi">Median Consumer Price Index</Out>,{" "}
               <Out href="https://doi.org/10.26509/frbc-trimmedmeancpi">16 Percent Trimmed-Mean Consumer Price Index</Out> and <Out href="https://doi.org/10.26509/frbc-infexp">Inflation Expectations</Out>, licensed under{" "}
-              <Out href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</Out>. Median CPI is changed here: PolicyEngine chains the Bank&apos;s monthly changes into a 12-month change, available under the same license.
+              <Out href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</Out>. Both CPI measures are changed here: PolicyEngine compounds the
+              Bank&apos;s monthly changes in the median and the trimmed mean into 12-month changes, available under the same license.
+            </>
+          ),
+        },
+        {
+          key: "atlanta",
+          icon: Scale,
+          lead: "Atlanta Fed",
+          text: (
+            <>
+              Source: Federal Reserve Bank of Atlanta, <Out href="https://www.atlantafed.org/research-and-data/data/sticky-price-cpi">Sticky-Price CPI</Out> (core sticky-price and flexible-price measures). The Bank&apos;s{" "}
+              <Out href="https://www.atlantafed.org/terms-of-use">terms of use</Out> allow reproduction with attribution to the Bank when it is not for commercial gain.
             </>
           ),
         },
