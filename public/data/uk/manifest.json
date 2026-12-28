@@ -408,7 +408,7 @@
   {
    "id": "awe_total_level",
    "label": "Average weekly earnings, total pay (£ a week)",
-   "publisher": "PolicyEngine from HMLR and ONS",
+   "publisher": "ONS",
    "last_release": "2026-12-15",
    "next_release": "2027-01-19",
    "data_through": "2026-10",
@@ -686,8 +686,18 @@
    "error": null
   },
   {
+   "id": "cons_credit_growth",
+   "label": "Consumer credit (excluding student loans), 12-month growth rate",
+   "publisher": "Bank of England",
+   "last_release": null,
+   "next_release": null,
+   "data_through": "2026-10",
+   "status": "ok",
+   "error": null
+  },
+  {
    "id": "cons_credit",
-   "label": "Consumer credit outstanding, change on a year earlier",
+   "label": "Consumer credit outstanding, excluding student loans (£ million, seasonally adjusted)",
    "publisher": "Bank of England",
    "last_release": null,
    "next_release": null,
@@ -732,8 +742,8 @@
    "last_release": null,
    "next_release": null,
    "data_through": "2026-10",
-   "status": "ok",
-   "error": null
+   "status": "failed",
+   "error": "FetchError: UK HPI CSV: missing columns, got ['Name', 'URI', 'Region GSS code', 'Period', 'Sales volume', 'Reporting period', 'Pris cyfartalog Pob math o eiddo', 'Pris cyfartalog Tai ar wahân', 'Pris cyfartalog Tai pâr', 'Pris cyfartalog Tai teras', 'Pris cyfartalog Fflatiau a fflatiau deulawr', 'Pivotable date']"
   },
   {
    "id": "afford",
@@ -742,7 +752,7 @@
    "last_release": null,
    "next_release": null,
    "data_through": "2026-10",
-   "status": "ok",
+   "status": "failed",
    "error": null
   },
   {
@@ -894,6 +904,16 @@
    "data_through": "2026-11",
    "status": "ok",
    "error": null
+  },
+  {
+   "id": "ofgem_cap",
+   "label": "Energy price cap, typical dual-fuel bill paid by Direct Debit at today's typical use (£ a year)",
+   "publisher": "Ofgem",
+   "last_release": "2026-11-25",
+   "next_release": null,
+   "data_through": "2027-Q1",
+   "status": "ok",
+   "error": null
   }
  ],
  "flags": [],
@@ -915,10 +935,6 @@
   "csv": "all-data.csv.zip"
  },
  "excluded": [
-  {
-   "plan_id": "ofgem_cap",
-   "reason": "UNVERIFIED in the plan: no machine-readable source; v1.1"
-  },
   {
    "plan_id": "nlw_bite",
    "reason": "UNVERIFIED in the plan: no machine-readable source; v1.1"
@@ -975,7 +991,7 @@
   "date": "2027-01-15",
   "time": "07:00"
  },
- "content_hash": "sha256:7b5664ce1a010972cd02ca69dd8a2e3438786b37dbbd9092b48a596dd7b340b0",
- "updated": "2026-12-26T03:26:50Z",
- "checked": "2026-12-28T07:29:08Z"
+ "content_hash": "sha256:814d7275d27c0fa7fcbc9aa57265ea983b91bb42e5e81b8919224e10a27ffe91",
+ "updated": "2026-12-28T15:06:49Z",
+ "checked": "2026-12-28T15:06:49Z"
 }
