@@ -135,10 +135,10 @@ export default function ChartCard({
         {viewToggle ? (
           <div className="chart-header-actions">
             {viewToggle}
-            {downloadSpec && <ChartDownloadMenu download={downloadSpec} chartTitle={download?.title ?? fullTitle} />}
+            {downloadSpec && <ChartDownloadMenu download={downloadSpec} chartTitle={download?.title ?? fullTitle} dataThrough={ownThrough(cardDates)} />}
           </div>
         ) : (
-          downloadSpec && <ChartDownloadMenu download={downloadSpec} chartTitle={download?.title ?? fullTitle} />
+          downloadSpec && <ChartDownloadMenu download={downloadSpec} chartTitle={download?.title ?? fullTitle} dataThrough={ownThrough(cardDates)} />
         )}
       </div>
       <div className="chart-controls ls-controls">{controls}</div>
@@ -161,6 +161,12 @@ export default function ChartCard({
     </div>
   );
 }
+
+/**
+ * The period the card's own data runs to, for its files ("October 2026"):
+ * null where its dates say something else ("Amounts for 2027").
+ */
+export const ownThrough = (dates) => /^Data through\s+(.+)$/i.exec(dates?.through ?? "")?.[1] ?? null;
 
 /** The card's dates into its info, as the Dates section. */
 export function withDates(info, dates) {

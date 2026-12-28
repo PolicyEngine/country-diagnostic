@@ -168,7 +168,8 @@ export default function TimeSeriesCard({
   if (panels) {
     const heights = panels.map((_, i) => (narrow ? 150 : 180) + (i === panels.length - 1 ? 30 : 0));
     return (
-      <ChartCard {...common} download={{ filename: id, legendItems: legendAll, csv }}>
+      // html: every panel is in the image, not the first chart alone
+      <ChartCard {...common} download={{ filename: id, legendItems: legendAll, csv, html: true }}>
         <ChartRows height={heights.reduce((a, b) => a + b, 0)} legend={false} keyContent={chips}>
           <div className="ls-panels">
             {panels.map((p, i) => {
