@@ -84,7 +84,8 @@ export function UsDataCredits() {
           lead: "Atlanta Fed",
           text: (
             <>
-              Source: Federal Reserve Bank of Atlanta, <Out href="https://www.atlantafed.org/research-and-data/data/sticky-price-cpi">Sticky-Price CPI</Out> (core sticky-price and flexible-price measures). The Bank&apos;s{" "}
+              Source: Federal Reserve Bank of Atlanta, <Out href="https://www.atlantafed.org/research-and-data/data/sticky-price-cpi">Sticky-Price CPI</Out> (core sticky-price and flexible-price measures) and{" "}
+              <Out href="https://www.atlantafed.org/research-and-data/data/wage-growth-tracker">Wage Growth Tracker</Out>. The Bank&apos;s{" "}
               <Out href="https://www.atlantafed.org/terms-of-use">terms of use</Out> allow reproduction with attribution to the Bank when it is not for commercial gain.
             </>
           ),
