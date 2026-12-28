@@ -81,6 +81,9 @@ export function changeTag(transform, levelUnit) {
   return transform === "pct_change_4q" ? "4-quarter change" : null;
 }
 
+/** A full label with its row's tag, where the values shown are the change and the label does not say so: "Fed funds rate (monthly average), 12-month change". */
+export const labelWithTag = (label, tag) => (tag && label && !/\bchange\b/i.test(label) ? `${label}, ${tag}` : label);
+
 /** Whether a unit is a rate, so a change in it is measured in percentage points. */
 export const isRate = (unit) => ["percent", "pp", "pts"].includes(unitOf(unit));
 
@@ -139,6 +142,9 @@ export function formatValue(value, unit, { decimals, plus: wantsPlus = false } =
 const US_WORDS = [
   [/\b([Pp])er cent\b/g, "$1ercent"],
   [/\b([Cc])olour(s|ed|ing)?\b/g, "$1olor$2"],
+  [/\b([Jj])udgement(s?)\b/g, "$1udgment$2"],
+  [/\b([Gg])rey\b/g, "$1ray"],
+  [/\b([Aa])geing\b/g, "$1ging"],
   [/(?<!Open Government )\b([Ll])icence(s?)\b/g, "$1icense$2"],
 ];
 

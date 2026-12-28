@@ -529,7 +529,7 @@ export default function Dial({ spec, dial, status = "ready" }) {
                   Hollow triangle: {second.label}, {fmt(second.value)} in {second.period_name ?? formatPeriod(second.period)} ({second.source}).
                 </li>
               )}
-              {ticks.some((r) => r.kind === "zero_line") && <li>Grey tick: zero.</li>}
+              {ticks.some((r) => r.kind === "zero_line") && <li>{usSpelling("Grey tick: zero.", country)}</li>}
               {base && (
                 <li>
                   {label} average {fmt(base.mean)}; one SD either side runs from {fmt(base.low)} to {fmt(base.high)}.

@@ -27,6 +27,7 @@ from ..build import (
     _slug,
     content_hash,
     data_through,
+    grid_columns,
     heat_row,
     is_acknowledged,
     needs_review,
@@ -453,9 +454,7 @@ def build_heatmaps(
             if r["latest"] and r["latest"]["column"]
         ]
         last = max(cols) if cols else None
-        columns = (
-            [periods.add_months(last, -k) for k in range(11, -1, -1)] if last else []
-        )
+        columns, cell_months = grid_columns(last)
         for r in all_rows:
             by_col = {}
             for o in r["_tr"]:
@@ -473,7 +472,7 @@ def build_heatmaps(
                     "value": by_col[c]["value"] if c in by_col else None,
                     "z": bl.zscore(by_col[c]["value"], base) if c in by_col else None,
                 }
-                for c in columns
+                for c in cell_months
             ]
             soft_flags(r, report)
         groups, omitted = [], []
@@ -778,7 +777,7 @@ def build_dials(
             dial["secondary"] = secondary
             dial["how_it_works"]["secondary"] = (
                 "PCE is the measure the Federal Reserve targets. CPI-U is better known, comes out about two weeks "
-                "earlier, is not revised and drives Social Security, tax brackets and TIPS. In 2016-19 CPI-U inflation "
+                "earlier, is not revised and sets the inflation adjustment on TIPS; CPI-W sets the Social Security COLA and chained CPI-U the tax brackets. In 2016-19 CPI-U inflation "
                 "averaged 1.91% and PCE inflation 1.56%, so CPI-U tends to run a little above PCE."
             )
             dial["text_alternative"] = (
