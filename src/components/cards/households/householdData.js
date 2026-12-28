@@ -198,7 +198,7 @@ export function addsUp(rows) {
   return ["from", "to"].every((key) => Math.abs(rows.filter((r) => !r.of && !r.total).reduce((sum, r) => sum + r[key], 0) - net[key]) <= NEAR);
 }
 
-const US_CREDITS = new Set(["eitc", "ctc", "refundable_ctc"]);
+const US_CREDITS = new Set(["eitc", "ctc_value"]);
 const US_ICONS = { employment_income: "briefcase", income_tax: "landmark", employee_payroll_tax: "receipt", state_income_tax: "map", snap: "cart", household_net_income: "wallet" };
 
 /**

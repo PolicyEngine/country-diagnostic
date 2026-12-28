@@ -93,7 +93,7 @@ time through the weeks when only one country has changed its clocks.
   `config/us/published_amounts.yaml` first if the IRS, SSA or USDA has published.
 
   ```
-  uv venv --python 3.13 /tmp/pe-us && uv pip install --python /tmp/pe-us/bin/python policyengine-us==2.238.11
+  uv venv --python 3.13 /tmp/pe-us && uv pip install --python /tmp/pe-us/bin/python policyengine-us==2.238.11 pydantic
   uv pip install --python /tmp/pe-us/bin/python --no-deps policyengine==6.28.3
   PE_US_PYTHON=/tmp/pe-us/bin/python uv run country-diagnostic-data us-households
   ```
