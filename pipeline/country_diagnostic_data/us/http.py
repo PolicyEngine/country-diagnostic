@@ -65,12 +65,28 @@ class USFetcher(Fetcher):
         max_age: float | None = None,
     ) -> dict:
         """POST JSON; cached under ``cache_body`` (the body without secrets)."""
+
+        def parse(content: bytes) -> dict:
+            try:
+                return json.loads(content)
+            except ValueError as error:
+                raise FetchError(f"not JSON from POST {url}") from error
+
         path = self.post_cache_path(url, cache_body if cache_body is not None else body)
+        return self._post(url, path, parse, max_age, json=body)
+
+    def post_form(self, url: str, fields: dict, parse, max_age: float | None = None):
+        """``parse(content)`` of the answer to a form POST. An answer that
+        ``parse`` rejects with a FetchError is not cached."""
+        path = self.post_cache_path(url, fields)
+        return self._post(url, path, parse, max_age, data=fields)
+
+    def _post(self, url: str, path, parse, max_age: float | None, **body):
         age_limit = self.max_age if max_age is None else max_age
         if path.exists() and (
             self.offline or time.time() - path.stat().st_mtime < age_limit
         ):
-            return json.loads(path.read_bytes())
+            return parse(path.read_bytes())
         if self.offline:
             raise FetchError(f"offline and not cached: POST {url}")
         host = urlparse(url).netloc
@@ -79,7 +95,7 @@ class USFetcher(Fetcher):
         for _ in range(self.retries):
             self._wait(host)
             try:
-                response = self.client.post(url, json=body)
+                response = self.client.post(url, **body)
             except httpx.HTTPError as error:
                 last_error = f"{type(error).__name__}: {error}"
                 time.sleep(delay)
@@ -93,10 +109,7 @@ class USFetcher(Fetcher):
                 continue
             if response.status_code != 200:
                 raise FetchError(f"HTTP {response.status_code} for POST {url}")
-            try:
-                data = response.json()
-            except json.JSONDecodeError as error:
-                raise FetchError(f"not JSON from POST {url}") from error
+            data = parse(response.content)
             path.write_bytes(response.content)
             return data
         raise FetchError(f"{last_error} for POST {url} after {self.retries} tries")

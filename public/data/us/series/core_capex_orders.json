@@ -11,14 +11,14 @@
  "group": "Orders and production",
  "source": {
   "publisher": "Census Bureau",
-  "dataset": "Manufacturers' Shipments, Inventories and Orders (M3) (via FRED, Federal Reserve Bank of St. Louis)",
-  "series_id": "NEWORDER",
-  "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NEWORDER",
+  "dataset": "Manufacturers' Shipments, Inventories and Orders (M3), advance and full reports",
+  "series_id": "NXA NO, seasonally adjusted",
+  "url": "https://www.census.gov/econ/currentdata/datasets/",
   "licence": "US government work (Census M3), public domain"
  },
  "release": {
   "last_release": null,
-  "next_release": null
+  "next_release": "2027-01-27"
  },
  "typical_lag": "~4 weeks",
  "transform": "pct_change_3m_on_3m",
@@ -3777,6 +3777,6 @@
  "notes": [
   "Nominal dollars"
  ],
- "content_hash": "sha256:e56e79eaf8ff226005d7f0d48b9b0c865b69a7ecf6f031edd173156296a8403e",
+ "content_hash": "sha256:fd0b4bf2677ed902b1f5f2ff69ca2078830b476f0ba884eec97082a0a8b3576e",
  "fetched_at": "2026-12-25T22:59:05Z"
 }

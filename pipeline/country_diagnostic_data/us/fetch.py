@@ -195,11 +195,21 @@ def fetch_all(
         "fhfa": lambda s: files.fetch_fhfa(fetcher),
         "census_bfs": lambda s: files.fetch_bfs(fetcher, s.source["bfs_series"]),
         "regional": lambda s: regional.fetch(fetcher, s),
-        "fred": lambda s: fred.fetch(
-            fetcher, s.source["series_id"], s.source.get("monthly", "first"), today
-        ),
+        "fred": lambda s: fred.fetch(fetcher, s.source["series_id"]),
         "census_api": lambda s: census.fetch(
             fetcher, s.source["program"], s.source["category"], s.source["data_type"]
+        ),
+        # Census M3 and the weekly claims: one download shared by their series
+        "census_m3": lambda s: census.m3_series(
+            _once(tables, "m3", census.fetch_m3, fetcher),
+            s.source["category"],
+            s.source["data_type"],
+        ),
+        "dol_claims": lambda s: files.monthly_mean(
+            _once(tables, "claims", lambda f: files.fetch_claims(f, today), fetcher)[
+                s.source["measure"]
+            ],
+            today,
         ),
         # Treasury Fiscal Data: one request per table, shared by its series
         "mts1": lambda s: _once(tables, "mts1", treasury.fetch_mts1, fetcher)[
