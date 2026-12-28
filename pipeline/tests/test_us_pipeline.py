@@ -221,13 +221,7 @@ def test_observation_labels_are_period_names():
     assert not bad, bad
 
 
-def test_umich_and_fhfa():
-    um = "Month,YYYY,PX_MD,PX5_MD\nOctober,2026,4.7,3.4\nNovember,2026,3.7,3.3\n"
-    obs = files.parse_umich(um, "PX_MD")
-    assert [(o["period"], o["value"]) for o in obs] == [
-        ("2026-10", 4.7),
-        ("2026-11", 3.7),
-    ]
+def test_fhfa():
     fh = (
         "hpi_type,hpi_flavor,frequency,level,place_name,place_id,yr,period,index_nsa,index_sa\n"
         "traditional,purchase-only,monthly,USA or Census Division,United States,USA,2026,9,440.0,444.44\n"

@@ -255,28 +255,6 @@
    "in_downloads": true
   },
   {
-   "id": "umich_1y",
-   "label": "Expected inflation, next 12 months (median, University of Michigan)",
-   "publisher": "University of Michigan Surveys of Consumers",
-   "last_release": null,
-   "next_release": null,
-   "data_through": "2026-12",
-   "status": "ok",
-   "error": null,
-   "in_downloads": false
-  },
-  {
-   "id": "umich_5y",
-   "label": "Expected inflation, 5 to 10 years (median, University of Michigan)",
-   "publisher": "University of Michigan Surveys of Consumers",
-   "last_release": null,
-   "next_release": null,
-   "data_through": "2026-12",
-   "status": "ok",
-   "error": null,
-   "in_downloads": false
-  },
-  {
    "id": "sce_1y",
    "label": "Expected inflation, 1 year ahead (median, New York Fed SCE)",
    "publisher": "Federal Reserve Bank of New York",
@@ -1001,28 +979,6 @@
    "status": "ok",
    "error": null,
    "in_downloads": true
-  },
-  {
-   "id": "mort_30y",
-   "label": "30-year fixed mortgage rate (monthly average of the weekly survey)",
-   "publisher": "Freddie Mac",
-   "last_release": null,
-   "next_release": null,
-   "data_through": "2026-11",
-   "status": "ok",
-   "error": null,
-   "in_downloads": false
-  },
-  {
-   "id": "mort_15y",
-   "label": "15-year fixed mortgage rate (monthly average of the weekly survey)",
-   "publisher": "Freddie Mac",
-   "last_release": null,
-   "next_release": null,
-   "data_through": "2026-11",
-   "status": "ok",
-   "error": null,
-   "in_downloads": false
   },
   {
    "id": "mort_delinq",
@@ -2554,17 +2510,6 @@
    "in_downloads": true
   },
   {
-   "id": "cfnai_ma3",
-   "label": "Chicago Fed National Activity Index, 3-month average (85 indicators; zero is trend growth, below -0.7 has signalled recessions)",
-   "publisher": "Federal Reserve Bank of Chicago",
-   "last_release": null,
-   "next_release": null,
-   "data_through": "2026-11",
-   "status": "ok",
-   "error": null,
-   "in_downloads": false
-  },
-  {
    "id": "philly_activity",
    "label": "Philadelphia Fed manufacturing survey: current general activity (diffusion index, seasonally adjusted)",
    "publisher": "Federal Reserve Bank of Philadelphia",
@@ -2590,39 +2535,6 @@
    "id": "philly_capex",
    "label": "Philadelphia Fed manufacturing survey: capital spending six months ahead (diffusion index, seasonally adjusted)",
    "publisher": "Federal Reserve Bank of Philadelphia",
-   "last_release": null,
-   "next_release": null,
-   "data_through": "2026-12",
-   "status": "ok",
-   "error": null,
-   "in_downloads": false
-  },
-  {
-   "id": "umich_sentiment",
-   "label": "Index of consumer sentiment (University of Michigan, 1966 = 100)",
-   "publisher": "University of Michigan Surveys of Consumers",
-   "last_release": null,
-   "next_release": null,
-   "data_through": "2026-12",
-   "status": "ok",
-   "error": null,
-   "in_downloads": false
-  },
-  {
-   "id": "umich_current",
-   "label": "Index of current economic conditions (University of Michigan)",
-   "publisher": "University of Michigan Surveys of Consumers",
-   "last_release": null,
-   "next_release": null,
-   "data_through": "2026-12",
-   "status": "ok",
-   "error": null,
-   "in_downloads": false
-  },
-  {
-   "id": "umich_expectations",
-   "label": "Index of consumer expectations (University of Michigan)",
-   "publisher": "University of Michigan Surveys of Consumers",
    "last_release": null,
    "next_release": null,
    "data_through": "2026-12",
@@ -2801,6 +2713,34 @@
    "reason": "Households input: computed by us/households.py from CPI-W"
   },
   {
+   "plan_id": "umich_1y",
+   "reason": "Licence: the University of Michigan's data agreement (data.sca.isr.umich.edu/agreement.php) needs a licence to redistribute its data on a platform or dashboard"
+  },
+  {
+   "plan_id": "umich_5y",
+   "reason": "Licence: the University of Michigan's data agreement (data.sca.isr.umich.edu/agreement.php) needs a licence to redistribute its data on a platform or dashboard"
+  },
+  {
+   "plan_id": "umich_sentiment",
+   "reason": "Licence: the University of Michigan's data agreement (data.sca.isr.umich.edu/agreement.php) needs a licence to redistribute its data on a platform or dashboard"
+  },
+  {
+   "plan_id": "umich_current",
+   "reason": "Licence: the University of Michigan's data agreement (data.sca.isr.umich.edu/agreement.php) needs a licence to redistribute its data on a platform or dashboard"
+  },
+  {
+   "plan_id": "umich_expectations",
+   "reason": "Licence: the University of Michigan's data agreement (data.sca.isr.umich.edu/agreement.php) needs a licence to redistribute its data on a platform or dashboard"
+  },
+  {
+   "plan_id": "mort_30y",
+   "reason": "Licence: Freddie Mac's site terms (freddiemac.com/terms) bar automated collection, and republishing without written consent unless otherwise noted; its survey page (freddiemac.com/pmms) allows use with attribution"
+  },
+  {
+   "plan_id": "mort_15y",
+   "reason": "Licence: Freddie Mac's site terms (freddiemac.com/terms) bar automated collection, and republishing without written consent unless otherwise noted; its survey page (freddiemac.com/pmms) allows use with attribution"
+  },
+  {
    "plan_id": "fpg",
    "reason": "Households input: read by us/households.py from the ASPE API"
   },
@@ -2811,6 +2751,10 @@
   {
    "plan_id": "release_cal_fomc",
    "reason": "Calendar source: us/calendar.py"
+  },
+  {
+   "plan_id": "cfnai_ma3",
+   "reason": "Source: the Chicago Fed's own file stops at April 2026 (checked 27 December 2026), and FRED's terms (fred.stlouisfed.org/legal) bar storing its copy without consent"
   },
   {
    "plan_id": "release_cal_bea",
@@ -2855,9 +2799,9 @@
   "date": "2027-01-05",
   "time": "10:00"
  },
- "content_hash": "sha256:5f00b9a4b0fc0329520387191e47b171c63c1b38b08b0a121600e37dac43eb8b",
- "updated": "2026-12-28T11:44:37Z",
- "checked": "2026-12-28T11:44:37Z",
+ "content_hash": "sha256:c20833cd228c8be182a6dd3add8d9b3b4b9708a10ded6a07aa8709ec02df0969",
+ "updated": "2026-12-28T14:59:27Z",
+ "checked": "2026-12-28T14:59:27Z",
  "public_finances": {
   "sources": [
    {

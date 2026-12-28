@@ -13,6 +13,7 @@ from country_diagnostic_data.us import census, files, regional
 from country_diagnostic_data.us import fetch as us_fetch
 from country_diagnostic_data.us import registry as us_registry
 from country_diagnostic_data.us.http import USFetcher
+from country_diagnostic_data.us.paths import US_DATA
 
 HTML = "<!DOCTYPE html><html><body>Access denied</body></html>"
 TODAY = date(2026, 12, 27)
@@ -243,9 +244,20 @@ def test_atlanta_workbook_comes_from_the_page():
 # --- the registry and a failing publisher --------------------------------------------
 
 
-def test_one_series_is_left_on_fred():
-    left = [s.id for s in us_registry.load().series if s.source["kind"] == "fred"]
-    assert left == ["cfnai_ma3"]
+def test_nothing_is_read_from_fred():
+    """FRED's terms bar storing its content without consent."""
+    r = us_registry.load()
+    assert not [
+        s.id
+        for s in r.series
+        if s.source["kind"] == "fred" or "stlouisfed" in str(s.source)
+    ]
+    assert "cfnai_ma3" in {e["plan_id"] for e in r.excluded}
+    for path in US_DATA.rglob("*.json"):
+        text = path.read_text()
+        assert "via FRED" not in text and "stlouisfed.org/graph" not in text, path
+        assert '"series": "cfnai_ma3"' not in text, path
+        assert '"id": "cfnai_ma3"' not in text, path
 
 
 def test_a_publisher_that_refuses_fails_its_own_series(monkeypatch):

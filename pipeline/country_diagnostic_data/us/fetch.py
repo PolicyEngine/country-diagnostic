@@ -25,7 +25,6 @@ from . import (
     census,
     fed,
     files,
-    fred,
     nyfed,
     regional,
     treasury,
@@ -206,11 +205,8 @@ def fetch_all(
         ],
         "fhfa": lambda s: files.fetch_fhfa(fetcher),
         "census_bfs": lambda s: files.fetch_bfs(fetcher, s.source["bfs_series"]),
-        "umich": lambda s: files.fetch_umich(fetcher, s.source["column"]),
-        "pmms": lambda s: files.fetch_pmms(fetcher, s.source["column"], today),
         "atlanta": lambda s: atlanta.fetch(fetcher),
         "regional": lambda s: regional.fetch(fetcher, s),
-        "fred": lambda s: fred.fetch(fetcher, s.source["series_id"]),
         "census_api": lambda s: census.fetch(
             fetcher, s.source["program"], s.source["category"], s.source["data_type"]
         ),

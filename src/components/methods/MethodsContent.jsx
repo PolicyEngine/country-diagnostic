@@ -60,6 +60,7 @@ import {
   seriesView,
 } from "./methodsData";
 import { UsCboSection, UsCredits } from "./UsMethodsContent";
+import { UsDataCredits } from "./UsDataCredits";
 import "./MethodsContent.css";
 
 export { releaseLag } from "./methodsData";
@@ -80,9 +81,9 @@ const SHOWS_ICONS = { pce: ChartColumn, floor: Ruler, shutdown: CalendarOff };
 // Each baseline window's icon: the default, the one-year-longer window, the decade
 const WINDOW_ICONS = { "2015-19": CalendarRange, "2010-19": History };
 
-/** A left-out series' icon, by its reason: planned, a paid licence or no history. */
+/** A left-out series' icon, by its reason: planned, a licence or permission, or no history. */
 export function leftOutIcon(tag) {
-  if (/licen[cs]e/i.test(tag ?? "")) return KeyRound;
+  if (/licen[cs]e|permission/i.test(tag ?? "")) return KeyRound;
   if (/^No history/i.test(tag ?? "")) return ArchiveX;
   return Hourglass;
 }
@@ -527,7 +528,15 @@ export default function MethodsContent({ files = null, latest: latestProp = null
           <GlossaryList query={glossaryQuery} onQuery={setGlossaryQuery} terms={glossaryTerms} />,
         )}
 
-        {us && card("method-credits", { lead: "Where the tracker's ideas come from." }, <UsCredits />)}
+        {us &&
+          card(
+            "method-credits",
+            { lead: "Where the tracker's ideas come from, and the credits its data publishers ask for." },
+            <>
+              <UsCredits />
+              <UsDataCredits />
+            </>,
+          )}
 
         {card(
           "method-downloads",

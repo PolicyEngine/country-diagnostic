@@ -294,12 +294,31 @@ const LEFT_OUT = {
     reason: "Each Companies House file holds only the latest 6 months, so there is no year-earlier change or 2016-19 average.",
   },
   r_cpi_e: { name: "Consumer prices for older Americans (R-CPI-E)", tag: "Planned", reason: "A research index from BLS, not added yet." },
-  atl_wgt: { name: "Atlanta Fed Wage Growth Tracker", tag: "Planned", reason: "The Atlanta Fed's data file could not be found at its published address." },
   gdpnow: { name: "Atlanta Fed GDPNow", tag: "Planned", reason: "An estimate of GDP before it is published, not an official figure." },
+  umich_1y: {
+    name: "University of Michigan expected inflation (1 year; 5 to 10 years)",
+    tag: "Needs permission",
+    reason: "The University of Michigan asks for a licence before its data is redistributed on a platform or dashboard.",
+  },
+  umich_sentiment: {
+    name: "University of Michigan consumer sentiment, current conditions and expectations",
+    tag: "Needs permission",
+    reason: "The University of Michigan asks for a licence before its data is redistributed on a platform or dashboard.",
+  },
+  mort_30y: {
+    name: "Freddie Mac 30-year and 15-year mortgage rates",
+    tag: "Needs permission",
+    reason: "Freddie Mac's survey page allows use with attribution, but its site terms do not allow data to be collected automatically, or republished without its written consent unless otherwise noted.",
+  },
   cbo_econ_history: {
     name: "CBO economic projections before February 2024",
     tag: "Planned",
     reason: "CBO's website does not allow automated downloads of them. The charts start with the projections of February 2024.",
+  },
+  cfnai_ma3: {
+    name: "Chicago Fed National Activity Index",
+    tag: "Needs permission",
+    reason: "The Chicago Fed's own data file stops at April 2026. The St. Louis Fed's FRED site has later months, but its terms do not allow a copy to be stored without its consent.",
   },
 };
 

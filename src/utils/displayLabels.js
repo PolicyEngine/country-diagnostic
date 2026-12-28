@@ -46,7 +46,7 @@ export const US_DISPLAY_LABELS = {
 };
 
 // The publishers of US series and heat-map rows (their files carry no country)
-const US_PUBLISHERS = /^(BEA|BLS|Census Bureau|FHFA|Federal Reserve|Freddie Mac|University of Michigan|Treasury|PolicyEngine from (BLS|BEA|Treasury|Federal Reserve))/;
+const US_PUBLISHERS = /^(BEA|BLS|Census Bureau|FHFA|Federal Reserve|Treasury|PolicyEngine from (BLS|BEA|Treasury|Federal Reserve))/;
 
 /** Whether a series file or heat-map row is the US page's. */
 const isUs = (x) => x?.country === "us" || US_PUBLISHERS.test(x?.source?.publisher ?? x?.publisher ?? "");

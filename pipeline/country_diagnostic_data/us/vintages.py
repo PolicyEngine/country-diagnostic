@@ -41,7 +41,7 @@ FORECASTERS = {
     "spf": {
         "label": "Professional forecasters",
         "publisher": "Survey of Professional Forecasters",
-        "licence": "Federal Reserve Bank of Philadelphia; terms of use not read (shown on the page, not in the all-data downloads)",
+        "licence": "Federal Reserve Bank of Philadelphia; its online terms of use (read 28 December 2026) allow informational, educational and research use and do not mention republishing: shown on the page, left out of the all-data downloads",
     },
 }
 CBO_VARS = {

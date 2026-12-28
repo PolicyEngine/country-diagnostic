@@ -1,12 +1,11 @@
-"""US detail rows (December 2026 extension): the regional-Fed, Census, FRED
+"""US detail rows (December 2026 extension): the regional-Fed, Census
 and BEA-breadth parsers on small inline fixtures, the derived series, the
 BLS batch split and the heat-map importance and folding fields."""
 
 from datetime import date
 
 import pytest
-from country_diagnostic_data.http import FetchError
-from country_diagnostic_data.us import breadth, build, fred, regional
+from country_diagnostic_data.us import breadth, build, regional
 from country_diagnostic_data.us import fetch as us_fetch
 from country_diagnostic_data.us import registry as us_registry
 
@@ -74,11 +73,6 @@ def test_spf_long_run_rows_are_quarterly():
     assert regional.parse_spf_long(rows, "CPI10") == [
         {"period": "2026-Q4", "value": 2.491, "label": None}
     ]
-
-
-def test_fred_rejects_a_page_that_is_not_its_csv():
-    with pytest.raises(FetchError):
-        fred.parse("<html><body>checking your browser</body></html>", "ICSA")
 
 
 def test_breadth_weights_by_nominal_spending():
