@@ -442,6 +442,14 @@ def build_series(
             notes.append(
                 "Labour Force Survey figures are 3-month averages; ONS dates each by its middle month."
             )
+        if s.source["kind"] == "ofgem":
+            # read from the workbook; a failed run keeps the file's own
+            read = s.id in fetched and fetched[s.id].status == "ok"
+            notes.extend(
+                fetched[s.id].extra["notes"]
+                if read
+                else (previous.get(s.id) or {}).get("notes", [])
+            )
         m = meta[s.id]
         through = data_through(obs, s.frequency)
         status, note = (m["status"], m["error"])

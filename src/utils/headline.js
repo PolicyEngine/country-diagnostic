@@ -65,11 +65,12 @@ export function verbFor(name) {
  * @param {string} spec.unit
  * @param {number} [spec.decimals]
  * @param {number|null} [spec.flatThreshold]
+ * @param {string} [spec.verb] - In place of "was" or "were": "is" for a level set in advance
  */
-export function seriesHeadline({ name, observations, unit, decimals, flatThreshold = null }) {
+export function seriesHeadline({ name, observations, unit, decimals, flatThreshold = null, verb = verbFor(name) }) {
   const { latest, previous } = lastTwo(observations);
   if (!latest) return null;
-  const first = `${name} ${verbFor(name)} ${formatValue(latest.value, unit, { decimals })} ${dateWord(observationLabel(latest))}`;
+  const first = `${name} ${verb} ${formatValue(latest.value, unit, { decimals })} ${dateWord(observationLabel(latest))}`;
   const change = changeClause(latest, previous, { unit, decimals, flatThreshold });
   return `${first}${change ? `, ${change}` : ""}.`;
 }

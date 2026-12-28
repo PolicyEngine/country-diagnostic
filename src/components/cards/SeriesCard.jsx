@@ -85,7 +85,7 @@ export function tickValue(v, unit) {
 export function shortHeadline(text) {
   if (!text) return text;
   let out = String(text).replace(/\s*\([^)]*\)/g, "");
-  if (out.split(/\s+/).length > 15) out = out.replace(/(from [^\s,]+) in [^,.]+\.$/, "$1.");
+  if (out.split(/\s+/).length > 15) out = out.replace(/(from \S+) in [^,.]+\.$/, "$1.");
   return out;
 }
 
@@ -155,10 +155,13 @@ export default function SeriesCard({ card }) {
   const band = monthly
     ? [baseline.start, baseline.end]
     : [`${baseline.start.slice(0, 4)}-Q1`, `${baseline.end.slice(0, 4)}-Q4`];
+  // A series that starts after 2016 has no average period to shade
+  const hasBaseline = band.every((p) => all.some((r) => r.period === p));
   // The card's own name for its first series, only when that series loaded
   const fullHeadline = view.name && first.id === view.series[0]
     ? seriesHeadline({
         name: view.name,
+        verb: card.verb,
         observations: first.observations,
         unit,
         decimals: first.decimals,
@@ -236,13 +239,18 @@ export default function SeriesCard({ card }) {
         shows: card.line,
         read: [
           labelled.length > 1 ? "Each chip under the chart shows or hides its line." : null,
-          markedItem({ kind: "band", colour: CHART_COLOURS.highlight }, `The shaded years are the ${baselineLabel(baseline)} average period the heat map compares against.`),
+          hasBaseline
+            ? markedItem({ kind: "band", colour: CHART_COLOURS.highlight }, `The shaded years are the ${baselineLabel(baseline)} average period the heat map compares against.`)
+            : null,
           card.target ? markedItem({ kind: "dash", colour: CHART_COLOURS.reference }, `The dashed line marks the ${card.target.label}.`) : null,
         ].filter(Boolean),
         how: seriesList.filter((s) => s.transformedBy).map((s) => `${displayLabel(s)}: ${usSpelling(TRANSFORM_WORDS[s.transformedBy], countryCode)}`),
         definitions: labelled.filter((s) => s.full && s.full !== s.short).map((s) => ({ term: s.short, meaning: s.full })),
         caveats: [
           card.subtitle,
+          ...(card.caveats ?? []),
+          // Read from the source with the figures (the use behind the energy price cap)
+          ...(card.caveats ? seriesList.flatMap((s) => s.notes ?? []) : []),
           ...breakNotes,
           seriesList.some((s) => s.period_convention === "middle_month_of_rolling_quarter")
             ? "Each value covers 3 months. ONS dates it by the middle month, which is where the chart places it and the date in the CSV."

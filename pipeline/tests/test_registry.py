@@ -42,6 +42,21 @@ def test_receipts_colour_row_is_jw2o_and_hmrc_rows_have_short_history():
     } == {"hmrc"}
 
 
+def test_consumer_credit_row_is_the_banks_own_growth_rate():
+    """The heat map shows the Bank of England's published 12-month growth
+    rate; a change worked out from the stock counts write-offs as repayment."""
+    r = registry.load()
+    row = r.get("cons_credit_growth")
+    assert (row.source["codes"], row.transform, row.unit) == (
+        ["LPMB4TC"],
+        "level",
+        "percent",
+    )
+    assert row.heatmap
+    stock = r.get("cons_credit")
+    assert not stock.heatmap and stock.transform == "level"
+
+
 def test_ids_unique_and_tabs_known():
     r = registry.load()
     assert len(r.ids) == len(set(r.ids))
