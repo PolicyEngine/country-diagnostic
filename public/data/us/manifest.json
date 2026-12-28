@@ -2499,17 +2499,6 @@
    "in_downloads": true
   },
   {
-   "id": "cfnai_ma3",
-   "label": "Chicago Fed National Activity Index, 3-month average (85 indicators; zero is trend growth, below -0.7 has signalled recessions)",
-   "publisher": "Federal Reserve Bank of Chicago",
-   "last_release": null,
-   "next_release": null,
-   "data_through": "2026-11",
-   "status": "ok",
-   "error": null,
-   "in_downloads": false
-  },
-  {
    "id": "philly_activity",
    "label": "Philadelphia Fed manufacturing survey: current general activity (diffusion index, seasonally adjusted)",
    "publisher": "Federal Reserve Bank of Philadelphia",
@@ -2755,6 +2744,10 @@
   {
    "plan_id": "release_cal_fomc",
    "reason": "Calendar source: us/calendar.py"
+  },
+  {
+   "plan_id": "cfnai_ma3",
+   "reason": "Source: the Chicago Fed's own file stops at April 2026 (checked 27 December 2026), and FRED's terms (fred.stlouisfed.org/legal) bar storing its copy without consent"
   },
   {
    "plan_id": "release_cal_bea",

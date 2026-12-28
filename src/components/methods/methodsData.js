@@ -314,6 +314,11 @@ const LEFT_OUT = {
     tag: "Planned",
     reason: "CBO's website does not allow automated downloads of them. The charts start with the projections of February 2024.",
   },
+  cfnai_ma3: {
+    name: "Chicago Fed National Activity Index",
+    tag: "Needs permission",
+    reason: "The Chicago Fed's own data file stops at April 2026. The St. Louis Fed's FRED site has later months, but its terms do not allow a copy to be stored without its consent.",
+  },
 };
 
 // Left out whatever the manifest says; a country lists its own (countries/*.js, methods.leftOut)
