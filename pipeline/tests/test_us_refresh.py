@@ -181,7 +181,8 @@ def test_us_kind_and_wording(tmp_path, monkeypatch):
     rel = "public/data/us/series/cpi.json"
     path = tmp_path / rel
     path.parent.mkdir(parents=True)
-    head = json.loads((REPO_ROOT / rel).read_text())
+    # as after a good fetch: the committed file says "failed" on a day BLS did not answer
+    head = {**json.loads((REPO_ROOT / rel).read_text()), "status": "ok"}
     monkeypatch.setattr(refresh, "_at_head", lambda r: head if r == rel else None)
 
     def check(changed: dict, others=()):
