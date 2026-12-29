@@ -326,7 +326,7 @@ OUTTURN_NOTES = {
 
 def _known_cbo(out_dir: Path) -> list[str]:
     """The CBO vintages the committed files hold."""
-    held = read_json(out_dir / "vintages" / "gdp.json") or {}
+    held = read_json(out_dir / "vintages" / "cpi.json") or {}
     return [v["id"] for v in held.get("vintages", []) if v.get("publisher") == "CBO"]
 
 

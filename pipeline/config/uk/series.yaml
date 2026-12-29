@@ -1029,6 +1029,31 @@ series:
   - 300000
 # No hard_bounds: a breach would stop the refresh. sources/ofgem.py refuses an
 # implausible level instead, which fails this series alone
+- id: ppi_output
+  plan_id: ppi_output
+  typical_lag: "~4-5 weeks"
+  tab: prices
+  group: Pipeline
+  label: Output prices, manufactured products, change on a year earlier
+  short_label: PPI output
+  unit: index
+  decimals: 1
+  frequency: M
+  period_convention: point
+  transform: pct_change_12m
+  heatmap: true
+  good: lower
+  source:
+    kind: ons
+    publisher: ONS
+    dataset: PPI
+    series_id: GB7S
+    uri: /economy/inflationandpriceindices/timeseries/gb7s/ppi
+    url: https://api.beta.ons.gov.uk/v1/data?uri=/economy/inflationandpriceindices/timeseries/gb7s/ppi
+    licence: OGL-UK-3.0
+  hard_bounds:
+  - 50
+  - 400
 - id: ofgem_cap
   plan_id: ofgem_cap
   typical_lag: "announced ~5 weeks before each quarter"
@@ -1051,79 +1076,77 @@ series:
     licence: OGL-UK-3.0
 excluded:
 - plan_id: cpi_services
-  reason: "Not used by a PolicyEngine model or Budget analysis (checked 29 December 2026)"
+  reason: "Not one of the main national inputs to PolicyEngine's models or Budget analysis (checked 29 December 2026)"
 - plan_id: cpi_goods
-  reason: "Not used by a PolicyEngine model or Budget analysis (checked 29 December 2026)"
-- plan_id: ppi_output
-  reason: "Not used by a PolicyEngine model or Budget analysis (checked 29 December 2026)"
+  reason: "Not one of the main national inputs to PolicyEngine's models or Budget analysis (checked 29 December 2026)"
 - plan_id: ppi_input
-  reason: "Not used by a PolicyEngine model or Budget analysis (checked 29 December 2026)"
+  reason: "Not one of the main national inputs to PolicyEngine's models or Budget analysis (checked 29 December 2026)"
 - plan_id: import_prices
-  reason: "Not used by a PolicyEngine model or Budget analysis (checked 29 December 2026)"
+  reason: "Not one of the main national inputs to PolicyEngine's models or Budget analysis (checked 29 December 2026)"
 - plan_id: ias_expect
-  reason: "Not used by a PolicyEngine model or Budget analysis (checked 29 December 2026)"
+  reason: "Not one of the main national inputs to PolicyEngine's models or Budget analysis (checked 29 December 2026)"
 - plan_id: dmp_price_expect
-  reason: "Not used by a PolicyEngine model or Budget analysis (checked 29 December 2026)"
+  reason: "Not one of the main national inputs to PolicyEngine's models or Budget analysis (checked 29 December 2026)"
 - plan_id: hci_decile
-  reason: "Not used by a PolicyEngine model or Budget analysis (checked 29 December 2026)"
+  reason: "Not one of the main national inputs to PolicyEngine's models or Budget analysis (checked 29 December 2026)"
 - plan_id: emp_rate
-  reason: "Not used by a PolicyEngine model or Budget analysis (checked 29 December 2026)"
+  reason: "Not one of the main national inputs to PolicyEngine's models or Budget analysis (checked 29 December 2026)"
 - plan_id: payrolled
-  reason: "Not used by a PolicyEngine model or Budget analysis (checked 29 December 2026)"
+  reason: "Not one of the main national inputs to PolicyEngine's models or Budget analysis (checked 29 December 2026)"
 - plan_id: claimant
-  reason: "Not used by a PolicyEngine model or Budget analysis (checked 29 December 2026)"
+  reason: "Not one of the main national inputs to PolicyEngine's models or Budget analysis (checked 29 December 2026)"
 - plan_id: youth_unemp
-  reason: "Not used by a PolicyEngine model or Budget analysis (checked 29 December 2026)"
+  reason: "Not one of the main national inputs to PolicyEngine's models or Budget analysis (checked 29 December 2026)"
 - plan_id: inact_rate
-  reason: "Not used by a PolicyEngine model or Budget analysis (checked 29 December 2026)"
+  reason: "Not one of the main national inputs to PolicyEngine's models or Budget analysis (checked 29 December 2026)"
 - plan_id: lt_sick
-  reason: "Not used by a PolicyEngine model or Budget analysis (checked 29 December 2026)"
+  reason: "Not one of the main national inputs to PolicyEngine's models or Budget analysis (checked 29 December 2026)"
 - plan_id: redund
-  reason: "Not used by a PolicyEngine model or Budget analysis (checked 29 December 2026)"
+  reason: "Not one of the main national inputs to PolicyEngine's models or Budget analysis (checked 29 December 2026)"
 - plan_id: awe_regular
-  reason: "Not used by a PolicyEngine model or Budget analysis (checked 29 December 2026)"
+  reason: "Not one of the main national inputs to PolicyEngine's models or Budget analysis (checked 29 December 2026)"
 - plan_id: awe_private
-  reason: "Not used by a PolicyEngine model or Budget analysis (checked 29 December 2026)"
+  reason: "Not one of the main national inputs to PolicyEngine's models or Budget analysis (checked 29 December 2026)"
 - plan_id: awe_public
-  reason: "Not used by a PolicyEngine model or Budget analysis (checked 29 December 2026)"
+  reason: "Not one of the main national inputs to PolicyEngine's models or Budget analysis (checked 29 December 2026)"
 - plan_id: rti_median_pay
-  reason: "Not used by a PolicyEngine model or Budget analysis (checked 29 December 2026)"
+  reason: "Not one of the main national inputs to PolicyEngine's models or Budget analysis (checked 29 December 2026)"
 - plan_id: real_regular
-  reason: "Not used by a PolicyEngine model or Budget analysis (checked 29 December 2026)"
+  reason: "Not one of the main national inputs to PolicyEngine's models or Budget analysis (checked 29 December 2026)"
 - plan_id: saving_ratio
-  reason: "Not used by a PolicyEngine model or Budget analysis (checked 29 December 2026)"
+  reason: "Not one of the main national inputs to PolicyEngine's models or Budget analysis (checked 29 December 2026)"
 - plan_id: services
-  reason: "Not used by a PolicyEngine model or Budget analysis (checked 29 December 2026)"
+  reason: "Not one of the main national inputs to PolicyEngine's models or Budget analysis (checked 29 December 2026)"
 - plan_id: production
-  reason: "Not used by a PolicyEngine model or Budget analysis (checked 29 December 2026)"
+  reason: "Not one of the main national inputs to PolicyEngine's models or Budget analysis (checked 29 December 2026)"
 - plan_id: construction
-  reason: "Not used by a PolicyEngine model or Budget analysis (checked 29 December 2026)"
+  reason: "Not one of the main national inputs to PolicyEngine's models or Budget analysis (checked 29 December 2026)"
 - plan_id: retail
-  reason: "Not used by a PolicyEngine model or Budget analysis (checked 29 December 2026)"
+  reason: "Not one of the main national inputs to PolicyEngine's models or Budget analysis (checked 29 December 2026)"
 - plan_id: insolvencies
-  reason: "Not used by a PolicyEngine model or Budget analysis (checked 29 December 2026)"
+  reason: "Not one of the main national inputs to PolicyEngine's models or Budget analysis (checked 29 December 2026)"
 - plan_id: gilt_2y
-  reason: "Not used by a PolicyEngine model or Budget analysis (checked 29 December 2026)"
+  reason: "Not one of the main national inputs to PolicyEngine's models or Budget analysis (checked 29 December 2026)"
 - plan_id: mort_2y
-  reason: "Not used by a PolicyEngine model or Budget analysis (checked 29 December 2026)"
+  reason: "Not one of the main national inputs to PolicyEngine's models or Budget analysis (checked 29 December 2026)"
 - plan_id: mort_5y
-  reason: "Not used by a PolicyEngine model or Budget analysis (checked 29 December 2026)"
+  reason: "Not one of the main national inputs to PolicyEngine's models or Budget analysis (checked 29 December 2026)"
 - plan_id: mort_eff
-  reason: "Not used by a PolicyEngine model or Budget analysis (checked 29 December 2026)"
+  reason: "Not one of the main national inputs to PolicyEngine's models or Budget analysis (checked 29 December 2026)"
 - plan_id: mort_approvals
-  reason: "Not used by a PolicyEngine model or Budget analysis (checked 29 December 2026)"
+  reason: "Not one of the main national inputs to PolicyEngine's models or Budget analysis (checked 29 December 2026)"
 - plan_id: mort_arrears
-  reason: "Not used by a PolicyEngine model or Budget analysis (checked 29 December 2026)"
+  reason: "Not one of the main national inputs to PolicyEngine's models or Budget analysis (checked 29 December 2026)"
 - plan_id: cons_credit
-  reason: "Not used by a PolicyEngine model or Budget analysis (checked 29 December 2026)"
+  reason: "Not one of the main national inputs to PolicyEngine's models or Budget analysis (checked 29 December 2026)"
 - plan_id: saving_rates
-  reason: "Not used by a PolicyEngine model or Budget analysis (checked 29 December 2026)"
+  reason: "Not one of the main national inputs to PolicyEngine's models or Budget analysis (checked 29 December 2026)"
 - plan_id: starts
-  reason: "Not used by a PolicyEngine model or Budget analysis (checked 29 December 2026)"
+  reason: "Not one of the main national inputs to PolicyEngine's models or Budget analysis (checked 29 December 2026)"
 - plan_id: psnfl
-  reason: "Not used by a PolicyEngine model or Budget analysis (checked 29 December 2026)"
+  reason: "Not one of the main national inputs to PolicyEngine's models or Budget analysis (checked 29 December 2026)"
 - plan_id: receipts
-  reason: "Not used by a PolicyEngine model or Budget analysis (checked 29 December 2026)"
+  reason: "Not one of the main national inputs to PolicyEngine's models or Budget analysis (checked 29 December 2026)"
 - plan_id: nlw_bite
   reason: 'UNVERIFIED in the plan: no machine-readable source; v1.1'
 - plan_id: incorporations

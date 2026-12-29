@@ -997,6 +997,10 @@ def build_all(
                 "status": "failed",
                 "error": f"{type(error).__name__}: {error}",
             }
+    # forecasts no longer published leave the manifest with their files
+    vint = {
+        k: v for k, v in vint.items() if k.removesuffix("_spf") in vintages.PUBLISHED
+    }
     build_dials(registry, payloads, cbo, out_dir, now, report)
     if calendar is not None:
         assign_status(

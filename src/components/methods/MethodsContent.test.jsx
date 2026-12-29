@@ -163,7 +163,7 @@ describe("the methods helpers", () => {
       { plan_id: "something_new", reason: "UNVERIFIED: hand download into data_inputs/ still to do" },
     ]);
     expect(rows.map((r) => r.id)).toEqual(["not_in_models", "ofgem_cap", "incorporations", "gfk", "pmi", "nowcasts"]);
-    expect(rows.map((r) => r.tag)).toEqual(["Not used", "Planned", "No history", "Needs paid licence", "Needs paid licence", "Planned"]);
+    expect(rows.map((r) => r.tag)).toEqual(["Left out", "Planned", "No history", "Needs paid licence", "Needs paid licence", "Planned"]);
   });
 
   it("lets no raw id or build note from either published manifest onto the page", () => {

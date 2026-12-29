@@ -1706,11 +1706,223 @@
      ]
     }
    ]
+  },
+  {
+   "id": "pipeline",
+   "label": "Pipeline",
+   "rows": [
+    {
+     "series": "ppi_output",
+     "label": "Output prices, manufactured products, change on a year earlier",
+     "short_label": "PPI output",
+     "unit": "percent",
+     "decimals": 1,
+     "transform": "pct_change_12m",
+     "transform_label": "Percentage change on a year earlier",
+     "frequency": "M",
+     "period_convention": "point",
+     "coloured": true,
+     "good": "lower",
+     "latest": {
+      "period": "2026-11",
+      "label": "2026 NOV",
+      "name": "November 2026",
+      "column": "2026-11",
+      "value": 4.9758,
+      "z": 1.16
+     },
+     "baseline": {
+      "start": "2016-01",
+      "end": "2019-12",
+      "mean": 2.5681,
+      "sd": 2.0683,
+      "n": 48,
+      "short": false,
+      "sd_floor": null
+     },
+     "baselines": {
+      "2016-19": {
+       "start": "2016-01",
+       "end": "2019-12",
+       "mean": 2.5681,
+       "sd": 2.0683,
+       "n": 48,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2015-19": {
+       "start": "2015-01",
+       "end": "2019-12",
+       "mean": 1.5081,
+       "sd": 2.8277,
+       "n": 60,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      },
+      "2010-19": {
+       "start": "2010-01",
+       "end": "2019-12",
+       "mean": 2.1753,
+       "sd": 2.9734,
+       "n": 120,
+       "short": false,
+       "sd_floor": null,
+       "coloured": true,
+       "flags": []
+      }
+     },
+     "flags": [],
+     "status": "ok",
+     "release": {
+      "last_release": "2026-12-16",
+      "next_release": "2027-01-20"
+     },
+     "data_through": "2026-11",
+     "data_through_label": "November 2026",
+     "source": {
+      "publisher": "ONS",
+      "dataset": "PPI",
+      "series_id": "GB7S"
+     },
+     "cells": [
+      {
+       "period": "2025-06",
+       "source_period": "2025-06",
+       "label": "2025 JUN",
+       "value": 2.2857,
+       "z": -0.14
+      },
+      {
+       "period": "2025-07",
+       "source_period": "2025-07",
+       "label": "2025 JUL",
+       "value": 2.7837,
+       "z": 0.1
+      },
+      {
+       "period": "2025-08",
+       "source_period": "2025-08",
+       "label": "2025 AUG",
+       "value": 3.1451,
+       "z": 0.28
+      },
+      {
+       "period": "2025-09",
+       "source_period": "2025-09",
+       "label": "2025 SEP",
+       "value": 3.5125,
+       "z": 0.46
+      },
+      {
+       "period": "2025-10",
+       "source_period": "2025-10",
+       "label": "2025 OCT",
+       "value": 3.6585,
+       "z": 0.53
+      },
+      {
+       "period": "2025-11",
+       "source_period": "2025-11",
+       "label": "2025 NOV",
+       "value": 3.431,
+       "z": 0.42
+      },
+      {
+       "period": "2025-12",
+       "source_period": "2025-12",
+       "label": "2025 DEC",
+       "value": 3.2166,
+       "z": 0.31
+      },
+      {
+       "period": "2026-01",
+       "source_period": "2026-01",
+       "label": "2026 JAN",
+       "value": 2.5568,
+       "z": -0.01
+      },
+      {
+       "period": "2026-02",
+       "source_period": "2026-02",
+       "label": "2026 FEB",
+       "value": 1.7705,
+       "z": -0.39
+      },
+      {
+       "period": "2026-03",
+       "source_period": "2026-03",
+       "label": "2026 MAR",
+       "value": 3.1117,
+       "z": 0.26
+      },
+      {
+       "period": "2026-04",
+       "source_period": "2026-04",
+       "label": "2026 APR",
+       "value": 4.0845,
+       "z": 0.73
+      },
+      {
+       "period": "2026-05",
+       "source_period": "2026-05",
+       "label": "2026 MAY",
+       "value": 3.7789,
+       "z": 0.59
+      },
+      {
+       "period": "2026-06",
+       "source_period": "2026-06",
+       "label": "2026 JUN",
+       "value": 3.4916,
+       "z": 0.45
+      },
+      {
+       "period": "2026-07",
+       "source_period": "2026-07",
+       "label": "2026 JUL",
+       "value": 3.3333,
+       "z": 0.37
+      },
+      {
+       "period": "2026-08",
+       "source_period": "2026-08",
+       "label": "2026 AUG",
+       "value": 3.9501,
+       "z": 0.67
+      },
+      {
+       "period": "2026-09",
+       "source_period": "2026-09",
+       "label": "2026 SEP",
+       "value": 4.7091,
+       "z": 1.04
+      },
+      {
+       "period": "2026-10",
+       "source_period": "2026-10",
+       "label": "2026 OCT",
+       "value": 5.0519,
+       "z": 1.2
+      },
+      {
+       "period": "2026-11",
+       "source_period": "2026-11",
+       "label": "2026 NOV",
+       "value": 4.9758,
+       "z": 1.16
+      }
+     ]
+    }
+   ]
   }
  ],
  "omitted_groups": [],
  "data_through": "November 2026",
  "data_through_period": "2026-11",
- "content_hash": "sha256:4d42741c642bceefba950d1a01e7f933d2e9fbef8442606dba9fbcd3d2a6a3b7",
- "generated_at": "2026-12-29T07:01:25Z"
+ "content_hash": "sha256:2a7eb670a2346caaee19f860042fd63fd965365368cc668052498ab1c6586020",
+ "generated_at": "2026-12-29T07:11:41Z"
 }

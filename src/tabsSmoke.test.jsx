@@ -76,7 +76,7 @@ describe("tab structure", () => {
         .map((section) => [section.value, section.heatMap]),
     );
     expect(groups).toEqual({
-      prices: ["Headline", "Underlying", "Essentials"],
+      prices: ["Headline", "Underlying", "Essentials", "Pipeline"],
       jobs: ["Unemployment", "Tightness"],
       pay: ["Earnings", "Real pay", "Household income"],
       growth: ["Output", "Spending", "Business"],

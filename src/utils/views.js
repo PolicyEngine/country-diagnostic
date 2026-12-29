@@ -38,7 +38,7 @@ export const VIEWS = [
     value: "prices",
     label: "Prices",
     icon: "tag",
-    heatMap: ["Headline", "Underlying", "Essentials"],
+    heatMap: ["Headline", "Underlying", "Essentials", "Pipeline"],
     cards: [
       { title: "Inflation: CPI, CPIH and RPI", icon: "percent", line: "Each index's change on a year earlier, with the 2% target.", kind: "series", series: ["cpi", "cpih", "rpi"], name: "CPI inflation", target: { value: 2, label: "2% target" }, subtitle: "12-month rates. The Bank of England's 2% target applies to CPI only." },
       { title: "Inflation in food, energy and motor fuel", icon: "cart", line: "Food, household energy and motor fuel.", kind: "series", series: ["cpi_food", "cpi_energy", "cpi_motor_fuel"], name: "Food price inflation", subtitle: "Each component's own 12-month rate, not its contribution to the headline rate." },

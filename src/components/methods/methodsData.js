@@ -322,11 +322,11 @@ const LEFT_OUT = {
   },
 };
 
-// Left out because no PolicyEngine model or Budget analysis uses them
+// Left out as outside the main inputs to PolicyEngine's models
 export const NOT_IN_MODELS = {
-  name: "Series our models do not use",
-  tag: "Not used",
-  reason: "The tracker keeps the figures PolicyEngine's models, uprating rules and Budget analysis use. Industry and demographic detail, retail sales, credit, housing activity, business surveys and customs duties are left out.",
+  name: "Series outside our main model inputs",
+  tag: "Left out",
+  reason: "The tracker keeps the main national figures behind PolicyEngine's models, uprating rules and Budget analysis. Industry and demographic detail, retail sales, credit, housing activity, business surveys and customs duties are left out.",
 };
 
 // Left out whatever the manifest says; a country lists its own (countries/*.js, methods.leftOut)

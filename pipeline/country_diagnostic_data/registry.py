@@ -21,7 +21,7 @@ TAB_LABELS = {
 }
 # Heat-map groups in page order (PLAN.md section 4; src/utils/views.js)
 GROUPS = {
-    "prices": ["Headline", "Underlying", "Essentials"],
+    "prices": ["Headline", "Underlying", "Essentials", "Pipeline"],
     "jobs": ["Unemployment", "Tightness"],
     "pay": ["Earnings", "Real pay", "Household income"],
     "growth": ["Output", "Spending", "Business"],
