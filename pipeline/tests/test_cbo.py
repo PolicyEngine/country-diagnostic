@@ -142,32 +142,10 @@ def test_baseline_changes_cover_the_tracker_series():
     assert data["credit"]["url"] == "https://cbo-baseline-tracker.vercel.app"
 
 
-@pytest.mark.parametrize("variable", ["deficit", "debt"])
-def test_vintages_files(variable):
-    data = read(us_build.VINTAGES_FILES[variable])
-    assert data["variable"] == variable
-    assert data["period_type"] == "fiscal_year_us" and data["unit"] == "usd_bn"
-    ids = [v["id"] for v in data["vintages"]]
-    assert ids == sorted(ids) and len(set(ids)) == len(ids)
-    assert data["latest_vintage"] == "2026-02"
-    latest = data["vintages"][-1]["values"]
-    if variable == "deficit":
-        # A positive deficit: eval-projections' -1,859.16 for FY2026
-        assert latest[0] == {"period": "2026", "value": 1859.16}
-        assert len(ids) >= 100
-    assert data["summary"]["n_forecasts"] > 10
-
-
-def test_following_year_rule():
-    assert us_build.following_year("2026-02-01") == 2027
-    assert us_build.following_year("2025-10-01") == 2027
-    assert us_build.following_year("2024-06-01") == 2025
-
-
 def test_public_finances_files_carry_the_shared_prefixes():
     # The other US modules' validator leaves cbo*, forecast_comparison*,
     # public_finances* and vintages/deficit* to this build
-    for rel in [*us_build.VINTAGES_FILES.values(), "cbo_baseline_changes.json"]:
+    for rel in ["cbo_baseline_changes.json"]:
         name = rel.split("/")[-1]
         assert name.startswith(("cbo", "forecast_comparison", "public_finances")) or (
             rel.startswith("vintages/") and name.startswith("deficit")

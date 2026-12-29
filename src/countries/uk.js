@@ -33,11 +33,11 @@ export const UK = {
   checks: { daily: "07:20", afterRelease: ["07:05", "07:30", "09:00", "09:35", "10:00", "12:00", "13:00"] },
   // Overview's heat map: each tab's headline rows (heatmap/<tab>.json series)
   overviewRows: {
-    prices: ["cpi", "core_cpi", "cpi_services"],
-    jobs: ["unemp_rate", "emp_rate", "vacancies"],
-    pay: ["awe_regular", "real_regular"],
-    growth: ["gdp_3m3m", "retail"],
-    money_housing: ["gilt_10y", "mort_2y", "hpi"],
+    prices: ["cpi", "core_cpi", "cpi_food"],
+    jobs: ["unemp_rate", "vacancies"],
+    pay: ["awe_total", "real_total"],
+    growth: ["gdp_3m3m", "business_inv"],
+    money_housing: ["bank_rate", "gilt_10y", "hpi"],
   },
   siteNav: SITE_NAV_ITEMS,
   footerLinks: [
@@ -54,7 +54,7 @@ export const UK = {
       {
         key: "floor",
         lead: "A floor for interest rates",
-        text: "Bank Rate, gilt yields, and mortgage and savings rates are scored with a floor of 0.25 percentage points on their 2016-19 standard deviation: most barely moved in those years, so without it small moves would read as extreme.",
+        text: "Bank Rate and the 10-year gilt yield are scored with a floor of 0.25 percentage points on their 2016-19 standard deviation: Bank Rate barely moved in those years, so without it small moves would read as extreme.",
       },
     ],
   },

@@ -102,10 +102,10 @@ describe("three-month figures name their three months", () => {
   });
 
   it("where the window comes from the transform: UK retail, US spending", async () => {
-    await show(<SeriesCard card={spec(VIEWS, "retail")} />, { "series/retail.json": threeOnThree("retail", [["2026-10", 0.4], ["2026-11", 0.1]]) });
+    await show(<SeriesCard card={{ id: "card", title: "Retail", line: "x", series: ["retail"], name: "Retail sales volume growth", transform: { retail: "pct_change_3m_on_3m" } }} />, { "series/retail.json": threeOnThree("retail", [["2026-10", 0.4], ["2026-11", 0.1]]) });
     expect(screen.getByText(/^Retail sales volume growth was 0\.1% in September to November 2026, down from 0\.4%/)).toBeInTheDocument();
     cleanup();
-    await show(<SeriesCard card={spec(US_VIEWS, "real_pce")} />, { "series/real_pce.json": threeOnThree("real_pce", [["2026-10", 0.4], ["2026-11", 0.9]]) });
+    await show(<SeriesCard card={{ id: "card", title: "Spending", line: "x", series: ["real_pce"], name: "Real consumer spending growth", transform: "as_file" }} />, { "series/real_pce.json": threeOnThree("real_pce", [["2026-10", 0.4], ["2026-11", 0.9]]) });
     expect(screen.getByText(/^Real consumer spending growth was 0\.9% in September to November 2026, up from 0\.4%/)).toBeInTheDocument();
   });
 
@@ -187,7 +187,7 @@ describe("a chart of levels is not labelled as a change", () => {
     }
   });
 
-  const yields = (country) => cardOf(country === "us" ? US_VIEWS : VIEWS, country === "us" ? "fed_funds" : "bank_rate");
+  const yields = (country) => ({ title: "Gap", line: "x", series: country === "us" ? ["fed_funds", "tsy_2y", "tsy_10y"] : ["bank_rate", "gilt_2y", "gilt_10y"] });
   it.each(["uk", "us"])("in the %s yield gap card's CSV and sources", async (country) => {
     const card = { id: "gap", ...yields(country) };
     const files = Object.fromEntries(card.series.map((id) => [`series/${id}.json`, {

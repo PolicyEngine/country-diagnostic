@@ -76,11 +76,11 @@ describe("tab structure", () => {
         .map((section) => [section.value, section.heatMap]),
     );
     expect(groups).toEqual({
-      prices: ["Headline", "Underlying", "Essentials", "Pipeline", "Expectations", "Who it hits"],
-      jobs: ["Employment", "Unemployment", "Inactivity", "Tightness"],
-      pay: ["Earnings", "Real pay", "Minimum wage", "Household income"],
+      prices: ["Headline", "Underlying", "Essentials"],
+      jobs: ["Unemployment", "Tightness"],
+      pay: ["Earnings", "Real pay", "Household income"],
       growth: ["Output", "Spending", "Business"],
-      money_housing: ["Rates", "Mortgages", "Credit and saving", "Housing"],
+      money_housing: ["Rates", "Housing"],
       overview: ["Borrowing", "Debt", "Receipts"],
     });
   });

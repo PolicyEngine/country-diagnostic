@@ -38,11 +38,10 @@ export const VIEWS = [
     value: "prices",
     label: "Prices",
     icon: "tag",
-    heatMap: ["Headline", "Underlying", "Essentials", "Pipeline", "Expectations", "Who it hits"],
+    heatMap: ["Headline", "Underlying", "Essentials"],
     cards: [
       { title: "Inflation: CPI, CPIH and RPI", icon: "percent", line: "Each index's change on a year earlier, with the 2% target.", kind: "series", series: ["cpi", "cpih", "rpi"], name: "CPI inflation", target: { value: 2, label: "2% target" }, subtitle: "12-month rates. The Bank of England's 2% target applies to CPI only." },
-      { title: "Inflation in food, energy, services and goods", icon: "cart", line: "Food, energy, services and goods.", kind: "series", series: ["cpi_food", "cpi_energy", "cpi_services", "cpi_goods"], name: "Food price inflation", subtitle: "Each component's own 12-month rate, not its contribution to the headline rate." },
-      { title: "Inflation by household group (Household Costs Indices)", icon: "users", line: "By income decile, tenure, retirement and children, latest period.", kind: "hci_groups", subtitle: "12-month rates, latest period; the latest figures are provisional. The HCIs include mortgage interest, which CPI leaves out." },
+      { title: "Inflation in food, energy and motor fuel", icon: "cart", line: "Food, household energy and motor fuel.", kind: "series", series: ["cpi_food", "cpi_energy", "cpi_motor_fuel"], name: "Food price inflation", subtitle: "Each component's own 12-month rate, not its contribution to the headline rate." },
       { title: "CPI inflation: past forecasts and what happened", icon: "telescope", line: "Each OBR forecast against the outturn.", kind: "vintages", variable: "cpi", measure: "CPI inflation" },
       {
         title: "Energy price cap for a typical home",
@@ -66,11 +65,10 @@ export const VIEWS = [
     value: "jobs",
     label: "Jobs",
     icon: "briefcase",
-    heatMap: ["Employment", "Unemployment", "Inactivity", "Tightness"],
+    heatMap: ["Unemployment", "Tightness"],
     cards: [
-      { title: "Unemployment and inactivity rates", icon: "user", line: "Labour Force Survey, 3-month averages.", kind: "series", series: ["unemp_rate", "inact_rate"], name: "The unemployment rate", subtitle: "Labour Force Survey, 3-month windows. ONS has flagged the survey's low response rates." },
+      { title: "Unemployment rate", icon: "user", line: "Labour Force Survey, 3-month averages.", kind: "series", series: ["unemp_rate"], name: "The unemployment rate", subtitle: "Labour Force Survey, 3-month windows. ONS has flagged the survey's low response rates." },
       { title: "Vacancies per unemployed person", icon: "userPlus", line: "How tight the labour market is.", kind: "series", series: ["v_u"], name: "Vacancies per unemployed person", subtitle: "Vacancies over unemployed people for the same 3-month window." },
-      { title: "Payrolled employees, change on a year earlier", icon: "users", line: "Change on a year earlier, from HMRC's PAYE records.", kind: "series", series: ["payrolled"], name: "Growth in payrolled employees", transform: "pct_change_12m", subtitle: "Change on a year earlier. The latest month is an early estimate and is often revised." },
       { title: "Unemployment: past forecasts and what happened", icon: "telescope", line: "Each OBR forecast against the outturn.", kind: "vintages", variable: "unemployment", measure: "the unemployment rate" },
     ],
   },
@@ -78,11 +76,10 @@ export const VIEWS = [
     value: "pay",
     label: "Pay and incomes",
     icon: "wallet",
-    heatMap: ["Earnings", "Real pay", "Minimum wage", "Household income"],
+    heatMap: ["Earnings", "Real pay", "Household income"],
     cards: [
-      { title: "Pay growth before and after inflation", icon: "banknote", line: "Average weekly earnings, before and after inflation.", kind: "series", series: ["awe_regular", "real_regular", "awe_total", "real_total"], name: "Regular pay growth", subtitle: "3-month averages on a year earlier. Real pay is deflated by CPIH." },
-      { title: "Pay growth in the public and private sectors", icon: "building", line: "Regular pay growth in each sector.", kind: "series", series: ["awe_private", "awe_public"], name: "Private sector regular pay growth", subtitle: "3-month averages on a year earlier, before inflation." },
-      { title: "Household income and saving", icon: "piggy", line: "Real household disposable income per head and the saving ratio.", kind: "series", series: ["rhdi_ph", "saving_ratio"], name: "Growth in real household disposable income per head", transform: { rhdi_ph: "pct_change_4q" }, subtitle: "Quarterly. Income per head on a year earlier; the saving ratio as a share of income." },
+      { title: "Pay growth before and after inflation", icon: "banknote", line: "Average weekly earnings including bonuses, before and after inflation.", kind: "series", series: ["awe_total", "real_total"], name: "Total pay growth", subtitle: "3-month averages on a year earlier, including bonuses. Real pay is deflated by CPIH." },
+      { title: "Household income per person", icon: "piggy", line: "Real household disposable income per head.", kind: "series", series: ["rhdi_ph"], name: "Growth in real household disposable income per head", transform: { rhdi_ph: "pct_change_4q" }, subtitle: "Quarterly, change on a year earlier." },
     ],
   },
   {
@@ -91,8 +88,8 @@ export const VIEWS = [
     icon: "trend",
     heatMap: ["Output", "Spending", "Business"],
     cards: [
-      { title: "GDP growth by sector", icon: "trend", line: "3 months on the previous 3 months, with services, production and construction.", kind: "series", series: ["gdp_3m3m", "services", "production", "construction"], name: "GDP growth", transform: { services: "pct_change_3m_on_3m", production: "pct_change_3m_on_3m", construction: "pct_change_3m_on_3m" }, subtitle: "Gross value added, 3 months on the previous 3 months. Monthly estimates are revised." },
-      { title: "Growth in retail sales and household spending", icon: "cart", line: "Volumes: retail sales over 3 months on the previous 3, household spending on a year earlier.", kind: "series", series: ["retail", "hh_consumption"], name: "Retail sales volume growth", transform: { retail: "pct_change_3m_on_3m", hh_consumption: "pct_change_4q" }, subtitle: "Retail sales: 3 months on the previous 3. Consumption: quarter on the same quarter a year earlier." },
+      { title: "GDP growth", icon: "trend", line: "3 months on the previous 3 months.", kind: "series", series: ["gdp_3m3m"], name: "GDP growth", subtitle: "Gross value added, 3 months on the previous 3 months. Monthly estimates are revised." },
+      { title: "Growth in household spending and business investment", icon: "cart", line: "Volumes, change on a year earlier.", kind: "series", series: ["hh_consumption", "business_inv"], name: "Household spending growth", transform: { hh_consumption: "pct_change_4q", business_inv: "pct_change_4q" }, subtitle: "Quarterly volumes, quarter on the same quarter a year earlier." },
       { title: "GDP: past forecasts and what happened", icon: "telescope", line: "Each OBR forecast against the outturn.", kind: "vintages", variable: "gdp", measure: "GDP growth", levelVariable: "gdp_level", levelMeasure: "real GDP" },
     ],
   },
@@ -100,10 +97,9 @@ export const VIEWS = [
     value: "money_housing",
     label: "Money and housing",
     icon: "landmark",
-    heatMap: ["Rates", "Mortgages", "Credit and saving", "Housing"],
+    heatMap: ["Rates", "Housing"],
     cards: [
-      { title: "Gap between 10-year and 2-year gilt yields", icon: "percent", line: "10-year and 2-year government bond (gilt) yields and Bank Rate, and the gap between the two yields.", kind: "yield_gap", series: ["bank_rate", "gilt_2y", "gilt_10y"], how: "Bank Rate and both yields at month end.", caveat: "The 10-year yield is the Bank of England's nominal par yield and the 2-year its fitted nominal spot yield, so the two are measured on slightly different bases. The UK has no official recession dates to shade." },
-      { title: "Mortgage rates and approvals", icon: "key", line: "Quoted mortgage rates and approvals for house purchase.", kind: "series", series: ["mort_2y", "mort_5y", "mort_eff"], name: "The quoted 2-year fixed mortgage rate", extra: ["mort_approvals"], subtitle: "Quoted rates at 75% loan to value; the effective rate is what borrowers pay on average." },
+      { title: "Bank Rate and the 10-year gilt yield", icon: "percent", line: "The Bank of England's rate and the yield on 10-year government bonds (gilts).", kind: "series", series: ["bank_rate", "gilt_10y"], name: "Bank Rate", verb: "is", transform: { bank_rate: "level", gilt_10y: "level" }, subtitle: "Month end. The yield is the Bank of England's nominal par yield." },
       { title: "House prices and private rents", icon: "house", line: "Change on a year earlier.", kind: "series", series: ["hpi", "pipr"], name: "House price inflation", transform: { hpi: "pct_change_12m" }, subtitle: "Change on a year earlier. House prices are revised for several months after first release." },
     ],
   },
@@ -204,6 +200,6 @@ export const hasSubTabs = (value) => Boolean(VIEW_BY_KEY[value]?.subTabs?.length
 export const DIALS = [
   { key: "prices", series: "cpi", title: "Prices", icon: "tag", subtitle: "Consumer prices index, change on a year earlier" },
   { key: "jobs", series: "unemp_rate", title: "Jobs", icon: "briefcase", subtitle: "Labour Force Survey, 3 months to {month}; no official target" },
-  { key: "pay", series: "real_regular", title: "Pay", icon: "wallet", subtitle: "Average weekly earnings, regular pay, deflated by CPIH (ONS's headline measure)" },
+  { key: "pay", series: "real_total", title: "Pay", icon: "wallet", subtitle: "Average weekly earnings, total pay including bonuses, deflated by CPIH" },
   { key: "growth", series: "gdp_3m3m", title: "Growth", icon: "trend", subtitle: "Gross value added, 3 months on the previous 3 months" },
 ];

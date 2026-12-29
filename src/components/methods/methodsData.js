@@ -322,6 +322,13 @@ const LEFT_OUT = {
   },
 };
 
+// Left out because no PolicyEngine model or Budget analysis uses them
+export const NOT_IN_MODELS = {
+  name: "Series our models do not use",
+  tag: "Not used",
+  reason: "The tracker keeps the figures PolicyEngine's models, uprating rules and Budget analysis use. Industry and demographic detail, retail sales, credit, housing activity, business surveys and customs duties are left out.",
+};
+
 // Left out whatever the manifest says; a country lists its own (countries/*.js, methods.leftOut)
 const ALWAYS_LEFT_OUT = {
   gfk: { name: "GfK consumer confidence", tag: "Needs paid licence", reason: "The survey's figures need a paid licence." },
@@ -339,7 +346,7 @@ const ALWAYS_LEFT_OUT = {
  */
 export function leftOut(excluded, always = Object.keys(ALWAYS_LEFT_OUT)) {
   const ids = (Array.isArray(excluded) ? excluded : []).map((e) => e?.plan_id).filter((id) => Object.hasOwn(LEFT_OUT, id));
-  return [...ids.map((id) => ({ id, ...LEFT_OUT[id] })), ...always.map((id) => ({ id, ...ALWAYS_LEFT_OUT[id] }))];
+  return [{ id: "not_in_models", ...NOT_IN_MODELS }, ...ids.map((id) => ({ id, ...LEFT_OUT[id] })), ...always.map((id) => ({ id, ...ALWAYS_LEFT_OUT[id] }))];
 }
 
 export function leftOutCsv(rows, title = "What's not included") {

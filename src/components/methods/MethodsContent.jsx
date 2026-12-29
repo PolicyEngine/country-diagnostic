@@ -31,7 +31,7 @@ import { rowHasBaseline, withWindow } from "../heatmap/HeatMap";
 import LegendBox, { DeviationScale } from "../legend/LegendBox";
 import InfoTip from "../InfoTip";
 import { AllDataLinks } from "../HeaderStatus";
-import useDataFile from "../../hooks/useDataFile";
+import useDataFile, { useDataFiles } from "../../hooks/useDataFile";
 import { useManifest } from "../../hooks/useManifest";
 import { useRegistry } from "../../utils/registryContext";
 import { useCountry } from "../../utils/country";
@@ -97,8 +97,9 @@ function LineIcon({ icon: Icon, className, size = 16 }) {
   );
 }
 
-// The tabs with a heat map, for the baseline comparison
-const HEATMAP_TABS = ["prices", "jobs", "pay", "growth", "money_housing", "public_finances"];
+/** The heat-map files a country's tabs draw, for the baseline comparison. */
+export const heatmapFiles = (views) =>
+  views.flatMap((v) => [v, ...(v.subTabs ?? [])].filter((s) => s.heatMap?.length).map((s) => FILES.heatmap(s.heatMapTab ?? s.value)));
 
 /**
  * How the latest readings' shading changes under another baseline window:
@@ -199,16 +200,10 @@ function openView(tab) {
 
 /** 2016-19 against the longer windows, counted from the heat-map files. */
 function useWindowLines() {
-  const files = [
-    useDataFile(FILES.heatmap(HEATMAP_TABS[0]), PARSE.heatmap),
-    useDataFile(FILES.heatmap(HEATMAP_TABS[1]), PARSE.heatmap),
-    useDataFile(FILES.heatmap(HEATMAP_TABS[2]), PARSE.heatmap),
-    useDataFile(FILES.heatmap(HEATMAP_TABS[3]), PARSE.heatmap),
-    useDataFile(FILES.heatmap(HEATMAP_TABS[4]), PARSE.heatmap),
-    useDataFile(FILES.heatmap(HEATMAP_TABS[5]), PARSE.heatmap),
-  ];
-  const ready = files.filter((f) => f.status === "ready" && f.rows).map((f) => f.rows);
-  const loading = files.some((f) => f.status === "loading");
+  const { views } = useCountry();
+  const maps = useDataFiles(heatmapFiles(views), PARSE.heatmap);
+  const ready = Object.values(maps.files).filter(Boolean);
+  const loading = maps.status === "loading";
   const lines = ["2015-19", "2010-19"].map((win) => ({ win, ...windowShift(ready, win) }));
   return { lines, loading };
 }
@@ -260,7 +255,7 @@ function BaselineCompare({ lines, loading, base, us }) {
             lead: "What a flip is",
             text: (
               <>
-                The reading moves to the other side of the average. The 2010-19 window takes in 2010 to 2014, when {us ? "unemployment was" : "unemployment, inflation, gilt yields and mortgage rates were"} mostly higher than in {base}.{" "}
+                The reading moves to the other side of the average. The 2010-19 window takes in 2010 to 2014, when {us ? "unemployment was" : "unemployment, inflation and gilt yields were"} mostly higher than in {base}.{" "}
                 <InfoTip label="Back to the default" content={`"Reset to baseline" returns to ${base} with shading on.`} />
               </>
             ),

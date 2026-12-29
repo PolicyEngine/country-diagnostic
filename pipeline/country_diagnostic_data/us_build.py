@@ -2,10 +2,6 @@
 
 ``country-diagnostic-data build --country us`` writes:
 
-- ``vintages/deficit.json`` and ``vintages/deficit_debt.json`` (named
-  deficit* so the other US modules' validator leaves them to this one): every CBO baseline's
-  projection against the outturn, from US-CBO/eval-projections, in the same
-  shape as the UK's OBR vintages (schemas/vintages.schema.json);
 - ``cbo_baseline_changes.json``: what changed between CBO's two latest
   baselines, from US-CBO/cbo-data (both baselines from that one repo);
 - ``manifest.json``: its ``public_finances`` block only (when it was built,
@@ -303,134 +299,6 @@ def build_baseline_changes(src: CboSource) -> dict:
     }
 
 
-# The vintages files, by variable. Every Public finances file starts cbo,
-# deficit (in vintages/), forecast_comparison or public_finances: the
-# prefixes the other US modules' validator leaves to this build
-VINTAGES_FILES = {
-    "deficit": "vintages/deficit.json",
-    "debt": "vintages/deficit_debt.json",
-}
-
-# --- forecast vintages --------------------------------------------------------
-
-
-def following_year(baseline_date: str) -> int:
-    """The fiscal year after the one under way when a baseline came out
-    (projected_year_number 2 in eval-projections): FY2027 for February 2026."""
-    y, m = int(baseline_date[:4]), int(baseline_date[5:7])
-    return (y + 1 if m >= 10 else y) + 1
-
-
-VINTAGE_VARS = {
-    "deficit": {
-        "component": "deficit",
-        "label": "Federal budget deficit",
-        "sign": -1,
-        "measure": "the deficit",
-        "note": (
-            "Outturn is the federal deficit for each fiscal year (October to "
-            "September) as CBO records it in eval-projections' actuals.csv, in $ "
-            "billion; a surplus shows as a negative deficit. Totals there leave "
-            "out Fannie Mae and Freddie Mac, as do the projections."
-        ),
-    },
-    "debt": {
-        "component": "debt",
-        "label": "Federal debt held by the public",
-        "sign": 1,
-        "measure": "debt held by the public",
-        "note": (
-            "Outturn is federal debt held by the public at the end of each fiscal "
-            "year (30 September) as CBO records it in eval-projections' "
-            "actuals.csv, in $ billion."
-        ),
-    },
-}
-
-
-def build_vintages(src: CboSource, variable: str, as_of: str) -> dict:
-    spec = VINTAGE_VARS[variable]
-    sign = spec["sign"]
-    baselines = src.baseline_rows(spec["component"])
-    actual = src.actual_rows(spec["component"])
-    outturn = [
-        {
-            "period": year,
-            "value": _round(sign * value),
-            "source": f"CBO, {EVAL_PROJECTIONS_REPO} actuals.csv ({spec['component']}, $ billion)",
-            "as_of": as_of,
-        }
-        for year, value in actual.items()
-    ]
-    vintages = []
-    for date in sorted(baselines):
-        values = [
-            {"period": year, "value": _round(sign * v["value"])}
-            for year, v in sorted(baselines[date].items())
-        ]
-        # The rule the page uses for "the following year" must be CBO's own
-        for year, v in baselines[date].items():
-            if v["year_number"] == 2 and int(year) != following_year(date):
-                raise CboDataError(
-                    f"{date}: year 2 is FY{year}, not FY{following_year(date)}"
-                )
-        vintages.append(
-            {
-                "id": date[:7],
-                "label": baseline_label(date[:7]),
-                "publisher": "CBO",
-                "source": "eval_projections",
-                "values": values,
-                "base": None,
-            }
-        )
-    ids = [v["id"] for v in vintages]
-    if len(set(ids)) != len(ids):
-        raise CboDataError(f"{variable}: two baselines in one month")
-    # The headline's own figure, for the page to check against (vintages.js)
-    outturn_by_year = {o["period"]: o["value"] for o in outturn}
-    gaps = []
-    for v in vintages:
-        if v["id"] < SINCE:
-            continue
-        target = str(following_year(v["id"] + "-01"))
-        if target in EXCLUDED_YEARS:
-            continue
-        point = next((p for p in v["values"] if p["period"] == target), None)
-        if point and target in outturn_by_year:
-            gaps.append(abs(point["value"] - outturn_by_year[target]))
-    return {
-        "variable": variable,
-        "label": spec["label"],
-        "unit": "usd_bn",
-        "period_type": "fiscal_year_us",
-        "outturn": outturn,
-        "outturn_note": spec["note"],
-        "outturn_as_at_last_forecast": [],
-        "vintages": vintages,
-        "latest_vintage": vintages[-1]["id"],
-        "summary": {
-            "horizon": "following fiscal year",
-            "n_forecasts": len(gaps),
-            "mean_abs_difference": _round(sum(gaps) / len(gaps), 4) if gaps else None,
-            "difference_unit": "usd_bn",
-            "excluded_periods": EXCLUDED_YEARS,
-            "since": SINCE,
-        },
-        "reproduction_check": None,
-        "source_files": [
-            {
-                "name": f["name"],
-                "sha256": f["sha256"],
-                "publication": f"{EVAL_PROJECTIONS_REPO} at {EVAL_PROJECTIONS_COMMIT[:12]}",
-            }
-            for f in src.files.values()
-            if f["name"].startswith(EVAL_PROJECTIONS_REPO)
-        ],
-        "licence": LICENCE,
-    }
-
-
 def build_us(
     fetcher: Fetcher,
     out_dir: Path = US_PUBLIC_DATA,
@@ -442,10 +310,7 @@ def build_us(
     stamp = now.strftime("%Y-%m-%dT%H:%M:%SZ")
     report = Report()
     src = CboSource(fetcher)
-    as_of = now.date().isoformat()
     payloads = {
-        VINTAGES_FILES["deficit"]: build_vintages(src, "deficit", as_of),
-        VINTAGES_FILES["debt"]: build_vintages(src, "debt", as_of),
         "cbo_baseline_changes.json": build_baseline_changes(src),
     }
     # source_files for the baseline-changes file: every cbo-data file read
@@ -469,7 +334,7 @@ def build_us(
                 "id": "eval_projections",
                 "repo": EVAL_PROJECTIONS_REPO,
                 "commit": EVAL_PROJECTIONS_COMMIT,
-                "files": [VINTAGES_FILES["deficit"], VINTAGES_FILES["debt"]],
+                "files": ["cbo_baseline_changes.json"],
             },
             {
                 "id": "cbo_data",

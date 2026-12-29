@@ -888,7 +888,7 @@ DIAL_SPECS = {
     "pay": {
         "title": "Pay",
         "scale": [-4, 6],
-        "subtitle": "Average weekly earnings, regular pay, deflated by CPIH (ONS's headline measure)",
+        "subtitle": "Average weekly earnings, total pay including bonuses, deflated by CPIH",
         "target": None,
         "obr": None,
         "zero": True,

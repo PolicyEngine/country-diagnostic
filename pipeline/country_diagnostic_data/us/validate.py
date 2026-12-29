@@ -27,6 +27,7 @@ from ..build import staleness
 from . import published
 from .paths import REPO_ROOT, US_DATA, US_SCHEMAS_DIR
 from .registry import load
+from .vintages import PUBLISHED
 
 ALL_CHECKS = ["schema", "sanity-bounds", "stale-data"]
 PREFIX = "public/data/us/"
@@ -261,9 +262,14 @@ def check_lost(base_ref: str, data_dir: Path = US_DATA) -> list[str]:
         {d["id"] for d in (x or {}).get("dials", [])}
         for x in (old("dials.json"), _load(data_dir / "dials.json"))
     )
-    errors += [f"dials.json: the {d} dial is gone" for d in sorted(before - now)]
+    dials = {s.dial for s in r.series if s.dial}
+    errors += [
+        f"dials.json: the {d} dial is gone" for d in sorted((before - now) & dials)
+    ]
     for name in _git("ls-tree", "--name-only", base_ref, PREFIX + "vintages/").split():
         rel = name.removeprefix(PREFIX)
+        if Path(rel).stem.removesuffix("_spf") not in PUBLISHED:
+            continue  # no longer published
         before, now = old(rel) or {}, _load(data_dir / rel) or {}
         for key in ("vintages", "outturn"):
             if len(now.get(key) or []) < len(before.get(key) or []):

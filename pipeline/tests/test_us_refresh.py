@@ -18,6 +18,7 @@ from country_diagnostic_data.http import FetchError
 from country_diagnostic_data.paths import REPO_ROOT
 from country_diagnostic_data.us import bls, build, calendar, cbo_econ, export, validate
 from country_diagnostic_data.us import households as us_households
+from country_diagnostic_data.us import registry as us_registry
 from country_diagnostic_data.us.paths import US_DATA
 from country_diagnostic_data.us.registry import load
 
@@ -256,7 +257,11 @@ def test_bea_dates_file_adds_the_dates_after_the_page():
     ]
 
 
-def test_retail_sales_never_alerts_without_a_census_key(monkeypatch):
+def test_retail_sales_never_alerts_without_a_census_key(monkeypatch, fixtures):
+    # the US list before it was cut to the model inputs, which had Census series
+    full = us_registry.load(fixtures / "us_series_before_trim.yaml")
+    monkeypatch.setattr(us_registry, "load", lambda: full)
+
     class Offline:
         def get_text(self, url, max_age=None):
             if url != calendar.CENSUS_PAGE:
@@ -385,19 +390,19 @@ def test_validate_catches_a_tab_that_lost_its_data(us_copy):
         fn(data)
         path.write_text(json.dumps(data))
 
-    (us_copy / "series/quits_rate.json").unlink()
+    (us_copy / "series/payrolls.json").unlink()
     edit("series/cpi.json", lambda d: d.update(observations=d["observations"][-24:]))
-    edit("heatmap/pay.json", lambda d: d.update(groups=[]))
+    edit("heatmap/jobs.json", lambda d: d.update(groups=[]))
     edit("dials.json", lambda d: d["dials"].pop())
-    edit("vintages/gdp_spf.json", lambda d: d.update(vintages=[]))
+    edit("vintages/cpi_spf.json", lambda d: d.update(vintages=[]))
     edit(
         "households.json",
         lambda d: d["indexing"]["poverty_guidelines"].update(rows=[]),
     )
     errors = "\n".join(validate.check_lost("HEAD", us_copy))
     for expected in (
-        "quits_rate:", "cpi:", "heatmap pay:", "the growth dial is gone",
-        "vintages/gdp_spf.json: fewer vintages", "indexing/poverty_guidelines/rows",
+        "payrolls:", "cpi:", "heatmap jobs:", "the growth dial is gone",
+        "vintages/cpi_spf.json: fewer vintages", "indexing/poverty_guidelines/rows",
     ):  # fmt: skip
         assert expected in errors
 

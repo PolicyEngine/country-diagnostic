@@ -192,6 +192,19 @@ def _complete(r: dict, registry) -> dict:
     return r
 
 
+def followed(releases: list[dict], registry) -> list[dict]:
+    """The releases that move a series the tracker holds, each with only those
+    series. The OBR's forecasts move no series file and always count."""
+    if registry is None:
+        return releases
+    held = {s.id for s in registry.series}
+    out = [
+        dict(r, series=[i for i in r.get("series") or [] if i in held])
+        for r in releases
+    ]
+    return [r for r in out if r["series"] or r["publisher"] == OBR]
+
+
 def series_for(topic: dict, registry) -> list[str]:
     if registry is None:
         return []
@@ -456,7 +469,7 @@ def build_calendar(
 
     unique: dict[str, dict] = {}
     for r in sorted(
-        ons + govuk + [r for r in hand_dates() if in_window(r)],
+        followed(ons + govuk + [r for r in hand_dates() if in_window(r)], registry),
         key=lambda r: (r["date"], r.get("time") or "", r["label"]),
     ):
         base = {

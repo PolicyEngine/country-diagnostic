@@ -68,6 +68,16 @@ CBO_COVERAGE = (
 # --- outturns -----------------------------------------------------------------------------
 
 
+# The variables whose forecast files the page shows: CPI-U is the one PolicyEngine
+# US takes from CBO. The rest are still worked out, so adding one back is one word.
+PUBLISHED = {"cpi"}
+
+
+def _publish(path: Path, payload: dict, *args) -> None:
+    if path.stem.removesuffix("_spf") in PUBLISHED:
+        write_if_changed(path, payload, *args)
+
+
 def _monthly(payload: dict | None) -> dict[str, float]:
     return {
         o["period"]: o["value"]
@@ -372,7 +382,7 @@ def build_cbo(fetcher, outs: dict, out_dir: Path, now: str, report: Report) -> d
             summarise(vintages, outturn, "cbo"),
             {"coverage_note": CBO_COVERAGE},
         )
-        write_if_changed(
+        _publish(
             out_dir / "vintages" / f"{var}.json", payload, report, {"generated_at": now}
         )
         summary[var] = payload["latest_vintage"]
@@ -424,7 +434,7 @@ def build_cbo(fetcher, outs: dict, out_dir: Path, now: str, report: Report) -> d
             "coverage_note": CBO_COVERAGE,
         },
     )
-    write_if_changed(
+    _publish(
         out_dir / "vintages" / "gdp_level.json", payload, report, {"generated_at": now}
     )
     summary["gdp_level"] = payload["latest_vintage"]
@@ -482,7 +492,7 @@ def build_spf(
             files,
             summarise(vintages, outs[oname], "spf"),
         )
-        write_if_changed(
+        _publish(
             out_dir / "vintages" / f"{var}_spf.json",
             payload,
             report,
@@ -518,7 +528,7 @@ def build_spf(
         files,
         summarise(vintages, outs["unemployment"], "spf"),
     )
-    write_if_changed(
+    _publish(
         out_dir / "vintages" / "unemployment_spf.json",
         payload,
         report,
@@ -592,7 +602,7 @@ def build_spf(
             "method_note": "Growth between SPF's annual-average levels for the years after the survey year; SPF's median for the survey year itself is a level, and the previous year's level is not in the same row."
         },
     )
-    write_if_changed(
+    _publish(
         out_dir / "vintages" / "gdp_spf.json", payload, report, {"generated_at": now}
     )
     summary["gdp_spf"] = payload["latest_vintage"]
@@ -618,7 +628,7 @@ def build_spf(
             "method_note": "Implied level path: each survey's annual-average levels, scaled so that the last quarter the forecasters knew (the quarter before the survey) equals today's BEA estimate of that quarter. SPF levels are in the chained dollars of their time, so only their growth is used.",
         },
     )
-    write_if_changed(
+    _publish(
         out_dir / "vintages" / "gdp_level_spf.json",
         payload,
         report,
@@ -669,4 +679,4 @@ def build_vintages(
             "status": "failed",
             "error": f"{type(error).__name__}: {error}",
         }
-    return summary
+    return {k: v for k, v in summary.items() if k.removesuffix("_spf") in PUBLISHED}

@@ -3,11 +3,16 @@ and BEA-breadth parsers on small inline fixtures, the derived series, the
 BLS batch split and the heat-map importance and folding fields."""
 
 from datetime import date
+from pathlib import Path
 
 import pytest
 from country_diagnostic_data.us import breadth, build, regional
 from country_diagnostic_data.us import fetch as us_fetch
 from country_diagnostic_data.us import registry as us_registry
+
+# The US list before it was cut to the model inputs (29 December 2026): the
+# fetchers of the series left out are still in the package
+FULL_US = Path(__file__).parent / "fixtures" / "us_series_before_trim.yaml"
 
 
 def test_dallas_trimmed_mean_takes_the_12_month_column():
@@ -129,7 +134,7 @@ def test_bls_batches_split_by_committed_history(monkeypatch):
 
     monkeypatch.setattr(us_fetch.bls, "fetch_api", fake_fetch_api)
     monkeypatch.setattr(us_fetch, "_has_history", lambda sid: sid == "cpi")
-    reg = us_registry.load()
+    reg = us_registry.load(FULL_US)
     out = us_fetch.fetch_all(reg, None, date(2026, 12, 18), only={"cpi", "u1"})
     assert out["cpi"].status == "ok" and out["u1"].status == "ok"
     assert sorted(calls) == [(("CUUR0000SA0",), 2025), (("LNS13025670",), 2007)]

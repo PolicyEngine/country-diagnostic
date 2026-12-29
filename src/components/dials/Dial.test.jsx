@@ -155,7 +155,7 @@ describe("a dial", () => {
     const { dialSubtitle } = await import("./Dial");
     expect(dialSubtitle(spec("jobs").subtitle, { period_name: "July to September 2026" })).toBe("Labour Force Survey, 3 months to September 2026; no official target");
     expect(dialSubtitle(spec("jobs").subtitle, null)).toBe("Labour Force Survey, 3-month averages; no official target");
-    expect(spec("pay").subtitle).toBe("Average weekly earnings, regular pay, deflated by CPIH (ONS's headline measure)");
+    expect(spec("pay").subtitle).toBe("Average weekly earnings, total pay including bonuses, deflated by CPIH");
   });
 
   it("says when its series is not updated on time, in its foot", async () => {
