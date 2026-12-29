@@ -465,6 +465,24 @@ def build_calendar(fetcher, today: date, previous: dict | None = None) -> dict:
         more = [sid for sid in extra.get(r["label"], []) if sid not in r["series"]]
         if more:
             r["series"] = list(r["series"]) + more
+    # only the series and tabs the tracker has, and the releases that move them
+    from .registry import load
+
+    reg = load()
+    tab_of = {s.id: s.tab for s in reg.series}
+    releases = [
+        dict(
+            r,
+            series=[sid for sid in r["series"] if sid in tab_of],
+            tabs=[
+                t
+                for t in r["tabs"]
+                if t == "households" or t in {tab_of.get(sid) for sid in r["series"]}
+            ],
+        )
+        for r in releases
+        if tab_of.keys() & set(r["series"])
+    ]
     for r in releases:
         if (
             r["publisher"] == "Census Bureau"

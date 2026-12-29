@@ -1,7 +1,7 @@
 {
- "today": "2026-12-28",
- "from": "2026-12-07",
- "to": "2027-02-11",
+ "today": "2026-12-29",
+ "from": "2026-12-08",
+ "to": "2027-02-12",
  "ons_status": "ok",
  "govuk_status": "ok",
  "ons_core_topics": [
@@ -45,10 +45,7 @@
    ],
    "series": [
     "gdp_3m3m",
-    "gdp_index",
-    "services",
-    "production",
-    "construction"
+    "gdp_index"
    ],
    "provisional": false,
    "source": "https://www.ons.gov.uk/releases/gdpmonthlyestimateukoctober2026",
@@ -69,24 +66,12 @@
     "pay"
    ],
    "series": [
-    "emp_rate",
-    "payrolled",
     "unemp_rate",
     "unemp_level",
-    "claimant",
-    "youth_unemp",
-    "inact_rate",
-    "lt_sick",
     "vacancies",
     "v_u",
-    "redund",
     "awe_total",
-    "awe_regular",
-    "awe_private",
-    "awe_public",
     "awe_total_level",
-    "rti_median_pay",
-    "real_regular",
     "real_total"
    ],
    "provisional": false,
@@ -94,7 +79,7 @@
    "alert_after_hours": 24,
    "status": "in_dashboard",
    "reflected_at": "2026-12-17T15:02:51Z",
-   "reflected_by": "emp_rate: last released 2026-12-15"
+   "reflected_by": "unemp_rate: last released 2026-12-15"
   },
   {
    "id": "ons-cpi-2026-12-16",
@@ -112,8 +97,6 @@
     "cpih",
     "rpi",
     "core_cpi",
-    "cpi_services",
-    "cpi_goods",
     "cpi_food",
     "cpi_energy",
     "cpi_motor_fuel",
@@ -137,15 +120,13 @@
     "prices"
    ],
    "series": [
-    "ppi_output",
-    "ppi_input",
-    "import_prices"
+    "ppi_output"
    ],
    "provisional": false,
    "source": "https://www.ons.gov.uk/releases/producerpriceinflationuknovember2026",
    "alert_after_hours": 24,
    "status": "in_dashboard",
-   "reflected_at": "2026-12-17T15:02:51Z",
+   "reflected_at": "2026-12-29T07:11:41Z",
    "reflected_by": "ppi_output: last released 2026-12-16"
   },
   {
@@ -160,7 +141,6 @@
    ],
    "series": [
     "hpi",
-    "afford",
     "pipr"
    ],
    "provisional": false,
@@ -198,46 +178,6 @@
    "reflected_by": "bank_rate: daily value for 2026-12-17 read"
   },
   {
-   "id": "ons-retail-sales-2026-12-18",
-   "date": "2026-12-18",
-   "time": "07:00",
-   "label": "Retail sales",
-   "title": "Retail sales, Great Britain: November 2026",
-   "publisher": "ONS",
-   "tabs": [
-    "growth"
-   ],
-   "series": [
-    "retail"
-   ],
-   "provisional": false,
-   "source": "https://www.ons.gov.uk/releases/retailsalesgreatbritainnovember2026",
-   "alert_after_hours": 24,
-   "status": "in_dashboard",
-   "reflected_at": "2026-12-18T07:15:32Z",
-   "reflected_by": "retail: last released 2026-12-18"
-  },
-  {
-   "id": "insolvency-service-company-insolvencies-2026-12-18",
-   "date": "2026-12-18",
-   "time": "09:30",
-   "label": "Company insolvencies",
-   "title": "Company insolvencies, November 2026",
-   "publisher": "Insolvency Service",
-   "tabs": [
-    "growth"
-   ],
-   "series": [
-    "insolvencies"
-   ],
-   "provisional": false,
-   "source": "https://www.gov.uk/government/statistics/announcements/company-insolvencies-november-2026",
-   "alert_after_hours": 24,
-   "status": "in_dashboard",
-   "reflected_at": "2026-12-18T09:39:51Z",
-   "reflected_by": "insolvencies: last released 2026-12-18"
-  },
-  {
    "id": "ons-gdp-quarterly-national-accounts-2026-12-22",
    "date": "2026-12-22",
    "time": "07:00",
@@ -250,7 +190,6 @@
    ],
    "series": [
     "rhdi_ph",
-    "saving_ratio",
     "gdp_qoq",
     "gdp_level",
     "gdp_annual",
@@ -284,7 +223,6 @@
     "debt_interest_fytd",
     "psnd_ex_boe",
     "psnd_ex",
-    "psnfl",
     "debt_interest",
     "receipts_total"
    ],
@@ -294,28 +232,6 @@
    "status": "in_dashboard",
    "reflected_at": "2026-12-25T22:55:09Z",
    "reflected_by": "psnb: last released 2026-12-22"
-  },
-  {
-   "id": "hmrc-tax-receipts-2026-12-22",
-   "date": "2026-12-22",
-   "time": "07:00",
-   "label": "Tax receipts",
-   "title": "HMRC tax receipts and National Insurance contributions for the UK",
-   "publisher": "HMRC",
-   "tabs": [
-    "public_finances"
-   ],
-   "series": [
-    "receipts_income_tax",
-    "receipts_nics",
-    "receipts_vat"
-   ],
-   "provisional": false,
-   "source": "https://www.gov.uk/government/statistics/announcements/hmrc-tax-receipts-and-national-insurance-contributions-for-the-uk--153",
-   "alert_after_hours": 24,
-   "status": "in_dashboard",
-   "reflected_at": "2026-12-25T22:55:09Z",
-   "reflected_by": "receipts_income_tax: last released 2026-12-22"
   },
   {
    "id": "ons-monthly-gdp-2027-01-15",
@@ -329,10 +245,7 @@
    ],
    "series": [
     "gdp_3m3m",
-    "gdp_index",
-    "services",
-    "production",
-    "construction"
+    "gdp_index"
    ],
    "provisional": false,
    "source": "https://www.ons.gov.uk/releases/gdpmonthlyestimateuknovember2026",
@@ -353,24 +266,12 @@
     "pay"
    ],
    "series": [
-    "emp_rate",
-    "payrolled",
     "unemp_rate",
     "unemp_level",
-    "claimant",
-    "youth_unemp",
-    "inact_rate",
-    "lt_sick",
     "vacancies",
     "v_u",
-    "redund",
     "awe_total",
-    "awe_regular",
-    "awe_private",
-    "awe_public",
     "awe_total_level",
-    "rti_median_pay",
-    "real_regular",
     "real_total"
    ],
    "provisional": false,
@@ -396,8 +297,6 @@
     "cpih",
     "rpi",
     "core_cpi",
-    "cpi_services",
-    "cpi_goods",
     "cpi_food",
     "cpi_energy",
     "cpi_motor_fuel",
@@ -421,9 +320,7 @@
     "prices"
    ],
    "series": [
-    "ppi_output",
-    "ppi_input",
-    "import_prices"
+    "ppi_output"
    ],
    "provisional": false,
    "source": "https://www.ons.gov.uk/releases/producerpriceinflationukdecember2026includingservicesoctobertodecember2026",
@@ -444,7 +341,6 @@
    ],
    "series": [
     "hpi",
-    "afford",
     "pipr"
    ],
    "provisional": false,
@@ -471,74 +367,11 @@
     "debt_interest_fytd",
     "psnd_ex_boe",
     "psnd_ex",
-    "psnfl",
     "debt_interest",
     "receipts_total"
    ],
    "provisional": false,
    "source": "https://www.ons.gov.uk/releases/publicsectorfinancesukdecember2026",
-   "alert_after_hours": 24,
-   "status": "upcoming",
-   "reflected_at": null,
-   "reflected_by": null
-  },
-  {
-   "id": "ons-retail-sales-2027-01-22",
-   "date": "2027-01-22",
-   "time": "07:00",
-   "label": "Retail sales",
-   "title": "Retail Sales; Great Britain: December 2026",
-   "publisher": "ONS",
-   "tabs": [
-    "growth"
-   ],
-   "series": [
-    "retail"
-   ],
-   "provisional": false,
-   "source": "https://www.ons.gov.uk/releases/retailsalesgreatbritaindecember2026",
-   "alert_after_hours": 24,
-   "status": "upcoming",
-   "reflected_at": null,
-   "reflected_by": null
-  },
-  {
-   "id": "hmrc-tax-receipts-2027-01-22",
-   "date": "2027-01-22",
-   "time": "07:00",
-   "label": "Tax receipts",
-   "title": "HMRC tax receipts and National Insurance contributions for the UK",
-   "publisher": "HMRC",
-   "tabs": [
-    "public_finances"
-   ],
-   "series": [
-    "receipts_income_tax",
-    "receipts_nics",
-    "receipts_vat"
-   ],
-   "provisional": false,
-   "source": "https://www.gov.uk/government/statistics/announcements/hmrc-tax-receipts-and-national-insurance-contributions-for-the-uk--154",
-   "alert_after_hours": 24,
-   "status": "upcoming",
-   "reflected_at": null,
-   "reflected_by": null
-  },
-  {
-   "id": "insolvency-service-company-insolvencies-2027-01-22",
-   "date": "2027-01-22",
-   "time": "09:30",
-   "label": "Company insolvencies",
-   "title": "Company insolvencies, December 2026",
-   "publisher": "Insolvency Service",
-   "tabs": [
-    "growth"
-   ],
-   "series": [
-    "insolvencies"
-   ],
-   "provisional": false,
-   "source": "https://www.gov.uk/government/statistics/announcements/company-insolvencies-december-2026",
    "alert_after_hours": 24,
    "status": "upcoming",
    "reflected_at": null,
@@ -564,8 +397,56 @@
    "reflected_at": null,
    "reflected_by": null,
    "outcome": null
+  },
+  {
+   "id": "ons-gdp-first-quarterly-estimate-2027-02-12",
+   "date": "2027-02-12",
+   "time": "07:00",
+   "label": "GDP first quarterly estimate",
+   "title": "GDP first quarterly estimate, UK: October to December 2026",
+   "publisher": "ONS",
+   "tabs": [
+    "growth"
+   ],
+   "series": [
+    "gdp_qoq",
+    "gdp_level",
+    "gdp_annual",
+    "gdp_level_annual",
+    "gdp_ph",
+    "hh_consumption",
+    "business_inv",
+    "ngdp"
+   ],
+   "provisional": false,
+   "source": "https://www.ons.gov.uk/releases/gdpfirstquarterlyestimateukoctobertodecember2026",
+   "alert_after_hours": 24,
+   "status": "upcoming",
+   "reflected_at": null,
+   "reflected_by": null
+  },
+  {
+   "id": "ons-monthly-gdp-2027-02-12",
+   "date": "2027-02-12",
+   "time": "07:00",
+   "label": "Monthly GDP",
+   "title": "GDP monthly estimate, UK: December 2026",
+   "publisher": "ONS",
+   "tabs": [
+    "growth"
+   ],
+   "series": [
+    "gdp_3m3m",
+    "gdp_index"
+   ],
+   "provisional": false,
+   "source": "https://www.ons.gov.uk/releases/gdpmonthlyestimateukdecember2026",
+   "alert_after_hours": 24,
+   "status": "upcoming",
+   "reflected_at": null,
+   "reflected_by": null
   }
  ],
- "content_hash": "sha256:deeea867cdf809323a4f8c5b2b2dba3fa8531a5d06771e06c5e1f0680398d23e",
- "generated_at": "2026-12-28T15:26:51Z"
+ "content_hash": "sha256:296af72c1a9cc5bb0df50c5361464e1139c37cd1f845c6a8ca0824683b96960c",
+ "generated_at": "2026-12-29T07:11:41Z"
 }

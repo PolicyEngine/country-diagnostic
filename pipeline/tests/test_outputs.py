@@ -53,7 +53,7 @@ def test_downloads_say_which_direction_is_better():
     better = {row[0]: row[column] for row in meta}
     assert better["cpi"] == "Lower"
     assert better["gdp_qoq"] == "Higher"
-    assert better["gilt_2y"] == ""  # neutral: neither is clearly better
+    assert better["gilt_10y"] == ""  # neutral: neither is clearly better
 
 
 def test_stale_today_fails_a_data_pr_and_warns_on_a_code_pr():

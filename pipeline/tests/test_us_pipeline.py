@@ -3,6 +3,7 @@ inline fixtures, key handling, merging and the dials' secondary marker."""
 
 import io
 import zipfile
+from pathlib import Path
 
 import pytest
 import yaml
@@ -20,6 +21,10 @@ from country_diagnostic_data.us import (
 )
 from country_diagnostic_data.us import fetch as us_fetch
 from country_diagnostic_data.us import registry as us_registry
+
+# The US list before it was cut to the model inputs (29 December 2026): the
+# fetchers of the series left out are still in the package
+FULL_US = Path(__file__).parent / "fixtures" / "us_series_before_trim.yaml"
 
 
 def _plan():
@@ -57,12 +62,12 @@ def test_series_ids_unique_and_tabs_known():
 def test_keyed_series_are_declared():
     r = us_registry.load()
     keyed = {s.id for s in r.series if us_registry.required_key(s)}
-    assert keyed == {"retail_sales"}
+    assert keyed == set()  # nothing on the page needs a key
 
 
 def test_missing_key_skips_without_a_request(monkeypatch):
     monkeypatch.delenv("CENSUS_API_KEY", raising=False)
-    r = us_registry.load()
+    r = us_registry.load(FULL_US)
 
     class NoNetwork:
         def __getattr__(self, name):

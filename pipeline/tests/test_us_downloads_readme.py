@@ -23,7 +23,8 @@ def reg():
     return us_registry.load()
 
 
-def test_both_files_name_every_publisher_left_out(reg):
+def test_both_files_name_every_publisher_left_out(fixtures):
+    reg = us_registry.load(fixtures / "us_series_before_trim.yaml")
     left_out = [s for s in reg.series if s.extra.get("downloads") is False]
     publishers = {s.source["publisher"] for s in left_out}
     assert len(publishers) > 2

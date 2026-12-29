@@ -2,13 +2,18 @@
 (a small one built here) and what a failure of the source does."""
 
 from datetime import date, datetime
+from pathlib import Path
 
 import pytest
 from country_diagnostic_data.http import FetchError
-from country_diagnostic_data.us import atlanta, export
+from country_diagnostic_data.us import atlanta
 from country_diagnostic_data.us import fetch as us_fetch
 from country_diagnostic_data.us import registry as us_registry
 from openpyxl import Workbook
+
+# The US list before it was cut to the model inputs (29 December 2026): the
+# fetchers of the series left out are still in the package
+FULL_US = Path(__file__).parent / "fixtures" / "us_series_before_trim.yaml"
 
 LINK = "/-/media/Project/Atlanta/data/wage-growth-tracker/wage-growth-data.xlsx"
 PAGE = f'<a href="/other.xlsx">x</a><a href="{LINK}">Data</a><a href="{LINK}">Again</a>'
@@ -97,17 +102,7 @@ def test_a_failure_marks_the_series_and_does_not_stop_the_run():
         get_file = get_text
 
     out = us_fetch.fetch_all(
-        us_registry.load(), Down(), date(2026, 12, 26), only={"atl_wgt"}
+        us_registry.load(FULL_US), Down(), date(2026, 12, 26), only={"atl_wgt"}
     )
     assert out["atl_wgt"].status == "failed"
     assert "404" in out["atl_wgt"].error
-
-
-def test_registry_entry_is_neutral_nominal_and_left_out_of_the_downloads():
-    reg = us_registry.load()
-    s = reg.get("atl_wgt")
-    assert (s.tab, s.group, s.good, s.dial) == ("pay", "Earnings", "neutral", None)
-    assert "not adjusted for inflation" in s.label and "same people" in s.label
-    assert s.source["url"] == atlanta.PAGE
-    assert "atl_wgt" not in {x.id for x in export._subset(reg).series}
-    assert "atl_wgt" not in {e["plan_id"] for e in reg.excluded}

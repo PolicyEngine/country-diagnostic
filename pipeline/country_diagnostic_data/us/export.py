@@ -42,9 +42,8 @@ README = [
     ],
     [BETTER_WHEN_NOTE],
     [
-        "Licences: see the 'licence' column. BLS, BEA, Census Bureau, FHFA and Federal Reserve Board data are "
-        "US government works (public domain). New York Fed Survey of Consumer Expectations: © FRBNY, used under "
-        "its licence, which disclaims responsibility for this analysis."
+        "Licences: see the 'licence' column. BLS, BEA and Federal Reserve Board data are US government works "
+        "(public domain). The federal funds target range is from the New York Fed, under its terms of use."
     ],
 ]
 

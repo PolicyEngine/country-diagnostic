@@ -27,6 +27,7 @@
   }
  },
  "columns": [
+  "2025-11",
   "2025-12",
   "2026-01",
   "2026-02",
@@ -37,8 +38,7 @@
   "2026-07",
   "2026-08",
   "2026-09",
-  "2026-10",
-  "2026-11"
+  "2026-10"
  ],
  "groups": [
   {
@@ -123,6 +123,13 @@
       "series_id": "ED3H"
      },
      "cells": [
+      {
+       "period": "2025-05",
+       "source_period": "2025-05",
+       "label": "2025 MAY",
+       "value": 0.2,
+       "z": -1.09
+      },
       {
        "period": "2025-06",
        "source_period": "2025-06",
@@ -241,13 +248,6 @@
        "label": "2026 OCT",
        "value": 0.6,
        "z": 0.16
-      },
-      {
-       "period": "2026-11",
-       "source_period": null,
-       "label": null,
-       "value": null,
-       "z": null
       }
      ]
     },
@@ -329,6 +329,13 @@
       "series_id": "ECY2"
      },
      "cells": [
+      {
+       "period": "2025-05",
+       "source_period": "2025-05",
+       "label": "2025 MAY",
+       "value": 0.5988,
+       "z": -1.7
+      },
       {
        "period": "2025-06",
        "source_period": "2025-06",
@@ -447,631 +454,6 @@
        "label": "2026 OCT",
        "value": 2.2772,
        "z": 0.07
-      },
-      {
-       "period": "2026-11",
-       "source_period": null,
-       "label": null,
-       "value": null,
-       "z": null
-      }
-     ]
-    },
-    {
-     "series": "services",
-     "label": "Services output, 3 months on the previous 3 months",
-     "short_label": "Services",
-     "unit": "percent",
-     "decimals": 1,
-     "transform": "pct_change_3m_on_3m",
-     "transform_label": "Percentage change, 3 months on the previous 3 months",
-     "frequency": "M",
-     "period_convention": "point",
-     "coloured": true,
-     "good": "higher",
-     "latest": {
-      "period": "2026-10",
-      "label": "2026 OCT",
-      "name": "October 2026",
-      "column": "2026-10",
-      "value": 0.5495,
-      "z": -0.2
-     },
-     "baseline": {
-      "start": "2016-01",
-      "end": "2019-12",
-      "mean": 0.6223,
-      "sd": 0.3652,
-      "n": 48,
-      "short": false,
-      "sd_floor": null
-     },
-     "baselines": {
-      "2016-19": {
-       "start": "2016-01",
-       "end": "2019-12",
-       "mean": 0.6223,
-       "sd": 0.3652,
-       "n": 48,
-       "short": false,
-       "sd_floor": null,
-       "coloured": true,
-       "flags": []
-      },
-      "2015-19": {
-       "start": "2015-01",
-       "end": "2019-12",
-       "mean": 0.5499,
-       "sd": 0.3695,
-       "n": 60,
-       "short": false,
-       "sd_floor": null,
-       "coloured": true,
-       "flags": []
-      },
-      "2010-19": {
-       "start": "2010-01",
-       "end": "2019-12",
-       "mean": 0.6205,
-       "sd": 0.4722,
-       "n": 120,
-       "short": false,
-       "sd_floor": null,
-       "coloured": true,
-       "flags": []
-      }
-     },
-     "flags": [],
-     "status": "ok",
-     "release": {
-      "last_release": "2026-12-11",
-      "next_release": "2027-01-15"
-     },
-     "data_through": "2026-10",
-     "data_through_label": "October 2026",
-     "source": {
-      "publisher": "ONS",
-      "dataset": "MGDP",
-      "series_id": "ECYC"
-     },
-     "cells": [
-      {
-       "period": "2025-06",
-       "source_period": "2025-06",
-       "label": "2025 JUN",
-       "value": 0.033,
-       "z": -1.61
-      },
-      {
-       "period": "2025-07",
-       "source_period": "2025-07",
-       "label": "2025 JUL",
-       "value": 0.165,
-       "z": -1.25
-      },
-      {
-       "period": "2025-08",
-       "source_period": "2025-08",
-       "label": "2025 AUG",
-       "value": 0.264,
-       "z": -0.98
-      },
-      {
-       "period": "2025-09",
-       "source_period": "2025-09",
-       "label": "2025 SEP",
-       "value": 0.363,
-       "z": -0.71
-      },
-      {
-       "period": "2025-10",
-       "source_period": "2025-10",
-       "label": "2025 OCT",
-       "value": 0.1318,
-       "z": -1.34
-      },
-      {
-       "period": "2025-11",
-       "source_period": "2025-11",
-       "label": "2025 NOV",
-       "value": 0.0329,
-       "z": -1.61
-      },
-      {
-       "period": "2025-12",
-       "source_period": "2025-12",
-       "label": "2025 DEC",
-       "value": -0.0329,
-       "z": -1.79
-      },
-      {
-       "period": "2026-01",
-       "source_period": "2026-01",
-       "label": "2026 JAN",
-       "value": 0.1645,
-       "z": -1.25
-      },
-      {
-       "period": "2026-02",
-       "source_period": "2026-02",
-       "label": "2026 FEB",
-       "value": 0.4607,
-       "z": -0.44
-      },
-      {
-       "period": "2026-03",
-       "source_period": "2026-03",
-       "label": "2026 MAR",
-       "value": 0.7566,
-       "z": 0.37
-      },
-      {
-       "period": "2026-04",
-       "source_period": "2026-04",
-       "label": "2026 APR",
-       "value": 0.887,
-       "z": 0.72
-      },
-      {
-       "period": "2026-05",
-       "source_period": "2026-05",
-       "label": "2026 MAY",
-       "value": 0.7534,
-       "z": 0.36
-      },
-      {
-       "period": "2026-06",
-       "source_period": "2026-06",
-       "label": "2026 JUN",
-       "value": 0.5877,
-       "z": -0.09
-      },
-      {
-       "period": "2026-07",
-       "source_period": "2026-07",
-       "label": "2026 JUL",
-       "value": 0.7489,
-       "z": 0.35
-      },
-      {
-       "period": "2026-08",
-       "source_period": "2026-08",
-       "label": "2026 AUG",
-       "value": 0.9103,
-       "z": 0.79
-      },
-      {
-       "period": "2026-09",
-       "source_period": "2026-09",
-       "label": "2026 SEP",
-       "value": 0.9737,
-       "z": 0.96
-      },
-      {
-       "period": "2026-10",
-       "source_period": "2026-10",
-       "label": "2026 OCT",
-       "value": 0.5495,
-       "z": -0.2
-      },
-      {
-       "period": "2026-11",
-       "source_period": null,
-       "label": null,
-       "value": null,
-       "z": null
-      }
-     ]
-    },
-    {
-     "series": "production",
-     "label": "Production output, 3 months on the previous 3 months",
-     "short_label": "Production",
-     "unit": "percent",
-     "decimals": 1,
-     "transform": "pct_change_3m_on_3m",
-     "transform_label": "Percentage change, 3 months on the previous 3 months",
-     "frequency": "M",
-     "period_convention": "point",
-     "coloured": true,
-     "good": "higher",
-     "latest": {
-      "period": "2026-10",
-      "label": "2026 OCT",
-      "name": "October 2026",
-      "column": "2026-10",
-      "value": 0.8955,
-      "z": 0.57
-     },
-     "baseline": {
-      "start": "2016-01",
-      "end": "2019-12",
-      "mean": 0.2518,
-      "sd": 1.1271,
-      "n": 48,
-      "short": false,
-      "sd_floor": null
-     },
-     "baselines": {
-      "2016-19": {
-       "start": "2016-01",
-       "end": "2019-12",
-       "mean": 0.2518,
-       "sd": 1.1271,
-       "n": 48,
-       "short": false,
-       "sd_floor": null,
-       "coloured": true,
-       "flags": []
-      },
-      "2015-19": {
-       "start": "2015-01",
-       "end": "2019-12",
-       "mean": 0.3811,
-       "sd": 1.0959,
-       "n": 60,
-       "short": false,
-       "sd_floor": null,
-       "coloured": true,
-       "flags": []
-      },
-      "2010-19": {
-       "start": "2010-01",
-       "end": "2019-12",
-       "mean": 0.0544,
-       "sd": 1.1351,
-       "n": 120,
-       "short": false,
-       "sd_floor": null,
-       "coloured": true,
-       "flags": []
-      }
-     },
-     "flags": [],
-     "status": "ok",
-     "release": {
-      "last_release": "2026-12-11",
-      "next_release": "2027-01-15"
-     },
-     "data_through": "2026-10",
-     "data_through_label": "October 2026",
-     "source": {
-      "publisher": "ONS",
-      "dataset": "MGDP",
-      "series_id": "ECY4"
-     },
-     "cells": [
-      {
-       "period": "2025-06",
-       "source_period": "2025-06",
-       "label": "2025 JUN",
-       "value": -0.3967,
-       "z": -0.58
-      },
-      {
-       "period": "2025-07",
-       "source_period": "2025-07",
-       "label": "2025 JUL",
-       "value": -1.0866,
-       "z": -1.19
-      },
-      {
-       "period": "2025-08",
-       "source_period": "2025-08",
-       "label": "2025 AUG",
-       "value": -0.3646,
-       "z": -0.55
-      },
-      {
-       "period": "2025-09",
-       "source_period": "2025-09",
-       "label": "2025 SEP",
-       "value": -0.9293,
-       "z": -1.05
-      },
-      {
-       "period": "2025-10",
-       "source_period": "2025-10",
-       "label": "2025 OCT",
-       "value": -0.6658,
-       "z": -0.81
-      },
-      {
-       "period": "2025-11",
-       "source_period": "2025-11",
-       "label": "2025 NOV",
-       "value": -0.2329,
-       "z": -0.43
-      },
-      {
-       "period": "2025-12",
-       "source_period": "2025-12",
-       "label": "2025 DEC",
-       "value": 1.206,
-       "z": 0.85
-      },
-      {
-       "period": "2026-01",
-       "source_period": "2026-01",
-       "label": "2026 JAN",
-       "value": 1.4075,
-       "z": 1.03
-      },
-      {
-       "period": "2026-02",
-       "source_period": "2026-02",
-       "label": "2026 FEB",
-       "value": 0.8003,
-       "z": 0.49
-      },
-      {
-       "period": "2026-03",
-       "source_period": "2026-03",
-       "label": "2026 MAR",
-       "value": 0.2648,
-       "z": 0.01
-      },
-      {
-       "period": "2026-04",
-       "source_period": "2026-04",
-       "label": "2026 APR",
-       "value": 0.4296,
-       "z": 0.16
-      },
-      {
-       "period": "2026-05",
-       "source_period": "2026-05",
-       "label": "2026 MAY",
-       "value": 0.3639,
-       "z": 0.1
-      },
-      {
-       "period": "2026-06",
-       "source_period": "2026-06",
-       "label": "2026 JUN",
-       "value": -0.066,
-       "z": -0.28
-      },
-      {
-       "period": "2026-07",
-       "source_period": "2026-07",
-       "label": "2026 JUL",
-       "value": -0.7897,
-       "z": -0.92
-      },
-      {
-       "period": "2026-08",
-       "source_period": "2026-08",
-       "label": "2026 AUG",
-       "value": -0.4944,
-       "z": -0.66
-      },
-      {
-       "period": "2026-09",
-       "source_period": "2026-09",
-       "label": "2026 SEP",
-       "value": 0.033,
-       "z": -0.19
-      },
-      {
-       "period": "2026-10",
-       "source_period": "2026-10",
-       "label": "2026 OCT",
-       "value": 0.8955,
-       "z": 0.57
-      },
-      {
-       "period": "2026-11",
-       "source_period": null,
-       "label": null,
-       "value": null,
-       "z": null
-      }
-     ]
-    },
-    {
-     "series": "construction",
-     "label": "Construction output, 3 months on the previous 3 months",
-     "short_label": "Construction",
-     "unit": "percent",
-     "decimals": 1,
-     "transform": "pct_change_3m_on_3m",
-     "transform_label": "Percentage change, 3 months on the previous 3 months",
-     "frequency": "M",
-     "period_convention": "point",
-     "coloured": true,
-     "good": "higher",
-     "latest": {
-      "period": "2026-10",
-      "label": "2026 OCT",
-      "name": "October 2026",
-      "column": "2026-10",
-      "value": -0.0667,
-      "z": -0.29
-     },
-     "baseline": {
-      "start": "2016-01",
-      "end": "2019-12",
-      "mean": 0.3461,
-      "sd": 1.4286,
-      "n": 48,
-      "short": false,
-      "sd_floor": null
-     },
-     "baselines": {
-      "2016-19": {
-       "start": "2016-01",
-       "end": "2019-12",
-       "mean": 0.3461,
-       "sd": 1.4286,
-       "n": 48,
-       "short": false,
-       "sd_floor": null,
-       "coloured": true,
-       "flags": []
-      },
-      "2015-19": {
-       "start": "2015-01",
-       "end": "2019-12",
-       "mean": 0.5029,
-       "sd": 1.4325,
-       "n": 60,
-       "short": false,
-       "sd_floor": null,
-       "coloured": true,
-       "flags": []
-      },
-      "2010-19": {
-       "start": "2010-01",
-       "end": "2019-12",
-       "mean": 0.7975,
-       "sd": 1.7514,
-       "n": 120,
-       "short": false,
-       "sd_floor": null,
-       "coloured": true,
-       "flags": []
-      }
-     },
-     "flags": [],
-     "status": "ok",
-     "release": {
-      "last_release": "2026-12-11",
-      "next_release": "2027-01-15"
-     },
-     "data_through": "2026-10",
-     "data_through_label": "October 2026",
-     "source": {
-      "publisher": "ONS",
-      "dataset": "MGDP",
-      "series_id": "ECY9"
-     },
-     "cells": [
-      {
-       "period": "2025-06",
-       "source_period": "2025-06",
-       "label": "2025 JUN",
-       "value": 0.6625,
-       "z": 0.22
-      },
-      {
-       "period": "2025-07",
-       "source_period": "2025-07",
-       "label": "2025 JUL",
-       "value": 0.1649,
-       "z": -0.13
-      },
-      {
-       "period": "2025-08",
-       "source_period": "2025-08",
-       "label": "2025 AUG",
-       "value": 0.0,
-       "z": -0.24
-      },
-      {
-       "period": "2025-09",
-       "source_period": "2025-09",
-       "label": "2025 SEP",
-       "value": 0.0,
-       "z": -0.24
-      },
-      {
-       "period": "2025-10",
-       "source_period": "2025-10",
-       "label": "2025 OCT",
-       "value": -0.3951,
-       "z": -0.52
-      },
-      {
-       "period": "2025-11",
-       "source_period": "2025-11",
-       "label": "2025 NOV",
-       "value": -1.0866,
-       "z": -1.0
-      },
-      {
-       "period": "2025-12",
-       "source_period": "2025-12",
-       "label": "2025 DEC",
-       "value": -2.1718,
-       "z": -1.76
-      },
-      {
-       "period": "2026-01",
-       "source_period": "2026-01",
-       "label": "2026 JAN",
-       "value": -2.1157,
-       "z": -1.72
-      },
-      {
-       "period": "2026-02",
-       "source_period": "2026-02",
-       "label": "2026 FEB",
-       "value": -1.4314,
-       "z": -1.24
-      },
-      {
-       "period": "2026-03",
-       "source_period": "2026-03",
-       "label": "2026 MAR",
-       "value": 0.37,
-       "z": 0.02
-      },
-      {
-       "period": "2026-04",
-       "source_period": "2026-04",
-       "label": "2026 APR",
-       "value": 1.4184,
-       "z": 0.75
-      },
-      {
-       "period": "2026-05",
-       "source_period": "2026-05",
-       "label": "2026 MAY",
-       "value": 1.8237,
-       "z": 1.03
-      },
-      {
-       "period": "2026-06",
-       "source_period": "2026-06",
-       "label": "2026 JUN",
-       "value": 0.8378,
-       "z": 0.34
-      },
-      {
-       "period": "2026-07",
-       "source_period": "2026-07",
-       "label": "2026 JUL",
-       "value": -0.1332,
-       "z": -0.34
-      },
-      {
-       "period": "2026-08",
-       "source_period": "2026-08",
-       "label": "2026 AUG",
-       "value": -0.8624,
-       "z": -0.85
-      },
-      {
-       "period": "2026-09",
-       "source_period": "2026-09",
-       "label": "2026 SEP",
-       "value": -0.6979,
-       "z": -0.73
-      },
-      {
-       "period": "2026-10",
-       "source_period": "2026-10",
-       "label": "2026 OCT",
-       "value": -0.0667,
-       "z": -0.29
-      },
-      {
-       "period": "2026-11",
-       "source_period": null,
-       "label": null,
-       "value": null,
-       "z": null
       }
      ]
     },
@@ -1153,6 +535,13 @@
       "series_id": "IHYQ"
      },
      "cells": [
+      {
+       "period": "2025-05",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
       {
        "period": "2025-06",
        "source_period": "2025-Q2",
@@ -1271,13 +660,6 @@
        "label": null,
        "value": null,
        "z": null
-      },
-      {
-       "period": "2026-11",
-       "source_period": null,
-       "label": null,
-       "value": null,
-       "z": null
       }
      ]
     },
@@ -1359,6 +741,13 @@
       "series_id": "N3Y7"
      },
      "cells": [
+      {
+       "period": "2025-05",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
       {
        "period": "2025-06",
        "source_period": "2025-Q2",
@@ -1477,13 +866,6 @@
        "label": null,
        "value": null,
        "z": null
-      },
-      {
-       "period": "2026-11",
-       "source_period": null,
-       "label": null,
-       "value": null,
-       "z": null
       }
      ]
     }
@@ -1493,212 +875,6 @@
    "id": "spending",
    "label": "Spending",
    "rows": [
-    {
-     "series": "retail",
-     "label": "Retail sales volume, 3 months on the previous 3 months (Great Britain)",
-     "short_label": "Retail sales",
-     "unit": "percent",
-     "decimals": 1,
-     "transform": "pct_change_3m_on_3m",
-     "transform_label": "Percentage change, 3 months on the previous 3 months",
-     "frequency": "M",
-     "period_convention": "point",
-     "coloured": true,
-     "good": "higher",
-     "latest": {
-      "period": "2026-11",
-      "label": "2026 NOV",
-      "name": "November 2026",
-      "column": "2026-11",
-      "value": 0.1294,
-      "z": -0.64
-     },
-     "baseline": {
-      "start": "2016-01",
-      "end": "2019-12",
-      "mean": 0.6781,
-      "sd": 0.8595,
-      "n": 48,
-      "short": false,
-      "sd_floor": null
-     },
-     "baselines": {
-      "2016-19": {
-       "start": "2016-01",
-       "end": "2019-12",
-       "mean": 0.6781,
-       "sd": 0.8595,
-       "n": 48,
-       "short": false,
-       "sd_floor": null,
-       "coloured": true,
-       "flags": []
-      },
-      "2015-19": {
-       "start": "2015-01",
-       "end": "2019-12",
-       "mean": 0.7371,
-       "sd": 0.8539,
-       "n": 60,
-       "short": false,
-       "sd_floor": null,
-       "coloured": true,
-       "flags": []
-      },
-      "2010-19": {
-       "start": "2010-01",
-       "end": "2019-12",
-       "mean": 0.4503,
-       "sd": 0.91,
-       "n": 120,
-       "short": false,
-       "sd_floor": null,
-       "coloured": true,
-       "flags": []
-      }
-     },
-     "flags": [],
-     "status": "ok",
-     "release": {
-      "last_release": "2026-12-18",
-      "next_release": "2027-01-22"
-     },
-     "data_through": "2026-11",
-     "data_through_label": "November 2026",
-     "source": {
-      "publisher": "ONS",
-      "dataset": "DRSI",
-      "series_id": "J5EK"
-     },
-     "cells": [
-      {
-       "period": "2025-06",
-       "source_period": "2025-06",
-       "label": "2025 JUN",
-       "value": 0.0994,
-       "z": -0.67
-      },
-      {
-       "period": "2025-07",
-       "source_period": "2025-07",
-       "label": "2025 JUL",
-       "value": -0.8533,
-       "z": -1.78
-      },
-      {
-       "period": "2025-08",
-       "source_period": "2025-08",
-       "label": "2025 AUG",
-       "value": -0.1318,
-       "z": -0.94
-      },
-      {
-       "period": "2025-09",
-       "source_period": "2025-09",
-       "label": "2025 SEP",
-       "value": 1.0593,
-       "z": 0.44
-      },
-      {
-       "period": "2025-10",
-       "source_period": "2025-10",
-       "label": "2025 OCT",
-       "value": 0.9268,
-       "z": 0.29
-      },
-      {
-       "period": "2025-11",
-       "source_period": "2025-11",
-       "label": "2025 NOV",
-       "value": 0.5277,
-       "z": -0.17
-      },
-      {
-       "period": "2025-12",
-       "source_period": "2025-12",
-       "label": "2025 DEC",
-       "value": -0.6878,
-       "z": -1.59
-      },
-      {
-       "period": "2026-01",
-       "source_period": "2026-01",
-       "label": "2026 JAN",
-       "value": -0.164,
-       "z": -0.98
-      },
-      {
-       "period": "2026-02",
-       "source_period": "2026-02",
-       "label": "2026 FEB",
-       "value": 0.164,
-       "z": -0.6
-      },
-      {
-       "period": "2026-03",
-       "source_period": "2026-03",
-       "label": "2026 MAR",
-       "value": 1.1214,
-       "z": 0.52
-      },
-      {
-       "period": "2026-04",
-       "source_period": "2026-04",
-       "label": "2026 APR",
-       "value": 0.2628,
-       "z": -0.48
-      },
-      {
-       "period": "2026-05",
-       "source_period": "2026-05",
-       "label": "2026 MAY",
-       "value": 0.2293,
-       "z": -0.52
-      },
-      {
-       "period": "2026-06",
-       "source_period": "2026-06",
-       "label": "2026 JUN",
-       "value": 0.0978,
-       "z": -0.68
-      },
-      {
-       "period": "2026-07",
-       "source_period": "2026-07",
-       "label": "2026 JUL",
-       "value": 1.0485,
-       "z": 0.43
-      },
-      {
-       "period": "2026-08",
-       "source_period": "2026-08",
-       "label": "2026 AUG",
-       "value": 1.0458,
-       "z": 0.43
-      },
-      {
-       "period": "2026-09",
-       "source_period": "2026-09",
-       "label": "2026 SEP",
-       "value": 0.6191,
-       "z": -0.07
-      },
-      {
-       "period": "2026-10",
-       "source_period": "2026-10",
-       "label": "2026 OCT",
-       "value": 0.3243,
-       "z": -0.41
-      },
-      {
-       "period": "2026-11",
-       "source_period": "2026-11",
-       "label": "2026 NOV",
-       "value": 0.1294,
-       "z": -0.64
-      }
-     ]
-    },
     {
      "series": "hh_consumption",
      "label": "Household consumption, chained volume, change on a year earlier",
@@ -1777,6 +953,13 @@
       "series_id": "ABJR"
      },
      "cells": [
+      {
+       "period": "2025-05",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
       {
        "period": "2025-06",
        "source_period": "2025-Q2",
@@ -1895,13 +1078,6 @@
        "label": null,
        "value": null,
        "z": null
-      },
-      {
-       "period": "2026-11",
-       "source_period": null,
-       "label": null,
-       "value": null,
-       "z": null
       }
      ]
     }
@@ -1989,6 +1165,13 @@
       "series_id": "NPEL"
      },
      "cells": [
+      {
+       "period": "2025-05",
+       "source_period": null,
+       "label": null,
+       "value": null,
+       "z": null
+      },
       {
        "period": "2025-06",
        "source_period": "2025-Q2",
@@ -2107,219 +1290,6 @@
        "label": null,
        "value": null,
        "z": null
-      },
-      {
-       "period": "2026-11",
-       "source_period": null,
-       "label": null,
-       "value": null,
-       "z": null
-      }
-     ]
-    },
-    {
-     "series": "insolvencies",
-     "label": "Company insolvencies, England and Wales, 3 months to date on a year earlier",
-     "short_label": "Company insolvencies",
-     "unit": "percent",
-     "decimals": 1,
-     "transform": "pct_change_12m_3m_sum",
-     "transform_label": "Sum over the latest 3 months, percentage change on the same 3 months a year earlier",
-     "frequency": "M",
-     "period_convention": "point",
-     "coloured": true,
-     "good": "lower",
-     "latest": {
-      "period": "2026-11",
-      "label": "2026 NOV",
-      "name": "November 2026",
-      "column": "2026-11",
-      "value": -5.2255,
-      "z": -1.1
-     },
-     "baseline": {
-      "start": "2016-01",
-      "end": "2019-12",
-      "mean": 4.1245,
-      "sd": 8.5159,
-      "n": 48,
-      "short": false,
-      "sd_floor": null
-     },
-     "baselines": {
-      "2016-19": {
-       "start": "2016-01",
-       "end": "2019-12",
-       "mean": 4.1245,
-       "sd": 8.5159,
-       "n": 48,
-       "short": false,
-       "sd_floor": null,
-       "coloured": true,
-       "flags": []
-      },
-      "2015-19": {
-       "start": "2015-01",
-       "end": "2019-12",
-       "mean": 1.4811,
-       "sd": 9.4833,
-       "n": 60,
-       "short": false,
-       "sd_floor": null,
-       "coloured": true,
-       "flags": []
-      },
-      "2010-19": {
-       "start": "2010-01",
-       "end": "2019-12",
-       "mean": -2.8999,
-       "sd": 10.3578,
-       "n": 120,
-       "short": false,
-       "sd_floor": null,
-       "coloured": true,
-       "flags": []
-      }
-     },
-     "flags": [],
-     "status": "ok",
-     "release": {
-      "last_release": "2026-12-18",
-      "next_release": null
-     },
-     "data_through": "2026-11",
-     "data_through_label": "November 2026",
-     "source": {
-      "publisher": "Insolvency Service",
-      "dataset": "Company insolvencies, monthly (long-run series CSV)",
-      "series_id": "total_ew_sa"
-     },
-     "cells": [
-      {
-       "period": "2025-06",
-       "source_period": "2025-06",
-       "label": "2025 JUN",
-       "value": -3.522,
-       "z": -0.9
-      },
-      {
-       "period": "2025-07",
-       "source_period": "2025-07",
-       "label": "2025 JUL",
-       "value": -1.7319,
-       "z": -0.69
-      },
-      {
-       "period": "2025-08",
-       "source_period": "2025-08",
-       "label": "2025 AUG",
-       "value": -4.4549,
-       "z": -1.01
-      },
-      {
-       "period": "2025-09",
-       "source_period": "2025-09",
-       "label": "2025 SEP",
-       "value": 2.1403,
-       "z": -0.23
-      },
-      {
-       "period": "2025-10",
-       "source_period": "2025-10",
-       "label": "2025 OCT",
-       "value": 8.3199,
-       "z": 0.49
-      },
-      {
-       "period": "2025-11",
-       "source_period": "2025-11",
-       "label": "2025 NOV",
-       "value": 3.8904,
-       "z": -0.03
-      },
-      {
-       "period": "2025-12",
-       "source_period": "2025-12",
-       "label": "2025 DEC",
-       "value": -0.8152,
-       "z": -0.58
-      },
-      {
-       "period": "2026-01",
-       "source_period": "2026-01",
-       "label": "2026 JAN",
-       "value": -11.0121,
-       "z": -1.78
-      },
-      {
-       "period": "2026-02",
-       "source_period": "2026-02",
-       "label": "2026 FEB",
-       "value": -10.9091,
-       "z": -1.77
-      },
-      {
-       "period": "2026-03",
-       "source_period": "2026-03",
-       "label": "2026 MAR",
-       "value": -6.4223,
-       "z": -1.24
-      },
-      {
-       "period": "2026-04",
-       "source_period": "2026-04",
-       "label": "2026 APR",
-       "value": -0.6803,
-       "z": -0.56
-      },
-      {
-       "period": "2026-05",
-       "source_period": "2026-05",
-       "label": "2026 MAY",
-       "value": -4.3898,
-       "z": -1.0
-      },
-      {
-       "period": "2026-06",
-       "source_period": "2026-06",
-       "label": "2026 JUN",
-       "value": -8.1141,
-       "z": -1.44
-      },
-      {
-       "period": "2026-07",
-       "source_period": "2026-07",
-       "label": "2026 JUL",
-       "value": -10.7971,
-       "z": -1.75
-      },
-      {
-       "period": "2026-08",
-       "source_period": "2026-08",
-       "label": "2026 AUG",
-       "value": -6.0253,
-       "z": -1.19
-      },
-      {
-       "period": "2026-09",
-       "source_period": "2026-09",
-       "label": "2026 SEP",
-       "value": -4.141,
-       "z": -0.97
-      },
-      {
-       "period": "2026-10",
-       "source_period": "2026-10",
-       "label": "2026 OCT",
-       "value": -7.3829,
-       "z": -1.35
-      },
-      {
-       "period": "2026-11",
-       "source_period": "2026-11",
-       "label": "2026 NOV",
-       "value": -5.2255,
-       "z": -1.1
       }
      ]
     }
@@ -2327,8 +1297,8 @@
   }
  ],
  "omitted_groups": [],
- "data_through": "October 2026",
- "data_through_period": "2026-10",
- "content_hash": "sha256:7f1ef2ce5ec6809a48bbdbce98660cfb607305512412eb88bf00e9922aafa3e9",
- "generated_at": "2026-12-28T15:06:49Z"
+ "data_through": "July to September 2026",
+ "data_through_period": "2026-Q3",
+ "content_hash": "sha256:2b9e59cd86b20793ff32925e91a172f17b6e44b8f7a6aaff891b23aef2515af9",
+ "generated_at": "2026-12-29T07:01:25Z"
 }

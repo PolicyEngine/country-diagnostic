@@ -74,14 +74,16 @@ def test_calendar_releases_carry_ids_times_and_series(fixtures):
     assert cpi["time"] == "07:00"
     assert "cpi" in cpi["series"] and "cpih" in cpi["series"]
     lms = by_id["ons-labour-market-2026-12-15"]
-    assert {"emp_rate", "claimant", "payrolled", "v_u"} <= set(lms["series"])
-    hmrc = by_id["hmrc-tax-receipts-2026-12-22"]
-    assert hmrc["series"] == ["receipts_income_tax", "receipts_nics", "receipts_vat"]
+    assert {"unemp_rate", "awe_total", "v_u"} <= set(lms["series"])
+    # a release that moves no series the tracker holds is not listed
+    assert "hmrc-tax-receipts-2026-12-22" not in by_id
+    assert all(r["series"] or r["publisher"] == calendar.OBR for r in cal["releases"])
     mpc = by_id["bank-of-england-bank-rate-decision-2026-12-17"]
     assert mpc["time"] == "12:00" and mpc["series"] == ["bank_rate"]
-    # every tracked ONS topic maps to at least one series
+    # every topic mapped to a series before the list was cut to the model inputs
+    full = reg.load(fixtures / "uk_series_before_trim.yaml")
     for topic in calendar.ONS_TOPICS + calendar.GOVUK_TOPICS:
-        assert calendar.series_for(topic, reg.load()), topic["label"]
+        assert calendar.series_for(topic, full), topic["label"]
 
 
 def test_published_govuk_releases_are_kept_from_the_previous_calendar(fixtures):
@@ -97,7 +99,7 @@ def test_published_govuk_releases_are_kept_from_the_previous_calendar(fixtures):
         _Fetcher(data),
         date(2026, 12, 1),
         previous={"releases": [past]},
-        registry=reg.load(),
+        registry=reg.load(fixtures / "uk_series_before_trim.yaml"),
     )
     assert "hmrc-tax-receipts-2026-11-21" in {r["id"] for r in cal["releases"]}
 

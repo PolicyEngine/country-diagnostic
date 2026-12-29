@@ -31,23 +31,12 @@ export function UsCboSection() {
       label="How CBO's figures are read"
       items={[
         {
-          key: "vintages",
-          icon: History,
-          lead: "Deficit and debt forecasts",
-          text: (
-            <>
-              Every CBO baseline since 1984, from <CommitLink repo={sources.eval_projections?.repo ?? "US-CBO/eval-projections"} commit={sources.eval_projections?.commit} /> (<code>input_data/baselines.csv</code> and{" "}
-              <code>actuals.csv</code>).
-            </>
-          ),
-        },
-        {
           key: "economy",
           icon: ChartLine,
           lead: "Baseline changes and the economy",
           text: (
             <>
-              What changed between the last two baselines, and the projections of GDP, CPI-U, PCE and unemployment, from{" "}
+              What changed between the last two baselines, and the projections of CPI-U, from{" "}
               <CommitLink repo={sources.cbo_data?.repo ?? "US-CBO/cbo-data"} commit={sources.cbo_data?.commit} />. Its economic files start in February 2024; the Survey of Professional Forecasters (Philadelphia Fed) carries the
               longer history behind the &quot;Professional forecasters&quot; option.
             </>

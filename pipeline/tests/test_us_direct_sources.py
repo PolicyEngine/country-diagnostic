@@ -5,6 +5,7 @@ Atlanta Fed's sticky- and flexible-price CPI."""
 import io
 import zipfile
 from datetime import date
+from pathlib import Path
 
 import httpx
 import pytest
@@ -14,6 +15,10 @@ from country_diagnostic_data.us import fetch as us_fetch
 from country_diagnostic_data.us import registry as us_registry
 from country_diagnostic_data.us.http import USFetcher
 from country_diagnostic_data.us.paths import US_DATA
+
+# The US list before it was cut to the model inputs (29 December 2026): the
+# fetchers of the series left out are still in the package
+FULL_US = Path(__file__).parent / "fixtures" / "us_series_before_trim.yaml"
 
 HTML = "<!DOCTYPE html><html><body>Access denied</body></html>"
 TODAY = date(2026, 12, 27)
@@ -267,6 +272,6 @@ def test_a_publisher_that_refuses_fails_its_own_series(monkeypatch):
     monkeypatch.setattr(files, "fetch_claims", refuse)
     monkeypatch.setattr(census, "fetch_m3", lambda _: [census.parse_m3(ADVANCE)])
     only = {"initial_claims", "continuing_claims", "durable_orders"}
-    out = us_fetch.fetch_all(us_registry.load(), None, TODAY, only)
+    out = us_fetch.fetch_all(us_registry.load(FULL_US), None, TODAY, only)
     assert out["durable_orders"].status == "ok"
     assert {out[i].status for i in only - {"durable_orders"}} == {"failed"}

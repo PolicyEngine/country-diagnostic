@@ -31,7 +31,7 @@ describe("a heat-map row's distance from its average", () => {
 
   it.each(["uk", "us"])("prints the same distance as each %s dial of the same series and period", (country) => {
     const read = (path) => JSON.parse(readFileSync(resolve(__dirname, `../../public/data/${country}/${path}`), "utf8"));
-    const rows = ["prices", "jobs", "pay", "growth"].flatMap((tab) => readHeatmap(read(`heatmap/${tab}.json`)).groups.flatMap((g) => g.rows));
+    const rows = (country === "us" ? ["prices", "jobs", "growth"] : ["prices", "jobs", "pay", "growth"]).flatMap((tab) => readHeatmap(read(`heatmap/${tab}.json`)).groups.flatMap((g) => g.rows));
     let compared = 0;
     for (const dial of read("dials.json").dials) {
       const match = rows.find((r) => r.series === dial.series && r.latest?.value === dial.value);

@@ -15,7 +15,7 @@ import { shortThrough } from "../../utils/periods";
 export const DIAL_MEASURES = {
   prices: "CPI inflation",
   jobs: "Unemployment rate",
-  pay: "Real regular pay growth",
+  pay: "Real total pay growth",
   growth: "GDP, 3 months on 3",
 };
 
