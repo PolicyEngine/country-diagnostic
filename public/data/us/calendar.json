@@ -1,13 +1,13 @@
 {
- "today": "2026-12-31",
- "from": "2026-12-10",
- "to": "2027-02-14",
+ "today": "2027-01-01",
+ "from": "2026-12-11",
+ "to": "2027-02-15",
  "timezone": "America/New_York",
  "source_status": {
   "bls": "ok",
   "census": "ok",
   "bea": "ok",
-  "bea_dates": "ok",
+  "bea_dates": "no releases found",
   "fomc": "ok",
   "treasury": "ok"
  },
@@ -64,74 +64,6 @@
   }
  ],
  "releases": [
-  {
-   "date": "2026-12-10",
-   "time": "08:30",
-   "label": "Consumer Price Index",
-   "title": "Consumer Price Index: November 2026",
-   "publisher": "BLS",
-   "tabs": [
-    "prices",
-    "households"
-   ],
-   "series": [
-    "cpi",
-    "cpi_sa",
-    "core_cpi",
-    "cpi_medical",
-    "cpi_w",
-    "c_cpi_u"
-   ],
-   "provisional": false,
-   "source": "https://www.bls.gov/schedule/news_release/cpi.htm",
-   "id": "bls-consumer-price-index-2026-12-10",
-   "alert_after_hours": 24,
-   "status": "in_dashboard",
-   "reflected_at": "2026-12-18T08:15:19Z",
-   "reflected_by": "cpi: data changed after the release (2026-12-18T08:15:19Z)"
-  },
-  {
-   "date": "2026-12-23",
-   "time": "08:30",
-   "label": "Gross domestic product",
-   "title": "GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026",
-   "publisher": "BEA",
-   "tabs": [
-    "growth"
-   ],
-   "series": [
-    "gdp_saar",
-    "gdp_level"
-   ],
-   "provisional": false,
-   "source": "https://www.bea.gov/news/schedule/full",
-   "id": "bea-gross-domestic-product-2026-12-23",
-   "alert_after_hours": 24,
-   "status": "in_dashboard",
-   "reflected_at": "2026-12-25T22:59:05Z",
-   "reflected_by": "gdp_level: data changed after the release (2026-12-25T22:59:05Z)"
-  },
-  {
-   "date": "2026-12-23",
-   "time": "08:30",
-   "label": "Personal income and outlays",
-   "title": "Personal Income and Outlays, November 2026",
-   "publisher": "BEA",
-   "tabs": [
-    "prices"
-   ],
-   "series": [
-    "pce_price",
-    "core_pce"
-   ],
-   "provisional": false,
-   "source": "https://www.bea.gov/news/schedule/full",
-   "id": "bea-personal-income-and-outlays-2026-12-23",
-   "alert_after_hours": 24,
-   "status": "in_dashboard",
-   "reflected_at": "2026-12-25T22:59:05Z",
-   "reflected_by": "pce_price: data changed after the release (2026-12-25T22:59:05Z)"
-  },
   {
    "date": "2027-01-08",
    "time": "08:30",
@@ -205,7 +137,7 @@
    "date": "2027-01-28",
    "time": "08:30",
    "label": "Gross domestic product",
-   "title": "Gross Domestic Product",
+   "title": "GDP (Advance Estimate), 4th Quarter and Year 2026",
    "publisher": "BEA",
    "tabs": [
     "growth"
@@ -226,7 +158,7 @@
    "date": "2027-01-28",
    "time": "08:30",
    "label": "Personal income and outlays",
-   "title": "Personal Income and Outlays",
+   "title": "Personal Income and Outlays, December 2026",
    "publisher": "BEA",
    "tabs": [
     "prices"
@@ -291,6 +223,6 @@
    "reflected_by": null
   }
  ],
- "content_hash": "sha256:59306f149900762267fe81b6d939c9135b1acd8520ed592e349662d2a676367f",
- "generated_at": "2026-12-31T11:44:11Z"
+ "content_hash": "sha256:a12550067e574dc9af0ef39150ce833debab884ecc6fb6e4d890a06a41bb5a97",
+ "generated_at": "2027-01-01T11:44:21Z"
 }
